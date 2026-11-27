@@ -33,6 +33,57 @@ The old site lists files with `imagekit`'s `listFiles` on every server render
 `@joinery/content` has no gallery shape yet: a view with images and a project with images is the
 gap the vendor closes.
 
+The account, listed read-only on 2026-11-28, holds 57 folders and 420 files, all images (417 JPEG,
+2 PNG, 1 WebP) and all inside the six views:
+
+| View | Projects | Images | `front` | No leading number |
+| --- | --- | --- | --- | --- |
+| `home` | — | 8 | 0 | 8 |
+| `contact` | — | 1 | 0 | 1 |
+| `still-life` | — | 14 | 0 | 14 |
+| `travel` | — | 56 | 0 | 2 |
+| `work` | 38 | 233 | 38 | 87 |
+| `editorial` | 13 | 108 | 13 | 88 |
+| **Total** | **51** | **420** | **51** | **200** |
+
+- **Size:** every file object carries `width` and `height`, so the browser probe can go.
+- **`front`:** exactly one per project and none elsewhere. 40 of the 51 are also named `PORTADA…`;
+  3 `PORTADA` files have no tag. The tag is the source, not the name.
+- **Alt text:** no file has `customMetadata`, and the account defines no custom metadata fields,
+  so every image renders the copy's default alt in both locales.
+- **Projects:** none nest deeper than one level.
+
+The old sort is `Number(name.split("-")[0]) || -1`, ascending, so these break it:
+
+| Naming | Count | Effect |
+| --- | --- | --- |
+| Image with no leading number, such as `_E7A3865` or `PORTADA_E7A3859` | 200 of 420 | Sorts at -1, in whatever order `listFiles` returns |
+| Projects whose images are all unnumbered | 39 of 51 (27 `work`, 12 `editorial`) | The project has no order at all |
+| Projects mixing numbered and unnumbered images | 3, all `work` | The unnumbered ones jump to the front |
+| All-zero names `00` (`work/28-MARTINA`) and `000` (`travel`) | 2 | `0` is falsy, so they sort at -1 |
+| Film-scan names such as `2501 - 2023.06.08 - … Kodak Gold 200-11.jpg` | 15 | The number is a roll, not an order, and the URL's `%20` hides it anyway, so it sorts at -1 |
+| Duplicate project numbers in `work`: 2, 3, 6 and 8 (three folders on 8) | 9 folders | Ties fall back to API order |
+| Duplicate image numbers in `travel`: 9 and 11 | 4 files | Same |
+| `08 - CLOSET BARCELONA` | 1 folder | Sorts fine, but its display name keeps a leading space |
+
+The 200 include the all-zero and film-scan rows. Leading zeros themselves, such as `01-GABRIELA`,
+parse fine.
+
+ImageKit can call a webhook on upload. An endpoint is set per account under the dashboard's
+Developer options, subscribed to chosen events, and receives a signed JSON body
+([webhooks](https://imagekit.io/docs/webhooks)). The events a rebuild needs are all documented
+([DAM events](https://imagekit.io/docs/dam/overview)):
+
+| Event | Fires when |
+| --- | --- |
+| `file.created` | A file is uploaded to the media library |
+| `file.updated` | A file is updated; the docs don't say whether tags or custom metadata count |
+| `file.deleted` | A file is deleted |
+| `folder.created`, `folder.updated`, `folder.deleted` | A folder changes; a folder move is a delete plus a create |
+
+The body and headers can't be customised, so the endpoint is either a deploy hook that takes any
+POST or a small function that checks the signature first.
+
 ### Bugs found in the code
 
 | Bug | Where | Proposed |
@@ -46,6 +97,8 @@ gap the vendor closes.
 ## Open
 
 - Captures of every route and interaction at 390, 768 and 1280 px, which need the live URL.
-- Real folder, project and image counts, and whether ImageKit can call a deploy hook on upload,
-  which need the account.
+- How to order the 200 unnumbered images and 39 unordered projects: renamed by the owner, or
+  ordered some other way.
+- Whether a dashboard upload fires `file.created` and whether the account's plan includes webhooks,
+  which the docs don't say.
 - The prerendered prototype on Netlify and Cloudflare Pages, which needs both deploys.
