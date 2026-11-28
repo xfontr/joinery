@@ -10,10 +10,45 @@ decision: proposed
 
 Alba Tomico's portfolio is a Nuxt 3 app in its own repo, reading every photo from ImageKit. It moves
 to `apps/alba-tomico` pixel for pixel. #545 bundles three spikes: the visual baseline and bug
-inventory, the ImageKit content model, and hosting. This draft holds what the old source shows;
-the parts that need the live site, the ImageKit account or a deploy are listed as open.
+inventory, the ImageKit content model, and hosting. The first two are answered from the old
+source, the live site and a read-only listing of the account; hosting is still open.
 
 ## Result so far
+
+### Visual baseline
+
+Captured from `https://albatomico.com/` with Playwright Chromium on 2026-11-28 as
+`<route>-<width>.png`: routes full-page at 390, 768 and 1280 px, interactions as viewport captures.
+The 57 files come to 67 MB, so they stay out of git; the test harness captures its own baseline.
+
+| Capture | Widths | Shows |
+| --- | --- | --- |
+| `home`, `contact`, `work`, `editorial`, `travel`, `still-life` | All three | Each route as loaded |
+| `work-gabriela`, `editorial-temitope` | All three | One project per grid |
+| `*-scrolled` | All three | The project gallery halfway along, sideways from 500 px |
+| `home-menu`, `work-menu` | All three | The menu opened from the landing and from a grid |
+| `home-invert`, `work-invert` | All three | The invert toggle on |
+| `editorial-reveal` | All three | Scrolled 1.5 screens, after the reveal fires |
+| `home-mousemove-1..3` | 1280 | The landing photo changing on three mouse moves |
+| `menu-hover-work-1..3`, `menu-hover-editorial-1..3` | 1280 | The hover carousel's frames |
+| `travel-zoom-before`, `travel-zoom` | 1280 | An image before and during the hover zoom |
+| `keyboard-focus` | 1280 | Focus after six presses of Tab |
+
+`editorial` and `still-life` are one draw of a random layout, so a pixel diff against them fails
+every run. No route logged a console error or warning, a failed request, a 4xx or a broken image.
+
+| Bug | How to reproduce |
+| --- | --- |
+| `/editorial` and `/still-life` shift every card a few seconds after load, CLS 0.68–0.81 on 5 of 6 loads | Load `/editorial` at any width and wait 3 s: the cards jump from the grid to the scatter |
+| The scatter outgrows the height it reserves: the last photo sits flush on the page's bottom edge, the first can start above it, and the page length changes per load | `/still-life` at 1280 measured 6,497 px on one load and 8,098 px on the next; `/editorial` at 1280 put its first card at −18 px, under the header |
+| Project galleries shift as each photo loads, CLS 0.65 at 390 and 0.36 at 1280 on `/work/gabriela` | Hard-reload `/work/gabriela` with the cache disabled and watch each photo push the next one along |
+| From 500 px the project gallery scrolls sideways with its scrollbar hidden, and neither the mouse wheel nor the arrow keys move it | Open `/work/gabriela` at 1280, wheel down over the photos: `scrollLeft` stays 0 |
+| Opening the menu leaves focus on the button behind the overlay, so Tab walks the hidden page | On `/work`, Tab to `[ Menu ]`, press Enter, then Tab: focus goes to ⚡️, then GABRIELA, L&M, all under the menu |
+| Escape doesn't close the menu | Open the menu and press Escape: it stays open |
+| The hover carousel has no keyboard equivalent | Open the menu and focus `Editorial`: no photos appear, as they do on hover |
+| The menu button has no `aria-expanded`, and the invert toggle's only name is the ⚡️ emoji, with no pressed state | Tab to either with a screen reader on |
+| Every route has an empty `<title>`, so the browser tab shows the URL | Open any route and look at the tab |
+| `[ Alba Tomico ]` all but vanishes over a light photo, since the header uses `mix-blend-mode: difference` | Open `/work/gabriela` at 1280: the centre link is grey on a light grey wall |
 
 ### ImageKit content model
 
@@ -96,7 +131,6 @@ POST or a small function that checks the signature first.
 
 ## Open
 
-- Captures of every route and interaction at 390, 768 and 1280 px, which need the live URL.
 - How to order the 200 unnumbered images and 39 unordered projects: renamed by the owner, or
   ordered some other way.
 - Whether a dashboard upload fires `file.created` and whether the account's plan includes webhooks,
