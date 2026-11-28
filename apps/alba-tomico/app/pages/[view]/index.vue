@@ -1,5 +1,10 @@
 <template>
+    <PhotoScatter v-if="scattered" :items>
+        <h1 class="sr-only">{{ $t(`menu.${route.params.view}`) }}</h1>
+    </PhotoScatter>
+
     <section
+        v-else
         class="grid grid-cols-2 gap-s phone:grid-cols-3 tablet:grid-cols-4 laptop:grid-cols-6 desktop:grid-cols-8"
     >
         <h1 class="sr-only">{{ $t(`menu.${route.params.view}`) }}</h1>
@@ -44,8 +49,10 @@
 
 <script setup lang="ts">
 import type { Project } from "#shared/types/Project";
+import type { ScatterItem } from "~/components/PhotoScatter.vue";
 
 const VIEWS = ["work", "editorial", "travel", "still-life"];
+const SCATTERED_VIEWS = ["editorial", "still-life"];
 
 const route = useRoute("view");
 
@@ -63,4 +70,20 @@ const slots = computed(() =>
 );
 
 const cover = (project: Project) => project.photos.find(({ featured }) => featured);
+
+const scattered = computed(() => SCATTERED_VIEWS.includes(view.value?.name ?? ""));
+
+const items = computed<ScatterItem[]>(() => {
+    if (!view.value) return [];
+
+    const { name, photos, projects } = view.value;
+
+    if (!projects.length) return photos.map((photo) => ({ photo }));
+
+    return projects.flatMap((project) => {
+        const photo = cover(project);
+
+        return photo ? [{ photo, to: `/${name}/${project.slug}`, title: project.title }] : [];
+    });
+});
 </script>
