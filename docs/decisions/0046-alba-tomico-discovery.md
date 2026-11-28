@@ -104,6 +104,11 @@ The old sort is `Number(name.split("-")[0]) || -1`, ascending, so these break it
 The 200 include the all-zero and film-scan rows. Leading zeros themselves, such as `01-GABRIELA`,
 parse fine.
 
+**Order keeps the old rule, without its bugs.** A folder or file sorts by the integer its name
+starts with, ascending; one with no leading integer sorts first. Ties and unnumbered files keep
+`listFiles`' order, since `Array.prototype.sort` is stable. `00` parses as 0 rather than falling
+through as falsy, and the display name is trimmed. No file is renamed.
+
 ImageKit can call a webhook on upload. An endpoint is set per account under the dashboard's
 Developer options, subscribed to chosen events, and receives a signed JSON body
 ([webhooks](https://imagekit.io/docs/webhooks)). The events a rebuild needs are all documented
@@ -131,8 +136,6 @@ POST or a small function that checks the signature first.
 
 ## Open
 
-- How to order the 200 unnumbered images and 39 unordered projects: renamed by the owner, or
-  ordered some other way.
 - Whether a dashboard upload fires `file.created` and whether the account's plan includes webhooks,
   which the docs don't say.
 - The prerendered prototype on Netlify and Cloudflare Pages, which needs both deploys.
