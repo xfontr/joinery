@@ -38,7 +38,7 @@ const projects = (view: string, titles: string[]): Project[] =>
         };
     });
 
-const VIEWS: Record<ViewName, () => View> = {
+const VIEWS = {
     home: () => ({ name: "home", photos: photos("home", 8), projects: [] }),
     contact: () => ({ name: "contact", photos: photos("contact", 1), projects: [] }),
     travel: () => ({ name: "travel", photos: photos("travel", 24), projects: [] }),
@@ -46,14 +46,27 @@ const VIEWS: Record<ViewName, () => View> = {
     work: () => ({
         name: "work",
         photos: [],
-        projects: projects("work", ["Vogue Italia", "Zara SS25", "Mango Studio", "Nude Project", "Lola Casademunt", "Bimba y Lola"]),
+        projects: projects("work", [
+            "Vogue Italia",
+            "Zara SS25",
+            "Mango Studio",
+            "Nude Project",
+            "Lola Casademunt",
+            "Bimba y Lola",
+        ]),
     }),
     editorial: () => ({
         name: "editorial",
         photos: [],
-        projects: projects("editorial", ["Salt", "Blue Hour", "Second Skin", "Paper Moon", "Siesta"]),
+        projects: projects("editorial", [
+            "Salt",
+            "Blue Hour",
+            "Second Skin",
+            "Paper Moon",
+            "Siesta",
+        ]),
     }),
-};
+} as const satisfies Record<ViewName, () => View>;
 
 export const VIEW_NAMES = Object.keys(VIEWS) as ViewName[];
 

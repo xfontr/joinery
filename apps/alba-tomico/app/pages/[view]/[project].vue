@@ -22,7 +22,9 @@ const route = useRoute("view-project");
 
 const view = await useView(() => String(route.params.view));
 
-const project = computed(() => view.value?.projects.find(({ slug }) => slug === route.params.project));
+const project = computed(() =>
+    view.value?.projects.find(({ slug }) => slug === route.params.project),
+);
 
 if (!project.value) throw createError({ status: 404, fatal: import.meta.client });
 </script>

@@ -1,4 +1,7 @@
 {
+    "meta": {
+        "title": "Alba Tomico"
+    },
     "error": {
         "head": "{status} · Alba Tomico",
         "notFound": "The frame is empty",
@@ -23,6 +26,10 @@
         "description": "FASHION & BEAUTY PHOTOGRAPHER",
         "location": "BARCELONA/MILANO/ WORLDWIDE",
         "inquiries": "Comissions and inquiries",
-        "instagram": "@ALBATOMICO"
+        "instagram": "{'@'}ALBATOMICO"
+    },
+    "invert": {
+        "toggle": "⚡️",
+        "label": "Invert the colours"
     }
 }

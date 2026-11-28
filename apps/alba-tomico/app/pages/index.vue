@@ -1,18 +1,15 @@
 <template>
-    <section class="relative h-screen" @mousemove="next">
-        <h1 class="sr-only">Alba Tomico</h1>
-        <img
-            v-if="photo"
-            :src="photo.src"
-            :alt="photo.alt"
-            :width="photo.width"
-            :height="photo.height"
-            class="absolute inset-0 h-screen w-screen object-cover"
-        />
-        <nav class="absolute inset-0 z-s flex items-center justify-between p-m text-l font-black">
-            <NuxtLink to="/work">{{ $t("menu.menuLanding") }}</NuxtLink>
-            <NuxtLink to="/contact">{{ $t("menu.contactLanding") }}</NuxtLink>
-        </nav>
+    <section @mousemove="next">
+        <LandingMenu>
+            <img
+                v-if="photo"
+                :src="photo.src"
+                :alt="photo.alt"
+                :width="photo.width"
+                :height="photo.height"
+                class="absolute inset-0 h-screen w-screen object-cover"
+            />
+        </LandingMenu>
     </section>
 </template>
 
