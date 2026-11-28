@@ -59,16 +59,13 @@
     "@nuxt/fonts": "catalog:",
     "@nuxt/ui": "^4.11.0",
     "@nuxtjs/i18n": "catalog:",
-    "matter-js": "^0.20.0",
     "nuxt": "catalog:",
-    "pure-rand": "^8.4.2",
     "tailwindcss": "^4.3.3"
   },
   "devDependencies": {
     "@joinery/configs": "workspace:*",
     "@nuxt/test-utils": "^4.3.2",
     "@playwright/test": "catalog:",
-    "@types/matter-js": "^0.20.2",
     "@types/node": "catalog:",
     "@vitest/coverage-v8": "catalog:",
     "@vue/test-utils": "^2.4.11",
