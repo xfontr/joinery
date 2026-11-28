@@ -13,6 +13,12 @@
     --spacing-l: 3rem;
     --spacing-toggle: 2rem;
 
+    /* The old media queries were `max-width` 480, 768, 1024 and 1280, so each step starts 1 px above */
+    --breakpoint-phone: 481px;
+    --breakpoint-tablet: 769px;
+    --breakpoint-laptop: 1025px;
+    --breakpoint-desktop: 1281px;
+
     /* Clears Tailwind's scale, whose `--text-xl--line-height` would outlive the token below */
     --text-*: initial;
     --text-m: 1.25rem;

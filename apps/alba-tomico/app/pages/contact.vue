@@ -1,12 +1,19 @@
 <template>
     <div class="fixed inset-0 flex items-center justify-center">
+        <h1 class="sr-only">{{ $t("menu.contact") }}</h1>
         <article class="flex max-w-68 flex-col gap-s text-center text-m">
-            <h1>{{ $t("contact.description") }}</h1>
+            <p>{{ $t("contact.description") }}</p>
             <p>{{ $t("contact.location") }}</p>
-            <p>{{ $t("contact.inquiries") }}</p>
-            <a href="https://www.instagram.com/albatomico/" target="_blank" rel="noopener">
-                {{ $t("contact.instagram") }}
-            </a>
+            <I18nT keypath="contact.inquiries" tag="p" scope="global">
+                <template #email>
+                    <a :href="`mailto:${contact.email}`">{{ contact.email }}</a>
+                </template>
+            </I18nT>
+            <p>
+                <a :href="contact.instagram" target="_blank" rel="noopener">
+                    {{ $t("contact.instagram") }}
+                </a>
+            </p>
         </article>
         <img
             v-if="photo"
@@ -20,7 +27,7 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: "canvas" });
+const { contact } = useRuntimeConfig().public;
 
 const view = await useView(() => "contact");
 

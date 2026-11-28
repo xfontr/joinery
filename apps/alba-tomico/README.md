@@ -32,6 +32,12 @@ the first.
 
 A new variable goes in [`.env.example`](./.env.example) and a row here.
 
+## Content
+
+Until the ImageKit vendor lands, every view comes from
+[`server/utils/mockViews.ts`](./server/utils/mockViews.ts) through `/api/views/<view>`, with grey
+SVG placeholders from `/mock-photos/<seed>.svg` at the sizes the mock declares.
+
 ## Copy
 
 Every string is in [`i18n/locales/en.json`](./i18n/locales/en.json), carried over from the old

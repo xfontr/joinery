@@ -2,7 +2,6 @@ import type { Photo } from "#shared/types/Photo";
 import type { Project } from "#shared/types/Project";
 import type { View, ViewName } from "#shared/types/View";
 
-// Stand-in for ImageKit until the vendor lands; picsum seeds keep every render identical
 const SIZES: [number, number][] = [
     [1200, 1600],
     [1600, 1200],
@@ -10,11 +9,14 @@ const SIZES: [number, number][] = [
     [1400, 1400],
 ];
 
+// The live project covers are all 5:7 portraits
+const COVER: [number, number] = [1000, 1400];
+
 const photo = (seed: string, order: number, featured = false): Photo => {
-    const [width, height] = SIZES[order % SIZES.length]!;
+    const [width, height] = featured ? COVER : SIZES[order % SIZES.length]!;
 
     return {
-        src: `https://picsum.photos/seed/${seed}/${width}/${height}`,
+        src: `/mock-photos/${seed}.svg?w=${width}&h=${height}`,
         alt: "Photography by Alba Tomico",
         width,
         height,
@@ -23,7 +25,7 @@ const photo = (seed: string, order: number, featured = false): Photo => {
 };
 
 const photos = (view: string, count: number): Photo[] =>
-    Array.from({ length: count }, (_, order) => photo(`${view}-${order}`, order, true));
+    Array.from({ length: count }, (_, order) => photo(`${view}-${order}`, order));
 
 const projects = (view: string, titles: string[]): Project[] =>
     titles.map((title, index) => {

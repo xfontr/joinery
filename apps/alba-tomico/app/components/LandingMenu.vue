@@ -14,7 +14,12 @@
             {{ $t("meta.title") }}
         </h1>
 
-        <button type="button" class="rotate-90 cursor-pointer text-m" @click="open = !open">
+        <button
+            type="button"
+            class="rotate-90 cursor-pointer text-m"
+            :aria-expanded="open"
+            @click="open = !open"
+        >
             {{ $t("menu.menuLanding") }}
         </button>
     </nav>

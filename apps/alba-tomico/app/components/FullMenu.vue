@@ -3,6 +3,10 @@
         <Teleport to="#teleports">
             <section
                 v-if="open"
+                ref="dialog"
+                role="dialog"
+                aria-modal="true"
+                :aria-label="$t('menu.menu')"
                 class="fixed inset-0 z-l flex h-screen w-screen flex-col items-center justify-center bg-default text-default"
             >
                 <header class="absolute top-m w-full px-m">
@@ -19,6 +23,8 @@
                         :class="item === 'home' && 'min-[500px]:hidden'"
                         @mouseenter="hovered = item"
                         @mouseleave="hovered = undefined"
+                        @focusin="hovered = item"
+                        @focusout="hovered = undefined"
                     >
                         <NuxtLink :to="item === 'home' ? '/' : `/${item}`" @click="leave">
                             {{ $t(`menu.${item}`) }}
@@ -62,8 +68,33 @@ const frontals = computed(
         ) as Partial<Record<ViewName, Photo[]>>,
 );
 
-watch(open, (isOpen) => {
-    if (!isOpen) hovered.value = undefined;
+const dialog = ref<HTMLElement>();
+let opener: HTMLElement | null = null;
+
+const onKeydown = (event: KeyboardEvent) => {
+    if (event.key === "Escape") open.value = false;
+};
+
+watch(open, async (isOpen) => {
+    document.getElementById("__nuxt")?.toggleAttribute("inert", isOpen);
+
+    if (isOpen) {
+        opener = document.activeElement as HTMLElement | null;
+        document.addEventListener("keydown", onKeydown);
+        await nextTick();
+        dialog.value?.querySelector<HTMLElement>("ul a")?.focus();
+        return;
+    }
+
+    hovered.value = undefined;
+    document.removeEventListener("keydown", onKeydown);
+    opener?.focus();
+    opener = null;
+});
+
+onBeforeUnmount(() => {
+    document.removeEventListener("keydown", onKeydown);
+    document.getElementById("__nuxt")?.removeAttribute("inert");
 });
 
 const leave = () =>

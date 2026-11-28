@@ -23,6 +23,7 @@
         <button
             type="button"
             class="w-30 cursor-pointer overflow-visible text-right text-m text-nowrap"
+            :aria-expanded="isFullMenuOpen"
             @click="open = !isFullMenuOpen"
         >
             [ {{ $t(isFullMenuOpen ? "menu.close" : "menu.menu") }} ]
