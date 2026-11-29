@@ -1,0 +1,15 @@
+{
+  "name": "@joinery/testimonios-para-la-historia",
+  "description": "raw design mock-ups for the Testimonios para la Historia redesign",
+  "private": true,
+  "type": "module",
+  "nx": {
+    "tags": [
+      "type:app",
+      "scope:testimonios-para-la-historia"
+    ]
+  },
+  "devDependencies": {
+    "@joinery/configs": "workspace:*"
+  }
+}

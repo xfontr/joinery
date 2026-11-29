@@ -31,6 +31,13 @@ export default {
             // Run by cloudflare/wrangler-action in the deploy workflow, never imported
             ignoreDependencies: ["wrangler"],
         },
+        "apps/testimonios-para-la-historia": {
+            // Loaded by the mock-ups' <script> tags, never imported
+            entry: ["designs/*.js"],
+            // Nothing here imports it; without a dependency pnpm writes no lockfile importer and
+            // `--frozen-lockfile` fails
+            ignoreDependencies: ["@joinery/configs"],
+        },
         "packages/i18n": {
             // Handed to @nuxtjs/i18n by its folder and file name, never imported
             entry: ["src/nuxt/runtime/locales/loader.ts"],
