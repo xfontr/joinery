@@ -193,15 +193,11 @@ describe("useContent", () => {
 
     it("lets a failure it cannot diagnose through untouched, rather than blaming the vendor", async () => {
         const cause = new Error("adapter is broken");
-        vi.doMock("#core/registry", () => ({ default: () => Promise.reject(cause) }));
-        vi.resetModules();
+        transport.create.mockImplementation(() => {
+            throw cause;
+        });
 
-        const broken = (await import("./useContent")).useContent;
-
-        await expect(broken(EVENT).listEntries("posts")).rejects.toBe(cause);
-
-        vi.doUnmock("#core/registry");
-        vi.resetModules();
+        await expect(useContent(EVENT).listEntries("posts")).rejects.toBe(cause);
     });
 });
 
