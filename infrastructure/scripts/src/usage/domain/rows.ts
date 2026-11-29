@@ -19,7 +19,7 @@ export const currentLine = (log: Log, line: string): string | undefined => {
  */
 export const upgradedLog = (log: Log, text: string): string | undefined => {
     const [header, ...lines] = text.split("\n");
-    if (!log.previous || header !== log.previous.columns.join(",")) return undefined;
+    if (header !== log.previous?.columns.join(",")) return undefined;
 
     const rows = lines.flatMap((line) => currentLine(log, line) ?? []);
     return `${[log.columns.join(","), ...rows].join("\n")}\n`;
