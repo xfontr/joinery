@@ -2,7 +2,7 @@ import type { Entry } from "@joinery/content";
 import { fakeEntry, fakeTerm } from "@joinery/content/testing";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { stubNitro } from "@joinery/configs/vitest/utils/nitro";
-import type { ArticleSummary } from "../../../../shared/types/ArticleSummary";
+import type { ArticleSummary } from "#layers/articles/shared/types/ArticleSummary";
 
 const CATEGORY = fakeTerm();
 const ENTRY = fakeEntry({ slug: "la-culpa", terms: [CATEGORY] });
@@ -18,7 +18,7 @@ vi.stubGlobal("getRouterParam", () => "la-culpa");
 vi.stubGlobal("useRuntimeConfig", () => ({ articles: { hiddenTerms: ["oculta"] } }));
 vi.stubGlobal("useContent", () => ({ getEntry: nitro.getEntry, listEntries: nitro.listEntries }));
 
-vi.mock("../../../services/commentCounts", () => ({
+vi.mock("#layers/articles/server/services/commentCounts", () => ({
     withCommentCounts: (_event: unknown, summaries: unknown) => Promise.resolve(summaries),
 }));
 

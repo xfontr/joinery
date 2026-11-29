@@ -1,15 +1,15 @@
 import { MAX_SEARCH_LENGTH, type TermResource } from "@joinery/content";
 import type { H3Event } from "h3";
 import * as v from "valibot";
-import type { ArticleListing } from "../../../shared/types/ArticleListing";
-import type { ArticleSummary } from "../../../shared/types/ArticleSummary";
-import type { ListingQuery } from "../../../shared/types/ListingQuery";
-import type { ListingScope } from "../../../shared/types/ListingScope";
-import { FORMATS, toArticleListing } from "../../mappers/articleListing";
-import { toCategory } from "../../mappers/articleSummary";
-import { getArticleIndex } from "../../services/articleIndex";
-import { withCommentCounts } from "../../services/commentCounts";
-import { isHiddenTerm } from "../../services/hiddenTerms";
+import type { ArticleListing } from "#layers/articles/shared/types/ArticleListing";
+import type { ArticleSummary } from "#layers/articles/shared/types/ArticleSummary";
+import type { ListingQuery } from "#layers/articles/shared/types/ListingQuery";
+import type { ListingScope } from "#layers/articles/shared/types/ListingScope";
+import { FORMATS, toArticleListing } from "#layers/articles/server/mappers/articleListing";
+import { toCategory } from "#layers/articles/server/mappers/articleSummary";
+import { getArticleIndex } from "#layers/articles/server/services/articleIndex";
+import { withCommentCounts } from "#layers/articles/server/services/commentCounts";
+import { isHiddenTerm } from "#layers/articles/server/services/hiddenTerms";
 
 const listingQuerySchema = v.object({
     page: v.optional(v.pipe(v.string(), v.toNumber(), v.integer(), v.minValue(1)), "1"),

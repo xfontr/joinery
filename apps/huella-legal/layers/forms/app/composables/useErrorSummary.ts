@@ -1,5 +1,5 @@
 import type { FormErrorWithId } from "@nuxt/ui";
-import type { FieldError } from "../types/FieldError";
+import type { FieldError } from "#layers/forms/app/types/FieldError";
 
 export const useErrorSummary = (label: (field: string) => string) => {
     const errors = ref<FieldError[]>([]);

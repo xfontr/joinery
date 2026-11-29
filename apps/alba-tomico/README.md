@@ -15,8 +15,7 @@ ImageKit as its content source.
 The rules match [huella-legal's](../huella-legal/CLAUDE.md): the kit (`app/components/`,
 `app/composables/`, `i18n/`) uses only itself, cores use themselves and the kit, and features also
 use cores but never another feature, except that a feature's page may render one.
-`eslint.layerBoundaries` in [`eslint.config.ts`](./eslint.config.ts) enforces it. A cross-layer
-import reads `#layers/<name>/…`.
+`eslint.layerBoundaries` in [`eslint.config.ts`](./eslint.config.ts) enforces it.
 
 ## Design
 

@@ -1,7 +1,7 @@
 import { fakeAuthor, fakeEntry, fakeTerm } from "@joinery/content/testing";
 import { describe, expect, it } from "vitest";
-import type { ArticleSummary } from "../../shared/types/ArticleSummary";
-import type { ListingQuery } from "../../shared/types/ListingQuery";
+import type { ArticleSummary } from "#layers/articles/shared/types/ArticleSummary";
+import type { ListingQuery } from "#layers/articles/shared/types/ListingQuery";
 import { toArticleListing } from "./articleListing";
 import { toArticleSummary, toCategory } from "./articleSummary";
 

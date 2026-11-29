@@ -1,6 +1,6 @@
 import { defineEventHandler } from "h3";
-import { activeProjects } from "../../../shared/workflows.ts";
-import { loadWorkflows } from "../../utils/workflows.ts";
+import { activeProjects } from "#layers/workflows/shared/workflows.ts";
+import { loadWorkflows } from "#layers/workflows/server/utils/workflows.ts";
 
 const LIMIT = 5;
 

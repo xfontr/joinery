@@ -1,6 +1,6 @@
-import type { InterestInput } from "../types/InterestInput";
-import type { InterestRate } from "../types/InterestRate";
-import type { InterestResult } from "../types/InterestResult";
+import type { InterestInput } from "#layers/interest/app/types/InterestInput";
+import type { InterestRate } from "#layers/interest/app/types/InterestRate";
+import type { InterestResult } from "#layers/interest/app/types/InterestResult";
 
 // Ley 31/2022 (DA 42.ª) sets the legal rate, carried by budget extensions until a new budget law;
 // LEC art. 576 makes judicial interest that rate plus two points

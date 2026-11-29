@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { readProject } from "../../shared/project.ts";
+import { readProject } from "#layers/workflows/shared/project.ts";
 import { projectMap } from "./projectMap.ts";
-import { projectView } from "../../shared/projectView.ts";
-import { readTemplate } from "../../shared/template.ts";
-import type { SnapshotIssue } from "../../shared/types/SnapshotIssue.ts";
+import { projectView } from "#layers/workflows/shared/projectView.ts";
+import { readTemplate } from "#layers/workflows/shared/template.ts";
+import type { SnapshotIssue } from "#layers/workflows/shared/types/SnapshotIssue.ts";
 
 const TEMPLATE = {
     id: "website-rebuild",

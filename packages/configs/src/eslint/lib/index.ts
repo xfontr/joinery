@@ -8,6 +8,7 @@ import baseIgnores from "./ignores.ts";
 import coreIsolation from "./coreIsolation.ts";
 import layerIsolation from "./layerIsolation.ts";
 import layerBoundaries from "./layerBoundaries.ts";
+import layerImports from "./layerImports.ts";
 import { constTables, constTablesVue } from "./constTables.ts";
 import propsInterface from "./propsInterface.ts";
 import pageLength from "./pageLength.ts";
@@ -57,6 +58,7 @@ const shared: object[] = [
 const vueOnly: object[] = [
     formatVue,
     layerIsolation,
+    layerImports,
     constTablesVue,
     propsInterface,
     pageLength,

@@ -1,5 +1,5 @@
-import type { CapabilityState } from "../../shared/types/CapabilityState.ts";
-import type { ProjectView } from "../../shared/types/ProjectView.ts";
+import type { CapabilityState } from "#layers/workflows/shared/types/CapabilityState.ts";
+import type { ProjectView } from "#layers/workflows/shared/types/ProjectView.ts";
 
 /** A map's grid in SVG units; `header` is the band its stage titles sit in. */
 interface MapScale {

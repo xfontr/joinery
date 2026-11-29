@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { stubNitro } from "@joinery/configs/vitest/utils/nitro";
-import { assertForm } from "../../../forms/server/utils/assertForm";
+import { assertForm } from "#layers/forms/server/utils/assertForm";
 
 const nitro = vi.hoisted(() => ({
     body: vi.fn(),
@@ -8,7 +8,7 @@ const nitro = vi.hoisted(() => ({
     addSubscriber: vi.fn(),
 }));
 
-vi.mock("../adapters/kit", () => ({ addSubscriber: nitro.addSubscriber }));
+vi.mock("#layers/newsletter/server/adapters/kit", () => ({ addSubscriber: nitro.addSubscriber }));
 
 // The `forms` layer's `assertForm` reaches this layer only as a Nitro auto-import
 vi.stubGlobal("assertForm", assertForm);

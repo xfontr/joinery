@@ -1,6 +1,6 @@
 import { fakeEntry, fakeTerm } from "@joinery/content/testing";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import type { ArticleSummary } from "../../shared/types/ArticleSummary";
+import type { ArticleSummary } from "#layers/articles/shared/types/ArticleSummary";
 
 const nitro = vi.hoisted(() => ({
     listEntries: vi.fn(),
@@ -9,7 +9,7 @@ const nitro = vi.hoisted(() => ({
 
 const blobs = vi.hoisted(() => ({ readSaved: vi.fn(), save: vi.fn() }));
 
-vi.mock("../adapters/netlify", () => blobs);
+vi.mock("#layers/articles/server/adapters/netlify", () => blobs);
 
 vi.stubGlobal("defineCachedFunction", (fn: unknown) => fn);
 vi.stubGlobal("useRuntimeConfig", () => ({

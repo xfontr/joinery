@@ -1,5 +1,5 @@
 import type { Photo as ContentPhoto } from "@joinery/content";
-import type { Photo } from "../../shared/types/Photo";
+import type { Photo } from "#layers/genres/shared/types/Photo";
 
 const LOCALE = "en";
 

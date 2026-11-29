@@ -110,8 +110,8 @@ import {
     type CommentIssue,
     commentSchema,
     MAX_COMMENT_LENGTH,
-} from "../../shared/schemas/comment";
-import { usePostComment } from "../composables/usePostComment";
+} from "#layers/comments/shared/schemas/comment";
+import { usePostComment } from "#layers/comments/app/composables/usePostComment";
 
 interface Props {
     postId: string;

@@ -1,8 +1,8 @@
 import Matter from "matter-js";
 import { uniformFloat64 } from "pure-rand/distribution/uniformFloat64";
 import { xoroshiro128plus } from "pure-rand/generator/xoroshiro128plus";
-import type { Photo } from "../../shared/types/Photo";
-import type { ScatterStyles } from "../../shared/types/Scatter";
+import type { Photo } from "#layers/genres/shared/types/Photo";
+import type { ScatterStyles } from "#layers/genres/shared/types/Scatter";
 
 const SCALE_RANGE: [number, number] = [3, 4];
 const MARGIN = 60;

@@ -1,5 +1,5 @@
 import * as v from "valibot";
-import { parseDecimal } from "../utils/interest";
+import { parseDecimal } from "#layers/interest/app/utils/interest";
 
 type InterestFormIssue = "principal" | "from" | "to" | "order";
 

@@ -1,7 +1,7 @@
 import { fakeEntry } from "@joinery/content/testing";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { stubNitro } from "@joinery/configs/vitest/utils/nitro";
-import type { ArticleComments } from "../../../../shared/types/ArticleComments";
+import type { ArticleComments } from "#layers/articles/shared/types/ArticleComments";
 
 const ENTRY = fakeEntry({ slug: "la-culpa" });
 
@@ -15,7 +15,7 @@ stubNitro();
 vi.stubGlobal("getRouterParam", () => "la-culpa");
 vi.stubGlobal("useContent", () => ({ getEntry: nitro.getEntry }));
 
-vi.mock("../../../adapters/wordpress", () => ({
+vi.mock("#layers/articles/server/adapters/wordpress", () => ({
     isOpenForComments: nitro.isOpen,
     listComments: nitro.list,
 }));

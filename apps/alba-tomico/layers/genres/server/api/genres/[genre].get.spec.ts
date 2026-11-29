@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
 import { fakeAlbum, fakeGallery, fakePhoto } from "@joinery/content/testing";
 import { stubNitro } from "@joinery/configs/vitest/utils/nitro";
-import type { Genre } from "../../../shared/types/Genre";
-import { isGenre, isScattered, scatterItems } from "../../../shared/utils/scatterItems";
-import { scatterStyles } from "../../utils/scatterLayout";
+import type { Genre } from "#layers/genres/shared/types/Genre";
+import { isGenre, isScattered, scatterItems } from "#layers/genres/shared/utils/scatterItems";
+import { scatterStyles } from "#layers/genres/server/utils/scatterLayout";
 
 const route = vi.hoisted(() => ({ genre: "" }));
 

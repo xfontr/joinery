@@ -1,19 +1,19 @@
 import { fakeEntry } from "@joinery/content/testing";
 import { describe, expect, it, vi } from "vitest";
 import { stubNitro } from "@joinery/configs/vitest/utils/nitro";
-import type { ArticleSummary } from "../../shared/types/ArticleSummary";
-import type { Home } from "../../shared/types/Home";
-import { toArticleSummary } from "../mappers/articleSummary";
+import type { ArticleSummary } from "#layers/articles/shared/types/ArticleSummary";
+import type { Home } from "#layers/articles/shared/types/Home";
+import { toArticleSummary } from "#layers/articles/server/mappers/articleSummary";
 
 const nitro = vi.hoisted(() => ({ index: [] as ArticleSummary[] }));
 
 stubNitro();
 
-vi.mock("../services/articleIndex", () => ({
+vi.mock("#layers/articles/server/services/articleIndex", () => ({
     getArticleIndex: () => Promise.resolve(nitro.index),
 }));
 
-vi.mock("../services/commentCounts", () => ({
+vi.mock("#layers/articles/server/services/commentCounts", () => ({
     withCommentCounts: (_event: unknown, summaries: ArticleSummary[]) =>
         Promise.resolve(summaries.map((summary) => ({ ...summary, commentCount: 2 }))),
 }));

@@ -79,8 +79,12 @@
 <script setup lang="ts">
 import { useFormSubmission } from "#layers/forms/app/composables/useFormSubmission";
 import type { Form } from "@nuxt/ui";
-import { type Contact, type ContactIssue, contactSchema } from "../../shared/schemas/contact";
-import { useContact } from "../composables/useContact";
+import {
+    type Contact,
+    type ContactIssue,
+    contactSchema,
+} from "#layers/contact/shared/schemas/contact";
+import { useContact } from "#layers/contact/app/composables/useContact";
 
 const { t } = useI18n();
 const { nav } = useAppConfig();

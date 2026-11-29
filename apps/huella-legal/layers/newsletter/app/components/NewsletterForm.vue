@@ -68,8 +68,8 @@ import {
     type Subscription,
     type SubscriptionIssue,
     subscriptionSchema,
-} from "../../shared/schemas/subscription";
-import { useNewsletter } from "../composables/useNewsletter";
+} from "#layers/newsletter/shared/schemas/subscription";
+import { useNewsletter } from "#layers/newsletter/app/composables/useNewsletter";
 
 type Layout = "stacked" | "inline";
 

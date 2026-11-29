@@ -105,6 +105,13 @@ const createNuxtConfig = async ({
     const projects = [
         {
             ...nodeConfig,
+            // Nuxt's own aliases, which `nuxt` specs get from the boot this project skips
+            resolve: {
+                alias: [
+                    { find: /^#layers\//, replacement: join(root, "layers/") },
+                    { find: /^~~\//, replacement: join(root, "/") },
+                ],
+            },
             test: {
                 ...nodeTest,
                 name: "node",

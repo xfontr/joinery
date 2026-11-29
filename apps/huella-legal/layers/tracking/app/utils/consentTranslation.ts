@@ -1,5 +1,5 @@
 import type { Translation } from "vanilla-cookieconsent";
-import type { ConsentCategory } from "../types/Tracker";
+import type { ConsentCategory } from "#layers/tracking/app/types/Tracker";
 
 type Translate = (key: string) => string;
 

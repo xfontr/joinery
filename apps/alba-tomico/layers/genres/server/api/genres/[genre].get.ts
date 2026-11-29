@@ -1,6 +1,6 @@
-import type { Genre } from "../../../shared/types/Genre";
-import type { ScatteredGenreName } from "../../../shared/types/ScatteredGenreName";
-import { toGenre } from "../../mappers/genre";
+import type { Genre } from "#layers/genres/shared/types/Genre";
+import type { ScatteredGenreName } from "#layers/genres/shared/types/ScatteredGenreName";
+import { toGenre } from "#layers/genres/server/mappers/genre";
 
 const SEEDS = { editorial: 1, "still-life": 2 } as const satisfies Record<
     ScatteredGenreName,

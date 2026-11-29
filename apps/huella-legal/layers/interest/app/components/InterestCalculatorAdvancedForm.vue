@@ -100,9 +100,9 @@ import { useErrorSummary } from "#layers/forms/app/composables/useErrorSummary";
 import {
     type InterestAdvancedForm,
     interestAdvancedFormSchema,
-} from "../schemas/interestAdvancedForm";
-import type { InterestInput } from "../types/InterestInput";
-import type { InterestRate } from "../types/InterestRate";
+} from "#layers/interest/app/schemas/interestAdvancedForm";
+import type { InterestInput } from "#layers/interest/app/types/InterestInput";
+import type { InterestRate } from "#layers/interest/app/types/InterestRate";
 
 type DatePart = number | "";
 

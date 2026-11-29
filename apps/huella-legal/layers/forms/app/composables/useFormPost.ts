@@ -1,4 +1,4 @@
-import type { Challenge } from "../types/Challenge";
+import type { Challenge } from "#layers/forms/app/types/Challenge";
 import type { FormError } from "@nuxt/ui";
 
 export type FormPostStatus = "idle" | "submitting" | "success" | "invalid" | "error";

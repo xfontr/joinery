@@ -1,6 +1,6 @@
 import type { Entry } from "@joinery/content";
-import type { Article } from "../../shared/types/Article";
-import type { Journal } from "../../shared/types/Journal";
+import type { Article } from "#layers/articles/shared/types/Article";
+import type { Journal } from "#layers/articles/shared/types/Journal";
 import type { Origins } from "./articleBody";
 import { toArticleSummary } from "./articleSummary";
 import { toCitations } from "./citation";

@@ -2,7 +2,7 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { diaryHeader } from "../../shared/workflows.ts";
+import { diaryHeader } from "#layers/workflows/shared/workflows.ts";
 import { applyEdit, loadWorkflows } from "./workflows.ts";
 
 const TEMPLATE = `id: site

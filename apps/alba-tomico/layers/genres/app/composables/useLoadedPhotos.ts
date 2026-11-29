@@ -1,5 +1,5 @@
 import type { MaybeRefOrGetter, Ref } from "vue";
-import type { Photo } from "../../shared/types/Photo";
+import type { Photo } from "#layers/genres/shared/types/Photo";
 
 /**
  * The `src` of each photo whose rendition at `sizes` has decoded, so an effect shows only those.

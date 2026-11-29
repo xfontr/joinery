@@ -1,4 +1,4 @@
-import type { Challenge } from "../types/Challenge";
+import type { Challenge } from "#layers/forms/app/types/Challenge";
 import type { FormError, FormErrorWithId, FormInputEvents } from "@nuxt/ui";
 import { useErrorSummary } from "./useErrorSummary";
 

@@ -1,5 +1,5 @@
 import type { RadioGroupItem } from "@nuxt/ui";
-import type { InterestRate } from "../types/InterestRate";
+import type { InterestRate } from "#layers/interest/app/types/InterestRate";
 
 /** The radio items for the given rates, each preset labelled with its percentage. */
 export const useInterestRateOptions = (rates: readonly InterestRate[]) => {

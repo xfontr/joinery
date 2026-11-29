@@ -50,8 +50,8 @@ The rules match [huella-legal's](../huella-legal/README.md#structure): the kit (
 `app/types/`, `app/utils/`) uses only itself, cores use themselves and the kit, features also use
 cores but never another feature. `eslint.layerBoundaries` in [`eslint.config.ts`](./eslint.config.ts) enforces it.
 
-- Cross-layer imports read `#layers/<name>/…`, resolved by Nuxt and, outside it, by the `imports`
-  field in [`package.json`](./package.json).
+- `#layers/<name>/…` resolves through Nuxt and, outside it, through the `imports` field in
+  [`package.json`](./package.json).
 - No root `shared/`: a relative import into it broke the prerendered build
   ([0014](../../docs/decisions/0014-developer-portal-deployment.md)).
 - Each layer declares its rail links under `nav` in its `app/app.config.ts`; [`apps.ts`](./app/utils/apps.ts)

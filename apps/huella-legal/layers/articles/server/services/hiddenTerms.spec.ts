@@ -1,6 +1,6 @@
 import { fakeEntry, fakeTerm } from "@joinery/content/testing";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { toArticleSummary } from "../mappers/articleSummary";
+import { toArticleSummary } from "#layers/articles/server/mappers/articleSummary";
 
 const nitro = vi.hoisted(() => ({ hiddenTerms: [] as string[] }));
 

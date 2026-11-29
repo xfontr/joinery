@@ -1,10 +1,10 @@
 import { MAX_PER_PAGE } from "@joinery/content";
 import type { H3Event } from "h3";
-import type { ArticleSummary } from "../../shared/types/ArticleSummary";
-import { readSaved, save } from "../adapters/netlify";
-import { toArticleSummary } from "../mappers/articleSummary";
+import type { ArticleSummary } from "#layers/articles/shared/types/ArticleSummary";
+import { readSaved, save } from "#layers/articles/server/adapters/netlify";
+import { toArticleSummary } from "#layers/articles/server/mappers/articleSummary";
 import { isListed } from "./hiddenTerms";
-import { readAllPages } from "../utils/readAllPages";
+import { readAllPages } from "#layers/articles/server/utils/readAllPages";
 
 const { cache } = useRuntimeConfig().articles;
 

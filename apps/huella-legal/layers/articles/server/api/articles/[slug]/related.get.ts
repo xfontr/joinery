@@ -1,7 +1,7 @@
-import type { ArticleSummary } from "../../../../shared/types/ArticleSummary";
-import { toArticleSummary } from "../../../mappers/articleSummary";
-import { withCommentCounts } from "../../../services/commentCounts";
-import { isListed } from "../../../services/hiddenTerms";
+import type { ArticleSummary } from "#layers/articles/shared/types/ArticleSummary";
+import { toArticleSummary } from "#layers/articles/server/mappers/articleSummary";
+import { withCommentCounts } from "#layers/articles/server/services/commentCounts";
+import { isListed } from "#layers/articles/server/services/hiddenTerms";
 
 const RELATED = 3;
 

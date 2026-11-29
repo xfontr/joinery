@@ -1,6 +1,6 @@
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { describe, expect, it } from "vitest";
-import type { Photo } from "../../shared/types/Photo";
+import type { Photo } from "#layers/genres/shared/types/Photo";
 import GenresPhoto from "./GenresPhoto.vue";
 
 const PHOTO = {

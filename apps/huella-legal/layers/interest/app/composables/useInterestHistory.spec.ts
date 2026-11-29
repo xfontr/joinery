@@ -1,7 +1,7 @@
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { afterEach, describe, expect, it } from "vitest";
 import { defineComponent, h, nextTick } from "vue";
-import type { InterestEntry } from "../types/InterestEntry";
+import type { InterestEntry } from "#layers/interest/app/types/InterestEntry";
 import { useInterestHistory } from "./useInterestHistory";
 
 const STORAGE_KEY = "huella-legal:interest-history";

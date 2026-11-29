@@ -1,4 +1,4 @@
-import type { TrackerKey } from "../trackers";
+import type { TrackerKey } from "#layers/tracking/app/trackers";
 
 export default defineNuxtPlugin(({ $i18n }) => {
     const { trackers } = useRuntimeConfig().public;
@@ -11,8 +11,8 @@ export default defineNuxtPlugin(({ $i18n }) => {
     onNuxtReady(async () => {
         const [CookieConsent, { TRACKERS }] = await Promise.all([
             import("vanilla-cookieconsent"),
-            import("../trackers"),
-            import("../assets/consent.css"),
+            import("#layers/tracking/app/trackers"),
+            import("#layers/tracking/app/assets/consent.css"),
         ]);
         const categories = [...new Set(active.map((key) => TRACKERS[key].category))];
 

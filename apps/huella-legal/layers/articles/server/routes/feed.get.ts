@@ -1,7 +1,7 @@
 import { Feed } from "feed";
-import { JOURNAL } from "../../shared/constants";
-import { toPermalink } from "../mappers/page";
-import { getArticleIndex } from "../services/articleIndex";
+import { JOURNAL } from "#layers/articles/shared/constants";
+import { toPermalink } from "#layers/articles/server/mappers/page";
+import { getArticleIndex } from "#layers/articles/server/services/articleIndex";
 
 const FEED_LENGTH = 20;
 

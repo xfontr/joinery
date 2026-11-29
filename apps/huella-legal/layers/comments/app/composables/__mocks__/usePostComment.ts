@@ -1,9 +1,12 @@
 import type { FormPostStatus } from "#layers/forms/app/composables/useFormPost";
 import { fn } from "storybook/test";
 import { readonly, ref } from "vue";
-import type { PostCommentFailure, usePostComment as useRealPostComment } from "../usePostComment";
+import type {
+    PostCommentFailure,
+    usePostComment as useRealPostComment,
+} from "#layers/comments/app/composables/usePostComment";
 
-export type { PostCommentFailure } from "../usePostComment";
+export type { PostCommentFailure } from "#layers/comments/app/composables/usePostComment";
 
 /** A controller held in `status`, so a story shows one state and never sends a request. */
 export const postCommentIn = (

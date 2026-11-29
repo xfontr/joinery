@@ -1,11 +1,14 @@
 import { MAX_SEARCH_LENGTH } from "@joinery/content";
 import type { H3Event } from "h3";
 import * as v from "valibot";
-import type { ArticleSearch } from "../../shared/types/ArticleSearch";
-import { toArticleSearch, toSuggestedSubjects } from "../mappers/articleSearch";
-import { getArticleIndex } from "../services/articleIndex";
-import { withCommentCounts } from "../services/commentCounts";
-import { isListed } from "../services/hiddenTerms";
+import type { ArticleSearch } from "#layers/articles/shared/types/ArticleSearch";
+import {
+    toArticleSearch,
+    toSuggestedSubjects,
+} from "#layers/articles/server/mappers/articleSearch";
+import { getArticleIndex } from "#layers/articles/server/services/articleIndex";
+import { withCommentCounts } from "#layers/articles/server/services/commentCounts";
+import { isListed } from "#layers/articles/server/services/hiddenTerms";
 
 const PER_PAGE = 20;
 

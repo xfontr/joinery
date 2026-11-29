@@ -2,8 +2,8 @@ import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import { expect, mocked } from "storybook/test";
 
 import type { FormPostStatus } from "#layers/forms/app/composables/useFormPost";
-import { newsletterIn } from "../composables/__mocks__/useNewsletter";
-import { useNewsletter } from "../composables/useNewsletter";
+import { newsletterIn } from "#layers/newsletter/app/composables/__mocks__/useNewsletter";
+import { useNewsletter } from "#layers/newsletter/app/composables/useNewsletter";
 import NewsletterForm from "./NewsletterForm.vue";
 
 const meta: Meta<typeof NewsletterForm> = {

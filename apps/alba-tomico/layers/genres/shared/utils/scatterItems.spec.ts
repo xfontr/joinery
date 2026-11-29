@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { Photo } from "../types/Photo";
-import type { Genre } from "../types/Genre";
+import type { Photo } from "#layers/genres/shared/types/Photo";
+import type { Genre } from "#layers/genres/shared/types/Genre";
 import { scatterItems } from "./scatterItems";
 
 const photo = (src: string, featured = false) =>

@@ -1,6 +1,6 @@
 import { fakeEntry } from "@joinery/content/testing";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { toArticleSummary } from "../mappers/articleSummary";
+import { toArticleSummary } from "#layers/articles/server/mappers/articleSummary";
 
 const nitro = vi.hoisted(() => ({
     posts: vi.fn(),
@@ -15,7 +15,7 @@ vi.stubGlobal("defineCachedFunction", (fn: unknown, options: typeof nitro.cache)
 });
 vi.stubGlobal("useRuntimeConfig", () => ({ articles: { cache: nitro.window } }));
 
-vi.mock("../adapters/wordpress", () => ({ listCommentedPosts: nitro.posts }));
+vi.mock("#layers/articles/server/adapters/wordpress", () => ({ listCommentedPosts: nitro.posts }));
 
 const { withCommentCounts } = await import("./commentCounts");
 

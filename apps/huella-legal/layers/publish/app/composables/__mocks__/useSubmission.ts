@@ -1,7 +1,7 @@
 import type { FormPostStatus } from "#layers/forms/app/composables/useFormPost";
 import { fn } from "storybook/test";
 import { readonly, ref } from "vue";
-import type { useSubmission as useRealSubmission } from "../useSubmission";
+import type { useSubmission as useRealSubmission } from "#layers/publish/app/composables/useSubmission";
 
 /** A controller held in `status`, so a story shows one state and never sends a request. */
 export const submissionIn = (status: FormPostStatus): ReturnType<typeof useRealSubmission> => ({
