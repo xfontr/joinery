@@ -6,7 +6,11 @@ export type EntryResource = (typeof ENTRY_RESOURCES)[number];
 
 export type TermResource = (typeof TERM_RESOURCES)[number];
 
-export type Resource = EntryResource | TermResource;
+export const GALLERY_RESOURCES = ["galleries"] as const;
+
+export type GalleryResource = (typeof GALLERY_RESOURCES)[number];
+
+export type Resource = EntryResource | TermResource | GalleryResource;
 
 export const MAX_PAGE = 1000;
 
@@ -66,6 +70,30 @@ export interface Entry {
     authors: Author[];
     seo?: SEO;
     fields?: Record<string, unknown>;
+}
+
+/** A gallery's image; `alt` is keyed by locale and empty when the vendor holds none. */
+export interface Photo {
+    id: string;
+    url: string;
+    alt: Record<string, string>;
+    width: number;
+    height: number;
+    featured: boolean;
+}
+
+export interface Album {
+    id: string;
+    slug: string;
+    title: string;
+    photos: Photo[];
+}
+
+/** Photos and albums each come in the vendor's display order. */
+export interface Gallery {
+    slug: string;
+    photos: Photo[];
+    albums: Album[];
 }
 
 export interface Page<T> {

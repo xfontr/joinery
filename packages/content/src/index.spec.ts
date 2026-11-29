@@ -9,6 +9,7 @@ describe("package entrypoint", () => {
             "ContentUnavailableError",
             "DEFAULT_PER_PAGE",
             "ENTRY_RESOURCES",
+            "GALLERY_RESOURCES",
             "MAX_PAGE",
             "MAX_PER_PAGE",
             "MAX_SEARCH_LENGTH",

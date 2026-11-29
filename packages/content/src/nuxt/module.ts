@@ -11,9 +11,9 @@ export default defineNuxtModule<ContentConfig>({
     setup: (resolvedOptions, nuxt) => {
         const resolver = createResolver(import.meta.url);
 
-        if (!isVendorName(resolvedOptions.vendor?.name)) {
-            throw new UndefinedVendorError(resolvedOptions.vendor?.name, VENDOR_NAMES);
-        }
+        const name: string | undefined = resolvedOptions.vendor?.name;
+
+        if (!isVendorName(name)) throw new UndefinedVendorError(name, VENDOR_NAMES);
 
         nuxt.options.runtimeConfig.content = resolvedOptions;
 

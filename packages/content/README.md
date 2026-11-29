@@ -1,12 +1,12 @@
 # 📦 @joinery/content
 
-CMS client with an optional cached Nuxt module.
+CMS client for entries, taxonomies and image galleries, with an optional cached Nuxt module.
 
 | Import | Contains | Depends on |
 | --- | --- | --- |
 | `@joinery/content` | Domain, ports, adapters, vendor registry, cache key | `ofetch`, `ohash`, `entities` |
 | `@joinery/content/nuxt` | The Nuxt module — see [`src/nuxt/README.md`](./src/nuxt/README.md) | `@nuxt/kit`, `h3`, `nitropack` |
-| `@joinery/content/testing` | Seeded fakes and MSW WordPress handlers — see [🧪 Fake vendors](#fake-vendors) | `msw`, `@faker-js/faker` |
+| `@joinery/content/testing` | Seeded fakes and MSW handlers per vendor — see [🧪 Fake vendors](#fake-vendors) | `msw`, `@faker-js/faker` |
 
 The second and third entries' dependencies are optional peers, so a plain consumer of the core
 installs none of them.
@@ -14,7 +14,7 @@ installs none of them.
 ## Structure
 
 ```
-src/core/domain/      Entry, Term, Page, errors, vendor config — imports nothing
+src/core/domain/      Entry, Term, Gallery, Page, errors, vendor config — imports nothing
 src/core/ports/       HttpClient and ContentProvider
 src/core/adapters/    OfetchHttpClient, and one folder per vendor under providers/
 src/core/registry.ts  vendor name → provider, and the config type
@@ -32,17 +32,24 @@ interface Entry  { id, slug, title, excerpt?, body, wordCount?, publishedAt?, up
 interface Term   { id, resource, slug, name, description?, seo? }
 interface Author { id, slug, name, bio?, avatar? }
 interface Page<T> { items, page, perPage, total, totalPages }
+interface Gallery { slug, photos, albums }
+interface Album  { id, slug, title, photos }
+interface Photo  { id, url, alt, width, height, featured }
 ```
 
 | Family | Resources | Read with |
 | --- | --- | --- |
 | Entries | `posts`, `pages` | `listEntries`, `getEntry` |
 | Terms | `categories`, `tags` | `listTerms`, `getTerm` |
+| Galleries | `galleries` | `getGallery` |
 
 - `body` and `excerpt` are HTML (`{ format: "html", value }`). **Every other string is plain text**,
   already decoded.
 - `seo` comes from Yoast, `avatar` from Simple Local Avatars, `fields` from ACF — each unset when the
   plugin isn't installed. `fields` is unvalidated.
+- `Photo.alt` is keyed by locale and empty when the vendor holds none; the app supplies the default.
+- `photos` and `albums` arrive in display order, and every photo carries its stored `width` and
+  `height`.
 - Ids are always strings.
 - `MAX_PAGE`, `MAX_PER_PAGE` and `MAX_SEARCH_LENGTH` bound any query forwarded from a request, so the
   cache key space stays finite.
@@ -55,8 +62,13 @@ only, and is required when the provider declares it, forbidden when it doesn't:
 
 ```ts
 { name: "wordpress", baseURL }                       // options not allowed
-{ name: "contentful", baseURL, options: { token } }  // a vendor with credentials
+{ name: "imagekit", baseURL: "https://api.imagekit.io/v1", options: { privateKey } }
 ```
+
+| Vendor | Serves | Notes |
+| --- | --- | --- |
+| `wordpress` | Entries, terms | Yoast, Simple Local Avatars and ACF read when installed |
+| `imagekit` | Galleries | Below |
 
 Adding a vendor (the `content-new-vendor` skill walks it):
 
@@ -66,7 +78,8 @@ Adding a vendor (the `content-new-vendor` skill walks it):
    [`wordpress/`](./src/core/adapters/providers/wordpress) is the example.
 2. If it takes `options`, override `configProblems()` — see [validation](#validation).
 3. Add one line to `providers`.
-4. Override `getEntry` / `getTerm` only if the vendor has a single-document endpoint.
+4. Override `getEntry` / `getTerm` only if the vendor has a single-document endpoint, and
+   `getGallery` only if it holds galleries.
 
 The import is lazy, so a deployment ships only the vendor it configured.
 
@@ -83,6 +96,7 @@ abstract class ContentProvider<T extends object = object> {
     protected configProblems(): string[]
     getEntry(resource, slug): Promise<Entry>   // a one-item list unless overridden
     getTerm(resource, slug): Promise<Term>
+    getGallery(slug): Promise<Gallery>         // a 404 unless overridden
 }
 ```
 
@@ -91,6 +105,24 @@ abstract class ContentProvider<T extends object = object> {
   paginate there.
 - Every failed request becomes an `UpstreamError`, including a `200` that isn't JSON (a bot filter's
   HTML challenge page).
+
+## ImageKit
+
+A top-level folder is a gallery: its files are the photos and its subfolders the albums. The model
+and its real counts are in [`0046`](../../docs/decisions/0046-alba-tomico-discovery.md#imagekit-content-model).
+
+| ImageKit | Domain |
+| --- | --- |
+| The integer before a name's first hyphen | The order. Unnumbered names come first, ties keep ImageKit's order, `00` is 0 |
+| Folder name without that number, hyphens as spaces | `Album.title`; the slug lower-cases it, spaces as hyphens |
+| Tag `front` | `featured` |
+| `customMetadata.<locale>` | `alt[<locale>]` |
+| The file's `width` and `height` | The same, so nothing probes them in the browser |
+
+- The private key is the only credential and the only option. It can change the whole account, so
+  it stays on the server.
+- A gallery is `1 + albums` listing requests, plus one to the root to tell a missing folder from an
+  empty one.
 
 ## Validation
 
@@ -125,12 +157,15 @@ setupServer(...wordpressHandlers(baseURL, { posts: [entry] })).listen();
 | Export | Gives |
 | --- | --- |
 | `wordpressHandlers(baseURL, content)` | MSW handlers for `/wp-json/wp/v2/:resource`: slug, term, search and paging filters, WordPress's headers and error codes |
+| `imagekitHandlers(baseURL, galleries)` | MSW handlers for ImageKit's `/files`: folders, paging, the 401 without a key and the empty list for a missing folder |
 | `fakeEntry`, `fakeTerm`, `fakeAuthor`, `fakeAsset` | Domain values; pass only the fields a spec asserts on |
+| `fakeGallery`, `fakeAlbum`, `fakePhoto` | The same for galleries. An album's slug follows its title, as the provider derives it |
 | `faker` | The seeded Spanish `faker` instance, for any other value |
 
 The faker is seeded, so values are stable — but adding a call shifts every value after it. Use the
-exported `faker`, not your own import. [`wordpress.spec.ts`](./src/testing/wordpress.spec.ts) runs
-the real provider against the handlers so the fake can't drift.
+exported `faker`, not your own import. [`wordpress.spec.ts`](./src/testing/wordpress.spec.ts) and
+[`imagekit.spec.ts`](./src/testing/imagekit.spec.ts) run the real provider against the handlers so
+the fake can't drift.
 
 ## Errors
 

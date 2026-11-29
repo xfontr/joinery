@@ -1,7 +1,7 @@
 {
   "name": "@joinery/content",
   "version": "0.0.14",
-  "description": "CMS entries and taxonomies + a Nuxt module",
+  "description": "CMS entries, taxonomies and galleries + a Nuxt module",
   "private": true,
   "author": "Xifré Font",
   "license": "ISC",

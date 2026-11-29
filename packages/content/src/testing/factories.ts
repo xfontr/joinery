@@ -1,6 +1,7 @@
 import { fakerES } from "@faker-js/faker";
+import { toAlbumSlug } from "#core/adapters/providers/imagekit/ImageKitHelpers";
 import { countWords } from "#core/adapters/providers/wordpress/WordpressText";
-import type { Asset, Author, Entry, Term } from "#core/domain/content";
+import type { Album, Asset, Author, Entry, Gallery, Photo, Term } from "#core/domain/content";
 
 export const faker = fakerES;
 
@@ -63,3 +64,32 @@ export const fakeEntry = (overrides: Partial<Entry> = {}): Entry => {
     // Counted from whichever body won, so an overridden body never carries the default's count
     return { wordCount: countWords(entry.body.value), ...entry };
 };
+
+export const fakePhoto = (overrides: Partial<Photo> = {}): Photo => ({
+    id: id(),
+    url: PIXEL,
+    alt: { en: faker.lorem.sentence() },
+    width: 1200,
+    height: 1600,
+    featured: false,
+    ...overrides,
+});
+
+export const fakeAlbum = (overrides: Partial<Album> = {}): Album => {
+    const album = {
+        id: id(),
+        title: faker.lorem.words({ min: 1, max: 2 }).toUpperCase(),
+        photos: [fakePhoto({ featured: true }), fakePhoto(), fakePhoto()],
+        ...overrides,
+    };
+
+    // ImageKit has no slug, so the provider derives one from whichever title won
+    return { slug: toAlbumSlug(album.title), ...album };
+};
+
+export const fakeGallery = (overrides: Partial<Gallery> = {}): Gallery => ({
+    slug: faker.lorem.word(),
+    photos: [fakePhoto(), fakePhoto()],
+    albums: [],
+    ...overrides,
+});

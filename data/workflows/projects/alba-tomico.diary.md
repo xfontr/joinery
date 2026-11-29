@@ -13,4 +13,5 @@ What in the workflow worked and what went wrong. The format and when to write ar
 - 2026-11-29 · map · #545 · the owner dropped hosting-rendering: the host is picked when ci-deploy is built, with no spike or report for it
 - 2026-11-29 · estimate · #545 · 10 SP, took about 1.5 h over two agents: the capture script and the read-only ImageKit listing took most of it
 - 2026-11-29 · estimate · #548 · 3 SP, took about 30 min: measuring the live gallery showed the port on the wrong layout and breakpoint
+- 2026-11-29 · estimate · #556 · 8 SP, took about 1.5 h: the report's counts made the live check match in one pass; its ordering rule read two ways on film scans and `16_08_2023` names, so the old split-on-hyphen parse decided it
 - 2026-11-29 · estimate · #557 · 8 SP, took about 1 h: copying the Huella workflow was quick; the build hook took most of it, because a stopped Netlify project ignores hooks, so builds stay active and an ignore command cancels the Git ones

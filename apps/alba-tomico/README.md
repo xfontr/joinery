@@ -23,20 +23,22 @@ The tokens and their contrast table are in [`DESIGN.md`](./DESIGN.md); every tok
 
 Same mechanism as [huella-legal](../huella-legal/README.md#environment): a variable a feature
 needs goes under `requiredEnv` in [`nuxt.config.ts`](./nuxt.config.ts), checked by
-[`modules/requiredEnv.ts`](./modules/requiredEnv.ts). None is listed yet; ImageKit's keys are
-the first.
+[`modules/requiredEnv.ts`](./modules/requiredEnv.ts). None is listed yet; ImageKit's key joins it
+when the views read it.
 
 | Variable | What it is |
 | --- | --- |
+| `NUXT_CONTENT_VENDOR_OPTIONS_PRIVATE_KEY` | ImageKit's private key. Server-only, read by [`@joinery/content`](../../packages/content/README.md#imagekit); nothing reads it until the views leave the mock |
 | `NUXT_SITE_ENV` | `production` on the production deploy and `preview` on every other deploy, unset in dev, CI and e2e builds. Only `production` fails on an unset required variable |
 
 A new variable goes in [`.env.example`](./.env.example) and a row here.
 
 ## Content
 
-Until the ImageKit vendor lands, every view comes from
-[`server/utils/mockViews.ts`](./server/utils/mockViews.ts) through `/api/views/<view>`, with grey
-SVG placeholders from `/mock-photos/<seed>.svg` at the sizes the mock declares.
+Every view still comes from [`server/utils/mockViews.ts`](./server/utils/mockViews.ts) through
+`/api/views/<view>`, with grey SVG placeholders from `/mock-photos/<seed>.svg` at the sizes the
+mock declares. ImageKit is already the configured vendor, and
+`useContent(event).getGallery(view)` is what replaces the mock.
 
 ## Deployment
 

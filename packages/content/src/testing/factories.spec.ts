@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { fakeAsset, fakeAuthor, fakeEntry, fakeTerm } from "./factories";
+import { fakeAlbum, fakeAsset, fakeAuthor, fakeEntry, fakePhoto, fakeTerm } from "./factories";
 
 const freshFactories = async () => {
     vi.resetModules();
@@ -33,5 +33,13 @@ describe("the domain factories", () => {
 
     it("never point an asset at a real host", () => {
         expect(fakeAsset().url).toMatch(/^data:image\//);
+    });
+
+    it("slug an album from whichever title won, as the ImageKit provider derives it", () => {
+        expect(fakeAlbum({ title: "JAVIER GUIJARRO" }).slug).toBe("javier-guijarro");
+    });
+
+    it("never point a photo at a real host", () => {
+        expect(fakePhoto().url).toMatch(/^data:image\//);
     });
 });

@@ -26,6 +26,7 @@ fi
 
 git diff --quiet "$from" "$to" -- \
     apps/alba-tomico \
+    packages/content \
     package.json \
     pnpm-lock.yaml \
     pnpm-workspace.yaml \
@@ -35,6 +36,7 @@ git diff --quiet "$from" "$to" -- \
     ":(exclude,glob)**/*.spec.ts" \
     ":(exclude,glob)**/*.test.ts" \
     ":(exclude,glob)**/*.stories.ts" \
+    ":(exclude,glob)**/src/testing/**" \
     ":(exclude,glob)**/vitest.config.ts" \
     ":(exclude,glob)**/vitest.setup.ts" \
     ":(exclude,glob)**/eslint.config.ts" \

@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-11-29T19:26:42.226Z",
+    "syncedAt": "2026-11-29T20:22:03.736Z",
     "milestone": "Alba Tomico",
     "issues": [
         {
@@ -177,17 +177,17 @@
             "number": 556,
             "title": "ImageKit vendor",
             "url": "https://github.com/xfontr/joinery/issues/556",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "imagekit-vendor"
             ],
             "createdAt": "2026-11-29T19:07:00Z",
-            "closedAt": null,
+            "closedAt": "2026-11-29T19:25:38.495Z",
             "activity": [],
             "blockedBy": [],
-            "branch": false,
-            "pr": true,
+            "branch": true,
+            "pr": false,
             "owner": false,
             "complexity": 8
         },
@@ -201,10 +201,18 @@
                 "ci-deploy"
             ],
             "createdAt": "2026-11-29T19:07:19Z",
-            "closedAt": "2026-11-29T19:26:42.226Z",
-            "activity": [],
+            "closedAt": "2026-11-29T20:22:03.736Z",
+            "activity": [
+                "2026-11-29",
+                "2026-11-29",
+                "2026-11-29",
+                "2026-11-29",
+                "2026-11-29",
+                "2026-11-29",
+                "2026-11-29"
+            ],
             "blockedBy": [],
-            "branch": true,
+            "branch": false,
             "pr": false,
             "owner": false,
             "complexity": 8

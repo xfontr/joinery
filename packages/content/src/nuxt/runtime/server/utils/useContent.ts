@@ -8,6 +8,8 @@ import type {
     Entry,
     EntryQuery,
     EntryResource,
+    Gallery,
+    GalleryResource,
     Page,
     Query,
     Resource,
@@ -110,6 +112,14 @@ const readTerm = cachedRead(
     (slug) => ({ slug }),
 );
 
+const readGallery = cachedRead(
+    "content-gallery",
+    "item",
+    (provider, _resource: GalleryResource, slug: string): Promise<Gallery> =>
+        provider.getGallery(slug),
+    (slug) => ({ slug }),
+);
+
 // Each read awaits, so a malformed argument rejects like a failed read instead of throwing
 export const useContent = (event: H3Event) => ({
     listEntries: async (resource: EntryResource, query?: EntryQuery): Promise<Page<Entry>> =>
@@ -123,4 +133,7 @@ export const useContent = (event: H3Event) => ({
 
     getTerm: async (resource: TermResource, slug: string): Promise<Term> =>
         await readTerm(event, resource, toSlug(slug)),
+
+    getGallery: async (slug: string): Promise<Gallery> =>
+        await readGallery(event, "galleries", toSlug(slug)),
 });
