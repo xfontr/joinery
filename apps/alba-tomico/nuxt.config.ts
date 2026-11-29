@@ -4,7 +4,7 @@ await import("vue-router/unplugin");
 export default defineNuxtConfig({
     compatibilityDate: "2025-01-15",
 
-    modules: ["@nuxtjs/i18n", "@nuxt/ui", "@nuxt/fonts"],
+    modules: ["@nuxtjs/i18n", "@nuxt/ui", "@nuxt/fonts", "@joinery/content/nuxt"],
 
     devtools: false,
 
@@ -27,6 +27,14 @@ export default defineNuxtConfig({
         defaultLocale: "en",
         strategy: "no_prefix",
         detectBrowserLanguage: false,
+    },
+
+    content: {
+        vendor: {
+            name: "imagekit",
+            baseURL: "https://api.imagekit.io/v1",
+            options: { privateKey: "" },
+        },
     },
 
     runtimeConfig: {

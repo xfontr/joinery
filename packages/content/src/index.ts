@@ -1,12 +1,16 @@
 export type { HttpClient, HttpResponse, RequestOptions } from "./core/ports/HttpClient";
 export { default as ContentProvider } from "./core/ports/ContentProvider";
 export type {
+    Album,
     Asset,
     Author,
     Entry,
     EntryQuery,
     EntryResource,
+    Gallery,
+    GalleryResource,
     Page,
+    Photo,
     Query,
     Resource,
     RichText,
@@ -17,6 +21,7 @@ export type {
 export {
     DEFAULT_PER_PAGE,
     ENTRY_RESOURCES,
+    GALLERY_RESOURCES,
     isEntryResource,
     isTermResource,
     MAX_PAGE,

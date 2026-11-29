@@ -174,4 +174,9 @@ describe("ContentProvider", () => {
             await expect(build().getTerm("categories", "nope")).rejects.toThrow(NotFoundError);
         });
     });
+
+    it("404s a gallery for a vendor that holds none, rather than inventing an empty one", async () => {
+        await expect(build().getGallery("work")).rejects.toThrow(NotFoundError);
+        expect(get).not.toHaveBeenCalled();
+    });
 });

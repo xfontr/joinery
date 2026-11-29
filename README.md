@@ -24,7 +24,7 @@ practices, the shared packages they build on, and the tooling that keeps them co
 ```
 packages/
     configs/          @joinery/configs — shared ESLint, Vitest, Playwright and tsconfig presets
-    content/          @joinery/content — CMS entries and taxonomies + a Nuxt module
+    content/          @joinery/content — CMS entries, taxonomies and galleries + a Nuxt module
     i18n/             @joinery/i18n — translations core + a Nuxt module
     observability/    @joinery/observability — Grafana Faro in the browser, OpenTelemetry on the server
 apps/

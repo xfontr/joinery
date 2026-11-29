@@ -54,7 +54,7 @@ describe("createProvider", () => {
 
 describe("the registered vendors", () => {
     it("are the ones the config type offers", () => {
-        expect(VENDOR_NAMES).toEqual(["wordpress"]);
+        expect(VENDOR_NAMES).toEqual(["imagekit", "wordpress"]);
     });
 
     it.each(VENDOR_NAMES)("recognise %s as a vendor name", (name) => {
