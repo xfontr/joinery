@@ -2,6 +2,7 @@ import Matter from "matter-js";
 import { uniformFloat64 } from "pure-rand/distribution/uniformFloat64";
 import { xoroshiro128plus } from "pure-rand/generator/xoroshiro128plus";
 import type { Photo } from "#shared/types/Photo";
+import type { ScatterStyles } from "#shared/types/Scatter";
 
 const SCALE_RANGE: [number, number] = [3, 4];
 const MARGIN = 60;
@@ -18,17 +19,18 @@ export interface ScatterBand {
     photosPerChunk: number;
 }
 
-// One reference viewport per old breakpoint band, in the order of PhotoScatter's media queries
+// One viewport per old breakpoint band, in the order of PhotoScatter's media queries; the first,
+// third and last are the baseline's 390, 768 and 1280 px captures, where a box matches live in px.
 export const SCATTER_BANDS: ScatterBand[] = [
     { width: 390, height: 844, baseSize: 80, photosPerScreen: 2.9, photosPerChunk: 0.5 },
     { width: 624, height: 936, baseSize: 100, photosPerScreen: 2, photosPerChunk: 1 },
-    { width: 896, height: 1120, baseSize: 120, photosPerScreen: 2, photosPerChunk: 1 },
+    { width: 768, height: 1024, baseSize: 120, photosPerScreen: 2, photosPerChunk: 1 },
     { width: 1152, height: 864, baseSize: 135, photosPerScreen: 2, photosPerChunk: 1 },
-    { width: 1440, height: 900, baseSize: 150, photosPerScreen: 2, photosPerChunk: 1 },
+    { width: 1280, height: 800, baseSize: 150, photosPerScreen: 2, photosPerChunk: 1 },
 ];
 
-/** Percentages of the scatter's box, so a band's layout scales with the viewport inside it. */
-export interface ScatterBox {
+/** In `vw` of the band's viewport, the unit the old site's px were relative to. */
+interface ScatterBox {
     left: number;
     top: number;
     width: number;
@@ -36,13 +38,11 @@ export interface ScatterBox {
 }
 
 export interface Scatter {
-    aspectRatio: number;
+    height: number;
     boxes: ScatterBox[];
 }
 
 type Size = Pick<Photo, "width" | "height">;
-
-const percent = (part: number, whole: number): number => Number(((part / whole) * 100).toFixed(3));
 
 const walls = (width: number, height: number): Matter.Body[] => {
     const half = BORDER_THICKNESS / 2;
@@ -86,26 +86,28 @@ export const scatterLayout = (photos: Size[], band: ScatterBand, seed: number): 
 
     for (let step = 0; step < SIM_STEPS; step++) Matter.Engine.update(engine, STEP_MS);
 
-    return {
-        aspectRatio: band.width / screenH,
-        boxes: bodies.map(({ bounds, position }) => {
-            const width = (bounds.max.x - bounds.min.x) * SHRINK;
-            const height = (bounds.max.y - bounds.min.y) * SHRINK;
+    const px = bodies.map(({ bounds, position }) => {
+        const width = (bounds.max.x - bounds.min.x) * SHRINK;
+        const height = (bounds.max.y - bounds.min.y) * SHRINK;
 
-            return {
-                left: percent(position.x - width / 2, band.width),
-                top: percent(position.y - height / 2, screenH),
-                width: percent(width, band.width),
-                height: percent(height, screenH),
-            };
-        }),
+        return { left: position.x - width / 2, top: position.y - height / 2, width, height };
+    });
+
+    // Later photos spawn below the bottom wall, so the walls don't bound them
+    const offset = Math.min(0, ...px.map(({ top }) => top));
+    const bottom = Math.max(screenH, ...px.map(({ top, height }) => top - offset + height));
+    const vw = (value: number): number => Number(((value / band.width) * 100).toFixed(3));
+
+    return {
+        height: vw(bottom),
+        boxes: px.map(({ left, top, width, height }) => ({
+            left: vw(left),
+            top: vw(top - offset),
+            width: vw(width),
+            height: vw(height),
+        })),
     };
 };
-
-export interface ScatterStyles {
-    container: Record<string, string>;
-    boxes: Record<string, string>[];
-}
 
 /** Every band's layout as custom properties, which the scatter's media queries pick between. */
 export const scatterStyles = (photos: Size[], seed: number): ScatterStyles => {
@@ -113,7 +115,7 @@ export const scatterStyles = (photos: Size[], seed: number): ScatterStyles => {
 
     return {
         container: Object.fromEntries(
-            layouts.map(({ aspectRatio }, band) => [`--ratio-${band}`, String(aspectRatio)]),
+            layouts.map(({ height }, band) => [`--scatter-height-${band}`, `${height}vw`]),
         ),
         boxes: photos.map((_, order) =>
             Object.fromEntries(
@@ -121,10 +123,10 @@ export const scatterStyles = (photos: Size[], seed: number): ScatterStyles => {
                     const { left, top, width, height } = boxes[order]!;
 
                     return [
-                        [`--left-${band}`, `${left}%`],
-                        [`--top-${band}`, `${top}%`],
-                        [`--width-${band}`, `${width}%`],
-                        [`--height-${band}`, `${height}%`],
+                        [`--left-${band}`, `${left}vw`],
+                        [`--top-${band}`, `${top}vw`],
+                        [`--width-${band}`, `${width}vw`],
+                        [`--height-${band}`, `${height}vw`],
                     ];
                 }),
             ),

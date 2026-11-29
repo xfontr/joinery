@@ -1,5 +1,5 @@
 <template>
-    <PhotoScatter v-if="scattered" :items>
+    <PhotoScatter v-if="view?.scatter" :items :styles="view.scatter">
         <h1 class="sr-only">{{ $t(`menu.${route.params.view}`) }}</h1>
     </PhotoScatter>
 
@@ -20,10 +20,10 @@
                 class="group relative block"
             >
                 <img
-                    :src="cover(slot)?.src"
-                    :alt="cover(slot)?.alt"
-                    :width="cover(slot)?.width"
-                    :height="cover(slot)?.height"
+                    :src="projectCover(slot)?.src"
+                    :alt="projectCover(slot)?.alt"
+                    :width="projectCover(slot)?.width"
+                    :height="projectCover(slot)?.height"
                     class="w-full object-cover"
                 />
                 <span
@@ -48,11 +48,7 @@
 </template>
 
 <script setup lang="ts">
-import type { Project } from "#shared/types/Project";
-import type { ScatterItem } from "~/components/PhotoScatter.vue";
-
 const VIEWS = ["work", "editorial", "travel", "still-life"];
-const SCATTERED_VIEWS = ["editorial", "still-life"];
 
 const route = useRoute("view");
 
@@ -63,27 +59,11 @@ const view = await useView(() => String(route.params.view));
 
 const zoomable = computed(() => view.value?.name === "travel");
 
+const items = computed(() => (view.value ? scatterItems(view.value) : []));
+
 const slots = computed(() =>
     view.value?.projects.length
         ? gridSlots(view.value.projects)
         : gridSlots(view.value?.photos ?? []),
 );
-
-const cover = (project: Project) => project.photos.find(({ featured }) => featured);
-
-const scattered = computed(() => SCATTERED_VIEWS.includes(view.value?.name ?? ""));
-
-const items = computed<ScatterItem[]>(() => {
-    if (!view.value) return [];
-
-    const { name, photos, projects } = view.value;
-
-    if (!projects.length) return photos.map((photo) => ({ photo }));
-
-    return projects.flatMap((project) => {
-        const photo = cover(project);
-
-        return photo ? [{ photo, to: `/${name}/${project.slug}`, title: project.title }] : [];
-    });
-});
 </script>

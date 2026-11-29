@@ -49,28 +49,15 @@
 </template>
 
 <script setup lang="ts">
-import type { Photo } from "#shared/types/Photo";
+import type { ScatterItem, ScatterStyles } from "#shared/types/Scatter";
 
-const { items } = defineProps<Props>();
-const SEED = 1;
+const { items, styles } = defineProps<Props>();
 const IN_VIEW_THRESHOLD = 0.2;
-
-export interface ScatterItem {
-    photo: Photo;
-    to?: string;
-    title?: string;
-}
 
 interface Props {
     items: ScatterItem[];
+    styles: ScatterStyles;
 }
-
-const styles = computed(() =>
-    scatterStyles(
-        items.map(({ photo }) => photo),
-        SEED,
-    ),
-);
 
 const seen = ref(new Set<number>());
 const scatter = useTemplateRef("scatter");
@@ -96,9 +83,9 @@ onBeforeUnmount(() => observer?.disconnect());
 </script>
 
 <style scoped>
-/* Same bands, in the same order, as SCATTER_BANDS in app/utils/scatterLayout.ts */
+/* Same bands, in the same order, as SCATTER_BANDS in server/utils/scatterLayout.ts */
 [data-scatter] {
-    aspect-ratio: var(--ratio-0);
+    height: var(--scatter-height-0);
 }
 
 [data-scatter-box] {
@@ -110,7 +97,7 @@ onBeforeUnmount(() => observer?.disconnect());
 
 @media (min-width: 480px) {
     [data-scatter] {
-        aspect-ratio: var(--ratio-1);
+        height: var(--scatter-height-1);
     }
 
     [data-scatter-box] {
@@ -123,7 +110,7 @@ onBeforeUnmount(() => observer?.disconnect());
 
 @media (min-width: 768px) {
     [data-scatter] {
-        aspect-ratio: var(--ratio-2);
+        height: var(--scatter-height-2);
     }
 
     [data-scatter-box] {
@@ -136,7 +123,7 @@ onBeforeUnmount(() => observer?.disconnect());
 
 @media (min-width: 1024px) {
     [data-scatter] {
-        aspect-ratio: var(--ratio-3);
+        height: var(--scatter-height-3);
     }
 
     [data-scatter-box] {
@@ -149,7 +136,7 @@ onBeforeUnmount(() => observer?.disconnect());
 
 @media (min-width: 1280px) {
     [data-scatter] {
-        aspect-ratio: var(--ratio-4);
+        height: var(--scatter-height-4);
     }
 
     [data-scatter-box] {
