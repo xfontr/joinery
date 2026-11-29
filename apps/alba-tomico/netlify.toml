@@ -1,0 +1,3 @@
+[build]
+# Cancels every Git-triggered build, since CI deploys those; Netlify never cancels a build-hook build.
+ignore = "exit 0"
