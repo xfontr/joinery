@@ -15,12 +15,10 @@
                 </a>
             </p>
         </article>
-        <img
+        <GenresPhoto
             v-if="photo"
-            :src="photo.src"
-            :alt="photo.alt"
-            :width="photo.width"
-            :height="photo.height"
+            :photo
+            :sizes="PHOTO_SIZES.fullBleed"
             class="absolute inset-0 -z-s h-screen w-screen object-cover"
         />
     </div>

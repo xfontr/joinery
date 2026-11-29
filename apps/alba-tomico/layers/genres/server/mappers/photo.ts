@@ -1,0 +1,13 @@
+import type { Photo as ContentPhoto } from "@joinery/content";
+import type { Photo } from "../../shared/types/Photo";
+
+const LOCALE = "en";
+
+/** An empty `alt` falls back to the default alt where the photo renders, since that is UI copy. */
+export const toPhoto = ({ url, alt, width, height, featured }: ContentPhoto): Photo => ({
+    src: url,
+    alt: alt[LOCALE] ?? "",
+    width,
+    height,
+    featured,
+});

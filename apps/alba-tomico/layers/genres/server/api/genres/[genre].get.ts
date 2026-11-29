@@ -1,15 +1,19 @@
+import type { Genre } from "../../../shared/types/Genre";
 import type { ScatteredGenreName } from "../../../shared/types/ScatteredGenreName";
-import { mockGenre } from "../../adapters/mock";
+import { toGenre } from "../../mappers/genre";
 
 const SEEDS = { editorial: 1, "still-life": 2 } as const satisfies Record<
     ScatteredGenreName,
     number
 >;
 
-export default defineEventHandler((event) => {
-    const genre = mockGenre(getRouterParam(event, "genre") ?? "");
+export default defineEventHandler(async (event): Promise<Genre> => {
+    const name = getRouterParam(event, "genre") ?? "";
 
-    if (!genre) throw createError({ status: 404 });
+    if (!isGenre(name)) throw createError({ status: 404 });
+
+    const genre = toGenre(name, await useContent(event).getGallery(name));
+
     if (!isScattered(genre.name)) return genre;
 
     const photos = scatterItems(genre).map(({ photo }) => photo);

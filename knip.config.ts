@@ -14,6 +14,10 @@ export default {
         ".": {
             entry: [".claude/workflows/*.js"],
         },
+        "apps/alba-tomico": {
+            // Preloaded with `--import` by the `nuxt:build` and `serve` targets, never imported
+            entry: ["mocks/server.ts"],
+        },
         "apps/huella-legal": {
             // Preloaded through NODE_OPTIONS, and handed to Storybook's auto-import by path
             entry: ["mocks/server.ts", ".storybook/appConfig.ts"],

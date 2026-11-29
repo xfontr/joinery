@@ -11,11 +11,9 @@
                 class="group absolute transition-all duration-300 ease-[ease]"
                 :class="seen.has(order) && '-translate-y-25'"
             >
-                <img
-                    :src="item.photo.src"
-                    :alt="item.photo.alt"
-                    :width="item.photo.width"
-                    :height="item.photo.height"
+                <GenresPhoto
+                    :photo="item.photo"
+                    :sizes="PHOTO_SIZES.scatter"
                     class="relative block size-full object-cover backface-hidden"
                 />
                 <span
@@ -34,11 +32,9 @@
                 :style="styles.boxes[order]"
                 class="pointer-events-none absolute"
             >
-                <img
-                    :src="item.photo.src"
-                    :alt="item.photo.alt"
-                    :width="item.photo.width"
-                    :height="item.photo.height"
+                <GenresPhoto
+                    :photo="item.photo"
+                    :sizes="PHOTO_SIZES.scatter"
                     :data-order="order"
                     class="absolute size-full object-cover transition-transform duration-350 ease-[cubic-bezier(0.075,0.82,0.165,1)] backface-hidden"
                     :class="seen.has(order) && '-translate-y-25'"

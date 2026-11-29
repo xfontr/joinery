@@ -7,13 +7,11 @@
         @wheel="scrollSideways"
     >
         <h1 class="sr-only">{{ project?.title }}</h1>
-        <img
+        <GenresPhoto
             v-for="photo in project?.photos"
             :key="photo.src"
-            :src="photo.src"
-            :alt="photo.alt"
-            :width="photo.width"
-            :height="photo.height"
+            :photo
+            :sizes="PHOTO_SIZES.fullBleed"
             class="wide:h-full wide:w-auto wide:shrink-0 wide:object-contain"
         />
     </section>

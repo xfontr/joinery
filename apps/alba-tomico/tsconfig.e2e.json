@@ -1,6 +1,12 @@
 {
-    // Playwright, the e2e preload and the lint config's spec run on plain Node, outside every
-    // tsconfig Nuxt generates
+    // Playwright, the e2e and dev preloads and the lint config's spec run on plain Node, outside
+    // every tsconfig Nuxt generates
     "extends": "@joinery/configs/tsconfig/node.json",
-    "include": ["e2e/**/*.ts", "playwright.config.ts", "eslint.config.ts", "eslint.config.spec.ts"]
+    "include": [
+        "e2e/**/*.ts",
+        "mocks/**/*.ts",
+        "playwright.config.ts",
+        "eslint.config.ts",
+        "eslint.config.spec.ts"
+    ]
 }

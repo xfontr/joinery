@@ -15,8 +15,13 @@ See [README.md](./README.md) for the commands, the env vars and the test harness
   component calls `t()`; `eslint.i18nKeys` rejects raw text and a missing key.
 - **Domain logic lives in a layer**, per the [README](./README.md#layers): `genres` is the core and
   the only code that reads content, `gallery` and `menu` are features, and `app/` is the shell and
-  the kit. A new read model is a route in `genres`, never a `server/` in a feature. The mock content
-  source sits in `genres/server/adapters/`, out of Nitro's auto-imports, until ImageKit replaces it.
+  the kit. A new read model is a route in `genres`, never a `server/` in a feature, and its vendor
+  shapes map into the layer's types in `genres/server/mappers/`.
+- **A photo renders through `GenresPhoto`, never a bare `<img>` or `NuxtImg`**, so it stays an
+  ImageKit rendition with its size set. Its `sizes` need a screen key on every entry: an unkeyed
+  one is cut for a 1 px screen.
+- **Fake content lives in [`e2e/fakes.ts`](./e2e/fakes.ts) and feeds both preloads.** The build
+  prerenders from it and the e2e server answers `/api/menu` from it, so the two must agree.
 - **A genre is a body of work with its own page** (work, editorial, travel, still life); **a
   backdrop** is the photos behind a page that isn't one (home, contact). The old site called both
   a "view", which names neither, so new code takes the specific word.

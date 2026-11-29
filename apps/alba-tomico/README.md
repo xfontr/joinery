@@ -8,7 +8,7 @@ ImageKit as its content source.
 | Layer | Kind | What it owns |
 | --- | --- | --- |
 | `design` | Core | Every token, on Nuxt UI and Tailwind v4 |
-| `genres` | Core | The content: `/api/genres/<genre>`, `/api/backdrops/<home\|contact>`, `/api/menu`, the server-side scatter layout and the types |
+| `genres` | Core | The content: `/api/genres/<genre>`, `/api/backdrops/<home\|contact>`, `/api/menu`, the server-side scatter layout, `GenresPhoto` and the types |
 | `gallery` | Feature | Every page but the 404, and the prerender list |
 | `menu` | Feature | The navigation bar, the landing menu and the full menu with its carousels |
 
@@ -27,7 +27,7 @@ The tokens and their contrast table are in [`DESIGN.md`](./DESIGN.md); every tok
 
 | Command | What it does |
 | --- | --- |
-| `pnpm dev` | Dev server. Reads no live site |
+| `pnpm dev` | Dev server, on the fake ImageKit in [`mocks/`](./mocks/server.ts). Reads no live site |
 | `pnpm build` | Production build into `.output/`, prerendering every page. Also typechecks |
 | `pnpm preview` | Preview the production build |
 | `pnpm test` | Vitest. `pnpm test:coverage` adds coverage |
@@ -37,28 +37,48 @@ The tokens and their contrast table are in [`DESIGN.md`](./DESIGN.md); every tok
 ## Environment
 
 Same mechanism as [huella-legal](../huella-legal/README.md#environment): a variable a feature
-needs goes under `requiredEnv` in [`nuxt.config.ts`](./nuxt.config.ts), checked by
-[`modules/requiredEnv.ts`](./modules/requiredEnv.ts). None is listed yet; ImageKit's key joins it
-when the genres read it.
+needs goes under `requiredEnv` in its layer's `nuxt.config.ts`, checked by
+[`modules/requiredEnv.ts`](./modules/requiredEnv.ts). ImageKit's key is listed in
+[`layers/genres`](./layers/genres/nuxt.config.ts).
 
 | Variable | What it is |
 | --- | --- |
-| `NUXT_CONTENT_VENDOR_OPTIONS_PRIVATE_KEY` | ImageKit's private key. Server-only, read by [`@joinery/content`](../../packages/content/README.md#imagekit); nothing reads it until the genres leave the mock |
-| `NUXT_SITE_ENV` | `production` on the production deploy and `preview` on every other deploy, unset in dev, CI and e2e builds. Only `production` fails on an unset required variable |
+| `NUXT_CONTENT_VENDOR_OPTIONS_PRIVATE_KEY` | ImageKit's private key. Server-only, read by [`@joinery/content`](../../packages/content/README.md#imagekit); a production build fails without it |
+| `NUXT_SITE_ENV` | `production` on the production deploy and `preview` on every other deploy, unset in dev, CI and e2e builds. Only `production` fails on an unset required variable, and only a build with it set reads the live account |
 
 A new variable goes in [`.env.example`](./.env.example) and a row here.
 
 ## Content
 
-Every genre and backdrop still comes from
-[`layers/genres/server/adapters/mock.ts`](./layers/genres/server/adapters/mock.ts), with grey SVG
-placeholders from `/mock-photos/<seed>.svg` at the sizes the mock declares. ImageKit is already the
-configured vendor, and `useContent(event).getGallery(folder)` is what replaces the mock.
+Every genre and backdrop is an ImageKit folder, read with `useContent(event).getGallery(folder)`
+and mapped in [`layers/genres/server/mappers/`](./layers/genres/server/mappers), so no vendor shape
+reaches the browser. [0046](../../docs/decisions/0046-alba-tomico-discovery.md) maps the folders,
+the `front` cover tag and the sort order.
 
-Every page is prerendered, crawling from the genres listed in
-[`layers/gallery/nuxt.config.ts`](./layers/gallery/nuxt.config.ts), so the scatter's physics runs
-once per build. An unknown path still renders on the server, as a 404.
-[0046](../../docs/decisions/0046-alba-tomico-discovery.md) has why.
+| ImageKit | App |
+| --- | --- |
+| Folder `home`, `contact` | A backdrop |
+| Folder `work`, `editorial`, `travel`, `still-life` | A genre; each subfolder a project |
+| Tag `front` | The project's cover |
+| `customMetadata.en` | The alt, or `photo.alt` from the copy when empty, as every file is today |
+
+- **Every photo renders through [`GenresPhoto`](./layers/genres/app/components/GenresPhoto.vue)**,
+  a `NuxtImg` on `@nuxt/image`'s `imagekit` provider: width and height from the file, renditions
+  as `?tr=w-…,h-…`. Its `sizes` keys are `image.screens` in [`nuxt.config.ts`](./nuxt.config.ts).
+- The menu carousel and the landing rotation only show a rendition once
+  [`useLoadedPhotos`](./layers/genres/app/composables/useLoadedPhotos.ts) has decoded it.
+- Every page is prerendered, crawling from the genres listed in
+  [`layers/gallery/nuxt.config.ts`](./layers/gallery/nuxt.config.ts), so the scatter's physics runs
+  once per build and an ImageKit upload reaches the site through the rebuild below. An unknown path
+  still renders on the server, as a 404.
+
+### Fakes
+
+Prerendering reads content during `nuxt build`, so the build preloads
+[`mocks/server.ts`](./mocks/server.ts) as `pnpm dev` does. Unless `NUXT_SITE_ENV` is set, it points
+the vendor at a local URL only its MSW handlers answer, serving
+[`e2e/fakes.ts`](./e2e/fakes.ts) through `@joinery/content/testing`. Dev, CI and e2e builds never
+reach the live account; a deploy always does.
 
 ## Deployment
 
@@ -98,6 +118,7 @@ left out of coverage; Playwright covers them.
 
 ### e2e
 
-Runs the built server on port 4340 with [`e2e/server.ts`](./e2e/server.ts) preloaded, which only
-records server console output for now. Any console output fails a test, and every page spec runs an
+Runs the built server on port 4340 with [`e2e/server.ts`](./e2e/server.ts) preloaded, which serves
+the same fakes the build prerendered from, for `/api/menu`'s runtime read, and records server
+console output. Any console output fails a test, and every page spec runs an
 axe scan. Conventions are in the [configs README](../../packages/configs/README.md#playwright).
