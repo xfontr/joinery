@@ -43,18 +43,6 @@ extras:
       - The private key is server-only, and whether ImageKit can call a deploy hook on upload is
         answered.
 
-  - id: hosting-rendering
-    stage: plan
-    kind: spike
-    title: Hosting, rendering and rebuilds
-    complexity: 5
-    summary: Netlify or Cloudflare Pages, measured with a prerendered prototype, and how a new
-      upload reaches the site.
-    reuse: { plan: method, from: docs/decisions/0033-huella-legal-hybrid-prerender.md }
-    doneWhen:
-      - A prerendered prototype is deployed and measured on each candidate host.
-      - An upload triggering a rebuild, by webhook or schedule, works end to end on the prototype.
-
   - id: app-scaffold
     stage: build
     title: App scaffold
@@ -96,7 +84,7 @@ extras:
     stage: build
     title: CI build, previews and rebuilds
     complexity: 8
-    dependsOn: [app-scaffold, hosting-rendering]
+    dependsOn: [app-scaffold]
     summary: Build in CI, a preview per PR, production from master, and a rebuild on upload.
     reuse: { plan: copy, from: .github/workflows/deploy-huella-legal.yml }
     doneWhen:
