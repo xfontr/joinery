@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-11-29T18:31:25.581Z",
+    "syncedAt": "2026-11-29T18:59:44.332Z",
     "milestone": "Alba Tomico",
     "issues": [
         {
@@ -26,12 +26,11 @@
         },
         {
             "number": 545,
-            "title": "Visual baseline and bug inventory, ImageKit content model, Hosting, rendering and rebuilds",
+            "title": "Visual baseline and bug inventory, ImageKit content model",
             "url": "https://github.com/xfontr/joinery/issues/545",
             "state": "open",
             "reason": null,
             "caps": [
-                "hosting-rendering",
                 "imagekit-content-model",
                 "visual-baseline"
             ],
@@ -109,15 +108,17 @@
             "number": 548,
             "title": "Project gallery",
             "url": "https://github.com/xfontr/joinery/issues/548",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "project-page"
             ],
             "createdAt": "2026-11-28T00:25:04Z",
-            "closedAt": null,
+            "closedAt": "2026-11-29T18:59:44.332Z",
             "activity": [
-                "2026-11-28"
+                "2026-11-28",
+                "2026-11-28",
+                "2026-11-29"
             ],
             "blockedBy": [
                 {
@@ -156,8 +157,8 @@
                 },
                 {
                     "number": 548,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-11-29T18:59:44.332Z"
                 }
             ],
             "branch": false,

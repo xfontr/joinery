@@ -10,3 +10,4 @@ What in the workflow worked and what went wrong. The format and when to write ar
 - 2026-11-29 · estimate · #546 · 16 SP, took about 3 h of work over a day: measuring every text and grid box against the live site found most of the fixes; picsum mock photos made e2e take 45 min until the app served its own
 - 2026-11-29 · estimate · #547 · 8 SP, took about 1 h: the port was quick; measuring against live showed the box units were off, and #546's missed coverage had to be made up here
 - 2026-11-29 · friction · #546 · PR #551 merged with CI red on alba-tomico's coverage thresholds, because `pnpm check` runs `test` and not `test:coverage`; #547 brought it back
+- 2026-11-29 · estimate · #548 · 3 SP, took about 30 min: measuring the live gallery showed the port on the wrong layout and breakpoint
