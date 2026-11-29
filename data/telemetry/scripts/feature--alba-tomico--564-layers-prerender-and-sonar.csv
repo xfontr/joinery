@@ -22,3 +22,6 @@ at,script,command,target,flags,area,caller,exit,outcome,error,ms
 2026-11-29,workflow,setup,alba-tomico,,alba-tomico,claude-code,0,ok,,1536
 2026-11-29,workflow,setup,alba-tomico,yes,alba-tomico,claude-code,0,ok,,2077
 2026-11-29,workflow,sync,alba-tomico,close,alba-tomico,claude-code,0,ok,,2106
+2026-11-29,map,,,check,alba-tomico,claude-code,0,ok,,118
+2026-11-29,ci-failures,,,,alba-tomico,claude-code,1,finding,,4700
+2026-11-29,invariants,,,,alba-tomico,claude-code,0,ok,,292

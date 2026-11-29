@@ -48,7 +48,12 @@ jobs:
                   restore-keys: nx-
 
             # Coverage rather than plain tests, so a project falling below its thresholds fails here
-            - run: pnpm exec nx affected --base="$NX_BASE" --head="$NX_HEAD" -t lint typecheck test:coverage build
+            - run: pnpm exec nx affected --base="$NX_BASE" --head="$NX_HEAD" -t lint typecheck test:coverage
+              env:
+                  NX_MAX_CACHE_SIZE: 2GB
+
+            # After the specs, since `nuxi build` clears the `.nuxt` whose tsconfig a running spec reads
+            - run: pnpm exec nx affected --base="$NX_BASE" --head="$NX_HEAD" -t build
               env:
                   NX_MAX_CACHE_SIZE: 2GB
 
