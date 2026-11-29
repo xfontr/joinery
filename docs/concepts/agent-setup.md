@@ -21,7 +21,6 @@ command.
 | [`check-invariants.sh`](../../.claude/hooks/check-invariants.sh) | Runs [`pnpm invariants:check`](../../infrastructure/scripts/src/invariants/README.md) after a manifest edit, and reminds about the cross-file steps of a new project or a boundary change |
 | [`guard-live.sh`](../../.claude/hooks/guard-live.sh) | Refuses `pnpm start`, `nuxt preview`, force pushes, pushes to `master` and any write to the live WordPress site: the things an unattended run must never do, whatever its prompt says. A read-only request to the live site asks the owner through the permission dialog instead, and is refused outright in bypass mode or a subagent |
 | [`workflow-close.sh`](../../.claude/hooks/workflow-close.sh) | Refuses to open the PR for a workflow ticket without its `estimate` diary line and its closed snapshot, reading the branch from the session's own directory so a worktree counts |
-| [`master-green.sh`](../../.claude/hooks/master-green.sh) | Refuses to open a PR while master's last CI run failed; CI's `master-health` job keeps a "master CI is red" issue open meanwhile |
 | [`lab-checklist.sh`](../../.claude/hooks/lab-checklist.sh) | Refuses to open the PR for a ticket built from a lab until its `## Lab checklist` comment is fully ticked |
 | [`reap-processes.sh`](../../.claude/hooks/reap-processes.sh) | On `SessionEnd`, kills every `nuxt dev` and `playwright test` the session started, so a closed session leaves no server or Chromium behind |
 

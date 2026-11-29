@@ -22,9 +22,11 @@ self-heal in place, and `f51a6b3` put the edge back on `test`. The failing run w
 | Mechanism | Covers |
 | --- | --- |
 | `targetDefaults.test.dependsOn: ["nuxt-prepare"]` in `nx.json` | Every `test` task Nx schedules, including the ones `pnpm test` and pre-push run. `.nuxt` exists before Vitest starts, so `prepareNuxt.mjs` finds it and does nothing |
-| `prepareNuxt.mjs` in every Vitest preset | What never enters the task graph through `test`: `test:coverage`, the per-spec targets `@nx/vitest` generates, and a bare `pnpm vitest` |
+| `prepareNuxt.mjs` in every Vitest preset | What never enters the task graph through `test` or `test:coverage`: the per-spec targets `@nx/vitest` generates, and a bare `pnpm vitest` |
 
-`nuxt-prepare` now appears on `lint`, `typecheck` and `test`. `test:coverage` still has no edge.
+`nuxt-prepare` now appears on `lint`, `typecheck`, `test` and `test:coverage`. `test:coverage` got
+its edge after CI on the #551 merge started it beside a cached `nuxt-prepare` restore, and it lost
+`.nuxt/tsconfig.app.json` mid-run.
 
 A side effect worth having: 0015 flagged two `nuxi prepare` processes writing one `.nuxt` when a run
 included both `lint` and `test`. With both tasks waiting on the same `nuxt-prepare` task, that race is
@@ -36,7 +38,6 @@ gone for `test`.
 | --- | --- |
 | Find out why the `globalSetup` missed, and fix it there | The failing run wasn't kept, so there was nothing to diagnose, and the edge is one line 0015 had already measured working |
 | Drop the self-heal now that the edge is back | 0015's findings 1, 2, 4 and 6 still hold: targets outside `test`, and a bare `pnpm vitest`, never wait on any graph edge |
-| Add the edge to `test:coverage` too | It hasn't failed, and `pnpm quick-start` runs it cold on a fresh clone, where the self-heal already covers it |
 
 ## Consequences
 
@@ -55,5 +56,5 @@ mechanisms is reading the app `tsconfig.json`.
 
 | Claim | Check |
 | --- | --- |
-| Three edges, not four | `grep -n -B3 '"nuxt-prepare"' nx.json` lists `lint`, `typecheck` and `test`, and not `test:coverage` |
+| Four edges | `grep -n -B3 '"nuxt-prepare"' nx.json` lists `lint`, `typecheck`, `test` and `test:coverage` |
 | The self-heal still covers what the graph can't | Delete `apps/*/.nuxt`, then run `pnpm exec vitest run` inside either app. It passes |

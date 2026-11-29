@@ -89,6 +89,9 @@
             "cache": true
         },
         "test:coverage": {
+            "dependsOn": [
+                "nuxt-prepare"
+            ],
             "inputs": [
                 "default",
                 "^production",

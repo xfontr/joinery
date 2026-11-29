@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-11-29T18:04:41.208Z",
+    "syncedAt": "2026-11-29T18:31:25.581Z",
     "milestone": "Alba Tomico",
     "issues": [
         {
@@ -80,15 +80,18 @@
             "number": 547,
             "title": "Editorial and still-life scatter",
             "url": "https://github.com/xfontr/joinery/issues/547",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "scatter-layout"
             ],
             "createdAt": "2026-11-28T00:24:52Z",
-            "closedAt": null,
+            "closedAt": "2026-11-29T18:31:25.581Z",
             "activity": [
-                "2026-11-28"
+                "2026-11-28",
+                "2026-11-28",
+                "2026-11-29",
+                "2026-11-29"
             ],
             "blockedBy": [
                 {
@@ -148,8 +151,8 @@
                 },
                 {
                     "number": 547,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-11-29T18:31:25.581Z"
                 },
                 {
                     "number": 548,

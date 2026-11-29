@@ -1,5 +1,10 @@
 <template>
+    <PhotoScatter v-if="view?.scatter" :items :styles="view.scatter">
+        <h1 class="sr-only">{{ $t(`menu.${route.params.view}`) }}</h1>
+    </PhotoScatter>
+
     <section
+        v-else
         class="grid grid-cols-2 gap-s phone:grid-cols-3 tablet:grid-cols-4 laptop:grid-cols-6 desktop:grid-cols-8"
     >
         <h1 class="sr-only">{{ $t(`menu.${route.params.view}`) }}</h1>
@@ -15,10 +20,10 @@
                 class="group relative block"
             >
                 <img
-                    :src="cover(slot)?.src"
-                    :alt="cover(slot)?.alt"
-                    :width="cover(slot)?.width"
-                    :height="cover(slot)?.height"
+                    :src="projectCover(slot)?.src"
+                    :alt="projectCover(slot)?.alt"
+                    :width="projectCover(slot)?.width"
+                    :height="projectCover(slot)?.height"
                     class="w-full object-cover"
                 />
                 <span
@@ -43,8 +48,6 @@
 </template>
 
 <script setup lang="ts">
-import type { Project } from "#shared/types/Project";
-
 const VIEWS = ["work", "editorial", "travel", "still-life"];
 
 const route = useRoute("view");
@@ -56,11 +59,11 @@ const view = await useView(() => String(route.params.view));
 
 const zoomable = computed(() => view.value?.name === "travel");
 
+const items = computed(() => (view.value ? scatterItems(view.value) : []));
+
 const slots = computed(() =>
     view.value?.projects.length
         ? gridSlots(view.value.projects)
         : gridSlots(view.value?.photos ?? []),
 );
-
-const cover = (project: Project) => project.photos.find(({ featured }) => featured);
 </script>
