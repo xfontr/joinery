@@ -1,6 +1,10 @@
 import type { Album, Photo } from "#core/domain/content";
-import { FEATURED_TAG } from "./ImageKitConfigs";
-import type { ImageKitFile, ImageKitFolder, ImageKitItem } from "./ImageKitTypes";
+import { FEATURED_TAG } from "#core/adapters/providers/imagekit/ImageKitConfigs";
+import type {
+    ImageKitFile,
+    ImageKitFolder,
+    ImageKitItem,
+} from "#core/adapters/providers/imagekit/ImageKitTypes";
 
 type ImageKitPhoto = ImageKitFile & { width: number; height: number };
 
