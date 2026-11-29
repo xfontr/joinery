@@ -90,7 +90,7 @@ Netlify project holds the build command, the publish directory and `NUXT_SITE_EN
 | Trigger | Deploys |
 | --- | --- |
 | Push to `master` | Production, when [`netlify-ignore.sh`](./netlify-ignore.sh) finds a relevant change |
-| Pull request | A preview, linked in one PR comment |
+| Pull request | A preview, listed with every other app's in the PR's one previews comment ([`pr-previews.yml`](../../.github/workflows/pr-previews.yml)) |
 | By hand | Production |
 | Upload to ImageKit | Production, built by Netlify itself through the project's `ImageKit upload` build hook |
 
