@@ -1,8 +1,14 @@
 import type { Root, RootContent } from "hast";
 import rehypeSanitize, { defaultSchema, type Options as Schema } from "rehype-sanitize";
 import { unified } from "unified";
-import type { ArticleBody } from "../../shared/types/ArticleBody";
-import { eachElement, parseFragment, slugify, stringifyNodes, textContent } from "../utils/hast";
+import type { ArticleBody } from "#layers/articles/shared/types/ArticleBody";
+import {
+    eachElement,
+    parseFragment,
+    slugify,
+    stringifyNodes,
+    textContent,
+} from "#layers/articles/server/utils/hast";
 import { extractNotes } from "./note";
 import { annotateHeadings } from "./tocItem";
 

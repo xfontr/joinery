@@ -15,8 +15,7 @@ ImageKit as its content source.
 The rules match [huella-legal's](../huella-legal/CLAUDE.md): the kit (`app/components/`,
 `app/composables/`, `i18n/`) uses only itself, cores use themselves and the kit, and features also
 use cores but never another feature, except that a feature's page may render one.
-`eslint.layerBoundaries` in [`eslint.config.ts`](./eslint.config.ts) enforces it. A cross-layer
-import reads `#layers/<name>/…`.
+`eslint.layerBoundaries` in [`eslint.config.ts`](./eslint.config.ts) enforces it.
 
 ## Design
 
@@ -90,7 +89,7 @@ Netlify project holds the build command, the publish directory and `NUXT_SITE_EN
 | Trigger | Deploys |
 | --- | --- |
 | Push to `master` | Production, when [`netlify-ignore.sh`](./netlify-ignore.sh) finds a relevant change |
-| Pull request | A preview, linked in one PR comment |
+| Pull request | A preview, listed with every other app's in the PR's one previews comment ([`pr-previews.yml`](../../.github/workflows/pr-previews.yml)) |
 | By hand | Production |
 | Upload to ImageKit | Production, built by Netlify itself through the project's `ImageKit upload` build hook |
 

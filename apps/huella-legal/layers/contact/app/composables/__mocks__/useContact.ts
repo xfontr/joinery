@@ -1,7 +1,7 @@
 import type { FormPostStatus } from "#layers/forms/app/composables/useFormPost";
 import { fn } from "storybook/test";
 import { readonly, ref } from "vue";
-import type { useContact as useRealContact } from "../useContact";
+import type { useContact as useRealContact } from "#layers/contact/app/composables/useContact";
 
 /** A controller held in `status`, so a story shows one state and never sends a request. */
 export const contactIn = (status: FormPostStatus): ReturnType<typeof useRealContact> => ({

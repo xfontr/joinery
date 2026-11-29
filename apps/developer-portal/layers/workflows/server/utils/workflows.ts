@@ -14,7 +14,7 @@ import {
     type Template,
     type TicketSize,
     type Workflows,
-} from "../../shared/workflows.ts";
+} from "#layers/workflows/shared/workflows.ts";
 import { readWorkflowFiles } from "./workflowFiles.ts";
 
 const workflowsDir = (): string => String(useRuntimeConfig().workflowsDir);

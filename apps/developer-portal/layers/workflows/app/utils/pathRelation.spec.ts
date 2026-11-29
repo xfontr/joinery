@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { projectView, readProject, readTemplate } from "../../shared/workflows.ts";
+import { projectView, readProject, readTemplate } from "#layers/workflows/shared/workflows.ts";
 import { pathRelation } from "./pathRelation.ts";
 
 const { template } = readTemplate({

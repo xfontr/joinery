@@ -24,7 +24,6 @@ jobs:
         runs-on: ubuntu-latest
         permissions:
             deployments: write
-            pull-requests: write
         env:
             NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
             NETLIFY_SITE_ID: ${{ vars.NETLIFY_SITE_ID }}
@@ -93,7 +92,8 @@ jobs:
                   npx --yes "$NETLIFY_CLI" deploy "${target[@]}" --context "$CONTEXT" \
                       --filter @joinery/huella-legal --message "$GITHUB_EVENT_NAME ${GITHUB_SHA::7}"
 
-            - if: steps.changes.outputs.build == 'true'
+            - id: netlify
+              if: steps.changes.outputs.build == 'true'
               uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
               env:
                   NETLIFY_PRODUCTION_URL: ${{ vars.NETLIFY_PRODUCTION_URL }}
@@ -109,35 +109,8 @@ jobs:
                       const site = await response.json();
 
                       if (context.eventName === "pull_request") {
-                          const { number, head } = context.payload.pull_request;
-                          const marker = "<!-- huella-legal-preview -->";
-                          const body = [
-                              marker,
-                              `**Huella Legal preview:** https://pr-${number}--${site.name}.netlify.app`,
-                              "",
-                              `Built from ${head.sha.slice(0, 7)}.`,
-                          ].join("\n");
-                          const comments = await github.paginate(github.rest.issues.listComments, {
-                              ...context.repo,
-                              issue_number: number,
-                          });
-                          const existing = comments.find(
-                              (comment) =>
-                                  comment.user.type === "Bot" && comment.body.startsWith(marker)
-                          );
-                          if (existing) {
-                              await github.rest.issues.updateComment({
-                                  ...context.repo,
-                                  comment_id: existing.id,
-                                  body,
-                              });
-                          } else {
-                              await github.rest.issues.createComment({
-                                  ...context.repo,
-                                  issue_number: number,
-                                  body,
-                              });
-                          }
+                          const { number } = context.payload.pull_request;
+                          core.setOutput("preview-url", `https://pr-${number}--${site.name}.netlify.app`);
                           return;
                       }
 
@@ -192,3 +165,16 @@ jobs:
                       } catch (error) {
                           core.warning(`Cache warm-up stopped: ${error.message}`);
                       }
+
+            # `PR / Previews` lists this URL with every other app's in the PR's one previews comment.
+            - if: steps.changes.outputs.build == 'true' && github.event_name == 'pull_request'
+              env:
+                  PREVIEW_URL: ${{ steps.netlify.outputs.preview-url }}
+              run: printf '%s\n' "$PREVIEW_URL" > preview-url.txt
+
+            - if: steps.changes.outputs.build == 'true' && github.event_name == 'pull_request'
+              uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+              with:
+                  name: preview
+                  path: preview-url.txt
+                  retention-days: 30

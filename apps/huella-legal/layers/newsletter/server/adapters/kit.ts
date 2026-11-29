@@ -1,6 +1,6 @@
 import type { H3Event } from "h3";
 import type { FetchError } from "ofetch";
-import type { SubscriptionError } from "../../shared/schemas/subscription";
+import type { SubscriptionError } from "#layers/newsletter/shared/schemas/subscription";
 
 /** https://developers.kit.com/api-reference/subscribers/create-a-subscriber */
 interface KitSubscriber {

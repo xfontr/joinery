@@ -2,8 +2,8 @@ import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import { expect, mocked } from "storybook/test";
 
 import type { FormPostStatus } from "#layers/forms/app/composables/useFormPost";
-import { submissionIn } from "../composables/__mocks__/useSubmission";
-import { useSubmission } from "../composables/useSubmission";
+import { submissionIn } from "#layers/publish/app/composables/__mocks__/useSubmission";
+import { useSubmission } from "#layers/publish/app/composables/useSubmission";
 import PublishForm from "./PublishForm.vue";
 
 const meta: Meta<typeof PublishForm> = {

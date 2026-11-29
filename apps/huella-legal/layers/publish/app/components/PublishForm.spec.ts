@@ -3,7 +3,7 @@ import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { readMultipartFormData } from "h3";
-import { MANUSCRIPT_MAX_BYTES } from "../../shared/schemas/submission";
+import { MANUSCRIPT_MAX_BYTES } from "#layers/publish/shared/schemas/submission";
 import PublishForm from "./PublishForm.vue";
 
 const MESSAGES = {

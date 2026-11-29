@@ -1,6 +1,6 @@
 import { fakeAuthor, fakeEntry } from "@joinery/content/testing";
 import { describe, expect, it } from "vitest";
-import { toArticle } from "../../server/mappers/article";
+import { toArticle } from "#layers/articles/server/mappers/article";
 import { toCitationMeta } from "./citationMeta";
 
 const JOURNAL = { name: "Huella Legal", issn: "2696-7618" };

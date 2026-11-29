@@ -1,6 +1,6 @@
-import { newCommentSchema } from "../../shared/schemas/comment";
-import type { CommentRequest } from "../../shared/types/CommentRequest";
-import { createComment } from "../adapters/wordpress";
+import { newCommentSchema } from "#layers/comments/shared/schemas/comment";
+import type { CommentRequest } from "#layers/comments/shared/types/CommentRequest";
+import { createComment } from "#layers/comments/server/adapters/wordpress";
 
 const schema = newCommentSchema((issue) => issue);
 

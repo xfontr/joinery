@@ -1,10 +1,10 @@
-import type { ArticleListing } from "../../shared/types/ArticleListing";
-import type { ArticleSummary } from "../../shared/types/ArticleSummary";
-import type { Category } from "../../shared/types/Category";
-import type { Facet } from "../../shared/types/Facet";
-import type { ListingQuery } from "../../shared/types/ListingQuery";
-import type { ListingScope } from "../../shared/types/ListingScope";
-import { normalizeText } from "../../shared/utils/normalizeText";
+import type { ArticleListing } from "#layers/articles/shared/types/ArticleListing";
+import type { ArticleSummary } from "#layers/articles/shared/types/ArticleSummary";
+import type { Category } from "#layers/articles/shared/types/Category";
+import type { Facet } from "#layers/articles/shared/types/Facet";
+import type { ListingQuery } from "#layers/articles/shared/types/ListingQuery";
+import type { ListingScope } from "#layers/articles/shared/types/ListingScope";
+import { normalizeText } from "#layers/articles/shared/utils/normalizeText";
 import { byName, toFacets } from "./facet";
 
 const PER_PAGE = 20;

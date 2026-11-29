@@ -1,7 +1,7 @@
 import type { FormPostStatus } from "#layers/forms/app/composables/useFormPost";
 import { fn } from "storybook/test";
 import { readonly, ref } from "vue";
-import type { useNewsletter as useRealNewsletter } from "../useNewsletter";
+import type { useNewsletter as useRealNewsletter } from "#layers/newsletter/app/composables/useNewsletter";
 
 /** A controller held in `status`, so a story shows one state and never sends a request. */
 export const newsletterIn = (status: FormPostStatus): ReturnType<typeof useRealNewsletter> => ({

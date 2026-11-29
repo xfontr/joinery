@@ -1,6 +1,6 @@
-import type { NewsletterRequest } from "../../shared/types/NewsletterRequest";
-import { subscriptionSchema } from "../../shared/schemas/subscription";
-import { addSubscriber } from "../adapters/kit";
+import type { NewsletterRequest } from "#layers/newsletter/shared/types/NewsletterRequest";
+import { subscriptionSchema } from "#layers/newsletter/shared/schemas/subscription";
+import { addSubscriber } from "#layers/newsletter/server/adapters/kit";
 
 const schema = subscriptionSchema((issue) => issue);
 

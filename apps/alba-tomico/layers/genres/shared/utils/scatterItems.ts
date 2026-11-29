@@ -1,11 +1,11 @@
-import { BACKDROPS, GENRES, SCATTERED_GENRES } from "../constants";
-import type { BackdropName } from "../types/BackdropName";
-import type { Genre } from "../types/Genre";
-import type { GenreName } from "../types/GenreName";
-import type { Photo } from "../types/Photo";
-import type { Project } from "../types/Project";
-import type { ScatterItem } from "../types/Scatter";
-import type { ScatteredGenreName } from "../types/ScatteredGenreName";
+import { BACKDROPS, GENRES, SCATTERED_GENRES } from "#layers/genres/shared/constants";
+import type { BackdropName } from "#layers/genres/shared/types/BackdropName";
+import type { Genre } from "#layers/genres/shared/types/Genre";
+import type { GenreName } from "#layers/genres/shared/types/GenreName";
+import type { Photo } from "#layers/genres/shared/types/Photo";
+import type { Project } from "#layers/genres/shared/types/Project";
+import type { ScatterItem } from "#layers/genres/shared/types/Scatter";
+import type { ScatteredGenreName } from "#layers/genres/shared/types/ScatteredGenreName";
 
 export const isGenre = (name: string): name is GenreName => GENRES.some((genre) => genre === name);
 

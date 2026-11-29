@@ -25,7 +25,7 @@
 </template>
 
 <script setup lang="ts">
-import type { FieldError } from "../types/FieldError";
+import type { FieldError } from "#layers/forms/app/types/FieldError";
 
 interface Props {
     errors: readonly FieldError[];

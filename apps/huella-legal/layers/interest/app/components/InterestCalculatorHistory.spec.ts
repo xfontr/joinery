@@ -1,7 +1,7 @@
 import { withSetup } from "@joinery/configs/vitest/utils/nuxt";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { InterestEntry } from "../types/InterestEntry";
+import type { InterestEntry } from "#layers/interest/app/types/InterestEntry";
 import InterestCalculatorHistory from "./InterestCalculatorHistory.vue";
 
 const MESSAGES = {

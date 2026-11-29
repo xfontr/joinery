@@ -1,5 +1,5 @@
-import type { ArticleSummary } from "../../shared/types/ArticleSummary";
-import type { Home } from "../../shared/types/Home";
+import type { ArticleSummary } from "#layers/articles/shared/types/ArticleSummary";
+import type { Home } from "#layers/articles/shared/types/Home";
 import { toFormats, toSubjects } from "./articleListing";
 
 const LATEST = 5;

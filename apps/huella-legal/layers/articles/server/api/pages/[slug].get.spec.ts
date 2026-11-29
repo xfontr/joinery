@@ -1,7 +1,7 @@
 import { fakeEntry } from "@joinery/content/testing";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { stubNitro } from "@joinery/configs/vitest/utils/nitro";
-import type { Page } from "../../../shared/types/Page";
+import type { Page } from "#layers/articles/shared/types/Page";
 
 const ENTRY = fakeEntry({ slug: "aviso-legal", body: { format: "html", value: "<p>Uno</p>" } });
 

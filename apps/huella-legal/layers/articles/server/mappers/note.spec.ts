@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseFragment, stringifyNodes } from "../utils/hast";
+import { parseFragment, stringifyNodes } from "#layers/articles/server/utils/hast";
 import { extractNotes } from "./note";
 
 const TEXT =

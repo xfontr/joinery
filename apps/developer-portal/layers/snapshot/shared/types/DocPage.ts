@@ -1,4 +1,4 @@
-import type { DecisionOutcome, DecisionStatus } from "../decisions.ts";
+import type { DecisionOutcome, DecisionStatus } from "#layers/snapshot/shared/decisions.ts";
 import type { AuditMeta } from "./AuditMeta.ts";
 import type { DocKind } from "./DocKind.ts";
 

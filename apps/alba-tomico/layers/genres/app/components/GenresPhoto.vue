@@ -9,7 +9,7 @@
 </template>
 
 <script setup lang="ts">
-import type { Photo } from "../../shared/types/Photo";
+import type { Photo } from "#layers/genres/shared/types/Photo";
 
 interface Props {
     photo: Photo;

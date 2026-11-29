@@ -1,4 +1,4 @@
-import type { ReplyPace } from "../../shared/types/ReplyPace";
+import type { ReplyPace } from "#layers/forms/shared/types/ReplyPace";
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 

@@ -1,8 +1,8 @@
 import type { Author as ContentAuthor, Entry, RichText, Term } from "@joinery/content";
-import type { ArticleSummary } from "../../shared/types/ArticleSummary";
-import type { Author } from "../../shared/types/Author";
-import type { Category } from "../../shared/types/Category";
-import { parseFragment, textContent } from "../utils/hast";
+import type { ArticleSummary } from "#layers/articles/shared/types/ArticleSummary";
+import type { Author } from "#layers/articles/shared/types/Author";
+import type { Category } from "#layers/articles/shared/types/Category";
+import { parseFragment, textContent } from "#layers/articles/server/utils/hast";
 
 const WORDS_PER_MINUTE = 230;
 

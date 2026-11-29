@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
 import { fakeGallery, fakePhoto } from "@joinery/content/testing";
 import { stubNitro } from "@joinery/configs/vitest/utils/nitro";
-import type { Photo } from "../../../shared/types/Photo";
-import { isBackdrop } from "../../../shared/utils/scatterItems";
+import type { Photo } from "#layers/genres/shared/types/Photo";
+import { isBackdrop } from "#layers/genres/shared/utils/scatterItems";
 
 const route = vi.hoisted(() => ({ backdrop: "" }));
 

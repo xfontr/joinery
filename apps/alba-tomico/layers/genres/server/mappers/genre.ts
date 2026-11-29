@@ -1,6 +1,6 @@
 import type { Gallery } from "@joinery/content";
-import type { Genre } from "../../shared/types/Genre";
-import type { GenreName } from "../../shared/types/GenreName";
+import type { Genre } from "#layers/genres/shared/types/Genre";
+import type { GenreName } from "#layers/genres/shared/types/GenreName";
 import { toPhoto } from "./photo";
 import { toProject } from "./project";
 

@@ -1,8 +1,8 @@
-import { GENRES } from "../../shared/constants";
-import type { GenreName } from "../../shared/types/GenreName";
-import type { MenuPhotos } from "../../shared/types/MenuPhotos";
-import { toGenre } from "../mappers/genre";
-import { toPhoto } from "../mappers/photo";
+import { GENRES } from "#layers/genres/shared/constants";
+import type { GenreName } from "#layers/genres/shared/types/GenreName";
+import type { MenuPhotos } from "#layers/genres/shared/types/MenuPhotos";
+import { toGenre } from "#layers/genres/server/mappers/genre";
+import { toPhoto } from "#layers/genres/server/mappers/photo";
 
 /** Only the photos the menu's carousels show, so no page carries every genre to render its menu. */
 export default defineEventHandler(async (event): Promise<MenuPhotos> => {

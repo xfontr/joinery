@@ -1,8 +1,8 @@
 import { MAX_PER_PAGE } from "@joinery/content";
 import type { H3Event } from "h3";
-import type { Category } from "../../shared/types/Category";
-import { toCategory } from "../mappers/articleSummary";
-import { readAllPages } from "../utils/readAllPages";
+import type { Category } from "#layers/articles/shared/types/Category";
+import { toCategory } from "#layers/articles/server/mappers/articleSummary";
+import { readAllPages } from "#layers/articles/server/utils/readAllPages";
 
 const { cache } = useRuntimeConfig().articles;
 

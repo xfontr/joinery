@@ -45,6 +45,8 @@ the PR, arms auto-merge and waits for checks.
   project onto the PR. Needs `PROJECTS_TOKEN`; no-ops on forks.
 - [`pr-labeler.yml`](../../.github/workflows/pr-labeler.yml) adds path labels, and
   [`pr-docs-review.yml`](../../.github/workflows/pr-docs-review.yml) posts an advisory docs review.
+- [`pr-previews.yml`](../../.github/workflows/pr-previews.yml) keeps one comment with a table of
+  every app's preview, rebuilt after each deploy workflow finishes.
 
 ## 6. CI
 

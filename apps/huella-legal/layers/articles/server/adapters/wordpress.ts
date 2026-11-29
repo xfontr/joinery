@@ -1,5 +1,5 @@
 import type { H3Event } from "h3";
-import { readAllPages } from "../utils/readAllPages";
+import { readAllPages } from "#layers/articles/server/utils/readAllPages";
 
 const PER_PAGE = 100;
 

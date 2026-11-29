@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { httpError, stubNitro } from "@joinery/configs/vitest/utils/nitro";
-import { assertForm } from "../../../forms/server/utils/assertForm";
+import { assertForm } from "#layers/forms/server/utils/assertForm";
 
 const nitro = vi.hoisted(() => ({
     body: vi.fn(),
@@ -14,7 +14,9 @@ vi.stubGlobal("assertChallenge", nitro.assertChallenge);
 stubNitro();
 vi.stubGlobal("readBody", nitro.body);
 
-vi.mock("../adapters/wordpress", () => ({ createComment: nitro.createComment }));
+vi.mock("#layers/comments/server/adapters/wordpress", () => ({
+    createComment: nitro.createComment,
+}));
 
 const handler = (await import("./comments.post")).default as unknown as (
     event: unknown,

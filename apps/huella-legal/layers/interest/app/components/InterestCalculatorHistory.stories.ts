@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
-import { calculateInterest } from "../utils/interest";
+import { calculateInterest } from "#layers/interest/app/utils/interest";
 import InterestCalculatorHistory from "./InterestCalculatorHistory.vue";
 
 const meta: Meta<typeof InterestCalculatorHistory> = {

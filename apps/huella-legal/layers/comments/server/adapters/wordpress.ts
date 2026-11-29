@@ -1,5 +1,5 @@
 import type { H3Event } from "h3";
-import type { NewComment } from "../../shared/schemas/comment";
+import type { NewComment } from "#layers/comments/shared/schemas/comment";
 
 const REFUSALS: Record<string, { statusCode: number; statusMessage: string }> = {
     comment_duplicate: { statusCode: 409, statusMessage: "Duplicate comment" },

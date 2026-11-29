@@ -1,4 +1,4 @@
-import type { Challenge } from "../types/Challenge";
+import type { Challenge } from "#layers/forms/app/types/Challenge";
 import { serveEndpoint, withSetup } from "@joinery/configs/vitest/utils/nuxt";
 import type { FormError } from "@nuxt/ui";
 import { createError, readBody, readMultipartFormData } from "h3";

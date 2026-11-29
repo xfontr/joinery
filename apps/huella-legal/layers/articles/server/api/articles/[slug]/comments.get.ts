@@ -1,6 +1,6 @@
-import type { ArticleComments } from "../../../../shared/types/ArticleComments";
-import { isOpenForComments, listComments } from "../../../adapters/wordpress";
-import { toArticleComments } from "../../../mappers/articleComments";
+import type { ArticleComments } from "#layers/articles/shared/types/ArticleComments";
+import { isOpenForComments, listComments } from "#layers/articles/server/adapters/wordpress";
+import { toArticleComments } from "#layers/articles/server/mappers/articleComments";
 
 export default defineEventHandler(async (event): Promise<ArticleComments> => {
     const entry = await useContent(event).getEntry(

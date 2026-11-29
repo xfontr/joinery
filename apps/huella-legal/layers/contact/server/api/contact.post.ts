@@ -1,5 +1,5 @@
-import type { ContactRequest } from "../../shared/types/ContactRequest";
-import { contactSchema } from "../../shared/schemas/contact";
+import type { ContactRequest } from "#layers/contact/shared/types/ContactRequest";
+import { contactSchema } from "#layers/contact/shared/schemas/contact";
 
 const schema = contactSchema((issue) => issue);
 

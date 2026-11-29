@@ -1,6 +1,6 @@
 import type { ElementDefinition, LayoutOptions, StylesheetJson } from "cytoscape";
 import type { ProjectNode } from "#layers/snapshot/shared/types/ProjectNode.ts";
-import { folderOf } from "../../../../app/utils/format.ts";
+import { folderOf } from "~~/app/utils/format.ts";
 
 export type RankDir = "TB" | "LR";
 

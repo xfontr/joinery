@@ -1,10 +1,10 @@
 import { fakeEntry, fakeTerm } from "@joinery/content/testing";
 import { describe, expect, it, vi } from "vitest";
 import { stubNitro } from "@joinery/configs/vitest/utils/nitro";
-import type { ArticleSummary } from "../../shared/types/ArticleSummary";
-import type { Category } from "../../shared/types/Category";
-import type { SubjectIndex } from "../../shared/types/SubjectIndex";
-import { toArticleSummary, toCategory } from "../mappers/articleSummary";
+import type { ArticleSummary } from "#layers/articles/shared/types/ArticleSummary";
+import type { Category } from "#layers/articles/shared/types/Category";
+import type { SubjectIndex } from "#layers/articles/shared/types/SubjectIndex";
+import { toArticleSummary, toCategory } from "#layers/articles/server/mappers/articleSummary";
 
 const nitro = vi.hoisted(() => ({
     index: [] as ArticleSummary[],
@@ -13,10 +13,10 @@ const nitro = vi.hoisted(() => ({
 
 stubNitro();
 
-vi.mock("../services/articleIndex", () => ({
+vi.mock("#layers/articles/server/services/articleIndex", () => ({
     getArticleIndex: () => Promise.resolve(nitro.index),
 }));
-vi.mock("../services/categories", () => ({
+vi.mock("#layers/articles/server/services/categories", () => ({
     getCategories: () => Promise.resolve(nitro.categories),
 }));
 

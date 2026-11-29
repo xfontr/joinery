@@ -38,7 +38,7 @@ builds stay off.
 | Trigger | Deploys |
 | --- | --- |
 | Push to `master` | Production, then warms the listing caches |
-| Pull request | A preview, linked in one PR comment |
+| Pull request | A preview, listed with every other app's in the PR's one previews comment ([`pr-previews.yml`](../../.github/workflows/pr-previews.yml)) |
 | Monday 05:00 UTC, or by hand | Production. Also the way to purge the CDN after an urgent fix |
 
 - The `huella-legal` job is a required check, so it always reports and passes when

@@ -1,5 +1,5 @@
 import type { Entry } from "@joinery/content";
-import type { Page } from "../../shared/types/Page";
+import type { Page } from "#layers/articles/shared/types/Page";
 import { type Origins, toArticleBody } from "./articleBody";
 
 export const toPermalink = (slug: string, siteUrl: string): string =>

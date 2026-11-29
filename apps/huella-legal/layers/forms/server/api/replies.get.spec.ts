@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { stubNitro } from "@joinery/configs/vitest/utils/nitro";
-import type { ReplyPace } from "../../shared/types/ReplyPace";
+import type { ReplyPace } from "#layers/forms/shared/types/ReplyPace";
 
 const nitro = vi.hoisted(() => ({ until: "" }));
 

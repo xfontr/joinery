@@ -1,6 +1,6 @@
 import type { Root } from "hast";
-import type { TocItem } from "../../shared/types/TocItem";
-import { eachElement, slugify, textContent } from "../utils/hast";
+import type { TocItem } from "#layers/articles/shared/types/TocItem";
+import { eachElement, slugify, textContent } from "#layers/articles/server/utils/hast";
 
 export const annotateHeadings = (tree: Root): TocItem[] => {
     const toc: TocItem[] = [];

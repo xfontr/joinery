@@ -1,8 +1,8 @@
 import { fakeAuthor, fakeEntry, fakeTerm } from "@joinery/content/testing";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import type { ArticleSummary } from "../../../shared/types/ArticleSummary";
-import type { Category } from "../../../shared/types/Category";
-import { toArticleSummary, toCategory } from "../../mappers/articleSummary";
+import type { ArticleSummary } from "#layers/articles/shared/types/ArticleSummary";
+import type { Category } from "#layers/articles/shared/types/Category";
+import { toArticleSummary, toCategory } from "#layers/articles/server/mappers/articleSummary";
 
 interface SitemapUrl {
     loc: string;
@@ -24,11 +24,11 @@ vi.stubGlobal("useRuntimeConfig", () => ({
 }));
 vi.stubGlobal("useContent", () => ({ getEntry: nitro.getEntry }));
 
-vi.mock("../../services/articleIndex", () => ({
+vi.mock("#layers/articles/server/services/articleIndex", () => ({
     getArticleIndex: () => Promise.resolve(nitro.index),
 }));
 
-vi.mock("../../services/categories", () => ({
+vi.mock("#layers/articles/server/services/categories", () => ({
     getCategories: () => Promise.resolve(nitro.categories),
 }));
 

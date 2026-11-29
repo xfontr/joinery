@@ -2,8 +2,11 @@ import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import { expect, mocked } from "storybook/test";
 
 import type { FormPostStatus } from "#layers/forms/app/composables/useFormPost";
-import { postCommentIn, type PostCommentFailure } from "../composables/__mocks__/usePostComment";
-import { usePostComment } from "../composables/usePostComment";
+import {
+    postCommentIn,
+    type PostCommentFailure,
+} from "#layers/comments/app/composables/__mocks__/usePostComment";
+import { usePostComment } from "#layers/comments/app/composables/usePostComment";
 import CommentForm from "./CommentForm.vue";
 
 const meta: Meta<typeof CommentForm> = {

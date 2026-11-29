@@ -1,7 +1,7 @@
-import { JOURNAL } from "../../../shared/constants";
-import type { Article } from "../../../shared/types/Article";
-import { toArticle } from "../../mappers/article";
-import { isHiddenTerm } from "../../services/hiddenTerms";
+import { JOURNAL } from "#layers/articles/shared/constants";
+import type { Article } from "#layers/articles/shared/types/Article";
+import { toArticle } from "#layers/articles/server/mappers/article";
+import { isHiddenTerm } from "#layers/articles/server/services/hiddenTerms";
 
 export default defineEventHandler(async (event): Promise<Article> => {
     const {

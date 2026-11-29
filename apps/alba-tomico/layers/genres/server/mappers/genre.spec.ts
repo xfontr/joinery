@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { fakeAlbum, fakeGallery, fakePhoto } from "@joinery/content/testing";
-import { projectCover } from "../../shared/utils/scatterItems";
+import { projectCover } from "#layers/genres/shared/utils/scatterItems";
 import { toGenre } from "./genre";
 
 describe("toGenre", () => {

@@ -1,6 +1,6 @@
-import type { ArticleComments } from "../../shared/types/ArticleComments";
-import type { CommentThread } from "../../shared/types/CommentThread";
-import type { WordpressComment } from "../adapters/wordpress";
+import type { ArticleComments } from "#layers/articles/shared/types/ArticleComments";
+import type { CommentThread } from "#layers/articles/shared/types/CommentThread";
+import type { WordpressComment } from "#layers/articles/server/adapters/wordpress";
 import { toReaderComment } from "./readerComment";
 
 /** Threads oldest first, each reply under its top-level comment however deep WordPress nested it. */

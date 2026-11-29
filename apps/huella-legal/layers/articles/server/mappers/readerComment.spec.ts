@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { WordpressComment } from "../adapters/wordpress";
+import type { WordpressComment } from "#layers/articles/server/adapters/wordpress";
 import { toReaderComment } from "./readerComment";
 
 const COMMENT: WordpressComment = {

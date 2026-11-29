@@ -1,4 +1,4 @@
-import type { MENU_ITEMS } from "../constants";
+import type { MENU_ITEMS } from "#layers/genres/shared/constants";
 import type { Photo } from "./Photo";
 
 /** The photos each menu item's hover carousel cycles through. */

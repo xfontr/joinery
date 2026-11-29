@@ -1,6 +1,6 @@
-import { getArticleIndex } from "../../services/articleIndex";
-import { getCategories } from "../../services/categories";
-import { isHiddenTerm } from "../../services/hiddenTerms";
+import { getArticleIndex } from "#layers/articles/server/services/articleIndex";
+import { getCategories } from "#layers/articles/server/services/categories";
+import { isHiddenTerm } from "#layers/articles/server/services/hiddenTerms";
 
 export default defineSitemapEventHandler(async (event) => {
     const {

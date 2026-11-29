@@ -1,5 +1,5 @@
-import type { ArticleSummary } from "../../shared/types/ArticleSummary";
-import type { Category } from "../../shared/types/Category";
+import type { ArticleSummary } from "#layers/articles/shared/types/ArticleSummary";
+import type { Category } from "#layers/articles/shared/types/Category";
 
 export const isHiddenTerm = ({ slug }: Pick<Category, "slug">): boolean =>
     useRuntimeConfig().articles.hiddenTerms.includes(slug);

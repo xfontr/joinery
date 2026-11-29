@@ -2,9 +2,9 @@ import { MAX_SEARCH_LENGTH } from "@joinery/content";
 import { fakeEntry, fakeTerm } from "@joinery/content/testing";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { stubNitro } from "@joinery/configs/vitest/utils/nitro";
-import type { ArticleSearch } from "../../shared/types/ArticleSearch";
-import type { ArticleSummary } from "../../shared/types/ArticleSummary";
-import { toArticleSummary, toCategory } from "../mappers/articleSummary";
+import type { ArticleSearch } from "#layers/articles/shared/types/ArticleSearch";
+import type { ArticleSummary } from "#layers/articles/shared/types/ArticleSummary";
+import { toArticleSummary, toCategory } from "#layers/articles/server/mappers/articleSummary";
 
 const nitro = vi.hoisted(() => ({
     listEntries: vi.fn(),
@@ -17,11 +17,11 @@ vi.stubGlobal("getQuery", () => nitro.query);
 vi.stubGlobal("useContent", () => ({ listEntries: nitro.listEntries }));
 vi.stubGlobal("useRuntimeConfig", () => ({ articles: { hiddenTerms: ["oculta"] } }));
 
-vi.mock("../services/commentCounts", () => ({
+vi.mock("#layers/articles/server/services/commentCounts", () => ({
     withCommentCounts: (_event: unknown, summaries: unknown) => Promise.resolve(summaries),
 }));
 
-vi.mock("../services/articleIndex", () => ({
+vi.mock("#layers/articles/server/services/articleIndex", () => ({
     getArticleIndex: () => Promise.resolve(nitro.index),
 }));
 

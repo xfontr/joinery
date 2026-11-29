@@ -1,5 +1,5 @@
 import type { Ref } from "vue";
-import { JOURNAL } from "../../../articles/shared/constants";
+import { JOURNAL } from "#layers/articles/shared/constants";
 
 /** The `citation_*` tags and the `ScholarlyArticle` graph, from an article that has loaded. */
 export const useScholarlyMeta = (article: Ref<Article | undefined>) => {

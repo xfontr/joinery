@@ -152,8 +152,9 @@ Each rule is enforced by a hook or workflow;
   auto-merge.
 - PRs get their title, assignees and project from the issue
   ([`pr-metadata.yml`](./.github/workflows/pr-metadata.yml)), path labels
-  ([`pr-labeler.yml`](./.github/workflows/pr-labeler.yml)) and an advisory docs review
-  ([`pr-docs-review.yml`](./.github/workflows/pr-docs-review.yml)). Closing one deletes its Actions
+  ([`pr-labeler.yml`](./.github/workflows/pr-labeler.yml)), an advisory docs review
+  ([`pr-docs-review.yml`](./.github/workflows/pr-docs-review.yml)) and one comment listing every
+  app's preview ([`pr-previews.yml`](./.github/workflows/pr-previews.yml)). Closing one deletes its Actions
   caches ([`pr-cache-cleanup.yml`](./.github/workflows/pr-cache-cleanup.yml)).
 - [`post-checkout`](./.husky/post-checkout) and [`post-merge`](./.husky/post-merge) warn when
   `pnpm-lock.yaml` changed, run [`pnpm env:sync`](./infrastructure/scripts/src/env-sync/README.md)

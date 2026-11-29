@@ -1,6 +1,6 @@
 import { fakeTerm } from "@joinery/content/testing";
 import { describe, expect, it, vi } from "vitest";
-import type { Category } from "../../shared/types/Category";
+import type { Category } from "#layers/articles/shared/types/Category";
 
 const nitro = vi.hoisted(() => ({
     listTerms: vi.fn(),

@@ -48,7 +48,7 @@ const searchAt = async (route: string) => {
 };
 
 // Navigating there imports the page's whole graph, which is slow cold
-beforeAll(() => import("../pages/search.vue"));
+beforeAll(() => import("#layers/search/app/pages/search.vue"));
 
 // useCachedFetch serves a payload it already holds, which would outlive the test that fetched it
 beforeEach(() => {

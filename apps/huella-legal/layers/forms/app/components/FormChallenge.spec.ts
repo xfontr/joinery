@@ -1,4 +1,4 @@
-import type { Challenge } from "../types/Challenge";
+import type { Challenge } from "#layers/forms/app/types/Challenge";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";

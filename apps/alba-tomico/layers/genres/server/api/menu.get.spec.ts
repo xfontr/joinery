@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
 import { fakeAlbum, fakeGallery, fakePhoto } from "@joinery/content/testing";
 import { stubNitro } from "@joinery/configs/vitest/utils/nitro";
-import type { MenuPhotos } from "../../shared/types/MenuPhotos";
-import { scatterItems } from "../../shared/utils/scatterItems";
+import type { MenuPhotos } from "#layers/genres/shared/types/MenuPhotos";
+import { scatterItems } from "#layers/genres/shared/utils/scatterItems";
 
 const COVER = fakePhoto({ featured: true, url: "https://ik.imagekit.io/alba/work/cover.jpg" });
 const HOME = fakePhoto({ url: "https://ik.imagekit.io/alba/home/01.jpg" });

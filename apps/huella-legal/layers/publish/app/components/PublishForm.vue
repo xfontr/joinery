@@ -107,8 +107,8 @@ import {
     type Submission,
     type SubmissionIssue,
     submissionSchema,
-} from "../../shared/schemas/submission";
-import { useSubmission } from "../composables/useSubmission";
+} from "#layers/publish/shared/schemas/submission";
+import { useSubmission } from "#layers/publish/app/composables/useSubmission";
 
 const { t } = useI18n();
 const { nav } = useAppConfig();
