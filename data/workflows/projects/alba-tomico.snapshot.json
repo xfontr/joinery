@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-11-29T18:31:25.581Z",
+    "syncedAt": "2026-11-29T18:59:29.727Z",
     "milestone": "Alba Tomico",
     "issues": [
         {
@@ -26,18 +26,23 @@
         },
         {
             "number": 545,
-            "title": "Visual baseline and bug inventory, ImageKit content model, Hosting, rendering and rebuilds",
+            "title": "Visual baseline and bug inventory, ImageKit content model",
             "url": "https://github.com/xfontr/joinery/issues/545",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
-                "hosting-rendering",
                 "imagekit-content-model",
                 "visual-baseline"
             ],
             "createdAt": "2026-11-27T23:37:21Z",
-            "closedAt": null,
-            "activity": [],
+            "closedAt": "2026-11-29T18:59:29.727Z",
+            "activity": [
+                "2026-11-28",
+                "2026-11-28",
+                "2026-11-28",
+                "2026-11-28",
+                "2026-11-29"
+            ],
             "blockedBy": [],
             "branch": false,
             "pr": false,

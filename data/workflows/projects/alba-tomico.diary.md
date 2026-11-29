@@ -11,3 +11,4 @@ What in the workflow worked and what went wrong. The format and when to write ar
 - 2026-11-29 · estimate · #547 · 8 SP, took about 1 h: the port was quick; measuring against live showed the box units were off, and #546's missed coverage had to be made up here
 - 2026-11-29 · friction · #546 · PR #551 merged with CI red on alba-tomico's coverage thresholds, because `pnpm check` runs `test` and not `test:coverage`; #547 brought it back
 - 2026-11-29 · map · #545 · the owner dropped hosting-rendering: the host is picked when ci-deploy is built, with no spike or report for it
+- 2026-11-29 · estimate · #545 · 10 SP, took about 1.5 h over two agents: the capture script and the read-only ImageKit listing took most of it
