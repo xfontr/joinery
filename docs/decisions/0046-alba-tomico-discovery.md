@@ -9,9 +9,9 @@ decision: proposed
 ## Context
 
 Alba Tomico's portfolio is a Nuxt 3 app in its own repo, reading every photo from ImageKit. It moves
-to `apps/alba-tomico` pixel for pixel. #545 bundles three spikes: the visual baseline and bug
-inventory, the ImageKit content model, and hosting. The first two are answered from the old
-source, the live site and a read-only listing of the account; hosting is still open.
+to `apps/alba-tomico` pixel for pixel. #545 bundles two spikes, the visual baseline and bug
+inventory and the ImageKit content model, answered from the old source, the live site and a
+read-only listing of the account.
 
 ## Result so far
 
@@ -138,4 +138,3 @@ POST or a small function that checks the signature first.
 
 - Whether a dashboard upload fires `file.created` and whether the account's plan includes webhooks,
   which the docs don't say.
-- The prerendered prototype on Netlify and Cloudflare Pages, which needs both deploys.
