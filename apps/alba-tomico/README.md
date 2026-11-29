@@ -40,6 +40,26 @@ Every view still comes from [`server/utils/mockViews.ts`](./server/utils/mockVie
 mock declares. ImageKit is already the configured vendor, and
 `useContent(event).getGallery(view)` is what replaces the mock.
 
+## Deployment
+
+GitHub Actions builds and Netlify hosts, as for
+[huella-legal](../huella-legal/README.md#deployment)
+([`deploy-alba-tomico.yml`](../../.github/workflows/deploy-alba-tomico.yml)). The `alba-tomico`
+Netlify project holds the build command, the publish directory and `NUXT_SITE_ENV` per context.
+
+| Trigger | Deploys |
+| --- | --- |
+| Push to `master` | Production, when [`netlify-ignore.sh`](./netlify-ignore.sh) finds a relevant change |
+| Pull request | A preview, linked in one PR comment |
+| By hand | Production |
+| Upload to ImageKit | Production, built by Netlify itself through the project's `ImageKit upload` build hook |
+
+- The project's builds stay active, since a stopped project ignores its build hooks;
+  [`netlify.toml`](./netlify.toml) cancels every Git-triggered build instead.
+- `ALBA_TOMICO_NETLIFY_SITE_ID` is a repo variable, `ALBA_TOMICO_NETLIFY_BUILD_HOOK` a secret holding
+  the hook's URL, and `NETLIFY_AUTH_TOKEN` is shared with huella-legal. Fork and Dependabot PRs
+  get none of them and pass without a preview.
+
 ## Copy
 
 Every string is in [`i18n/locales/en.json`](./i18n/locales/en.json), carried over from the old

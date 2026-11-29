@@ -99,6 +99,7 @@ GitHub Actions, named as the Actions tab shows them rather than by filename.
 | Capability | Declared in | Explained in |
 | --- | --- | --- |
 | `CI` | [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) | [`README.md`](../README.md) |
+| `Deploy / Alba Tomico` | [`.github/workflows/deploy-alba-tomico.yml`](../.github/workflows/deploy-alba-tomico.yml) | [`apps/alba-tomico/README.md`](../apps/alba-tomico/README.md) |
 | `Deploy / Developer portal` | [`.github/workflows/deploy-developer-portal.yml`](../.github/workflows/deploy-developer-portal.yml) | [`README.md`](../README.md) |
 | `Deploy / Huella Legal` | [`.github/workflows/deploy-huella-legal.yml`](../.github/workflows/deploy-huella-legal.yml) | [`README.md`](../README.md) |
 | `Deploy / Portfolio` | [`.github/workflows/deploy-portfolio.yml`](../.github/workflows/deploy-portfolio.yml) | [`apps/portfolio/README.md`](../apps/portfolio/README.md) |

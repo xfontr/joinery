@@ -236,10 +236,11 @@ const tabs = (wrapper: VueWrapper) =>
 
 afterEach(() => {
     docs.readmes = [];
-    useRuntimeConfig().public.repoUrl = "";
 });
 
 beforeEach(() => {
+    // An app `.env` sets `NUXT_PUBLIC_REPO_URL`, which would send the first test to live GitHub
+    useRuntimeConfig().public.repoUrl = "";
     useNuxtApp().$i18n.mergeLocaleMessage("en", MESSAGES);
 });
 
