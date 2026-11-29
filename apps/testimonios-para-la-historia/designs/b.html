@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>B · Revista — Testimonios para la Historia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root{--paper:#f7f4ee;--paper2:#efe9df;--ink:#16130f;--ink2:#564f46;--rule:#d9d0c3;--red:#a3161c;--night:#121010;--nink:#f3eee6;--nink2:#b4ab9e;--nrule:#38322f;--serif:"Newsreader",Georgia,serif;--sans:"Inter",system-ui,sans-serif;--w:1320px;--g:clamp(16px,3.2vw,44px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:66px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--serif);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit}ul,ol{list-style:none;margin:0;padding:0}p,h1,h2,h3,figure,blockquote{margin:0}
+h1,h2,h3{font-weight:450;line-height:1.04;letter-spacing:-.02em;text-wrap:balance}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 var(--g)}
+.eyebrow{font:600 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;font:500 15px var(--sans);text-decoration:none;border:1.5px solid currentColor}
+.btn.solid{background:var(--paper);color:var(--ink);border-color:var(--paper)}.btn.solid:hover{background:var(--red);border-color:var(--red);color:#fff}
+.btn.ghost{color:#fff}.btn.ghost:hover{background:#fff;color:var(--ink)}
+.btn.ink{background:var(--ink);color:var(--paper);border-color:var(--ink)}.btn.ink:hover{background:var(--red);border-color:var(--red)}
+
+header.top{position:sticky;top:0;z-index:30;background:rgba(247,244,238,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}.brand img{width:32px}
+.brand b{display:block;font:600 19px/1.1 var(--serif)}.brand small{display:block;font:12px var(--sans);color:var(--ink2)}
+nav.main{display:flex;gap:28px;font:15px var(--sans)}nav.main a{text-decoration:none;padding:4px 0;border-bottom:1.5px solid transparent}nav.main a:hover{border-color:var(--red)}
+.menu-toggle{display:none}
+
+/* hero */
+.hero{position:relative;background:#14110f;overflow:hidden}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:2px;height:min(86vh,800px);overflow:hidden;align-content:start}
+.tile{aspect-ratio:4/5;overflow:hidden;background:#2b2724;cursor:pointer}
+.tile img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:grayscale(1) sepia(.28) contrast(1.05) brightness(.95);transition:filter .35s,opacity .45s,transform .35s}
+.tile:hover img{filter:none;transform:scale(1.06)}
+.tile.swap img{opacity:0}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(20,17,15,0) 18%,rgba(20,17,15,.7) 46%,rgba(20,17,15,.95) 82%)}
+.hero-copy{position:absolute;left:0;right:0;bottom:clamp(28px,5vw,64px);color:#fff;pointer-events:none}
+.hero-copy .wrap>*{pointer-events:auto}
+.hero-copy .eyebrow{color:#d9d0c3}
+.hero h1{font-size:clamp(42px,6.4vw,96px);font-weight:400;max-width:14ch;margin-bottom:22px}
+.hero h1 em{font-style:italic;color:#f0c9a8}
+.hero-row{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap}
+.hero-row p{max-width:44ch;font-size:19px;line-height:1.5;color:#e9e2d8}
+.hero-row p b{color:#fff;font-weight:600}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+
+/* editor's letter */
+.letter{padding:88px 0 72px}
+.letter-grid{display:grid;grid-template-columns:3fr 9fr;gap:56px}
+.letter-grid .side{font:14px/1.5 var(--sans);color:var(--ink2);border-top:2px solid var(--ink);padding-top:14px}
+.letter-body{columns:2;column-gap:44px;font-size:19px;line-height:1.6}
+.letter-body p+p{margin-top:14px}
+.letter-body .dc::first-letter{float:left;font:500 84px/.78 var(--serif);margin:8px 10px 0 0;color:var(--red)}
+.letter-body b{font-weight:600}
+
+.figs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);background:var(--paper2)}
+.figs div{padding:30px 22px 32px;border-left:1px solid var(--rule)}.figs div:first-child{border:0}
+.figs b{display:block;font:400 clamp(36px,3.8vw,58px)/1 var(--serif);letter-spacing:-.03em;margin-bottom:8px}
+.figs span{font:14px var(--sans);color:var(--ink2)}
+
+section.block{padding:96px 0}
+.head{max-width:820px;margin-bottom:48px}.head h2{font-size:clamp(32px,3.2vw,48px)}
+.head p{color:var(--ink2);margin-top:14px;max-width:52ch}
+
+.qtop{display:grid;grid-template-columns:7fr 5fr;gap:64px;padding-bottom:56px;margin-bottom:48px;border-bottom:1px solid var(--rule)}
+#q-feature blockquote{font:italic 400 clamp(28px,3vw,44px)/1.18 var(--serif);text-indent:-.4em}
+#q-feature blockquote::before{content:"“";color:var(--red)}#q-feature blockquote::after{content:"”";color:var(--red)}
+.cite{display:flex;flex-direction:column;margin-top:20px;padding-top:12px;border-top:1.5px solid var(--ink);max-width:340px}
+.cite b{font:600 15px var(--sans)}.cite span{font:13px var(--sans);color:var(--ink2)}
+#q-obama{background:var(--paper2);border-left:3px solid var(--red);padding:26px 28px;align-self:end}
+.q-label{font:600 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:10px}
+#q-obama blockquote{font-size:18px;line-height:1.5}
+#q-obama .cite{border-top-width:1px}
+mark{background:none;font-weight:600;box-shadow:inset 0 -.42em 0 rgba(163,22,28,.15)}
+#q-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:44px 48px}
+#q-grid blockquote{font-size:18px;line-height:1.5}
+#q-grid blockquote::before{content:"“";display:block;font-size:52px;line-height:.7;height:24px;color:var(--red)}
+#q-grid .cite{border-top:1px solid var(--rule)}
+
+.books{background:var(--night);color:var(--nink)}
+.books .eyebrow,.books .head p{color:var(--nink2)}
+.feature{display:grid;grid-template-columns:6fr 5fr;gap:64px;align-items:center;margin-bottom:80px}
+.feature .art{background:radial-gradient(60% 55% at 50% 45%,#3a3230 0%,rgba(18,16,16,0) 70%);padding:24px}
+.feature img{max-height:560px;width:auto;margin:0 auto;filter:drop-shadow(0 36px 46px rgba(0,0,0,.6))}
+.no{font:300 clamp(88px,10vw,150px)/.85 var(--serif);letter-spacing:-.04em;margin-bottom:20px}.no small{font-size:.3em;color:#e2575c;vertical-align:top;margin-right:6px}
+.feature h3{font-size:clamp(32px,3vw,44px)}.feature .sub{font:italic 24px var(--serif);color:var(--nink2);margin:4px 0 18px}
+.feature p{max-width:46ch;margin-bottom:26px}
+.shelf-title{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--nrule);padding-bottom:12px;margin:0 0 28px}
+.shelf-title h3{font-size:26px}.shelf-title span{font:13px var(--sans);color:var(--nink2)}
+.shelf{display:grid;grid-template-columns:repeat(9,1fr);gap:32px 18px;margin-bottom:64px}
+.book .cover{aspect-ratio:3/4;display:flex;align-items:flex-end;justify-content:center}
+.book img{max-height:100%;width:auto;filter:drop-shadow(0 14px 16px rgba(0,0,0,.55))}
+.b-title{display:block;margin-top:12px;font-size:14px;line-height:1.3}.b-year{font:12px var(--sans);color:var(--nink2)}
+.shelf.sq{grid-template-columns:repeat(11,1fr)}.shelf.sq .cover{aspect-ratio:1}.shelf.nv{grid-template-columns:repeat(12,1fr);margin-bottom:0}
+
+.tools{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px;padding-bottom:20px;border-bottom:1px solid var(--ink)}
+.search{display:flex;align-items:center;border:1.5px solid var(--ink);background:#fff;padding:0 14px;min-width:320px}
+.search input{border:0;outline:0;font:15px var(--sans);height:46px;flex:1;background:none}
+#people{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:22px 12px}
+.person{min-width:0}.person[hidden]{display:none}
+#people .tile img{filter:grayscale(1) sepia(.2)}
+.p-name{display:block;margin-top:7px;font:600 13px/1.25 var(--serif);overflow-wrap:break-word}
+
+.lgrid{display:grid;grid-template-columns:4fr 8fr;gap:72px;align-items:start}
+.lgrid .head{position:sticky;top:110px}
+#letters{border-top:1px solid var(--ink)}
+#letters li{display:grid;grid-template-columns:110px 1fr;gap:4px 24px;padding:22px 0;border-bottom:1px solid var(--rule)}
+#letters time{grid-row:1/span 3;font:600 13px var(--sans);color:var(--ink2);padding-top:4px}
+#letters b{font:500 24px var(--serif)}#letters span{font:13px var(--sans);color:var(--ink2)}
+#letters q{font:italic 18px/1.5 var(--serif);margin-top:6px}
+
+.fgrid{display:grid;grid-template-columns:6fr 5fr;gap:72px;align-items:center}
+.fgrid img{width:100%;aspect-ratio:4/3.2;object-fit:cover;filter:grayscale(1) sepia(.15)}
+.fgrid figcaption{font:13px var(--sans);color:var(--ink2);margin-top:10px}
+.fgrid h2{font-size:clamp(48px,5vw,80px);margin-bottom:22px}
+.fgrid .lead{font-size:22px;line-height:1.45;margin-bottom:16px}.fgrid p+p{margin-top:14px;color:var(--ink2)}
+
+.contact{background:var(--ink);color:var(--nink);padding:96px 0}
+.cgrid{display:grid;grid-template-columns:6fr 5fr;gap:72px}
+.contact h2{font-size:clamp(48px,5vw,80px)}.contact .eyebrow,.contact .muted{color:var(--nink2)}
+.phone{display:inline-block;margin:32px 0 24px;font:400 clamp(40px,4vw,60px)/1 var(--serif);text-decoration:none;border-bottom:2px solid #e2575c}
+form{display:grid;gap:16px;background:#1e1a18;padding:36px}form label{display:grid;gap:6px;font:15px var(--sans)}
+form input,form textarea{font:16px var(--sans);padding:12px 14px;background:var(--night);border:1px solid #57504b;color:#fff}
+form .btn{background:var(--nink);color:var(--ink);border-color:var(--nink);justify-self:start}
+.form-status{font:14px var(--sans);min-height:1.3em}
+footer{background:var(--night);color:var(--nink2);font:13px var(--sans);padding:32px 0}footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+.tip{position:absolute;z-index:50;background:var(--ink);color:#fff;padding:7px 10px;font:13px/1.3 var(--sans);max-width:240px;pointer-events:none}
+.tip strong{display:block}.tip span{color:#c9c1b6;font-size:12px}
+
+@media (max-width:1024px){
+  nav.main{display:none}.menu-toggle{display:inline-flex;font:500 15px var(--sans);background:none;border:1.5px solid var(--ink);padding:7px 14px}
+  body.nav-open nav.main{display:flex;flex-direction:column;position:absolute;top:64px;left:0;right:0;background:var(--paper);padding:12px var(--g) 20px;gap:14px;border-bottom:1px solid var(--ink)}
+  .letter-grid,.qtop,.feature,.lgrid,.fgrid,.cgrid{grid-template-columns:1fr}.lgrid .head{position:static}
+  #q-grid{grid-template-columns:1fr 1fr}.shelf{grid-template-columns:repeat(5,1fr)}.shelf.sq,.shelf.nv{grid-template-columns:repeat(6,1fr)}
+}
+@media (max-width:640px){
+  .brand small{display:none}.wall{grid-template-columns:repeat(auto-fill,minmax(46px,1fr));height:92vh}
+  .letter-body{columns:1}.figs{grid-template-columns:1fr 1fr}.figs div:nth-child(3){border:0}.figs div:nth-child(n+3){border-top:1px solid var(--rule)}
+  #q-grid{grid-template-columns:1fr}.shelf{grid-template-columns:repeat(3,1fr)}.shelf.sq,.shelf.nv{grid-template-columns:repeat(4,1fr)}
+  #people{grid-template-columns:repeat(3,1fr)}.search{min-width:0;width:100%}#letters li{grid-template-columns:1fr}#letters time{grid-row:auto}
+}
+.shelf>li{min-width:0}.b-title{overflow-wrap:break-word}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#"><img src="img/logo.png" alt="" /><span><b>Testimonios para la Historia</b><small>Editora · Barcelona</small></span></a>
+  <button class="menu-toggle" aria-expanded="false">Menú</button>
+  <nav class="main"><a href="#protagonistas">Protagonistas</a><a href="#libros">La colección</a><a href="#reconocimientos">Reconocimientos</a><a href="#fundador">El fundador</a><a href="#contacto">Contacto</a></nav>
+</div></header>
+
+<section class="hero">
+  <ul class="wall" data-wall="320" data-live aria-label="Protagonistas"></ul>
+  <div class="shade"></div>
+  <div class="hero-copy"><div class="wrap">
+    <p class="eyebrow">Colección Testimonios para la Historia · desde 2003</p>
+    <h1>La historia reciente de España, <em>en primera persona.</em></h1>
+    <div class="hero-row"><p>Presidentes, empresarios, científicos, artistas y deportistas: <b>más de 10.000 protagonistas</b> han dejado su testimonio en nuestros <b>52 libros</b>.</p>
+    <div class="actions"><a class="btn solid" href="#protagonistas">Conozca a los protagonistas</a><a class="btn ghost" href="#libros">Ver la colección</a></div></div>
+  </div></div>
+</section>
+
+<section class="letter"><div class="wrap letter-grid">
+  <div class="side"><p class="eyebrow" style="color:var(--ink)">La editorial</p>Testimonios para la Historia, S.L. Editora. Fundada por Àngel Font, dirigida por Àldric Font.</div>
+  <div class="letter-body">
+    <p class="dc">En estas páginas han dejado su testimonio dos presidentes del Gobierno, <b>Adolfo Suárez</b> y <b>Leopoldo Calvo-Sotelo</b>; deportistas como <b>Johan Cruyff</b> y dirigentes como <b>Joan Antoni Samaranch</b>; artistas como <b>Josep Carreras</b> y <b>Ricard Bofill</b>; empresarios como <b>Juan Roig</b> y <b>José Manuel Lara</b>; periodistas como <b>Julia Otero</b> e <b>Iñaki Gabilondo</b>.</p>
+    <p>Junto a ellos, miles de profesionales —médicos, abogados, arquitectos, rectores, emprendedores— que rara vez salen en los titulares y que, sin embargo, tejen la historia del país década a década.</p>
+    <p>Cada volumen reúne sus voces en primera persona, en libros de gran formato pensados para durar. Una verdadera lección de intrahistoria para el futuro.</p>
+  </div>
+</div></section>
+
+<div class="wrap"><div class="figs"><div><b>10.000</b><span>protagonistas en nuestras páginas</span></div><div><b>52</b><span>libros publicados</span></div><div><b>2.000.000</b><span>ejemplares difundidos</span></div><div><b>30</b><span>años recopilando la historia</span></div></div></div>
+
+<section class="block"><div class="wrap">
+  <div class="head"><p class="eyebrow">Lo que dicen de nuestra obra</p><h2>Jefes de Estado, presidentes y rectores han escrito sobre estos libros.</h2></div>
+  <div class="qtop"><figure id="q-feature"></figure><figure id="q-obama"></figure></div>
+  <ul id="q-grid"></ul>
+</div></section>
+
+<section class="block books" id="libros"><div class="wrap">
+  <div class="head"><p class="eyebrow">La colección</p><h2>Libros de gran formato, editados para perdurar.</h2></div>
+  <div class="feature">
+    <div class="art"><img src="img/b/portadacrisisvivienda-png.webp" alt="Crisis de la vivienda" /></div>
+    <div><p class="no"><small>Nº</small>19</p><p class="eyebrow" style="color:#e2575c">Novedad · 2026</p><h3>Crisis de la vivienda</h3><p class="sub">Inmobiliaria y construcción</p>
+    <p>Más de noventa profesionales de todo el territorio nacional —arquitectura, urbanismo, formación, alquiler y seguridad jurídica— explican en primera persona la crisis que define esta década.</p>
+    <a class="btn solid" href="#contacto">Solicitar un ejemplar</a></div>
+  </div>
+  <div class="shelf-title"><h3>Testimonios para la Historia</h3><span>18 volúmenes · desde 2003</span></div><ul class="shelf" data-shelf="testimonios"></ul>
+  <div class="shelf-title"><h3>Personatges de Catalunya</h3><span>21 volúmenes</span></div><ul class="shelf sq" data-shelf="personatges"></ul>
+  <div class="shelf-title"><h3>Obra de Àngel Font</h3><span>Novela y ensayo</span></div><ul class="shelf nv" data-shelf="obra"></ul>
+</div></section>
+
+<section class="block" id="protagonistas"><div class="wrap">
+  <div class="tools"><div class="head" style="margin:0"><p class="eyebrow">Nuestros protagonistas</p><h2><span id="people-count"></span> rostros de los 10.000.</h2></div>
+  <label class="search"><input id="people-search" type="search" placeholder="Busque un nombre o un cargo" /></label></div>
+  <ul id="people"></ul>
+</div></section>
+
+<section class="block" id="reconocimientos" style="background:var(--paper2);border-top:1px solid var(--rule)"><div class="wrap lgrid">
+  <div class="head"><p class="eyebrow">Reconocimientos</p><h2>Cartas recibidas</h2><p>Cada volumen llega a las instituciones del país. Estas son algunas de las respuestas, en sus propias palabras.</p></div>
+  <ol id="letters"></ol>
+</div></section>
+
+<section class="block" id="fundador"><div class="wrap fgrid">
+  <figure><img src="img/af-trias.jpg" alt="Àngel Font con Xavier Trias" /><figcaption>Àngel Font, a la derecha, con Xavier Trias, exalcalde de Barcelona.</figcaption></figure>
+  <div><p class="eyebrow">El fundador</p><h2>Àngel Font</h2>
+  <p class="lead">Formado en la disciplina conventual de la Orden de Predicadores, fundó una multinacional del sector fotográfico antes de dedicar casi tres décadas a editar libros de historia.</p>
+  <p>En 2003 inició Testimonios para la Historia con <i>La transición política española</i>, que reunió a sesenta personalidades de toda España. Hoy la editorial está dirigida por su hijo, <b>Àldric Font</b>.</p></div>
+</div></section>
+
+<section class="contact" id="contacto"><div class="wrap cgrid">
+  <div><p class="eyebrow">Contacto</p><h2>Hablemos.</h2><p class="muted" style="margin-top:14px;max-width:44ch">Si nuestro equipo se ha puesto en contacto con usted, o desea formar parte de una próxima edición, estaremos encantados de atenderle.</p>
+  <a class="phone" href="tel:+34931599477">931 599 477</a><p style="font:15px/1.6 var(--sans)">direccio@testimoniosparalahistoria.com<br />Villarroel 216–218, 5º 2ª · 08036 Barcelona</p></div>
+  <form id="contact-form" novalidate><label>Nombre<input required /></label><label>Correo electrónico<input type="email" required /></label><label>Mensaje<textarea rows="5" required></textarea></label><button class="btn" type="submit">Enviar mensaje</button><p class="form-status" role="status"></p></form>
+</div></section>
+<footer><div class="wrap"><span>© 2026 Testimonios para la Historia, S.L. Editora</span><span>LinkedIn · Instagram · YouTube · X</span></div></footer>
+<script src="data.js"></script><script src="faces.js"></script><script src="common.js"></script>
+</body>
+</html>

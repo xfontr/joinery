@@ -23,20 +23,21 @@ practices, the shared packages they build on, and the tooling that keeps them co
 <!-- docs:map:layout -->
 ```
 packages/
-    configs/          @joinery/configs — shared ESLint, Vitest, Playwright and tsconfig presets
-    content/          @joinery/content — CMS entries, taxonomies and galleries + a Nuxt module
-    i18n/             @joinery/i18n — translations core + a Nuxt module
-    observability/    @joinery/observability — Grafana Faro in the browser, OpenTelemetry on the server
+    configs/                      @joinery/configs — shared ESLint, Vitest, Playwright and tsconfig presets
+    content/                      @joinery/content — CMS entries, taxonomies and galleries + a Nuxt module
+    i18n/                         @joinery/i18n — translations core + a Nuxt module
+    observability/                @joinery/observability — Grafana Faro in the browser, OpenTelemetry on the server
 apps/
-    alba-tomico/      @joinery/alba-tomico — Alba Tomico, a photographer's portfolio port (Nuxt 4)
-    developer-portal/ @joinery/developer-portal — the repository's developer portal over its docs, projects, architecture, workflows and engineering health
-    huella-legal/     @joinery/huella-legal — Huella Legal, a WIP law blog redesign (Nuxt 4)
-    marina-roustan/   @joinery/marina-roustan — Marina Roustan, a website rebuild (Nuxt 4)
-    portfolio/        @joinery/portfolio — Xifré Font's personal site: the method, the work and the project maps
-    wp-editor/        @joinery/wp-editor — local-only review-and-apply tool for bulk edits to WordPress posts and pages
+    alba-tomico/                  @joinery/alba-tomico — Alba Tomico, a photographer's portfolio port (Nuxt 4)
+    developer-portal/             @joinery/developer-portal — the repository's developer portal over its docs, projects, architecture, workflows and engineering health
+    huella-legal/                 @joinery/huella-legal — Huella Legal, a WIP law blog redesign (Nuxt 4)
+    marina-roustan/               @joinery/marina-roustan — Marina Roustan, a website rebuild (Nuxt 4)
+    portfolio/                    @joinery/portfolio — Xifré Font's personal site: the method, the work and the project maps
+    testimonios-para-la-historia/ @joinery/testimonios-para-la-historia — raw design mock-ups for the Testimonios para la Historia redesign
+    wp-editor/                    @joinery/wp-editor — local-only review-and-apply tool for bulk edits to WordPress posts and pages
 infrastructure/
-    scripts/          @joinery/scripts — repo-local dev tooling, one folder per script
-    translations/     @joinery/translations — TMS serving the locale files over HTTP
+    scripts/                      @joinery/scripts — repo-local dev tooling, one folder per script
+    translations/                 @joinery/translations — TMS serving the locale files over HTTP
 ```
 <!-- /docs:map:layout -->
 
@@ -60,7 +61,7 @@ Projects are layered with Nx tags (declared in each `package.json` under `nx.tag
 <!-- docs:map:type-tags -->
 | Tag | May depend on | Who has it |
 | --- | --- | --- |
-| `type:app` | `type:integration`, `type:observability`, `type:config` | `alba-tomico`, `developer-portal`, `huella-legal`, `marina-roustan`, `portfolio`, `wp-editor` |
+| `type:app` | `type:integration`, `type:observability`, `type:config` | `alba-tomico`, `developer-portal`, `huella-legal`, `marina-roustan`, `portfolio`, `testimonios-para-la-historia`, `wp-editor` |
 | `type:integration` | `type:config` | `content`, `i18n` |
 | `type:observability` | `type:config` | `observability` |
 | `type:infra` | `type:config` | `translations` |
@@ -78,6 +79,7 @@ Every project also carries exactly one `scope:*` tag, and both rules apply at on
 | `scope:huella-legal` | `scope:huella-legal`, `scope:shared` | `huella-legal` |
 | `scope:marina-roustan` | `scope:marina-roustan`, `scope:shared` | `marina-roustan` |
 | `scope:portfolio` | `scope:portfolio`, `scope:shared` | `portfolio` |
+| `scope:testimonios-para-la-historia` | `scope:testimonios-para-la-historia`, `scope:shared` | `testimonios-para-la-historia` |
 | `scope:internal` | `scope:internal`, `scope:shared` | `developer-portal`, `wp-editor` |
 | `scope:tooling` | `scope:tooling`, `scope:shared` | `scripts` |
 | `scope:infra` | `scope:infra`, `scope:shared` | `translations` |

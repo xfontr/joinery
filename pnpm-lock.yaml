@@ -731,6 +731,12 @@ importers:
         specifier: ^4.166.0
         version: 4.168.0(@types/node@26.6.11)(vitest@5.1.2)
 
+  apps/testimonios-para-la-historia:
+    devDependencies:
+      '@joinery/configs':
+        specifier: workspace:*
+        version: link:../../packages/configs
+
   apps/wp-editor:
     dependencies:
       '@codemirror/lang-html':
