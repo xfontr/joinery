@@ -70,7 +70,7 @@ const VIEWS = {
     }),
 } as const satisfies Record<ViewName, () => View>;
 
-export const VIEW_NAMES = Object.keys(VIEWS) as ViewName[];
+const VIEW_NAMES = Object.keys(VIEWS) as ViewName[];
 
 export const mockView = (name: string): View | undefined =>
     VIEW_NAMES.includes(name as ViewName) ? VIEWS[name as ViewName]() : undefined;
