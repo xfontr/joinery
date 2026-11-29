@@ -1,4 +1,7 @@
 {
+    "meta": {
+        "title": "Alba Tomico"
+    },
     "error": {
         "head": "{status} · Alba Tomico",
         "notFound": "The frame is empty",
@@ -6,5 +9,27 @@
         "cta": "Don't worry — beauty is just one click away.",
         "home": "Go back home",
         "retry": "Try again"
+    },
+    "menu": {
+        "menu": "Menu",
+        "menuLanding": "MENU",
+        "contactLanding": "CONTACT",
+        "home": "Home",
+        "work": "Work",
+        "editorial": "Editorial",
+        "travel": "Travel",
+        "still-life": "Still life",
+        "contact": "Contact",
+        "close": "Close"
+    },
+    "contact": {
+        "description": "FASHION & BEAUTY PHOTOGRAPHER",
+        "location": "BARCELONA/MILANO/ WORLDWIDE",
+        "inquiries": "Comissions and inquiries {email}",
+        "instagram": "{'@'}ALBATOMICO"
+    },
+    "invert": {
+        "toggle": "⚡️",
+        "label": "Invert the colours"
     }
 }

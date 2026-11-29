@@ -17,13 +17,21 @@ old site lacked one.
 | Old variable | Token | Class |
 | --- | --- | --- |
 | `$color-primary`, `$color-secondary` | `--color-paper` (white), `--color-ink` (black) | Only through a role: `bg-default`, `text-default`, `bg-inverted`, `text-inverted` |
-| `$distances-s/m/l` | `--spacing-s/m/l` | `p-m`, `gap-s`, `mb-l` |
+| `$distances-s/m/l` | `--spacing-s/m/l`, plus `--spacing-toggle` for the invert toggle's hard-coded 2 rem | `p-m`, `gap-s`, `mb-l`, `right-toggle` |
 | `$font-size-m/l/xl/xxl` | `--text-m/l/xl/xxl`, plus `--text-status` for the error page's 1.5 × xxl | `text-l` |
 | `$z-index-s…xxl` | `--z-index-s…xxl` | `z-m` |
 
-`text-xl` is the old site's 2.75 rem, not Tailwind's. The lint bans in
+`text-xl` is the old site's 2.75 rem, not Tailwind's: `main.css` clears Tailwind's type scale, so
+no size carries a line height other than the old reset's 1. The lint bans in
 [`eslint.config.ts`](./eslint.config.ts) reject every other colour, type size, spacing step and
 z-index.
+
+## Invert
+
+The ⚡️ toggle sets `data-theme="invert"` on `<body>`, which swaps every role between paper and
+ink, and lays `backdrop-filter: invert(1)` over the page. An element the old site painted white
+whatever the theme, such as the navigation bar and a project's hover title, carries
+`data-theme="default"` to keep the default roles.
 
 The table below is the output of `pnpm brand:contrast
 apps/alba-tomico/layers/design/app/assets/main.css`. Re-run it and replace the table after any

@@ -10,10 +10,9 @@ export default defineNuxtConfig({
         },
     },
 
+    // Per family, since Nuxt UI's default weights merge into `defaults` and would add 400, the
+    // weight the old site never loaded and so rendered in 300
     fonts: {
-        defaults: {
-            weights: [300, 600, 900],
-            preload: true,
-        },
+        families: [{ name: "Montserrat", weights: [300, 600, 900], preload: true }],
     },
 });

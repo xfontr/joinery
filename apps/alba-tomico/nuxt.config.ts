@@ -29,6 +29,15 @@ export default defineNuxtConfig({
         detectBrowserLanguage: false,
     },
 
+    runtimeConfig: {
+        public: {
+            contact: {
+                email: "albagtomico@gmail.com",
+                instagram: "https://www.instagram.com/albatomico/",
+            },
+        },
+    },
+
     routeRules: {
         "/": { prerender: true },
     },

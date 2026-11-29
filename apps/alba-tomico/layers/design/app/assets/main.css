@@ -11,7 +11,16 @@
     --spacing-s: 1rem;
     --spacing-m: 1.5rem;
     --spacing-l: 3rem;
+    --spacing-toggle: 2rem;
 
+    /* The old media queries were `max-width` 480, 768, 1024 and 1280, so each step starts 1 px above */
+    --breakpoint-phone: 481px;
+    --breakpoint-tablet: 769px;
+    --breakpoint-laptop: 1025px;
+    --breakpoint-desktop: 1281px;
+
+    /* Clears Tailwind's scale, whose `--text-xl--line-height` would outlive the token below */
+    --text-*: initial;
     --text-m: 1.25rem;
     --text-l: 2rem;
     --text-xl: 2.75rem;
@@ -26,7 +35,8 @@
 }
 
 /* Nuxt UI's semantic roles on the site's two colours. Dark only: colour mode is off. */
-:root {
+:root,
+[data-theme="default"] {
     --ui-bg: var(--color-ink);
     --ui-bg-muted: var(--color-ink);
     --ui-bg-elevated: var(--color-ink);
@@ -46,6 +56,29 @@
     --ui-border-inverted: var(--color-ink);
 
     --ui-primary: var(--color-paper);
+}
+
+/* The invert toggle's theme, set on <body> so <html> keeps the old site's black canvas */
+[data-theme="invert"] {
+    --ui-bg: var(--color-paper);
+    --ui-bg-muted: var(--color-paper);
+    --ui-bg-elevated: var(--color-paper);
+    --ui-bg-accented: var(--color-paper);
+    --ui-bg-inverted: var(--color-ink);
+
+    --ui-text-dimmed: var(--color-ink);
+    --ui-text-muted: var(--color-ink);
+    --ui-text-toned: var(--color-ink);
+    --ui-text: var(--color-ink);
+    --ui-text-highlighted: var(--color-ink);
+    --ui-text-inverted: var(--color-paper);
+
+    --ui-border: var(--color-ink);
+    --ui-border-muted: var(--color-ink);
+    --ui-border-accented: var(--color-ink);
+    --ui-border-inverted: var(--color-paper);
+
+    --ui-primary: var(--color-ink);
 }
 
 /* The old site's `:root`, and the line height and text rendering from its reset */

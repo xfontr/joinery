@@ -2,8 +2,11 @@ import { mount } from "@vue/test-utils";
 import { describe, expect, it } from "vitest";
 import App from "./app.vue";
 
+const InvertEffect = { template: "<div data-shell='invert' />" };
+
 const global = {
     stubs: {
+        InvertEffect,
         NuxtLayout: { template: "<div data-shell='layout'><slot /></div>" },
         NuxtPage: { template: "<div data-shell='page' />" },
     },

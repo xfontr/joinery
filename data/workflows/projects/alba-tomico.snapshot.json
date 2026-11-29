@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-11-28T00:40:39.090Z",
+    "syncedAt": "2026-11-29T18:04:41.208Z",
     "milestone": "Alba Tomico",
     "issues": [
         {
@@ -48,16 +48,22 @@
             "number": 546,
             "title": "Layouts, navigation and menu, Landing and contact, Work and travel grids",
             "url": "https://github.com/xfontr/joinery/issues/546",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "grid-views",
                 "landing-contact",
                 "shell-and-menu"
             ],
             "createdAt": "2026-11-28T00:24:41Z",
-            "closedAt": null,
-            "activity": [],
+            "closedAt": "2026-11-29T18:04:41.208Z",
+            "activity": [
+                "2026-11-28",
+                "2026-11-28",
+                "2026-11-28",
+                "2026-11-28",
+                "2026-11-28"
+            ],
             "blockedBy": [
                 {
                     "number": 544,
@@ -81,12 +87,14 @@
             ],
             "createdAt": "2026-11-28T00:24:52Z",
             "closedAt": null,
-            "activity": [],
+            "activity": [
+                "2026-11-28"
+            ],
             "blockedBy": [
                 {
                     "number": 546,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-11-29T18:04:41.208Z"
                 }
             ],
             "branch": false,
@@ -105,12 +113,14 @@
             ],
             "createdAt": "2026-11-28T00:25:04Z",
             "closedAt": null,
-            "activity": [],
+            "activity": [
+                "2026-11-28"
+            ],
             "blockedBy": [
                 {
                     "number": 546,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-11-29T18:04:41.208Z"
                 }
             ],
             "branch": false,
@@ -133,8 +143,8 @@
             "blockedBy": [
                 {
                     "number": 546,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-11-29T18:04:41.208Z"
                 },
                 {
                     "number": 547,
