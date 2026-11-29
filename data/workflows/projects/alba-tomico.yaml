@@ -100,7 +100,7 @@ extras:
       ready before the effects that show them.
     reuse: { plan: method, from: apps/huella-legal/server/plugins/cdn.ts }
     doneWhen:
-      - Every page reads ImageKit, and the mock views in server/utils/mockViews.ts are gone.
+      - Every page reads ImageKit, and the mock views in layers/genres/server/adapters/mock.ts are gone.
       - Every image is served through ImageKit transforms with width and height set.
       - The menu carousel and landing rotation renditions are loaded before they are shown.
 
@@ -158,6 +158,19 @@ extras:
     doneWhen:
       - Matches the baseline at 390, 768 and 1280 px, on the mock views.
       - An unknown project answers 404.
+
+  - id: architecture-review
+    stage: build
+    title: Architecture review
+    complexity: 5
+    dependsOn: [shell-and-menu, scatter-layout, project-page]
+    summary: The app brought in line with huella-legal's layer rules before the ImageKit work, every
+      page prerendered and SonarCloud clean.
+    reuse: { plan: method, from: apps/huella-legal/CLAUDE.md }
+    doneWhen:
+      - Domain logic lives in layers, and eslint.layerBoundaries enforces their edges.
+      - Every page is prerendered, and the menu reads only its carousel photos.
+      - SonarCloud's open findings are fixed, excluded as mock-ups, or listed as false positives.
 
   - id: motion
     stage: build

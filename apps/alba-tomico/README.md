@@ -3,6 +3,21 @@
 Nuxt 4 port of Alba Tomico's photography portfolio, pixel for pixel from the old site, with
 ImageKit as its content source.
 
+## Layers
+
+| Layer | Kind | What it owns |
+| --- | --- | --- |
+| `design` | Core | Every token, on Nuxt UI and Tailwind v4 |
+| `genres` | Core | The content: `/api/genres/<genre>`, `/api/backdrops/<home\|contact>`, `/api/menu`, the server-side scatter layout and the types |
+| `gallery` | Feature | Every page but the 404, and the prerender list |
+| `menu` | Feature | The navigation bar, the landing menu and the full menu with its carousels |
+
+The rules match [huella-legal's](../huella-legal/CLAUDE.md): the kit (`app/components/`,
+`app/composables/`, `i18n/`) uses only itself, cores use themselves and the kit, and features also
+use cores but never another feature, except that a feature's page may render one.
+`eslint.layerBoundaries` in [`eslint.config.ts`](./eslint.config.ts) enforces it. A cross-layer
+import reads `#layers/<name>/…`.
+
 ## Design
 
 The tokens and their contrast table are in [`DESIGN.md`](./DESIGN.md); every token lives in
@@ -13,7 +28,7 @@ The tokens and their contrast table are in [`DESIGN.md`](./DESIGN.md); every tok
 | Command | What it does |
 | --- | --- |
 | `pnpm dev` | Dev server. Reads no live site |
-| `pnpm build` | Production build into `.output/`, prerendering `/`. Also typechecks |
+| `pnpm build` | Production build into `.output/`, prerendering every page. Also typechecks |
 | `pnpm preview` | Preview the production build |
 | `pnpm test` | Vitest. `pnpm test:coverage` adds coverage |
 | `pnpm test:e2e` | Playwright against `.output/`. Build first, or run `nx test:e2e` |
@@ -24,21 +39,26 @@ The tokens and their contrast table are in [`DESIGN.md`](./DESIGN.md); every tok
 Same mechanism as [huella-legal](../huella-legal/README.md#environment): a variable a feature
 needs goes under `requiredEnv` in [`nuxt.config.ts`](./nuxt.config.ts), checked by
 [`modules/requiredEnv.ts`](./modules/requiredEnv.ts). None is listed yet; ImageKit's key joins it
-when the views read it.
+when the genres read it.
 
 | Variable | What it is |
 | --- | --- |
-| `NUXT_CONTENT_VENDOR_OPTIONS_PRIVATE_KEY` | ImageKit's private key. Server-only, read by [`@joinery/content`](../../packages/content/README.md#imagekit); nothing reads it until the views leave the mock |
+| `NUXT_CONTENT_VENDOR_OPTIONS_PRIVATE_KEY` | ImageKit's private key. Server-only, read by [`@joinery/content`](../../packages/content/README.md#imagekit); nothing reads it until the genres leave the mock |
 | `NUXT_SITE_ENV` | `production` on the production deploy and `preview` on every other deploy, unset in dev, CI and e2e builds. Only `production` fails on an unset required variable |
 
 A new variable goes in [`.env.example`](./.env.example) and a row here.
 
 ## Content
 
-Every view still comes from [`server/utils/mockViews.ts`](./server/utils/mockViews.ts) through
-`/api/views/<view>`, with grey SVG placeholders from `/mock-photos/<seed>.svg` at the sizes the
-mock declares. ImageKit is already the configured vendor, and
-`useContent(event).getGallery(view)` is what replaces the mock.
+Every genre and backdrop still comes from
+[`layers/genres/server/adapters/mock.ts`](./layers/genres/server/adapters/mock.ts), with grey SVG
+placeholders from `/mock-photos/<seed>.svg` at the sizes the mock declares. ImageKit is already the
+configured vendor, and `useContent(event).getGallery(folder)` is what replaces the mock.
+
+Every page is prerendered, crawling from the genres listed in
+[`layers/gallery/nuxt.config.ts`](./layers/gallery/nuxt.config.ts), so the scatter's physics runs
+once per build. An unknown path still renders on the server, as a 404.
+[0046](../../docs/decisions/0046-alba-tomico-discovery.md) has why.
 
 ## Deployment
 
@@ -69,8 +89,8 @@ site's `locales/en.json`.
 
 | Layer | Runs | Where | Command |
 | --- | --- | --- | --- |
-| `node` | Vitest on the [node preset](../../packages/configs/README.md) | `modules/`, `server/`, `shared/`, and `eslint.config.spec.ts` | `pnpm test` |
-| `nuxt` | Vitest in a booted Nuxt app on happy-dom, via `@nuxt/test-utils` | `app/` | `pnpm test` |
+| `node` | Vitest on the [node preset](../../packages/configs/README.md) | `modules/`, every layer's `server/` and `shared/`, and `eslint.config.spec.ts` | `pnpm test` |
+| `nuxt` | Vitest in a booted Nuxt app on happy-dom, via `@nuxt/test-utils` | `app/` and every layer's `app/` | `pnpm test` |
 | e2e | Playwright, Chromium only, at 390, 768 and 1280 px | [`e2e/`](./e2e) | `pnpm exec nx test:e2e @joinery/alba-tomico` |
 
 Both configs wrap the [`@joinery/configs`](../../packages/configs/README.md) presets. Pages are

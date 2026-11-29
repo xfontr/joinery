@@ -1,7 +1,7 @@
 <template>
     <div class="p-m">
         <header class="mb-l">
-            <NavigationMenu />
+            <MenuBar />
         </header>
 
         <main>
