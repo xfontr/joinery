@@ -47,12 +47,10 @@ class ImageKitProvider extends ContentProvider<ImageKitProviderOptions> {
     private async listFolder(path: string, skip = 0): Promise<ImageKitItem[]> {
         const credentials = btoa(`${this.options.privateKey}:`);
 
-        const { data } = await this.http.get<ImageKitItem[]>(FILES_PATH, {
+        const { data: page } = await this.http.get<ImageKitItem[]>(FILES_PATH, {
             headers: { Authorization: `Basic ${credentials}` },
             query: { path, type: "all", limit: PAGE_LIMIT, skip },
         });
-
-        const page = Array.isArray(data) ? data : [];
 
         if (page.length < PAGE_LIMIT) return page;
 
