@@ -19,11 +19,10 @@
                 :to="`/${genre.name}/${slot.slug}`"
                 class="group relative block"
             >
-                <img
-                    :src="projectCover(slot)?.src"
-                    :alt="projectCover(slot)?.alt"
-                    :width="projectCover(slot)?.width"
-                    :height="projectCover(slot)?.height"
+                <GenresPhoto
+                    v-if="projectCover(slot)"
+                    :photo="projectCover(slot)!"
+                    :sizes="PHOTO_SIZES.grid"
                     class="w-full object-cover"
                 />
                 <span
@@ -33,12 +32,10 @@
                     {{ slot.title }}
                 </span>
             </NuxtLink>
-            <img
+            <GenresPhoto
                 v-else-if="slot"
-                :src="slot.src"
-                :alt="slot.alt"
-                :width="slot.width"
-                :height="slot.height"
+                :photo="slot"
+                :sizes="PHOTO_SIZES.grid"
                 :loading="order > 8 ? 'lazy' : 'eager'"
                 class="size-full transition-transform duration-300"
                 :class="zoomable ? 'object-contain hover:scale-140' : 'object-cover'"

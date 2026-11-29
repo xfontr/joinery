@@ -1,9 +1,12 @@
-import { mockBackdrop } from "../../adapters/mock";
+import type { Photo } from "../../../shared/types/Photo";
+import { toPhoto } from "../../mappers/photo";
 
-export default defineEventHandler((event) => {
-    const photos = mockBackdrop(getRouterParam(event, "backdrop") ?? "");
+export default defineEventHandler(async (event): Promise<Photo[]> => {
+    const name = getRouterParam(event, "backdrop") ?? "";
 
-    if (!photos) throw createError({ status: 404 });
+    if (!isBackdrop(name)) throw createError({ status: 404 });
 
-    return photos;
+    const { photos } = await useContent(event).getGallery(name);
+
+    return photos.map(toPhoto);
 });

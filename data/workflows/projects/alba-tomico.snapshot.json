@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-11-29T21:49:27.395Z",
+    "syncedAt": "2026-11-29T22:33:28.024Z",
     "milestone": "Alba Tomico",
     "issues": [
         {
@@ -239,6 +239,24 @@
             "pr": false,
             "owner": false,
             "complexity": null
+        },
+        {
+            "number": 566,
+            "title": "Images from ImageKit",
+            "url": "https://github.com/xfontr/joinery/issues/566",
+            "state": "closed",
+            "reason": "completed",
+            "caps": [
+                "images"
+            ],
+            "createdAt": "2026-11-29T22:14:08Z",
+            "closedAt": "2026-11-29T22:33:28.024Z",
+            "activity": [],
+            "blockedBy": [],
+            "branch": true,
+            "pr": false,
+            "owner": false,
+            "complexity": 5
         }
     ],
     "noMilestone": []

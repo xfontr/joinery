@@ -17,3 +17,5 @@ What in the workflow worked and what went wrong. The format and when to write ar
 - 2026-11-29 · estimate · #557 · 8 SP, took about 1 h: copying the Huella workflow was quick; the build hook took most of it, because a stopped Netlify project ignores hooks, so builds stay active and an ignore command cancels the Git ones
 - 2026-11-29 · estimate · #564 · 5 SP, took about 2.5 h: the layer split was quick to move, and naming the core took three passes, since "view" covered both the genres and the home and contact backdrops
 - 2026-11-29 · map · #564 · a review after the page blocks found the app off huella-legal's layer rules and unprerendered, which no block covered, so architecture-review joined the map as an extra
+- 2026-11-29 · map · #566 · images' reuse named huella-legal's server/plugins/cdn.ts, which only marks 5xx no-store; huella's renditions are `@nuxt/image`'s `NuxtImg`, so that was the method copied
+- 2026-11-29 · estimate · #566 · 5 SP, took about 1.5 h: the mappers and routes were quick; prerendering reads ImageKit at build time, so the fake had to preload into the build, not just the e2e server

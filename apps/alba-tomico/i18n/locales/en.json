@@ -31,5 +31,8 @@
     "invert": {
         "toggle": "⚡️",
         "label": "Invert the colours"
+    },
+    "photo": {
+        "alt": "Photography by Alba Tomico"
     }
 }

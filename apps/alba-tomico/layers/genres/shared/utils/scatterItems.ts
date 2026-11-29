@@ -1,4 +1,5 @@
-import { GENRES, SCATTERED_GENRES } from "../constants";
+import { BACKDROPS, GENRES, SCATTERED_GENRES } from "../constants";
+import type { BackdropName } from "../types/BackdropName";
 import type { Genre } from "../types/Genre";
 import type { GenreName } from "../types/GenreName";
 import type { Photo } from "../types/Photo";
@@ -7,6 +8,9 @@ import type { ScatterItem } from "../types/Scatter";
 import type { ScatteredGenreName } from "../types/ScatteredGenreName";
 
 export const isGenre = (name: string): name is GenreName => GENRES.some((genre) => genre === name);
+
+export const isBackdrop = (name: string): name is BackdropName =>
+    BACKDROPS.some((backdrop) => backdrop === name);
 
 export const isScattered = (name: GenreName): name is ScatteredGenreName =>
     SCATTERED_GENRES.some((genre) => genre === name);

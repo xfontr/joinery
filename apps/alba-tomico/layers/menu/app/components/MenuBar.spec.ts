@@ -63,7 +63,7 @@ describe("navigation menu", () => {
         work.dispatchEvent(new MouseEvent("mouseenter"));
         await flushPromises();
 
-        expect(work.querySelector("img")?.getAttribute("src")).toBe("/salt.jpg");
+        expect(work.querySelector("img")?.getAttribute("alt")).toBe("Salt");
 
         work.dispatchEvent(new MouseEvent("mouseleave"));
         await flushPromises();
@@ -106,7 +106,7 @@ describe("navigation menu", () => {
         work.querySelector("a")!.dispatchEvent(new FocusEvent("focusin", { bubbles: true }));
         await flushPromises();
 
-        expect(work.querySelector("img")?.getAttribute("src")).toBe("/salt.jpg");
+        expect(work.querySelector("img")?.getAttribute("alt")).toBe("Salt");
         wrapper.unmount();
     });
 

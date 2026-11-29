@@ -1,11 +1,26 @@
 import { GENRES } from "../../shared/constants";
+import type { GenreName } from "../../shared/types/GenreName";
 import type { MenuPhotos } from "../../shared/types/MenuPhotos";
-import { mockBackdrop, mockGenre } from "../adapters/mock";
+import { toGenre } from "../mappers/genre";
+import { toPhoto } from "../mappers/photo";
 
 /** Only the photos the menu's carousels show, so no page carries every genre to render its menu. */
-export default defineEventHandler((): MenuPhotos => ({
-    home: mockBackdrop("home")!,
-    ...(Object.fromEntries(
-        GENRES.map((name) => [name, scatterItems(mockGenre(name)!).map(({ photo }) => photo)]),
-    ) as Omit<MenuPhotos, "home">),
-}));
+export default defineEventHandler(async (event): Promise<MenuPhotos> => {
+    const content = useContent(event);
+
+    const carousel = async (name: GenreName) =>
+        [
+            name,
+            scatterItems(toGenre(name, await content.getGallery(name))).map(({ photo }) => photo),
+        ] as const;
+
+    const [home, genres] = await Promise.all([
+        content.getGallery("home"),
+        Promise.all(GENRES.map(carousel)),
+    ]);
+
+    return {
+        home: home.photos.map(toPhoto),
+        ...(Object.fromEntries(genres) as Omit<MenuPhotos, "home">),
+    };
+});
