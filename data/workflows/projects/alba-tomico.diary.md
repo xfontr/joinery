@@ -7,3 +7,4 @@ What in the workflow worked and what went wrong. The format and when to write ar
 - 2026-11-28 · map · #544 · app-scaffold asks the app to refuse to start on a missing variable, but the first required ones are ImageKit's from imagekit-vendor; shipped the check with none listed
 - 2026-11-28 · map · #545 · every page block waited on the ImageKit spike through images; the owner had the pages built on mock views first, so images now swaps the mock for ImageKit after them
 - 2026-11-28 · estimate · #544 · 5 SP, took about 45 min: marina-roustan's scaffold copied almost as-is; the token lint bans and their spec took most of it
+- 2026-11-29 · estimate · #546 · 16 SP, took about 3 h of work over a day: measuring every text and grid box against the live site found most of the fixes; picsum mock photos made e2e take 45 min until the app served its own
