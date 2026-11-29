@@ -1,0 +1,10 @@
+at,script,command,target,flags,area,caller,exit,outcome,error,ms
+2026-11-29,workflow,next,alba-tomico,,repo,claude-code,0,ok,,1334
+2026-11-29,issue,brief,,,alba-tomico,claude-code,0,ok,,1644
+2026-11-29,issue,pick,,,alba-tomico,claude-code,0,ok,,9227
+2026-11-29,issue,brief,,,alba-tomico,claude-code,0,ok,,1609
+2026-11-29,worktree,,,,alba-tomico,claude-code,0,ok,,14482
+2026-11-29,map,,,check,alba-tomico,claude-code,0,ok,,169
+2026-11-29,tasks,check,,,alba-tomico,claude-code,0,ok,,15951
+2026-11-29,tasks,unused:check,,outputStyle,alba-tomico,claude-code,0,ok,,1884
+2026-11-29,workflow,sync,alba-tomico,close,alba-tomico,claude-code,0,ok,,2400

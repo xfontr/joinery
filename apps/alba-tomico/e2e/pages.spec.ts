@@ -1,5 +1,5 @@
 import { axeViolations } from "@joinery/configs/playwright/utils/a11y";
-import { expect, test } from "@joinery/configs/playwright/utils/test";
+import { expect, NOT_FOUND_DOCUMENT, test } from "@joinery/configs/playwright/utils/test";
 import { t } from "./copy.ts";
 import type { Page } from "@playwright/test";
 
@@ -69,4 +69,47 @@ test("opens the menu as a dialog with no WCAG 2.1 AA violation", async ({ page }
 
     await expect(page.getByRole("dialog", { name: t("menu.menu") })).toBeVisible();
     expect(await axeViolations(page)).toEqual([]);
+});
+
+const GALLERY = "/work/vogue-italia";
+
+test.describe("a project that doesn't exist", () => {
+    test.use({ allowedConsole: [NOT_FOUND_DOCUMENT] });
+
+    test("answers with a 404", async ({ page }) => {
+        const response = await page.goto("/work/no-such-project");
+
+        expect(response?.status()).toBe(404);
+    });
+});
+
+test("serves a project's gallery with no WCAG 2.1 AA violation", async ({ page }) => {
+    await page.goto(GALLERY);
+
+    expect(await axeViolations(page)).toEqual([]);
+});
+
+test.describe("a gallery wide enough to run sideways", () => {
+    test.use({ viewport: { width: 1280, height: 800 } });
+
+    const scrolled = (page: Page) =>
+        page.locator("[data-gallery]").evaluate((gallery) => gallery.scrollLeft);
+
+    test("moves sideways on a vertical wheel, since its scrollbar is hidden", async ({ page }) => {
+        await page.goto(GALLERY);
+        await page.locator("[data-gallery] img").first().hover();
+
+        await page.mouse.wheel(0, 400);
+
+        await expect.poll(() => scrolled(page)).toBeGreaterThan(0);
+    });
+
+    test("moves sideways on the arrow keys once it has focus", async ({ page }) => {
+        await page.goto(GALLERY);
+        await page.locator("[data-gallery]").focus();
+
+        await page.keyboard.press("ArrowRight");
+
+        await expect.poll(() => scrolled(page)).toBeGreaterThan(0);
+    });
 });
