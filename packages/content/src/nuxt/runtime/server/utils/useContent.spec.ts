@@ -193,15 +193,11 @@ describe("useContent", () => {
 
     it("lets a failure it cannot diagnose through untouched, rather than blaming the vendor", async () => {
         const cause = new Error("adapter is broken");
-        vi.doMock("#core/registry", () => ({ default: () => Promise.reject(cause) }));
-        vi.resetModules();
+        transport.create.mockImplementation(() => {
+            throw cause;
+        });
 
-        const broken = (await import("./useContent")).useContent;
-
-        await expect(broken(EVENT).listEntries("posts")).rejects.toBe(cause);
-
-        vi.doUnmock("#core/registry");
-        vi.resetModules();
+        await expect(useContent(EVENT).listEntries("posts")).rejects.toBe(cause);
     });
 });
 
@@ -240,5 +236,53 @@ describe("the item cache", () => {
         expect(keyOf("content-entry")).toBe(
             contentKey(nitro.vendor!, "posts", { slug: "hello-world" }),
         );
+    });
+});
+
+describe("the gallery read", () => {
+    const IMAGEKIT: VendorConfig = {
+        name: "imagekit",
+        baseURL: "https://api.imagekit.test/v1",
+        options: { privateKey: "private_test" },
+    };
+
+    const FOLDERS: Record<string, unknown[]> = {
+        "/": [{ type: "folder", folderId: "1", name: "home", folderPath: "/home" }],
+        "/home": [
+            {
+                type: "file",
+                fileId: "7",
+                name: "01.jpg",
+                filePath: "/home/01.jpg",
+                url: "https://ik.test/home/01.jpg",
+                fileType: "image",
+                width: 1333,
+                height: 2000,
+            },
+        ],
+    };
+
+    beforeEach(() => {
+        nitro.vendor = IMAGEKIT;
+        transport.raw.mockImplementation((_url: string, { query }: { query: { path: string } }) =>
+            Promise.resolve({ _data: FOLDERS[query.path] ?? [], headers: new Headers() }),
+        );
+    });
+
+    it("gets the gallery a slug names, keyed off the vendor and the trimmed slug", async () => {
+        await expect(useContent(EVENT).getGallery(" home ")).resolves.toMatchObject({
+            slug: "home",
+            photos: [{ id: "7", width: 1333, height: 2000 }],
+        });
+
+        expect(keyOf("content-gallery")).toBe(contentKey(IMAGEKIT, "galleries", { slug: "home" }));
+    });
+
+    it("refuses an empty slug without keying it or asking the vendor", async () => {
+        await expect(useContent(EVENT).getGallery(" ")).rejects.toMatchObject({
+            statusCode: 400,
+        });
+        expect(nitro.calls).toEqual([]);
+        expect(transport.raw).not.toHaveBeenCalled();
     });
 });

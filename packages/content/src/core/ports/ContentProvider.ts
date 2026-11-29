@@ -2,6 +2,7 @@ import type {
     Entry,
     EntryQuery,
     EntryResource,
+    Gallery,
     Page,
     Query,
     Term,
@@ -41,6 +42,10 @@ abstract class ContentProvider<T extends object = object> implements Vendor<T> {
 
         if (!items[0]) throw new NotFoundError(resource, slug);
         return items[0];
+    }
+
+    public getGallery(slug: string): Promise<Gallery> {
+        return Promise.reject(new NotFoundError("galleries", slug));
     }
 
     protected configProblems(): string[] {

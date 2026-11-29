@@ -4,6 +4,7 @@ import { UndefinedVendorError } from "./domain/errors";
 import type { Vendor } from "./domain/vendor";
 
 const providers = {
+    imagekit: () => import("./adapters/providers/imagekit/ImageKitProvider"),
     wordpress: () => import("./adapters/providers/wordpress/WordpressProvider"),
 };
 
