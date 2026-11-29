@@ -15,3 +15,5 @@ What in the workflow worked and what went wrong. The format and when to write ar
 - 2026-11-29 · estimate · #548 · 3 SP, took about 30 min: measuring the live gallery showed the port on the wrong layout and breakpoint
 - 2026-11-29 · estimate · #556 · 8 SP, took about 1.5 h: the report's counts made the live check match in one pass; its ordering rule read two ways on film scans and `16_08_2023` names, so the old split-on-hyphen parse decided it
 - 2026-11-29 · estimate · #557 · 8 SP, took about 1 h: copying the Huella workflow was quick; the build hook took most of it, because a stopped Netlify project ignores hooks, so builds stay active and an ignore command cancels the Git ones
+- 2026-11-29 · estimate · #564 · 5 SP, took about 2.5 h: the layer split was quick to move, and naming the core took three passes, since "view" covered both the genres and the home and contact backdrops
+- 2026-11-29 · map · #564 · a review after the page blocks found the app off huella-legal's layer rules and unprerendered, which no block covered, so architecture-review joined the map as an extra

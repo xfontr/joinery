@@ -18,3 +18,7 @@ at,script,command,target,flags,area,caller,exit,outcome,error,ms
 2026-11-29,tasks,unused:check,,outputStyle,repo,claude-code,0,ok,,401
 2026-11-29,invariants,,,,repo,claude-code,0,ok,,127
 2026-11-29,issue,pick,,title,alba-tomico,claude-code,0,ok,,14019
+2026-11-29,workflow,sync,alba-tomico,close,alba-tomico,claude-code,1,refused,,2510
+2026-11-29,workflow,setup,alba-tomico,,alba-tomico,claude-code,0,ok,,1536
+2026-11-29,workflow,setup,alba-tomico,yes,alba-tomico,claude-code,0,ok,,2077
+2026-11-29,workflow,sync,alba-tomico,close,alba-tomico,claude-code,0,ok,,2106

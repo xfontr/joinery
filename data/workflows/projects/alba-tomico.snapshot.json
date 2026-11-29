@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-11-29T20:22:03.736Z",
+    "syncedAt": "2026-11-29T21:49:27.395Z",
     "milestone": "Alba Tomico",
     "issues": [
         {
@@ -216,6 +216,29 @@
             "pr": false,
             "owner": false,
             "complexity": 8
+        },
+        {
+            "number": 564,
+            "title": "Bring Alba Tomico in line with huella-legal before the ImageKit work",
+            "url": "https://github.com/xfontr/joinery/issues/564",
+            "state": "closed",
+            "reason": "completed",
+            "caps": [
+                "architecture-review"
+            ],
+            "createdAt": "2026-11-29T21:46:22Z",
+            "closedAt": "2026-11-29T21:49:27.395Z",
+            "activity": [
+                "2026-11-29",
+                "2026-11-29",
+                "2026-11-29",
+                "2026-11-29"
+            ],
+            "blockedBy": [],
+            "branch": true,
+            "pr": false,
+            "owner": false,
+            "complexity": null
         }
     ],
     "noMilestone": []
