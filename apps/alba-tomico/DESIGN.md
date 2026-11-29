@@ -20,11 +20,12 @@ old site lacked one.
 | `$distances-s/m/l` | `--spacing-s/m/l`, plus `--spacing-toggle` for the invert toggle's hard-coded 2 rem | `p-m`, `gap-s`, `mb-l`, `right-toggle` |
 | `$font-size-m/l/xl/xxl` | `--text-m/l/xl/xxl`, plus `--text-status` for the error page's 1.5 × xxl | `text-l` |
 | `$z-index-s…xxl` | `--z-index-s…xxl` | `z-m` |
+| The `max-width` media queries at 480, 768, 1024 and 1280 px | `--breakpoint-phone/tablet/laptop/desktop`, each 1 px above, plus `--breakpoint-wide` for the components' bare 500 px | `phone:`, `wide:` |
 
 `text-xl` is the old site's 2.75 rem, not Tailwind's: `main.css` clears Tailwind's type scale, so
 no size carries a line height other than the old reset's 1. The lint bans in
-[`eslint.config.ts`](./eslint.config.ts) reject every other colour, type size, spacing step and
-z-index.
+[`eslint.config.ts`](./eslint.config.ts) reject every other colour, type size, spacing step,
+z-index and breakpoint.
 
 ## Invert
 

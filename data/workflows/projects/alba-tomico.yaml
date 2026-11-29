@@ -100,7 +100,7 @@ extras:
       ready before the effects that show them.
     reuse: { plan: method, from: apps/huella-legal/server/plugins/cdn.ts }
     doneWhen:
-      - Every page reads ImageKit, and the mock views in server/utils/mockViews.ts are gone.
+      - Every page reads ImageKit, and the mock views in layers/genres/server/adapters/mock.ts are gone.
       - Every image is served through ImageKit transforms with width and height set.
       - The menu carousel and landing rotation renditions are loaded before they are shown.
 

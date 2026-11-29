@@ -79,6 +79,15 @@ describe("eslint config", () => {
         },
     );
 
+    it.each(["min-[500px]:h-full", "max-[480px]:hidden", "md:min-[30rem]:flex"])(
+        "rejects an arbitrary breakpoint, so every media query comes from the token layer (%s)",
+        async (classes) => {
+            expect(await restrictedClasses(classes)).toEqual([
+                expect.stringContaining("hard-codes a breakpoint"),
+            ]);
+        },
+    );
+
     it.each(["z-10", "z-[999]", "-z-1", "z-(--layer)"])(
         "rejects a raw z-index, so stacking only comes from the token layer (%s)",
         async (classes) => {
@@ -99,6 +108,9 @@ describe("eslint config", () => {
         "inset-0",
         "z-m",
         "border-[2px]",
+        "wide:h-full",
+        "min-h-screen",
+        "max-w-68",
     ])(
         "lets a token or a role through, so the bans never block the way values are meant to arrive (%s)",
         async (classes) => {

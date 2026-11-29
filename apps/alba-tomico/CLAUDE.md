@@ -12,9 +12,17 @@ See [README.md](./README.md) for the commands, the env vars and the test harness
 - **Local dev and e2e never read the live ImageKit account.** A content source gets a fake in the
   repo before `pnpm dev` or a spec reads it.
 - **No UI copy is hard-coded.** It goes in [`i18n/locales/en.json`](./i18n/locales/en.json) and the
-  component calls `t()`.
-- **Colour, type size, spacing and z-index reach a component only as tokens**: colour through Nuxt
-  UI's `--ui-*` roles, the rest through the `--text-*`, `--spacing-*` and `--z-index-*` tokens in
+  component calls `t()`; `eslint.i18nKeys` rejects raw text and a missing key.
+- **Domain logic lives in a layer**, per the [README](./README.md#layers): `genres` is the core and
+  the only code that reads content, `gallery` and `menu` are features, and `app/` is the shell and
+  the kit. A new read model is a route in `genres`, never a `server/` in a feature. The mock content
+  source sits in `genres/server/adapters/`, out of Nitro's auto-imports, until ImageKit replaces it.
+- **A genre is a body of work with its own page** (work, editorial, travel, still life); **a
+  backdrop** is the photos behind a page that isn't one (home, contact). The old site called both
+  a "view", which names neither, so new code takes the specific word.
+- **Colour, type size, spacing, z-index and breakpoints reach a component only as tokens**: colour
+  through Nuxt UI's `--ui-*` roles, the rest through the `--text-*`, `--spacing-*`, `--z-index-*`
+  and `--breakpoint-*` tokens in
   [`layers/design/app/assets/main.css`](./layers/design/app/assets/main.css).
   `no-restricted-classes` in [`eslint.config.ts`](./eslint.config.ts) rejects everything else. A
   token change re-runs `pnpm brand:contrast apps/alba-tomico/layers/design/app/assets/main.css`

@@ -18,6 +18,8 @@
     --breakpoint-tablet: 769px;
     --breakpoint-laptop: 1025px;
     --breakpoint-desktop: 1281px;
+    /* The old menu and project gallery switch at a bare 500px, which no SCSS variable names */
+    --breakpoint-wide: 500px;
 
     /* Clears Tailwind's scale, whose `--text-xl--line-height` would outlive the token below */
     --text-*: initial;

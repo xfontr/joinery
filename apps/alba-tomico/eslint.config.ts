@@ -6,6 +6,11 @@ const COLOUR_UTILITIES =
 export default [
     ...eslint.createNuxtConfig(),
     eslint.tailwind("layers/design/app/assets/main.css"),
+    eslint.i18nKeys("i18n/locales/*.json"),
+    eslint.layerBoundaries({
+        cores: ["design", "genres"],
+        kit: ["app/components/", "app/composables/", "i18n/"],
+    }),
     {
         files: ["**/*.vue", "**/*.ts"],
         rules: {
@@ -47,6 +52,11 @@ export default [
                             pattern: String.raw`(^|:)!?-?(p[xytrblse]?|m[xytrblse]?|gap(-[xy])?|space-[xy]|inset(-[xy])?|top|right|bottom|left|start|end)-([1-9]|0\.|px(/|!|$)|\[|\()`,
                             message:
                                 '"$0" hard-codes a spacing value: use s, m or l, or add a --spacing-* token to main.css.',
+                        },
+                        {
+                            pattern: String.raw`(^|:)(min|max)-[\[(]`,
+                            message:
+                                '"$0" hard-codes a breakpoint: use phone, wide, tablet, laptop or desktop, or add a --breakpoint-* token to main.css.',
                         },
                         {
                             pattern: String.raw`(^|:)!?-?z-(\d|\[|\()`,

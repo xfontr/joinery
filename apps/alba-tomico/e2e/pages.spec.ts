@@ -98,6 +98,7 @@ test.describe("a gallery wide enough to run sideways", () => {
     test("moves sideways on a vertical wheel, since its scrollbar is hidden", async ({ page }) => {
         await page.goto(GALLERY);
         await page.locator("[data-gallery] img").first().hover();
+        expect(await scrolled(page)).toBe(0);
 
         await page.mouse.wheel(0, 400);
 
@@ -107,6 +108,7 @@ test.describe("a gallery wide enough to run sideways", () => {
     test("moves sideways on the arrow keys once it has focus", async ({ page }) => {
         await page.goto(GALLERY);
         await page.locator("[data-gallery]").focus();
+        expect(await scrolled(page)).toBe(0);
 
         await page.keyboard.press("ArrowRight");
 
