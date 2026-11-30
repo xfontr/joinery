@@ -8,8 +8,8 @@ ImageKit as its content source.
 | Layer | Kind | What it owns |
 | --- | --- | --- |
 | `design` | Core | Every token, on Nuxt UI and Tailwind v4 |
-| `genres` | Core | The content: `/api/genres/<genre>`, `/api/backdrops/<home\|contact>`, `/api/menu`, the server-side scatter layout, `GenresPhoto` and the types |
-| `gallery` | Feature | Every page but the 404, and the prerender list |
+| `genres` | Core | The content: `/api/genres/<genre>`, `/api/backdrops/<home\|contact>`, `/api/menu`, the server-side scatter layout, `GenresPhoto`, its `photo` image provider and the types |
+| `gallery` | Feature | Every page but the 404, each page's search tags, and the prerender list |
 | `menu` | Feature | The navigation bar, the landing menu, the full menu with its carousels, and which way each page change pans |
 
 The rules match [huella-legal's](../huella-legal/CLAUDE.md): the kit (`app/components/`,
@@ -43,7 +43,7 @@ needs goes under `requiredEnv` in its layer's `nuxt.config.ts`, checked by
 | Variable | What it is |
 | --- | --- |
 | `NUXT_CONTENT_VENDOR_OPTIONS_PRIVATE_KEY` | ImageKit's private key. Server-only, read by [`@joinery/content`](../../packages/content/README.md#imagekit); a production build fails without it |
-| `NUXT_SITE_ENV` | `production` on the production deploy and `preview` on every other deploy, unset in dev, CI and e2e builds. Only `production` fails on an unset required variable, and only a build with it set reads the live account |
+| `NUXT_SITE_ENV` | `production` on the production deploy and `preview` on every other deploy, unset in dev, CI and e2e builds. Only `production` fails on an unset required variable or is indexable, and only a build with it set reads the live account |
 
 A new variable goes in [`.env.example`](./.env.example) and a row here.
 
@@ -62,8 +62,12 @@ the `front` cover tag and the sort order.
 | `customMetadata.en` | The alt, or `photo.alt` from the copy when empty, as every file is today |
 
 - **Every photo renders through [`GenresPhoto`](./layers/genres/app/components/GenresPhoto.vue)**,
-  a `NuxtImg` on `@nuxt/image`'s `imagekit` provider: width and height from the file, renditions
-  as `?tr=w-…,h-…`. Its `sizes` keys are `image.screens` in [`nuxt.config.ts`](./nuxt.config.ts).
+  a `NuxtImg` on the [`photo`](./layers/genres/app/providers/photo.ts) provider: width and height
+  from the file, renditions as `?tr=w-…,h-…,q-90`. Its `sizes` keys are `image.screens` in
+  [`nuxt.config.ts`](./nuxt.config.ts).
+- A srcset entry at least as wide as the file serves the file itself, so a photo is never upscaled
+  or re-encoded at full size. The owner's exports are already compressed, and a 2880 px rendition of a
+  2800 px file came out at twice its bytes.
 - The menu carousel and the landing rotation only show a rendition once
   [`useLoadedPhotos`](./layers/genres/app/composables/useLoadedPhotos.ts) has decoded it.
 - Every page is prerendered, crawling from the genres listed in
@@ -78,6 +82,18 @@ Prerendering reads content during `nuxt build`, so the build preloads
 the vendor at a local URL only its MSW handlers answer, serving
 [`e2e/fakes.ts`](./e2e/fakes.ts) through `@joinery/content/testing`. Dev, CI and e2e builds never
 reach the live account; a deploy always does.
+
+## Search
+
+| What | Where |
+| --- | --- |
+| Title, description, canonical, share card | [`usePageSeo`](./layers/gallery/app/composables/usePageSeo.ts) on each page, the card cut from one of its photos at 1200 × 630; `nuxt-seo-utils` signs the title with the site's name |
+| Site URL and name | `site` in [`nuxt.config.ts`](./nuxt.config.ts) |
+| `robots.txt` | `@nuxtjs/robots`; search engines are let in, and crawlers that train models are turned away |
+| `sitemap.xml` | `@nuxtjs/sitemap`, written after the prerender from every page that came out indexable |
+
+Both files are prerendered. A build without `NUXT_SITE_ENV=production`, so every local, CI, e2e and
+preview build, serves `noindex`, disallows every crawler and writes an empty sitemap.
 
 ## Motion
 
@@ -130,7 +146,7 @@ site's `locales/en.json`.
 | --- | --- | --- | --- |
 | `node` | Vitest on the [node preset](../../packages/configs/README.md) | `modules/`, every layer's `server/` and `shared/`, and `eslint.config.spec.ts` | `pnpm test` |
 | `nuxt` | Vitest in a booted Nuxt app on happy-dom, via `@nuxt/test-utils` | `app/` and every layer's `app/` | `pnpm test` |
-| e2e | Playwright, Chromium only, at 390, 768 and 1280 px | [`e2e/`](./e2e) | `pnpm exec nx test:e2e @joinery/alba-tomico` |
+| e2e | Playwright, Chromium only, at 1280 px | [`e2e/`](./e2e) | `pnpm exec nx test:e2e @joinery/alba-tomico` |
 
 Both configs wrap the [`@joinery/configs`](../../packages/configs/README.md) presets. Pages are
 left out of coverage; Playwright covers them.
