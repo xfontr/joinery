@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-11-30T21:47:15.821Z",
+    "syncedAt": "2026-11-30T22:02:26.639Z",
     "milestone": "Alba Tomico",
     "issues": [
         {
@@ -290,8 +290,8 @@
             "blockedBy": [
                 {
                     "number": 575,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-11-30T22:02:26.639Z"
                 }
             ],
             "branch": false,
@@ -327,15 +327,19 @@
             "number": 575,
             "title": "Docs brought up to date, SEO basics, image quality and render modes",
             "url": "https://github.com/xfontr/joinery/issues/575",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "docs-update",
                 "seo-performance"
             ],
             "createdAt": "2026-11-30T21:41:07Z",
-            "closedAt": null,
-            "activity": [],
+            "closedAt": "2026-11-30T22:02:26.639Z",
+            "activity": [
+                "2026-11-30",
+                "2026-11-30",
+                "2026-11-30"
+            ],
             "blockedBy": [],
             "branch": true,
             "pr": false,
@@ -362,8 +366,8 @@
                 },
                 {
                     "number": 575,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-11-30T22:02:26.639Z"
                 }
             ],
             "branch": false,
