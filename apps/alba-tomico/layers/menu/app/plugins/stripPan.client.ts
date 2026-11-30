@@ -9,9 +9,8 @@ export default defineNuxtPlugin(() => {
     });
 
     router.afterEach((_to, _from, failure) => {
-        // A page change already pans the menu away inside its own transition
         if (!failure) open.value = false;
-        // Picking the page already shown never navigates, so the menu pans closed by itself
+        // Picking the page already shown fails the navigation, so no page pan takes the menu away
         else menu.value = false;
     });
 });

@@ -1,5 +1,5 @@
 <template>
-    <section @mousemove="next">
+    <section @pointermove="flip">
         <MenuLanding>
             <GenresPhoto
                 v-if="photo"
@@ -13,30 +13,24 @@
 </template>
 
 <script setup lang="ts">
-const THROTTLE = 100;
+// Pointer travel per photo, in px
+const FLIP_EVERY_PX = 60;
 
 definePageMeta({ layout: "canvas" });
 
 const photos = await useBackdrop("home");
 const loaded = useLoadedPhotos(photos, PHOTO_SIZES.fullBleed);
 
-const location = ref(0);
-let lastChange = 0;
+const current = ref(0);
+const photo = computed(() => photos.value[current.value]);
 
-const photo = computed(() => photos.value[location.value]);
+let travelled = 0;
 
-// The rotation skips a rendition still loading rather than showing it half drawn
-const next = () => {
-    const count = photos.value.length;
-    const now = Date.now();
+const flip = ({ movementX, movementY }: PointerEvent) => {
+    travelled += Math.hypot(movementX, movementY);
+    if (travelled < FLIP_EVERY_PX) return;
 
-    if (!count || now - lastChange < THROTTLE) return;
-
-    const upcoming = nextLoaded(photos.value, location.value, loaded.value);
-
-    if (upcoming === undefined) return;
-
-    lastChange = now;
-    location.value = upcoming;
+    travelled = 0;
+    current.value = nextLoaded(photos.value, current.value, loaded.value) ?? current.value;
 };
 </script>

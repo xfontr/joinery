@@ -10,26 +10,25 @@
     >
         <h1 class="sr-only">{{ $t(`menu.${name}`) }}</h1>
         <div
-            v-for="(slot, order) in slots"
+            v-for="{ item, order, revealed, delay, coverStyle } in cells"
             :key="order"
             :data-order="order"
             class="aspect-3/4 transition-[opacity,translate] duration-500 ease-settle"
             :class="[
                 zoomable ? 'hover:z-m' : 'overflow-hidden',
-                !seen.has(order) && 'motion-safe:translate-y-6 motion-safe:opacity-0',
+                !revealed && 'motion-safe:translate-y-6 motion-safe:opacity-0',
             ]"
-            :style="{ transitionDelay: `${(seen.get(order) ?? 0) * STAGGER_MS}ms` }"
+            :style="{ transitionDelay: delay }"
         >
             <NuxtLink
-                v-if="slot && 'slug' in slot"
-                :to="`/${genre.name}/${slot.slug}`"
+                v-if="item?.to"
+                :to="item.to"
                 class="group relative block"
-                @click="carried = `/${genre.name}/${slot.slug}`"
+                @click="carried = item.to"
             >
                 <GenresPhoto
-                    v-if="projectCover(slot)"
-                    :style="carriedStyle(`/${genre.name}/${slot.slug}`, carried)"
-                    :photo="projectCover(slot)!"
+                    :style="coverStyle"
+                    :photo="item.photo"
                     :sizes="PHOTO_SIZES.grid"
                     class="w-full object-cover"
                 />
@@ -37,12 +36,12 @@
                     data-theme="default"
                     class="absolute inset-0 flex items-center justify-center text-center text-default uppercase opacity-0 backdrop-blur-none transition group-hover:opacity-100 group-hover:backdrop-blur-sm"
                 >
-                    {{ slot.title }}
+                    {{ item.title }}
                 </span>
             </NuxtLink>
             <GenresPhoto
-                v-else-if="slot"
-                :photo="slot"
+                v-else-if="item"
+                :photo="item.photo"
                 :sizes="PHOTO_SIZES.grid"
                 :loading="order > 8 ? 'lazy' : 'eager'"
                 class="size-full transition-transform duration-300"
@@ -53,14 +52,8 @@
 </template>
 
 <script setup lang="ts">
-const route = useRoute("genre");
-const name = String(route.params.genre);
+const { name, genre } = await useGenreRoute();
 
-if (!isGenre(name)) throw createError({ status: 404, fatal: import.meta.client });
-
-const genre = await useGenre(name);
-
-// Covers arriving together fade up one after another, this far apart
 const STAGGER_MS = 40;
 
 const seen = useSeen(useTemplateRef("grid"));
@@ -70,7 +63,15 @@ const zoomable = computed(() => genre.value.name === "travel");
 
 const items = computed(() => scatterItems(genre.value));
 
-const slots = computed(() =>
-    genre.value.projects.length ? gridSlots(genre.value.projects) : gridSlots(genre.value.photos),
+const slots = computed(() => gridSlots(items.value));
+
+const cells = computed(() =>
+    slots.value.map((item, order) => ({
+        item,
+        order,
+        revealed: seen.value.has(order),
+        delay: `${(seen.value.get(order) ?? 0) * STAGGER_MS}ms`,
+        coverStyle: item?.to ? carriedStyle(item.to, carried.value) : undefined,
+    })),
 );
 </script>

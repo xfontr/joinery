@@ -98,6 +98,22 @@ const scrolled = (page: Page) =>
 const hydrated = (page: Page) =>
     expect.poll(() => page.locator("#__nuxt").evaluate((root) => "__vue_app__" in root)).toBe(true);
 
+test("flips the landing photo as the pointer travels, and holds it while the pointer barely moves", async ({
+    page,
+}) => {
+    await page.goto("/");
+    await hydrated(page);
+    const shown = () => page.locator("img[fetchpriority=high]").getAttribute("src");
+    const first = await shown();
+
+    await page.mouse.move(400, 400);
+    await page.mouse.move(420, 400, { steps: 4 });
+    expect(await shown()).toBe(first);
+
+    await page.mouse.move(800, 400, { steps: 8 });
+    await expect.poll(shown).not.toBe(first);
+});
+
 test.describe("a project's filmstrip", () => {
     test.use({ viewport: { width: 1280, height: 800 } });
 

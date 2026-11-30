@@ -1,7 +1,6 @@
 import { withSetup } from "@joinery/configs/vitest/utils/nuxt";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-// A browser's view transitions, reduced to running the update and keeping the types it was given
 const transitions: string[][] = [];
 
 beforeEach(() => {
@@ -29,6 +28,25 @@ describe("useMenu", () => {
         fromGenre.value = true;
 
         expect(transitions).toEqual([["forward"], ["back"], ["back"]]);
+    });
+
+    it("opens the menu without a pan for a reader who asked for reduced motion", async () => {
+        vi.spyOn(window, "matchMedia").mockImplementation(
+            (query) =>
+                ({
+                    matches: query === "(prefers-reduced-motion: reduce)",
+                    media: query,
+                    addEventListener: () => {},
+                    removeEventListener: () => {},
+                }) as unknown as MediaQueryList,
+        );
+        const { value: menu } = await withSetup(() => useMenu(), { route: "/" });
+        await nextTick();
+
+        menu.value = true;
+
+        expect(useMenuOpen().value).toBe(true);
+        expect(transitions).toEqual([]);
     });
 
     it("opens and closes the menu through the transition", async () => {

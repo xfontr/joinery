@@ -3,7 +3,7 @@
         <div
             data-lens
             class="absolute inset-0 backdrop-invert transition-[clip-path] duration-600 ease-pan motion-reduce:transition-none"
-            :style="{ clipPath: `circle(${radius}px at ${iris.x}px ${iris.y}px)` }"
+            :style="{ clipPath }"
         />
         <!-- Its own view transition, so a page's pan leaves the toggle where it is -->
         <button
@@ -20,34 +20,30 @@
 </template>
 
 <script setup lang="ts">
+import { useElementBounding, useWindowSize } from "@vueuse/core";
+
 const inverted = useState("inverted", () => false);
 
 useHead({ bodyAttrs: { "data-theme": () => (inverted.value ? "invert" : "default") } });
 
 const toggle = useTemplateRef("toggle");
-const iris = ref({ x: 0, y: 0, reach: 0 });
+const { left, top, width, height } = useElementBounding(toggle);
+const screen = useWindowSize();
 
-// The inverted circle grows out of the toggle until it reaches the screen's farthest corner
-const aim = () => {
-    if (!toggle.value) return;
+const iris = computed(() => {
+    const x = left.value + width.value / 2;
+    const y = top.value + height.value / 2;
+    const reach = Math.hypot(
+        Math.max(x, screen.width.value - x),
+        Math.max(y, screen.height.value - y),
+    );
 
-    const { left, top, width, height } = toggle.value.getBoundingClientRect();
-    const x = left + width / 2;
-    const y = top + height / 2;
-
-    iris.value = {
-        x,
-        y,
-        reach: Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)),
-    };
-};
-
-const radius = computed(() => (inverted.value ? iris.value.reach : 0));
-
-onMounted(() => {
-    aim();
-    addEventListener("resize", aim);
+    return { x, y, reach };
 });
 
-onBeforeUnmount(() => removeEventListener("resize", aim));
+const clipPath = computed(() => {
+    const { x, y, reach } = iris.value;
+
+    return `circle(${inverted.value ? reach : 0}px at ${x}px ${y}px)`;
+});
 </script>

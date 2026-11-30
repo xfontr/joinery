@@ -5,6 +5,7 @@
 </template>
 
 <script setup lang="ts">
+import { useIntervalFn } from "@vueuse/core";
 import type { Photo } from "#layers/genres/shared/types/Photo";
 
 interface Props {
@@ -13,26 +14,15 @@ interface Props {
 
 const { photos = [] } = defineProps<Props>();
 
-const FRAMES_PER_PHOTO = 10;
+// The old site advanced every tenth 60 Hz frame
+const PHOTO_MS = 1000 / 6;
 
 const loaded = useLoadedPhotos(() => photos, CAROUSEL_SIZES);
 const ready = computed(() => photos.filter(({ src }) => loaded.value.has(src)));
 
-const frame = ref(0);
-let request = 0;
+const step = ref(0);
 
-const photo = computed(
-    () => ready.value[Math.floor(frame.value / FRAMES_PER_PHOTO) % ready.value.length],
-);
+const photo = computed(() => ready.value[step.value % ready.value.length]);
 
-const tick = () => {
-    frame.value = (frame.value + 1) % (photos.length * FRAMES_PER_PHOTO);
-    request = requestAnimationFrame(tick);
-};
-
-onMounted(() => {
-    if (photos.length) request = requestAnimationFrame(tick);
-});
-
-onBeforeUnmount(() => cancelAnimationFrame(request));
+useIntervalFn(() => step.value++, PHOTO_MS);
 </script>

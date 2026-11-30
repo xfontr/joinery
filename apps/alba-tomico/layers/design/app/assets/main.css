@@ -188,3 +188,14 @@ html:active-view-transition-type(back)::view-transition-new(root) {
         transform: translateX(-100%);
     }
 }
+
+/* The old site's square brackets around a menu or action label */
+@utility bracketed {
+    &::before {
+        content: "[ ";
+    }
+
+    &::after {
+        content: " ]";
+    }
+}

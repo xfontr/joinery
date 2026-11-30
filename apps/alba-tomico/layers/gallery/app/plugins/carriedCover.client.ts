@@ -1,3 +1,4 @@
+/** Hands a project's first photo back to its cover, at the scroll it was left, on the way back. */
 export default defineNuxtPlugin((nuxtApp) => {
     const router = useRouter();
     const carried = useCarriedCover();
@@ -5,12 +6,15 @@ export default defineNuxtPlugin((nuxtApp) => {
     let restore: number | undefined;
 
     router.beforeEach((to, from) => {
-        const [genre, project] = from.path.split("/").filter(Boolean);
+        if (from.name === "genre") genreScroll.set(from.path, scrollY);
 
-        if (genre && !project) genreScroll.set(from.path, scrollY);
-        if (!project || to.path !== `/${genre}`) return;
+        const backToItsGenre =
+            from.name === "genre-project" &&
+            to.name === "genre" &&
+            to.params.genre === from.params.genre;
 
-        // Back to its own genre, a project's first photo shrinks into its cover where it was left
+        if (!backToItsGenre) return;
+
         carried.value = from.path;
         restore = genreScroll.get(to.path);
         if (restore !== undefined) to.meta.scrollToTop = false;
