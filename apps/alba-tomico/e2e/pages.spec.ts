@@ -114,6 +114,31 @@ test("flips the landing photo as the pointer travels, and holds it while the poi
     await expect.poll(shown).not.toBe(first);
 });
 
+test("raises the landing's title where the visit starts, never again on the way back", async ({
+    page,
+}) => {
+    const title = page.getByRole("heading", { level: 1, name: t("meta.title") });
+    const animation = () =>
+        title.evaluate(
+            (h1) => h1.ownerDocument.defaultView?.getComputedStyle(h1).animationName ?? "",
+        );
+
+    await page.goto("/");
+    await hydrated(page);
+    expect(await animation()).toBe("rise");
+
+    await page.goto("/work");
+    await hydrated(page);
+    await page.getByRole("button", { name: t("menu.menu") }).click();
+    await page
+        .getByRole("dialog", { name: t("menu.menu") })
+        .getByRole("link", { name: t("meta.title") })
+        .click();
+    await page.waitForURL((url) => url.pathname === "/");
+
+    await expect.poll(animation).toBe("none");
+});
+
 test.describe("a project's filmstrip", () => {
     test.use({ viewport: { width: 1280, height: 800 } });
 
