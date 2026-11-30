@@ -19,3 +19,6 @@ What in the workflow worked and what went wrong. The format and when to write ar
 - 2026-11-29 · map · #564 · a review after the page blocks found the app off huella-legal's layer rules and unprerendered, which no block covered, so architecture-review joined the map as an extra
 - 2026-11-29 · map · #566 · images' reuse named huella-legal's server/plugins/cdn.ts, which only marks 5xx no-store; huella's renditions are `@nuxt/image`'s `NuxtImg`, so that was the method copied
 - 2026-11-29 · estimate · #566 · 5 SP, took about 1.5 h: the mappers and routes were quick; prerendering reads ImageKit at build time, so the fake had to preload into the build, not just the e2e server
+- 2026-11-30 · estimate · #549 · 13 SP, took about 5 h over many rounds with the owner: the first pass was too much and too slow, most of it went to tuning, and a parallel agent on the same files held the clean-up back
+- 2026-11-30 · friction · #549 · the owner rejected the first lab as excessive, then twice caught motion changing the layout (photo sizes and offsets, the menu card's place); the app's CLAUDE.md now says motion only moves what is laid out
+- 2026-11-30 · map · #549 · motion named GSAP for the page transitions; view transitions carried them, and GSAP kept only the scroll-driven parts
