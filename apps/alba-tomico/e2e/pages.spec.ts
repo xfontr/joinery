@@ -104,9 +104,10 @@ test("flips the landing photo as the pointer travels, and holds it while the poi
     await page.goto("/");
     await hydrated(page);
     const shown = () => page.locator("img[fetchpriority=high]").getAttribute("src");
+    // The jump from (0, 0) is enough travel to flip, and CI's Chromium counts it while macOS's doesn't
+    await page.mouse.move(400, 400);
     const first = await shown();
 
-    await page.mouse.move(400, 400);
     await page.mouse.move(420, 400, { steps: 4 });
     expect(await shown()).toBe(first);
 
@@ -172,10 +173,11 @@ test.describe("a project's filmstrip", () => {
         await page.goto("/editorial");
         await hydrated(page);
         const cover = page.locator("a[data-scatter-box]").nth(3);
-        await cover.scrollIntoViewIfNeeded();
+        // A click re-scrolls a card still drifting, after `left` is read; focus scrolls it first
+        await cover.focus();
         const left = await scrolled(page);
 
-        await cover.click();
+        await page.keyboard.press("Enter");
         await page.waitForURL(/\/editorial\/.+/);
         await page.getByRole("link", { name: t("menu.editorial"), exact: true }).click();
         await page.waitForURL("**/editorial");
