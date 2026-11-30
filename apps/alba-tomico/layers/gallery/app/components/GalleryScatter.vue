@@ -1,18 +1,13 @@
 <template>
     <section ref="scatter" data-scatter class="relative" :style="styles.container">
         <slot />
-        <template
-            v-for="{ item, order, style, revealed, coverStyle } in boxes"
-            :key="item.photo.src"
-        >
+        <template v-for="{ item, style, coverStyle } in boxes" :key="item.photo.src">
             <NuxtLink
                 v-if="item.to"
                 :to="item.to"
                 data-scatter-box
-                :data-order="order"
                 :style
-                class="group absolute transform-[translateY(var(--drift,0))] transition-[translate] duration-300 ease-[ease] motion-reduce:transition-none"
-                :class="revealed && '-translate-y-25'"
+                class="group absolute transform-[translateY(var(--drift,0))]"
                 @click="carried = item.to"
             >
                 <GenresPhoto
@@ -41,9 +36,7 @@
                 <GenresPhoto
                     :photo="item.photo"
                     :sizes="PHOTO_SIZES.scatter"
-                    :data-order="order"
-                    class="absolute size-full object-cover transition-transform duration-350 ease-[cubic-bezier(0.075,0.82,0.165,1)] backface-hidden motion-reduce:transition-none"
-                    :class="revealed && '-translate-y-25'"
+                    class="absolute size-full object-cover backface-hidden"
                 />
             </div>
         </template>
@@ -61,15 +54,12 @@ interface Props {
 }
 
 const scatter = useTemplateRef("scatter");
-const seen = useSeen(scatter);
 const carried = useCarriedCover();
 
 const boxes = computed(() =>
     items.map((item, order) => ({
         item,
-        order,
         style: styles.boxes[order],
-        revealed: seen.value.has(order),
         coverStyle: item.to ? carriedStyle(item.to, carried.value) : undefined,
     })),
 );

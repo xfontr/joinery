@@ -48,21 +48,6 @@ for (const path of ["/editorial", "/still-life"]) {
     });
 }
 
-test("lifts a scattered card as it scrolls into view", async ({ page }) => {
-    await page.goto("/editorial");
-    const last = page.locator("[data-order]").last();
-    const lift = () =>
-        last.evaluate(
-            (card) => card.ownerDocument.defaultView?.getComputedStyle(card).translate ?? "",
-        );
-
-    expect(await lift()).toBe("none");
-
-    await last.scrollIntoViewIfNeeded();
-
-    await expect.poll(lift).toBe("0px -100px");
-});
-
 test("opens the menu as a dialog with no WCAG 2.1 AA violation", async ({ page }) => {
     await page.goto("/work");
     await page.getByRole("button", { name: t("menu.menu") }).click();
