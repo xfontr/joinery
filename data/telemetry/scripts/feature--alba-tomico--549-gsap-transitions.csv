@@ -1,0 +1,9 @@
+at,script,command,target,flags,area,caller,exit,outcome,error,ms
+2026-11-30,map,,,check,alba-tomico,claude-code,0,ok,,199
+2026-11-30,tasks,check,,,alba-tomico,claude-code,0,ok,,21193
+2026-11-30,invariants,,,,alba-tomico,claude-code,0,ok,,393
+2026-11-30,tasks,unused:check,,outputStyle,alba-tomico,claude-code,0,ok,,6038
+2026-11-30,tasks,unused:check,,outputStyle,alba-tomico,claude-code,0,ok,,364
+2026-11-30,map,,,check,alba-tomico,claude-code,0,ok,,159
+2026-11-30,tasks,check,,,alba-tomico,claude-code,0,ok,,16607
+2026-11-30,issue,pick,,,alba-tomico,claude-code,0,ok,,17928
