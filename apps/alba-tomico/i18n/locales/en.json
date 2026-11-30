@@ -34,5 +34,8 @@
     },
     "photo": {
         "alt": "Photography by Alba Tomico"
+    },
+    "project": {
+        "back": "← {genre}"
     }
 }

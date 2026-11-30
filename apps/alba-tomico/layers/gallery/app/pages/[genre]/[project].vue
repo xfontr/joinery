@@ -1,20 +1,36 @@
 <template>
-    <section
-        data-gallery
-        tabindex="0"
-        :aria-label="project?.title"
-        class="absolute top-0 left-0 flex min-h-screen w-full flex-col gap-s overflow-x-hidden wide:h-screen wide:flex-row wide:overflow-x-auto wide:overflow-y-hidden"
-        @wheel="scrollSideways"
-    >
-        <h1 class="sr-only">{{ project?.title }}</h1>
-        <GenresPhoto
-            v-for="photo in project?.photos"
-            :key="photo.src"
-            :photo
-            :sizes="PHOTO_SIZES.fullBleed"
-            class="wide:h-full wide:w-auto wide:shrink-0 wide:object-contain"
-        />
-    </section>
+    <div ref="runway" class="absolute top-0 left-0 w-full" :style="runwayStyle">
+        <section :aria-label="project?.title" class="sticky top-0 h-screen w-full overflow-hidden">
+            <h1 class="sr-only">{{ project?.title }}</h1>
+            <div ref="track" class="flex h-full w-max gap-s">
+                <figure
+                    v-for="(photo, order) in project?.photos"
+                    :key="photo.src"
+                    data-frame
+                    class="relative h-full shrink-0 overflow-hidden"
+                    :style="[
+                        { aspectRatio: `${photo.width} / ${photo.height}` },
+                        order === 0 && carriedFirst,
+                    ]"
+                >
+                    <GenresPhoto
+                        :photo
+                        :sizes="PHOTO_SIZES.fullBleed"
+                        data-parallax
+                        class="absolute inset-0 size-full object-cover"
+                    />
+                </figure>
+            </div>
+        </section>
+
+        <NuxtLink
+            :to="back"
+            data-theme="default"
+            class="fixed bottom-m left-m z-m flex h-11 items-center text-m text-default mix-blend-difference"
+        >
+            [ {{ $t("project.back", { genre: $t(`menu.${name}`) }) }} ]
+        </NuxtLink>
+    </div>
 </template>
 
 <script setup lang="ts">
@@ -31,24 +47,10 @@ const project = computed(() =>
 
 if (!project.value) throw createError({ status: 404, fatal: import.meta.client });
 
-// The row hides its scrollbar, so a vertical wheel is the only way most mice can move it
-const scrollSideways = (event: WheelEvent) => {
-    const gallery = event.currentTarget as HTMLElement;
-    const sideways = gallery.scrollWidth > gallery.clientWidth;
+const { runwayStyle } = useFilmstrip(() => project.value?.photos ?? []);
+const carried = useCarriedCover();
+const carriedFirst = computed(() => carriedStyle(route.path, carried.value));
 
-    if (!sideways || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
-
-    event.preventDefault();
-    gallery.scrollLeft += event.deltaY;
-};
+const back = `/${name}`;
+useStripExit(back);
 </script>
-
-<style scoped>
-[data-gallery] {
-    scrollbar-width: none;
-}
-
-[data-gallery]::-webkit-scrollbar {
-    display: none;
-}
-</style>

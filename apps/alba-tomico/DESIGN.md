@@ -21,6 +21,7 @@ old site lacked one.
 | `$font-size-m/l/xl/xxl` | `--text-m/l/xl/xxl`, plus `--text-status` for the error page's 1.5 × xxl | `text-l` |
 | `$z-index-s…xxl` | `--z-index-s…xxl` | `z-m` |
 | The `max-width` media queries at 480, 768, 1024 and 1280 px | `--breakpoint-phone/tablet/laptop/desktop`, each 1 px above, plus `--breakpoint-wide` for the components' bare 500 px | `phone:`, `wide:` |
+| None: the old site had no motion | `--ease-pan` for a pan across the strip, `--ease-settle` for an entrance, `--animate-rise` for the landing title | `ease-pan`, `motion-safe:animate-rise` |
 
 `text-xl` is the old site's 2.75 rem, not Tailwind's: `main.css` clears Tailwind's type scale, so
 no size carries a line height other than the old reset's 1. The lint bans in
@@ -30,9 +31,9 @@ z-index and breakpoint.
 ## Invert
 
 The ⚡️ toggle sets `data-theme="invert"` on `<body>`, which swaps every role between paper and
-ink, and lays `backdrop-filter: invert(1)` over the page. An element the old site painted white
-whatever the theme, such as the navigation bar and a project's hover title, carries
-`data-theme="default"` to keep the default roles.
+ink, and lays `backdrop-filter: invert(1)` over the page, clipped to a circle that grows out of the
+toggle. An element the old site painted white whatever the theme, such as the navigation bar and a
+project's hover title, carries `data-theme="default"` to keep the default roles.
 
 The table below is the output of `pnpm brand:contrast
 apps/alba-tomico/layers/design/app/assets/main.css`. Re-run it and replace the table after any

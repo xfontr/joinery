@@ -10,7 +10,7 @@ ImageKit as its content source.
 | `design` | Core | Every token, on Nuxt UI and Tailwind v4 |
 | `genres` | Core | The content: `/api/genres/<genre>`, `/api/backdrops/<home\|contact>`, `/api/menu`, the server-side scatter layout, `GenresPhoto` and the types |
 | `gallery` | Feature | Every page but the 404, and the prerender list |
-| `menu` | Feature | The navigation bar, the landing menu and the full menu with its carousels |
+| `menu` | Feature | The navigation bar, the landing menu, the full menu with its carousels, and which way each page change pans |
 
 The rules match [huella-legal's](../huella-legal/CLAUDE.md): the kit (`app/components/`,
 `app/composables/`, `i18n/`) uses only itself, cores use themselves and the kit, and features also
@@ -78,6 +78,22 @@ Prerendering reads content during `nuxt build`, so the build preloads
 the vendor at a local URL only its MSW handlers answer, serving
 [`e2e/fakes.ts`](./e2e/fakes.ts) through `@joinery/content/testing`. Dev, CI and e2e builds never
 reach the live account; a deploy always does.
+
+## Motion
+
+The site reads as one strip, left to right: contact, the landing, the menu, a genre, a project.
+A page change pans the way the strip runs, from [`strip.ts`](./layers/menu/app/utils/strip.ts).
+
+| What moves | How |
+| --- | --- |
+| Page changes and the menu opening | View transitions (`experimental.viewTransition`); the pan's direction is a transition type, the keyframes are in [`main.css`](./layers/design/app/assets/main.css) |
+| A cover opening its project | The cover and the project's first photo share the `cover` transition name ([`useCarriedCover`](./layers/gallery/app/composables/useCarriedCover.ts)); back on the genre, the page lands where the cover was |
+| A project's photos | GSAP ScrollTrigger: scrolling down slides the strip sideways ([`useFilmstrip`](./layers/gallery/app/composables/useFilmstrip.ts)) |
+| The scatter's photos | GSAP ScrollTrigger: each drifts at a speed set by its size ([`driftTravel`](./layers/gallery/app/utils/driftTravel.ts)) |
+| Scrolling | Lenis, stepped on GSAP's ticker ([`lenis.client.ts`](./app/plugins/lenis.client.ts)) |
+| The invert toggle, the menu card, the grid's covers, the landing title | CSS transitions and the `--ease-*` and `--animate-rise` tokens |
+
+`prefers-reduced-motion` turns every one of them off.
 
 ## Deployment
 

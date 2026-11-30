@@ -8,12 +8,14 @@
                 data-scatter-box
                 :data-order="order"
                 :style="styles.boxes[order]"
-                class="group absolute transition-all duration-300 ease-[ease]"
+                class="group absolute transform-[translateY(var(--drift,0))] transition-[translate] duration-300 ease-[ease]"
                 :class="seen.has(order) && '-translate-y-25'"
+                @click="carried = item.to"
             >
                 <GenresPhoto
                     :photo="item.photo"
                     :sizes="PHOTO_SIZES.scatter"
+                    :style="carriedStyle(item.to, carried)"
                     class="relative block size-full object-cover backface-hidden"
                 />
                 <span
@@ -30,7 +32,7 @@
                 v-else
                 data-scatter-box
                 :style="styles.boxes[order]"
-                class="pointer-events-none absolute"
+                class="pointer-events-none absolute transform-[translateY(var(--drift,0))]"
             >
                 <GenresPhoto
                     :photo="item.photo"
@@ -49,34 +51,16 @@ import type { ScatterItem, ScatterStyles } from "#layers/genres/shared/types/Sca
 
 const { items, styles } = defineProps<Props>();
 
-const IN_VIEW_THRESHOLD = 0.2;
-
 interface Props {
     items: ScatterItem[];
     styles: ScatterStyles;
 }
 
-const seen = ref(new Set<number>());
 const scatter = useTemplateRef("scatter");
-let observer: IntersectionObserver | undefined;
+const seen = useSeen(scatter);
+const carried = useCarriedCover();
 
-onMounted(() => {
-    if (!scatter.value) return;
-
-    observer = new IntersectionObserver(
-        (entries) => {
-            for (const { target, intersectionRatio } of entries) {
-                if (intersectionRatio > 0)
-                    seen.value.add(Number((target as HTMLElement).dataset.order));
-            }
-        },
-        { threshold: IN_VIEW_THRESHOLD },
-    );
-
-    for (const target of scatter.value.querySelectorAll("[data-order]")) observer.observe(target);
-});
-
-onBeforeUnmount(() => observer?.disconnect());
+useScatterDrift(scatter);
 </script>
 
 <style scoped>
