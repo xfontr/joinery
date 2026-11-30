@@ -17,3 +17,5 @@ at,script,command,target,flags,area,caller,exit,outcome,error,ms
 2026-11-30,tasks,unused:check,,outputStyle,alba-tomico,claude-code,0,ok,,1478
 2026-11-30,tasks,unused:check,,outputStyle,alba-tomico,claude-code,0,ok,,1413
 2026-11-30,workflow,sync,alba-tomico,close,alba-tomico,claude-code,0,ok,,3140
+2026-11-30,map,,,check,alba-tomico,claude-code,0,ok,,177
+2026-11-30,tasks,check,,,alba-tomico,claude-code,1,finding,,24876
