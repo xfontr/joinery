@@ -17,6 +17,7 @@ export const PAGES = [
     "/agentic-workflows/",
     "/work/",
     "/work/huella-legal/",
+    "/work/alba-tomico/",
     "/work/marina-roustan/",
 ];
 

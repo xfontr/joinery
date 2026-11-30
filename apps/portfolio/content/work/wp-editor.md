@@ -1,5 +1,5 @@
 ---
-order: 4
+order: 5
 name: WP Editor
 kind: Editing tool
 stage: In use, runs locally
