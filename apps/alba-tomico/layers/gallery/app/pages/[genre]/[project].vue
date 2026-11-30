@@ -4,7 +4,7 @@
             <h1 class="sr-only">{{ project.title }}</h1>
             <div ref="track" class="flex h-full w-max gap-s">
                 <figure
-                    v-for="{ photo, style } in frames"
+                    v-for="{ photo, style, sizes, priority } in frames"
                     :key="photo.src"
                     data-frame
                     class="relative h-full shrink-0 overflow-hidden"
@@ -12,7 +12,9 @@
                 >
                     <GenresPhoto
                         :photo
-                        :sizes="PHOTO_SIZES.fullBleed"
+                        :sizes
+                        :fetchpriority="priority"
+                        placeholder
                         data-parallax
                         class="absolute inset-0 size-full object-cover"
                     />
@@ -48,6 +50,8 @@ const carried = useCarriedCover();
 const frames = computed(() =>
     project.photos.map((photo, order) => ({
         photo,
+        sizes: filmstripSizes(photo),
+        priority: order === 0 ? "high" : "low",
         style: {
             aspectRatio: `${photo.width} / ${photo.height}`,
             ...(order === 0 ? carriedStyle(route.path, carried.value) : undefined),

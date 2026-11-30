@@ -7,8 +7,6 @@ import type { Photo } from "#layers/genres/shared/types/Photo";
 const CATCH_UP = 1;
 // % of a photo's width it slides inside its frame, either way
 const PARALLAX = 9;
-// Overscan that keeps a frame from showing past its sliding photo's edge
-const PARALLAX_SCALE = 1.25;
 // Degrees
 const MAX_LEAN = 6;
 const LEAN_PER_VELOCITY = -1 / 400;
@@ -38,10 +36,10 @@ const lean = (frames: HTMLElement[]) => {
 const parallax = (frame: HTMLElement, slide: gsap.core.Tween) =>
     gsap.fromTo(
         frame.querySelector("[data-parallax]"),
-        { xPercent: -PARALLAX, scale: PARALLAX_SCALE },
+        { xPercent: -PARALLAX, scale: FILMSTRIP_OVERSCAN },
         {
             xPercent: PARALLAX,
-            scale: PARALLAX_SCALE,
+            scale: FILMSTRIP_OVERSCAN,
             ease: "none",
             scrollTrigger: {
                 trigger: frame,

@@ -5,16 +5,42 @@
         :width="photo.width"
         :height="photo.height"
         :sizes
+        :style="backdrop"
     />
 </template>
 
 <script setup lang="ts">
 import type { Photo } from "#layers/genres/shared/types/Photo";
 
+// px wide; the browser's upscaling of something this small does the rest of the blur
+const PLACEHOLDER_WIDTH = 24;
+const PLACEHOLDER_BLUR = 6;
+
 interface Props {
     photo: Photo;
     sizes: string;
+    /** Paints a blurred thumbnail behind the photo until it loads. */
+    placeholder?: boolean;
 }
 
-defineProps<Props>();
+const { photo, placeholder = false } = defineProps<Props>();
+
+const $img = useImage();
+
+// Not `NuxtImg`'s own `placeholder`, which holds back the srcset until the page hydrates
+const backdrop = computed(() => {
+    if (!placeholder) return undefined;
+
+    const thumbnail = $img(photo.src, {
+        width: PLACEHOLDER_WIDTH,
+        height: Math.round((PLACEHOLDER_WIDTH * photo.height) / photo.width),
+        blur: PLACEHOLDER_BLUR,
+    });
+
+    return {
+        backgroundImage: `url("${thumbnail}")`,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+    };
+});
 </script>

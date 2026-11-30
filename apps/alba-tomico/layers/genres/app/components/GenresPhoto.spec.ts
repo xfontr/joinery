@@ -11,8 +11,8 @@ const PHOTO = {
     featured: true,
 } satisfies Photo;
 
-const mount = (photo: Photo) =>
-    mountSuspended(GenresPhoto, { props: { photo, sizes: "xs:50vw tablet:25vw" } });
+const mount = (photo: Photo, options: { placeholder?: boolean } = {}) =>
+    mountSuspended(GenresPhoto, { props: { photo, sizes: "xs:50vw tablet:25vw", ...options } });
 
 describe("GenresPhoto", () => {
     it("asks ImageKit for a rendition cut to the photo's ratio, never the original file", async () => {
@@ -43,5 +43,20 @@ describe("GenresPhoto", () => {
         const image = (await mount({ ...PHOTO, alt: "Gabriela on set" })).find("img");
 
         expect(image.attributes("alt")).toBe("Gabriela on set");
+    });
+
+    it("paints a blurred thumbnail of the photo behind it while it loads", async () => {
+        const image = (await mount(PHOTO, { placeholder: true })).find("img");
+        const thumbnail = /url\("(.+)"\)/.exec(image.attributes("style") ?? "")?.[1];
+
+        expect(thumbnail).toContain(PHOTO.src);
+        expect(thumbnail).toMatch(/[?,]bl-\d+/);
+        expect(Number(/w-(\d+)/.exec(thumbnail!)?.[1])).toBeLessThan(100);
+    });
+
+    it("paints nothing behind a photo unless asked to", async () => {
+        const image = (await mount(PHOTO)).find("img");
+
+        expect(image.attributes("style") ?? "").not.toContain("background");
     });
 });
