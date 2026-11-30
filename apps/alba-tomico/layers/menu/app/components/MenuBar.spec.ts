@@ -1,7 +1,7 @@
 import { serveEndpoint } from "@joinery/configs/vitest/utils/nuxt";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { MenuPhotos } from "#layers/genres/shared/types/MenuPhotos";
 import MenuBar from "./MenuBar.vue";
 
@@ -14,6 +14,9 @@ const CAROUSELS = {
 } satisfies MenuPhotos;
 
 const menu = () => document.querySelector("#teleports dialog");
+
+// One card serves every item, so the photo it shows names the item it is showing
+const card = () => menu()?.querySelector("img")?.getAttribute("alt");
 
 const open = async () => {
     serveEndpoint("/api/menu", () => CAROUSELS);
@@ -48,9 +51,8 @@ describe("navigation menu", () => {
         const wrapper = await open();
 
         menu()!.querySelector<HTMLAnchorElement>("nav a[href='/contact']")!.click();
-        await flushPromises();
 
-        expect(menu()).toBeNull();
+        await vi.waitFor(() => expect(menu()).toBeNull());
         wrapper.unmount();
     });
 
@@ -63,12 +65,11 @@ describe("navigation menu", () => {
         work.dispatchEvent(new MouseEvent("mouseenter"));
         await flushPromises();
 
-        expect(work.querySelector("img")?.getAttribute("alt")).toBe("Salt");
+        expect(card()).toBe("Salt");
 
         work.dispatchEvent(new MouseEvent("mouseleave"));
-        await flushPromises();
 
-        expect(work.querySelector("img")).toBeNull();
+        await vi.waitFor(() => expect(card()).toBeUndefined());
         wrapper.unmount();
     });
 
@@ -106,7 +107,7 @@ describe("navigation menu", () => {
         work.querySelector("a")!.dispatchEvent(new FocusEvent("focusin", { bubbles: true }));
         await flushPromises();
 
-        expect(work.querySelector("img")?.getAttribute("alt")).toBe("Salt");
+        expect(card()).toBe("Salt");
         wrapper.unmount();
     });
 

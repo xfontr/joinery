@@ -14,24 +14,45 @@
                     <MenuBar is-full-menu-open />
                 </header>
 
+                <div
+                    class="pointer-events-none fixed top-0 left-0 z-m"
+                    :class="
+                        gliding &&
+                        'transition-transform duration-500 ease-settle motion-reduce:transition-none'
+                    "
+                    :style="place"
+                >
+                    <Transition
+                        enter-from-class="opacity-0"
+                        enter-active-class="transition-opacity duration-250 motion-reduce:transition-none"
+                    >
+                        <div v-if="shown">
+                            <MenuCarousel
+                                :key="shown"
+                                :photos="carousels[shown]"
+                                class="-translate-full"
+                            />
+                        </div>
+                    </Transition>
+                </div>
+
                 <ul class="flex flex-col items-center gap-m text-xl font-black wide:text-xxl">
                     <li
                         v-for="item in MENU_ITEMS"
                         :key="item"
                         class="relative"
                         :class="item === 'home' && 'wide:hidden'"
-                        @mouseenter="hovered = item"
-                        @mouseleave="hovered = undefined"
-                        @focusin="hovered = item"
-                        @focusout="hovered = undefined"
+                        @mouseenter="show(item, $event)"
+                        @mouseleave="hide"
+                        @focusin="show(item, $event)"
+                        @focusout="hide"
                     >
-                        <NuxtLink :to="item === 'home' ? '/' : `/${item}`" @click="leave">
+                        <NuxtLink :to="item === 'home' ? '/' : `/${item}`">
                             {{ $t(`menu.${item}`) }}
                         </NuxtLink>
-                        <MenuCarousel
-                            v-if="hovered === item"
-                            :photos="carousels[item]"
-                            class="absolute"
+                        <span
+                            data-anchor
+                            class="pointer-events-none absolute"
                             :style="{ bottom: '-30%', right: carouselOffset(item) }"
                         />
                     </li>
@@ -45,15 +66,24 @@
 import { MENU_ITEMS } from "#layers/genres/shared/constants";
 import type { MenuPhotos } from "#layers/genres/shared/types/MenuPhotos";
 
-const LEAVE_DELAY_MS = 150;
-
 const open = useMenu();
-const hovered = ref<keyof MenuPhotos>();
 
 const carousels = await useRequiredFetch<MenuPhotos>("/api/menu");
 
+const idle = ref(false);
+
+onNuxtReady(() => (idle.value = true));
+
+// Warmed before any hover, so a carousel's first frames come from cache instead of the network
+useLoadedPhotos(
+    () => (idle.value || open.value ? Object.values(carousels.value).flat() : []),
+    CAROUSEL_SIZES,
+);
+
 const dialog = ref<HTMLElement>();
 let opener: HTMLElement | null = null;
+
+const { shown, gliding, place, show, hide } = useMenuCard();
 
 const onKeydown = (event: KeyboardEvent) => {
     if (event.key === "Escape") open.value = false;
@@ -70,7 +100,7 @@ watch(open, async (isOpen) => {
         return;
     }
 
-    hovered.value = undefined;
+    shown.value = undefined;
     document.removeEventListener("keydown", onKeydown);
     opener?.focus();
     opener = null;
@@ -80,9 +110,4 @@ onBeforeUnmount(() => {
     document.removeEventListener("keydown", onKeydown);
     document.getElementById("__nuxt")?.removeAttribute("inert");
 });
-
-const leave = () =>
-    setTimeout(() => {
-        open.value = false;
-    }, LEAVE_DELAY_MS);
 </script>

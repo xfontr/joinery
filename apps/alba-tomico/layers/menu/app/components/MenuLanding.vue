@@ -10,7 +10,7 @@
             {{ $t("menu.contactLanding") }}
         </NuxtLink>
 
-        <h1 class="text-center text-xl font-black uppercase wide:text-xxl">
+        <h1 class="text-center text-xl font-black uppercase motion-safe:animate-rise wide:text-xxl">
             {{ $t("meta.title") }}
         </h1>
 

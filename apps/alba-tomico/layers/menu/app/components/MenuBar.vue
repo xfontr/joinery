@@ -6,7 +6,7 @@
         data-theme="default"
         class="fixed inset-0 bottom-auto z-m flex w-full items-center justify-between p-m text-default mix-blend-difference"
     >
-        <NuxtLink to="/contact" class="w-30 text-m text-nowrap" @click="open = false">
+        <NuxtLink to="/contact" class="w-30 text-m text-nowrap">
             [ {{ $t("menu.contact") }} ]
         </NuxtLink>
 

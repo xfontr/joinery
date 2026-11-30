@@ -20,4 +20,24 @@ describe("invert toggle", () => {
         await vi.waitFor(() => expect(theme()).toBe("default"));
         expect(toggle.attributes("aria-pressed")).toBe("false");
     });
+
+    // The lens inverts whatever it covers, so its circle is the inverted area itself
+    it("grows the inverted area out of the toggle to cover the whole screen, and closes it again", async () => {
+        const wrapper = await mountSuspended(InvertEffect);
+        const toggle = wrapper.find("button");
+        const radius = () =>
+            Number(
+                /circle\((\d+(?:\.\d+)?)px/.exec(
+                    wrapper.find("[data-lens]").attributes("style") ?? "",
+                )?.[1],
+            );
+
+        expect(radius()).toBe(0);
+
+        await toggle.trigger("click");
+        expect(radius()).toBeGreaterThanOrEqual(Math.hypot(innerWidth, innerHeight) / 2);
+
+        await toggle.trigger("click");
+        expect(radius()).toBe(0);
+    });
 });
