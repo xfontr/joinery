@@ -1,6 +1,6 @@
 <template>
     <div>
-        <GenresPhoto v-if="photo" :photo :sizes="SIZES" class="w-37.5" />
+        <GenresPhoto v-if="photo" :photo :sizes="CAROUSEL_SIZES" class="w-37.5" />
     </div>
 </template>
 
@@ -14,9 +14,8 @@ interface Props {
 const { photos = [] } = defineProps<Props>();
 
 const FRAMES_PER_PHOTO = 10;
-const SIZES = "150px";
 
-const loaded = useLoadedPhotos(() => photos, SIZES);
+const loaded = useLoadedPhotos(() => photos, CAROUSEL_SIZES);
 const ready = computed(() => photos.filter(({ src }) => loaded.value.has(src)));
 
 const frame = ref(0);

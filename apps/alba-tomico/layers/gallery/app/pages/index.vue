@@ -5,6 +5,7 @@
                 v-if="photo"
                 :photo
                 :sizes="PHOTO_SIZES.fullBleed"
+                fetchpriority="high"
                 class="absolute inset-0 h-screen w-screen object-cover"
             />
         </MenuLanding>
