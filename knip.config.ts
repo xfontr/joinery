@@ -15,8 +15,9 @@ export default {
             entry: [".claude/workflows/*.js"],
         },
         "apps/alba-tomico": {
-            // Preloaded with `--import` by the `nuxt:build` and `serve` targets, never imported
-            entry: ["mocks/server.ts"],
+            // The first is preloaded with `--import` by the `nuxt:build` and `serve` targets; the
+            // second is handed to @nuxt/image by path from nuxt.config.ts. Neither is imported
+            entry: ["mocks/server.ts", "layers/genres/app/providers/photo.ts"],
         },
         "apps/huella-legal": {
             // Preloaded through NODE_OPTIONS, and handed to Storybook's auto-import by path

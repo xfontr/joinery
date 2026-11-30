@@ -22,13 +22,6 @@ export default defineNuxtConfig({
     // `@nuxt/schema` 4.6 resolves an unset host to `{}`, which `nuxt dev` then crashes on
     devServer: { host: "localhost" },
 
-    app: {
-        head: {
-            htmlAttrs: { lang: "en" },
-            title: "Alba Tomico",
-        },
-    },
-
     typescript: {
         typeCheck: "build",
     },

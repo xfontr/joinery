@@ -9,6 +9,7 @@ export default defineNuxtConfig({
                 "/contact",
                 ...GENRES.map((genre) => `/${genre}`),
                 "/robots.txt",
+                // Written once every page is rendered, from the pages that came out indexable
                 "/sitemap.xml",
             ],
             crawlLinks: true,

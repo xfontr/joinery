@@ -1,2 +1,7 @@
 at,rule,project,severity,fixable,caller
 2026-11-30,format/prettier,alba-tomico,error,1,claude-code
+2026-11-30,@typescript-eslint/no-unsafe-member-access,alba-tomico,error,0,claude-code
+2026-11-30,@typescript-eslint/no-unsafe-member-access,alba-tomico,error,0,claude-code
+2026-11-30,@typescript-eslint/no-unsafe-assignment,alba-tomico,error,0,claude-code
+2026-11-30,vitest/no-conditional-expect,alba-tomico,error,0,claude-code
+2026-11-30,vitest/no-conditional-expect,alba-tomico,error,0,claude-code
