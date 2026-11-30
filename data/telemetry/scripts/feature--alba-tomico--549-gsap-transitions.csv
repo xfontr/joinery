@@ -8,3 +8,5 @@ at,script,command,target,flags,area,caller,exit,outcome,error,ms
 2026-11-30,tasks,check,,,alba-tomico,claude-code,0,ok,,16607
 2026-11-30,issue,pick,,,alba-tomico,claude-code,0,ok,,17928
 2026-11-30,workflow,sync,alba-tomico,close,alba-tomico,claude-code,0,ok,,2445
+2026-11-30,map,,,check,alba-tomico,claude-code,0,ok,,187
+2026-11-30,tasks,check,,,alba-tomico,claude-code,0,ok,,17287

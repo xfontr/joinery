@@ -20,8 +20,11 @@ ruleTester.run("no-template-call", noTemplateCall, {
         template('<p>{{ $t("title") }}</p>'),
         template('<p>{{ $route.path.startsWith("/a") }}</p>'),
         template('<button @click="save()">Save</button>'),
-        template('<li v-for="row in rows">{{ format(row) }}</li>'),
         template('<Item v-slot="{ item }">{{ label(item) }}</Item>'),
+        template('<Table v-slot="{ rows }"><li v-for="row in rows">{{ format(row) }}</li></Table>'),
+        template(
+            '<Table v-slot="{ groups }"><ul v-for="group in groups"><li v-for="row in group.rows">{{ format(row) }}</li></ul></Table>',
+        ),
         { code: "const total = sum(items);", filename: "x.ts" },
     ],
     invalid: [
@@ -33,6 +36,14 @@ ruleTester.run("no-template-call", noTemplateCall, {
         },
         {
             ...template('<li v-for="row in rows">{{ format(total) }}</li>'),
+            errors: [{ messageId: "call" }],
+        },
+        {
+            ...template('<li v-for="row in rows">{{ format(row) }}</li>'),
+            errors: [{ messageId: "call" }],
+        },
+        {
+            ...template('<li v-for="(row, order) in rows" :class="seen.has(order) && \'in\'" />'),
             errors: [{ messageId: "call" }],
         },
     ],

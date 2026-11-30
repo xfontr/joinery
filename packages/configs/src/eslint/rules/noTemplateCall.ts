@@ -25,13 +25,26 @@ const container = (node: Node): AST.VExpressionContainer | undefined => {
     return undefined;
 };
 
-const readsLocal = (call: AST.ESLintCallExpression, scope: AST.VExpressionContainer): boolean => {
+const forScope = (variable: AST.Variable): AST.VExpressionContainer | undefined => {
+    for (let current = (variable.id as Node).parent; current; current = current.parent) {
+        if (current.type === "VExpressionContainer") return current;
+    }
+    return undefined;
+};
+
+// A `v-for` variable counts only when its list comes from a slot, which the script never sees
+const fromSlot = (variable: AST.Variable | null): boolean => {
+    if (variable?.kind === "scope") return true;
+    if (variable?.kind !== "v-for") return false;
+    return (
+        forScope(variable)?.references.some((reference) => fromSlot(reference.variable)) ?? false
+    );
+};
+
+const readsSlot = (call: AST.ESLintCallExpression, scope: AST.VExpressionContainer): boolean => {
     const [start, end] = call.range;
     return scope.references.some(
-        ({ id, variable }) =>
-            (variable?.kind === "v-for" || variable?.kind === "scope") &&
-            id.range[0] >= start &&
-            id.range[1] <= end,
+        ({ id, variable }) => fromSlot(variable) && id.range[0] >= start && id.range[1] <= end,
     );
 };
 
@@ -44,14 +57,14 @@ const noTemplateCall: Rule.RuleModule = {
         },
         schema: [],
         messages: {
-            call: "Move this call into a `computed`; template calls are only for `$` globals, event handlers and `v-for`/slot variables.",
+            call: "Move this call into a `computed`; for a `v-for` row, add the value to each row in that `computed`. Template calls are only for `$` globals, event handlers and another component's slot variables.",
         },
     },
     create: (context) => {
         const offends = (node: AST.ESLintCallExpression): boolean => {
             if (rootName(node.callee)?.startsWith("$") || isEventHandler(node)) return false;
             const scope = container(node);
-            return !scope || !readsLocal(node, scope);
+            return !scope || !readsSlot(node, scope);
         };
 
         const insideOffender = (node: Node): boolean => {
