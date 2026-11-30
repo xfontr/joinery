@@ -96,10 +96,12 @@ Netlify project holds the build command, the publish directory and `NUXT_SITE_EN
 - The project's builds stay active, since a stopped project ignores its build hooks;
   [`netlify.toml`](./netlify.toml) cancels every Git-triggered build instead.
 - `ALBA_TOMICO_NETLIFY_SITE_ID` is a repo variable, `ALBA_TOMICO_NETLIFY_BUILD_HOOK` a secret holding
-  the hook's URL, `ALBA_TOMICO_IMAGEKIT_PRIVATE_KEY` a secret copy of the Netlify project's
-  secret-flagged `NUXT_CONTENT_VENDOR_OPTIONS_PRIVATE_KEY` for builds on GitHub, and
+  the hook's URL, `ALBA_TOMICO_IMAGEKIT_PRIVATE_KEY` a copy of the Netlify project's
+  `NUXT_CONTENT_VENDOR_OPTIONS_PRIVATE_KEY` that Actions masks in logs, and
   `NETLIFY_AUTH_TOKEN` is shared with huella-legal. Fork and Dependabot PRs get none of them and pass
   without a preview.
+- Never flag the Netlify variable as secret: the API then hands the CLI a masked value, and every
+  route of a build on GitHub fails to prerender with a 502.
 
 ## Copy
 

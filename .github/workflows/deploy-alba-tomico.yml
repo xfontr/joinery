@@ -80,7 +80,7 @@ jobs:
                   # std-env detects GitHub Actions before Netlify, so both would fall back to
                   # `node-server`.
                   NITRO_PRESET: netlify
-                  # Netlify's API never gives the CLI a secret-flagged variable's value.
+                  # A GitHub secret, so Actions masks the key wherever it reaches this public log.
                   NUXT_CONTENT_VENDOR_OPTIONS_PRIVATE_KEY: ${{ secrets.ALBA_TOMICO_IMAGEKIT_PRIVATE_KEY }}
               run: |
                   if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
