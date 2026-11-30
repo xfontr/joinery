@@ -1,13 +1,16 @@
 <template>
-    <div ref="runway" class="absolute top-0 left-0 w-full" :style="runwayStyle">
-        <section :aria-label="project.title" class="sticky top-0 h-screen w-full overflow-hidden">
+    <div ref="runway" data-runway class="absolute top-0 left-0 w-full" :style="runwayStyle">
+        <section
+            :aria-label="project.title"
+            class="w-full wide:sticky wide:top-0 wide:h-screen wide:overflow-hidden"
+        >
             <h1 class="sr-only">{{ project.title }}</h1>
-            <div ref="track" class="flex h-full w-max gap-s">
+            <div ref="track" class="flex flex-col gap-s wide:h-full wide:w-max wide:flex-row">
                 <figure
                     v-for="{ photo, style, sizes, priority } in frames"
                     :key="photo.src"
                     data-frame
-                    class="relative h-full shrink-0 overflow-hidden"
+                    class="relative w-full overflow-hidden wide:h-full wide:w-auto wide:shrink-0"
                     :style
                 >
                     <GenresPhoto
@@ -69,3 +72,13 @@ const frames = computed(() =>
 const back = `/${name}`;
 useFilmstripKeys(back);
 </script>
+
+<style scoped>
+@reference "../../../../design/app/assets/main.css";
+
+[data-runway] {
+    @variant wide {
+        height: var(--runway);
+    }
+}
+</style>

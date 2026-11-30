@@ -4,18 +4,15 @@ import type { Ref } from "vue";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const CONDITIONS = {
-    calm: "(prefers-reduced-motion: reduce)",
-    lively: "(prefers-reduced-motion: no-preference)",
-};
-
 /**
- * Runs `setup` scoped to `root` once it mounts, told whether the reader asked for reduced motion.
- * Everything it creates is reverted on unmount, and rebuilt when that preference changes.
+ * Runs `setup` scoped to `root` once it mounts, told whether the reader asked for reduced motion,
+ * and only while `screen` matches. Everything it creates, and the cleanup it returns, is reverted
+ * on unmount, and rebuilt when either condition changes.
  */
 export const useScrollMotion = (
     root: Readonly<Ref<HTMLElement | null>>,
-    setup: (calm: boolean) => void,
+    setup: (calm: boolean) => void | (() => void),
+    screen = "all",
 ) => {
     let media: gsap.MatchMedia | undefined;
 
@@ -23,7 +20,13 @@ export const useScrollMotion = (
         if (!root.value) return;
 
         media = gsap.matchMedia(root.value);
-        media.add(CONDITIONS, ({ conditions }) => setup(Boolean(conditions?.calm)));
+        media.add(
+            {
+                calm: `${screen} and (prefers-reduced-motion: reduce)`,
+                lively: `${screen} and (prefers-reduced-motion: no-preference)`,
+            },
+            ({ conditions }) => setup(Boolean(conditions?.calm)),
+        );
     });
 
     onBeforeUnmount(() => media?.revert());

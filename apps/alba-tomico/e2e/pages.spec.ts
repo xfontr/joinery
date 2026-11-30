@@ -145,6 +145,16 @@ test.describe("a project's filmstrip", () => {
         await expect.poll(() => firstFrame(page)).toBeLessThan(0);
     });
 
+    test("slides sideways on a sideways swipe", async ({ page }) => {
+        await page.goto(GALLERY);
+        await hydrated(page);
+
+        await page.mouse.move(640, 400);
+        await page.mouse.wheel(400, 0);
+
+        await expect.poll(() => firstFrame(page)).toBeLessThan(0);
+    });
+
     test("steps to the next photo on the arrow keys", async ({ page }) => {
         await page.goto(GALLERY);
         await hydrated(page);
@@ -169,6 +179,26 @@ test.describe("a project's filmstrip", () => {
 
         expect(left).toBeGreaterThan(0);
         await expect.poll(() => scrolled(page)).toBe(left);
+    });
+});
+
+test.describe("a project on a phone", () => {
+    test.use({ viewport: { width: 390, height: 844 } });
+
+    test("stacks its photos screen-wide, one under the other", async ({ page }) => {
+        await page.goto(GALLERY);
+        await hydrated(page);
+
+        const [first, second] = await page.locator("[data-frame]").evaluateAll((frames) =>
+            frames.slice(0, 2).map((frame) => {
+                const { width, top, bottom } = frame.getBoundingClientRect();
+
+                return { width, top, bottom };
+            }),
+        );
+
+        expect(first!.width).toBe(390);
+        expect(second!.top).toBeGreaterThanOrEqual(first!.bottom);
     });
 });
 

@@ -104,7 +104,7 @@ A page change pans the way the strip runs, from [`strip.ts`](./layers/menu/app/u
 | --- | --- |
 | Page changes and the menu opening | View transitions (`experimental.viewTransition`); the pan's direction is a transition type, the keyframes are in [`main.css`](./layers/design/app/assets/main.css) |
 | A cover opening its project | The cover and the project's first photo share the `cover` transition name ([`useCarriedCover`](./layers/gallery/app/composables/useCarriedCover.ts)); back on the genre, the page lands where the cover was |
-| A project's photos | GSAP ScrollTrigger: scrolling down slides the strip sideways ([`useFilmstrip`](./layers/gallery/app/composables/useFilmstrip.ts)) |
+| A project's photos | GSAP ScrollTrigger from 500 px up: scrolling down or sideways slides the strip, and each photo zooms out to whole as it comes into view ([`useFilmstrip`](./layers/gallery/app/composables/useFilmstrip.ts)); narrower, they stack |
 | The scatter's photos | GSAP ScrollTrigger: each drifts at a speed set by its size ([`driftTravel`](./layers/gallery/app/utils/driftTravel.ts)) |
 | Scrolling | Lenis, stepped on GSAP's ticker ([`lenis.client.ts`](./app/plugins/lenis.client.ts)) |
 | The invert toggle, the menu card, the grid's covers, the landing title | CSS transitions and the `--ease-*` and `--animate-rise` tokens |
