@@ -15,7 +15,7 @@
                 <ULink :to="item.story ?? item.href" class="group col-span-4 md:col-span-3">
                     <h3
                         class="text-heading text-highlighted group-hover:text-primary"
-                        :style="carried(`work-title-${item.slug}`)"
+                        :style="item.titleStyle"
                     >
                         {{ item.name }}
                     </h3>
@@ -42,7 +42,7 @@
                         sizes="(min-width: 48rem) 25vw, 100vw"
                         loading="lazy"
                         :alt="item.shotAlt"
-                        :style="carried(`work-shot-${item.slug}`)"
+                        :style="item.shotStyle"
                         width="1440"
                         height="900"
                         class="shot"
@@ -69,6 +69,8 @@ const items = computed(() =>
         href: portalUrl(entry.live.href),
         shot: workScreenshot(entry),
         shotAlt: entry.screenshot?.alt ?? "",
+        titleStyle: carried(`work-title-${entry.slug}`),
+        shotStyle: carried(`work-shot-${entry.slug}`),
     })),
 );
 

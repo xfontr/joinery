@@ -32,7 +32,7 @@
                             class="flex items-center justify-between gap-2"
                         >
                             <UCheckbox
-                                :model-value="!hidden.includes(project.name)"
+                                :model-value="project.shown"
                                 :label="project.name"
                                 size="sm"
                                 :ui="{ label: 'font-mono text-xs' }"
@@ -144,16 +144,23 @@ const matching = computed(() =>
     projects.filter(({ name }) => name.toLowerCase().includes(query.value.trim().toLowerCase())),
 );
 
-const sections = computed(() => [
-    {
-        label: t("graphMap.applications"),
-        projects: matching.value.filter(({ type }) => type !== "lib"),
-    },
-    {
-        label: t("graphMap.libraries"),
-        projects: matching.value.filter(({ type }) => type === "lib"),
-    },
-]);
+const sections = computed(() => {
+    const rows = matching.value.map((project) => ({
+        ...project,
+        shown: !hidden.value.includes(project.name),
+    }));
+
+    return [
+        {
+            label: t("graphMap.applications"),
+            projects: rows.filter(({ type }) => type !== "lib"),
+        },
+        {
+            label: t("graphMap.libraries"),
+            projects: rows.filter(({ type }) => type === "lib"),
+        },
+    ];
+});
 
 const visible = computed(() => {
     const inFocus = focus.value ? focusedProjects(projects, focus.value) : null;

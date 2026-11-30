@@ -55,15 +55,15 @@
                         :key="edge.key"
                         :d="edge.path"
                         fill="none"
-                        :stroke="tones[edgeTone(edge)].stroke"
-                        :stroke-width="tones[edgeTone(edge)].width"
-                        :opacity="tones[edgeTone(edge)].opacity"
-                        :marker-end="`url(#arrow-${edgeTone(edge)}-${uid})`"
+                        :stroke="tones[edge.tone].stroke"
+                        :stroke-width="tones[edge.tone].width"
+                        :opacity="tones[edge.tone].opacity"
+                        :marker-end="`url(#arrow-${edge.tone}-${uid})`"
                     />
                 </svg>
 
                 <div
-                    v-for="node in layout.nodes"
+                    v-for="node in nodes"
                     :key="node.id"
                     class="absolute flex transition"
                     :class="relation[node.id] === undefined && 'opacity-25 grayscale'"
@@ -72,7 +72,7 @@
                         top: `${node.y}px`,
                         width: `${NODE_WIDTH}px`,
                         height: `${NODE_HEIGHT}px`,
-                        '--state': capabilityColor(node.capability.state),
+                        '--state': node.stateColor,
                     }"
                 >
                     <button
@@ -193,6 +193,12 @@ const stageColors = computed(() =>
 
 const shown = computed(() => capabilities.filter(({ state }) => state !== "off"));
 const layout = computed(() => graphLayout(shown.value));
+const nodes = computed(() =>
+    layout.value.nodes.map((node) => ({
+        ...node,
+        stateColor: capabilityColor(node.capability.state),
+    })),
+);
 const relation = computed(() => pathRelation(shown.value, focus.value));
 
 const edgeTones = ["path", "off", "plain"] as const;
@@ -217,9 +223,9 @@ const edgeTone = ({ from, to }: { from: string; to: string }): EdgeTone => {
 };
 
 const orderedEdges = computed(() =>
-    [...layout.value.edges].sort(
-        (x, y) => Number(edgeTone(x) === "path") - Number(edgeTone(y) === "path"),
-    ),
+    layout.value.edges
+        .map((edge) => ({ ...edge, tone: edgeTone(edge) }))
+        .sort((x, y) => Number(x.tone === "path") - Number(y.tone === "path")),
 );
 
 const { camera, easing, dragging, wasDragged, fit, zoomBy, wheel, press, move, release } =

@@ -20,7 +20,7 @@
                     <p class="text-base text-highlighted">{{ item.done }}</p>
                     <ULink
                         raw
-                        :to="portalUrl(`/workflows/${item.id}`)"
+                        :to="item.href"
                         class="self-start link"
                         :class="item.wide ? 'md:ml-auto' : 'mt-2'"
                     >
@@ -60,6 +60,7 @@ const maps = computed(() =>
             id,
             title,
             map,
+            href: portalUrl(`/workflows/${id}`),
             wide: map.width > WIDE,
             label: t("agenticWorkflows.projects.mapLabel", { title }),
             done: t("agenticWorkflows.projects.done", {

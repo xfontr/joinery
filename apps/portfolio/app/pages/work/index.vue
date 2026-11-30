@@ -16,7 +16,7 @@
             <div class="col-span-4 flex flex-col gap-3 md:col-span-5">
                 <h2
                     class="text-section text-highlighted group-hover:text-primary"
-                    :style="carried(`work-title-${item.slug}`)"
+                    :style="item.titleStyle"
                 >
                     {{ item.name }}
                 </h2>
@@ -27,12 +27,12 @@
                 <span class="self-start pt-2 link">{{ $t("work.cta") }}</span>
             </div>
             <img
-                v-bind="workScreenshot(item)"
+                v-bind="item.shot"
                 sizes="(min-width: 48rem) 50vw, 100vw"
                 :loading="index ? 'lazy' : 'eager'"
                 :fetchpriority="index ? 'auto' : 'high'"
                 :alt="item.screenshot.alt"
-                :style="carried(`work-shot-${item.slug}`)"
+                :style="item.shotStyle"
                 width="1440"
                 height="900"
                 class="col-span-4 shot md:col-span-6 md:col-start-7"
@@ -48,7 +48,14 @@ const { t } = useI18n();
 
 const { data: work } = await useWorkList();
 
-const cases = computed(() => work.value.filter(isStudy));
+const cases = computed(() =>
+    work.value.filter(isStudy).map((item) => ({
+        ...item,
+        shot: workScreenshot(item),
+        titleStyle: carried(`work-title-${item.slug}`),
+        shotStyle: carried(`work-shot-${item.slug}`),
+    })),
+);
 
 useSeoMeta({ title: () => t("work.head"), description: () => t("work.lead") });
 </script>

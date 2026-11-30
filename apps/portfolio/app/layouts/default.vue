@@ -50,9 +50,9 @@
                                 :to="item.to"
                                 data-menu-link
                                 :style="{ '--order': order }"
-                                :class="current(item.to) ? 'text-primary' : 'text-highlighted'"
+                                :class="item.to === current ? 'text-primary' : 'text-highlighted'"
                                 class="text-title"
-                                :aria-current="current(item.to)"
+                                :aria-current="item.to === current ? 'page' : undefined"
                                 @click="close"
                             >
                                 {{ $t(`app.visitor.nav.${item.key}`) }}
@@ -79,11 +79,11 @@
                         :key="item.to"
                         :to="item.to"
                         :class="
-                            current(item.to)
+                            item.to === current
                                 ? 'text-primary underline decoration-primary underline-offset-8'
                                 : 'text-highlighted hover:text-primary'
                         "
-                        :aria-current="current(item.to)"
+                        :aria-current="item.to === current ? 'page' : undefined"
                     >
                         {{ $t(`app.visitor.nav.${item.key}`) }}
                     </ULink>
@@ -128,6 +128,7 @@ const NAV = [
 const route = useRoute();
 const portal = portalUrl("/");
 // `ULink` sets `aria-current` only on an exact match, which would leave Work unmarked on a case study
-const current = (to: string) =>
-    route.path === to || route.path.startsWith(`${to}/`) ? "page" : undefined;
+const current = computed(
+    () => NAV.find(({ to }) => route.path === to || route.path.startsWith(`${to}/`))?.to,
+);
 </script>
