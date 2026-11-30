@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-11-30T20:10:40.842Z",
+    "syncedAt": "2026-11-30T21:12:56.211Z",
     "milestone": "Alba Tomico",
     "issues": [
         {
@@ -143,14 +143,22 @@
             "number": 549,
             "title": "GSAP transitions",
             "url": "https://github.com/xfontr/joinery/issues/549",
-            "state": "closed",
-            "reason": "completed",
+            "state": "open",
+            "reason": null,
             "caps": [
                 "motion"
             ],
             "createdAt": "2026-11-28T00:25:17Z",
-            "closedAt": "2026-11-30T20:10:40.842Z",
+            "closedAt": null,
             "activity": [
+                "2026-11-30",
+                "2026-11-30",
+                "2026-11-30",
+                "2026-11-30",
+                "2026-11-30",
+                "2026-11-30",
+                "2026-11-30",
+                "2026-11-30",
                 "2026-11-30",
                 "2026-11-30",
                 "2026-11-30",
@@ -174,8 +182,8 @@
                     "closedAt": "2026-11-29T18:59:44.332Z"
                 }
             ],
-            "branch": true,
-            "pr": false,
+            "branch": false,
+            "pr": true,
             "owner": false,
             "complexity": 13
         },
