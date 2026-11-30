@@ -130,8 +130,8 @@ button:not(:disabled) {
     animation-duration: 0.25s;
 }
 
-html:active-view-transition-type(forward, back)::view-transition-old(root),
-html:active-view-transition-type(forward, back)::view-transition-new(root) {
+html:active-view-transition-type(forward, back, up, down)::view-transition-old(root),
+html:active-view-transition-type(forward, back, up, down)::view-transition-new(root) {
     animation-duration: 0.65s;
     animation-timing-function: var(--ease-pan);
     mix-blend-mode: normal;
@@ -151,6 +151,33 @@ html:active-view-transition-type(back)::view-transition-old(root) {
 
 html:active-view-transition-type(back)::view-transition-new(root) {
     animation-name: pan-in-left;
+}
+
+html:active-view-transition-type(up)::view-transition-old(root) {
+    animation-name: pan-out-down;
+}
+
+html:active-view-transition-type(up)::view-transition-new(root) {
+    animation-name: pan-in-top;
+}
+
+html:active-view-transition-type(down)::view-transition-old(root) {
+    animation-name: pan-out-up;
+}
+
+html:active-view-transition-type(down)::view-transition-new(root) {
+    animation-name: pan-in-bottom;
+}
+
+/* Contact picked from contact: the strip knocks against its own end */
+html:active-view-transition-type(bump)::view-transition-old(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+html:active-view-transition-type(bump)::view-transition-new(root) {
+    animation: bump 0.45s ease-in-out;
+    mix-blend-mode: normal;
 }
 
 ::view-transition-group(cover) {
@@ -186,6 +213,48 @@ html:active-view-transition-type(back)::view-transition-new(root) {
 @keyframes pan-in-left {
     from {
         transform: translateX(-100%);
+    }
+}
+
+@keyframes pan-out-down {
+    to {
+        transform: translateY(100%);
+    }
+}
+
+@keyframes pan-in-top {
+    from {
+        transform: translateY(-100%);
+    }
+}
+
+@keyframes pan-out-up {
+    to {
+        transform: translateY(-100%);
+    }
+}
+
+@keyframes pan-in-bottom {
+    from {
+        transform: translateY(100%);
+    }
+}
+
+@keyframes bump {
+    20% {
+        transform: translateX(-12px);
+    }
+
+    40% {
+        transform: translateX(9px);
+    }
+
+    60% {
+        transform: translateX(-5px);
+    }
+
+    80% {
+        transform: translateX(2px);
     }
 }
 
