@@ -1,10 +1,11 @@
 <template>
     <div>
-        <GenresPhoto v-if="photo" :photo :sizes="SIZES" class="w-37.5" />
+        <GenresPhoto v-if="photo" :photo :sizes="CAROUSEL_SIZES" class="w-37.5" />
     </div>
 </template>
 
 <script setup lang="ts">
+import { useIntervalFn, usePreferredReducedMotion } from "@vueuse/core";
 import type { Photo } from "#layers/genres/shared/types/Photo";
 
 interface Props {
@@ -13,27 +14,19 @@ interface Props {
 
 const { photos = [] } = defineProps<Props>();
 
-const FRAMES_PER_PHOTO = 10;
-const SIZES = "150px";
+// The old site advanced every tenth 60 Hz frame
+const PHOTO_MS = 1000 / 6;
 
-const loaded = useLoadedPhotos(() => photos, SIZES);
+const loaded = useLoadedPhotos(() => photos, CAROUSEL_SIZES);
 const ready = computed(() => photos.filter(({ src }) => loaded.value.has(src)));
 
-const frame = ref(0);
-let request = 0;
+const step = ref(0);
 
-const photo = computed(
-    () => ready.value[Math.floor(frame.value / FRAMES_PER_PHOTO) % ready.value.length],
-);
+const photo = computed(() => ready.value[step.value % ready.value.length]);
 
-const tick = () => {
-    frame.value = (frame.value + 1) % (photos.length * FRAMES_PER_PHOTO);
-    request = requestAnimationFrame(tick);
-};
+const motion = usePreferredReducedMotion();
 
-onMounted(() => {
-    if (photos.length) request = requestAnimationFrame(tick);
-});
-
-onBeforeUnmount(() => cancelAnimationFrame(request));
+useIntervalFn(() => {
+    if (motion.value !== "reduce") step.value++;
+}, PHOTO_MS);
 </script>

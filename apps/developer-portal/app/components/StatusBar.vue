@@ -19,7 +19,7 @@
 
         <ul class="flex shrink-0 items-center gap-4">
             <li
-                v-for="item in items"
+                v-for="item in rows"
                 :key="item.id"
                 :class="item.tone === 'bad' || item.tone === 'warn' ? 'flex' : 'hidden md:flex'"
             >
@@ -35,7 +35,7 @@
                     "
                 >
                     <span>{{ item.label }}</span>
-                    <span class="font-medium" :class="toneClass(item.tone) || 'text-highlighted'">
+                    <span class="font-medium" :class="item.toneClass">
                         {{ item.value }}
                     </span>
                     <span class="hidden xl:inline">{{ item.detail }}</span>
@@ -56,6 +56,10 @@ interface Props {
 const { collected, items } = defineProps<Props>();
 
 const { t } = useI18n();
+
+const rows = computed(() =>
+    items.map((item) => ({ ...item, toneClass: toneClass(item.tone) || "text-highlighted" })),
+);
 
 const provenance = computed(() =>
     collected

@@ -65,7 +65,7 @@
             </h2>
             <ol class="mt-2 flex flex-col divide-y divide-muted">
                 <li
-                    v-for="(article, index) in latest"
+                    v-for="({ article, to, names }, index) in latestRows"
                     :key="article.id"
                     class="relative grid grid-cols-[2rem_1fr] py-4"
                 >
@@ -80,13 +80,11 @@
                         }}</BaseKicker>
                         <ULink
                             raw
-                            :to="articleLink(article.slug)"
+                            :to
                             class="font-serif text-lg/snug text-highlighted underline-title after:absolute after:inset-0 hover:underline focus-visible:rounded-xs focus-visible:outline-offset-2"
                             >{{ article.title }}</ULink
                         >
-                        <span class="font-sans text-meta text-muted">{{
-                            article.authors.map(({ name }) => name).join(", ")
-                        }}</span>
+                        <span class="font-sans text-meta text-muted">{{ names }}</span>
                     </span>
                 </li>
             </ol>
@@ -114,6 +112,14 @@ const props = defineProps<Props>();
 const latestId = useId();
 
 const articleLink = (slug: string): RouteLocationRaw => ({ name: "article", params: { slug } });
+
+const latestRows = computed(() =>
+    props.latest.map((article) => ({
+        article,
+        to: articleLink(article.slug),
+        names: article.authors.map(({ name }) => name).join(", "),
+    })),
+);
 
 const leadLink = computed<RouteLocationRaw>(() => articleLink(props.lead.slug));
 

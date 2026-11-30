@@ -29,7 +29,11 @@
         </UFormField>
 
         <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
-            <fieldset v-for="{ date, errorPattern, parts } in DATES" :key="date" class="min-w-0">
+            <fieldset
+                v-for="{ date, errorPattern, parts, error } in dates"
+                :key="date"
+                class="min-w-0"
+            >
                 <legend class="mb-2 font-sans text-sm font-medium text-highlighted">
                     {{ $t(`interestCalculator.advanced.${date}.legend`) }}
                 </legend>
@@ -54,12 +58,8 @@
                         />
                     </UFormField>
                 </div>
-                <p
-                    v-if="form?.getErrors(`${date}Day`)[0]"
-                    aria-hidden="true"
-                    class="mt-2 text-sm text-error"
-                >
-                    {{ form.getErrors(`${date}Day`)[0]?.message }}
+                <p v-if="error" aria-hidden="true" class="mt-2 text-sm text-error">
+                    {{ error }}
                 </p>
             </fieldset>
         </div>
@@ -135,6 +135,13 @@ const DATES = (["from", "to"] as const).map((date) => ({
 const { t } = useI18n();
 
 const form = useTemplateRef("form");
+
+const dates = computed(() =>
+    DATES.map((date) => ({
+        ...date,
+        error: form.value?.getErrors(`${date.date}Day`)[0]?.message,
+    })),
+);
 
 const schema = interestAdvancedFormSchema((issue) => t(`interestCalculator.errors.${issue}`));
 

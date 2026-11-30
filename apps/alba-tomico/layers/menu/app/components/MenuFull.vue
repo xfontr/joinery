@@ -14,25 +14,47 @@
                     <MenuBar is-full-menu-open />
                 </header>
 
+                <div
+                    aria-hidden="true"
+                    class="pointer-events-none fixed top-0 left-0 z-m"
+                    :class="
+                        gliding &&
+                        'transition-transform duration-500 ease-settle motion-reduce:transition-none'
+                    "
+                    :style="place"
+                >
+                    <Transition
+                        enter-from-class="opacity-0"
+                        enter-active-class="transition-opacity duration-250 motion-reduce:transition-none"
+                    >
+                        <div v-if="shown">
+                            <MenuCarousel
+                                :key="shown"
+                                :photos="carousels[shown]"
+                                class="-translate-full"
+                            />
+                        </div>
+                    </Transition>
+                </div>
+
                 <ul class="flex flex-col items-center gap-m text-xl font-black wide:text-xxl">
                     <li
-                        v-for="item in MENU_ITEMS"
+                        v-for="{ item, to, isHome, anchorStyle } in links"
                         :key="item"
                         class="relative"
-                        :class="item === 'home' && 'wide:hidden'"
-                        @mouseenter="hovered = item"
-                        @mouseleave="hovered = undefined"
-                        @focusin="hovered = item"
-                        @focusout="hovered = undefined"
+                        :class="isHome && 'wide:hidden'"
+                        @mouseenter="show(item, $event)"
+                        @mouseleave="hide"
+                        @focusin="show(item, $event)"
+                        @focusout="hide"
                     >
-                        <NuxtLink :to="item === 'home' ? '/' : `/${item}`" @click="leave">
+                        <NuxtLink :to>
                             {{ $t(`menu.${item}`) }}
                         </NuxtLink>
-                        <MenuCarousel
-                            v-if="hovered === item"
-                            :photos="carousels[item]"
-                            class="absolute"
-                            :style="{ bottom: '-30%', right: carouselOffset(item) }"
+                        <span
+                            data-anchor
+                            class="pointer-events-none absolute"
+                            :style="anchorStyle"
                         />
                     </li>
                 </ul>
@@ -42,47 +64,61 @@
 </template>
 
 <script setup lang="ts">
+import { onKeyStroke } from "@vueuse/core";
 import { MENU_ITEMS } from "#layers/genres/shared/constants";
 import type { MenuPhotos } from "#layers/genres/shared/types/MenuPhotos";
 
-const LEAVE_DELAY_MS = 150;
-
 const open = useMenu();
-const hovered = ref<keyof MenuPhotos>();
+
+const links = MENU_ITEMS.map((item) => ({
+    item,
+    to: item === "home" ? "/" : `/${item}`,
+    isHome: item === "home",
+    anchorStyle: { bottom: "-30%", right: carouselOffset(item) },
+}));
 
 const carousels = await useRequiredFetch<MenuPhotos>("/api/menu");
 
-const dialog = ref<HTMLElement>();
+const idle = ref(false);
+
+onNuxtReady(() => (idle.value = true));
+
+// Warmed before any hover, so a carousel's first frames come from cache
+useLoadedPhotos(
+    () => (idle.value || open.value ? Object.values(carousels.value).flat() : []),
+    CAROUSEL_SIZES,
+);
+
+const dialog = useTemplateRef("dialog");
 let opener: HTMLElement | null = null;
 
-const onKeydown = (event: KeyboardEvent) => {
-    if (event.key === "Escape") open.value = false;
-};
+const { shown, gliding, place, show, hide } = useMenuCard();
+
+// On the document, which a keydown reaches before the window the filmstrip listens on
+onKeyStroke(
+    "Escape",
+    (event) => {
+        if (!open.value) return;
+        event.preventDefault();
+        open.value = false;
+    },
+    { target: import.meta.client ? document : undefined },
+);
 
 watch(open, async (isOpen) => {
     document.getElementById("__nuxt")?.toggleAttribute("inert", isOpen);
 
     if (isOpen) {
         opener = document.activeElement as HTMLElement | null;
-        document.addEventListener("keydown", onKeydown);
         await nextTick();
         dialog.value?.querySelector<HTMLElement>("ul a")?.focus();
         return;
     }
 
-    hovered.value = undefined;
-    document.removeEventListener("keydown", onKeydown);
+    shown.value = undefined;
     opener?.focus();
     opener = null;
 });
 
-onBeforeUnmount(() => {
-    document.removeEventListener("keydown", onKeydown);
-    document.getElementById("__nuxt")?.removeAttribute("inert");
-});
-
-const leave = () =>
-    setTimeout(() => {
-        open.value = false;
-    }, LEAVE_DELAY_MS);
+onBeforeUnmount(() => document.getElementById("__nuxt")?.removeAttribute("inert"));
 </script>

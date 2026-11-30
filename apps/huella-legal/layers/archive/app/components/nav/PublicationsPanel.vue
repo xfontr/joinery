@@ -35,7 +35,7 @@
             </template>
             <ul v-else :aria-labelledby="latestId" class="mt-2 flex flex-col divide-y divide-muted">
                 <li
-                    v-for="article in featured"
+                    v-for="{ article, names } in featuredRows"
                     :key="article.id"
                     class="relative flex flex-col gap-1 py-3"
                 >
@@ -46,9 +46,7 @@
                         class="line-clamp-2 font-serif text-base/snug text-highlighted underline-title after:absolute after:inset-0 hover:underline focus-visible:rounded-xs"
                         >{{ article.title }}</ULink
                     >
-                    <span class="font-sans text-meta text-muted">{{
-                        article.authors.map(({ name }) => name).join(", ")
-                    }}</span>
+                    <span class="font-sans text-meta text-muted">{{ names }}</span>
                 </li>
             </ul>
         </div>
@@ -80,6 +78,13 @@ const featured = computed<ArticleSummary[]>(() =>
     [home.value?.lead, ...(home.value?.latest ?? [])]
         .filter((article) => article !== undefined)
         .slice(0, FEATURED),
+);
+
+const featuredRows = computed(() =>
+    featured.value.map((article) => ({
+        article,
+        names: article.authors.map(({ name }) => name).join(", "),
+    })),
 );
 
 const hasFeatured = computed<boolean>(

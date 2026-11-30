@@ -111,16 +111,16 @@
                 {{ $t("workflowCapabilityDetail.headings.tickets") }}
             </h3>
             <ul class="flex flex-col gap-1">
-                <li v-for="issue in capability.issues" :key="issue.number">
+                <li v-for="issue in issues" :key="issue.number">
                     <a
                         :href="issue.url"
                         target="_blank"
                         class="flex items-start gap-2 hover:underline"
                     >
                         <UIcon
-                            :name="issueIcon(issue)"
+                            :name="issue.icon"
                             class="mt-0.5 size-3.5 shrink-0"
-                            :class="delivered(issue) ? 'tone-good' : 'text-dimmed'"
+                            :class="issue.delivered ? 'tone-good' : 'text-dimmed'"
                         />
                         <span class="font-mono text-xs text-dimmed">#{{ issue.number }}</span>
                         <span class="min-w-0 flex-1">{{ issue.title }}</span>
@@ -165,10 +165,10 @@
                 {{ $t("workflowCapabilityDetail.headings.lessons") }}
             </h3>
             <ul class="flex flex-col gap-1.5 text-muted">
-                <li v-for="lesson in capability.lessons" :key="lesson.text">
+                <li v-for="lesson in lessons" :key="lesson.text">
                     {{ lesson.text }}
                     <span class="font-mono text-xs text-dimmed">
-                        {{ lesson.issues.map((number) => `#${number}`).join(" ") }}
+                        {{ lesson.refs }}
                     </span>
                 </li>
             </ul>
@@ -312,4 +312,19 @@ const issueIcon = (issue: SnapshotIssue): string => {
     if (issue.state === "open") return "i-lucide-circle-dot";
     return issue.reason === "not_planned" ? "i-lucide-circle-slash" : "i-lucide-circle-check";
 };
+
+const issues = computed(() =>
+    capability.issues.map((issue) => ({
+        ...issue,
+        icon: issueIcon(issue),
+        delivered: delivered(issue),
+    })),
+);
+
+const lessons = computed(() =>
+    capability.lessons.map((lesson) => ({
+        ...lesson,
+        refs: lesson.issues.map((number) => `#${number}`).join(" "),
+    })),
+);
 </script>

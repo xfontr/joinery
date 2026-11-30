@@ -4,6 +4,9 @@ See [README.md](./README.md) for the commands, the env vars and the test harness
 
 - **The port is pixel-perfect.** A change to how a page looks is an exception the owner approved,
   not a cleanup; the old site's source is the reference until the visual baseline exists.
+- **Motion only moves what is already laid out.** An animation never changes a size, a gap, a
+  position at rest or what sits above what; the static page stays the port. See the
+  [README](./README.md#motion).
 - **Every per-environment value and every secret is an env var with no default**, ImageKit's
   private key included, which never reaches the browser. Declare the key empty and let the
   `NUXT_`-prefixed var fill it at startup; list one a feature can't work without under

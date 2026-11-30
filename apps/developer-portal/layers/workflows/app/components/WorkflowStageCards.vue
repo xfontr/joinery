@@ -18,7 +18,7 @@
 
         <ul class="cards grid gap-4">
             <li
-                v-for="(capability, order) in shown"
+                v-for="({ capability, tint, points, summary, dots }, order) in cards"
                 :id="`block-${capability.id}`"
                 :key="capability.id"
                 class="flex scroll-mt-24"
@@ -31,7 +31,7 @@
                         capability.id === selected ? 'border-inverted' : 'border-default',
                         activity && 'min-h-24',
                     ]"
-                    :style="{ '--state': capabilityColor(capability.state) }"
+                    :style="{ '--state': tint }"
                     :aria-pressed="capability.id === selected"
                     @click="emit('select', capability.id)"
                 >
@@ -53,7 +53,7 @@
                             ·
                             {{
                                 $t("workflowStageCards.points", {
-                                    points: formatPoints(capability.points.total),
+                                    points,
                                 })
                             }}
                         </span>
@@ -63,7 +63,7 @@
                         class="mt-auto flex flex-wrap items-end gap-1.5 pt-2"
                     >
                         <span v-if="capability.issues.length > 0" class="sr-only">{{
-                            ticketSummary(capability.issues)
+                            summary
                         }}</span>
                         <span
                             v-if="capability.issues.length > 0"
@@ -77,15 +77,15 @@
                             "
                         >
                             <span
-                                v-for="issue in capability.issues"
+                                v-for="{ issue, status, dotColor } in dots"
                                 :key="issue.number"
                                 class="size-2.5 rounded-xs"
-                                :style="{ background: stateColor(ticketStatus(issue)) }"
+                                :style="{ background: dotColor }"
                                 :title="
                                     $t('workflowStageCards.dot', {
                                         number: issue.number,
                                         title: issue.title,
-                                        status: $t(`workflows.ticketStatus.${ticketStatus(issue)}`),
+                                        status: $t(`workflows.ticketStatus.${status}`),
                                     })
                                 "
                             />
@@ -157,6 +157,20 @@ const ticketSummary = (issues: SnapshotIssue[]): string => {
 
 /** A switched-off block isn't part of this project, so it has no card. */
 const shown = computed(() => stage.capabilities.filter(({ state }) => state !== "off"));
+
+const cards = computed(() =>
+    shown.value.map((capability) => ({
+        capability,
+        tint: capabilityColor(capability.state),
+        points: formatPoints(capability.points.total),
+        summary: ticketSummary(capability.issues),
+        dots: capability.issues.map((issue) => {
+            const status = ticketStatus(issue);
+
+            return { issue, status, dotColor: stateColor(status) };
+        }),
+    })),
+);
 
 const kindIcons = computed(() =>
     Object.fromEntries(shown.value.map(({ id, kind }) => [id, blockKindIcon(kind)])),

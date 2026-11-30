@@ -9,10 +9,15 @@
                 {{ $t(isNotFound ? "error.notFound" : "error.server") }}
             </p>
             <p class="text-m">{{ $t("error.cta") }}</p>
-            <button v-if="!isNotFound" type="button" @click="reloadNuxtApp({ force: true })">
-                [ {{ $t("error.retry") }} ]
+            <button
+                v-if="!isNotFound"
+                type="button"
+                class="bracketed"
+                @click="reloadNuxtApp({ force: true })"
+            >
+                {{ $t("error.retry") }}
             </button>
-            <NuxtLink to="/" class="mt-m">[ {{ $t("error.home") }} ]</NuxtLink>
+            <NuxtLink to="/" class="mt-m bracketed">{{ $t("error.home") }}</NuxtLink>
         </section>
     </NuxtLayout>
 </template>

@@ -1,7 +1,7 @@
 import { serveEndpoint } from "@joinery/configs/vitest/utils/nuxt";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
-import { beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { MenuPhotos } from "#layers/genres/shared/types/MenuPhotos";
 import MenuBar from "./MenuBar.vue";
 
@@ -14,6 +14,9 @@ const CAROUSELS = {
 } satisfies MenuPhotos;
 
 const menu = () => document.querySelector("#teleports dialog");
+
+// One card serves every item, so the photo it shows names the item it is showing
+const card = () => menu()?.querySelector("img")?.getAttribute("alt");
 
 const open = async () => {
     serveEndpoint("/api/menu", () => CAROUSELS);
@@ -48,9 +51,8 @@ describe("navigation menu", () => {
         const wrapper = await open();
 
         menu()!.querySelector<HTMLAnchorElement>("nav a[href='/contact']")!.click();
-        await flushPromises();
 
-        expect(menu()).toBeNull();
+        await vi.waitFor(() => expect(menu()).toBeNull());
         wrapper.unmount();
     });
 
@@ -63,12 +65,11 @@ describe("navigation menu", () => {
         work.dispatchEvent(new MouseEvent("mouseenter"));
         await flushPromises();
 
-        expect(work.querySelector("img")?.getAttribute("alt")).toBe("Salt");
+        expect(card()).toBe("Salt");
 
         work.dispatchEvent(new MouseEvent("mouseleave"));
-        await flushPromises();
 
-        expect(work.querySelector("img")).toBeNull();
+        await vi.waitFor(() => expect(card()).toBeUndefined());
         wrapper.unmount();
     });
 
@@ -106,7 +107,7 @@ describe("navigation menu", () => {
         work.querySelector("a")!.dispatchEvent(new FocusEvent("focusin", { bubbles: true }));
         await flushPromises();
 
-        expect(work.querySelector("img")?.getAttribute("alt")).toBe("Salt");
+        expect(card()).toBe("Salt");
         wrapper.unmount();
     });
 
@@ -116,5 +117,42 @@ describe("navigation menu", () => {
         expect(wrapper.find("nav button").attributes("aria-expanded")).toBe("false");
         expect(menu()!.querySelector("nav button")!.getAttribute("aria-expanded")).toBe("true");
         wrapper.unmount();
+    });
+});
+
+describe("contact link on the contact page", () => {
+    const transitions: string[][] = [];
+
+    beforeEach(() => {
+        transitions.length = 0;
+        document.startViewTransition = ((options: StartViewTransitionOptions) => {
+            transitions.push([...(options.types ?? [])]);
+            void options.update?.();
+            return {} as ViewTransition;
+        }) as typeof document.startViewTransition;
+    });
+
+    afterEach(() => {
+        Reflect.deleteProperty(document, "startViewTransition");
+    });
+
+    const clickContact = async (route: string) => {
+        serveEndpoint("/api/menu", () => CAROUSELS);
+        const wrapper = await mountSuspended(MenuBar, { route });
+        await wrapper.find("nav a[href='/contact']").trigger("click");
+        await flushPromises();
+        wrapper.unmount();
+    };
+
+    it("knocks the page, since the link has nowhere to go", async () => {
+        await clickContact("/contact");
+
+        expect(transitions).toContainEqual(["bump"]);
+    });
+
+    it("leaves the knock out when the link really goes to contact", async () => {
+        await clickContact("/work");
+
+        expect(transitions).not.toContainEqual(["bump"]);
     });
 });

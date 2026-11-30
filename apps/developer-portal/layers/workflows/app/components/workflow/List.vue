@@ -44,7 +44,7 @@
                         :data-block="block.id"
                         class="relative"
                         :class="block.id === selected && 'bg-elevated'"
-                        :style="{ '--state': capabilityColor(block.state) }"
+                        :style="{ '--state': block.tint }"
                     >
                         <td>
                             <button
@@ -59,8 +59,8 @@
                                 />
                                 {{ block.title }}
                                 <UIcon
-                                    v-if="blockKindIcon(block.kind)"
-                                    :name="blockKindIcon(block.kind)!"
+                                    v-if="block.kindIcon"
+                                    :name="block.kindIcon"
                                     class="size-3.5 shrink-0 text-dimmed"
                                 />
                             </button>
@@ -72,16 +72,16 @@
                             <!-- Above the row's stretched button, so each dot keeps its tooltip -->
                             <span class="relative flex flex-wrap gap-1">
                                 <span
-                                    v-for="issue in block.issues"
+                                    v-for="issue in block.dots"
                                     :key="issue.number"
                                     class="size-2.5 rounded-xs"
-                                    :style="{ background: stateColor(ticketStatus(issue)) }"
+                                    :style="{ background: issue.dotColor }"
                                     :title="`#${issue.number} ${issue.title}`"
                                 />
                             </span>
                         </td>
                         <td class="numeric hidden font-mono md:table-cell">
-                            {{ block.points.total > 0 ? formatPoints(block.points.total) : "—" }}
+                            {{ block.pointsText }}
                         </td>
                         <td class="numeric font-mono">{{ block.unblockCount || "—" }}</td>
                     </tr>
@@ -124,7 +124,17 @@ const groups = computed(() => {
                       title: stage.title,
                       color: stageColor(index),
                       progress: `${stage.progress.done}/${stage.progress.total}`,
-                      blocks,
+                      blocks: blocks.map((block) => ({
+                          ...block,
+                          tint: capabilityColor(block.state),
+                          kindIcon: blockKindIcon(block.kind) ?? undefined,
+                          pointsText:
+                              block.points.total > 0 ? formatPoints(block.points.total) : "—",
+                          dots: block.issues.map((issue) => ({
+                              ...issue,
+                              dotColor: stateColor(ticketStatus(issue)),
+                          })),
+                      })),
                   },
               ]
             : [];

@@ -4,31 +4,39 @@ import type { Gallery, Photo } from "@joinery/content";
 /** Nothing listens here: the preloaded handlers answer it inside the process that asks. */
 export const IMAGEKIT_URL = "http://localhost/imagekit";
 
-const SIZES: [number, number][] = [
-    [1200, 1600],
-    [1600, 1200],
-    [1200, 1500],
-    [1400, 1400],
+// Renditions of live photos, 1000 px wide, served from `public/fakes/` by the app itself
+const FILES: [file: string, height: number][] = [
+    ["01.jpg", 714],
+    ["02.jpg", 1400],
+    ["03.jpg", 1400],
+    ["04.jpg", 1500],
+    ["05.jpg", 1400],
+    ["06.jpg", 1400],
+    ["07.jpg", 1499],
+    ["08.jpg", 1400],
+    ["09.jpg", 1493],
+    ["10.jpg", 1400],
+    ["11.jpg", 1500],
+    ["12.jpg", 1500],
 ];
 
 // The live project covers are all 5:7 portraits
-const COVER: [number, number] = [1000, 1400];
-
-const GREYS = ["#1c1c1c", "#2e2e2e", "#454545", "#5c5c5c", "#767676", "#8f8f8f"];
-
-// A data URL, which `@nuxt/image` passes through untouched, so no page asks a host for it
-const grey = (width: number, height: number, order: number): string =>
-    `data:image/svg+xml,${encodeURIComponent(
-        `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><rect width="100%" height="100%" fill="${GREYS[order % GREYS.length]}"/></svg>`,
-    )}`;
+const COVERS = FILES.filter(([, height]) => height === 1400);
 
 // Every photo distinct, since a page keys its photos by URL
 let drawn = 0;
 
 const photo = (order: number, featured = false): Photo => {
-    const [width, height] = featured ? COVER : SIZES[order % SIZES.length]!;
+    const pool = featured ? COVERS : FILES;
+    const [file, height] = pool[order % pool.length]!;
 
-    return fakePhoto({ url: grey(width, height, drawn++), alt: {}, width, height, featured });
+    return fakePhoto({
+        url: `/fakes/${file}?n=${drawn++}`,
+        alt: {},
+        width: 1000,
+        height,
+        featured,
+    });
 };
 
 const photos = (count: number): Photo[] =>

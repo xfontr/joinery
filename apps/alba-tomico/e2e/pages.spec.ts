@@ -1,7 +1,7 @@
 import { axeViolations } from "@joinery/configs/playwright/utils/a11y";
 import { expect, NOT_FOUND_DOCUMENT, test } from "@joinery/configs/playwright/utils/test";
 import { t } from "./copy.ts";
-import type { Page } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
 
 for (const path of ["/contact", "/work", "/travel", "/editorial", "/still-life"]) {
     test(`serves ${path} with no WCAG 2.1 AA violation`, async ({ page }) => {
@@ -89,29 +89,121 @@ test("serves a project's gallery with no WCAG 2.1 AA violation", async ({ page }
     expect(await axeViolations(page)).toEqual([]);
 });
 
-test.describe("a gallery wide enough to run sideways", () => {
+const scrolled = (page: Page) =>
+    page
+        .locator("html")
+        .evaluate((root) => Math.round(root.ownerDocument.defaultView?.scrollY ?? 0));
+
+// Scroll-driven motion attaches on mount, so a gesture before hydration moves nothing
+const hydrated = (page: Page) =>
+    expect.poll(() => page.locator("#__nuxt").evaluate((root) => "__vue_app__" in root)).toBe(true);
+
+test("flips the landing photo as the pointer travels, and holds it while the pointer barely moves", async ({
+    page,
+}) => {
+    await page.goto("/");
+    await hydrated(page);
+    const shown = () => page.locator("img[fetchpriority=high]").getAttribute("src");
+    // The jump from (0, 0) is enough travel to flip, and CI's Chromium counts it while macOS's doesn't
+    await page.mouse.move(400, 400);
+    const first = await shown();
+
+    await page.mouse.move(420, 400, { steps: 4 });
+    expect(await shown()).toBe(first);
+
+    await page.mouse.move(800, 400, { steps: 8 });
+    await expect.poll(shown).not.toBe(first);
+});
+
+test("raises the landing's title where the visit starts, never again on the way back", async ({
+    page,
+}) => {
+    const title = page.getByRole("heading", { level: 1, name: t("meta.title") });
+    const animation = () =>
+        title.evaluate(
+            (h1) => h1.ownerDocument.defaultView?.getComputedStyle(h1).animationName ?? "",
+        );
+
+    await page.goto("/");
+    await hydrated(page);
+    expect(await animation()).toBe("rise");
+
+    await page.goto("/work");
+    await hydrated(page);
+    await page.getByRole("button", { name: t("menu.menu") }).click();
+    await page
+        .getByRole("dialog", { name: t("menu.menu") })
+        .getByRole("link", { name: t("meta.title") })
+        .click();
+    await page.waitForURL((url) => url.pathname === "/");
+
+    await expect.poll(animation).toBe("none");
+});
+
+test.describe("a project's filmstrip", () => {
     test.use({ viewport: { width: 1280, height: 800 } });
 
-    const scrolled = (page: Page) =>
-        page.locator("[data-gallery]").evaluate((gallery) => gallery.scrollLeft);
+    const firstFrame = (page: Page) =>
+        page
+            .locator("[data-frame]")
+            .first()
+            .evaluate((frame) => frame.getBoundingClientRect().left);
 
-    test("moves sideways on a vertical wheel, since its scrollbar is hidden", async ({ page }) => {
+    test("slides sideways as the page scrolls down", async ({ page }) => {
         await page.goto(GALLERY);
-        await page.locator("[data-gallery] img").first().hover();
-        expect(await scrolled(page)).toBe(0);
+        await hydrated(page);
+        expect(await firstFrame(page)).toBe(0);
 
+        await page.mouse.move(640, 400);
         await page.mouse.wheel(0, 400);
 
-        await expect.poll(() => scrolled(page)).toBeGreaterThan(0);
+        await expect.poll(() => firstFrame(page)).toBeLessThan(0);
     });
 
-    test("moves sideways on the arrow keys once it has focus", async ({ page }) => {
+    test("steps to the next photo on the arrow keys", async ({ page }) => {
         await page.goto(GALLERY);
-        await page.locator("[data-gallery]").focus();
-        expect(await scrolled(page)).toBe(0);
+        await hydrated(page);
 
         await page.keyboard.press("ArrowRight");
 
-        await expect.poll(() => scrolled(page)).toBeGreaterThan(0);
+        await expect.poll(() => firstFrame(page)).toBeLessThan(0);
     });
+
+    test("comes back from a project to where its cover was left", async ({ page }) => {
+        await page.goto("/editorial");
+        await hydrated(page);
+        const cover = page.locator("a[data-scatter-box]").nth(3);
+        // A click re-scrolls a card still drifting, after `left` is read; focus scrolls it first
+        await cover.focus();
+        const left = await scrolled(page);
+
+        await page.keyboard.press("Enter");
+        await page.waitForURL(/\/editorial\/.+/);
+        await page.getByRole("link", { name: t("menu.editorial"), exact: true }).click();
+        await page.waitForURL("**/editorial");
+
+        expect(left).toBeGreaterThan(0);
+        await expect.poll(() => scrolled(page)).toBe(left);
+    });
+});
+
+test("rests the menu's card where the old site put each item's carousel", async ({ page }) => {
+    await page.goto("/work");
+    await page.getByRole("button", { name: t("menu.menu") }).click();
+    const menu = page.getByRole("dialog", { name: t("menu.menu") });
+    const item = menu
+        .locator("li")
+        .filter({ has: page.getByRole("link", { name: t("menu.work") }) });
+
+    await item.hover();
+
+    const corner = (locator: Locator) =>
+        locator.evaluate((element) => {
+            const { right, bottom } = element.getBoundingClientRect();
+
+            return [Math.round(right), Math.round(bottom)];
+        });
+    const anchor = await corner(item.locator("[data-anchor]"));
+
+    await expect.poll(() => corner(menu.locator("img"))).toEqual(anchor);
 });
