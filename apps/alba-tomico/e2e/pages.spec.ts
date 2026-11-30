@@ -48,21 +48,6 @@ for (const path of ["/editorial", "/still-life"]) {
     });
 }
 
-test("lifts a scattered card as it scrolls into view", async ({ page }) => {
-    await page.goto("/editorial");
-    const last = page.locator("[data-order]").last();
-    const lift = () =>
-        last.evaluate(
-            (card) => card.ownerDocument.defaultView?.getComputedStyle(card).translate ?? "",
-        );
-
-    expect(await lift()).toBe("none");
-
-    await last.scrollIntoViewIfNeeded();
-
-    await expect.poll(lift).toBe("0px -100px");
-});
-
 test("opens the menu as a dialog with no WCAG 2.1 AA violation", async ({ page }) => {
     await page.goto("/work");
     await page.getByRole("button", { name: t("menu.menu") }).click();
@@ -160,6 +145,16 @@ test.describe("a project's filmstrip", () => {
         await expect.poll(() => firstFrame(page)).toBeLessThan(0);
     });
 
+    test("slides sideways on a sideways swipe", async ({ page }) => {
+        await page.goto(GALLERY);
+        await hydrated(page);
+
+        await page.mouse.move(640, 400);
+        await page.mouse.wheel(400, 0);
+
+        await expect.poll(() => firstFrame(page)).toBeLessThan(0);
+    });
+
     test("steps to the next photo on the arrow keys", async ({ page }) => {
         await page.goto(GALLERY);
         await hydrated(page);
@@ -184,6 +179,26 @@ test.describe("a project's filmstrip", () => {
 
         expect(left).toBeGreaterThan(0);
         await expect.poll(() => scrolled(page)).toBe(left);
+    });
+});
+
+test.describe("a project on a phone", () => {
+    test.use({ viewport: { width: 390, height: 844 } });
+
+    test("stacks its photos screen-wide, one under the other", async ({ page }) => {
+        await page.goto(GALLERY);
+        await hydrated(page);
+
+        const [first, second] = await page.locator("[data-frame]").evaluateAll((frames) =>
+            frames.slice(0, 2).map((frame) => {
+                const { width, top, bottom } = frame.getBoundingClientRect();
+
+                return { width, top, bottom };
+            }),
+        );
+
+        expect(first!.width).toBe(390);
+        expect(second!.top).toBeGreaterThanOrEqual(first!.bottom);
     });
 });
 

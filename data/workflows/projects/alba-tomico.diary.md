@@ -22,3 +22,5 @@ What in the workflow worked and what went wrong. The format and when to write ar
 - 2026-11-30 · estimate · #549 · 13 SP, took about 5 h over many rounds with the owner: the first pass was too much and too slow, most of it went to tuning, and a parallel agent on the same files held the clean-up back
 - 2026-11-30 · friction · #549 · the owner rejected the first lab as excessive, then twice caught motion changing the layout (photo sizes and offsets, the menu card's place); the app's CLAUDE.md now says motion only moves what is laid out
 - 2026-11-30 · map · #549 · motion named GSAP for the page transitions; view transitions carried them, and GSAP kept only the scroll-driven parts
+- 2026-11-30 · estimate · #575 · 10 SP, took about 1.5 h: SEO copied from huella-legal almost as-is; the time went to finding the renditions upscaled the owner's already-compressed files, and to a sitemap that's empty on every noindex build
+- 2026-11-30 · map · #575 · the render-modes criterion was already met by #557's upload build hook and the full prerender, so seo-performance drew work that was done

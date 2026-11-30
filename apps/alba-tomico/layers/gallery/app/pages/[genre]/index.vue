@@ -63,6 +63,14 @@ const carried = useCarriedCover();
 const zoomable = computed(() => genre.value.name === "travel");
 
 const items = computed(() => scatterItems(genre.value));
+const { t } = useI18n();
+const title = t(`menu.${name}`);
+
+usePageSeo({
+    title,
+    description: t("meta.genre", { genre: title }),
+    photo: items.value[0]?.photo,
+});
 
 const slots = computed(() => gridSlots(items.value));
 

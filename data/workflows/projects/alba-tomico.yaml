@@ -7,6 +7,10 @@ summary: Photographer portfolio port
 
 ticketSize: fast
 
+switches:
+  # Every photo, word and design on the site is the owner's own, so there is nothing AI-made to scan.
+  ai-review: false
+
 settled:
   scope-signoff:
     status: done
@@ -67,18 +71,6 @@ extras:
       - An ImageKitProvider with configProblems(), one registry line and a spec.
       - Fakes and MSW handlers for it in @joinery/content/testing.
       - No ImageKit credential reaches the browser.
-
-  - id: test-harness
-    stage: build
-    title: Test harness and visual diff
-    complexity: 5
-    dependsOn: [app-scaffold, imagekit-vendor, visual-baseline]
-    summary: Playwright at 390, 768 and 1280 px on fake content, diffed against the baseline.
-    reuse: { plan: method, from: apps/huella-legal/e2e }
-    doneWhen:
-      - E2E runs against the fake ImageKit, and local dev never calls the live account.
-      - A visual-diff spec compares each route with the baseline.
-      - Every URL the live site answers answers on the new app.
 
   - id: ci-deploy
     stage: build
@@ -184,43 +176,28 @@ extras:
       - The owner approved the motion on a preview deploy.
       - Reduced motion turns it off, and it adds no layout shift or long task.
 
-  - id: seo
+  - id: seo-performance
     stage: ship
-    title: SEO
-    complexity: 3
+    title: SEO basics, image quality and render modes
+    complexity: 8
     dependsOn: [build-review]
-    summary: Meta, Open Graph, sitemap, robots and structured data for a photographer's portfolio.
+    summary: The SEO basics a portfolio needs, every photo at full quality and the right size, and
+      pages as static as they can be while a new upload still reaches the live site.
     reuse: { plan: method, from: apps/huella-legal/nuxt.config.ts }
     doneWhen:
-      - Every route has a title, description, canonical and Open Graph image.
-      - The sitemap and robots.txt answer on a preview, and the structured data validates.
-
-  - id: accessibility
-    stage: ship
-    title: Accessibility
-    complexity: 5
-    dependsOn: [build-review]
-    summary: Axe on every route, keyboard paths and alt text from ImageKit.
-    reuse: { plan: method, from: apps/huella-legal/e2e }
-    doneWhen:
-      - Axe is clean on every route at 390 and 1280 px.
-      - Every image has its alt text from ImageKit or the default.
-
-  - id: performance
-    stage: ship
-    title: Performance
-    complexity: 5
-    dependsOn: [build-review]
-    summary: Load and interaction measured on a preview, mobile included.
-    reuse: { plan: method, from: apps/huella-legal/README.md }
-    doneWhen:
-      - LCP and CLS on mobile and desktop are within budget on a preview deploy.
+      - Every route has a title, description, canonical and Open Graph image, and the sitemap and
+        robots.txt answer on a preview, set up the way huella-legal does it.
+      - Every photo is an ImageKit rendition at the width the screen needs, with quality lowered
+        only where the source is far beyond what any screen shows, never as a default.
+      - Every page is served as prerendered or cached HTML, and a photo uploaded to ImageKit shows
+        on the live site within minutes without anyone running a command.
+      - LCP and CLS on mobile and desktop are measured on a preview deploy and written in the PR.
 
   - id: cutover-runbook
     stage: ship
     title: Cutover runbook
     complexity: 2
-    dependsOn: [ci-deploy]
+    dependsOn: [ci-deploy, seo-performance]
     summary: The steps the owner runs at go-live.
     reuse: { plan: method, from: docs/decisions/0028-huella-legal-urls-and-cutover.md }
     doneWhen:

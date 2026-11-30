@@ -13,7 +13,6 @@ export const useScatterDrift = (root: Readonly<Ref<HTMLElement | null>>) => {
         const travel = driftTravel(boxes.map((box) => box.offsetWidth * box.offsetHeight));
 
         boxes.forEach((box, order) => {
-            // Tweening `y` would have GSAP reset `translate`, which carries the reveal's lift
             gsap.fromTo(
                 box,
                 { "--drift": `${travel[order]}px` },

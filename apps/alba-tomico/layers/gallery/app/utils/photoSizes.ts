@@ -12,14 +12,18 @@ export const FILMSTRIP_OVERSCAN = 1.25;
 
 // A typical screen's height over its width from each key on, read on the tall side so a frame is
 // never cut blurry; `@nuxt/image` takes no `vh`, so a screen-tall frame is sized in `vw` by these
-const SCREEN_SHAPES = { xs: 2.2, phone: 1.4, tablet: 1.4, laptop: 0.75, desktop: 0.65 };
+const SCREEN_SHAPES = { wide: 1.4, tablet: 1.4, laptop: 0.75, desktop: 0.65 };
 
-/** `sizes` for a screen-tall filmstrip frame, which is as wide as its photo's aspect makes it. */
+/**
+ * `sizes` for a filmstrip frame: screen-wide in the stack below `wide`, then screen-tall and as wide
+ * as its photo's aspect makes it.
+ */
 export const filmstripSizes = ({ width, height }: Photo) =>
-    Object.entries(SCREEN_SHAPES)
-        .map(([screen, shape]) => {
+    [
+        "xs:100vw phone:100vw",
+        ...Object.entries(SCREEN_SHAPES).map(([screen, shape]) => {
             const share = (width / height) * shape * FILMSTRIP_OVERSCAN * 100;
 
             return `${screen}:${Math.ceil(share)}vw`;
-        })
-        .join(" ");
+        }),
+    ].join(" ");

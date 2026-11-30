@@ -19,9 +19,16 @@ const shares = (sizes: string) =>
     );
 
 describe("filmstripSizes", () => {
-    // A screen-tall landscape frame on a phone runs several screens wide; 100vw cut it blurry
-    it("asks for wider than the screen for a landscape frame on a phone", () => {
-        expect(shares(filmstripSizes(LANDSCAPE)).xs).toBeGreaterThan(300);
+    // A phone stacks the frames screen-wide; a filmstrip share fetched a landscape ~4x too wide
+    it("asks for the screen's width in the phone's stack", () => {
+        const { xs, phone } = shares(filmstripSizes(LANDSCAPE));
+
+        expect([xs, phone]).toEqual([100, 100]);
+    });
+
+    // A screen-tall landscape frame on a narrow screen runs past it; 100vw cut it blurry
+    it("asks for wider than the screen for a landscape frame from the wide breakpoint", () => {
+        expect(shares(filmstripSizes(LANDSCAPE)).wide).toBeGreaterThan(200);
     });
 
     // A screen-tall portrait frame on a desktop is a fraction of it; 100vw fetched ~3x the pixels
@@ -29,10 +36,12 @@ describe("filmstripSizes", () => {
         expect(shares(filmstripSizes(PORTRAIT)).desktop).toBeLessThan(60);
     });
 
-    it("scales with the photo's aspect at every screen", () => {
+    it("scales with the photo's aspect at every filmstrip screen", () => {
         const wide = shares(filmstripSizes(LANDSCAPE));
         const tall = shares(filmstripSizes(PORTRAIT));
 
-        for (const screen of Object.keys(wide)) expect(wide[screen]).toBeGreaterThan(tall[screen]!);
+        for (const screen of ["wide", "tablet", "laptop", "desktop"]) {
+            expect(wide[screen]).toBeGreaterThan(tall[screen]!);
+        }
     });
 });

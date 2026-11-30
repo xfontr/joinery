@@ -15,16 +15,32 @@ const mount = (photo: Photo, options: { placeholder?: boolean; decorative?: bool
     mountSuspended(GenresPhoto, { props: { photo, sizes: "xs:50vw tablet:25vw", ...options } });
 
 describe("GenresPhoto", () => {
-    it("asks ImageKit for a rendition cut to the photo's ratio, never the original file", async () => {
+    it("asks ImageKit for a rendition cut to the photo's ratio below the file's own width", async () => {
         const image = (await mount(PHOTO)).find("img");
         const candidates = image.attributes("srcset")!.split(", ");
 
-        expect(image.attributes("src")).toMatch(/\?tr=w-\d+,h-\d+$/);
+        expect(image.attributes("src")).toMatch(/\?tr=w-\d+,h-\d+/);
         for (const candidate of candidates) {
             const [, width, height] = /tr=w-(\d+),h-(\d+)/.exec(candidate)!;
 
             expect(Number(height) / Number(width)).toBeCloseTo(1.4, 2);
         }
+    });
+
+    it("serves the photo's own file wherever a rendition would upscale or re-encode it", async () => {
+        const narrow = { ...PHOTO, width: 300, height: 420 };
+        const candidates = (await mount(narrow)).find("img").attributes("srcset")!.split(", ");
+        const served = candidates.map((candidate) => {
+            const [url, width] = candidate.split(" ");
+
+            return { url, atFullWidth: Number.parseInt(width!) >= narrow.width };
+        });
+        const full = served.filter(({ atFullWidth }) => atFullWidth).map(({ url }) => url);
+        const resized = served.filter(({ atFullWidth }) => !atFullWidth).map(({ url }) => url);
+
+        expect(full.length).toBeGreaterThan(0);
+        expect(new Set(full)).toEqual(new Set([narrow.src]));
+        expect(resized.every((url) => url?.includes("?tr=w-"))).toBe(true);
     });
 
     it("sets the width and height, so the page reserves the photo's box before it loads", async () => {

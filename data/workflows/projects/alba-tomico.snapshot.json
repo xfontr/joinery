@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-11-30T21:12:56.211Z",
+    "syncedAt": "2026-11-30T22:02:26.639Z",
     "milestone": "Alba Tomico",
     "issues": [
         {
@@ -143,14 +143,17 @@
             "number": 549,
             "title": "GSAP transitions",
             "url": "https://github.com/xfontr/joinery/issues/549",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "motion"
             ],
             "createdAt": "2026-11-28T00:25:17Z",
-            "closedAt": null,
+            "closedAt": "2026-11-30T21:31:14Z",
             "activity": [
+                "2026-11-30",
+                "2026-11-30",
+                "2026-11-30",
                 "2026-11-30",
                 "2026-11-30",
                 "2026-11-30",
@@ -271,6 +274,106 @@
             "pr": false,
             "owner": false,
             "complexity": 5
+        },
+        {
+            "number": 573,
+            "title": "Cutover runbook",
+            "url": "https://github.com/xfontr/joinery/issues/573",
+            "state": "open",
+            "reason": null,
+            "caps": [
+                "cutover-runbook"
+            ],
+            "createdAt": "2026-11-30T21:32:28Z",
+            "closedAt": null,
+            "activity": [],
+            "blockedBy": [
+                {
+                    "number": 575,
+                    "open": false,
+                    "closedAt": "2026-11-30T22:02:26.639Z"
+                }
+            ],
+            "branch": false,
+            "pr": false,
+            "owner": false,
+            "complexity": 2
+        },
+        {
+            "number": 574,
+            "title": "[OWNER] Review the build as a whole",
+            "url": "https://github.com/xfontr/joinery/issues/574",
+            "state": "closed",
+            "reason": "completed",
+            "caps": [
+                "build-review"
+            ],
+            "createdAt": "2026-11-30T21:32:40Z",
+            "closedAt": "2026-11-30T21:40:33Z",
+            "activity": [],
+            "blockedBy": [
+                {
+                    "number": 572,
+                    "open": false,
+                    "closedAt": "2026-11-30T21:40:31Z"
+                }
+            ],
+            "branch": false,
+            "pr": false,
+            "owner": true,
+            "complexity": 3
+        },
+        {
+            "number": 575,
+            "title": "Docs brought up to date, SEO basics, image quality and render modes",
+            "url": "https://github.com/xfontr/joinery/issues/575",
+            "state": "closed",
+            "reason": "completed",
+            "caps": [
+                "docs-update",
+                "seo-performance"
+            ],
+            "createdAt": "2026-11-30T21:41:07Z",
+            "closedAt": "2026-11-30T22:02:26.639Z",
+            "activity": [
+                "2026-11-30",
+                "2026-11-30",
+                "2026-11-30"
+            ],
+            "blockedBy": [],
+            "branch": true,
+            "pr": false,
+            "owner": false,
+            "complexity": 10
+        },
+        {
+            "number": 576,
+            "title": "[OWNER] Approve the release",
+            "url": "https://github.com/xfontr/joinery/issues/576",
+            "state": "open",
+            "reason": null,
+            "caps": [
+                "go-live"
+            ],
+            "createdAt": "2026-11-30T21:41:22Z",
+            "closedAt": null,
+            "activity": [],
+            "blockedBy": [
+                {
+                    "number": 573,
+                    "open": true,
+                    "closedAt": null
+                },
+                {
+                    "number": 575,
+                    "open": false,
+                    "closedAt": "2026-11-30T22:02:26.639Z"
+                }
+            ],
+            "branch": false,
+            "pr": false,
+            "owner": true,
+            "complexity": 1
         }
     ],
     "noMilestone": []
