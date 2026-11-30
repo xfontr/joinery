@@ -21,6 +21,12 @@ snapshot=$(grep -lE "\"number\": $issue," data/workflows/projects/*.snapshot.jso
 [ -n "$snapshot" ] || exit 0
 diary="${snapshot%.snapshot.json}.diary.md"
 
+# A follow-up PR on a ticket whose close already merged has nothing left to record.
+closed=$(git show "origin/master:$snapshot" 2>/dev/null \
+    | jq -r ".issues[] | select(.number == $issue) | .state")
+git show "origin/master:$diary" 2>/dev/null | grep -Eq "^- [0-9-]+ · estimate · #$issue " \
+    && [ "$closed" = "closed" ] && exit 0
+
 estimated=$(git diff origin/master...HEAD -- "$diary" | grep -Ec "^\+- [0-9-]+ · estimate · #$issue ")
 state=$(git show "HEAD:$snapshot" 2>/dev/null | jq -r ".issues[] | select(.number == $issue) | .state")
 [ "$estimated" -gt 0 ] && [ "$state" = "closed" ] && exit 0
