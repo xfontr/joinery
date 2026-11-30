@@ -1,6 +1,10 @@
 {
     "meta": {
-        "title": "Alba Tomico"
+        "title": "Alba Tomico",
+        "home": "Alba Tomico, fashion and beauty photographer in Barcelona and Milan, working worldwide.",
+        "contact": "Commissions and inquiries for Alba Tomico, fashion and beauty photographer.",
+        "genre": "{genre} by Alba Tomico, fashion and beauty photographer in Barcelona and Milan.",
+        "project": "{project}, photographed by Alba Tomico."
     },
     "error": {
         "head": "{status} · Alba Tomico",

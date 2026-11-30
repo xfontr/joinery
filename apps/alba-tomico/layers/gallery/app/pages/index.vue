@@ -22,6 +22,9 @@ definePageMeta({ layout: "canvas" });
 
 const photos = await useBackdrop("home");
 const loaded = useLoadedPhotos(photos, PHOTO_SIZES.fullBleed);
+const { t } = useI18n();
+
+usePageSeo({ description: t("meta.home"), photo: photos.value[0] });
 
 const current = ref(0);
 const photo = computed(() => photos.value[current.value]);

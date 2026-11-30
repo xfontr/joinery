@@ -46,6 +46,13 @@ const { runwayStyle } = useFilmstrip(
     () => project.photos,
 );
 const carried = useCarriedCover();
+const { t } = useI18n();
+
+usePageSeo({
+    title: project.title,
+    description: t("meta.project", { project: project.title }),
+    photo: project.photos[0],
+});
 
 const frames = computed(() =>
     project.photos.map((photo, order) => ({

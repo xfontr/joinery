@@ -5,6 +5,7 @@
         :width="photo.width"
         :height="photo.height"
         :sizes
+        :modifiers="{ sourceWidth: photo.width }"
         :style="backdrop"
     />
 </template>

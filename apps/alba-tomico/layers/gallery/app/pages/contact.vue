@@ -30,4 +30,7 @@ const { contact } = useRuntimeConfig().public;
 const photos = await useBackdrop("contact");
 
 const photo = computed(() => photos.value[0]);
+const { t } = useI18n();
+
+usePageSeo({ title: t("menu.contact"), description: t("meta.contact"), photo: photo.value });
 </script>
