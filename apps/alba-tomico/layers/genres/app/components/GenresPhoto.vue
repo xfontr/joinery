@@ -1,7 +1,7 @@
 <template>
     <NuxtImg
         :src="photo.src"
-        :alt="photo.alt || $t('photo.alt')"
+        :alt="decorative ? '' : photo.alt || $t('photo.alt')"
         :width="photo.width"
         :height="photo.height"
         :sizes
@@ -12,6 +12,7 @@
 <script setup lang="ts">
 import type { Photo } from "#layers/genres/shared/types/Photo";
 
+const { photo, placeholder = false, decorative = false } = defineProps<Props>();
 // px wide; the browser's upscaling of something this small does the rest of the blur
 const PLACEHOLDER_WIDTH = 24;
 const PLACEHOLDER_BLUR = 6;
@@ -21,9 +22,9 @@ interface Props {
     sizes: string;
     /** Paints a blurred thumbnail behind the photo until it loads. */
     placeholder?: boolean;
+    /** An empty alt, for a photo whose link or caption already says what it is. */
+    decorative?: boolean;
 }
-
-const { photo, placeholder = false } = defineProps<Props>();
 
 const $img = useImage();
 

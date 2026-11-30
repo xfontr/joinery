@@ -5,7 +5,7 @@
 </template>
 
 <script setup lang="ts">
-import { useIntervalFn } from "@vueuse/core";
+import { useIntervalFn, usePreferredReducedMotion } from "@vueuse/core";
 import type { Photo } from "#layers/genres/shared/types/Photo";
 
 interface Props {
@@ -24,5 +24,9 @@ const step = ref(0);
 
 const photo = computed(() => ready.value[step.value % ready.value.length]);
 
-useIntervalFn(() => step.value++, PHOTO_MS);
+const motion = usePreferredReducedMotion();
+
+useIntervalFn(() => {
+    if (motion.value !== "reduce") step.value++;
+}, PHOTO_MS);
 </script>

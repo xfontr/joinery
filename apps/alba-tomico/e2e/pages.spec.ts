@@ -152,9 +152,7 @@ test.describe("a project's filmstrip", () => {
 
         await cover.click();
         await page.waitForURL(/\/editorial\/.+/);
-        await page
-            .getByRole("link", { name: t("project.back", { genre: t("menu.editorial") }) })
-            .click();
+        await page.getByRole("link", { name: t("menu.editorial"), exact: true }).click();
         await page.waitForURL("**/editorial");
 
         expect(left).toBeGreaterThan(0);

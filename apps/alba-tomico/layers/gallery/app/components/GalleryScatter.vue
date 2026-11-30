@@ -11,7 +11,7 @@
                 data-scatter-box
                 :data-order="order"
                 :style
-                class="group absolute transform-[translateY(var(--drift,0))] transition-[translate] duration-300 ease-[ease]"
+                class="group absolute transform-[translateY(var(--drift,0))] transition-[translate] duration-300 ease-[ease] motion-reduce:transition-none"
                 :class="revealed && '-translate-y-25'"
                 @click="carried = item.to"
             >
@@ -19,14 +19,15 @@
                     :photo="item.photo"
                     :sizes="PHOTO_SIZES.scatter"
                     :style="coverStyle"
+                    decorative
                     class="relative block size-full object-cover backface-hidden"
                 />
                 <span
-                    class="absolute inset-0 transition-all duration-300 ease-[ease] group-hover:backdrop-blur-sm"
+                    class="absolute inset-0 transition-all duration-300 ease-[ease] group-hover:backdrop-blur-sm group-focus-visible:backdrop-blur-sm"
                 />
                 <span
                     data-theme="default"
-                    class="absolute inset-0 z-s flex items-center justify-center text-default opacity-0 transition-all duration-300 ease-[ease] group-hover:opacity-100"
+                    class="absolute inset-0 z-s flex items-center justify-center text-default opacity-0 transition-all duration-300 ease-[ease] group-hover:opacity-100 group-focus-visible:opacity-100"
                 >
                     <span class="max-w-1/2 text-center uppercase">{{ item.title }}</span>
                 </span>
@@ -41,7 +42,7 @@
                     :photo="item.photo"
                     :sizes="PHOTO_SIZES.scatter"
                     :data-order="order"
-                    class="absolute size-full object-cover transition-transform duration-350 ease-[cubic-bezier(0.075,0.82,0.165,1)] backface-hidden"
+                    class="absolute size-full object-cover transition-transform duration-350 ease-[cubic-bezier(0.075,0.82,0.165,1)] backface-hidden motion-reduce:transition-none"
                     :class="revealed && '-translate-y-25'"
                 />
             </div>

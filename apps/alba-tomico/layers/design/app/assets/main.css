@@ -258,13 +258,14 @@ html:active-view-transition-type(bump)::view-transition-new(root) {
     }
 }
 
-/* The old site's square brackets around a menu or action label */
+/* The old site's square brackets around a menu or action label; the empty alt keeps screen
+   readers from reading them out */
 @utility bracketed {
     &::before {
-        content: "[ ";
+        content: "[ " / "";
     }
 
     &::after {
-        content: " ]";
+        content: " ]" / "";
     }
 }

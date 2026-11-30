@@ -23,18 +23,19 @@
             <NuxtLink
                 v-if="item?.to"
                 :to="item.to"
-                class="group relative block"
+                class="group relative block focus-visible:-outline-offset-2"
                 @click="carried = item.to"
             >
                 <GenresPhoto
                     :style="coverStyle"
                     :photo="item.photo"
                     :sizes="PHOTO_SIZES.grid"
+                    decorative
                     class="w-full object-cover"
                 />
                 <span
                     data-theme="default"
-                    class="absolute inset-0 flex items-center justify-center text-center text-default uppercase opacity-0 backdrop-blur-none transition group-hover:opacity-100 group-hover:backdrop-blur-sm"
+                    class="absolute inset-0 flex items-center justify-center text-center text-default uppercase opacity-0 backdrop-blur-none transition group-hover:opacity-100 group-hover:backdrop-blur-sm group-focus-visible:opacity-100 group-focus-visible:backdrop-blur-sm"
                 >
                     {{ item.title }}
                 </span>

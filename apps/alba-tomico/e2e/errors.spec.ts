@@ -19,7 +19,7 @@ test.describe("an unknown path", () => {
             expect(response?.status()).toBe(404);
             await expect(page.getByRole("heading", { level: 1 })).toHaveText("404");
             await expect(page.getByText("The frame is empty")).toBeVisible();
-            await expect(page.getByRole("link", { name: "[ Go back home ]" })).toHaveAttribute(
+            await expect(page.getByRole("link", { name: "Go back home" })).toHaveAttribute(
                 "href",
                 "/",
             );

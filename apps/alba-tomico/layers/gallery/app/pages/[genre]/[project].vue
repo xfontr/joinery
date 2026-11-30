@@ -27,7 +27,7 @@
             data-theme="default"
             class="fixed bottom-m left-m z-m flex h-11 items-center text-m text-default mix-blend-difference bracketed"
         >
-            {{ $t("project.back", { genre: $t(`menu.${name}`) }) }}
+            <span aria-hidden="true">{{ $t("project.back") }}</span> {{ $t(`menu.${name}`) }}
         </NuxtLink>
     </div>
 </template>

@@ -13,6 +13,8 @@
 </template>
 
 <script setup lang="ts">
+import { usePreferredReducedMotion } from "@vueuse/core";
+
 // Pointer travel per photo, in px
 const FLIP_EVERY_PX = 60;
 
@@ -23,10 +25,14 @@ const loaded = useLoadedPhotos(photos, PHOTO_SIZES.fullBleed);
 
 const current = ref(0);
 const photo = computed(() => photos.value[current.value]);
+const motion = usePreferredReducedMotion();
 
 let travelled = 0;
 
+// A fast swipe swaps the whole screen many times a second, which reduced motion opts out of
 const flip = ({ movementX, movementY }: PointerEvent) => {
+    if (motion.value === "reduce") return;
+
     travelled += Math.hypot(movementX, movementY);
     if (travelled < FLIP_EVERY_PX) return;
 

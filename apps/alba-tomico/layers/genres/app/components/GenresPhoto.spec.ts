@@ -11,7 +11,7 @@ const PHOTO = {
     featured: true,
 } satisfies Photo;
 
-const mount = (photo: Photo, options: { placeholder?: boolean } = {}) =>
+const mount = (photo: Photo, options: { placeholder?: boolean; decorative?: boolean } = {}) =>
     mountSuspended(GenresPhoto, { props: { photo, sizes: "xs:50vw tablet:25vw", ...options } });
 
 describe("GenresPhoto", () => {
@@ -43,6 +43,14 @@ describe("GenresPhoto", () => {
         const image = (await mount({ ...PHOTO, alt: "Gabriela on set" })).find("img");
 
         expect(image.attributes("alt")).toBe("Gabriela on set");
+    });
+
+    it("leaves a decorative photo's alt empty, so its link is named by the title alone", async () => {
+        const image = (
+            await mount({ ...PHOTO, alt: "Gabriela on set" }, { decorative: true })
+        ).find("img");
+
+        expect(image.attributes("alt")).toBe("");
     });
 
     it("paints a blurred thumbnail of the photo behind it while it loads", async () => {
