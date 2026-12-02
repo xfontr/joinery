@@ -1,11 +1,11 @@
-import type TranslationProvider from "./ports/TranslationProvider";
-import type { HttpClient } from "./ports/HttpClient";
-import { UndefinedVendorError } from "./domain/errors";
-import type { Vendor } from "./domain/vendor";
+import type TranslationProvider from "#core/ports/TranslationProvider";
+import type { HttpClient } from "#core/ports/HttpClient";
+import { UndefinedVendorError } from "#core/domain/errors";
+import type { Vendor } from "#core/domain/vendor";
 
 const providers = {
-    internal: () => import("./adapters/providers/InternalProvider"),
-    tolgee: () => import("./adapters/providers/TolgeeProvider"),
+    internal: () => import("#core/adapters/providers/InternalProvider"),
+    tolgee: () => import("#core/adapters/providers/TolgeeProvider"),
 };
 
 export type VendorName = keyof typeof providers;
