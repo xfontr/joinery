@@ -58,7 +58,7 @@ Cloudflare only hosts.
 | Share image | `public/og-image.png` (1200×630) by default; a case study uses its own screenshot, cropped to that size |
 | Structured data | A `Person` identity in `schemaOrg` |
 | First paint | Styles inlined; no script preload or chunk prefetch; links prefetch on interaction |
-| Hydration | Deferred to `load` or the first input by [`deferHydration.ts`](./server/plugins/deferHydration.ts), copied from huella-legal; a click made before then is replayed |
+| Hydration | Deferred to `load` or the first input by `joinery.hydration` from [`@joinery/nuxt-baseline`](../../packages/nuxt-baseline/README.md); a click made before then is replayed |
 | Page changes | Pages rise in; a title or screenshot named with `carried()` flies to its namesake on the next page |
 | Visitor ↔ Dev | The view switch reveals the other app in a circle from the click, a cross-document view transition run by [`siteReveal.js`](./app/assets/siteReveal.js); it needs the portal on this origin at `/portal/`, and hovering the switch prerenders it |
 
