@@ -132,7 +132,7 @@
                 <ul class="writing">
                     <li v-for="post in latest" :key="post.slug" :lang="post.lang">
                         <NuxtLink :to="`/lab2/e/blog/${post.slug}`">
-                            <span class="writing-year">{{ post.date.slice(0, 4) }}</span>
+                            <span class="writing-year">{{ post.year }}</span>
                             <span class="writing-title">{{ post.title }}</span>
                         </NuxtLink>
                     </li>
@@ -159,7 +159,7 @@ import Hola from "~/lab/sections/Hola.vue";
 import ConsultaShell from "~/lab2/c/ConsultaShell.vue";
 import { areas, contact, posts, services } from "~/lab2/content";
 import VoicesE from "~/lab2/e/VoicesE.vue";
-const latest = posts.slice(0, 4);
+const latest = posts.slice(0, 4).map((post) => ({ ...post, year: post.date.slice(0, 4) }));
 
 const shown = ref(false);
 const onScroll = () => {

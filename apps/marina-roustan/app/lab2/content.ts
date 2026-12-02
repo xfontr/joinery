@@ -19,7 +19,7 @@ export type LabPage = "inicio" | "terapias" | "sobre-mi" | "blog" | "contacto";
 
 // C and D share these components; the path picks which lab a link stays in.
 export const useLabBase = () => {
-    const path = useRoute().path;
+    const { path } = useRoute();
     if (path.startsWith("/lab2/e")) return "/lab2/e";
     return path.startsWith("/lab2/d") ? "/lab2/d" : "/lab2/c";
 };

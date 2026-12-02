@@ -4,13 +4,13 @@
             <legend class="mb-3 text-base font-medium text-highlighted">¿Qué te trae?</legend>
             <div class="flex flex-wrap gap-2">
                 <button
-                    v-for="topic in chips"
+                    v-for="{ topic, on } in chipRows"
                     :key="topic"
                     type="button"
-                    :aria-pressed="state.topics.includes(topic)"
+                    :aria-pressed="on"
                     class="rounded-full border px-4 py-2 text-base transition"
                     :class="
-                        state.topics.includes(topic)
+                        on
                             ? 'border-inverted bg-inverted text-inverted'
                             : 'border-default hover:border-accented'
                     "
@@ -102,6 +102,10 @@ const state = reactive({
     message: "",
     consent: false,
 });
+
+const chipRows = computed(() =>
+    chips.value.map((topic) => ({ topic, on: state.topics.includes(topic) })),
+);
 
 const toggle = (topic: string) => {
     state.topics = state.topics.includes(topic)
