@@ -370,7 +370,10 @@ capabilities:
     doneWhen:
       - Every kept post and page is a Markdown file with its frontmatter, and its media is in the repo or on the CDN.
       - Page-builder markup and shortcodes are converted or listed, and internal links point at the new URLs.
-      - The export re-runs from a script, so a late edit on the old site is one command away.
+      - Titles, SEO titles, dates, edit dates, descriptions, headings and featured images match the old site's.
+    lessons:
+      - text: The ticket asked for a re-runnable export, so a one-off move of ten posts got a permanent script in the monorepo that was then deleted; a small site migrates once, from a throwaway script in the scratchpad.
+        issues: [459]
 
   - id: rendering-strategy
     stage: foundations
