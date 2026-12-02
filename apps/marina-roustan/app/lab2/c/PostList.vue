@@ -69,7 +69,7 @@ const base = useLabBase();
     color: var(--muted);
 }
 .title {
-    font-family: "Young Serif", Georgia, serif;
+    font-family: var(--display, "Young Serif", Georgia, serif);
     font-size: 1.375rem;
     line-height: 1.25;
 }

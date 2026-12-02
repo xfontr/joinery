@@ -6,6 +6,7 @@
             <p>{{ direction.idea }}</p>
             <p>{{ direction.look }}</p>
             <p class="links">
+                <NuxtLink to="/lab2/e">E · D con la letra, colores y secciones de L+K</NuxtLink>
                 <NuxtLink to="/lab2/d">D · C con las secciones de L+K</NuxtLink>
                 <NuxtLink to="/lab2/b">B · antes</NuxtLink>
                 <NuxtLink to="/lab2/c">Inicio</NuxtLink>

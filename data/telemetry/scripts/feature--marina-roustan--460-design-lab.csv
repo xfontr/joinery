@@ -103,3 +103,4 @@ at,script,command,target,flags,area,caller,exit,outcome,error,ms
 2026-11-26,dev,,,,marina-roustan,human,0,,,
 2026-11-27,dev,,,,marina-roustan,human,0,cancelled,,18729
 2026-11-27,dev,,,,marina-roustan,human,0,ok,,7647822
+2026-11-30,ci-failures,,,,alba-tomico,claude-code,1,finding,,3294

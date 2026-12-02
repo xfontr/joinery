@@ -1,6 +1,6 @@
 <template>
     <form class="flex flex-col gap-8" @submit.prevent>
-        <fieldset class="flex flex-col gap-3">
+        <fieldset v-if="askTopic" class="flex flex-col gap-3">
             <legend class="mb-3 text-base font-medium text-highlighted">¿Qué te trae?</legend>
             <div class="flex flex-wrap gap-2">
                 <button
@@ -86,9 +86,10 @@ import { contact, copy } from "./fixtures";
 
 interface Props {
     topics?: string[];
+    askTopic?: boolean;
 }
 
-const props = defineProps<Props>();
+const props = withDefaults(defineProps<Props>(), { askTopic: true });
 
 const chips = computed(() => props.topics ?? copy.topics);
 const { motivo } = useRoute().query;

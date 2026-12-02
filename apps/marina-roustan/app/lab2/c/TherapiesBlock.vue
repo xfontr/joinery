@@ -17,8 +17,8 @@
                     >
                 </li>
             </ul>
-            <div v-if="full" class="ways-row">
-                <div class="ways">
+            <div v-if="full" class="ways-row" :class="{ solo: !ways }">
+                <div v-if="ways" class="ways">
                     <h3>Cómo trabajo</h3>
                     <dl>
                         <div v-for="item in therapies" :key="item.name">
@@ -49,13 +49,14 @@
 <script setup lang="ts">
 import { concernDetail, concerns, slug, therapies, useLabBase } from "../content";
 
-const { sand = true, full = false } = defineProps<Props>();
+const { sand = true, full = false, ways = true } = defineProps<Props>();
 
 const base = useLabBase();
 
 interface Props {
     sand?: boolean;
     full?: boolean;
+    ways?: boolean;
 }
 </script>
 
@@ -63,7 +64,7 @@ interface Props {
 .concerns h3,
 .ways h3,
 .legal h3 {
-    font-family: "Young Serif", Georgia, serif;
+    font-family: var(--display, "Young Serif", Georgia, serif);
     font-size: 1.375rem;
     line-height: 1.25;
     margin-bottom: 0.35rem;
@@ -109,6 +110,9 @@ interface Props {
     .ways-row {
         grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
     }
+    .ways-row.solo {
+        grid-template-columns: minmax(0, 36rem);
+    }
 }
 .legal {
     padding: 1.75rem;
@@ -120,7 +124,7 @@ interface Props {
     gap: 0.5rem;
 }
 .legal h3 {
-    font-family: "Young Serif", Georgia, serif;
+    font-family: var(--display, "Young Serif", Georgia, serif);
     font-size: 1.375rem;
     line-height: 1.25;
 }

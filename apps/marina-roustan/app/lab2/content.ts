@@ -18,12 +18,16 @@ export { areas, book, concerns, contact, formatDate, intro, portrait, posts, ser
 export type LabPage = "inicio" | "terapias" | "sobre-mi" | "blog" | "contacto";
 
 // C and D share these components; the path picks which lab a link stays in.
-export const useLabBase = () => (useRoute().path.startsWith("/lab2/d") ? "/lab2/d" : "/lab2/c");
+export const useLabBase = () => {
+    const path = useRoute().path;
+    if (path.startsWith("/lab2/e")) return "/lab2/e";
+    return path.startsWith("/lab2/d") ? "/lab2/d" : "/lab2/c";
+};
 
 export const navFor = (base: string) => [
     { label: "Terapias", to: `${base}/terapias` },
     { label: "Sobre mí", to: `${base}/sobre-mi` },
-    { label: base === "/lab2/d" ? "Publicaciones" : "Blog", to: `${base}/blog` },
+    { label: base === "/lab2/c" ? "Blog" : "Publicaciones", to: `${base}/blog` },
 ];
 
 export const voices = testimonials.filter((item) => !("invented" in item));

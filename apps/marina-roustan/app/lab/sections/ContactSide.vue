@@ -36,7 +36,7 @@
                     <a :href="mapsUrl" class="underline underline-offset-4">Cómo llegar</a>
                 </p>
             </div>
-            <LabForm :topics="concernTopics" />
+            <LabForm :topics="concernTopics" :ask-topic />
         </div>
     </section>
 </template>
@@ -44,4 +44,10 @@
 <script setup lang="ts">
 import LabForm from "../LabForm.vue";
 import { concernTopics, contact, copy, mapsUrl } from "../fixtures";
+
+interface Props {
+    askTopic?: boolean;
+}
+
+const { askTopic = true } = defineProps<Props>();
 </script>

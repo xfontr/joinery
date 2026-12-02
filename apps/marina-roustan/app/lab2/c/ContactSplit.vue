@@ -68,7 +68,7 @@ defineProps<Props>();
     }
 }
 .split-title {
-    font-family: "Young Serif", Georgia, serif;
+    font-family: var(--display, "Young Serif", Georgia, serif);
     font-size: clamp(2.375rem, 5vw, 3.5rem);
     line-height: 1.08;
 }
@@ -105,7 +105,7 @@ defineProps<Props>();
     }
 }
 .panel-title {
-    font-family: "Young Serif", Georgia, serif;
+    font-family: var(--display, "Young Serif", Georgia, serif);
     font-size: 1.625rem;
     line-height: 1.2;
     margin-bottom: 1.25rem;

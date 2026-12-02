@@ -1,6 +1,6 @@
 <!-- eslint-disable better-tailwindcss/no-unknown-classes -- throwaway lab -->
 <template>
-    <div class="consulta" :class="{ marina: base === '/lab2/d' }">
+    <div class="consulta" :class="{ marina: base !== '/lab2/c', lk: base === '/lab2/e' }">
         <header class="k-head">
             <div class="k-wrap k-head-row">
                 <NuxtLink :to="base" class="k-mark">Marina Roustan</NuxtLink>
@@ -148,6 +148,79 @@ useHead({
     --f-line: #89a6b6;
     --f-accent: #7e3f00;
 }
+/* E: lab 1 L+K's type and palette, from LabShell's [data-lab="lk"] rules. */
+.consulta.lk {
+    --display: "Inter Tight", Inter, system-ui, sans-serif;
+    --paper: #f6fbfe;
+    --sand: #def1fc;
+    --sun: #def1fc;
+    --ink: #152934;
+    --muted: #58788b;
+    --line: rgb(21 41 52 / 14%);
+    --cta: #152934;
+    --cta-hover: #284453;
+    --f-line: #89a6b6;
+    --f-accent: #152934;
+    --ui-bg: var(--color-paper-50);
+    --ui-bg-muted: var(--color-paper-100);
+    --ui-bg-elevated: #fff;
+    --ui-bg-accented: var(--color-paper-200);
+    --ui-bg-inverted: var(--color-ink-800);
+    --ui-text: var(--color-ink-700);
+    --ui-text-toned: var(--color-ink-700);
+    --ui-text-muted: var(--color-ink-500);
+    --ui-text-highlighted: var(--color-ink-800);
+    --ui-border: rgb(21 41 52 / 14%);
+    --ui-border-accented: var(--color-ink-500);
+    color: var(--color-ink-700);
+    font-family: "Inter Tight", Inter, system-ui, sans-serif;
+}
+/* ochre-600, not the arch's old ochre-500: white on ochre-500 is 4.2:1, under AA. */
+.consulta.lk,
+.consulta.lk [data-dark] {
+    --cta: var(--color-ochre-600);
+    --cta-hover: var(--color-ochre-700);
+    --mark: var(--cta);
+    --ui-bg-inverted: var(--color-ochre-600);
+    --ui-text-inverted: #fff;
+}
+.consulta.lk :is(h1, h2, h3) {
+    color: var(--ink);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+}
+.consulta.lk .k-mark,
+.consulta.lk .k-foot-name {
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+.consulta.lk .k-button,
+.consulta.lk .k-foot .k-foot-cta {
+    border-radius: 999px;
+    padding-inline: 1.5rem;
+}
+.consulta.lk em {
+    font-style: italic;
+    color: var(--ui-secondary);
+}
+.consulta.lk [data-dark] {
+    --ui-text: var(--color-ink-200);
+    --ui-text-muted: var(--color-ink-300);
+    --ui-text-highlighted: #fff;
+    --ui-border: rgb(255 255 255 / 16%);
+    color: var(--ui-text);
+    background-color: var(--color-ink-800);
+}
+.consulta.lk [data-dark] :is(h1, h2, h3) {
+    color: #fff;
+}
+.consulta.lk [data-dark] em {
+    color: var(--color-ochre-300);
+}
+/* L+K's sections colour their links with Nuxt UI utilities, which sit in a cascade layer. */
+.consulta .lkui a {
+    color: revert-layer;
+}
 .consulta.marina ::selection {
     background: #acdcf8;
 }
@@ -175,7 +248,7 @@ useHead({
 .k-serif,
 .consulta h1,
 .consulta h2 {
-    font-family: "Young Serif", Georgia, serif;
+    font-family: var(--display, "Young Serif", Georgia, serif);
     font-weight: 400;
     letter-spacing: -0.01em;
 }
@@ -187,7 +260,7 @@ useHead({
     padding-block: 1.1rem;
 }
 .consulta .k-mark {
-    font-family: "Young Serif", Georgia, serif;
+    font-family: var(--display, "Young Serif", Georgia, serif);
     font-size: 1.5rem;
     text-decoration: none;
 }
@@ -303,7 +376,7 @@ useHead({
     }
 }
 .k-foot-name {
-    font-family: "Young Serif", Georgia, serif;
+    font-family: var(--display, "Young Serif", Georgia, serif);
     color: #fff;
     font-size: 1.75rem;
     line-height: 1.2;
