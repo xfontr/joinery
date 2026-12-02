@@ -17,3 +17,7 @@ What in the workflow worked and what went wrong. The format and when to write ar
 - 2026-11-15 · worked · `scope-signoff` settled from the project page with no ticket, the settle control's first real use
 - 2026-11-15 · estimate · #448 · 18 SP, about 1 h 55 min from pick to merge through /ship-issue, 57 min of it with the PR open
 - 2026-11-15 · friction · #465 · Filing the next wave in a loop filed the `design-approval` owner ticket, though the owner settles decisions from the page; closed as not planned
+- 2026-11-15 · friction · #460 · The lab took three rounds where the map expects one; the first two were rejected outright as copies of the live site, with decorative shapes and content the lab invented
+- 2026-11-15 · map · #460 · No block asks up front whether a rebuild is a straight copy or a full redesign; the lab assumed "similar to the live site", which cost the two rejected rounds
+- 2026-11-15 · map · #447 · `design-tokens` and `brand-extraction` come before `design-lab`, so tokens taken from the live site anchored every lab direction to it; the lab should pick the direction and the tokens follow
+- 2026-11-15 · map · #447 · `brand-extraction` was over-built: a whole extraction script for a few colours and a font, from a site with no design system to learn from
