@@ -2,7 +2,7 @@ import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { describe, expect, it, vi } from "vitest";
 import type { Photo } from "#layers/genres/shared/types/Photo";
-import MenuCarousel from "./MenuCarousel.vue";
+import MenuCarousel from "./Carousel.vue";
 
 const PHOTOS = [
     { src: "/salt.jpg", alt: "Salt", width: 1000, height: 1400, featured: true },

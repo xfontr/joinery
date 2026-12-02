@@ -3,7 +3,7 @@ import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { beforeEach, describe, expect, it } from "vitest";
 import type { MenuPhotos } from "#layers/genres/shared/types/MenuPhotos";
-import MenuLanding from "./MenuLanding.vue";
+import MenuLanding from "./Landing.vue";
 
 const CAROUSELS = {
     home: [],

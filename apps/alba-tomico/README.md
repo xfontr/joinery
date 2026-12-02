@@ -9,8 +9,7 @@ ImageKit as its content source.
 | --- | --- | --- |
 | `design` | Core | Every token, on Nuxt UI and Tailwind v4 |
 | `genres` | Core | The content: `/api/genres/<genre>`, `/api/backdrops/<home\|contact>`, `/api/menu`, the server-side scatter layout, `GenresPhoto`, its `photo` image provider and the types |
-| `gallery` | Feature | Every page but the 404, each page's search tags, and the prerender list |
-| `menu` | Feature | The navigation bar, the landing menu, the full menu with its carousels, and which way each page change pans |
+| `gallery` | Feature | Every page but the 404, each page's search tags, the prerender list, and the menu: the navigation bar, the landing menu, the full menu with its carousels, and which way each page change pans |
 
 The rules match [huella-legal's](../huella-legal/CLAUDE.md): the kit (`app/components/`,
 `app/composables/`, `i18n/`) uses only itself, cores use themselves and the kit, and features also
@@ -98,7 +97,7 @@ preview build, serves `noindex`, disallows every crawler and writes an empty sit
 ## Motion
 
 The site reads as one strip, left to right: contact, the landing, the menu, a genre, a project.
-A page change pans the way the strip runs, from [`strip.ts`](./layers/menu/app/utils/strip.ts).
+A page change pans the way the strip runs, from [`strip.ts`](./layers/gallery/app/utils/strip.ts).
 
 | What moves | How |
 | --- | --- |

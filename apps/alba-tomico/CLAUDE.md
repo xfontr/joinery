@@ -17,8 +17,8 @@ See [README.md](./README.md) for the commands, the env vars and the test harness
 - **No UI copy is hard-coded.** It goes in [`i18n/locales/en.json`](./i18n/locales/en.json) and the
   component calls `t()`; `eslint.i18nKeys` rejects raw text and a missing key.
 - **Domain logic lives in a layer**, per the [README](./README.md#layers): `genres` is the core and
-  the only code that reads content, `gallery` and `menu` are features, and `app/` is the shell and
-  the kit. A new read model is a route in `genres`, never a `server/` in a feature, and its vendor
+  the only code that reads content, `gallery` is the one feature, and `app/` is the shell and the
+  kit. A new read model is a route in `genres`, never a `server/` in a feature, and its vendor
   shapes map into the layer's types in `genres/server/mappers/`.
 - **A photo renders through `GenresPhoto`, never a bare `<img>` or `NuxtImg`**, so it stays an
   ImageKit rendition with its size set. Its `sizes` need a screen key on every entry: an unkeyed
