@@ -6,14 +6,11 @@
             <p>{{ direction.idea }}</p>
             <p>{{ direction.look }}</p>
             <p class="links">
-                <NuxtLink to="/lab2/e">E · D con la letra, colores y secciones de L+K</NuxtLink>
-                <NuxtLink to="/lab2/d">D · C con las secciones de L+K</NuxtLink>
-                <NuxtLink to="/lab2/b">B · antes</NuxtLink>
-                <NuxtLink to="/lab2/c">Inicio</NuxtLink>
-                <NuxtLink to="/lab2/c/terapias">Terapias</NuxtLink>
-                <NuxtLink to="/lab2/c/sobre-mi">Sobre mí</NuxtLink>
-                <NuxtLink to="/lab2/c/blog">Blog</NuxtLink>
-                <NuxtLink to="/lab2/c/contacto">Contacto</NuxtLink>
+                <NuxtLink to="/lab2/e">Inicio</NuxtLink>
+                <NuxtLink to="/lab2/e/terapias">Terapias</NuxtLink>
+                <NuxtLink to="/lab2/e/sobre-mi">Sobre mí</NuxtLink>
+                <NuxtLink to="/lab2/e/blog">Publicaciones</NuxtLink>
+                <NuxtLink to="/lab2/e/contacto">Contacto</NuxtLink>
             </p>
         </header>
 
@@ -45,8 +42,7 @@
                 Diez webs de terapia analizadas el 26 nov 2026, con su ficha en
                 <code>docs/benchmarks/</code>: Two Chairs, Therapy Warsaw y Q Psychology como
                 referencias fuertes; Self Space, Twofold, AREF, Therapy in London, RewireMe, Maxima
-                y Eftychia Papagianni por una idea cada una. El laboratorio anterior sigue en
-                <NuxtLink to="/lab">/lab</NuxtLink>.
+                y Eftychia Papagianni por una idea cada una.
             </p>
         </section>
     </div>

@@ -1,24 +1,17 @@
 export const direction = {
-    name: "C · Consulta",
-    idea: "La persona y el lugar: un campo amarillo con el titular y las acciones, en qué ayuda, quién es Marina, opiniones, la consulta y una página de contacto que separa hablar de escribir.",
-    look: "Young Serif para titulares, Hanken Grotesk para el texto. Blanco y arena alternos; el amarillo sol solo en la primera pantalla y la tinta azul marino en el texto y el pie.",
+    name: "E · aprobada",
+    idea: "El hero, la cabecera, el orden de secciones y las páginas de D (Inicio, Terapias, Sobre mí, Publicaciones y Contacto), con las secciones Hola, libro del cáncer, opiniones y formulario de L+K.",
+    look: "Inter Tight para todo. La paleta de la web actual de Marina: fondo azul casi blanco, franjas azul pálido, tinta azul marino y el ocre oscuro en los botones y en el círculo del dibujo.",
 };
 
 export const changes = [
-    "El arco de la portada ya no repite los temas de abajo: ahora es un dibujo de la consulta, dos butacas frente a frente bajo el sol.",
-    "Fuera “La primera vez”: los tres pasos describían cómo funciona cualquier cita, no nada propio de Marina.",
-    "Una web normal, no una sola página: Inicio, Terapias, Sobre mí, Blog y Contacto, como la actual.",
-    "Menú corto: Terapias, Sobre mí y Blog, más el botón “Pide cita”. El teléfono sale de la cabecera (está en el pie y en Contacto); en el móvil, todo bajo “Menú”.",
-    "El blog vuelve: portada con los tres últimos artículos, una página con los diez y una página por artículo.",
-    "“Sobre mí” es ahora la página de Marina: retrato, bio, datos, experiencia, formación, publicaciones y el CV en PDF.",
-    "El retrato pasa a “Sobre mí”, en el mismo arco, junto a sus títulos.",
-    "Opiniones: cada una se encabeza con una frase literal suya en la serif y el texto completo va en la sans, más fácil de leer.",
-    "El currículum se convierte en una página, Formación y trayectoria, con el PDF completo para descargar.",
-    "Sin línea de crisis: ni en el pie ni en el formulario.",
-    "Datos del CV que la web actual no muestra: colegiada 7538 del COPC, especialista en Psicología Clínica, consulta propia desde 1994 e idiomas.",
-    "Tomado de N y L+K: un aviso para quien llega derivado por un juzgado o un abogado, junto a “Cómo trabajo”.",
-    "Tomado de N y L+K: el trabajo con cáncer como sección propia, como en L+K: banda azul marino, el libro grande a la izquierda y el texto a la derecha.",
-    "Tomado de N: el formulario en la propia portada. Sin “¿Sobre qué quieres hablar?”: nombre, contacto y, si quiere, un mensaje.",
+    "El arco de la portada es un dibujo de la consulta, dos butacas frente a frente; su fondo es el de la página.",
+    "El círculo del dibujo y todos los botones principales comparten el ocre oscuro, que da contraste AA con texto blanco.",
+    "“Hola, soy Marina” va sobre una franja azul pálido.",
+    "Terapias sin “Cómo trabajo”; queda el aviso para quien llega derivado por un juzgado o un abogado.",
+    "“Sobre mí” abre como el Hola de la portada y sigue con el currículum en HTML y el PDF para descargar.",
+    "El formulario no pregunta “¿Qué te trae?”: nombre, teléfono o email y, si quiere, un mensaje.",
+    "Opiniones solo reales, sin textos inventados.",
 ];
 
 export const decisions = [
