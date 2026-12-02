@@ -1,17 +1,8 @@
-import type {
-    Entry,
-    EntryQuery,
-    EntryResource,
-    Gallery,
-    Page,
-    Query,
-    Term,
-    TermResource,
-} from "#core/domain/content";
-import { MisconfiguredVendorError, NotFoundError } from "#core/domain/errors";
+import { MisconfiguredVendorError } from "#core/domain/errors";
 import type { Vendor } from "#core/domain/vendor";
-import type { HttpClient } from "./HttpClient";
+import type { HttpClient } from "#core/ports/HttpClient";
 
+/** A configured vendor; what it can read is the reader ports its subclass implements. */
 abstract class ContentProvider<T extends object = object> implements Vendor<T> {
     readonly baseURL: string;
     readonly options: T;
@@ -24,28 +15,6 @@ abstract class ContentProvider<T extends object = object> implements Vendor<T> {
         this.options = options;
 
         this.assertConfigured();
-    }
-
-    public abstract listEntries(resource: EntryResource, query?: EntryQuery): Promise<Page<Entry>>;
-
-    public abstract listTerms(resource: TermResource, query?: Query): Promise<Page<Term>>;
-
-    public async getEntry(resource: EntryResource, slug: string): Promise<Entry> {
-        const { items } = await this.listEntries(resource, { slug, perPage: 1 });
-
-        if (!items[0]) throw new NotFoundError(resource, slug);
-        return items[0];
-    }
-
-    public async getTerm(resource: TermResource, slug: string): Promise<Term> {
-        const { items } = await this.listTerms(resource, { slug, perPage: 1 });
-
-        if (!items[0]) throw new NotFoundError(resource, slug);
-        return items[0];
-    }
-
-    public getGallery(slug: string): Promise<Gallery> {
-        return Promise.reject(new NotFoundError("galleries", slug));
     }
 
     protected configProblems(): string[] {

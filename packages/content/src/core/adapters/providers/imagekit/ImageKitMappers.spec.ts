@@ -1,6 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { orderOf, toAlbum, toAlbumSlug, toFolders, toPhotos, toTitle } from "./ImageKitHelpers";
-import type { ImageKitFile, ImageKitFolder, ImageKitItem } from "./ImageKitTypes";
+import {
+    orderOf,
+    toAlbum,
+    toAlbumSlug,
+    toFolders,
+    toPhotos,
+    toTitle,
+} from "#core/adapters/providers/imagekit/ImageKitMappers";
+import type {
+    ImageKitFile,
+    ImageKitFolder,
+    ImageKitItem,
+} from "#core/adapters/providers/imagekit/ImageKitApi";
 
 const file = (name: string, overrides: Partial<ImageKitFile> = {}): ImageKitFile => ({
     type: "file",

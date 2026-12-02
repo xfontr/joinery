@@ -1,5 +1,5 @@
 import { fakerES } from "@faker-js/faker";
-import { toAlbumSlug } from "#core/adapters/providers/imagekit/ImageKitHelpers";
+import { toAlbumSlug } from "#core/adapters/providers/imagekit/ImageKitMappers";
 import { countWords } from "#core/adapters/providers/wordpress/WordpressText";
 import type { Album, Asset, Author, Entry, Gallery, Photo, Term } from "#core/domain/content";
 

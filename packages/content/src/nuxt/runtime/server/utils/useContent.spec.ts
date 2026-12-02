@@ -278,6 +278,16 @@ describe("the gallery read", () => {
         expect(keyOf("content-gallery")).toBe(contentKey(IMAGEKIT, "galleries", { slug: "home" }));
     });
 
+    it("404s entries from a vendor that holds only galleries, without asking it", async () => {
+        await expect(useContent(EVENT).listEntries("posts")).rejects.toMatchObject({
+            statusCode: 404,
+        });
+        await expect(useContent(EVENT).listEntries("posts")).rejects.toThrow(
+            /Available: galleries/,
+        );
+        expect(transport.raw).not.toHaveBeenCalled();
+    });
+
     it("refuses an empty slug without keying it or asking the vendor", async () => {
         await expect(useContent(EVENT).getGallery(" ")).rejects.toMatchObject({
             statusCode: 400,

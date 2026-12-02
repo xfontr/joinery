@@ -1,12 +1,12 @@
 import { escapeText } from "entities";
 import { http, HttpResponse, type HttpHandler } from "msw";
-import { API_PATH, TAXONOMIES } from "#core/adapters/providers/wordpress/WordpressConfigs";
+import { API_PATH, TAXONOMIES } from "#core/adapters/providers/wordpress/WordpressApi";
 import type {
     WordpressEntry,
     WordpressTerm,
     WordpressUser,
     WordpressYoast,
-} from "#core/adapters/providers/wordpress/WordpressTypes";
+} from "#core/adapters/providers/wordpress/WordpressApi";
 import type { Author, Entry, EntryResource, SEO, Term, TermResource } from "#core/domain/content";
 
 export type WordpressContent = Partial<

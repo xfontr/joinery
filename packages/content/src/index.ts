@@ -1,5 +1,9 @@
 export type { HttpClient, HttpResponse, RequestOptions } from "./core/ports/HttpClient";
 export { default as ContentProvider } from "./core/ports/ContentProvider";
+export { type EntryReader, isEntryReader } from "./core/ports/EntryReader";
+export { type GalleryReader, isGalleryReader } from "./core/ports/GalleryReader";
+export { type TermReader, isTermReader } from "./core/ports/TermReader";
+export { readerOf, resourcesOf } from "./core/readers";
 export type {
     Album,
     Asset,
@@ -34,6 +38,7 @@ export type { Vendor } from "./core/domain/vendor";
 export {
     default as createProvider,
     isVendorName,
+    type ProviderOf,
     VENDOR_NAMES,
     type VendorConfig,
     type VendorName,

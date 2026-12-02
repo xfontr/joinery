@@ -1,14 +1,11 @@
 import { http, HttpResponse, type HttpHandler } from "msw";
-import {
-    FEATURED_TAG,
-    FILES_PATH,
-    PAGE_LIMIT,
-} from "#core/adapters/providers/imagekit/ImageKitConfigs";
+import { FILES_PATH, PAGE_LIMIT } from "#core/adapters/providers/imagekit/ImageKitApi";
+import { FEATURED_TAG } from "#core/adapters/providers/imagekit/ImageKitMappers";
 import type {
     ImageKitFile,
     ImageKitFolder,
     ImageKitItem,
-} from "#core/adapters/providers/imagekit/ImageKitTypes";
+} from "#core/adapters/providers/imagekit/ImageKitApi";
 import type { Album, Gallery, Photo } from "#core/domain/content";
 
 // Named by position so the provider's sort restores the order, and listed backwards to make it sort

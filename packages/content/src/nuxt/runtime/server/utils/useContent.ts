@@ -18,6 +18,10 @@ import type {
 } from "#core/domain/content";
 import { ContentError, ContentUnavailableError } from "#core/domain/errors";
 import type ContentProvider from "#core/ports/ContentProvider";
+import { isEntryReader } from "#core/ports/EntryReader";
+import { isGalleryReader } from "#core/ports/GalleryReader";
+import { isTermReader } from "#core/ports/TermReader";
+import { readerOf } from "#core/readers";
 import type { VendorConfig } from "#core/registry";
 import createProvider from "#core/registry";
 import type { ContentConfig } from "#nuxt/config";
@@ -67,9 +71,11 @@ const cachedRead = <R extends Resource, A, T>(
         async (event: H3Event, resource: R, arg: A): Promise<T> => {
             const provider = await resolveProvider(readVendor(event));
 
-            return read(provider, resource, arg).catch((cause) =>
-                throwUnavailableError(cause, resource),
-            );
+            try {
+                return await read(provider, resource, arg);
+            } catch (cause) {
+                return throwUnavailableError(cause, resource);
+            }
         },
         {
             name,
@@ -84,7 +90,7 @@ const readEntries = cachedRead(
     "content-entry-list",
     "list",
     (provider, resource: EntryResource, query: EntryQuery): Promise<Page<Entry>> =>
-        provider.listEntries(resource, query),
+        readerOf(provider, isEntryReader, resource).listEntries(resource, query),
     (query) => query,
 );
 
@@ -92,7 +98,7 @@ const readTerms = cachedRead(
     "content-term-list",
     "list",
     (provider, resource: TermResource, query: Query): Promise<Page<Term>> =>
-        provider.listTerms(resource, query),
+        readerOf(provider, isTermReader, resource).listTerms(resource, query),
     (query) => query,
 );
 
@@ -100,7 +106,7 @@ const readEntry = cachedRead(
     "content-entry",
     "item",
     (provider, resource: EntryResource, slug: string): Promise<Entry> =>
-        provider.getEntry(resource, slug),
+        readerOf(provider, isEntryReader, resource).getEntry(resource, slug),
     (slug) => ({ slug }),
 );
 
@@ -108,15 +114,15 @@ const readTerm = cachedRead(
     "content-term",
     "item",
     (provider, resource: TermResource, slug: string): Promise<Term> =>
-        provider.getTerm(resource, slug),
+        readerOf(provider, isTermReader, resource).getTerm(resource, slug),
     (slug) => ({ slug }),
 );
 
 const readGallery = cachedRead(
     "content-gallery",
     "item",
-    (provider, _resource: GalleryResource, slug: string): Promise<Gallery> =>
-        provider.getGallery(slug),
+    (provider, resource: GalleryResource, slug: string): Promise<Gallery> =>
+        readerOf(provider, isGalleryReader, resource).getGallery(slug),
     (slug) => ({ slug }),
 );
 

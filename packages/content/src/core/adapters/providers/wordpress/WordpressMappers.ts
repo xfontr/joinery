@@ -10,15 +10,15 @@ import type {
 } from "#core/domain/content";
 import { DEFAULT_PER_PAGE } from "#core/domain/content";
 import type { HttpResponse, RequestOptions } from "#core/ports/HttpClient";
-import { TAXONOMIES, WP_MAX_PER_PAGE } from "./WordpressConfigs";
-import { countWords, toPlainText } from "./WordpressText";
+import { TAXONOMIES, WP_MAX_PER_PAGE } from "#core/adapters/providers/wordpress/WordpressApi";
+import { countWords, toPlainText } from "#core/adapters/providers/wordpress/WordpressText";
 import type {
     WordpressEntry,
     WordpressMedia,
     WordpressTerm,
     WordpressUser,
     WordpressYoast,
-} from "./WordpressTypes";
+} from "#core/adapters/providers/wordpress/WordpressApi";
 
 const toPerPage = (perPage?: number): number =>
     Math.min(perPage ?? DEFAULT_PER_PAGE, WP_MAX_PER_PAGE);

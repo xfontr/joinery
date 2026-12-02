@@ -1,11 +1,16 @@
 import { describe, expect, it } from "vitest";
-import { toEntry, toPage, toTerm, toWordpressQuery } from "./WordpressHelpers";
+import {
+    toEntry,
+    toPage,
+    toTerm,
+    toWordpressQuery,
+} from "#core/adapters/providers/wordpress/WordpressMappers";
 import type {
     WordpressEntry,
     WordpressTerm,
     WordpressUser,
     WordpressYoast,
-} from "./WordpressTypes";
+} from "#core/adapters/providers/wordpress/WordpressApi";
 
 const user: WordpressUser = {
     id: 12,

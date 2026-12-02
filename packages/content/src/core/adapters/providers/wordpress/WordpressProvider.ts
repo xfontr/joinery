@@ -7,11 +7,21 @@ import type {
     Term,
     TermResource,
 } from "#core/domain/content";
-import { PageNotFoundError, UpstreamError } from "#core/domain/errors";
+import { NotFoundError, PageNotFoundError, UpstreamError } from "#core/domain/errors";
 import ContentProvider from "#core/ports/ContentProvider";
-import { API_PATH } from "./WordpressConfigs";
-import { toEntry, toPage, toTerm, toWordpressQuery } from "./WordpressHelpers";
-import type { WordpressEntry, WordpressTerm } from "./WordpressTypes";
+import type { EntryReader } from "#core/ports/EntryReader";
+import type { TermReader } from "#core/ports/TermReader";
+import type {
+    WordpressEntry,
+    WordpressTerm,
+} from "#core/adapters/providers/wordpress/WordpressApi";
+import { API_PATH } from "#core/adapters/providers/wordpress/WordpressApi";
+import {
+    toEntry,
+    toPage,
+    toTerm,
+    toWordpressQuery,
+} from "#core/adapters/providers/wordpress/WordpressMappers";
 
 const isPastLastPage = (cause: unknown): boolean =>
     cause instanceof UpstreamError &&
@@ -23,8 +33,14 @@ const rethrowPastLastPage =
         throw isPastLastPage(cause) ? new PageNotFoundError(resource, page) : cause;
     };
 
-class WordpressProvider extends ContentProvider {
-    override async listEntries(resource: EntryResource, query?: EntryQuery): Promise<Page<Entry>> {
+// WordPress has no single-document endpoint, so one is a one-item list filtered by slug
+const onlyItem = <T>({ items: [item] }: Page<T>, resource: string, slug: string): T => {
+    if (!item) throw new NotFoundError(resource, slug);
+    return item;
+};
+
+class WordpressProvider extends ContentProvider implements EntryReader, TermReader {
+    public async listEntries(resource: EntryResource, query?: EntryQuery): Promise<Page<Entry>> {
         const response = await this.http
             .get<WordpressEntry[]>(`${API_PATH}/${resource}`, {
                 query: {
@@ -39,12 +55,20 @@ class WordpressProvider extends ContentProvider {
         return toPage(response, query, toEntry);
     }
 
-    override async listTerms(resource: TermResource, query?: Query): Promise<Page<Term>> {
+    public async getEntry(resource: EntryResource, slug: string): Promise<Entry> {
+        return onlyItem(await this.listEntries(resource, { slug, perPage: 1 }), resource, slug);
+    }
+
+    public async listTerms(resource: TermResource, query?: Query): Promise<Page<Term>> {
         const response = await this.http.get<WordpressTerm[]>(`${API_PATH}/${resource}`, {
             query: toWordpressQuery(query),
         });
 
         return toPage(response, query, (term) => toTerm(term, resource));
+    }
+
+    public async getTerm(resource: TermResource, slug: string): Promise<Term> {
+        return onlyItem(await this.listTerms(resource, { slug, perPage: 1 }), resource, slug);
     }
 }
 

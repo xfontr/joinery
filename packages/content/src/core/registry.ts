@@ -1,18 +1,18 @@
-import type ContentProvider from "./ports/ContentProvider";
-import type { HttpClient } from "./ports/HttpClient";
-import { UndefinedVendorError } from "./domain/errors";
-import type { Vendor } from "./domain/vendor";
+import type ContentProvider from "#core/ports/ContentProvider";
+import type { HttpClient } from "#core/ports/HttpClient";
+import { UndefinedVendorError } from "#core/domain/errors";
+import type { Vendor } from "#core/domain/vendor";
 
 const providers = {
-    imagekit: () => import("./adapters/providers/imagekit/ImageKitProvider"),
-    wordpress: () => import("./adapters/providers/wordpress/WordpressProvider"),
+    imagekit: () => import("#core/adapters/providers/imagekit/ImageKitProvider"),
+    wordpress: () => import("#core/adapters/providers/wordpress/WordpressProvider"),
 };
 
 export type VendorName = keyof typeof providers;
 
 export const VENDOR_NAMES = Object.keys(providers) as VendorName[];
 
-type ProviderOf<N extends VendorName> = InstanceType<
+export type ProviderOf<N extends VendorName> = InstanceType<
     Awaited<ReturnType<(typeof providers)[N]>>["default"]
 >;
 
@@ -29,7 +29,11 @@ type ProviderConstructor = new (vendor: VendorConfig, http: HttpClient) => Conte
 export const isVendorName = (name: string | undefined): name is VendorName =>
     VENDOR_NAMES.includes(name as VendorName);
 
-const createProvider = async (vendor: VendorConfig, http: HttpClient): Promise<ContentProvider> => {
+/** The vendor's provider, typed by its name, so a literal config gets that vendor's readers. */
+const createProvider = async <C extends VendorConfig>(
+    vendor: C,
+    http: HttpClient,
+): Promise<ProviderOf<C["name"]>> => {
     const name = vendor?.name;
 
     if (!isVendorName(name)) throw new UndefinedVendorError(name, VENDOR_NAMES);
@@ -38,7 +42,7 @@ const createProvider = async (vendor: VendorConfig, http: HttpClient): Promise<C
 
     const Provider = module.default as ProviderConstructor;
 
-    return new Provider(vendor, http);
+    return new Provider(vendor, http) as ProviderOf<C["name"]>;
 };
 
 export default createProvider;

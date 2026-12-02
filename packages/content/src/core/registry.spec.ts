@@ -7,7 +7,10 @@ import type { HttpClient } from "./ports/HttpClient";
 const get = vi.fn().mockResolvedValue({ data: [], headers: new Headers() });
 const http: HttpClient = { get };
 
-const wordpress: VendorConfig = { name: "wordpress", baseURL: "https://wp.test/" };
+const wordpress = {
+    name: "wordpress",
+    baseURL: "https://wp.test/",
+} as const satisfies VendorConfig;
 
 describe("createProvider", () => {
     it("builds the provider the config names, from that vendor's own config", async () => {

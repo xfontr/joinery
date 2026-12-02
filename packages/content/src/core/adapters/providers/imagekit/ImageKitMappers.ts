@@ -1,12 +1,13 @@
 import type { Album, Photo } from "#core/domain/content";
-import { FEATURED_TAG } from "#core/adapters/providers/imagekit/ImageKitConfigs";
 import type {
     ImageKitFile,
     ImageKitFolder,
     ImageKitItem,
-} from "#core/adapters/providers/imagekit/ImageKitTypes";
+} from "#core/adapters/providers/imagekit/ImageKitApi";
 
 type ImageKitPhoto = ImageKitFile & { width: number; height: number };
+
+export const FEATURED_TAG = "front";
 
 const UNNUMBERED = -1;
 

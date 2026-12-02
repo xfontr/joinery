@@ -1,34 +1,14 @@
 import { describe, expect, it, vi } from "vitest";
 import ContentProvider from "./ContentProvider";
 import type { HttpClient } from "./HttpClient";
-import type {
-    Entry,
-    EntryQuery,
-    EntryResource,
-    Page,
-    Query,
-    Term,
-    TermResource,
-} from "#core/domain/content";
-import { MisconfiguredVendorError, NotFoundError } from "#core/domain/errors";
+import { MisconfiguredVendorError } from "#core/domain/errors";
 
 const get = vi.fn();
 const http: HttpClient = { get };
 
-const listEntries = vi.fn<(resource: EntryResource, query?: EntryQuery) => Promise<Page<Entry>>>();
-const listTerms = vi.fn<(resource: TermResource, query?: Query) => Promise<Page<Term>>>();
-
 class StubProvider extends ContentProvider<{ problems: string[] }> {
     protected override configProblems(): string[] {
         return this.options.problems;
-    }
-
-    override listEntries(resource: EntryResource, query?: EntryQuery): Promise<Page<Entry>> {
-        return listEntries(resource, query);
-    }
-
-    override listTerms(resource: TermResource, query?: Query): Promise<Page<Term>> {
-        return listTerms(resource, query);
     }
 
     public fetch(url: string): Promise<unknown> {
@@ -36,38 +16,12 @@ class StubProvider extends ContentProvider<{ problems: string[] }> {
     }
 }
 
-const page = <T>(...items: T[]): Page<T> => ({
-    items,
-    page: 1,
-    perPage: 1,
-    total: items.length,
-    totalPages: 1,
-});
-
-class BareProvider extends ContentProvider {
-    override listEntries(): Promise<Page<Entry>> {
-        return Promise.resolve(page<Entry>());
-    }
-
-    override listTerms(): Promise<Page<Term>> {
-        return Promise.resolve(page<Term>());
-    }
-}
+class BareProvider extends ContentProvider {}
 
 const BASE_URL = "https://cms.test/";
 
 const build = (problems: string[] = [], baseURL = BASE_URL) =>
     new StubProvider({ baseURL, options: { problems } }, http);
-
-const entry = {
-    id: "1",
-    slug: "hello",
-    title: "Hello",
-    body: { format: "html", value: "" },
-    terms: [],
-    authors: [],
-} as Entry;
-const term = { id: "1", resource: "categories", slug: "news", name: "News" } as Term;
 
 describe("ContentProvider", () => {
     it("exposes the vendor config to its subclasses and to the registry", () => {
@@ -132,51 +86,5 @@ describe("ContentProvider", () => {
                 () => new EagerProvider({ baseURL: BASE_URL, options: { problems: [] } }, http),
             ).toThrow(/derived is unset/);
         });
-    });
-
-    describe("getEntry", () => {
-        it("asks for a single entry by slug and unwraps it", async () => {
-            listEntries.mockResolvedValue(page(entry));
-
-            await expect(build().getEntry("posts", "hello")).resolves.toBe(entry);
-            expect(listEntries).toHaveBeenCalledWith("posts", { slug: "hello", perPage: 1 });
-        });
-
-        it("404s a slug that matches nothing, rather than returning undefined", async () => {
-            listEntries.mockResolvedValue(page<Entry>());
-
-            await expect(build().getEntry("posts", "nope")).rejects.toThrow(NotFoundError);
-            await expect(build().getEntry("posts", "nope")).rejects.toMatchObject({
-                statusCode: 404,
-            });
-            await expect(build().getEntry("posts", "nope")).rejects.toThrow(/"posts".*"nope"/);
-        });
-
-        it("lets the vendor's own failure through, rather than reporting it as a miss", async () => {
-            const cause = new Error("upstream down");
-            listEntries.mockRejectedValue(cause);
-
-            await expect(build().getEntry("posts", "hello")).rejects.toBe(cause);
-        });
-    });
-
-    describe("getTerm", () => {
-        it("asks for a single term by slug and unwraps it", async () => {
-            listTerms.mockResolvedValue(page(term));
-
-            await expect(build().getTerm("categories", "news")).resolves.toBe(term);
-            expect(listTerms).toHaveBeenCalledWith("categories", { slug: "news", perPage: 1 });
-        });
-
-        it("404s a slug that matches nothing", async () => {
-            listTerms.mockResolvedValue(page<Term>());
-
-            await expect(build().getTerm("categories", "nope")).rejects.toThrow(NotFoundError);
-        });
-    });
-
-    it("404s a gallery for a vendor that holds none, rather than inventing an empty one", async () => {
-        await expect(build().getGallery("work")).rejects.toThrow(NotFoundError);
-        expect(get).not.toHaveBeenCalled();
     });
 });
