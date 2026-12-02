@@ -25,7 +25,14 @@ const PRERENDER_PERSONAL_SITE = {
 export default defineNuxtConfig({
     compatibilityDate: "2025-01-15",
 
-    modules: ["@nuxtjs/i18n", "@nuxt/ui", "@nuxt/content", "@nuxtjs/robots", "nuxt-seo-utils"],
+    modules: ["@nuxtjs/i18n", "@nuxt/ui", "@nuxt/content", "@joinery/nuxt-baseline"],
+
+    joinery: {
+        seo: {},
+        head: true,
+        errorHead: true,
+        performance: true,
+    },
 
     ssr: true,
     devtools: false,
@@ -41,24 +48,8 @@ export default defineNuxtConfig({
         },
     },
 
-    features: { inlineStyles: true },
-
     experimental: {
         viewTransition: true,
-        defaults: {
-            nuxtLink: { prefetchOn: { visibility: false, interaction: true } },
-        },
-    },
-
-    $production: {
-        hooks: {
-            "build:manifest": (manifest) => {
-                for (const chunk of Object.values(manifest)) {
-                    chunk.prefetch = false;
-                    if (chunk.resourceType === "script") chunk.preload = false;
-                }
-            },
-        },
     },
 
     content: {
@@ -71,11 +62,6 @@ export default defineNuxtConfig({
         url: SITE_URL,
         name: "Developer portal",
         trailingSlash: false,
-        separator: "-",
-    },
-
-    robots: {
-        header: false,
     },
 
     routeRules: {
