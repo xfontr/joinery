@@ -56,6 +56,14 @@ describe("eslint factories", () => {
         expect(await importBans(config, "e2e/home.spec.ts")).toContain("@playwright/test");
     });
 
+    it("bans relative imports in core source, where plain Node loads it, but not in its specs", async () => {
+        const config = createNodeConfig();
+
+        expect(await importBans(config, "src/core/registry.ts")).toContain("./*");
+        expect(await importBans(config, "src/core/registry.spec.ts")).not.toContain("./*");
+        expect(await importBans(config, "src/core/registry.spec.ts")).toContain("nitropack");
+    });
+
     it("lints a project's root config file, with only the rules that need its types turned off", async () => {
         for (const rules of [
             await resolve(createNodeConfig(), "vitest.config.ts"),

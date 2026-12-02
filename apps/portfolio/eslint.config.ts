@@ -33,13 +33,19 @@ export default [
     },
 
     {
-        // Pages that predate the length cap; drop a path once its page is split into sections.
+        // Pages that predate the page-shape rules; drop a path once its page is split into sections.
         files: [
             "app/pages/index.vue",
+            "app/pages/work/index.vue",
+            "app/pages/about.vue",
             "app/pages/method.vue",
             "app/pages/agentic-workflows.vue",
             String.raw`app/pages/work/\[app\].vue`,
         ],
-        rules: { "vue/max-lines-per-block": "warn" },
+        rules: {
+            "vue/max-lines-per-block": "warn",
+            "vue/max-template-depth": "warn",
+            "vue/no-restricted-syntax": "warn",
+        },
     },
 ];

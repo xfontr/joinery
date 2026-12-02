@@ -11,7 +11,7 @@ import layerBoundaries from "./layerBoundaries.ts";
 import layerImports from "./layerImports.ts";
 import { constTables, constTablesVue } from "./constTables.ts";
 import propsInterface from "./propsInterface.ts";
-import pageLength from "./pageLength.ts";
+import pageShape from "./pageShape.ts";
 import { disableReasons, disableReasonsVue } from "./disableReasons.ts";
 import { defaultExports, defaultExportsVue } from "./defaultExports.ts";
 import templateI18n from "./templateI18n.ts";
@@ -38,7 +38,7 @@ const shared: object[] = [
     destructuring,
     jsonc,
     boundaries,
-    coreIsolation,
+    ...coreIsolation,
     constTables,
     typeDefinitions,
     useBeforeDefine,
@@ -61,7 +61,7 @@ const vueOnly: object[] = [
     layerImports,
     constTablesVue,
     propsInterface,
-    pageLength,
+    pageShape,
     templateI18n,
     templateCalls,
     typeDefinitionsVue,

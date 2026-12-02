@@ -42,9 +42,10 @@ export default [
     },
 
     {
-        // Pages that predate the length cap; drop a path once its page is split into sections.
+        // Pages that predate the page-shape rules; drop a path once its page is split into sections.
         files: [
             "app/pages/index.vue",
+            String.raw`layers/audits/app/pages/audits/\[id\].vue`,
             "layers/audits/app/pages/audits/index.vue",
             String.raw`layers/benchmarks/app/pages/benchmarks/\[id\].vue`,
             "layers/benchmarks/app/pages/benchmarks/index.vue",
@@ -65,7 +66,11 @@ export default [
             "layers/workflows/app/pages/workflows/index.vue",
             "layers/workflows/app/pages/workflows/new.vue",
         ],
-        rules: { "vue/max-lines-per-block": "warn" },
+        rules: {
+            "vue/max-lines-per-block": "warn",
+            "vue/max-template-depth": "warn",
+            "vue/no-restricted-syntax": "warn",
+        },
     },
 
     // `pnpm exec nx collect @joinery/developer-portal` vendors Nx's graph client and Istanbul's HTML
