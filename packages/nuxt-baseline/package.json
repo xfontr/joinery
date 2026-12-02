@@ -1,0 +1,58 @@
+{
+  "name": "@joinery/nuxt-baseline",
+  "version": "0.0.1",
+  "description": "Opt-in Nuxt features the sites share: env checks, SEO, headers, performance, hydration",
+  "private": true,
+  "author": "Xifré Font",
+  "license": "ISC",
+  "type": "module",
+  "sideEffects": false,
+  "imports": {
+    "#app": "nuxt/app",
+    "#features/*": "./src/features/*.ts"
+  },
+  "exports": {
+    ".": {
+      "import": "./src/module.ts"
+    }
+  },
+  "scripts": {
+    "lint": "nx eslint:lint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest . --watch=false",
+    "test:dev": "vitest .",
+    "test:coverage": "vitest . --watch=false --coverage"
+  },
+  "nx": {
+    "tags": [
+      "type:nuxt-baseline",
+      "scope:shared"
+    ]
+  },
+  "dependencies": {
+    "@nuxtjs/robots": "^7.0.2",
+    "@nuxtjs/sitemap": "^9.1.0",
+    "defu": "^6.1.4",
+    "nuxt-schema-org": "^7.0.1",
+    "nuxt-seo-utils": "^9.0.2"
+  },
+  "peerDependencies": {
+    "@nuxt/kit": "^4.5.0",
+    "h3": "^1.15.11",
+    "nitropack": "^2.13.4",
+    "nuxt": "catalog:"
+  },
+  "devDependencies": {
+    "@joinery/configs": "workspace:*",
+    "@nuxt/kit": "^4.7.0",
+    "@nuxt/schema": "^4.7.0",
+    "@types/node": "catalog:",
+    "@vitest/coverage-v8": "catalog:",
+    "eslint": "catalog:",
+    "h3": "^1.15.11",
+    "nitropack": "^2.13.4",
+    "nuxt": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}
