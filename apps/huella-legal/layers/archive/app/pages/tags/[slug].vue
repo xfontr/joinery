@@ -14,19 +14,21 @@
             />
         </BasePageIntro>
         <ArchiveLayout>
-            <ArchiveResults
-                v-model:sort="sort"
-                :listing
-                :to="pageLink"
-                :pending="status === 'pending'"
-                class="lg:col-span-8"
-            />
-            <ArchiveSubjects
-                :title="$t('tag.subjects')"
-                :subjects="listing.subjects"
-                archive-link
-                class="lg:col-span-4"
-            />
+            <template #main>
+                <ArchiveResults
+                    v-model:sort="sort"
+                    :listing
+                    :to="pageLink"
+                    :pending="status === 'pending'"
+                />
+            </template>
+            <template #aside>
+                <ArchiveSubjects
+                    :title="$t('tag.subjects')"
+                    :subjects="listing.subjects"
+                    archive-link
+                />
+            </template>
         </ArchiveLayout>
         <NewsletterBand />
     </div>

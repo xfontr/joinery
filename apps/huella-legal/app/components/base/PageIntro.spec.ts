@@ -22,4 +22,21 @@ describe("page intro", () => {
         ]);
         expect(wrapper.find("nav").text()).toContain("Derecho penal");
     });
+
+    it("sets an aside beside the body only when one is given", async () => {
+        const bare = await mountSuspended(PageIntro, {
+            props,
+            global,
+            slots: { default: () => "Cuerpo" },
+        });
+        const split = await mountSuspended(PageIntro, {
+            props,
+            global,
+            slots: { default: () => "Cuerpo", aside: () => "Buscador" },
+        });
+
+        expect(bare.find(".lg\\:col-span-5").exists()).toBe(false);
+        expect(split.find(".lg\\:col-span-5").text()).toBe("Buscador");
+        expect(split.find(".lg\\:col-span-7").text()).toBe("Cuerpo");
+    });
 });
