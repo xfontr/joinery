@@ -15,6 +15,19 @@ live site with [`pnpm brand:extract`](../../infrastructure/scripts/src/brand/REA
 | Type | Lato throughout: 700 for headings, 300 for body text at 21 px |
 | Tone | A calm clinical practice: flat illustrations on pale blue, one ochre button per section, rounded cards, no photography beyond the portrait |
 
+## Where the approved lab departs
+
+The owner approved direction E on 2 Dec 2026 ([#579](https://github.com/xfontr/joinery/pull/579)).
+It keeps the palette above and changes how it is used.
+
+| Ingredient | Approved |
+| --- | --- |
+| Paper | `paper-50` as the page, `paper-100` bands behind the hero, Hola and page intros, white behind the contact section |
+| Ink | `ink-700` for body text, `ink-800` for headings, the cancer band and the footer |
+| Accent | `ochre-600` on every primary button and on the sun in the hero arch, so white text on it passes AA |
+| Type | Inter Tight throughout, headings at 500 with tight tracking; `layers/design` still serves Lato |
+| Buttons | Fully rounded; outline buttons ring in ink |
+
 ## Structure
 
 | Path | Role |
@@ -86,6 +99,34 @@ the site's links and buttons; `--ui-radius` is `calc(7px / 1.5)` because `rounde
 Colour reaches a component through Nuxt UI's roles (`bg-muted`, `text-primary`…), never a palette
 step: [`eslint.config.ts`](./eslint.config.ts) rejects every `-50`…`-950` colour utility and any
 arbitrary type or colour value. Need a new one? Add a role or token to `main.css`.
+
+## Components
+
+What the approved pages render, built on Nuxt UI in `component-kit`. Pages are Inicio (I), Terapias
+(T), Sobre mí (S), Publicaciones (P), a post (A) and Contacto (C). The lab is a design to rebuild,
+not code to copy.
+
+| Component | Holds | On |
+| --- | --- | --- |
+| Site header | Name, Terapias · Sobre mí · Publicaciones, a "Pide cita" button; under 760 px the links fold into a "Menú" disclosure with the phone | All |
+| Site footer | Name, credentials and a "Pide cita" button; address with "Cómo llegar"; phone, WhatsApp and email; the nav; © and legal links | All |
+| Call bar | Phone, WhatsApp and "Escribir" pinned to the bottom on phones, shown once the hero scrolls away | I |
+| Hero | H1, lead, solid and outline buttons, a credentials line, and the arch illustration rising from the band's bottom edge | I |
+| Arch illustration | Inline SVG: two chairs, a table with a plant, the sun in `ochre-600`, filled with the page colour so it melts into the next section | I |
+| Page intro | H1 and a lead on a `paper-100` band | T, P |
+| Areas grid | Title and one line per area, three columns on desktop | I |
+| Hola | Portrait standing on the band's bottom edge, heading, intro, credential pills; on Inicio also "Escríbeme" and a books-and-articles line | I, S |
+| Service rows | Illustration and text alternating sides, then a one-line court-referral note | I |
+| Concern list | Each concern with its detail and a "Cuéntame" link to the contact section | T |
+| Court-referral card | "¿Te deriva un juzgado o un abogado?" with links to contact and Sobre mí | T |
+| Cancer band | Dark band: book cover, kicker, heading, two paragraphs, "Hablar de tu caso" | I, T |
+| Testimonials | One large quote, the rest stacked with rules between; real testimonials only | I |
+| Latest posts | Year and title rows linking to posts | I |
+| Post card | Thumbnail, date, an "En inglés" flag, title and excerpt, two columns on desktop | P, A |
+| Post body | Back link, H1, date and author, cover image, prose | A |
+| CV sections | Experience as ruled cards, education and publications as year rows, memberships, a PDF download | S |
+| Contact section | Heading, lead, outline call and WhatsApp buttons, address with "Cómo llegar", and the contact form | I, T, C |
+| Contact form | Name and phone-or-email side by side, optional message, consent, "Enviar mensaje" and "o llama al"; no topic step | I, T, C |
 
 ## Not done yet
 
