@@ -10,8 +10,8 @@ See [README.md](./README.md) for the commands, the env vars and the test harness
 - **Every per-environment value and every secret is an env var with no default**, ImageKit's
   private key included, which never reaches the browser. Declare the key empty and let the
   `NUXT_`-prefixed var fill it at startup; list one a feature can't work without under
-  `requiredEnv`, and [`modules/requiredEnv.ts`](./modules/requiredEnv.ts) fails a production build
-  naming it. A new env var goes in `.env.example` with a row in the README table.
+  `joinery.env`, and [`@joinery/nuxt-baseline`](../../packages/nuxt-baseline/README.md) fails a
+  production build naming it. A new env var goes in `.env.example` with a row in the README table.
 - **Local dev and e2e never read the live ImageKit account.** A content source gets a fake in the
   repo before `pnpm dev` or a spec reads it.
 - **No UI copy is hard-coded.** It goes in [`i18n/locales/en.json`](./i18n/locales/en.json) and the

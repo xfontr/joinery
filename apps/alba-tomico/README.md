@@ -35,8 +35,8 @@ The tokens and their contrast table are in [`DESIGN.md`](./DESIGN.md); every tok
 ## Environment
 
 Same mechanism as [huella-legal](../huella-legal/README.md#environment): a variable a feature
-needs goes under `requiredEnv` in its layer's `nuxt.config.ts`, checked by
-[`modules/requiredEnv.ts`](./modules/requiredEnv.ts). ImageKit's key is listed in
+needs goes under `joinery.env` in its layer's `nuxt.config.ts`, checked by
+[`@joinery/nuxt-baseline`](../../packages/nuxt-baseline/README.md). ImageKit's key is listed in
 [`layers/genres`](./layers/genres/nuxt.config.ts).
 
 | Variable | What it is |
@@ -88,8 +88,8 @@ reach the live account; a deploy always does.
 | --- | --- |
 | Title, description, canonical, share card | [`usePageSeo`](./layers/gallery/app/composables/usePageSeo.ts) on each page, the card cut from one of its photos at 1200 × 630; `nuxt-seo-utils` signs the title with the site's name |
 | Site URL and name | `site` in [`nuxt.config.ts`](./nuxt.config.ts) |
-| `robots.txt` | `@nuxtjs/robots`; search engines are let in, and crawlers that train models are turned away |
-| `sitemap.xml` | `@nuxtjs/sitemap`, written after the prerender from every page that came out indexable |
+| `robots.txt` | `joinery.seo`'s `@nuxtjs/robots`; search engines are let in, and crawlers that train models are turned away |
+| `sitemap.xml` | `joinery.seo`'s `@nuxtjs/sitemap`, written after the prerender from every page that came out indexable |
 
 Both files are prerendered. A build without `NUXT_SITE_ENV=production`, so every local, CI, e2e and
 preview build, serves `noindex`, disallows every crawler and writes an empty sitemap.
