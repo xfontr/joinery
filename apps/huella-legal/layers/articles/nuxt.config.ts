@@ -14,8 +14,8 @@ export default defineNuxtConfig({
         },
     },
 
-    requiredEnv: {
-        articles: ["NUXT_CONTENT_VENDOR_BASE_URL"],
+    joinery: {
+        env: { articles: ["NUXT_CONTENT_VENDOR_BASE_URL"] },
     },
 
     rendering: {

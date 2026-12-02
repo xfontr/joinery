@@ -2,13 +2,12 @@ import { mockNuxtImport, mountSuspended } from "@nuxt/test-utils/runtime";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import ErrorPage from "./error.vue";
 
-const head = vi.hoisted(() => ({ useHead: vi.fn(), reloadNuxtApp: vi.fn() }));
+const head = vi.hoisted(() => ({ useErrorHead: vi.fn(), reloadNuxtApp: vi.fn() }));
 
 const translate = (key: string, params?: Record<string, unknown>) =>
     params ? `t(${key}, ${JSON.stringify(params)})` : `t(${key})`;
 
-mockNuxtImport("useHead", () => head.useHead);
-mockNuxtImport("useI18n", () => () => ({ t: translate }));
+mockNuxtImport("useErrorHead", () => head.useErrorHead);
 mockNuxtImport("reloadNuxtApp", () => head.reloadNuxtApp);
 
 const global = {
@@ -67,21 +66,12 @@ describe("error page", () => {
         expect(head.reloadNuxtApp).toHaveBeenCalledExactlyOnceWith({ force: true });
     });
 
-    it("keeps error pages out of search results", async () => {
+    it("heads the page from the status it shows, through the baseline's error head", async () => {
         await mountError(NOT_FOUND);
 
-        const [{ title, meta }] = head.useHead.mock.calls[0] as [
-            { title: () => string; meta: object[] },
-        ];
+        const [status] = head.useErrorHead.mock.calls[0] as [() => number];
 
-        expect(title()).toBe('t(error.head, {"status":404})');
-        expect(meta).toContainEqual({ name: "robots", content: "noindex" });
-    });
-
-    it("outranks the layout's site title, which would otherwise win by rendering later", async () => {
-        await mountError(NOT_FOUND);
-
-        expect(head.useHead.mock.calls[0]?.[1]).toEqual({ tagPriority: "high" });
+        expect(status()).toBe(404);
     });
 
     it.each([NOT_FOUND, SERVER])(

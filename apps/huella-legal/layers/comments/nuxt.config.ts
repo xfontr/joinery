@@ -6,7 +6,7 @@ export default defineNuxtConfig({
         },
     },
 
-    requiredEnv: {
-        comments: ["NUXT_COMMENTS_USERNAME", "NUXT_COMMENTS_APPLICATION_PASSWORD"],
+    joinery: {
+        env: { comments: ["NUXT_COMMENTS_USERNAME", "NUXT_COMMENTS_APPLICATION_PASSWORD"] },
     },
 });

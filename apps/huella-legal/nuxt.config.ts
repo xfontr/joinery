@@ -15,21 +15,24 @@ export default defineNuxtConfig({
         "@nuxt/ui",
         "@nuxt/fonts",
         "@nuxt/image",
-        "@nuxtjs/robots",
-        "@nuxtjs/sitemap",
+        "@joinery/nuxt-baseline",
         "nuxt-llms",
-        "nuxt-schema-org",
-        "nuxt-seo-utils",
     ],
+
+    joinery: {
+        env: {},
+        seo: { aiCrawlers: "block", sitemap: true, schemaOrg: true },
+        errorHead: true,
+        performance: true,
+        hydration: true,
+        security: true,
+        serverErrors: true,
+    },
 
     devtools: false,
 
     // `@nuxt/schema` 4.6 resolves an unset host to `{}`, which `nuxt dev` then crashes on
     devServer: { host: "localhost" },
-
-    features: {
-        inlineStyles: true,
-    },
 
     app: {
         head: {
@@ -46,20 +49,6 @@ export default defineNuxtConfig({
         typedPages: true,
         routeTypedFetch: true,
         payloadExtraction: "client",
-        defaults: {
-            nuxtLink: { prefetchOn: { visibility: false, interaction: true } },
-        },
-    },
-
-    $production: {
-        hooks: {
-            "build:manifest": (manifest) => {
-                for (const chunk of Object.values(manifest)) {
-                    chunk.prefetch = false;
-                    if (chunk.resourceType === "script") chunk.preload = false;
-                }
-            },
-        },
     },
 
     typescript: {
@@ -92,21 +81,6 @@ export default defineNuxtConfig({
         },
     },
 
-    routeRules: {
-        "/**": {
-            headers: {
-                "Strict-Transport-Security": "max-age=31536000",
-                "X-Content-Type-Options": "nosniff",
-                "X-Frame-Options": "DENY",
-                "Referrer-Policy": "strict-origin-when-cross-origin",
-                "Permissions-Policy":
-                    "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
-                "Content-Security-Policy":
-                    "frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'",
-            },
-        },
-    },
-
     rendering: {
         cache: {
             "/**": { isr: 60 * 60 * 24 },
@@ -122,30 +96,10 @@ export default defineNuxtConfig({
         name: "Huella Legal",
         trailingSlash: true,
         env: "preview",
-        separator: "-",
     },
 
     seo: {
         canonicalQueryWhitelist: ["page"],
-    },
-
-    robots: {
-        header: false,
-        // Crawlers that train models rather than send readers; search engines and `llms.txt` stay open
-        groups: [
-            {
-                userAgent: [
-                    "GPTBot",
-                    "CCBot",
-                    "Google-Extended",
-                    "ClaudeBot",
-                    "Bytespider",
-                    "meta-externalagent",
-                    "Applebot-Extended",
-                ],
-                disallow: ["/"],
-            },
-        ],
     },
 
     sitemap: {
