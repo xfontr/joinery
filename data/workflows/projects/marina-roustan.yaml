@@ -17,15 +17,28 @@ extras:
   - id: standard-page
     type: page-template
     title: Standard
-    summary: Aviso legal, servicios and libro cáncer, each a WordPress page whose content matches the live site.
+    summary: Aviso legal and privacidad on one prose layout, linked from the footer of /lab2/e; servicios and libro cáncer now live in Terapias.
+  - id: terapias-page
+    type: custom-page
+    title: Terapias
+    summary: Builds /lab2/e/terapias — the therapies, the court-referral aside, the cancer-book band and the contact form.
+  - id: sobre-mi-page
+    type: custom-page
+    title: Sobre mí
+    summary: Builds /lab2/e/sobre-mi — the Hola-style intro, experience, education and publications from the CV, and the PDF download.
   - id: articulos-page
     type: blog
-    title: "Artículos"
+    title: Publicaciones
+    summary: Builds /lab2/e/blog and /lab2/e/blog/[slug] — the post list and the post page.
 settled:
   scope-signoff:
     status: done
     on: 2026-11-15
     note: Easy choices, not much to explain. Check ADR
+  design-approval:
+    status: done
+    on: 2026-12-02
+    note: Direction E at /lab2/e approved in conversation on 2026-12-02; every other direction deleted in #579.
   lab-review:
     status: skipped
     note: Added to the template after the design was approved in #465.
