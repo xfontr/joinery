@@ -12,7 +12,8 @@ const head = {
     setup: (options, nuxt) => {
         nuxt.options.appConfig = defu(nuxt.options.appConfig, { joinery: { head: options } });
 
-        addPlugin(resolver.resolve("./runtime/head"));
+        // Appended, so it runs after @nuxtjs/i18n has provided `$i18n`
+        addPlugin(resolver.resolve("./runtime/head"), { append: true });
     },
 } satisfies Feature<HeadOptions>;
 
