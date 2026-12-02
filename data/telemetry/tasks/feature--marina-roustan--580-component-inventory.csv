@@ -1,0 +1,17 @@
+at,run,trigger,hook,caller,area,project,target,cache,exit,ms,load
+2026-12-02,8a376903,check,,claude-code,marina-roustan,alba-tomico,nuxt-prepare,miss,0,1471,0.40
+2026-12-02,8a376903,check,,claude-code,marina-roustan,developer-portal,nuxt-prepare,miss,0,1886,0.40
+2026-12-02,8a376903,check,,claude-code,marina-roustan,developer-portal,nuxt-prepare,hit,0,4,0.46
+2026-12-02,8a376903,check,,claude-code,marina-roustan,alba-tomico,nuxt-prepare,hit,0,4,0.46
+2026-12-02,8a376903,check,,claude-code,marina-roustan,marina-roustan,nuxt-prepare,miss,0,971,0.46
+2026-12-02,8a376903,check,,claude-code,marina-roustan,configs,typecheck,miss,0,2838,0.46
+2026-12-02,8a376903,check,,claude-code,marina-roustan,content,typecheck,miss,0,3003,0.46
+2026-12-02,8a376903,check,,claude-code,marina-roustan,marina-roustan,eslint:lint,miss,1,17374,0.46
+2026-12-02,8a376903,check,,claude-code,marina-roustan,alba-tomico,eslint:lint,miss,0,19169,0.46
+2026-12-02,8a376903,check,,claude-code,marina-roustan,alba-tomico,test,miss,0,13064,0.46
+2026-12-02,8a376903,check,,claude-code,marina-roustan,developer-portal,eslint:lint,miss,0,36985,0.46
+2026-12-02,8a376903,check,,claude-code,marina-roustan,marina-roustan,test,miss,0,13225,0.46
+2026-12-02,8a376903,check,,claude-code,marina-roustan,developer-portal,test,miss,0,25974,0.46
+2026-12-02,8a376903,check,,claude-code,marina-roustan,marina-roustan,typecheck,miss,1,7000,0.46
+2026-12-02,8a376903,check,,claude-code,marina-roustan,alba-tomico,typecheck,miss,1,7354,0.46
+2026-12-02,8a376903,check,,claude-code,marina-roustan,developer-portal,typecheck,miss,0,11320,0.46

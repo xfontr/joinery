@@ -5,8 +5,6 @@ import type { Photo } from "#layers/genres/shared/types/Photo";
 
 // Seconds the strip lags behind the scroll
 const CATCH_UP = 1;
-// % of a photo's width it slides inside its frame, either way, at the screen's edge
-const PARALLAX = 9;
 // Degrees
 const MAX_LEAN = 6;
 const LEAN_PER_VELOCITY = -1 / 400;
@@ -33,10 +31,6 @@ const lean = (frames: HTMLElement[]) => {
     };
 };
 
-/**
- * Pans and zooms each frame's photo by how far the frame hangs off the screen: whole at 1x while
- * the frame is in view, overscanned and slid towards the edge it is crossing.
- */
 const depth = (frames: HTMLElement[]) => {
     const photos = frames.map((frame) => {
         const photo = frame.querySelector("[data-parallax]");
@@ -50,14 +44,14 @@ const depth = (frames: HTMLElement[]) => {
 
     return (trackX: number) => {
         for (const { frame, setX, setScale } of photos) {
-            const left = frame.offsetLeft + trackX;
-            const width = frame.offsetWidth;
-            const past = Math.max(0, -left) - Math.max(0, left + width - innerWidth);
-            const hang = gsap.utils.clamp(-1, 1, past / width);
+            const { scale, xPercent } = frameDepth(
+                frame.offsetLeft + trackX,
+                frame.offsetWidth,
+                innerWidth,
+            );
 
-            // Squared so the zoom eases into 1x, and the slide never outruns the overscan's margin
-            setScale(1 + (FILMSTRIP_OVERSCAN - 1) * hang * hang);
-            setX(PARALLAX * hang * Math.abs(hang));
+            setScale(scale);
+            setX(xPercent);
         }
     };
 };
