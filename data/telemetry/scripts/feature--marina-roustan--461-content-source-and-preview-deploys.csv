@@ -11,3 +11,4 @@ at,script,command,target,flags,area,caller,exit,outcome,error,ms
 2026-12-03,tasks,check,,,marina-roustan,claude-code,1,finding,,19624
 2026-12-03,map,,,,marina-roustan,claude-code,0,ok,,260
 2026-12-03,workflow,sync,marina-roustan,close,marina-roustan,claude-code,0,ok,,2623
+2026-12-03,ci-failures,,,,marina-roustan,claude-code,1,refused,,520

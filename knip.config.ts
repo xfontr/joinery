@@ -19,6 +19,11 @@ export default {
             // second is handed to @nuxt/image by path from nuxt.config.ts. Neither is imported
             entry: ["mocks/server.ts", "layers/genres/app/providers/photo.ts"],
         },
+        "apps/marina-roustan": {
+            entry: ["content.config.ts"],
+            // The design labs and their capture scripts are a reference for the build, never imported
+            ignore: ["app/lab*/**", ".*.mjs"],
+        },
         "apps/huella-legal": {
             // Preloaded through NODE_OPTIONS, and handed to Storybook's auto-import by path
             entry: ["mocks/server.ts", ".storybook/appConfig.ts"],
