@@ -102,6 +102,7 @@ GitHub Actions, named as the Actions tab shows them rather than by filename.
 | `Deploy / Alba Tomico` | [`.github/workflows/deploy-alba-tomico.yml`](../.github/workflows/deploy-alba-tomico.yml) | [`apps/alba-tomico/README.md`](../apps/alba-tomico/README.md) |
 | `Deploy / Developer portal` | [`.github/workflows/deploy-developer-portal.yml`](../.github/workflows/deploy-developer-portal.yml) | [`README.md`](../README.md) |
 | `Deploy / Huella Legal` | [`.github/workflows/deploy-huella-legal.yml`](../.github/workflows/deploy-huella-legal.yml) | [`README.md`](../README.md) |
+| `Deploy / Marina Roustan` | [`.github/workflows/deploy-marina-roustan.yml`](../.github/workflows/deploy-marina-roustan.yml) | [`apps/marina-roustan/README.md`](../apps/marina-roustan/README.md) |
 | `Deploy / Portfolio` | [`.github/workflows/deploy-portfolio.yml`](../.github/workflows/deploy-portfolio.yml) | [`apps/portfolio/README.md`](../apps/portfolio/README.md) |
 | `PR / Cache cleanup` | [`.github/workflows/pr-cache-cleanup.yml`](../.github/workflows/pr-cache-cleanup.yml) | [`README.md`](../README.md) |
 | `PR / Docs review` | [`.github/workflows/pr-docs-review.yml`](../.github/workflows/pr-docs-review.yml) | [`README.md`](../README.md) |

@@ -9,6 +9,16 @@ test("serves the home page with its heading and no WCAG 2.1 AA violation", async
     expect(await axeViolations(page)).toEqual([]);
 });
 
+for (const path of ["/metodo-gafa/", "/aviso-legal/"]) {
+    test(`serves the migrated ${path} from content/ at its WordPress path`, async ({ page }) => {
+        const response = await page.goto(path);
+
+        expect(response?.status()).toBe(200);
+        await expect(page.getByRole("heading", { level: 1 })).not.toBeEmpty();
+        await expect(page.locator("main p").first()).not.toBeEmpty();
+    });
+}
+
 test.describe("an unknown path", () => {
     test.use({ allowedConsole: [NOT_FOUND_DOCUMENT] });
 

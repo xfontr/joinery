@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-12-02T17:09:59.826Z",
+    "syncedAt": "2026-12-03T14:44:52.377Z",
     "milestone": "Marina Roustan",
     "issues": [
         {
@@ -136,14 +136,14 @@
             "number": 461,
             "title": "Content source, CI build and preview deploys",
             "url": "https://github.com/xfontr/joinery/issues/461",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "ci-deploy",
                 "content-source"
             ],
             "createdAt": "2026-11-15T15:39:20Z",
-            "closedAt": null,
+            "closedAt": "2026-12-03T14:44:52.377Z",
             "activity": [],
             "blockedBy": [
                 {
@@ -152,7 +152,7 @@
                     "closedAt": "2026-12-02T17:09:59.826Z"
                 }
             ],
-            "branch": false,
+            "branch": true,
             "pr": false,
             "owner": false,
             "complexity": 21
@@ -172,8 +172,8 @@
             "blockedBy": [
                 {
                     "number": 461,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-03T14:44:52.377Z"
                 }
             ],
             "branch": false,
@@ -197,8 +197,8 @@
             "blockedBy": [
                 {
                     "number": 461,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-03T14:44:52.377Z"
                 }
             ],
             "branch": false,
@@ -221,8 +221,8 @@
             "blockedBy": [
                 {
                     "number": 461,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-03T14:44:52.377Z"
                 }
             ],
             "branch": false,
@@ -289,8 +289,8 @@
             "blockedBy": [
                 {
                     "number": 461,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-03T14:44:52.377Z"
                 },
                 {
                     "number": 580,
@@ -318,8 +318,8 @@
             "blockedBy": [
                 {
                     "number": 461,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-03T14:44:52.377Z"
                 },
                 {
                     "number": 580,
@@ -347,8 +347,8 @@
             "blockedBy": [
                 {
                     "number": 461,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-03T14:44:52.377Z"
                 },
                 {
                     "number": 580,
@@ -379,8 +379,8 @@
             "blockedBy": [
                 {
                     "number": 461,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-03T14:44:52.377Z"
                 },
                 {
                     "number": 581,
@@ -490,8 +490,8 @@
             "blockedBy": [
                 {
                     "number": 461,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-03T14:44:52.377Z"
                 },
                 {
                     "number": 581,
@@ -558,8 +558,8 @@
             "blockedBy": [
                 {
                     "number": 461,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-03T14:44:52.377Z"
                 },
                 {
                     "number": 464,
