@@ -1,0 +1,33 @@
+import { mountSuspended } from "@nuxt/test-utils/runtime";
+import { describe, expect, it } from "vitest";
+import Card from "./Card.vue";
+
+// The app's own messages, so a reworded string never fails a spec
+const t = (key: string, params: Record<string, unknown> = {}) => useNuxtApp().$i18n.t(key, params);
+
+const post = {
+    path: "/estetica-corporal/",
+    title: "Estética corporal",
+    date: "2022-03-01T10:00:00",
+};
+
+describe("post card", () => {
+    it("flags a post in English and marks its language for screen readers", async () => {
+        const wrapper = await mountSuspended(Card, { props: { post: { ...post, lang: "en" } } });
+
+        expect(wrapper.text()).toContain(t("posts.english"));
+        expect(wrapper.find("[lang='en']").exists()).toBe(true);
+    });
+
+    it("flags nothing on a post in the site's Spanish", async () => {
+        const wrapper = await mountSuspended(Card, { props: { post } });
+
+        expect(wrapper.text()).not.toContain(t("posts.english"));
+    });
+
+    it("dates the post as Spanish readers write it", async () => {
+        const wrapper = await mountSuspended(Card, { props: { post } });
+
+        expect(wrapper.find("time").text()).toBe("1 de marzo de 2022");
+    });
+});

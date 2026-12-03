@@ -3,6 +3,10 @@ import { eslint } from "@joinery/configs";
 export default [
     ...eslint.createNuxtConfig(),
     eslint.tailwind("layers/design/app/assets/main.css"),
+    {
+        ...eslint.i18nKeys("i18n/locales/*.json"),
+        ignores: ["**/*.spec.ts", "**/e2e/**", "app/lab*/**", "app/pages/lab*/**"],
+    },
     { ignores: [".bench-shots.mjs", ".lab-*.mjs"] },
     {
         files: ["**/*.vue", "**/*.ts"],

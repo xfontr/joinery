@@ -3,6 +3,8 @@
 
 /* Ramps from `pnpm brand:extract`, except danger, generated from #B84D43; see DESIGN.md */
 @theme static {
+    --color-white: #ffffff;
+
     --color-paper-50: #f6fbfe;
     --color-paper-100: #def1fc;
     --color-paper-200: #d7e8f2;
@@ -63,7 +65,7 @@
     --color-danger-900: #2c0a08;
     --color-danger-950: #160503;
 
-    --font-sans: Lato, ui-sans-serif, system-ui, sans-serif;
+    --font-sans: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
 
     /* The live site's steps at 1280 px, sizes in rem of 16 px */
     --text-h1: 3.44rem;
@@ -84,23 +86,23 @@
 
 /* Nuxt UI's semantic roles, pointed at the Marina palette. Light only: colour mode is off. */
 :root {
-    --ui-bg: var(--color-paper-100);
-    --ui-bg-muted: var(--color-paper-50);
-    --ui-bg-elevated: var(--color-paper-50);
+    --ui-bg: var(--color-paper-50);
+    --ui-bg-muted: var(--color-paper-100);
+    --ui-bg-elevated: var(--color-white);
     --ui-bg-accented: var(--color-paper-200);
-    --ui-bg-inverted: var(--color-ink-600);
+    --ui-bg-inverted: var(--color-ink-800);
 
     --ui-text-dimmed: var(--color-paper-600);
     --ui-text-muted: var(--color-paper-600);
     --ui-text-toned: var(--color-ink-600);
-    --ui-text: var(--color-ink-600);
-    --ui-text-highlighted: var(--color-ink-700);
+    --ui-text: var(--color-ink-700);
+    --ui-text-highlighted: var(--color-ink-800);
     --ui-text-inverted: var(--color-paper-50);
 
     --ui-border: var(--color-paper-300);
     --ui-border-muted: var(--color-paper-200);
     --ui-border-accented: var(--color-ink-400);
-    --ui-border-inverted: var(--color-ink-600);
+    --ui-border-inverted: var(--color-ink-800);
 
     /* The brand tide (400) and ochre (500) fail contrast as text; the 600 steps are legible */
     --ui-primary: var(--color-tide-600);
@@ -120,6 +122,14 @@ html {
 }
 
 @layer base {
+    h1,
+    h2,
+    h3 {
+        color: var(--ui-text-highlighted);
+        font-weight: 500;
+        letter-spacing: -0.02em;
+    }
+
     /* Any utility outranks this layer, so a component only spells out how its ring differs */
     :focus-visible {
         outline: 2px solid var(--ui-primary);

@@ -1,0 +1,17 @@
+at,script,command,target,flags,area,caller,exit,outcome,error,ms
+2026-12-03,workflow,file,marina-roustan,,marina-roustan,claude-code,0,ok,,3076
+2026-12-03,workflow,next,marina-roustan,,marina-roustan,claude-code,0,ok,,2215
+2026-12-03,issue,pick,,title,marina-roustan,claude-code,0,ok,,14060
+2026-12-03,issue,brief,,,marina-roustan,claude-code,0,ok,,1530
+2026-12-03,issue,brief,,,marina-roustan,claude-code,0,ok,,1504
+2026-12-03,issue,brief,,,marina-roustan,claude-code,0,ok,,1562
+2026-12-03,issue,brief,,,marina-roustan,claude-code,0,ok,,1847
+2026-12-03,issue,brief,,,marina-roustan,claude-code,0,ok,,1533
+2026-12-03,brand,contrast,,,marina-roustan,claude-code,1,refused,,60
+2026-12-03,brand,contrast,,,marina-roustan,claude-code,0,ok,,32
+2026-12-03,brand,contrast,,,marina-roustan,claude-code,0,ok,,39
+2026-12-03,map,,,check,marina-roustan,claude-code,0,ok,,224
+2026-12-03,tasks,check,,,marina-roustan,claude-code,0,ok,,54596
+2026-12-03,map,,,check,marina-roustan,claude-code,0,ok,,193
+2026-12-03,tasks,check,,,marina-roustan,claude-code,0,ok,,13808
+2026-12-03,workflow,sync,marina-roustan,close,marina-roustan,claude-code,0,ok,,2345

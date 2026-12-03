@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-12-03T14:44:52.377Z",
+    "syncedAt": "2026-12-03T15:48:36.777Z",
     "milestone": "Marina Roustan",
     "issues": [
         {
@@ -278,13 +278,13 @@
             "number": 581,
             "title": "Build the content components on Nuxt UI",
             "url": "https://github.com/xfontr/joinery/issues/581",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "component-kit"
             ],
             "createdAt": "2026-12-02T16:40:55Z",
-            "closedAt": null,
+            "closedAt": "2026-12-03T15:48:36.777Z",
             "activity": [],
             "blockedBy": [
                 {
@@ -298,7 +298,7 @@
                     "closedAt": "2026-12-02T17:09:22.790Z"
                 }
             ],
-            "branch": false,
+            "branch": true,
             "pr": false,
             "owner": false,
             "complexity": null
@@ -384,8 +384,8 @@
                 },
                 {
                     "number": 581,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-03T15:48:36.777Z"
                 },
                 {
                     "number": 582,
@@ -421,8 +421,8 @@
             "blockedBy": [
                 {
                     "number": 581,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-03T15:48:36.777Z"
                 },
                 {
                     "number": 582,
@@ -455,8 +455,8 @@
             "blockedBy": [
                 {
                     "number": 581,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-03T15:48:36.777Z"
                 },
                 {
                     "number": 582,
@@ -495,8 +495,8 @@
                 },
                 {
                     "number": 581,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-03T15:48:36.777Z"
                 },
                 {
                     "number": 582,
@@ -568,8 +568,8 @@
                 },
                 {
                     "number": 581,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-03T15:48:36.777Z"
                 },
                 {
                     "number": 582,

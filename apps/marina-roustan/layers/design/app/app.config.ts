@@ -6,5 +6,8 @@ export default defineAppConfig({
             neutral: "ink",
             error: "danger",
         },
+        button: {
+            slots: { base: "rounded-full" },
+        },
     },
 });
