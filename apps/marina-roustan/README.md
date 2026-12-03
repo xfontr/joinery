@@ -21,7 +21,8 @@ lives in [`layers/design`](./layers/design), on Nuxt UI and Tailwind v4.
 ## Content
 
 The live site's 10 posts and its aviso legal, servicios and libro cáncer pages, migrated once
-from WordPress. Nothing reads these files yet; the content source does (#461).
+from WordPress and read through Nuxt Content. [`content.config.ts`](./content.config.ts) holds a
+`posts` and a `pages` collection, and both answer at `/<slug>/`.
 
 | Path | Holds |
 | --- | --- |
@@ -41,6 +42,24 @@ needs goes under `requiredEnv` in [`nuxt.config.ts`](./nuxt.config.ts), checked 
 
 `public.site.url` is a literal in [`nuxt.config.ts`](./nuxt.config.ts). A new variable goes in
 [`.env.example`](./.env.example) and a row here.
+
+## Deployment
+
+GitHub Actions builds and Netlify hosts, as for
+[alba-tomico](../alba-tomico/README.md#deployment)
+([`deploy-marina-roustan.yml`](../../.github/workflows/deploy-marina-roustan.yml)). The
+`marina-roustan` Netlify project holds the build command, the publish directory and `NUXT_SITE_ENV`
+per context.
+
+| Trigger | Deploys |
+| --- | --- |
+| Push to `master` | Production, when [`netlify-ignore.sh`](./netlify-ignore.sh) finds a relevant change, an edit under `content/` included |
+| Pull request | A preview, listed with every other app's in the PR's one previews comment ([`pr-previews.yml`](../../.github/workflows/pr-previews.yml)) |
+| By hand | Production |
+
+- [`netlify.toml`](./netlify.toml) cancels every Git-triggered build, since Actions deploys.
+- `MARINA_ROUSTAN_NETLIFY_SITE_ID` is a repo variable and `NETLIFY_AUTH_TOKEN` is shared with the
+  other apps. Fork and Dependabot PRs get neither and pass without a preview.
 
 ## Testing
 
@@ -63,6 +82,5 @@ axe scan. Conventions are in the [configs README](../../packages/configs/README.
 
 | Need | Plan |
 | --- | --- |
-| Content | Reading `content/` through Nuxt Content (#461). Dev and e2e never read the live site |
 | SEO, robots, sitemap | The `@nuxtjs/*` SEO modules, as huella-legal has them |
 | Coverage thresholds | Once there's code beyond the scaffold |

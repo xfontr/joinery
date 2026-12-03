@@ -1,0 +1,13 @@
+at,script,command,target,flags,area,caller,exit,outcome,error,ms
+2026-11-30,dev,,alba-tomico,,alba-tomico,human,0,ok,,585706
+2026-11-30,workflow,next,alba-tomico,,repo,claude-code,0,ok,,2259
+2026-12-03,workflow,next,marina-roustan,,repo,claude-code,1,crash,gh:exit,1312
+2026-12-03,workflow,next,marina-roustan,,repo,claude-code,0,ok,,2044
+2026-12-03,issue,pick,,title,marina-roustan,claude-code,0,ok,,15259
+2026-12-03,issue,brief,,,marina-roustan,claude-code,0,ok,,1929
+2026-12-03,map,,,check,marina-roustan,claude-code,1,refused,,224
+2026-12-03,tasks,check,,,marina-roustan,claude-code,1,finding,,39171
+2026-12-03,map,,,check,marina-roustan,claude-code,1,refused,,171
+2026-12-03,tasks,check,,,marina-roustan,claude-code,1,finding,,19624
+2026-12-03,map,,,,marina-roustan,claude-code,0,ok,,260
+2026-12-03,workflow,sync,marina-roustan,close,marina-roustan,claude-code,0,ok,,2623

@@ -3,7 +3,12 @@ const SITE_URL = "https://marinaroustan.com";
 export default defineNuxtConfig({
     compatibilityDate: "2025-01-15",
 
-    modules: ["@nuxt/ui", "@nuxt/fonts"],
+    modules: ["@nuxt/ui", "@nuxt/fonts", "@nuxt/content"],
+
+    content: {
+        // `better-sqlite3` needs an install script, and CI installs with scripts off
+        experimental: { sqliteConnector: "native" },
+    },
 
     devtools: false,
 
