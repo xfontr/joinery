@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-12-02T17:09:22.790Z",
+    "syncedAt": "2026-12-02T17:09:59.826Z",
     "milestone": "Marina Roustan",
     "issues": [
         {
@@ -84,14 +84,16 @@
             "number": 459,
             "title": "Content migration",
             "url": "https://github.com/xfontr/joinery/issues/459",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "content-migration"
             ],
             "createdAt": "2026-11-15T15:38:38Z",
-            "closedAt": null,
-            "activity": [],
+            "closedAt": "2026-12-02T17:09:59.826Z",
+            "activity": [
+                "2026-12-02"
+            ],
             "blockedBy": [],
             "branch": true,
             "pr": false,
@@ -146,8 +148,8 @@
             "blockedBy": [
                 {
                     "number": 459,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-02T17:09:59.826Z"
                 }
             ],
             "branch": false,

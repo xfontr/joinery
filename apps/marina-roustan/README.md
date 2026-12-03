@@ -18,6 +18,16 @@ lives in [`layers/design`](./layers/design), on Nuxt UI and Tailwind v4.
 | `pnpm test:e2e` | Playwright against `.output/`. Build first, or run `nx test:e2e` |
 | `pnpm exec nx nuxt-prepare @joinery/marina-roustan` | Regenerate `.nuxt` by hand; Nx already runs it before lint, typecheck, test and build |
 
+## Content
+
+The live site's 10 posts and its aviso legal, servicios and libro cáncer pages, migrated once
+from WordPress. Nothing reads these files yet; the content source does (#461).
+
+| Path | Holds |
+| --- | --- |
+| [`content/posts/`](./content/posts), [`content/pages/`](./content/pages) | One file per post or page: `title`, `seoTitle`, `slug`, `date`, `updated`, `description`, `image`, then the body |
+| `public/media/` | The images they use, at WordPress's upload path |
+
 ## Environment
 
 Same mechanism as [huella-legal](../huella-legal/README.md#environment): a variable a feature
@@ -53,6 +63,6 @@ axe scan. Conventions are in the [configs README](../../packages/configs/README.
 
 | Need | Plan |
 | --- | --- |
-| Content | Local Markdown (#448). Dev and e2e never read the live site |
+| Content | Reading `content/` through Nuxt Content (#461). Dev and e2e never read the live site |
 | SEO, robots, sitemap | The `@nuxtjs/*` SEO modules, as huella-legal has them |
 | Coverage thresholds | Once there's code beyond the scaffold |

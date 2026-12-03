@@ -46,7 +46,7 @@ description; no body holds an image, table, embed or shortcode.
 | Change | Where | What |
 | --- | --- | --- |
 | 1 | `apps/marina-roustan/content/` | One Markdown file per post and Standard page, with `title`, `slug`, `date`, `description`, `image` |
-| 2 | An export script under `infrastructure/scripts`, per the `scripts-new-script` skill | Writes change 1 and copies the media; re-runs in one command |
+| 2 | A one-off export from a throwaway script, kept out of the repo | Writes change 1 and copies the media into `public/media/`, at WordPress's upload path |
 | 3 | `apps/marina-roustan/layers/legacy/`, copying Huella's | The redirects above, in Netlify's `_redirects` |
 | 4 | `apps/marina-roustan/nuxt.config.ts`, `nitro.prerender` | Every route prerendered |
 
