@@ -426,7 +426,7 @@ capabilities:
     title: Component kit
     complexity: 21
     dependsOn: [component-inventory, test-harness, content-source]
-    summary: The approved components built on Nuxt UI, with specs and stories.
+    summary: The approved components built on Nuxt UI, with specs, and stories when `storybook` is on.
     reuse: { plan: new }
     doneWhen:
       - Every component on the inventory exists and has been reviewed once.
