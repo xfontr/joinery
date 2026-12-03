@@ -29,6 +29,11 @@ from WordPress and read through Nuxt Content. [`content.config.ts`](./content.co
 | [`content/posts/`](./content/posts), [`content/pages/`](./content/pages) | One file per post or page: `title`, `seoTitle`, `slug`, `date`, `updated`, `description`, `image`, then the body |
 | `public/media/` | The images they use, at WordPress's upload path |
 
+## Copy
+
+Every string a component shows is in [`i18n/locales/es.json`](./i18n/locales/es.json), read through
+`@nuxtjs/i18n` with Spanish as the only locale. `eslint.i18nKeys` rejects raw text and a missing key.
+
 ## Environment
 
 Same mechanism as [huella-legal](../huella-legal/README.md#environment): a variable a feature

@@ -25,8 +25,8 @@ It keeps the palette above and changes how it is used.
 | Paper | `paper-50` as the page, `paper-100` bands behind the hero, Hola and page intros, white behind the contact section |
 | Ink | `ink-700` for body text, `ink-800` for headings, the cancer band and the footer |
 | Accent | `ochre-600` on every primary button and on the sun in the hero arch, so white text on it passes AA |
-| Type | Inter Tight throughout, headings at 500 with tight tracking; `layers/design` still serves Lato |
-| Buttons | Fully rounded; outline buttons ring in ink |
+| Type | Inter Tight throughout, headings at 500 with tight tracking |
+| Buttons | Fully rounded, set once on `ui.button` in `app.config.ts`; outline buttons ring in ink |
 
 ## Structure
 
@@ -34,7 +34,7 @@ It keeps the palette above and changes how it is used.
 | --- | --- |
 | [`layers/design/app/assets/main.css`](./layers/design/app/assets/main.css) | Every token: palettes, type scale, Nuxt UI's semantic roles pointed at them, and the base focus ring |
 | [`layers/design/app/app.config.ts`](./layers/design/app/app.config.ts) | Nuxt UI's colour aliases: primary tide, secondary ochre, neutral ink, error danger |
-| [`layers/design/nuxt.config.ts`](./layers/design/nuxt.config.ts) | Loads `main.css`, turns colour mode off and has `@nuxt/fonts` serve Lato at the four weights the site uses |
+| [`layers/design/nuxt.config.ts`](./layers/design/nuxt.config.ts) | Loads `main.css`, turns colour mode off and has `@nuxt/fonts` serve Inter Tight at 400, 500 and 600 |
 
 ## Tokens
 
@@ -47,39 +47,39 @@ token change.
 
 | Role | Token | Surface | Ratio |
 | --- | --- | --- | --- |
-| `--ui-text-dimmed` | `paper-600` | `--ui-bg` → `paper-100` | 6.67:1 |
-| `--ui-text-dimmed` | `paper-600` | `--ui-bg-muted` → `paper-50` | 7.43:1 |
-| `--ui-text-dimmed` | `paper-600` | `--ui-bg-elevated` → `paper-50` | 7.43:1 |
+| `--ui-text-dimmed` | `paper-600` | `--ui-bg` → `paper-50` | 7.43:1 |
+| `--ui-text-dimmed` | `paper-600` | `--ui-bg-muted` → `paper-100` | 6.67:1 |
+| `--ui-text-dimmed` | `paper-600` | `--ui-bg-elevated` → `white` | 7.74:1 |
 | `--ui-text-dimmed` | `paper-600` | `--ui-bg-accented` → `paper-200` | 6.16:1 |
-| `--ui-text-muted` | `paper-600` | `--ui-bg` → `paper-100` | 6.67:1 |
-| `--ui-text-muted` | `paper-600` | `--ui-bg-muted` → `paper-50` | 7.43:1 |
-| `--ui-text-muted` | `paper-600` | `--ui-bg-elevated` → `paper-50` | 7.43:1 |
+| `--ui-text-muted` | `paper-600` | `--ui-bg` → `paper-50` | 7.43:1 |
+| `--ui-text-muted` | `paper-600` | `--ui-bg-muted` → `paper-100` | 6.67:1 |
+| `--ui-text-muted` | `paper-600` | `--ui-bg-elevated` → `white` | 7.74:1 |
 | `--ui-text-muted` | `paper-600` | `--ui-bg-accented` → `paper-200` | 6.16:1 |
-| `--ui-text-toned` | `ink-600` | `--ui-bg` → `paper-100` | 6.26:1 |
-| `--ui-text-toned` | `ink-600` | `--ui-bg-muted` → `paper-50` | 6.98:1 |
-| `--ui-text-toned` | `ink-600` | `--ui-bg-elevated` → `paper-50` | 6.98:1 |
+| `--ui-text-toned` | `ink-600` | `--ui-bg` → `paper-50` | 6.98:1 |
+| `--ui-text-toned` | `ink-600` | `--ui-bg-muted` → `paper-100` | 6.26:1 |
+| `--ui-text-toned` | `ink-600` | `--ui-bg-elevated` → `white` | 7.27:1 |
 | `--ui-text-toned` | `ink-600` | `--ui-bg-accented` → `paper-200` | 5.79:1 |
-| `--ui-text` | `ink-600` | `--ui-bg` → `paper-100` | 6.26:1 |
-| `--ui-text` | `ink-600` | `--ui-bg-muted` → `paper-50` | 6.98:1 |
-| `--ui-text` | `ink-600` | `--ui-bg-elevated` → `paper-50` | 6.98:1 |
-| `--ui-text` | `ink-600` | `--ui-bg-accented` → `paper-200` | 5.79:1 |
-| `--ui-text-highlighted` | `ink-700` | `--ui-bg` → `paper-100` | 8.86:1 |
-| `--ui-text-highlighted` | `ink-700` | `--ui-bg-muted` → `paper-50` | 9.87:1 |
-| `--ui-text-highlighted` | `ink-700` | `--ui-bg-elevated` → `paper-50` | 9.87:1 |
-| `--ui-text-highlighted` | `ink-700` | `--ui-bg-accented` → `paper-200` | 8.19:1 |
-| `--ui-primary` | `tide-600` | `--ui-bg` → `paper-100` | 6.61:1 |
-| `--ui-primary` | `tide-600` | `--ui-bg-muted` → `paper-50` | 7.36:1 |
-| `--ui-primary` | `tide-600` | `--ui-bg-elevated` → `paper-50` | 7.36:1 |
+| `--ui-text` | `ink-700` | `--ui-bg` → `paper-50` | 9.87:1 |
+| `--ui-text` | `ink-700` | `--ui-bg-muted` → `paper-100` | 8.86:1 |
+| `--ui-text` | `ink-700` | `--ui-bg-elevated` → `white` | 10.28:1 |
+| `--ui-text` | `ink-700` | `--ui-bg-accented` → `paper-200` | 8.19:1 |
+| `--ui-text-highlighted` | `ink-800` | `--ui-bg` → `paper-50` | 14.41:1 |
+| `--ui-text-highlighted` | `ink-800` | `--ui-bg-muted` → `paper-100` | 12.94:1 |
+| `--ui-text-highlighted` | `ink-800` | `--ui-bg-elevated` → `white` | 15.01:1 |
+| `--ui-text-highlighted` | `ink-800` | `--ui-bg-accented` → `paper-200` | 11.95:1 |
+| `--ui-primary` | `tide-600` | `--ui-bg` → `paper-50` | 7.36:1 |
+| `--ui-primary` | `tide-600` | `--ui-bg-muted` → `paper-100` | 6.61:1 |
+| `--ui-primary` | `tide-600` | `--ui-bg-elevated` → `white` | 7.67:1 |
 | `--ui-primary` | `tide-600` | `--ui-bg-accented` → `paper-200` | 6.11:1 |
-| `--ui-secondary` | `ochre-600` | `--ui-bg` → `paper-100` | 6.96:1 |
-| `--ui-secondary` | `ochre-600` | `--ui-bg-muted` → `paper-50` | 7.76:1 |
-| `--ui-secondary` | `ochre-600` | `--ui-bg-elevated` → `paper-50` | 7.76:1 |
+| `--ui-secondary` | `ochre-600` | `--ui-bg` → `paper-50` | 7.76:1 |
+| `--ui-secondary` | `ochre-600` | `--ui-bg-muted` → `paper-100` | 6.96:1 |
+| `--ui-secondary` | `ochre-600` | `--ui-bg-elevated` → `white` | 8.08:1 |
 | `--ui-secondary` | `ochre-600` | `--ui-bg-accented` → `paper-200` | 6.43:1 |
-| `--ui-error` | `danger-600` | `--ui-bg` → `paper-100` | 7.13:1 |
-| `--ui-error` | `danger-600` | `--ui-bg-muted` → `paper-50` | 7.94:1 |
-| `--ui-error` | `danger-600` | `--ui-bg-elevated` → `paper-50` | 7.94:1 |
+| `--ui-error` | `danger-600` | `--ui-bg` → `paper-50` | 7.94:1 |
+| `--ui-error` | `danger-600` | `--ui-bg-muted` → `paper-100` | 7.13:1 |
+| `--ui-error` | `danger-600` | `--ui-bg-elevated` → `white` | 8.27:1 |
 | `--ui-error` | `danger-600` | `--ui-bg-accented` → `paper-200` | 6.59:1 |
-| `--ui-text-inverted` | `paper-50` | `--ui-bg-inverted` → `ink-600` | 6.98:1 |
+| `--ui-text-inverted` | `paper-50` | `--ui-bg-inverted` → `ink-800` | 14.41:1 |
 
 The brand tide (`tide-400`, 2.72:1 on paper) and ochre (`ochre-500`, 3.66:1) fail as
 text, so the roles take their 600 steps; the brand steps stay for fills and decoration.
