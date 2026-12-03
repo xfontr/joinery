@@ -1,3 +1,0 @@
-[build]
-# Cancels every Git-triggered build, since CI deploys them.
-ignore = "exit 0"

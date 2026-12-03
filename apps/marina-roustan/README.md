@@ -45,21 +45,21 @@ needs goes under `requiredEnv` in [`nuxt.config.ts`](./nuxt.config.ts), checked 
 
 ## Deployment
 
-GitHub Actions builds and Netlify hosts, as for
-[alba-tomico](../alba-tomico/README.md#deployment)
-([`deploy-marina-roustan.yml`](../../.github/workflows/deploy-marina-roustan.yml)). The
-`marina-roustan` Netlify project holds the build command, the publish directory and `NUXT_SITE_ENV`
-per context.
+GitHub Actions prerenders every route (`nx build-static`) and publishes `.output/public` to the
+`marina-roustan` Cloudflare Pages project with `wrangler pages deploy`, as
+[portfolio](../portfolio/README.md#deploy) does
+([`deploy-marina-roustan.yml`](../../.github/workflows/deploy-marina-roustan.yml)). Cloudflare
+only hosts.
 
 | Trigger | Deploys |
 | --- | --- |
-| Push to `master` | Production, when [`netlify-ignore.sh`](./netlify-ignore.sh) finds a relevant change, an edit under `content/` included |
-| Pull request | A preview, listed with every other app's in the PR's one previews comment ([`pr-previews.yml`](../../.github/workflows/pr-previews.yml)) |
+| Push to `master` | Production, when [`deploy-ignore.sh`](./deploy-ignore.sh) finds a relevant change, an edit under `content/` included |
+| Pull request | A preview on the `pr-<number>` branch, listed with every other app's in the PR's one previews comment ([`pr-previews.yml`](../../.github/workflows/pr-previews.yml)) |
 | By hand | Production |
 
-- [`netlify.toml`](./netlify.toml) cancels every Git-triggered build, since Actions deploys.
-- `MARINA_ROUSTAN_NETLIFY_SITE_ID` is a repo variable and `NETLIFY_AUTH_TOKEN` is shared with the
-  other apps. Fork and Dependabot PRs get neither and pass without a preview.
+- `NUXT_SITE_ENV` is set by the workflow at build time, since a prerendered page bakes it in.
+- `CLOUDFLARE_API_TOKEN` is shared with the portal and the portfolio. Fork and Dependabot PRs get
+  none and pass without a preview.
 
 ## Testing
 

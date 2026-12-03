@@ -48,8 +48,8 @@ jobs:
                       dir=$(mktemp -d)
                       gh run download "$run" --name preview --dir "$dir"
                       url=$(head -n 1 "$dir/preview-url.txt")
-                      # The URL lands in a comment, so only this PR's Netlify alias gets through
-                      [[ "$url" =~ ^https://pr-${PR}--[a-z0-9-]+\.netlify\.app$ ]] || continue
+                      # The URL lands in a comment, so only this PR's own preview alias gets through
+                      [[ "$url" =~ ^https://pr-${PR}(--[a-z0-9-]+\.netlify\.app|\.[a-z0-9-]+\.pages\.dev)$ ]] || continue
 
                       rows+="| ${name#Deploy / } | $url | ${sha::7} |"$'\n'
                   done <<< "$runs"

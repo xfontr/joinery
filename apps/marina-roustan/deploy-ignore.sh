@@ -10,8 +10,8 @@ to="${2:-}"
 cd "$(git rev-parse --show-toplevel)" || exit 1
 
 # A push's own range says nothing about what the PR changes as a whole.
-if [[ "${CONTEXT:-}" == "deploy-preview" ]]; then
-    base="${NETLIFY_IGNORE_BASE:-}"
+if [[ "${CONTEXT:-}" == "preview" ]]; then
+    base="${DEPLOY_IGNORE_BASE:-}"
     if [[ -z "$base" ]]; then
         git fetch --quiet --no-tags origin master || exit 1
         base=FETCH_HEAD
