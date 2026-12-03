@@ -67,7 +67,10 @@ jobs:
               uses: ./.github/actions/install
 
             - if: steps.changes.outputs.build == 'true'
-              run: pnpm exec nx build-static @joinery/marina-roustan
+              # Without `.nuxt`, Nx's graph step prepares it for Vitest, whose tsconfig fails the typecheck.
+              run: |
+                  pnpm exec nx nuxt-prepare @joinery/marina-roustan
+                  pnpm exec nx build-static @joinery/marina-roustan
               env:
                   NUXT_SITE_ENV: ${{ steps.changes.outputs.site-env }}
 
