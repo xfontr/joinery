@@ -62,7 +62,7 @@ describe("appFiles", () => {
         const files = appFiles(SPECS.tool);
 
         expect(files["nuxt.config.ts"]).not.toContain("joinery");
-        expect(manifestOf(SPECS.tool).dependencies).not.toHaveProperty("@joinery/nuxt-baseline");
+        expect(manifestOf(SPECS.tool).dependencies).not.toHaveProperty("@joinery/nuxt");
     });
 
     it.each(["site", "static"] as const)(
@@ -70,9 +70,9 @@ describe("appFiles", () => {
         (kind) => {
             const config = appFiles(SPECS[kind])["nuxt.config.ts"];
 
-            expect(config).toContain('modules: ["@nuxtjs/i18n", "@joinery/nuxt-baseline"]');
+            expect(config).toContain('modules: ["@nuxtjs/i18n", "@joinery/nuxt"]');
             expect(Object.keys(manifestOf(SPECS[kind]).dependencies)).toEqual(
-                expect.arrayContaining(["@joinery/nuxt-baseline", "@nuxtjs/i18n"]),
+                expect.arrayContaining(["@joinery/nuxt", "@nuxtjs/i18n"]),
             );
         },
     );
@@ -84,6 +84,10 @@ describe("appFiles", () => {
         ["static", ["seo", "head", "errorHead", "performance"]],
     ] as const)("turns on the %s kind's features and no others", (kind, keys) => {
         expect(joineryKeysOf(SPECS[kind])).toEqual(keys);
+    });
+
+    it("writes a site's env list as the array the env feature reads", () => {
+        expect(appFiles(SPECS.site)["nuxt.config.ts"]).toContain("env: [],");
     });
 
     it("titles the error page through the locale file, since errorHead reads error.head", () => {

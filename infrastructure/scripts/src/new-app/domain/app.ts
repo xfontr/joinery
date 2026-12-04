@@ -14,12 +14,12 @@ export interface AppSpec {
     url?: string;
 }
 
-type Joinery = Record<string, true | Record<string, unknown>>;
+type Joinery = Record<string, true | readonly string[] | Record<string, unknown>>;
 
 // The intersections of what huella and alba (site) and portfolio and developer-portal (static) turn on
 const JOINERY = {
     site: {
-        env: {},
+        env: [],
         seo: { aiCrawlers: "block", sitemap: true },
         errorHead: true,
         performance: true,
@@ -77,6 +77,7 @@ export const scopeOf = ({ name, kind }: AppSpec): string =>
 const literal = (value: unknown): string => {
     if (typeof value === "string") return JSON.stringify(value);
     if (typeof value !== "object" || value === null) return String(value);
+    if (Array.isArray(value)) return `[${value.map(literal).join(", ")}]`;
 
     const entries = Object.entries(value).map(([key, nested]) => `${key}: ${literal(nested)}`);
     return entries.length === 0 ? "{}" : `{ ${entries.join(", ")} }`;
@@ -122,7 +123,7 @@ const packageJson = (spec: AppSpec): string => {
             },
             dependencies: {
                 ...(usesBaseline(spec)
-                    ? { "@joinery/nuxt-baseline": "workspace:*", "@nuxtjs/i18n": "catalog:" }
+                    ? { "@joinery/nuxt": "workspace:*", "@nuxtjs/i18n": "catalog:" }
                     : {}),
                 nuxt: "catalog:",
             },
@@ -181,7 +182,7 @@ await import("vue-router/unplugin");
 export default defineNuxtConfig({
     compatibilityDate: "2025-01-15",
 
-    modules: ["@nuxtjs/i18n", "@joinery/nuxt-baseline"],
+    modules: ["@nuxtjs/i18n", "@joinery/nuxt"],
 
     joinery: {
 ${keys}
@@ -297,7 +298,7 @@ const readme = (spec: AppSpec, joinery: Joinery | undefined): string => {
 ## Baseline
 
 [\`nuxt.config.ts\`](./nuxt.config.ts) turns on the
-[\`@joinery/nuxt-baseline\`](../../packages/nuxt-baseline/README.md) features every ${spec.kind} app
+[\`@joinery/nuxt\`](../../packages/nuxt/README.md) features every ${spec.kind} app
 starts with: ${Object.keys(joinery)
                   .map((key) => `\`${key}\``)
                   .join(", ")}. A variable a feature can't work without goes under

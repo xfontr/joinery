@@ -10,7 +10,7 @@ export default defineNuxtConfig({
         "@nuxt/fonts",
         "@nuxt/image",
         "@joinery/content/nuxt",
-        "@joinery/nuxt-baseline",
+        "@joinery/nuxt",
     ],
 
     joinery: {

@@ -36,7 +36,7 @@ The tokens and their contrast table are in [`DESIGN.md`](./DESIGN.md); every tok
 
 Same mechanism as [huella-legal](../huella-legal/README.md#environment): a variable a feature
 needs goes under `joinery.env` in its layer's `nuxt.config.ts`, checked by
-[`@joinery/nuxt-baseline`](../../packages/nuxt-baseline/README.md). ImageKit's key is listed in
+[`@joinery/nuxt`](../../packages/nuxt/README.md). ImageKit's key is listed in
 [`layers/genres`](./layers/genres/nuxt.config.ts).
 
 | Variable | What it is |

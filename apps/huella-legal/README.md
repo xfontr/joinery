@@ -73,7 +73,7 @@ route rules. [0033](../../docs/decisions/0033-huella-legal-hybrid-prerender.md) 
   [`modules/rendering.ts`](./modules/rendering.ts) turns them into route rules. Prerendering only
   happens when `NUXT_SITE_ENV` is set, so CI and e2e builds don't shadow the fakes.
 - A WordPress outage fails the build and the previous deploy stays live. A runtime `5xx` is never
-  cached (`joinery.serverErrors`, from [`@joinery/nuxt-baseline`](../../packages/nuxt-baseline/README.md)).
+  cached (`joinery.serverErrors`, from [`@joinery/nuxt`](../../packages/nuxt/README.md)).
 - Hydration is deferred to `load` or the first interaction (`joinery.hydration`), and a click
   made before then is replayed. [0034](../../docs/decisions/0034-huella-legal-header-navigation.md) has the numbers.
 - An icon rendered client-side first (inside `ClientOnly`, a lazy component, a client navigation)

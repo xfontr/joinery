@@ -272,7 +272,7 @@ capabilities:
     complexity: 8
     dependsOn: [app-scaffold]
     summary: Every host and key from env vars, checked at startup.
-    reuse: { plan: package, from: packages/nuxt-baseline }
+    reuse: { plan: package, from: packages/nuxt }
     doneWhen:
       - The app refuses to start with a required variable missing, and no host is a literal.
     lessons:
@@ -621,7 +621,7 @@ capabilities:
     complexity: 5
     dependsOn: [home-page]
     summary: Canonicals, sitemap, robots, structured data, RSS and llms.txt.
-    reuse: { plan: package, from: packages/nuxt-baseline }
+    reuse: { plan: package, from: packages/nuxt }
     doneWhen:
       - Every page has a canonical URL and structured data that validates.
       - The sitemap, robots.txt, RSS feed and llms.txt answer on a preview deploy.

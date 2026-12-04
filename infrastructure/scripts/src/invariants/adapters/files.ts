@@ -74,7 +74,7 @@ export const readManifests = (): { path: string; manifest: unknown }[] =>
 
 /** The baseline package's files, package-relative and without generated output. */
 export const readBaselineFiles = (): string[] => {
-    const root = at("packages", "nuxt-baseline");
+    const root = at("packages", "nuxt");
     return existsSync(root) ? filesUnder(root, root, [], GENERATED) : [];
 };
 

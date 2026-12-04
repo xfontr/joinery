@@ -14,14 +14,14 @@ const boundaries: object = {
                     {
                         sourceTag: "type:app",
                         onlyDependOnLibsWithTags: [
-                            "type:nuxt-baseline",
+                            "type:nuxt",
                             "type:integration",
                             "type:observability",
                             "type:config",
                         ],
                     },
                     {
-                        sourceTag: "type:nuxt-baseline",
+                        sourceTag: "type:nuxt",
                         onlyDependOnLibsWithTags: [
                             "type:integration",
                             "type:observability",

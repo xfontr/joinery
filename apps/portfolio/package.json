@@ -22,7 +22,7 @@
   },
   "dependencies": {
     "@iconify-json/lucide": "^1.2.128",
-    "@joinery/nuxt-baseline": "workspace:*",
+    "@joinery/nuxt": "workspace:*",
     "@nuxt/content": "^3.16.0",
     "@nuxt/ui": "^4.11.0",
     "@nuxtjs/i18n": "catalog:",

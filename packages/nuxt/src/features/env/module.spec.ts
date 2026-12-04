@@ -8,10 +8,11 @@ vi.mock("@nuxt/kit", () => ({
     useLogger: () => ({ warn: kit.warn }),
 }));
 
-const required: EnvOptions = {
-    newsletter: ["NUXT_NEWSLETTER_API_KEY", "NUXT_NEWSLETTER_AUDIENCE_ID"],
-    forms: ["NUXT_TURNSTILE_SECRET_KEY"],
-};
+const required: EnvOptions = [
+    "NUXT_NEWSLETTER_API_KEY",
+    "NUXT_NEWSLETTER_AUDIENCE_ID",
+    "NUXT_TURNSTILE_SECRET_KEY",
+];
 
 const install = (options: Partial<Nuxt["options"]> = {}) =>
     env.setup(required, { options: { dev: false, ...options } } as unknown as Nuxt);
@@ -29,7 +30,7 @@ afterEach(() => {
 });
 
 describe("the env feature", () => {
-    it("fails a production build naming every unset var, across groups", () => {
+    it("fails a production build naming every unset var", () => {
         vi.stubEnv("NUXT_SITE_ENV", "production");
 
         expect(() => install()).toThrow(

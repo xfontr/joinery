@@ -6,7 +6,7 @@ const PENDING_CLICK = "__pendingClick";
 interface EventSource {
     addEventListener(
         type: string,
-        listener: (event: { target: unknown }) => void,
+        listener: (event: { target: unknown; preventDefault(): void }) => void,
         options?: object,
     ): void;
 }
@@ -40,12 +40,16 @@ const loadEntryOnLoadOrIntent = (src: string, pendingClick: string): void => {
 
     window.addEventListener(
         "click",
-        ({ target }) => {
-            const control = (target as { closest?(selector: string): unknown })?.closest?.(
+        (event) => {
+            const control = (event.target as { closest?(selector: string): unknown })?.closest?.(
                 "button, [role=button], summary",
             );
 
-            if (control && window[pendingClick] === undefined) window[pendingClick] = control;
+            if (!control || window[pendingClick] !== undefined) return;
+
+            // A `<summary>` would otherwise toggle twice and a submit button submit before the replay
+            event.preventDefault();
+            window[pendingClick] = control;
         },
         { capture: true },
     );

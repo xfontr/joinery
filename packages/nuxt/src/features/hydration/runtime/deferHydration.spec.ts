@@ -26,7 +26,10 @@ const render = (entry = `<script type="module" src="${ENTRY}" crossorigin></scri
 // Node's EventTarget honours `capture`, `once` and `signal` the way the browser does, and keeping
 // the listeners lets a spec hand a click a target, which dispatching can't
 class Target extends EventTarget {
-    readonly listeners = new Map<string, (event: { target: unknown }) => void>();
+    readonly listeners = new Map<
+        string,
+        (event: { target: unknown; preventDefault(): void }) => void
+    >();
 
     override addEventListener(type: string, listener: never, options?: never): void {
         this.listeners.set(type, listener);
@@ -47,7 +50,6 @@ const runInBrowser = (head: string) => {
         createElement: () => ({}),
     };
 
-    // The plugin ships the loader as inline source, so running that source is the only way to test it
     // eslint-disable-next-line @typescript-eslint/no-implied-eval -- the source is the plugin's own output
     const run = new Function("window", "document", source) as (...args: object[]) => void;
 
@@ -107,32 +109,47 @@ describe("the deferred hydration plugin", () => {
         const button = { tag: "button" };
         const inside = (control: object | null) => ({ closest: () => control });
 
+        const clicker = (browser: ReturnType<typeof runInBrowser>) => (target: unknown) => {
+            const event = { target, preventDefault: vi.fn() };
+
+            browser.window.listeners.get("click")!(event);
+
+            return event;
+        };
+
         it("keeps the first control clicked before hydration and ignores the clicks after it", () => {
             const browser = runInBrowser(render());
-            const click = browser.window.listeners.get("click")!;
+            const click = clicker(browser);
 
-            click({ target: inside(button) });
-            click({ target: inside({ tag: "summary" }) });
+            click(inside(button));
+            click(inside({ tag: "summary" }));
 
             expect(browser.window.__pendingClick).toBe(button);
         });
 
+        it("cancels the kept click's own action, so a summary or submit acts once, on replay", () => {
+            const click = clicker(runInBrowser(render()));
+
+            expect(click(inside(button)).preventDefault).toHaveBeenCalledOnce();
+            expect(click(inside(button)).preventDefault).not.toHaveBeenCalled();
+        });
+
         it("ignores a click outside any control and a target with no `closest`, such as text", () => {
             const browser = runInBrowser(render());
-            const click = browser.window.listeners.get("click")!;
+            const click = clicker(browser);
 
-            click({ target: inside(null) });
-            click({ target: {} });
+            click(inside(null));
+            click({});
 
             expect(browser.window.__pendingClick).toBeUndefined();
         });
 
         it("keeps nothing once the app has taken the slot, so a click is never replayed twice", () => {
             const browser = runInBrowser(render());
-            const click = browser.window.listeners.get("click")!;
+            const click = clicker(browser);
 
             browser.window.__pendingClick = null;
-            click({ target: inside(button) });
+            click(inside(button));
 
             expect(browser.window.__pendingClick).toBeNull();
         });

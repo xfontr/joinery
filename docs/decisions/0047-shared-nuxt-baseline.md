@@ -32,13 +32,13 @@ turning into a misc drawer.
 
 ## Result
 
-A new package, **`@joinery/nuxt-baseline`**, is **one Nuxt module** (`configKey: "joinery"`),
+A new package, **`@joinery/nuxt`**, is **one Nuxt module** (`configKey: "joinery"`),
 shaped like [`@joinery/content/nuxt`](../../packages/content/src/nuxt/module.ts). Each feature is
 off until an app turns on its key. The scaffold supplies the defaults, not inheritance:
 
 ```ts
-modules: ["@joinery/nuxt-baseline"],
-joinery: { env: {}, seo: { aiCrawlers: "block", sitemap: true }, performance: true, hydration: true },
+modules: ["@joinery/nuxt"],
+joinery: { env: [], seo: { aiCrawlers: "block", sitemap: true }, performance: true, hydration: true },
 ```
 
 | Feature | Moves from | Day-one consumers |
@@ -69,7 +69,7 @@ Four guards hold the package to what it's for, each in a check that already runs
 | No dead features | A feature needs **≥2 apps** turning on its key. It lands with its second consumer and moves back into the app when it drops to one | `pnpm invariants:check` reads `joinery.<key>` in `apps/*/nuxt.config.ts` and `apps/*/layers/*/nuxt.config.ts` |
 | No silent features | Nothing is on by default. `pnpm new:app --kind=site\|static\|tool` writes the `joinery:` block a kind needs, and CLAUDE.md sends every new Nuxt app through it | The scaffold's spec per kind |
 | No misc drawer | The package changes how an app is **built, served and indexed**, never what it renders. No `.vue` files and no `app/`, `components/`, `composables/` or `utils/` dirs. Each feature is `src/features/<key>/module.ts` + spec, and adds its runtime files explicitly. Shared UI stays under 0036's rule | `invariants:check` package-shape contract |
-| Apps only | New tag `type:nuxt-baseline`. Only `type:app` lists it; it may use `type:integration`, `type:observability` and `type:config` | `boundaries.ts` for imports; `invariants:check` fails a non-`apps/*` manifest that depends on it, because a `modules:` string is not an import |
+| Apps only | New tag `type:nuxt`. Only `type:app` lists it; it may use `type:integration`, `type:observability` and `type:config` | `boundaries.ts` for imports; `invariants:check` fails a non-`apps/*` manifest that depends on it, because a `modules:` string is not an import |
 
 The rest of the duplication goes to homes that already exist:
 
@@ -119,8 +119,8 @@ Tripwires:
   Write `nuxt.options.robots = defu(nuxt.options.robots, ours)`, then install.
 - **Module order.** A feature that configures `@nuxtjs/i18n` or reads `site` has to run after them.
   Confirm it on huella, which also runs `@joinery/content/nuxt`.
-- **Layer configs set `joinery.env`.** huella declares env groups in four layer configs
-  (`articles`, `forms`, `comments`, `newsletter`), and defu merges them under the app's key.
+- **Layer configs set `joinery.env`.** huella lists env vars in four layer configs
+  (`articles`, `forms`, `comments`, `newsletter`), and Nuxt joins the arrays under the app's key.
 - **Migration preserves behaviour.** The two alba gap closures are commits of their own, so a
   before/after diff shows only them.
 - **Docs that move with it:**

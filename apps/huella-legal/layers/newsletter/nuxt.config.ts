@@ -14,6 +14,6 @@ export default defineNuxtConfig({
     },
 
     joinery: {
-        env: { newsletter: ["NUXT_NEWSLETTER_API_KEY", "NUXT_NEWSLETTER_FORM_ID"] },
+        env: ["NUXT_NEWSLETTER_API_KEY", "NUXT_NEWSLETTER_FORM_ID"],
     },
 });

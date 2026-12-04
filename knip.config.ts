@@ -60,7 +60,7 @@ export default {
             // Nuxt's alias, which exists only inside the app the setup file runs in
             ignoreUnresolved: ["#app"],
         },
-        "packages/nuxt-baseline": {
+        "packages/nuxt": {
             // The seo feature installs them by the path `import.meta.resolve` gives, never an import
             ignoreDependencies: [
                 "@nuxtjs/robots",

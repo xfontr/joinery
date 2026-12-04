@@ -23,7 +23,6 @@ const hydrate = () => {
     resolve();
 };
 
-// A control the reader pressed, still on the page until `remove()`
 const pressed = () => {
     const onClick = vi.fn();
     const button = {

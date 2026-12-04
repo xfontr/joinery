@@ -15,12 +15,11 @@ export default defineNuxtConfig({
         "@nuxt/ui",
         "@nuxt/fonts",
         "@nuxt/image",
-        "@joinery/nuxt-baseline",
+        "@joinery/nuxt",
         "nuxt-llms",
     ],
 
     joinery: {
-        env: {},
         seo: { aiCrawlers: "block", sitemap: true, schemaOrg: true },
         errorHead: true,
         performance: true,

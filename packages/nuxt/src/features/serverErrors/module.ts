@@ -5,8 +5,7 @@ const resolver = createResolver(import.meta.url);
 
 const serverErrors = {
     setup: () => {
-        addNitroPlugin(resolver.resolve("./runtime/cdn"));
-        addNitroPlugin(resolver.resolve("./runtime/errorLog"));
+        addNitroPlugin(resolver.resolve("./runtime/serverErrors"));
     },
 } satisfies Feature<object>;
 

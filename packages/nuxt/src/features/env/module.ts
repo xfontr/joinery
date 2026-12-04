@@ -1,15 +1,13 @@
 import { useLogger } from "@nuxt/kit";
 import type { Feature } from "../../feature";
 
-export type EnvOptions = Record<string, string[]>;
+export type EnvOptions = string[];
 
 const env = {
     setup: (required, { options }) => {
         if (options._prepare || options.test) return;
 
-        const unset = Object.values(required)
-            .flat()
-            .filter((name) => !process.env[name]);
+        const unset = required.filter((name) => !process.env[name]);
 
         if (!unset.length) return;
 

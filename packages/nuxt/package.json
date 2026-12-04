@@ -1,5 +1,5 @@
 {
-  "name": "@joinery/nuxt-baseline",
+  "name": "@joinery/nuxt",
   "version": "0.0.1",
   "description": "Opt-in Nuxt features the sites share: env checks, SEO, headers, performance, hydration",
   "private": true,
@@ -25,7 +25,7 @@
   },
   "nx": {
     "tags": [
-      "type:nuxt-baseline",
+      "type:nuxt",
       "scope:shared"
     ]
   },

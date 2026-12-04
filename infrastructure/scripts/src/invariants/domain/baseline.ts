@@ -3,9 +3,9 @@ import ts from "typescript";
 import type { Finding } from "./findings.ts";
 import type { NuxtSources } from "./sides.ts";
 
-export const BASELINE = "@joinery/nuxt-baseline";
+export const BASELINE = "@joinery/nuxt";
 
-const BASELINE_ROOT = "packages/nuxt-baseline";
+const BASELINE_ROOT = "packages/nuxt";
 
 const FEATURES = "src/features/";
 

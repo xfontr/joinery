@@ -1,7 +1,7 @@
 # 🏗️ new-app
 
 Scaffolds a Nuxt app under `apps/` with the
-[`@joinery/nuxt-baseline`](../../../../packages/nuxt-baseline/README.md) block its kind needs, so
+[`@joinery/nuxt`](../../../../packages/nuxt/README.md) block its kind needs, so
 no feature is on without the app's config saying so. Every new Nuxt app starts here
 ([0047](../../../../docs/decisions/0047-shared-nuxt-baseline.md)).
 

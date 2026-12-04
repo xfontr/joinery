@@ -70,7 +70,7 @@
   "dependencies": {
     "@iconify-json/lucide": "^1.2.147",
     "@joinery/content": "workspace:*",
-    "@joinery/nuxt-baseline": "workspace:*",
+    "@joinery/nuxt": "workspace:*",
     "@joinery/observability": "workspace:*",
     "@netlify/blobs": "^11.1.7",
     "@netlify/functions": "^6.1.1",

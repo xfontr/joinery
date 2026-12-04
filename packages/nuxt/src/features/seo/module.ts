@@ -8,7 +8,7 @@ export interface SeoOptions {
     schemaOrg?: boolean;
 }
 
-// Crawlers that train models rather than send visitors; search engines stay open
+// Crawlers that train models rather than send visitors
 const AI_CRAWLERS = [
     "GPTBot",
     "CCBot",

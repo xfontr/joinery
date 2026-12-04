@@ -25,7 +25,7 @@ const PRERENDER_PERSONAL_SITE = {
 export default defineNuxtConfig({
     compatibilityDate: "2025-01-15",
 
-    modules: ["@nuxtjs/i18n", "@nuxt/ui", "@nuxt/content", "@joinery/nuxt-baseline"],
+    modules: ["@nuxtjs/i18n", "@nuxt/ui", "@nuxt/content", "@joinery/nuxt"],
 
     joinery: {
         seo: {},

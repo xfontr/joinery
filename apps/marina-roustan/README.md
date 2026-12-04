@@ -37,7 +37,7 @@ Every string a component shows is in [`i18n/locales/es.json`](./i18n/locales/es.
 ## Environment
 
 None is required yet. The first one a feature needs brings in
-[`@joinery/nuxt-baseline`](../../packages/nuxt-baseline/README.md) and goes under `joinery.env`, the
+[`@joinery/nuxt`](../../packages/nuxt/README.md) and goes under `joinery.env`, the
 way [huella-legal](../huella-legal/README.md#environment) lists its own.
 
 | Variable | What it is |

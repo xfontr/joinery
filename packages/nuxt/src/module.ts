@@ -10,7 +10,7 @@ import security from "#features/security/module";
 import seo, { type SeoOptions } from "#features/seo/module";
 import serverErrors from "#features/serverErrors/module";
 
-export interface BaselineOptions {
+export interface ModuleOptions {
     env?: EnvOptions;
     seo?: SeoOptions;
     head?: HeadOptions | boolean;
@@ -21,9 +21,8 @@ export interface BaselineOptions {
     serverErrors?: boolean;
 }
 
-type FeatureKey = keyof BaselineOptions;
+type FeatureKey = keyof ModuleOptions;
 
-// Set up in this order, whatever order the app writes its keys in
 const FEATURES = {
     env,
     seo,
@@ -35,7 +34,7 @@ const FEATURES = {
     serverErrors,
 } as const satisfies Record<FeatureKey, Feature<never>>;
 
-const enabled = (options: BaselineOptions): [Feature<unknown>, unknown][] =>
+const enabled = (options: ModuleOptions): [Feature<unknown>, unknown][] =>
     (Object.keys(FEATURES) as FeatureKey[]).flatMap((key) => {
         const value: unknown = options[key];
 
@@ -45,13 +44,11 @@ const enabled = (options: BaselineOptions): [Feature<unknown>, unknown][] =>
     });
 
 // `moduleDependencies` runs before Nuxt resolves this module's options, so it reads the raw key
-const configured = (nuxt: Nuxt): BaselineOptions =>
-    (nuxt.options as unknown as { joinery?: BaselineOptions }).joinery ?? {};
+const configured = (nuxt: Nuxt): ModuleOptions =>
+    (nuxt.options as unknown as { joinery?: ModuleOptions }).joinery ?? {};
 
-export default defineNuxtModule<BaselineOptions>({
-    meta: { name: "@joinery/nuxt-baseline", configKey: "joinery" },
-
-    defaults: {},
+export default defineNuxtModule<ModuleOptions>({
+    meta: { name: "@joinery/nuxt", configKey: "joinery" },
 
     moduleDependencies: (nuxt): ModuleDependencies =>
         Object.assign(
@@ -59,10 +56,7 @@ export default defineNuxtModule<BaselineOptions>({
             ...enabled(configured(nuxt)).map(([feature, value]) => feature.dependencies?.(value)),
         ) as ModuleDependencies,
 
-    setup: async (options, nuxt) => {
-        for (const [feature, value] of enabled(options)) {
-            // eslint-disable-next-line no-await-in-loop -- a feature may build on one before it
-            await feature.setup?.(value, nuxt);
-        }
+    setup: (options, nuxt) => {
+        for (const [feature, value] of enabled(options)) feature.setup?.(value, nuxt);
     },
 });

@@ -35,7 +35,7 @@ describe("joineryKeys", () => {
     });
 
     it("ignores a key of the same name nested inside another feature's options", () => {
-        expect(joineryKeys(config(`{ env: { seo: ["NUXT_SEO_KEY"] } }`))).toEqual(["env"]);
+        expect(joineryKeys(config(`{ env: ["NUXT_SEO_KEY"] }`))).toEqual(["env"]);
     });
 });
 
@@ -57,7 +57,7 @@ describe("lonelyFeatures", () => {
             app("alba", { "nuxt.config.ts": config("{ seo: {} }") }),
         ];
 
-        expect(lonely(apps)).toEqual(["packages/nuxt-baseline/src/features/hydration"]);
+        expect(lonely(apps)).toEqual(["packages/nuxt/src/features/hydration"]);
     });
 
     it("counts a layer's config, so an app turning a feature on only there is a consumer", () => {
@@ -79,7 +79,7 @@ describe("lonelyFeatures", () => {
             }),
         );
 
-        expect(lonely(apps)).toEqual(["packages/nuxt-baseline/src/features/hydration"]);
+        expect(lonely(apps)).toEqual(["packages/nuxt/src/features/hydration"]);
     });
 });
 
@@ -94,7 +94,7 @@ describe("baselineShape", () => {
         ["a Nuxt app directory", "src/app/plugins/head.ts"],
     ])("flags %s, since the package never renders", (_, file) => {
         expect(baselineShape([...FEATURE_FILES, file]).map(({ evidence }) => evidence[0])).toEqual([
-            `packages/nuxt-baseline/${file}`,
+            `packages/nuxt/${file}`,
         ]);
     });
 

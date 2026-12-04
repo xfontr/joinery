@@ -38,7 +38,7 @@ const isCaseStudy = (file: string): boolean => {
 export default defineNuxtConfig({
     compatibilityDate: "2025-01-15",
 
-    modules: ["@nuxtjs/i18n", "@nuxt/ui", "@nuxt/content", "@joinery/nuxt-baseline"],
+    modules: ["@nuxtjs/i18n", "@nuxt/ui", "@nuxt/content", "@joinery/nuxt"],
 
     joinery: {
         seo: { sitemap: true, schemaOrg: true },

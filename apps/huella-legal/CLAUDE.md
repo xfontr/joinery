@@ -8,7 +8,7 @@ See [README.md](./README.md) for the env vars, the i18n wiring and the telemetry
   The site's origin is a literal; the WordPress root, tokens, keys and the telemetry URLs are not.
   An unset env var must fail loudly, not fall back to something plausible: list one the feature
   can't work without under `joinery.env` in the `nuxt.config.ts` of the layer that uses it, and
-  [`@joinery/nuxt-baseline`](../../packages/nuxt-baseline/README.md) fails a production deploy
+  [`@joinery/nuxt`](../../packages/nuxt/README.md) fails a production deploy
   naming it. Never re-check it per request. Declare the key empty and let the
   `NUXT_`-prefixed var fill it at startup, so one build runs in every environment. A new env var
   goes in `.env.example` with a row in the README table, and nowhere else.
@@ -18,7 +18,7 @@ See [README.md](./README.md) for the env vars, the i18n wiring and the telemetry
   file; there is no TMS, so never wire `@joinery/i18n` or the translations server back in.
 - **Domain logic lives in a Nuxt layer under `layers/`**, one directory per domain, beside `app/`
   rather than inside it: Nuxt auto-registers only `<rootDir>/layers/*`, so never add an `extends`
-  array. Behaviour every site shares comes from `@joinery/nuxt-baseline`'s `joinery` key instead.
+  array. Behaviour every site shares comes from `@joinery/nuxt`'s `joinery` key instead.
   A concern several domains share, such as `forms` (the honeypot and Turnstile), gets a layer too,
   and other layers reach its server code through Nitro's auto-import, never a relative path.
   `app/` stays thin, with no domain logic of its own. A layer's view-model types go in

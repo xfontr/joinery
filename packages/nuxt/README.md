@@ -1,14 +1,14 @@
-# 📦 @joinery/nuxt-baseline
+# 📦 @joinery/nuxt
 
 One Nuxt module holding what the sites share: env checks, SEO, headers, performance, hydration.
 Every feature is off until an app turns its key on, so an app's config says what it runs.
 [0047](../../docs/decisions/0047-shared-nuxt-baseline.md) has why it is a module, not a layer.
 
 ```ts
-modules: ["@nuxtjs/i18n", "@joinery/nuxt-baseline"],
+modules: ["@nuxtjs/i18n", "@joinery/nuxt"],
 
 joinery: {
-    env: {},
+    env: [],
     seo: { aiCrawlers: "block", sitemap: true },
     performance: true,
 },
@@ -18,9 +18,9 @@ joinery: {
 
 | Key | Options | What it does |
 | --- | --- | --- |
-| `env` | `{ <group>: ["NUXT_…"] }` | Fails a production build (`NUXT_SITE_ENV=production`) naming every unset var; warns `nuxt dev`. A layer sets its own group, and Nuxt merges them |
+| `env` | `["NUXT_…"]` | Fails a production build (`NUXT_SITE_ENV=production`) naming every unset var; warns `nuxt dev`. A layer lists its own, and Nuxt joins the arrays |
 | `seo` | `aiCrawlers: "block"`, `sitemap`, `schemaOrg` | Installs `@nuxtjs/robots` and `nuxt-seo-utils`, plus `@nuxtjs/sitemap` and `nuxt-schema-org` when asked. `robots.header: false` and `site.separator: "-"` sit under the app's own values; `"block"` disallows crawlers that train models |
-| `head` | `ogImage?` | Sets `<html lang>` from the i18n locale, on error pages too, and a 1200×630 default card image |
+| `head` | `ogImage?` | Sets `<html lang>` from the i18n locale, on error pages too, and a 1200×630 default card image, which `seo` makes absolute |
 | `errorHead` | — | Auto-imports `useErrorHead(() => error.status)` for `error.vue`: the `error.head` title and `noindex`, above the layout's head |
 | `performance` | — | Inlines styles, prefetches links on interaction only, and drops prefetch and script preload from production builds |
 | `hydration` | — | Holds the entry script until `load` or the first interaction, and replays a click made before hydration |
