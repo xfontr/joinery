@@ -96,7 +96,7 @@ A mock sits at the edge of what the code owns, never inside it.
 | --- | --- | --- |
 | A Nuxt module | `vi.mock("@nuxt/kit")` | [`module.spec.ts`](../../../packages/content/src/nuxt/module.spec.ts) |
 | A cached server route in a package | `nitropack/runtime` + `ofetch` | [`translations.get.spec.ts`](../../../packages/i18n/src/nuxt/runtime/server/translations.get.spec.ts) |
-| A route, middleware or plugin in an app's `server/` | `stubNitro()` from `@joinery/configs/vitest/utils/nitro`, before the dynamic `import()` | [`contact.post.spec.ts`](../../../apps/huella-legal/layers/contact/server/api/contact.post.spec.ts) |
+| A route, middleware or plugin in an app's `server/` | `stubNitro()` from `@joinery/configs/vitest/utils/nitro`, before the dynamic `import()` | [`newsletter.post.spec.ts`](../../../apps/huella-legal/layers/newsletter/server/api/newsletter.post.spec.ts) |
 | A page or composable reading the app's own API | `serveEndpoint` from `@joinery/configs/vitest/utils/nuxt` answers the route until the test ends; the real `useFetch` runs | [`WorkflowHomePanel.spec.ts`](../../../apps/developer-portal/layers/workflows/app/components/WorkflowHomePanel.spec.ts) |
 | A developer-portal snapshot artifact's data | The pure mapper in the layer's `shared/`, in the node project with no mock; a page spec, if any, `mockNuxtImport("<name>Artifact")` over a `vi.hoisted` state | [`decisionReports.spec.ts`](../../../apps/developer-portal/layers/decisions/shared/decisionReports.spec.ts) |
 | A composable reading a third-party API | `serveEndpoint` on the absolute URL | [`useIssues.spec.ts`](../../../apps/developer-portal/layers/github/app/composables/useIssues.spec.ts) |
