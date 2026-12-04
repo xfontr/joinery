@@ -7,7 +7,10 @@ export default defineAppConfig({
             error: "danger",
         },
         button: {
-            slots: { base: "rounded-full" },
+            slots: { base: "rounded-full min-h-11" },
+        },
+        input: {
+            slots: { base: "min-h-11" },
         },
     },
 });

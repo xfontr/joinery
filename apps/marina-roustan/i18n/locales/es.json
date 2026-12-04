@@ -96,5 +96,22 @@
         "direct": "¿Prefieres hablar directamente?",
         "address": "{address}, {city}",
         "whatsappText": "Hola, me gustaría concertar una cita. Gracias."
+    },
+    "contactForm": {
+        "name": "Tu nombre",
+        "reach": "Teléfono o email",
+        "message": "Si quieres, cuéntame algo más",
+        "optional": "Opcional",
+        "consent": "Acepto que la Dra. Roustan use estos datos solo para responderme.",
+        "submit": "Enviar mensaje",
+        "orCall": "o llama al {phone}",
+        "errors": {
+            "required": "Falta este dato.",
+            "invalid": "Escribe un teléfono o un email válido.",
+            "long": "Es demasiado largo."
+        }
+    },
+    "header": {
+        "menu": "Menú"
     }
 }
