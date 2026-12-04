@@ -20,7 +20,11 @@
             color="neutral"
             :label="$t('actions.whatsapp')"
             block
-        />
+        >
+            <template #trailing>
+                <span class="sr-only">{{ $t("a11y.newTab") }}</span>
+            </template>
+        </UButton>
         <UButton to="#contacto" color="secondary" :label="$t('actions.write')" block />
     </nav>
 </template>

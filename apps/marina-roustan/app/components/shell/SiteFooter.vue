@@ -19,12 +19,16 @@
                     <p>{{ site.contact.city }}</p>
                     <ULink raw :to="site.contact.maps" target="_blank" class="underline">
                         {{ $t("actions.directions") }}
+                        <span class="sr-only">{{ $t("a11y.newTab") }}</span>
                     </ULink>
                 </div>
                 <div class="flex flex-col items-start gap-1">
                     <p class="font-medium">{{ $t("footer.contact") }}</p>
                     <ULink raw :to="site.contact.phoneHref">{{ site.contact.phone }}</ULink>
-                    <ULink raw :to="whatsapp" target="_blank">{{ $t("actions.whatsapp") }}</ULink>
+                    <ULink raw :to="whatsapp" target="_blank">
+                        {{ $t("actions.whatsapp") }}
+                        <span class="sr-only">{{ $t("a11y.newTab") }}</span>
+                    </ULink>
                     <ULink raw :to="`mailto:${site.contact.email}`">
                         {{ site.contact.email }}
                     </ULink>

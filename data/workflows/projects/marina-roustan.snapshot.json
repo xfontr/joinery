@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-12-04T12:06:47.904Z",
+    "syncedAt": "2026-12-04T12:22:25.000Z",
     "milestone": "Marina Roustan",
     "issues": [
         {
@@ -343,7 +343,9 @@
             ],
             "createdAt": "2026-12-02T16:41:09Z",
             "closedAt": null,
-            "activity": [],
+            "activity": [
+                "2026-12-04"
+            ],
             "blockedBy": [
                 {
                     "number": 461,
@@ -357,7 +359,7 @@
                 }
             ],
             "branch": false,
-            "pr": false,
+            "pr": true,
             "owner": false,
             "complexity": null
         },

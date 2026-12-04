@@ -14,4 +14,10 @@ describe("hero", () => {
 
         expect(wrapper.find("a[href^='https://wa.me']").attributes("target")).toBe("_blank");
     });
+
+    it("tells a screen reader the WhatsApp link opens a new tab, as the eye sees nothing", async () => {
+        const wrapper = await mountSuspended(Hero);
+
+        expect(wrapper.find("a[href^='https://wa.me'] .sr-only").exists()).toBe(true);
+    });
 });

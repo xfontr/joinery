@@ -34,7 +34,11 @@
                     variant="outline"
                     size="xl"
                     :label="$t('cv.download')"
-                />
+                >
+                    <template #trailing>
+                        <span class="sr-only">{{ $t("a11y.newTab") }}</span>
+                    </template>
+                </UButton>
             </div>
         </UPageSection>
     </div>

@@ -8,6 +8,8 @@ const schema = z.object({
     image: z.string().optional(),
     imageWidth: z.number().optional(),
     imageHeight: z.number().optional(),
+    /** Set on an entry written in another language than the site's Spanish. */
+    lang: z.string().optional(),
 });
 
 export default defineContentConfig({
