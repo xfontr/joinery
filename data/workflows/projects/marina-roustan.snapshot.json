@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-12-03T15:48:36.777Z",
+    "syncedAt": "2026-12-04T11:45:54.976Z",
     "milestone": "Marina Roustan",
     "issues": [
         {
@@ -161,13 +161,13 @@
             "number": 462,
             "title": "Rendering and caching",
             "url": "https://github.com/xfontr/joinery/issues/462",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "not_planned",
             "caps": [
                 "rendering-strategy"
             ],
             "createdAt": "2026-11-15T15:39:35Z",
-            "closedAt": null,
+            "closedAt": "2026-12-04T11:41:41Z",
             "activity": [],
             "blockedBy": [
                 {
@@ -185,14 +185,14 @@
             "number": 463,
             "title": "Security hardening, Observability",
             "url": "https://github.com/xfontr/joinery/issues/463",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "not_planned",
             "caps": [
                 "observability",
                 "security"
             ],
             "createdAt": "2026-11-15T15:39:51Z",
-            "closedAt": null,
+            "closedAt": "2026-12-04T11:41:44Z",
             "activity": [],
             "blockedBy": [
                 {
@@ -210,13 +210,13 @@
             "number": 464,
             "title": "Images",
             "url": "https://github.com/xfontr/joinery/issues/464",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "not_planned",
             "caps": [
                 "images"
             ],
             "createdAt": "2026-11-15T15:40:08Z",
-            "closedAt": null,
+            "closedAt": "2026-12-04T11:41:47Z",
             "activity": [],
             "blockedBy": [
                 {
@@ -307,13 +307,13 @@
             "number": 582,
             "title": "Build the interactive components on Nuxt UI",
             "url": "https://github.com/xfontr/joinery/issues/582",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "component-kit"
             ],
             "createdAt": "2026-12-02T16:41:01Z",
-            "closedAt": null,
+            "closedAt": "2026-12-04T11:45:54.976Z",
             "activity": [],
             "blockedBy": [
                 {
@@ -327,7 +327,7 @@
                     "closedAt": "2026-12-02T17:09:22.790Z"
                 }
             ],
-            "branch": false,
+            "branch": true,
             "pr": false,
             "owner": false,
             "complexity": null
@@ -389,8 +389,8 @@
                 },
                 {
                     "number": 582,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-04T11:45:54.976Z"
                 },
                 {
                     "number": 583,
@@ -426,8 +426,8 @@
                 },
                 {
                     "number": 582,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-04T11:45:54.976Z"
                 },
                 {
                     "number": 583,
@@ -460,8 +460,8 @@
                 },
                 {
                     "number": 582,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-04T11:45:54.976Z"
                 },
                 {
                     "number": 583,
@@ -500,8 +500,8 @@
                 },
                 {
                     "number": 582,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-04T11:45:54.976Z"
                 },
                 {
                     "number": 583,
@@ -563,8 +563,8 @@
                 },
                 {
                     "number": 464,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-04T11:41:47Z"
                 },
                 {
                     "number": 581,
@@ -573,8 +573,8 @@
                 },
                 {
                     "number": 582,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-04T11:45:54.976Z"
                 },
                 {
                     "number": 583,
@@ -621,12 +621,12 @@
             "activity": [],
             "blockedBy": [
                 {
-                    "number": 462,
+                    "number": 588,
                     "open": true,
                     "closedAt": null
                 },
                 {
-                    "number": 588,
+                    "number": 607,
                     "open": true,
                     "closedAt": null
                 }
@@ -684,6 +684,26 @@
             "pr": false,
             "owner": false,
             "complexity": 3
+        },
+        {
+            "number": 607,
+            "title": "Rendering, security headers and images",
+            "url": "https://github.com/xfontr/joinery/issues/607",
+            "state": "open",
+            "reason": null,
+            "caps": [
+                "images",
+                "rendering-strategy",
+                "security"
+            ],
+            "createdAt": "2026-12-04T11:41:31Z",
+            "closedAt": null,
+            "activity": [],
+            "blockedBy": [],
+            "branch": true,
+            "pr": false,
+            "owner": false,
+            "complexity": 5
         }
     ],
     "noMilestone": []
