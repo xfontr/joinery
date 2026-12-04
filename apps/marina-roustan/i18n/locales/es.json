@@ -30,7 +30,8 @@
         "practice": "Consulta",
         "contact": "Contacto",
         "web": "Web",
-        "copyright": "© {year} Marina Roustan"
+        "copyright": "© {year} Marina Roustan",
+        "cookies": "Esta web no usa cookies."
     },
     "callBar": {
         "label": "Contactar"
@@ -109,6 +110,14 @@
             "required": "Falta este dato.",
             "invalid": "Escribe un teléfono o un email válido.",
             "long": "Es demasiado largo."
+        },
+        "success": {
+            "title": "Mensaje enviado",
+            "description": "Gracias. Te respondo yo misma, por teléfono o por email, normalmente en uno o dos días laborables."
+        },
+        "error": {
+            "title": "No he podido recibir tu mensaje",
+            "description": "El fallo no es tuyo y lo que has escrito sigue aquí. Vuelve a intentarlo en unos minutos o llámame al {phone}."
         }
     },
     "a11y": {
@@ -121,5 +130,26 @@
     "therapies": {
         "title": "Terapias",
         "lead": "Individual, de pareja o de grupo, en la consulta del Eixample. Si no sabes qué necesitas, escríbeme y lo vemos juntos."
+    },
+    "formHoneypot": {
+        "label": "Deja este campo vacío"
+    },
+    "formReplyNotice": {
+        "title": "Estos días respondo más despacio",
+        "description": "Tu mensaje me llega igual, pero tardaré más de lo habitual en contestarte. Si es urgente, llámame."
+    },
+    "error": {
+        "head": "Error {status}",
+        "kicker": "Error {status}",
+        "notFound": {
+            "title": "Esta página no existe o ha cambiado de dirección",
+            "lead": "Puede que el enlace sea antiguo. Desde la portada llegas a todo lo demás.",
+            "home": "Ir a la portada"
+        },
+        "server": {
+            "title": "No se ha podido cargar esta página",
+            "lead": "El fallo es de la web, no tuyo. Vuelve a intentarlo en unos minutos; si sigue igual, llámame.",
+            "retry": "Reintentar"
+        }
     }
 }

@@ -2,7 +2,9 @@
     <section id="contacto" class="bg-elevated">
         <UContainer class="grid gap-16 py-24 md:py-32 lg:grid-cols-[1fr_1.3fr]">
             <div class="flex flex-col gap-8">
-                <h2 class="text-5xl leading-none md:text-7xl">{{ $t("contact.title") }}</h2>
+                <component :is="`h${level}`" class="text-5xl leading-none md:text-7xl">
+                    {{ $t("contact.title") }}
+                </component>
                 <p class="max-w-sm text-xl">
                     {{ $t("contact.lead") }}
                 </p>
@@ -48,6 +50,12 @@
 </template>
 
 <script setup lang="ts">
+interface Props {
+    level?: 1 | 2;
+}
+
+const { level = 2 } = defineProps<Props>();
+
 const { site } = useAppConfig();
 const whatsapp = useWhatsApp();
 </script>

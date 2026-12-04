@@ -1,6 +1,6 @@
 import * as v from "valibot";
 import { describe, expect, it } from "vitest";
-import { contactSchema } from "./contactSchema";
+import { contactSchema } from "./contact";
 
 const schema = contactSchema((issue) => issue);
 

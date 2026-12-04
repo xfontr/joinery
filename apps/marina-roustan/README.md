@@ -45,25 +45,31 @@ Every string a component shows is in [`i18n/locales/es.json`](./i18n/locales/es.
 
 ## Environment
 
-None is required yet. The first one a feature needs goes under `joinery.env` of
-[`@joinery/nuxt`](../../packages/nuxt/README.md), the way
-[huella-legal](../huella-legal/README.md#environment) lists its own.
+The contact form needs three. The Turnstile site key is baked into the pages at build, so the
+deploy workflow passes it from the `MARINA_ROUSTAN_TURNSTILE_SITE_KEY` repository variable and a
+production build fails without it. The two secrets are variables of the `marina-roustan` Cloudflare
+Pages project, which the Function reads per request; the build never sees them.
 
 | Variable | What it is |
 | --- | --- |
 | `NUXT_SITE_ENV` | `production` on the production deploy and `preview` on every other deploy, unset in dev, CI and e2e builds. Only `production` fails on an unset required variable |
+| `NUXT_PUBLIC_TURNSTILE_SITE_KEY` | Turnstile site key, at build time |
+| `NUXT_TURNSTILE_SECRET_KEY` | Turnstile secret, a Cloudflare Pages variable |
+| `NUXT_MAIL_API_KEY` | Resend API key, a Cloudflare Pages variable. Mail goes out from `web@marinaroustan.com`, a domain Resend must have verified |
+| `NUXT_FORMS_SLOW_REPLIES_UNTIL` | Optional, `YYYY-MM-DD`. The contact page says replies are slower through that day |
 | `NUXT_PUBLIC_SITE_URL` | Optional. Overrides the public origin set in `nuxt.config.ts`, with scheme |
+| `NUXT_MAIL_TO` | Optional. Overrides the inbox the contact form writes to |
 
 `public.site.url` is a literal in [`nuxt.config.ts`](./nuxt.config.ts). A new variable goes in
 [`.env.example`](./.env.example) and a row here.
 
 ## Deployment
 
-GitHub Actions prerenders every route (`nx build-static`) and publishes `.output/public` to the
-`marina-roustan` Cloudflare Pages project with `wrangler pages deploy`, as
-[portfolio](../portfolio/README.md#deploy) does
-([`deploy-marina-roustan.yml`](../../.github/workflows/deploy-marina-roustan.yml)). Cloudflare
-only hosts.
+GitHub Actions builds with Nitro's `cloudflare_pages` preset (`NITRO_PRESET=cloudflare_pages nx
+build`), which prerenders every page, and publishes `dist` to the `marina-roustan` Cloudflare Pages
+project with `wrangler pages deploy`
+([`deploy-marina-roustan.yml`](../../.github/workflows/deploy-marina-roustan.yml)). The pages are
+files; `/api/*`, the contact form's endpoints, runs as a Pages Function.
 
 | Trigger | Deploys |
 | --- | --- |
@@ -71,21 +77,29 @@ only hosts.
 | Pull request | A preview on the `pr-<number>` branch, listed with every other app's in the PR's one previews comment ([`pr-previews.yml`](../../.github/workflows/pr-previews.yml)) |
 | By hand | Production |
 
-- `nx build-static` switches Nitro to its `cloudflare_pages_static` preset, which writes the
-  route-rule headers, `@joinery/nuxt`'s `security` set included, to `.output/public/_headers`.
-  `nx build`, which e2e serves, stays a Node server.
+- The preset writes the route-rule headers, `@joinery/nuxt`'s `security` set included, to
+  `dist/_headers`, and a `_routes.json` that sends only `/api/*` to the Function. Every other
+  request is a file, outside the Functions quota of 100,000 requests a day on the free plan.
+  `nx build` without the preset, which e2e serves, stays a Node server.
+- `/api/contact` has no rate limit in code, since a Pages Function can't bind Cloudflare's rate
+  limiter. Every send needs a fresh single-use Turnstile token until go-live, when the free plan's
+  one rate-limiting rule (per IP, 10-second window) goes on `/api/contact` in the dashboard of the
+  marinaroustan.com zone.
+- Cloudflare answers a missing path with `dist/404.html` at status 404. That file is a
+  client-rendered shell, so the not-found page shows once the app has loaded.
 - `NUXT_SITE_ENV` is set by the workflow at build time, since a prerendered page bakes it in.
 - `CLOUDFLARE_API_TOKEN` is shared with the portal and the portfolio. Fork and Dependabot PRs get
   none and pass without a preview.
 
 ## Rendering and caching
 
-Every route is prerendered, and Cloudflare serves files only.
+Every page is prerendered. Only `/api/*` runs code.
 
 | Path | Rendering | Cached |
 | --- | --- | --- |
 | Pages, posts, `/_ipx/*` images | Prerendered at build | Cloudflare's default, `max-age=0, must-revalidate`: a browser asks again on every visit |
 | `/_nuxt/*` | Built once, hashed | `immutable` for a year, from Nuxt's own route rules |
+| `/api/contact`, `/api/replies` | A Pages Function, per request | Never |
 
 An edit reaches readers in one way: a push to `master` that touches the app or `content/`
 rebuilds the whole site and deploys it, and the new deploy replaces every page at once.

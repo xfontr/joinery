@@ -22,4 +22,13 @@ describe("contact section", () => {
 
         expect(wrapper.find("a[href^='tel:']").attributes("href")).toBe("tel:+34696444088");
     });
+
+    it("heads the section with an h2 under a page's own heading, and an h1 when it is the page", async () => {
+        const inside = await mountSuspended(Section);
+        const page = await mountSuspended(Section, { props: { level: 1 } });
+
+        expect(inside.find("h2").exists()).toBe(true);
+        expect(page.find("h1").exists()).toBe(true);
+        expect(page.find("h2").exists()).toBe(false);
+    });
 });

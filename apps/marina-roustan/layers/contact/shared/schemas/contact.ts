@@ -1,13 +1,16 @@
+import type { FormError } from "@nuxt/ui";
 import { isValidPhoneNumber } from "libphonenumber-js/min";
 import * as v from "valibot";
 
 export type ContactIssue = "invalid" | "long" | "required";
 
+export type ContactError = FormError & { message: ContactIssue };
+
 const MAX_NAME_LENGTH = 245;
 const MAX_REACH_LENGTH = 254;
 const MAX_MESSAGE_LENGTH = 5000;
 
-const isEmail = (value: string): boolean => v.is(v.pipe(v.string(), v.email()), value);
+export const isEmail = (value: string): boolean => v.is(v.pipe(v.string(), v.email()), value);
 
 const required = (message: (issue: ContactIssue) => string, maxLength: number) =>
     v.pipe(
