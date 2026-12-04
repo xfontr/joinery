@@ -16,5 +16,13 @@ export default defineContentConfig({
     collections: {
         posts: defineCollection({ type: "page", source: "posts/*.md", schema }),
         pages: defineCollection({ type: "page", source: "pages/*.md", schema }),
+        therapies: defineCollection({
+            type: "data",
+            source: "therapies.yml",
+            schema: z.object({
+                concerns: z.array(z.object({ title: z.string(), detail: z.string() })),
+                book: z.object({ title: z.string(), image: z.string() }),
+            }),
+        }),
     },
 });

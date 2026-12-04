@@ -14,6 +14,7 @@
                 </ULink>
             </li>
         </ul>
+        <slot />
     </UPageSection>
 </template>
 

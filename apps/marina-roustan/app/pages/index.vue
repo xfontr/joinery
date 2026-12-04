@@ -1,5 +1,5 @@
 <template>
-    <main>
+    <div>
         <h1>{{ $t("site.name") }}</h1>
-    </main>
+    </div>
 </template>
