@@ -12,6 +12,8 @@ const schema = z.object({
     lang: z.string().optional(),
 });
 
+const yearRows = z.array(z.object({ year: z.string(), text: z.string() }));
+
 export default defineContentConfig({
     collections: {
         posts: defineCollection({ type: "page", source: "posts/*.md", schema }),
@@ -22,6 +24,20 @@ export default defineContentConfig({
             schema: z.object({
                 concerns: z.array(z.object({ title: z.string(), detail: z.string() })),
                 book: z.object({ title: z.string(), image: z.string() }),
+            }),
+        }),
+        about: defineCollection({
+            type: "data",
+            source: "about.yml",
+            schema: z.object({
+                portrait: z.string(),
+                body: z.array(z.string()),
+                credentials: z.array(z.string()),
+                work: z.array(z.object({ title: z.string(), text: z.string() })),
+                education: yearRows,
+                publications: yearRows,
+                memberships: z.string(),
+                cv: z.string(),
             }),
         }),
     },

@@ -121,5 +121,12 @@
     "therapies": {
         "title": "Terapias",
         "lead": "Individual, de pareja o de grupo, en la consulta del Eixample. Si no sabes qué necesitas, escríbeme y lo vemos juntos."
+    },
+    "publications": {
+        "title": "Publicaciones",
+        "lead": "Artículos sobre terapia, cáncer, familia y ética, algunos publicados en revistas científicas.",
+        "pageTitle": "Publicaciones, página {page}",
+        "more": "Más publicaciones",
+        "pages": "Páginas de publicaciones"
     }
 }

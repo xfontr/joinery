@@ -44,8 +44,8 @@ interface Props {
     portrait: string;
     body: string[];
     credentials: string[];
-    /** How many articles the books-and-articles line counts. */
-    articles: number;
+    /** How many articles the books-and-articles line counts, which only the home page shows. */
+    articles?: number;
     /** Sobre mí's own intro: the page's h1, with no call to write. */
     page?: boolean;
 }
