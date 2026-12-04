@@ -48,6 +48,7 @@ and are documented once in the [root README](../README.md#getting-started).
 | `pnpm release` | [`package.json`](../package.json) | [`README.md`](../README.md) |
 | `pnpm release:dry` | [`package.json`](../package.json) | [`README.md`](../README.md) |
 | `pnpm exec nx test:e2e @joinery/configs` | [`packages/configs/package.json`](../packages/configs/package.json) | [`packages/configs/README.md`](../packages/configs/README.md) |
+| `pnpm exec nx nuxt-prepare @joinery/forms` | [`packages/forms/package.json`](../packages/forms/package.json) | [`apps/alba-tomico/README.md`](../apps/alba-tomico/README.md) |
 | `pnpm exec nx preview @joinery/alba-tomico` | [`apps/alba-tomico/package.json`](../apps/alba-tomico/package.json) | [`apps/alba-tomico/README.md`](../apps/alba-tomico/README.md) |
 | `pnpm exec nx nuxt-prepare @joinery/alba-tomico` | [`apps/alba-tomico/package.json`](../apps/alba-tomico/package.json) | [`apps/alba-tomico/README.md`](../apps/alba-tomico/README.md) |
 | `pnpm exec nx test:e2e @joinery/alba-tomico` | [`apps/alba-tomico/package.json`](../apps/alba-tomico/package.json) | [`apps/alba-tomico/README.md`](../apps/alba-tomico/README.md) |

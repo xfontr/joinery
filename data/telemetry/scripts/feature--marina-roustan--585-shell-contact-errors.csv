@@ -25,3 +25,17 @@ at,script,command,target,flags,area,caller,exit,outcome,error,ms
 2026-12-04,workflow,sync,marina-roustan,close,marina-roustan,claude-code,0,ok,,3619
 2026-12-04,map,,,check,marina-roustan,claude-code,0,ok,,155
 2026-12-04,tasks,check,,,marina-roustan,claude-code,0,ok,,18356
+2026-12-04,ship,,,,marina-roustan,claude-code,1,finding,,162358
+2026-12-04,ci-failures,,,,marina-roustan,claude-code,1,finding,,1929
+2026-12-04,workflow,sync,marina-roustan,close,marina-roustan,claude-code,0,ok,,2949
+2026-12-04,map,,,check,marina-roustan,claude-code,0,ok,,155
+2026-12-04,tasks,check,,,marina-roustan,claude-code,0,ok,,19017
+2026-12-04,map,,,,marina-roustan,claude-code,0,ok,,284
+2026-12-04,map,,,check,marina-roustan,claude-code,0,ok,,153
+2026-12-04,tasks,check,,,marina-roustan,claude-code,0,ok,,180408
+2026-12-04,tasks,unused:check,,outputStyle,marina-roustan,claude-code,0,ok,,496
+2026-12-04,invariants,,,,marina-roustan,claude-code,1,refused,,156
+2026-12-04,invariants,,,,marina-roustan,claude-code,0,ok,,256
+2026-12-04,map,,,check,marina-roustan,claude-code,0,ok,,180
+2026-12-04,tasks,check,,,marina-roustan,claude-code,0,ok,,120968
+2026-12-04,tasks,unused:check,,outputStyle,marina-roustan,claude-code,0,ok,,596

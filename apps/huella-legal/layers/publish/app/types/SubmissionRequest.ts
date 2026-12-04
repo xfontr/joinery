@@ -1,3 +1,4 @@
+import type { FormRequest } from "@joinery/forms/types/FormRequest";
 import type { SUBMISSION_KINDS } from "#layers/publish/shared/schemas/submission";
 
 export interface SubmissionRequest extends FormRequest {

@@ -10,7 +10,7 @@
 </template>
 
 <script setup lang="ts">
-import { useReplyPace } from "#layers/forms/app/composables/useReplyPace";
+import { useReplyPace } from "@joinery/forms/composables/useReplyPace";
 
 const until = useReplyPace();
 </script>

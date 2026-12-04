@@ -42,7 +42,7 @@
                 <UTextarea v-model="state.message" :rows="3" autoresize size="xl" class="w-full" />
             </UFormField>
 
-            <FormHoneypot v-model="honeypot" />
+            <FormHoneypot v-model="honeypot" :label="$t('formHoneypot.label')" />
 
             <div class="flex flex-col gap-5">
                 <UFormField name="consent" eager-validation>
@@ -85,8 +85,8 @@
 
 <script setup lang="ts">
 import type { Form, FormErrorWithId } from "@nuxt/ui";
-import { useFormSubmission } from "#layers/forms/app/composables/useFormSubmission";
-import type { Challenge } from "#layers/forms/app/types/Challenge";
+import { useFormSubmission } from "@joinery/forms/composables/useFormSubmission";
+import type { Challenge } from "@joinery/forms/types/Challenge";
 import { useContact } from "#layers/contact/app/composables/useContact";
 import {
     type Contact,

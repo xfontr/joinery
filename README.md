@@ -25,6 +25,7 @@ practices, the shared packages they build on, and the tooling that keeps them co
 packages/
     configs/                      @joinery/configs — shared ESLint, Vitest, Playwright and tsconfig presets
     content/                      @joinery/content — CMS entries, taxonomies and galleries + a Nuxt module
+    forms/                        @joinery/forms — turnstile, honeypot and resend for nuxt forms, as a nuxt layer
     i18n/                         @joinery/i18n — translations core + a Nuxt module
     nuxt/                         @joinery/nuxt — Opt-in Nuxt features the sites share: env checks, SEO, headers, performance, hydration
     observability/                @joinery/observability — Grafana Faro in the browser, OpenTelemetry on the server
@@ -64,7 +65,7 @@ Projects are layered with Nx tags (declared in each `package.json` under `nx.tag
 | --- | --- | --- |
 | `type:app` | `type:nuxt`, `type:integration`, `type:observability`, `type:config` | `alba-tomico`, `developer-portal`, `huella-legal`, `marina-roustan`, `portfolio`, `testimonios-para-la-historia`, `wp-editor` |
 | `type:nuxt` | `type:integration`, `type:observability`, `type:config` | `nuxt` |
-| `type:integration` | `type:config` | `content`, `i18n` |
+| `type:integration` | `type:config` | `content`, `forms`, `i18n` |
 | `type:observability` | `type:config` | `observability` |
 | `type:infra` | `type:config` | `translations` |
 | `type:tooling` | `type:config` | `scripts` |
@@ -76,7 +77,7 @@ Every project also carries exactly one `scope:*` tag, and both rules apply at on
 <!-- docs:map:scope-tags -->
 | Scope | May depend on | Who has it |
 | --- | --- | --- |
-| `scope:shared` | `scope:shared` | `configs`, `content`, `i18n`, `nuxt`, `observability` |
+| `scope:shared` | `scope:shared` | `configs`, `content`, `forms`, `i18n`, `nuxt`, `observability` |
 | `scope:alba-tomico` | `scope:alba-tomico`, `scope:shared` | `alba-tomico` |
 | `scope:huella-legal` | `scope:huella-legal`, `scope:shared` | `huella-legal` |
 | `scope:marina-roustan` | `scope:marina-roustan`, `scope:shared` | `marina-roustan` |

@@ -96,7 +96,7 @@
 
 <script setup lang="ts">
 import type { FormErrorEvent, FormSubmitEvent } from "@nuxt/ui";
-import { useErrorSummary } from "#layers/forms/app/composables/useErrorSummary";
+import { useErrorSummary } from "@joinery/forms/composables/useErrorSummary";
 import {
     type InterestAdvancedForm,
     interestAdvancedFormSchema,

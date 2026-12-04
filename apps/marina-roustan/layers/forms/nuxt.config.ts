@@ -1,26 +1,9 @@
 export default defineNuxtConfig({
-    modules: ["@nuxtjs/turnstile"],
+    extends: ["@joinery/forms"],
 
     runtimeConfig: {
-        forms: {
-            slowRepliesUntil: "",
-        },
-
         mail: {
-            baseURL: "https://api.resend.com",
-            apiKey: "",
             from: "web@marinaroustan.com",
-        },
-
-        // Declared empty so the module's always-pass dev keys never apply
-        turnstile: {
-            secretKey: "",
-        },
-
-        public: {
-            turnstile: {
-                siteKey: "",
-            },
         },
     },
 

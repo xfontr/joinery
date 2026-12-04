@@ -67,7 +67,7 @@
                     class="w-full"
                 />
             </UFormField>
-            <FormHoneypot v-model="honeypot" />
+            <FormHoneypot v-model="honeypot" :label="$t('formHoneypot.label')" />
             <UFormField name="consent">
                 <UCheckbox
                     v-model="state.consent"
@@ -98,8 +98,8 @@
 </template>
 
 <script setup lang="ts">
-import type { Challenge } from "#layers/forms/app/types/Challenge";
-import { useFormSubmission } from "#layers/forms/app/composables/useFormSubmission";
+import type { Challenge } from "@joinery/forms/types/Challenge";
+import { useFormSubmission } from "@joinery/forms/composables/useFormSubmission";
 import type { Form, SelectItem } from "@nuxt/ui";
 import {
     MANUSCRIPT_TYPES,

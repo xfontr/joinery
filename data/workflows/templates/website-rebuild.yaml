@@ -564,7 +564,7 @@ capabilities:
     optional: true
     default: true
     summary: Turnstile and a honeypot behind every public form.
-    reuse: { plan: method, from: apps/huella-legal/layers/forms }
+    reuse: { plan: package, from: packages/forms }
     doneWhen:
       - Every public form checks the captcha on the server and rejects a filled honeypot.
       - It ships as its own ticket, before the first form.

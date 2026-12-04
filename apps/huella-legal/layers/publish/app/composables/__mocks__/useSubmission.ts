@@ -1,4 +1,4 @@
-import type { FormPostStatus } from "#layers/forms/app/composables/useFormPost";
+import type { FormPostStatus } from "@joinery/forms/composables/useFormPost";
 import { fn } from "storybook/test";
 import { readonly, ref } from "vue";
 import type { useSubmission as useRealSubmission } from "#layers/publish/app/composables/useSubmission";

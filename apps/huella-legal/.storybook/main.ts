@@ -26,6 +26,9 @@ const root = fileURLToPath(new URL("..", import.meta.url));
 const componentDirs = await Array.fromAsync(
     glob(["app/components", "layers/*/app/components"], { cwd: root }),
 );
+const formsComponents = fileURLToPath(
+    new URL("app/components", import.meta.resolve("@joinery/forms/package.json")),
+);
 const utilDirs = await Array.fromAsync(
     glob(["app/utils", "layers/*/app/utils", "layers/*/shared/utils"], { cwd: root }),
     (dir) => `${root}${dir}`,
@@ -80,7 +83,7 @@ const config: StorybookConfig = {
                 router: true,
                 dts: false,
                 components: {
-                    dirs: componentDirs,
+                    dirs: [...componentDirs, formsComponents],
                     directoryAsNamespace: true,
                     resolvers: [
                         (name: string) =>

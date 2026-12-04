@@ -1,4 +1,4 @@
-import { useFormPost } from "#layers/forms/app/composables/useFormPost";
+import { useFormPost } from "@joinery/forms/composables/useFormPost";
 import type { CommentError } from "#layers/comments/shared/schemas/comment";
 import type { CommentRequest } from "#layers/comments/shared/types/CommentRequest";
 
