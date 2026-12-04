@@ -113,13 +113,13 @@ A page change pans the way the strip runs, from [`strip.ts`](./layers/gallery/ap
 ## Deployment
 
 GitHub Actions builds and Netlify hosts, as for
-[huella-legal](../huella-legal/README.md#deployment)
+[huella-legal](../huella-legal/README.md#deployment), through the same shared workflow
 ([`deploy-alba-tomico.yml`](../../.github/workflows/deploy-alba-tomico.yml)). The `alba-tomico`
 Netlify project holds the build command, the publish directory and `NUXT_SITE_ENV` per context.
 
 | Trigger | Deploys |
 | --- | --- |
-| Push to `master` | Production, when [`netlify-ignore.sh`](./netlify-ignore.sh) finds a relevant change |
+| Push to `master` | Production, when something the build reads changed |
 | Pull request | A preview, listed with every other app's in the PR's one previews comment ([`pr-previews.yml`](../../.github/workflows/pr-previews.yml)) |
 | By hand | Production |
 | Upload to ImageKit | Production, built by Netlify itself through the project's `ImageKit upload` build hook |

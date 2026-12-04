@@ -32,8 +32,9 @@ reads it from source and silently drops an imported constant.
 ## Deployment
 
 GitHub Actions builds, Netlify hosts
-([`deploy-huella-legal.yml`](../../.github/workflows/deploy-huella-legal.yml)). Netlify's own git
-builds stay off.
+([`deploy-huella-legal.yml`](../../.github/workflows/deploy-huella-legal.yml), which calls the shared
+[`deploy-nuxt-site.yml`](../../.github/workflows/deploy-nuxt-site.yml)). Netlify's own git builds
+stay off.
 
 | Trigger | Deploys |
 | --- | --- |
@@ -41,9 +42,9 @@ builds stay off.
 | Pull request | A preview, listed with every other app's in the PR's one previews comment ([`pr-previews.yml`](../../.github/workflows/pr-previews.yml)) |
 | Monday 05:00 UTC, or by hand | Production. Also the way to purge the CDN after an urgent fix |
 
-- The `huella-legal` job is a required check, so it always reports and passes when
-  [`netlify-ignore.sh`](./netlify-ignore.sh) finds nothing relevant changed. That list is kept by
-  hand: a new runtime `@joinery/*` import needs a line there.
+- The `huella-legal` job is a required check that passes when the deploy does, including when it
+  skips because nothing the build reads changed: this app, its `workspace:*` dependencies, and the
+  install.
 - Never split the deploy into `netlify build` + `deploy --no-build`: the upload drops the image CDN
   config and every WordPress image breaks.
 - `NETLIFY_SITE_ID` is a repo variable and `NETLIFY_AUTH_TOKEN` a secret. Fork and Dependabot PRs
