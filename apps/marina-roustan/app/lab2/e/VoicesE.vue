@@ -1,3 +1,4 @@
+<!-- eslint-disable better-tailwindcss/no-unknown-classes -- throwaway lab -->
 <template>
     <section
         id="opiniones"
@@ -27,9 +28,10 @@
         </div>
     </section>
 </template>
+<!-- eslint-enable better-tailwindcss/no-unknown-classes -->
 
 <script setup lang="ts">
 import { voices } from "../content";
 
-const [first, ...others] = voices;
+const [first = voices[0]!, ...others] = voices;
 </script>

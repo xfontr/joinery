@@ -18,6 +18,22 @@ lives in [`layers/design`](./layers/design), on Nuxt UI and Tailwind v4.
 | `pnpm test:e2e` | Playwright against `.output/`. Build first, or run `nx test:e2e` |
 | `pnpm exec nx nuxt-prepare @joinery/marina-roustan` | Regenerate `.nuxt` by hand; Nx already runs it before lint, typecheck, test and build |
 
+## Content
+
+The live site's 10 posts and its aviso legal, servicios and libro cáncer pages, migrated once
+from WordPress and read through Nuxt Content. [`content.config.ts`](./content.config.ts) holds a
+`posts` and a `pages` collection, and both answer at `/<slug>/`.
+
+| Path | Holds |
+| --- | --- |
+| [`content/posts/`](./content/posts), [`content/pages/`](./content/pages) | One file per post or page: `title`, `seoTitle`, `slug`, `date`, `updated`, `description`, `image`, then the body |
+| `public/media/` | The images they use, at WordPress's upload path |
+
+## Copy
+
+Every string a component shows is in [`i18n/locales/es.json`](./i18n/locales/es.json), read through
+`@nuxtjs/i18n` with Spanish as the only locale. `eslint.i18nKeys` rejects raw text and a missing key.
+
 ## Environment
 
 None is required yet. The first one a feature needs brings in
@@ -31,6 +47,24 @@ way [huella-legal](../huella-legal/README.md#environment) lists its own.
 
 `public.site.url` is a literal in [`nuxt.config.ts`](./nuxt.config.ts). A new variable goes in
 [`.env.example`](./.env.example) and a row here.
+
+## Deployment
+
+GitHub Actions prerenders every route (`nx build-static`) and publishes `.output/public` to the
+`marina-roustan` Cloudflare Pages project with `wrangler pages deploy`, as
+[portfolio](../portfolio/README.md#deploy) does
+([`deploy-marina-roustan.yml`](../../.github/workflows/deploy-marina-roustan.yml)). Cloudflare
+only hosts.
+
+| Trigger | Deploys |
+| --- | --- |
+| Push to `master` | Production, when [`deploy-ignore.sh`](./deploy-ignore.sh) finds a relevant change, an edit under `content/` included |
+| Pull request | A preview on the `pr-<number>` branch, listed with every other app's in the PR's one previews comment ([`pr-previews.yml`](../../.github/workflows/pr-previews.yml)) |
+| By hand | Production |
+
+- `NUXT_SITE_ENV` is set by the workflow at build time, since a prerendered page bakes it in.
+- `CLOUDFLARE_API_TOKEN` is shared with the portal and the portfolio. Fork and Dependabot PRs get
+  none and pass without a preview.
 
 ## Testing
 
@@ -53,6 +87,5 @@ axe scan. Conventions are in the [configs README](../../packages/configs/README.
 
 | Need | Plan |
 | --- | --- |
-| Content | Local Markdown (#448). Dev and e2e never read the live site |
 | SEO, robots, sitemap | The `@nuxtjs/*` SEO modules, as huella-legal has them |
 | Coverage thresholds | Once there's code beyond the scaffold |

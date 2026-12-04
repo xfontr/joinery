@@ -12,7 +12,7 @@ export default defineNuxtConfig({
 
     fonts: {
         defaults: {
-            weights: [300, 500, 600, 700],
+            weights: [400, 500, 600],
             subsets: ["latin", "latin-ext"],
             preload: true,
         },

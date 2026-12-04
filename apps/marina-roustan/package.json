@@ -56,8 +56,11 @@
     }
   },
   "dependencies": {
+    "@nuxt/content": "^3.17.0",
     "@nuxt/fonts": "catalog:",
     "@nuxt/ui": "^4.11.0",
+    "@nuxtjs/i18n": "catalog:",
+    "@sindresorhus/slugify": "^4.0.1",
     "nuxt": "catalog:",
     "tailwindcss": "^4.3.3"
   },
@@ -74,6 +77,7 @@
     "vitest": "catalog:",
     "vue": "catalog:",
     "vue-router": "^5.5.3",
-    "vue-tsc": "catalog:"
+    "vue-tsc": "catalog:",
+    "wrangler": "^4.168.0"
   }
 }

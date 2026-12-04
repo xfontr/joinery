@@ -20,9 +20,8 @@
                     la vida y en el cuerpo.
                 </p>
                 <p class="max-w-xl text-lg">
-                    Lo cuento en mi libro, <em>{{ book.title }}</em
-                    >: la resiliencia ante el cáncer a partir de las historias de vida de cuatro
-                    mujeres.
+                    Lo cuento en mi libro, <em>{{ book.title }}</em>: la resiliencia ante el cáncer
+                    a partir de las historias de vida de cuatro mujeres.
                 </p>
                 <UButton
                     :to="{ path: `${base}/contacto`, query: { motivo: 'Cáncer' } }"

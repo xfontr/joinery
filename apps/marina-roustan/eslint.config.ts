@@ -7,5 +7,9 @@ export default [
         typeValues: true,
         colourValues: true,
     }),
+    {
+        ...eslint.i18nKeys("i18n/locales/*.json"),
+        ignores: ["**/*.spec.ts", "**/e2e/**", "app/lab*/**", "app/pages/lab*/**"],
+    },
     { ignores: [".bench-shots.mjs", ".lab-*.mjs"] },
 ];

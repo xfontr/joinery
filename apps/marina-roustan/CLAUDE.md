@@ -27,5 +27,5 @@ See [README.md](./README.md) for the commands, the env vars and the test harness
   app's specifics are passed as options.
 - [`e2e/server.ts`](./e2e/server.ts) stays a `node --import` preload even with nothing to fake: the
   preset's teardown fails the run when the server never recorded its console.
-- [`app/pages/[...slug].vue`](./app/pages/[...slug].vue) answers every unmatched path with a 404.
+- [`app/pages/[...slug].vue`](./app/pages/[...slug].vue) renders the post or page whose `slug` matches, and answers any other path with a 404.
   Without it Vue Router warns on the server for each one, and e2e fails on that log.

@@ -1,9 +1,35 @@
+import { readdirSync } from "node:fs";
+import { basename, resolve } from "node:path";
+
+// `@nuxtjs/i18n` imports this too, and loading both at once trips a Node ESM-loader assert
+await import("vue-router/unplugin");
+
 const SITE_URL = "https://marinaroustan.com";
+
+// Each file's name is its `slug`, and nothing links every post yet, so the crawler can't find them
+const CONTENT_ROUTES = ["posts", "pages"].flatMap((dir) =>
+    readdirSync(resolve(import.meta.dirname, "content", dir))
+        .filter((file) => file.endsWith(".md"))
+        .map((file) => `/${basename(file, ".md")}/`),
+);
 
 export default defineNuxtConfig({
     compatibilityDate: "2025-01-15",
 
-    modules: ["@nuxt/ui", "@nuxt/fonts"],
+    modules: ["@nuxtjs/i18n", "@nuxt/ui", "@nuxt/fonts", "@nuxt/content"],
+
+    i18n: {
+        locales: [{ code: "es", language: "es-ES", file: "es.json" }],
+        defaultLocale: "es",
+        strategy: "no_prefix",
+        detectBrowserLanguage: false,
+        trailingSlash: true,
+    },
+
+    content: {
+        // `better-sqlite3` needs an install script, and CI installs with scripts off
+        experimental: { sqliteConnector: "native" },
+    },
 
     devtools: false,
 
@@ -28,6 +54,14 @@ export default defineNuxtConfig({
                     if (pages[index]?.path.startsWith("/lab")) pages.splice(index, 1);
                 }
             },
+        },
+    },
+
+    // Cloudflare Pages serves only files, so every route is prerendered
+    nitro: {
+        prerender: {
+            failOnError: true,
+            routes: CONTENT_ROUTES,
         },
     },
 

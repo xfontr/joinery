@@ -34,9 +34,10 @@ export const hrefsIn = (source: string): string[] => {
 /**
  * Anchors and external links are somebody else's problem; only repo-relative paths are resolvable.
  * A `<placeholder>` is an instruction to whoever copies the doc, not a link, so it is never flagged.
+ * A root-absolute `/path` is a route in a site's Markdown content, such as marina-roustan's posts.
  */
 const isRepoRelative = (href: string): boolean =>
-    !/^(?:[a-z]+:|\/\/|#)/i.test(href) && !href.includes("<");
+    !/^(?:[a-z]+:|\/|#)/i.test(href) && !href.includes("<");
 
 const exists = async (path: string): Promise<boolean> => {
     try {

@@ -1,0 +1,100 @@
+{
+    "site": {
+        "name": "Marina Roustan",
+        "role": "Psicóloga clínica en Barcelona",
+        "credentials": "Colegiada 7538 COPC · Centro Sanitario n.º E08947240",
+        "book": "Autora de un libro y de {count} artículos"
+    },
+    "nav": {
+        "label": "Principal",
+        "therapies": "Terapias",
+        "about": "Sobre mí",
+        "posts": "Publicaciones",
+        "contact": "Contacto",
+        "legal": "Aviso legal",
+        "privacy": "Privacidad"
+    },
+    "actions": {
+        "appointment": "Pide cita",
+        "whatsapp": "WhatsApp",
+        "call": "Llamar",
+        "callNumber": "Llamar al {phone}",
+        "write": "Escribir",
+        "writeMe": "Escríbeme",
+        "directions": "Cómo llegar",
+        "caseContact": "Contactar sobre un caso",
+        "tellMe": "Cuéntame"
+    },
+    "footer": {
+        "label": "Pie",
+        "practice": "Consulta",
+        "contact": "Contacto",
+        "web": "Web",
+        "copyright": "© {year} Marina Roustan"
+    },
+    "callBar": {
+        "label": "Contactar"
+    },
+    "hero": {
+        "title": "Hablar con alguien ayuda. Empecemos por ahí.",
+        "lead": "Soy Marina Roustan, psicóloga clínica. Te atiendo en mi consulta del Eixample, en terapia individual, de pareja o de grupo.",
+        "whatsapp": "Escríbeme por WhatsApp",
+        "proof": "Especialista en Psicología Clínica · Colegiada 7538 · Consulta propia desde 1994"
+    },
+    "areas": {
+        "title": "En qué te puedo ayudar"
+    },
+    "services": {
+        "title": "Servicios",
+        "more": "Más sobre las terapias",
+        "forensic": "¿Te deriva un juzgado o un abogado? También hago psicología forense."
+    },
+    "testimonials": {
+        "title": "Lo que dicen quienes ya han venido"
+    },
+    "latest": {
+        "title": "Publicaciones",
+        "all": "Todas las publicaciones"
+    },
+    "cancer": {
+        "kicker": "Cáncer",
+        "title": "Más de 15 años acompañando a quien vive un cáncer",
+        "lead": "En sesiones individuales y en grupo, para afrontar lo que la enfermedad deja en la vida y en el cuerpo.",
+        "book": "Lo cuento en mi libro, {title}: la resiliencia ante el cáncer a partir de las historias de vida de cuatro mujeres.",
+        "cover": "Portada del libro {title}",
+        "cta": "Hablar de tu caso"
+    },
+    "concerns": {
+        "title": "En qué te puedo ayudar"
+    },
+    "courtReferral": {
+        "title": "¿Te deriva un juzgado o un abogado?",
+        "body": "Hago coordinación de parentalidad e informes periciales, y los defiendo en juicio.",
+        "trajectory": "Ver mi trayectoria"
+    },
+    "hola": {
+        "title": "Hola, soy Marina",
+        "pageTitle": "Sobre mí",
+        "portrait": "Retrato de la Dra. Marina Roustan"
+    },
+    "cv": {
+        "work": "Experiencia",
+        "education": "Formación",
+        "publications": "Publicaciones",
+        "full": "El currículum completo",
+        "fullLead": "Con cursos, ponencias y congresos desde 1996. Lo suelen pedir abogados y juzgados.",
+        "download": "Descargar el CV (PDF, 7 páginas)"
+    },
+    "posts": {
+        "english": "En inglés",
+        "back": "Publicaciones",
+        "byline": "{date} · Marina Roustan"
+    },
+    "contact": {
+        "title": "Pide cita",
+        "lead": "Cuéntame qué te trae. Con tu nombre y un teléfono o un email basta.",
+        "direct": "¿Prefieres hablar directamente?",
+        "address": "{address}, {city}",
+        "whatsappText": "Hola, me gustaría concertar una cita. Gracias."
+    }
+}

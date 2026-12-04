@@ -1,0 +1,122 @@
+name: Deploy / Marina Roustan
+
+on:
+    push:
+        branches: [master]
+    pull_request:
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: deploy-marina-roustan-${{ github.event.pull_request.number || 'production' }}
+    cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+    marina-roustan:
+        runs-on: ubuntu-latest
+        permissions:
+            deployments: write
+        env:
+            CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+                  fetch-depth: 0
+
+            # Always runs and passes, since a required check that never reports blocks the PR.
+            - id: changes
+              env:
+                  BEFORE: ${{ github.event.before }}
+                  BASE: ${{ github.event.pull_request.base.sha }}
+                  PR_NUMBER: ${{ github.event.pull_request.number }}
+              run: |
+                  case "$GITHUB_EVENT_NAME" in
+                      workflow_dispatch)
+                          changed=true ;;
+                      pull_request)
+                          # Fork and Dependabot PRs get no repo secrets.
+                          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+                              echo "::notice::No Cloudflare token on this run, so no preview."
+                              changed=false
+                          elif CONTEXT=preview DEPLOY_IGNORE_BASE="$BASE" \
+                              bash apps/marina-roustan/deploy-ignore.sh "" "$GITHUB_SHA"; then
+                              changed=false
+                          else
+                              changed=true
+                          fi ;;
+                      *)
+                          if bash apps/marina-roustan/deploy-ignore.sh "$BEFORE" "$GITHUB_SHA"; then
+                              changed=false
+                          else
+                              changed=true
+                          fi ;;
+                  esac
+                  echo "build=$changed" >> "$GITHUB_OUTPUT"
+                  if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+                      echo "branch=pr-$PR_NUMBER" >> "$GITHUB_OUTPUT"
+                      echo "site-env=preview" >> "$GITHUB_OUTPUT"
+                  else
+                      echo "branch=master" >> "$GITHUB_OUTPUT"
+                      echo "site-env=production" >> "$GITHUB_OUTPUT"
+                  fi
+
+            - if: steps.changes.outputs.build == 'true'
+              uses: ./.github/actions/install
+
+            - if: steps.changes.outputs.build == 'true'
+              # Without `.nuxt`, Nx's graph step prepares it for Vitest, whose tsconfig fails the typecheck.
+              run: |
+                  pnpm exec nx nuxt-prepare @joinery/marina-roustan
+                  pnpm exec nx build-static @joinery/marina-roustan
+              env:
+                  NUXT_SITE_ENV: ${{ steps.changes.outputs.site-env }}
+
+            - id: cloudflare
+              if: steps.changes.outputs.build == 'true'
+              uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
+              with:
+                  apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+                  accountId: fb3cf13b48ae51ed991e8f95c68d173b
+                  # The action `pnpm add`s a missing wrangler at the workspace root, which pnpm refuses.
+                  workingDirectory: apps/marina-roustan
+                  command: >-
+                      pages deploy .output/public --project-name=marina-roustan
+                      --branch=${{ steps.changes.outputs.branch }}
+
+            - if: steps.changes.outputs.build == 'true' && github.event_name != 'pull_request'
+              uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+              env:
+                  DEPLOYMENT_URL: ${{ steps.cloudflare.outputs.deployment-url }}
+              with:
+                  script: |
+                      const { data: deployment } = await github.rest.repos.createDeployment({
+                          ...context.repo,
+                          ref: context.sha,
+                          environment: "marina-roustan",
+                          auto_merge: false,
+                          required_contexts: [],
+                          production_environment: true,
+                      });
+                      await github.rest.repos.createDeploymentStatus({
+                          ...context.repo,
+                          deployment_id: deployment.id,
+                          state: "success",
+                          environment: "marina-roustan",
+                          environment_url: process.env.DEPLOYMENT_URL,
+                      });
+
+            # `PR / Previews` lists this URL with every other app's in the PR's one previews comment.
+            - if: steps.changes.outputs.build == 'true' && github.event_name == 'pull_request'
+              env:
+                  PREVIEW_URL: ${{ steps.cloudflare.outputs.pages-deployment-alias-url }}
+              run: printf '%s\n' "$PREVIEW_URL" > preview-url.txt
+
+            - if: steps.changes.outputs.build == 'true' && github.event_name == 'pull_request'
+              uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+              with:
+                  name: preview
+                  path: preview-url.txt
+                  retention-days: 30

@@ -79,7 +79,7 @@ describe("hrefsIn", () => {
 });
 
 describe("brokenLinks", () => {
-    it("reports a missing relative target, but not external, anchor, mailto, placeholder or existing-directory links", async () => {
+    it("reports a missing relative target, but not external, anchor, mailto, placeholder, site-route or existing-directory links", async () => {
         addFile(
             "docs/source.md",
             [
@@ -92,6 +92,7 @@ describe("brokenLinks", () => {
                 "[anchor](#section)",
                 "[mail](mailto:docs@example.test)",
                 "[placeholder](<file>.md)",
+                "[route](/servicios/)",
                 "[directory](../packages/ui)",
             ].join("\n"),
         );

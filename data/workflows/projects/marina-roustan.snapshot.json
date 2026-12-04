@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-12-02T17:14:47.479Z",
+    "syncedAt": "2026-12-03T15:48:36.777Z",
     "milestone": "Marina Roustan",
     "issues": [
         {
@@ -84,17 +84,19 @@
             "number": 459,
             "title": "Content migration",
             "url": "https://github.com/xfontr/joinery/issues/459",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "content-migration"
             ],
             "createdAt": "2026-11-15T15:38:38Z",
-            "closedAt": null,
-            "activity": [],
+            "closedAt": "2026-12-02T17:09:59.826Z",
+            "activity": [
+                "2026-12-02"
+            ],
             "blockedBy": [],
-            "branch": false,
-            "pr": true,
+            "branch": true,
+            "pr": false,
             "owner": false,
             "complexity": 5
         },
@@ -134,23 +136,23 @@
             "number": 461,
             "title": "Content source, CI build and preview deploys",
             "url": "https://github.com/xfontr/joinery/issues/461",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "ci-deploy",
                 "content-source"
             ],
             "createdAt": "2026-11-15T15:39:20Z",
-            "closedAt": null,
+            "closedAt": "2026-12-03T14:44:52.377Z",
             "activity": [],
             "blockedBy": [
                 {
                     "number": 459,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-02T17:09:59.826Z"
                 }
             ],
-            "branch": false,
+            "branch": true,
             "pr": false,
             "owner": false,
             "complexity": 21
@@ -170,8 +172,8 @@
             "blockedBy": [
                 {
                     "number": 461,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-03T14:44:52.377Z"
                 }
             ],
             "branch": false,
@@ -195,8 +197,8 @@
             "blockedBy": [
                 {
                     "number": 461,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-03T14:44:52.377Z"
                 }
             ],
             "branch": false,
@@ -219,8 +221,8 @@
             "blockedBy": [
                 {
                     "number": 461,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-03T14:44:52.377Z"
                 }
             ],
             "branch": false,
@@ -276,19 +278,19 @@
             "number": 581,
             "title": "Build the content components on Nuxt UI",
             "url": "https://github.com/xfontr/joinery/issues/581",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "component-kit"
             ],
             "createdAt": "2026-12-02T16:40:55Z",
-            "closedAt": null,
+            "closedAt": "2026-12-03T15:48:36.777Z",
             "activity": [],
             "blockedBy": [
                 {
                     "number": 461,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-03T14:44:52.377Z"
                 },
                 {
                     "number": 580,
@@ -296,7 +298,7 @@
                     "closedAt": "2026-12-02T17:09:22.790Z"
                 }
             ],
-            "branch": false,
+            "branch": true,
             "pr": false,
             "owner": false,
             "complexity": null
@@ -316,8 +318,8 @@
             "blockedBy": [
                 {
                     "number": 461,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-03T14:44:52.377Z"
                 },
                 {
                     "number": 580,
@@ -345,8 +347,8 @@
             "blockedBy": [
                 {
                     "number": 461,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-03T14:44:52.377Z"
                 },
                 {
                     "number": 580,
@@ -377,13 +379,13 @@
             "blockedBy": [
                 {
                     "number": 461,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-03T14:44:52.377Z"
                 },
                 {
                     "number": 581,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-03T15:48:36.777Z"
                 },
                 {
                     "number": 582,
@@ -419,8 +421,8 @@
             "blockedBy": [
                 {
                     "number": 581,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-03T15:48:36.777Z"
                 },
                 {
                     "number": 582,
@@ -453,8 +455,8 @@
             "blockedBy": [
                 {
                     "number": 581,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-03T15:48:36.777Z"
                 },
                 {
                     "number": 582,
@@ -488,13 +490,13 @@
             "blockedBy": [
                 {
                     "number": 461,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-03T14:44:52.377Z"
                 },
                 {
                     "number": 581,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-03T15:48:36.777Z"
                 },
                 {
                     "number": 582,
@@ -556,8 +558,8 @@
             "blockedBy": [
                 {
                     "number": 461,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-03T14:44:52.377Z"
                 },
                 {
                     "number": 464,
@@ -566,8 +568,8 @@
                 },
                 {
                     "number": 581,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-03T15:48:36.777Z"
                 },
                 {
                     "number": 582,
