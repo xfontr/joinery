@@ -28,9 +28,10 @@ limits, response types) and `<Name>Mappers.ts` maps it to the domain.
        accessToken: string;
    }
 
-   class ContentfulProvider
-       extends ContentProvider<ContentfulProviderOptions>
-       implements EntryReader, TermReader { … }
+   class ContentfulProvider extends ContentProvider<ContentfulProviderOptions> {
+       readonly resources = [...ENTRY_RESOURCES, ...TERM_RESOURCES];
+       …
+   }
 
    export default ContentfulProvider;
    ```
@@ -50,11 +51,10 @@ limits, response types) and `<Name>Mappers.ts` maps it to the domain.
    *every* problem as a string, never throw: one `MisconfiguredVendorError` listing all of them
    beats one restart per missing env var.
 
-4. **Implement the readers the vendor serves, and no others.** `EntryReader`, `TermReader` and
-   `GalleryReader` are separate ports, and `ContentProvider` holds no reads. A method that only
-   throws "not supported" is the thing this split exists to prevent: callers ask with `readerOf`,
-   which answers the 404 for you. A reader is both its methods; a vendor with no single-document
-   endpoint gets one as a one-item list by slug, as `WordpressProvider.getEntry` does.
+4. **List what the vendor serves in `resources`, and override exactly those reads.** Every read has
+   a default in `ContentProvider` that answers a 404 naming `resources`, so never override one only
+   to throw. Entries and terms come in pairs: a vendor with no single-document endpoint gets one as
+   a one-item list by slug, as `WordpressProvider.getEntry` does.
 
 5. **The registry import stays lazy.** One line, `() => import("#core/…")`. A static import ships
    every vendor to every deployment.
@@ -88,8 +88,8 @@ file with no behaviour.
 ## Finish
 
 A `<Name>Provider.spec.ts` beside it, covering the URL contract and a misconfigured construction,
-and a `<Name>Mappers.spec.ts` for the mapping. Add the vendor to `core/readers.spec.ts`, so what it
-holds is pinned. Then:
+and a `<Name>Mappers.spec.ts` for the mapping. Add its config to `CONFIGS` in
+`core/registry.spec.ts`, which checks it overrides a read for every resource it lists. Then:
 
 ```sh
 pnpm exec nx run-many -t lint typecheck test --projects @joinery/content

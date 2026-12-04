@@ -7,10 +7,9 @@ import type {
     Term,
     TermResource,
 } from "#core/domain/content";
+import { ENTRY_RESOURCES, TERM_RESOURCES } from "#core/domain/content";
 import { NotFoundError, PageNotFoundError, UpstreamError } from "#core/domain/errors";
 import ContentProvider from "#core/ports/ContentProvider";
-import type { EntryReader } from "#core/ports/EntryReader";
-import type { TermReader } from "#core/ports/TermReader";
 import type {
     WordpressEntry,
     WordpressTerm,
@@ -39,8 +38,13 @@ const onlyItem = <T>({ items: [item] }: Page<T>, resource: string, slug: string)
     return item;
 };
 
-class WordpressProvider extends ContentProvider implements EntryReader, TermReader {
-    public async listEntries(resource: EntryResource, query?: EntryQuery): Promise<Page<Entry>> {
+class WordpressProvider extends ContentProvider {
+    readonly resources = [...ENTRY_RESOURCES, ...TERM_RESOURCES];
+
+    public override async listEntries(
+        resource: EntryResource,
+        query?: EntryQuery,
+    ): Promise<Page<Entry>> {
         const response = await this.http
             .get<WordpressEntry[]>(`${API_PATH}/${resource}`, {
                 query: {
@@ -55,11 +59,11 @@ class WordpressProvider extends ContentProvider implements EntryReader, TermRead
         return toPage(response, query, toEntry);
     }
 
-    public async getEntry(resource: EntryResource, slug: string): Promise<Entry> {
+    public override async getEntry(resource: EntryResource, slug: string): Promise<Entry> {
         return onlyItem(await this.listEntries(resource, { slug, perPage: 1 }), resource, slug);
     }
 
-    public async listTerms(resource: TermResource, query?: Query): Promise<Page<Term>> {
+    public override async listTerms(resource: TermResource, query?: Query): Promise<Page<Term>> {
         const response = await this.http.get<WordpressTerm[]>(`${API_PATH}/${resource}`, {
             query: toWordpressQuery(query),
         });
@@ -67,7 +71,7 @@ class WordpressProvider extends ContentProvider implements EntryReader, TermRead
         return toPage(response, query, (term) => toTerm(term, resource));
     }
 
-    public async getTerm(resource: TermResource, slug: string): Promise<Term> {
+    public override async getTerm(resource: TermResource, slug: string): Promise<Term> {
         return onlyItem(await this.listTerms(resource, { slug, perPage: 1 }), resource, slug);
     }
 }

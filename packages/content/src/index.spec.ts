@@ -25,14 +25,9 @@ describe("package entrypoint", () => {
             "VENDOR_NAMES",
             "contentKey",
             "createProvider",
-            "isEntryReader",
             "isEntryResource",
-            "isGalleryReader",
-            "isTermReader",
             "isTermResource",
             "isVendorName",
-            "readerOf",
-            "resourcesOf",
         ]);
     });
 });

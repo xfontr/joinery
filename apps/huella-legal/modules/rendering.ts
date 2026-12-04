@@ -1,9 +1,7 @@
 import {
     createProvider,
-    isEntryReader,
     MAX_PER_PAGE,
     OfetchHttpClient,
-    readerOf,
     type VendorConfig,
 } from "@joinery/content";
 import type { Nuxt } from "nuxt/schema";
@@ -49,13 +47,9 @@ const toRouteRules = (cache: Rendering["cache"]): [string, RouteRule][] =>
     });
 
 const listPostSlugs = async (vendor: VendorConfig): Promise<string[]> => {
-    const provider = readerOf(
-        await createProvider(
-            vendor,
-            new OfetchHttpClient(ofetch.create({ baseURL: vendor.baseURL })),
-        ),
-        isEntryReader,
-        "posts",
+    const provider = await createProvider(
+        vendor,
+        new OfetchHttpClient(ofetch.create({ baseURL: vendor.baseURL })),
     );
     const posts = await readAllPages((page) =>
         provider.listEntries("posts", { page, perPage: MAX_PER_PAGE }),

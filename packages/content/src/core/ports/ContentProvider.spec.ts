@@ -1,12 +1,14 @@
 import { describe, expect, it, vi } from "vitest";
 import ContentProvider from "./ContentProvider";
 import type { HttpClient } from "./HttpClient";
-import { MisconfiguredVendorError } from "#core/domain/errors";
+import { MisconfiguredVendorError, UndefinedResourceError } from "#core/domain/errors";
 
 const get = vi.fn();
 const http: HttpClient = { get };
 
 class StubProvider extends ContentProvider<{ problems: string[] }> {
+    readonly resources = [];
+
     protected override configProblems(): string[] {
         return this.options.problems;
     }
@@ -16,7 +18,9 @@ class StubProvider extends ContentProvider<{ problems: string[] }> {
     }
 }
 
-class BareProvider extends ContentProvider {}
+class BareProvider extends ContentProvider {
+    readonly resources = ["galleries"] as const;
+}
 
 const BASE_URL = "https://cms.test/";
 
@@ -39,6 +43,27 @@ describe("ContentProvider", () => {
         await build().fetch("/wp-json");
 
         expect(get).toHaveBeenCalledWith("/wp-json");
+    });
+
+    describe("a read the vendor does not override", () => {
+        const bare = () => new BareProvider({ baseURL: BASE_URL }, http);
+
+        it.each([
+            ["posts", () => bare().listEntries("posts")],
+            ["pages", () => bare().getEntry("pages", "about")],
+            ["tags", () => bare().listTerms("tags")],
+            ["categories", () => bare().getTerm("categories", "news")],
+        ])("404s %s, naming what the vendor does hold, without a request", async (_, read) => {
+            await expect(read()).rejects.toThrow(UndefinedResourceError);
+            await expect(read()).rejects.toThrow(/Available: galleries/);
+            expect(get).not.toHaveBeenCalled();
+        });
+
+        it("404s a gallery the same way for a vendor that holds none", async () => {
+            const stub = build();
+
+            await expect(stub.getGallery("work")).rejects.toThrow(/"galleries" does not exist/);
+        });
     });
 
     describe("when the vendor config cannot work", () => {

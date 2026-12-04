@@ -1,7 +1,7 @@
 import type { Gallery } from "#core/domain/content";
+import { GALLERY_RESOURCES } from "#core/domain/content";
 import { NotFoundError } from "#core/domain/errors";
 import ContentProvider from "#core/ports/ContentProvider";
-import type { GalleryReader } from "#core/ports/GalleryReader";
 import type { ImageKitItem } from "#core/adapters/providers/imagekit/ImageKitApi";
 import { FILES_PATH, PAGE_LIMIT } from "#core/adapters/providers/imagekit/ImageKitApi";
 import { toAlbum, toFolders, toPhotos } from "#core/adapters/providers/imagekit/ImageKitMappers";
@@ -11,13 +11,15 @@ export interface ImageKitProviderOptions {
 }
 
 /** A top-level folder is a gallery, its files the photos and its subfolders the albums. */
-class ImageKitProvider extends ContentProvider<ImageKitProviderOptions> implements GalleryReader {
+class ImageKitProvider extends ContentProvider<ImageKitProviderOptions> {
+    readonly resources = GALLERY_RESOURCES;
+
     protected override configProblems(): string[] {
         return this.options?.privateKey?.trim() ? [] : ["options.privateKey is empty"];
     }
 
     // ImageKit lists a missing folder as an empty one, so the root says whether it exists
-    public async getGallery(slug: string): Promise<Gallery> {
+    public override async getGallery(slug: string): Promise<Gallery> {
         const [root, items] = await Promise.all([
             this.listFolder("/"),
             this.listFolder(`/${slug}`),

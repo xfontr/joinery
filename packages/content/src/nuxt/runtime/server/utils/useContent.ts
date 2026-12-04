@@ -18,10 +18,6 @@ import type {
 } from "#core/domain/content";
 import { ContentError, ContentUnavailableError } from "#core/domain/errors";
 import type ContentProvider from "#core/ports/ContentProvider";
-import { isEntryReader } from "#core/ports/EntryReader";
-import { isGalleryReader } from "#core/ports/GalleryReader";
-import { isTermReader } from "#core/ports/TermReader";
-import { readerOf } from "#core/readers";
 import type { VendorConfig } from "#core/registry";
 import createProvider from "#core/registry";
 import type { ContentConfig } from "#nuxt/config";
@@ -90,7 +86,7 @@ const readEntries = cachedRead(
     "content-entry-list",
     "list",
     (provider, resource: EntryResource, query: EntryQuery): Promise<Page<Entry>> =>
-        readerOf(provider, isEntryReader, resource).listEntries(resource, query),
+        provider.listEntries(resource, query),
     (query) => query,
 );
 
@@ -98,7 +94,7 @@ const readTerms = cachedRead(
     "content-term-list",
     "list",
     (provider, resource: TermResource, query: Query): Promise<Page<Term>> =>
-        readerOf(provider, isTermReader, resource).listTerms(resource, query),
+        provider.listTerms(resource, query),
     (query) => query,
 );
 
@@ -106,7 +102,7 @@ const readEntry = cachedRead(
     "content-entry",
     "item",
     (provider, resource: EntryResource, slug: string): Promise<Entry> =>
-        readerOf(provider, isEntryReader, resource).getEntry(resource, slug),
+        provider.getEntry(resource, slug),
     (slug) => ({ slug }),
 );
 
@@ -114,7 +110,7 @@ const readTerm = cachedRead(
     "content-term",
     "item",
     (provider, resource: TermResource, slug: string): Promise<Term> =>
-        readerOf(provider, isTermReader, resource).getTerm(resource, slug),
+        provider.getTerm(resource, slug),
     (slug) => ({ slug }),
 );
 
@@ -122,7 +118,7 @@ const readGallery = cachedRead(
     "content-gallery",
     "item",
     (provider, resource: GalleryResource, slug: string): Promise<Gallery> =>
-        readerOf(provider, isGalleryReader, resource).getGallery(slug),
+        provider.getGallery(slug),
     (slug) => ({ slug }),
 );
 

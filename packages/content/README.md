@@ -15,10 +15,9 @@ installs none of them.
 
 ```
 src/core/domain/      Entry, Term, Gallery, Page, errors, vendor config — imports nothing
-src/core/ports/       HttpClient, ContentProvider, and the Entry/Term/Gallery reader ports
+src/core/ports/       HttpClient and ContentProvider
 src/core/adapters/    OfetchHttpClient, and one folder per vendor under providers/
 src/core/registry.ts  vendor name → provider, and the config type
-src/core/readers.ts   which resources a provider holds, and readerOf
 src/core/contentKey.ts  the cache key
 src/nuxt/             the Nuxt module
 src/testing/          fakes for consumers' specs and e2e
@@ -91,28 +90,26 @@ interface HttpClient {
     get<T>(url: string, options?: RequestOptions): Promise<HttpResponse<T>>
 }
 
-abstract class ContentProvider<T extends object = object> {   // config and transport, no reads
+abstract class ContentProvider<T extends object = object> {
+    abstract readonly resources: readonly Resource[]
     readonly baseURL: string
     readonly options: T
+    listEntries(resource, query?); getEntry(resource, slug)
+    listTerms(resource, query?);   getTerm(resource, slug)
+    getGallery(slug)
     protected configProblems(): string[]
 }
-
-interface EntryReader   { listEntries(resource, query?); getEntry(resource, slug) }
-interface TermReader    { listTerms(resource, query?);   getTerm(resource, slug) }
-interface GalleryReader { getGallery(slug) }
 ```
 
-| Vendor | Implements |
-| --- | --- |
-| `WordpressProvider` | `EntryReader`, `TermReader` |
-| `ImageKitProvider` | `GalleryReader` |
+| Vendor | `resources` | Overrides |
+| --- | --- | --- |
+| `WordpressProvider` | posts, pages, categories, tags | the entry and term reads |
+| `ImageKitProvider` | galleries | `getGallery` |
 
-- A provider implements only the readers its vendor can serve, so nothing holds a method that only
-  throws.
-- `createProvider` is typed by the config's `name`: a literal config gets that vendor's readers.
-  Code holding the `VendorConfig` union asks with `readerOf(provider, isEntryReader, "posts")`,
-  which answers an `UndefinedResourceError` (404) naming what the vendor does hold.
-  `useContent` does this on every read.
+- A read a vendor doesn't override rejects with an `UndefinedResourceError` (404) naming the
+  vendor's `resources`, before any request, so callers just call it.
+- A vendor overrides the read for every resource it lists; the registry spec fails one that
+  doesn't.
 - A provider knows its vendor's URLs but does no I/O itself; the consumer injects the client.
 - `url` is relative to the client's `baseURL`. `HttpResponse` exposes headers, since vendors
   paginate there.
