@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-12-04T15:25:38.565Z",
+    "syncedAt": "2026-12-04T16:09:24.543Z",
     "milestone": "Marina Roustan",
     "issues": [
         {
@@ -408,8 +408,8 @@
             "number": 585,
             "title": "404 and error pages, Header, footer and navigation, Contact form, Captcha and honeypot",
             "url": "https://github.com/xfontr/joinery/issues/585",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "contact-form",
                 "error-pages",
@@ -417,8 +417,14 @@
                 "spam-protection"
             ],
             "createdAt": "2026-12-02T16:41:33Z",
-            "closedAt": null,
-            "activity": [],
+            "closedAt": "2026-12-04T16:09:24.543Z",
+            "activity": [
+                "2026-12-04",
+                "2026-12-04",
+                "2026-12-04",
+                "2026-12-04",
+                "2026-12-04"
+            ],
             "blockedBy": [
                 {
                     "number": 581,
@@ -436,7 +442,7 @@
                     "closedAt": "2026-12-04T12:26:50Z"
                 }
             ],
-            "branch": true,
+            "branch": false,
             "pr": false,
             "owner": false,
             "complexity": 17
@@ -535,8 +541,8 @@
                 },
                 {
                     "number": 585,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-04T16:09:24.543Z"
                 }
             ],
             "branch": false,
@@ -589,8 +595,8 @@
                 },
                 {
                     "number": 585,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-04T16:09:24.543Z"
                 },
                 {
                     "number": 587,

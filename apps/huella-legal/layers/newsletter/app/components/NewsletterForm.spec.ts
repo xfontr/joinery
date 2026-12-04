@@ -1,7 +1,6 @@
-import { serveEndpoint, slotStub } from "@joinery/configs/vitest/utils/nuxt";
+import { passingChallenge, rejectWith, serveForm } from "@joinery/forms/testing";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
-import { createError, readBody } from "h3";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import NewsletterForm from "./NewsletterForm.vue";
 
@@ -24,27 +23,7 @@ const MESSAGES = {
     },
 };
 
-const challenge = vi.hoisted(() =>
-    vi.fn((send: (token: string) => Promise<unknown>) => send("tok")),
-);
-
-const FormChallenge = slotStub({ challenge });
-
-const serveNewsletter = (respond: () => unknown = () => ({})) => {
-    const received: unknown[] = [];
-
-    serveEndpoint("/api/newsletter", async (event) => {
-        received.push(await readBody(event));
-
-        return respond();
-    });
-
-    return received;
-};
-
-const rejectWith = (statusCode: number, data?: unknown) => () => {
-    throw createError({ statusCode, data });
-};
+const { FormChallenge } = passingChallenge();
 
 const mount = (props: Record<string, unknown> = {}) =>
     mountSuspended(NewsletterForm, { props, global: { stubs: { FormChallenge } } });
@@ -65,7 +44,7 @@ describe("newsletter form", () => {
     });
 
     it("subscribes the trimmed address through the challenge, so a token rides with it", async () => {
-        const received = serveNewsletter();
+        const received = serveForm("/api/newsletter");
         const wrapper = await mount();
 
         await submit(wrapper, " lucia@ejemplo.es ");
@@ -74,7 +53,7 @@ describe("newsletter form", () => {
     });
 
     it("sends what a bot typed into the honeypot, which sits inside the form it guards", async () => {
-        const received = serveNewsletter();
+        const received = serveForm("/api/newsletter");
         const wrapper = await mount();
 
         await wrapper.find("form input[name=sitio]").setValue("https://spam.test");
@@ -84,7 +63,7 @@ describe("newsletter form", () => {
     });
 
     it("withholds the request and shows the field error on an address with no domain", async () => {
-        const received = serveNewsletter();
+        const received = serveForm("/api/newsletter");
         const wrapper = await mount();
 
         await submit(wrapper, "lucia@");
@@ -99,7 +78,7 @@ describe("newsletter form", () => {
     ])(
         "shakes %s field instead of marking it, and tells only a screen reader why",
         async (_, email) => {
-            const received = serveNewsletter();
+            const received = serveForm("/api/newsletter");
             const wrapper = await mount();
 
             await submit(wrapper, email);
@@ -138,7 +117,7 @@ describe("newsletter form", () => {
         ["invalid", "invalid address"],
         ["rejected", "rejected address"],
     ])("words the server's %s code on the input, so it is read with it", async (code, message) => {
-        serveNewsletter(rejectWith(422, [{ name: "email", message: code }]));
+        serveForm("/api/newsletter", rejectWith(422, [{ name: "email", message: code }]));
         const wrapper = await mount();
 
         await submit(wrapper, "lucia@ejemplo.es");

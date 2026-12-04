@@ -95,7 +95,9 @@
             "inputs": [
                 "default",
                 "^production",
-                { "env": "COVERAGE_THRESHOLDS" }
+                {
+                    "env": "COVERAGE_THRESHOLDS"
+                }
             ],
             "outputs": [
                 "{projectRoot}/coverage"
@@ -153,7 +155,10 @@
                 "watchDepsTargetName": "watch-deps",
                 "serveStaticTargetName": "serve-static",
                 "buildStaticTargetName": "build-static"
-            }
+            },
+            "exclude": [
+                "packages/**"
+            ]
         },
         {
             "plugin": "@nx/eslint/plugin",

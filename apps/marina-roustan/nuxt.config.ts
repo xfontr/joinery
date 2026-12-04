@@ -16,6 +16,7 @@ export default defineNuxtConfig({
     ],
 
     joinery: {
+        errorHead: true,
         performance: true,
         security: true,
     },
@@ -49,15 +50,6 @@ export default defineNuxtConfig({
         typeCheck: "build",
     },
 
-    hooks: {
-        // The static preset drops route-rule headers, and this one writes them to `_headers`
-        "nitro:config": (config) => {
-            if (!config.static) return;
-            config.preset = "cloudflare_pages_static";
-            config.output = { dir: ".output/public", publicDir: ".output/public" };
-        },
-    },
-
     $production: {
         hooks: {
             "pages:extend": (pages) => {
@@ -68,12 +60,19 @@ export default defineNuxtConfig({
         },
     },
 
-    // Cloudflare Pages serves only files, so every route is prerendered
+    // Every page is prerendered; on Cloudflare Pages only `/api/*` reaches the Function
     nitro: {
         prerender: {
             failOnError: true,
-            // The shell links these before any page answers them; #585 and #592 drop theirs
-            ignore: ["/contacto/", "/servicios/"],
+            crawlLinks: true,
+            // Cloudflare Pages answers a missing file with this one, at status 404
+            routes: ["/", "/404.html"],
+            // The shell links this before any page answers it; #592 drops it
+            ignore: ["/servicios/"],
+        },
+        // Every other path is a file, served free and outside the Functions request quota
+        cloudflare: {
+            pages: { defaultRoutes: false, routes: { include: ["/api/*"], exclude: [] } },
         },
     },
 

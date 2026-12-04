@@ -1,16 +1,13 @@
-import type { ContactRequest } from "#layers/contact/shared/types/ContactRequest";
 import { contactSchema } from "#layers/contact/shared/schemas/contact";
 
 const schema = contactSchema((issue) => issue);
 
 export default defineEventHandler(async (event): Promise<void> => {
-    const body = (await readBody<Partial<ContactRequest> | null>(event)) ?? {};
+    const contact = await readForm(event, schema);
 
-    if (body.honeypot) return;
+    if (!contact) return;
 
-    await assertChallenge(event, body.token);
-
-    const { name, email, message } = assertForm(schema, body);
+    const { name, email, message } = contact;
 
     await sendMail(event, {
         to: useRuntimeConfig(event).mail.to,

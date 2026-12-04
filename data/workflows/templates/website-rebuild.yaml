@@ -551,6 +551,10 @@ capabilities:
     lessons:
       - issues: [311, 313, 390]
         text: A slow-reply notice was added after launch.
+      - issues: [585]
+        text: >-
+          On a Cloudflare Pages host the form's Function can't rate-limit itself in code, so the
+          limit is a dashboard rule on the domain, set at go-live.
 
   - id: spam-protection
     stage: build
@@ -560,7 +564,7 @@ capabilities:
     optional: true
     default: true
     summary: Turnstile and a honeypot behind every public form.
-    reuse: { plan: method, from: apps/huella-legal/layers/forms }
+    reuse: { plan: package, from: packages/forms }
     doneWhen:
       - Every public form checks the captcha on the server and rejects a filled honeypot.
       - It ships as its own ticket, before the first form.

@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { httpError, stubNitro } from "@joinery/configs/vitest/utils/nitro";
-import { assertForm } from "#layers/forms/server/utils/assertForm";
+import { assertForm } from "@joinery/forms/server/assertForm";
 import { MANUSCRIPT_MAX_BYTES } from "#layers/publish/shared/schemas/submission";
 
 const nitro = vi.hoisted(() => ({

@@ -174,7 +174,8 @@ A Nuxt app's `tsconfig.json` is `files: []` plus references into `.nuxt/`, so an
 fails while that directory is missing. Two mechanisms cover it. In [`nx.json`](./nx.json), `lint`,
 `typecheck`, `test`, `test:coverage` and `build` depend on a `nuxt-prepare` target that only
 exists where a project defines that script — currently every app: `alba-tomico`,
-`developer-portal`, `huella-legal`, `marina-roustan`, `wp-editor` and `portfolio`. Everything else
+`developer-portal`, `huella-legal`, `marina-roustan`, `wp-editor` and `portfolio`, plus the
+`forms` package, which is a Nuxt layer. Everything else
 is covered by
 [`prepareNuxt.mjs`](./packages/configs/src/vitest/setup/prepareNuxt.mjs), which every Vitest preset carries
 and which runs `nuxi prepare` when a project has a `nuxt.config.ts` and no `.nuxt`: the per-spec

@@ -1,4 +1,4 @@
-import type { Challenge } from "#layers/forms/app/types/Challenge";
+import type { Challenge } from "@joinery/forms/types/Challenge";
 import { serveEndpoint, withSetup } from "@joinery/configs/vitest/utils/nuxt";
 import { readBody } from "h3";
 import { describe, expect, it, vi } from "vitest";

@@ -64,6 +64,7 @@ A first-screen screenshot hides most of what makes a site good. For each shortli
 | The home page at 390 and 1280 px, **full page** | Playwright from the workspace, a script in the scratchpad; scroll to the bottom first so lazy content loads, and wait out any intro |
 | Two or three inner pages, chosen to match the project's page types | The site's own nav |
 | Type and colour, measured | In the same capture script, every visible text element's computed font family and size, and the most-painted colours, per page and width. Not `pnpm brand:extract`: it merges every URL into one brand and outputs build tokens, not a comparison |
+| The site's own tokens | The CSS custom properties on `:root` and `body`, read in the same script. Where a site names its scale (`--color-bg-level-3`, `--text-xl`), that's its real system; the computed values only show what one page happened to use |
 | Motion and interaction | Open it in a real browser; note what moves, when, and whether the page works without it |
 
 Keep the captures in the scratchpad. Third-party screenshots are not committed.
@@ -108,6 +109,9 @@ The analyses are evidence. The synthesis is the deliverable.
 3. **How to make it work here.** Each kept pattern becomes a concrete rule for the project's own
    pages and components: which page type, which component, which token. A pattern that can't be
    expressed in the project's stack, or fails its contrast floor, is rejected here, not in the lab.
+   Write scarce things as closed lists: "ochre only on the primary button and the hero sun", not
+   "ochre on calls to action". A lab direction can be checked against a list, but not against a
+   general tendency.
 4. **The anti-list.** The project's current stock traits and the failures from step 4, as checks a
    lab direction must pass.
 

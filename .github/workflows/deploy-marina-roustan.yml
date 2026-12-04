@@ -70,9 +70,11 @@ jobs:
               # Without `.nuxt`, Nx's graph step prepares it for Vitest, whose tsconfig fails the typecheck.
               run: |
                   pnpm exec nx nuxt-prepare @joinery/marina-roustan
-                  pnpm exec nx build-static @joinery/marina-roustan
+                  pnpm exec nx build @joinery/marina-roustan
               env:
                   NUXT_SITE_ENV: ${{ steps.changes.outputs.site-env }}
+                  NITRO_PRESET: cloudflare_pages
+                  NUXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.MARINA_ROUSTAN_TURNSTILE_SITE_KEY }}
 
             - id: cloudflare
               if: steps.changes.outputs.build == 'true'
@@ -83,7 +85,7 @@ jobs:
                   # The action `pnpm add`s a missing wrangler at the workspace root, which pnpm refuses.
                   workingDirectory: apps/marina-roustan
                   command: >-
-                      pages deploy .output/public --project-name=marina-roustan
+                      pages deploy dist --project-name=marina-roustan
                       --branch=${{ steps.changes.outputs.branch }}
 
             - if: steps.changes.outputs.build == 'true' && github.event_name != 'pull_request'

@@ -20,6 +20,30 @@ Never tune anything to how many agents are running. The ready list is the same f
 hundred. A *Can file now* section means blocks sit unfiled while agents could take them: file them
 before answering (step 2).
 
+## 0.5 When a ticket ships
+
+Once a workflow ticket's PR is open with auto-merge armed, or has merged, close the turn with this
+report. Run `pnpm workflow:next <id>` for it. Don't answer from memory. Until the PR merges, the ticket
+it closes still blocks the tickets behind it, so name what opens once the merge lands.
+
+```md
+✅ #584 Page shell is done — PR #614, merged.
+
+**Next:** #585 Shell, contact, errors — fresh agent.
+**In parallel:** #585 + #587. Hold #586 until the pages it sweeps exist.
+```
+
+- **Next** is the top of *Ready*, the one that unblocks most. Recommend **this session** only when
+  that ticket was blocked by the one that just shipped, builds on the files it touched, and the
+  session is still short. Otherwise, and for every parallel ticket, recommend a **fresh agent**:
+  `/ship-issue <n>` or `start-issue` in a new session, each parallel one in its own worktree
+  (`pnpm worktree:prepare`).
+- **In parallel** lists the *Ready* tickets that can run at the same time. Leave out any two that
+  rewrite the same files, and say why in a few words. A one-line list both tickets edit, like a
+  prerender `ignore`, doesn't count. A sweep over every page, such as accessibility or a quality
+  pass, runs after the pages it checks, not alongside them.
+- Owner tickets waiting on the user go on their own line, before Next.
+
 ## 1. Starting a project
 
 1. Pick the template: `new-website` for a site started from nothing, `website-rebuild` when an

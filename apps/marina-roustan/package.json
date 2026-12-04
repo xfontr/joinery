@@ -27,6 +27,12 @@
           "^production",
           {
             "env": "NUXT_SITE_ENV"
+          },
+          {
+            "env": "NITRO_PRESET"
+          },
+          {
+            "env": "NUXT_PUBLIC_TURNSTILE_SITE_KEY"
           }
         ]
       },
@@ -41,6 +47,12 @@
           },
           {
             "env": "NUXT_SITE_ENV"
+          },
+          {
+            "env": "NITRO_PRESET"
+          },
+          {
+            "env": "NUXT_PUBLIC_TURNSTILE_SITE_KEY"
           }
         ]
       },
@@ -56,6 +68,7 @@
     }
   },
   "dependencies": {
+    "@joinery/forms": "workspace:*",
     "@joinery/nuxt": "workspace:*",
     "@nuxt/content": "^3.17.0",
     "@nuxt/fonts": "catalog:",

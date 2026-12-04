@@ -57,7 +57,7 @@ const shared: object[] = [
 
 const vueOnly: object[] = [
     formatVue,
-    layerIsolation,
+    ...layerIsolation,
     layerImports,
     constTablesVue,
     propsInterface,

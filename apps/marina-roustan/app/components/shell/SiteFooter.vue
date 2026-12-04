@@ -51,6 +51,7 @@
             <ULink v-for="item in site.legal" :key="item.to" raw :to="item.to" class="text-sm">
                 {{ $t(`nav.${item.key}`) }}
             </ULink>
+            <p class="text-sm">{{ $t("footer.cookies") }}</p>
         </template>
     </UFooter>
 </template>

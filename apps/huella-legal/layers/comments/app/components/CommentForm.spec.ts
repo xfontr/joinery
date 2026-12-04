@@ -1,8 +1,7 @@
-import { serveEndpoint, slotStub } from "@joinery/configs/vitest/utils/nuxt";
+import { passingChallenge, rejectWith, serveForm } from "@joinery/forms/testing";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
-import { createError, readBody } from "h3";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
 import CommentForm from "./CommentForm.vue";
 
 const MESSAGES = {
@@ -38,27 +37,7 @@ const REPLY_TO: ReaderComment = {
     paragraphs: ["Hola"],
 };
 
-const challenge = vi.hoisted(() =>
-    vi.fn((send: (token: string) => Promise<unknown>) => send("tok")),
-);
-
-const FormChallenge = slotStub({ challenge });
-
-const serveComments = (respond: () => unknown = () => ({})) => {
-    const received: unknown[] = [];
-
-    serveEndpoint("/api/comments", async (event) => {
-        received.push(await readBody(event));
-
-        return respond();
-    });
-
-    return received;
-};
-
-const rejectWith = (statusCode: number, data?: unknown) => () => {
-    throw createError({ statusCode, data });
-};
+const { FormChallenge } = passingChallenge();
 
 type Wrapper = Awaited<ReturnType<typeof mountSuspended>>;
 
@@ -89,7 +68,7 @@ describe("comment form", () => {
     });
 
     it("sends the trimmed fields as a top-level comment on the article, with the honeypot", async () => {
-        const received = serveComments();
+        const received = serveForm("/api/comments");
         const wrapper = await mount();
 
         await fill(wrapper, { ...FIELDS, name: ` ${FIELDS.name} ` });
@@ -101,7 +80,7 @@ describe("comment form", () => {
     });
 
     it("sends a reply under the comment it answers, and says whom it answers", async () => {
-        const received = serveComments();
+        const received = serveForm("/api/comments");
         const wrapper = await mount({ replyTo: REPLY_TO });
 
         await fill(wrapper, FIELDS);
@@ -133,7 +112,7 @@ describe("comment form", () => {
     });
 
     it("refuses a comment past the length WordPress would take, without sending it", async () => {
-        const received = serveComments();
+        const received = serveForm("/api/comments");
         const wrapper = await mount();
 
         await fill(wrapper, { ...FIELDS, content: "x".repeat(5001) });
@@ -151,7 +130,7 @@ describe("comment form", () => {
     ] as const)(
         "tells the reader why the comment failed when it was %s, keeping the form",
         async (failure, status) => {
-            serveComments(rejectWith(status));
+            serveForm("/api/comments", rejectWith(status));
             const wrapper = await mount();
 
             await fill(wrapper, FIELDS);
