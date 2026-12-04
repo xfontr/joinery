@@ -310,7 +310,7 @@
             "label": "Acepto que Huella Legal use mis datos para responder a este mensaje",
             "name": "Consentimiento"
         },
-        "reach": {
+        "email": {
             "label": "Correo electrónico",
             "name": "Correo electrónico",
             "placeholder": "nombre{'@'}ejemplo.es"

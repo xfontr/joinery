@@ -7,7 +7,7 @@ import ContactForm from "./ContactForm.vue";
 const MESSAGES = {
     contactForm: {
         consent: { label: "consent label", name: "consent" },
-        reach: { label: "email label", name: "email", placeholder: "placeholder" },
+        email: { label: "email label", name: "email", placeholder: "placeholder" },
         error: { description: "error description", title: "error title" },
         errors: { invalid: "invalid value", required: "required value" },
         message: { label: "message label", name: "message" },
@@ -22,7 +22,7 @@ const MESSAGES = {
 
 const FIELDS = {
     name: "Lucía Pérez",
-    reach: "lucia@ejemplo.es",
+    email: "lucia@ejemplo.es",
     message: "Una pregunta sobre un artículo.",
 };
 
@@ -33,10 +33,10 @@ type Wrapper = Awaited<ReturnType<typeof mountSuspended>>;
 const mount = () => mountSuspended(ContactForm, { global: { stubs: { FormChallenge } } });
 
 const fill = async (wrapper: Wrapper, fields: Partial<typeof FIELDS>, consent = true) => {
-    const { name = "", reach = "", message = "" } = fields;
+    const { name = "", email = "", message = "" } = fields;
 
     await wrapper.find("input[autocomplete=name]").setValue(name);
-    await wrapper.find("input[type=email]").setValue(reach);
+    await wrapper.find("input[type=email]").setValue(email);
     await wrapper.find("textarea").setValue(message);
     if (consent) await wrapper.find("[role=checkbox]").trigger("click");
 };
@@ -55,7 +55,7 @@ describe("contact form", () => {
         const received = serveForm("/api/contact");
         const wrapper = await mount();
 
-        await fill(wrapper, { ...FIELDS, reach: ` ${FIELDS.reach} ` });
+        await fill(wrapper, { ...FIELDS, email: ` ${FIELDS.email} ` });
         await submit(wrapper);
 
         expect(received).toEqual([{ ...FIELDS, consent: true, honeypot: "", token: "tok" }]);
@@ -76,7 +76,7 @@ describe("contact form", () => {
         const received = serveForm("/api/contact");
         const wrapper = await mount();
 
-        await fill(wrapper, { name: "   ", reach: "lucia@" });
+        await fill(wrapper, { name: "   ", email: "lucia@" });
         await submit(wrapper);
 
         const links = wrapper.findAll("[role=alert] a");
@@ -111,7 +111,7 @@ describe("contact form", () => {
     });
 
     it("words the server's codes on their fields and in the summary", async () => {
-        serveForm("/api/contact", rejectWith(422, [{ name: "reach", message: "invalid" }]));
+        serveForm("/api/contact", rejectWith(422, [{ name: "email", message: "invalid" }]));
         const wrapper = await mount();
 
         await fill(wrapper, FIELDS);

@@ -70,6 +70,7 @@
   "dependencies": {
     "@iconify-json/lucide": "^1.2.147",
     "@joinery/content": "workspace:*",
+    "@joinery/forms": "workspace:*",
     "@joinery/nuxt": "workspace:*",
     "@joinery/observability": "workspace:*",
     "@netlify/blobs": "^11.1.7",
@@ -98,7 +99,6 @@
   "devDependencies": {
     "@faker-js/faker": "^10.6.0",
     "@joinery/configs": "workspace:*",
-    "@joinery/forms": "workspace:*",
     "@nuxt/test-utils": "^4.3.2",
     "@playwright/test": "catalog:",
     "@storybook/vue3-vite": "^10.6.0",

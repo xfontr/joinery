@@ -1,6 +1,6 @@
 import { useFormPost } from "@joinery/forms/composables/useFormPost";
 import type { CommentError } from "#layers/comments/shared/schemas/comment";
-import type { CommentRequest } from "#layers/comments/shared/types/CommentRequest";
+import type { CommentRequest } from "#layers/comments/app/types/CommentRequest";
 
 export type PostCommentFailure = "closed" | "duplicate" | "flood" | "unavailable";
 

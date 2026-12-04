@@ -1,4 +1,5 @@
 import type { FormError } from "@nuxt/ui";
+import { email } from "@joinery/forms/schemas/fields";
 import * as v from "valibot";
 
 export type SubscriptionIssue = "invalid" | "required" | "rejected";
@@ -8,12 +9,7 @@ export type SubscriptionError = FormError & { message: SubscriptionIssue };
 export const subscriptionSchema = (message: (issue: SubscriptionIssue) => string) =>
     v.config(
         v.object({
-            email: v.pipe(
-                v.string(() => message("required")),
-                v.trim(),
-                v.nonEmpty(() => message("required")),
-                v.email(() => message("invalid")),
-            ),
+            email: email(message),
         }),
         { abortPipeEarly: true },
     );

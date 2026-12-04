@@ -1,0 +1,5 @@
+import { useFormPost } from "@joinery/forms/composables/useFormPost";
+import type { ContactError } from "#layers/contact/shared/schemas/contact";
+import type { ContactRequest } from "#layers/contact/app/types/ContactRequest";
+
+export const useContact = () => useFormPost<ContactRequest, ContactError>("/api/contact");

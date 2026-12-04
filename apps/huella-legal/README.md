@@ -190,12 +190,12 @@ included.
 | [`search`](./layers/search) | `/buscar/` and the header's ⌘K palette |
 | [`comments`](./layers/comments) | The thread and form under an article; posts to WordPress held for moderation |
 | [`newsletter`](./layers/newsletter) | Kit signup, double opt-in |
-| [`contact`](./layers/contact) | The Contacto page and form; the endpoint is [`@joinery/forms`](../../packages/forms/README.md) |
+| [`contact`](./layers/contact) | Contacto, sent through Resend |
 | [`publish`](./layers/publish) | Publicar, with an optional draft attachment |
 | [`interest`](./layers/interest) | The interest calculator at `/calculo-intereses/` ([README](./layers/interest/README.md)) |
 | [`tracking`](./layers/tracking) | Consent banner and third-party scripts, loaded only when an ID is set |
 | [`legacy`](./layers/legacy) | 301s from old WordPress URLs ([README](./layers/legacy/README.md)) |
-| [`forms`](./layers/forms) | The error summary, over [`@joinery/forms`](../../packages/forms/README.md) |
+| [`forms`](./layers/forms) | The success panel and error summary, over [`@joinery/forms`](../../packages/forms/README.md) |
 | [`design`](./layers/design) | Tokens and the Nuxt UI theme ([DESIGN.md](./DESIGN.md)) |
 
 ### Links

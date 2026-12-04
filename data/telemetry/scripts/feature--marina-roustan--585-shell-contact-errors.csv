@@ -49,3 +49,12 @@ at,script,command,target,flags,area,caller,exit,outcome,error,ms
 2026-12-04,invariants,,,,marina-roustan,claude-code,0,ok,,222
 2026-12-04,tasks,unused:check,,outputStyle,marina-roustan,claude-code,0,ok,,500
 2026-12-04,ship,,,,marina-roustan,claude-code,1,refused,,5854
+2026-12-04,ship,,,,marina-roustan,claude-code,1,finding,,479827
+2026-12-04,ci-failures,,,,marina-roustan,claude-code,1,finding,,6554
+2026-12-04,map,,,check,marina-roustan,claude-code,0,ok,,166
+2026-12-04,tasks,check,,,marina-roustan,claude-code,1,finding,,54926
+2026-12-04,map,,,check,marina-roustan,claude-code,0,ok,,201
+2026-12-04,tasks,check,,,marina-roustan,claude-code,1,finding,,48777
+2026-12-04,map,,,check,marina-roustan,claude-code,0,ok,,176
+2026-12-04,tasks,check,,,marina-roustan,claude-code,1,finding,,5247
+2026-12-04,invariants,,,,marina-roustan,claude-code,0,ok,,246

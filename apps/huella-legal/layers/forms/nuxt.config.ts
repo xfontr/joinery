@@ -1,11 +1,9 @@
-// This layer extends the package, so its values outrank the package's defaults; app layers don't
 export default defineNuxtConfig({
     extends: ["@joinery/forms"],
 
     runtimeConfig: {
         mail: {
             from: "info@huellalegal.com",
-            to: "info@huellalegal.com",
         },
     },
 

@@ -1,4 +1,5 @@
 import type { FormError } from "@nuxt/ui";
+import { consent, email, requiredText } from "@joinery/forms/schemas/fields";
 import * as v from "valibot";
 
 export type SubmissionIssue = "invalid" | "long" | "required" | "fileType" | "fileSize";
@@ -49,24 +50,11 @@ export const isManuscript = (filename: string, bytes: Uint8Array): boolean => {
     return type !== undefined && MANUSCRIPT_SIGNATURES[type](bytes);
 };
 
-const text = (message: (issue: SubmissionIssue) => string, maxLength: number) =>
-    v.pipe(
-        v.string(() => message("required")),
-        v.trim(),
-        v.nonEmpty(() => message("required")),
-        v.maxLength(maxLength, () => message("long")),
-    );
-
 export const submissionSchema = (message: (issue: SubmissionIssue) => string) =>
     v.config(
         v.object({
-            name: text(message, MAX_NAME_LENGTH),
-            email: v.pipe(
-                v.string(() => message("required")),
-                v.trim(),
-                v.nonEmpty(() => message("required")),
-                v.email(() => message("invalid")),
-            ),
+            name: requiredText(message, MAX_NAME_LENGTH),
+            email: email(message),
             kind: v.picklist(SUBMISSION_KINDS, () => message("required")),
             title: v.optional(
                 v.pipe(
@@ -76,7 +64,7 @@ export const submissionSchema = (message: (issue: SubmissionIssue) => string) =>
                 ),
                 "",
             ),
-            summary: text(message, MAX_SUMMARY_LENGTH),
+            summary: requiredText(message, MAX_SUMMARY_LENGTH),
             file: v.nullish(
                 v.pipe(
                     v.object({ name: v.string(), size: v.number() }, () => message("fileType")),
@@ -90,11 +78,7 @@ export const submissionSchema = (message: (issue: SubmissionIssue) => string) =>
                     ),
                 ),
             ),
-            // A boolean that must be true, not `literal(true)`, so a checkbox's state fits the input
-            consent: v.pipe(
-                v.boolean(() => message("required")),
-                v.value(true, () => message("required")),
-            ),
+            consent: consent(message),
         }),
         { abortPipeEarly: true },
     );

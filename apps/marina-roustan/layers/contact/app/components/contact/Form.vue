@@ -87,8 +87,12 @@
 import type { Form, FormErrorWithId } from "@nuxt/ui";
 import { useFormSubmission } from "@joinery/forms/composables/useFormSubmission";
 import type { Challenge } from "@joinery/forms/types/Challenge";
-import { useContact } from "@joinery/forms/composables/useContact";
-import { type Contact, type ContactIssue, contactSchema } from "@joinery/forms/schemas/contact";
+import { useContact } from "#layers/contact/app/composables/useContact";
+import {
+    type Contact,
+    type ContactIssue,
+    contactSchema,
+} from "#layers/contact/shared/schemas/contact";
 
 interface Props {
     /** The success panel's heading level, one under the heading the form sits beneath. */
@@ -102,7 +106,7 @@ const { t } = useI18n();
 const { status, errors, send: post } = useContact();
 
 const issueMessage = (issue: ContactIssue): string => t(`contactForm.errors.${issue}`);
-const schema = contactSchema(issueMessage, useRuntimeConfig().public.forms.contact);
+const schema = contactSchema(issueMessage);
 
 const state = reactive<Contact>({ name: "", reach: "", message: "", consent: false });
 

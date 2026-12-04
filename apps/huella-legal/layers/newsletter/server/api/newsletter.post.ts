@@ -1,17 +1,14 @@
-import type { NewsletterRequest } from "#layers/newsletter/shared/types/NewsletterRequest";
 import { subscriptionSchema } from "#layers/newsletter/shared/schemas/subscription";
 import { addSubscriber } from "#layers/newsletter/server/adapters/kit";
 
 const schema = subscriptionSchema((issue) => issue);
 
 export default defineEventHandler(async (event): Promise<void> => {
-    const body = (await readBody<Partial<NewsletterRequest> | null>(event)) ?? {};
+    const subscription = await readForm(event, schema);
 
-    if (body.honeypot) return;
+    if (!subscription) return;
 
-    await assertChallenge(event, body.token);
-
-    const { email } = assertForm(schema, body);
+    const { email } = subscription;
 
     await addSubscriber(event, email);
 });
