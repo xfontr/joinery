@@ -1,17 +1,7 @@
-import { readdirSync } from "node:fs";
-import { basename, resolve } from "node:path";
-
 // `@nuxtjs/i18n` imports this too, and loading both at once trips a Node ESM-loader assert
 await import("vue-router/unplugin");
 
 const SITE_URL = "https://marinaroustan.com";
-
-// Each file's name is its `slug`, and nothing links every post yet, so the crawler can't find them
-const CONTENT_ROUTES = ["posts", "pages"].flatMap((dir) =>
-    readdirSync(resolve(import.meta.dirname, "content", dir))
-        .filter((file) => file.endsWith(".md"))
-        .map((file) => `/${basename(file, ".md")}/`),
-);
 
 export default defineNuxtConfig({
     compatibilityDate: "2025-01-15",
@@ -76,9 +66,9 @@ export default defineNuxtConfig({
             failOnError: true,
             crawlLinks: true,
             // Cloudflare Pages answers a missing file with this one, at status 404
-            routes: ["/", "/404.html", ...CONTENT_ROUTES],
-            // The shell links these before any page answers them; #587 and #592 drop theirs
-            ignore: ["/sobre-mi/", "/publicaciones/", "/servicios/"],
+            routes: ["/", "/404.html"],
+            // The shell links this before any page answers it; #592 drops it
+            ignore: ["/servicios/"],
         },
         // Every other path is a file, served free and outside the Functions request quota
         cloudflare: {
