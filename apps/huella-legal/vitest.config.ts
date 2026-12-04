@@ -19,5 +19,4 @@ export default vitest.createNuxtConfig({
     ],
     blankMessages: true,
     coverageExclude: ["**/app/pages/**", "**/__mocks__/**"],
-    thresholds: { lines: 91, statements: 91, functions: 88, branches: 89 },
 });

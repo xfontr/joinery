@@ -112,4 +112,3 @@ axe scan. Conventions are in the [configs README](../../packages/configs/README.
 | Need | Plan |
 | --- | --- |
 | SEO, robots, sitemap | The `seo` key of `@joinery/nuxt`, as alba-tomico turns it on |
-| Coverage thresholds | Once there's code beyond the scaffold |

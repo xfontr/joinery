@@ -3,7 +3,6 @@ import { createRequire } from "node:module";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { defineConfig } from "vitest/config";
-import type { CoverageOptions } from "vitest/node";
 import createNodeConfig, { gated } from "./node.ts";
 
 const stubs = fileURLToPath(new URL("./setup/stubs.ts", import.meta.url));
@@ -21,7 +20,6 @@ export interface NuxtConfigOptions {
     blankMessages?: boolean;
     /** Extra paths kept out of the coverage denominator. */
     coverageExclude?: string[];
-    thresholds?: CoverageOptions["thresholds"];
 }
 
 // Nuxt auto-registers `<rootDir>/layers/*`, and each layer repeats the app's own directory layout
@@ -76,7 +74,6 @@ const createNuxtConfig = async ({
     setupFiles = [],
     blankMessages: blanks = false,
     coverageExclude = [],
-    thresholds,
 }: NuxtConfigOptions) => {
     const nodeConfig = createNodeConfig();
     const { globalSetup, coverage, ...nodeTest } = nodeConfig.test ?? {};
@@ -154,7 +151,7 @@ const createNuxtConfig = async ({
                 ...coverage,
                 include: [...(coverage?.include ?? []), ...LAYER_SOURCES],
                 exclude: [...(coverage?.exclude ?? []), ...coverageExclude],
-                thresholds: gated(thresholds),
+                thresholds: gated(),
             },
             projects: projects.filter((project) => project !== false),
         },

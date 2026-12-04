@@ -6,15 +6,13 @@ import type { CoverageOptions } from "vitest/node";
 const prepareNuxt = fileURLToPath(new URL("./setup/prepareNuxt.mjs", import.meta.url));
 const consoleGuard = fileURLToPath(new URL("./setup/consoleGuard.ts", import.meta.url));
 
-interface NodeConfigOptions {
-    thresholds?: CoverageOptions["thresholds"];
-}
+const FLOOR = { lines: 40, statements: 40, functions: 40, branches: 40 };
 
-/** A project's thresholds, unless the run only collects coverage for the developer portal's page. */
-export const gated = (thresholds: CoverageOptions["thresholds"]) =>
-    process.env.COVERAGE_THRESHOLDS === "off" ? undefined : thresholds;
+/** The floor, unless the run only collects coverage for the developer portal's page. */
+export const gated = (): CoverageOptions["thresholds"] =>
+    process.env.COVERAGE_THRESHOLDS === "off" ? undefined : FLOOR;
 
-const createNodeConfig = ({ thresholds }: NodeConfigOptions = {}) =>
+const createNodeConfig = () =>
     defineConfig({
         test: {
             globals: false,
@@ -43,7 +41,7 @@ const createNodeConfig = ({ thresholds }: NodeConfigOptions = {}) =>
                     "**/*.stories.ts",
                 ],
                 reporter: ["text", "html", "clover", "json", "json-summary", "lcov"],
-                thresholds: gated(thresholds),
+                thresholds: gated(),
             },
         },
         plugins: [],

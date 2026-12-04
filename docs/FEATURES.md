@@ -128,6 +128,7 @@ shortest statement of how a task is meant to go here.
 | `/content-new-vendor` | [`.claude/skills/content-new-vendor/SKILL.md`](../.claude/skills/content-new-vendor/SKILL.md) | [`CLAUDE.md`](../CLAUDE.md) |
 | `/decision-report` | [`.claude/skills/decision-report/SKILL.md`](../.claude/skills/decision-report/SKILL.md) | [`CLAUDE.md`](../CLAUDE.md) |
 | `/doc-drift-check` | [`.claude/skills/doc-drift-check/SKILL.md`](../.claude/skills/doc-drift-check/SKILL.md) | [`CLAUDE.md`](../CLAUDE.md) |
+| `/finish` | [`.claude/skills/finish/SKILL.md`](../.claude/skills/finish/SKILL.md) | [`CLAUDE.md`](../CLAUDE.md) |
 | `/github-issue` | [`.claude/skills/github-issue/SKILL.md`](../.claude/skills/github-issue/SKILL.md) | [`CLAUDE.md`](../CLAUDE.md) |
 | `/house-docs` | [`.claude/skills/house-docs/SKILL.md`](../.claude/skills/house-docs/SKILL.md) | [`CLAUDE.md`](../CLAUDE.md) |
 | `/i18n-new-vendor` | [`.claude/skills/i18n-new-vendor/SKILL.md`](../.claude/skills/i18n-new-vendor/SKILL.md) | [`CLAUDE.md`](../CLAUDE.md) |
