@@ -5,9 +5,9 @@ See [README.md](./README.md) for the commands, the env vars and the test harness
 - **The site's origin is a literal in [`nuxt.config.ts`](./nuxt.config.ts); every per-environment
   value, a CMS or vendor host included, and every secret is an env var with no default.** Declare
   the key empty and let the `NUXT_`-prefixed var fill it at startup, so one build runs in every
-  environment. List one the feature can't work without under `requiredEnv`, and
-  [`modules/requiredEnv.ts`](./modules/requiredEnv.ts) fails a production build naming it. Never
-  re-check it per request. A new env var goes in `.env.example` with a row in the README table.
+  environment. List one the feature can't work without under `joinery.env`, taking
+  [`@joinery/nuxt-baseline`](../../packages/nuxt-baseline/README.md) for it, and a production build
+  fails naming it. Never re-check it per request. A new env var goes in `.env.example` with a row in the README table.
 - **Local dev and e2e never read the live site.** A content source or vendor gets a fake in the
   repo before `pnpm dev` or a spec reads it.
 - **Colour reaches a component only through Nuxt UI's `--ui-*` roles** (`bg-muted`, `text-primary`,

@@ -20,9 +20,9 @@ lives in [`layers/design`](./layers/design), on Nuxt UI and Tailwind v4.
 
 ## Environment
 
-Same mechanism as [huella-legal](../huella-legal/README.md#environment): a variable a feature
-needs goes under `requiredEnv` in [`nuxt.config.ts`](./nuxt.config.ts), checked by
-[`modules/requiredEnv.ts`](./modules/requiredEnv.ts). None is listed yet.
+None is required yet. The first one a feature needs brings in
+[`@joinery/nuxt-baseline`](../../packages/nuxt-baseline/README.md) and goes under `joinery.env`, the
+way [huella-legal](../huella-legal/README.md#environment) lists its own.
 
 | Variable | What it is |
 | --- | --- |
@@ -36,7 +36,7 @@ needs goes under `requiredEnv` in [`nuxt.config.ts`](./nuxt.config.ts), checked 
 
 | Layer | Runs | Where | Command |
 | --- | --- | --- | --- |
-| `node` | Vitest on the [node preset](../../packages/configs/README.md) | `modules/`, `server/`, `shared/`, and `eslint.config.spec.ts` | `pnpm test` |
+| `node` | Vitest on the [node preset](../../packages/configs/README.md) | `eslint.config.spec.ts` | `pnpm test` |
 | `nuxt` | Vitest in a booted Nuxt app on happy-dom, via `@nuxt/test-utils` | `app/` | `pnpm test` |
 | e2e | Playwright, Chromium only, at 390, 768 and 1280 px | [`e2e/`](./e2e) | `pnpm exec nx test:e2e @joinery/marina-roustan` |
 
