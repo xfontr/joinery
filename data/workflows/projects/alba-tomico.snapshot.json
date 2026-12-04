@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-12-04T18:24:34.521Z",
+    "syncedAt": "2026-12-04T18:24:56.855Z",
     "milestone": "Alba Tomico",
     "issues": [
         {
@@ -389,6 +389,7 @@
             "activity": [
                 "2026-12-04",
                 "2026-12-04",
+                "2026-12-04",
                 "2026-12-04"
             ],
             "blockedBy": [],
@@ -398,28 +399,5 @@
             "complexity": null
         }
     ],
-    "noMilestone": [
-        {
-            "number": 617,
-            "title": "Photos load slowly and the landing flip stalls, worst in Safari",
-            "url": "https://github.com/xfontr/joinery/issues/617",
-            "state": "open",
-            "reason": null,
-            "caps": [
-                "seo-performance"
-            ],
-            "createdAt": "2026-12-04T18:22:56Z",
-            "closedAt": null,
-            "activity": [
-                "2026-12-04",
-                "2026-12-04",
-                "2026-12-04"
-            ],
-            "blockedBy": [],
-            "branch": false,
-            "pr": false,
-            "owner": false,
-            "complexity": null
-        }
-    ]
+    "noMilestone": []
 }
