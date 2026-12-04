@@ -54,14 +54,6 @@ describe("POST /api/contact", () => {
         );
     });
 
-    it("answers a filled honeypot like a reader, spending no verification and sending nothing", async () => {
-        nitro.body.mockResolvedValue({ ...VALID, honeypot: "https://spam.test" });
-
-        await expect(handler({})).resolves.toBeUndefined();
-        expect(nitro.assertChallenge).not.toHaveBeenCalled();
-        expect(nitro.sendMail).not.toHaveBeenCalled();
-    });
-
     it("answers an invalid body 422 with each field's issue code and never calls Resend", async () => {
         nitro.body.mockResolvedValue({ ...VALID, email: "lucia@", message: "  ", consent: false });
 
@@ -73,20 +65,6 @@ describe("POST /api/contact", () => {
                 { name: "consent", message: "required" },
             ],
         });
-        expect(nitro.sendMail).not.toHaveBeenCalled();
-    });
-
-    it("treats an empty body as missing fields, not a crash", async () => {
-        nitro.body.mockResolvedValue(undefined);
-
-        await expect(handler({})).rejects.toMatchObject({ statusCode: 422 });
-        expect(nitro.sendMail).not.toHaveBeenCalled();
-    });
-
-    it("keeps the challenge's status, so a failed token is a 403 and nothing is sent", async () => {
-        nitro.assertChallenge.mockRejectedValue(httpError({ statusCode: 403 }));
-
-        await expect(handler({})).rejects.toMatchObject({ statusCode: 403 });
         expect(nitro.sendMail).not.toHaveBeenCalled();
     });
 

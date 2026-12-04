@@ -55,7 +55,7 @@ describe("contact form", () => {
         wrapper.unmount();
     });
 
-    it("replaces itself with the success panel once the message is sent", async () => {
+    it("replaces itself with the success panel once the message is sent, and focuses its heading", async () => {
         serveForm("/api/contact");
         const wrapper = await mount();
 
@@ -64,6 +64,7 @@ describe("contact form", () => {
 
         await vi.waitFor(() => expect(wrapper.text()).toContain("success title"));
         expect(wrapper.find("form").exists()).toBe(false);
+        expect(document.activeElement?.textContent?.trim()).toBe("success title");
         wrapper.unmount();
     });
 
