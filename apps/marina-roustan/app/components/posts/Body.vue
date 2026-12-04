@@ -18,7 +18,7 @@
 import type { PostsCollectionItem } from "@nuxt/content";
 
 interface Props {
-    post: PostsCollectionItem & { lang?: string };
+    post: PostsCollectionItem;
 }
 
 const props = defineProps<Props>();

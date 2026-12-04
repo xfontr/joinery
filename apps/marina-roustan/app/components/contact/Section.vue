@@ -23,7 +23,11 @@
                             variant="outline"
                             size="lg"
                             :label="$t('actions.whatsapp')"
-                        />
+                        >
+                            <template #trailing>
+                                <span class="sr-only">{{ $t("a11y.newTab") }}</span>
+                            </template>
+                        </UButton>
                     </div>
                 </div>
                 <p>
@@ -34,6 +38,7 @@
                         class="underline underline-offset-4"
                     >
                         {{ $t("actions.directions") }}
+                        <span class="sr-only">{{ $t("a11y.newTab") }}</span>
                     </ULink>
                 </p>
             </div>

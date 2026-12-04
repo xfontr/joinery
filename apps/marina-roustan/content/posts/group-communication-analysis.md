@@ -4,6 +4,7 @@ seoTitle: Group communication analysis - Dra. Marina Roustan
 slug: group-communication-analysis
 date: 2020-05-20T16:45:51
 updated: 2020-05-24T10:53:40
+lang: en
 description: This article presents a model of practical implication that derives from an empirical research with observational methodology, describes and analyzes the...
 image: /media/2020/05/huevos.jpg
 ---

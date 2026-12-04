@@ -6,6 +6,8 @@ const schema = z.object({
     date: z.string(),
     updated: z.string(),
     image: z.string().optional(),
+    /** Set on an entry written in another language than the site's Spanish. */
+    lang: z.string().optional(),
 });
 
 export default defineContentConfig({

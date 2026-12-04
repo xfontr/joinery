@@ -111,6 +111,9 @@
             "long": "Es demasiado largo."
         }
     },
+    "a11y": {
+        "newTab": "(se abre en una pestaña nueva)"
+    },
     "header": {
         "menu": "Menú"
     }

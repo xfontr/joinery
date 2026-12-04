@@ -22,7 +22,11 @@
                         variant="outline"
                         size="xl"
                         :label="$t('hero.whatsapp')"
-                    />
+                    >
+                        <template #trailing>
+                            <span class="sr-only">{{ $t("a11y.newTab") }}</span>
+                        </template>
+                    </UButton>
                 </div>
                 <p class="text-base text-muted">
                     {{ $t("hero.proof") }}

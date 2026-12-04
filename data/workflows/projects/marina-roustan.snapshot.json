@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-12-04T11:45:54.976Z",
+    "syncedAt": "2026-12-04T12:18:42.118Z",
     "milestone": "Marina Roustan",
     "issues": [
         {
@@ -336,13 +336,13 @@
             "number": 583,
             "title": "Review the component kit",
             "url": "https://github.com/xfontr/joinery/issues/583",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "component-kit"
             ],
             "createdAt": "2026-12-02T16:41:09Z",
-            "closedAt": null,
+            "closedAt": "2026-12-04T12:18:42.118Z",
             "activity": [],
             "blockedBy": [
                 {
@@ -356,7 +356,7 @@
                     "closedAt": "2026-12-02T17:09:22.790Z"
                 }
             ],
-            "branch": false,
+            "branch": true,
             "pr": false,
             "owner": false,
             "complexity": null
@@ -394,8 +394,8 @@
                 },
                 {
                     "number": 583,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-04T12:18:42.118Z"
                 }
             ],
             "branch": false,
@@ -431,8 +431,8 @@
                 },
                 {
                     "number": 583,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-04T12:18:42.118Z"
                 }
             ],
             "branch": false,
@@ -465,8 +465,8 @@
                 },
                 {
                     "number": 583,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-04T12:18:42.118Z"
                 }
             ],
             "branch": false,
@@ -505,8 +505,8 @@
                 },
                 {
                     "number": 583,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-04T12:18:42.118Z"
                 }
             ],
             "branch": false,
@@ -578,8 +578,8 @@
                 },
                 {
                     "number": 583,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-04T12:18:42.118Z"
                 },
                 {
                     "number": 584,
@@ -700,8 +700,8 @@
             "closedAt": null,
             "activity": [],
             "blockedBy": [],
-            "branch": true,
-            "pr": false,
+            "branch": false,
+            "pr": true,
             "owner": false,
             "complexity": 5
         }
