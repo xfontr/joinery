@@ -131,6 +131,7 @@ like CI. For everything, `pnpm exec nx run-many -t <target>`.
 | `pnpm build` | Build affected projects |
 | `pnpm graph` | Open the Nx project graph |
 | `pnpm docs:map` | Re-render [`docs/FEATURES.md`](./docs/FEATURES.md); `--check` asserts it is current |
+| `pnpm new:app` | Scaffold a Nuxt app of a kind (`site`, `static`, `tool`); [its README](./infrastructure/scripts/src/new-app/README.md) has the flags |
 | `pnpm release:dry` | Preview a release (versioning + changelogs) |
 
 ## Git conventions

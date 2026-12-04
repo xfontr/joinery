@@ -5,6 +5,9 @@ description: Scaffold a new project in this monorepo under packages/, apps/ or i
 
 # Scaffolding a workspace project
 
+**A Nuxt app is not scaffolded here.** `pnpm new:app` writes it, its `@joinery/nuxt-baseline` block
+and its scope row; [its README](../../../infrastructure/scripts/src/new-app/README.md) has the kinds.
+
 Six files have to agree, and two of them live outside the new directory. That is the whole reason
 this skill exists — a scaffold that forgets step 5 lints clean until someone imports it.
 

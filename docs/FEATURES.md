@@ -32,6 +32,7 @@ and are documented once in the [root README](../README.md#getting-started).
 | `pnpm worktree:prepare` | [`package.json`](../package.json) | [`infrastructure/scripts/README.md`](../infrastructure/scripts/README.md) |
 | `pnpm docs:drift` | [`package.json`](../package.json) | [`README.md`](../README.md) |
 | `pnpm docs:map` | [`package.json`](../package.json) | [`README.md`](../README.md) |
+| `pnpm new:app` | [`package.json`](../package.json) | [`README.md`](../README.md) |
 | `pnpm docs:verify` | [`package.json`](../package.json) | [`apps/developer-portal/README.md`](../apps/developer-portal/README.md) |
 | `pnpm invariants:check` | [`package.json`](../package.json) | [`README.md`](../README.md) |
 | `pnpm unused:check` | [`package.json`](../package.json) | [`README.md`](../README.md) |

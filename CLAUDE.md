@@ -119,6 +119,7 @@ changed since `master`, same as CI and the pre-push hook.
 | Is my change green? | `pnpm check` — lint, typecheck and test on affected projects with failing output inline, then `docs:map --check` |
 | What an issue says and points at | `pnpm issue:brief [number]` — no number reads it off the branch |
 | Why CI is red on a PR | `pnpm ci:failures [pr]` — no PR means the current branch's |
+| A new Nuxt app | `pnpm new:app <name> --kind=site\|static\|tool` — never by hand or by copying an app |
 | Branch off an issue | `pnpm issue:pick <number> [--type=…] [--project=…] [--title=…]` — only when asked |
 | A new worktree that won't lint | `pnpm worktree:prepare <path>`, from an installed checkout |
 | The whole workspace | `pnpm exec nx run-many -t <target>` |
@@ -176,8 +177,8 @@ exists where a project defines that script — currently every app: `alba-tomico
 is covered by
 [`prepareNuxt.mjs`](./packages/configs/src/vitest/setup/prepareNuxt.mjs), which every Vitest preset carries
 and which runs `nuxi prepare` when a project has a `nuxt.config.ts` and no `.nuxt`: the per-spec
-targets `@nx/vitest` generates, and a bare `pnpm vitest`. A new Nuxt app needs the
-script added by hand, and Nx **silently drops** an edge naming a target a project doesn't have, so
+targets `@nx/vitest` generates, and a bare `pnpm vitest`. `pnpm new:app` writes the script; an
+app made any other way needs it added by hand, and Nx **silently drops** an edge naming a target a project doesn't have, so
 the symptom is `lint` failing to parse every file rather than anything mentioning `.nuxt`.
 [`0015`](./docs/decisions/0015-nuxt-prepare-wiring.md) has the measurements and
 [`0024`](./docs/decisions/0024-nuxt-prepare-test-edge.md) why `test` and `test:coverage` have the edge.
