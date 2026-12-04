@@ -1,9 +1,14 @@
+import { readFileSync } from "node:fs";
 import { createI18n } from "vue-i18n";
 
 type Messages = Record<string, unknown>;
 
 // vue-i18n types messages by schema, and a locale file read as JSON has none
 type AnyMessages = NonNullable<Parameters<typeof createI18n>[0]["messages"]>;
+
+/** A locale file's messages, read from the same file the build bundles. */
+export const readMessages = (file: URL): Messages =>
+    JSON.parse(readFileSync(file, "utf8")) as Messages;
 
 /**
  * A `t` over one locale's messages, worded by vue-i18n itself, that throws on a key the messages

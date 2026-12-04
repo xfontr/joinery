@@ -129,7 +129,8 @@ Public values that are the same everywhere (site URL, sender, inboxes) are liter
 
 Copy lives in [`i18n/locales/es-ES.json`](./i18n/locales/es-ES.json), handed straight to
 `@nuxtjs/i18n` with no TMS (Tolgee's 500-key cap was outgrown). One locale, `no_prefix`, no browser
-detection. Specs see keys, not copy: [`vitest.setup.ts`](./vitest.setup.ts) empties the messages.
+detection. Specs see keys, not copy: `blankMessages` in [`vitest.config.ts`](./vitest.config.ts)
+empties the messages.
 
 ### Copy keys
 

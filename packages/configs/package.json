@@ -11,6 +11,7 @@
       "import": "./src/index.ts"
     },
     "./playwright/setup/server": "./src/playwright/setup/server.ts",
+    "./playwright/setup/vendors": "./src/playwright/setup/vendors.ts",
     "./playwright/utils/a11y": "./src/playwright/utils/a11y.ts",
     "./playwright/utils/i18n": "./src/playwright/utils/i18n.ts",
     "./playwright/utils/test": "./src/playwright/utils/test.ts",
@@ -53,6 +54,7 @@
     "eslint-plugin-vue": "^10.9.1",
     "globals": "^17.6.0",
     "h3": "^1.15.11",
+    "msw": "^3.0.1",
     "typescript": "catalog:",
     "typescript-eslint": "^8.60.0",
     "vitest": "catalog:",
@@ -64,6 +66,7 @@
     "@nuxt/test-utils": "^4.3.2",
     "@playwright/test": "catalog:",
     "@vue/test-utils": "^2.4.11",
+    "msw": "^3.0.1",
     "vue": "catalog:"
   },
   "peerDependenciesMeta": {
@@ -74,6 +77,9 @@
       "optional": true
     },
     "@vue/test-utils": {
+      "optional": true
+    },
+    "msw": {
       "optional": true
     },
     "vue": {

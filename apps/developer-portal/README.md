@@ -63,7 +63,7 @@ cores but never another feature. `eslint.layerBoundaries` in [`eslint.config.ts`
 
 The interface's copy is in [`en.json`](./i18n/locales/en.json) through `$t()`, keyed the
 way [huella-legal's are](../huella-legal/README.md#copy-keys). Specs see keys, not copy:
-[`vitest.setup.ts`](./vitest.setup.ts) empties the messages.
+`blankMessages` in [`vitest.config.ts`](./vitest.config.ts) empties the messages.
 
 ## The payload
 

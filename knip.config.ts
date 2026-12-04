@@ -50,6 +50,8 @@ export default {
         "packages/configs": {
             // A spec runs @playwright/test's `playwright` binary by path
             ignoreDependencies: ["playwright"],
+            // Nuxt's alias, which exists only inside the app the setup file runs in
+            ignoreUnresolved: ["#app"],
         },
         "packages/nuxt-baseline": {
             // The seo feature installs them by the path `import.meta.resolve` gives, never an import

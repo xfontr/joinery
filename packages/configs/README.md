@@ -48,8 +48,8 @@ export default vitest.createNodeConfig(); // or createVueConfig(viteConfig) / cr
 
 ### Nuxt apps
 
-`createNuxtConfig({ root, nodeSpecs?, setupFiles?, coverageExclude?, thresholds? })` builds three
-projects, each covering the app root and every `layers/*`:
+`createNuxtConfig({ root, nodeSpecs?, setupFiles?, blankMessages?, coverageExclude?, thresholds? })`
+builds three projects, each covering the app root and every `layers/*`:
 
 | Project | Specs | Environment |
 | --- | --- | --- |
@@ -59,6 +59,8 @@ projects, each covering the app root and every `layers/*`:
 
 - In the shared `nuxt` project, a spec must restore anything global it changes (fake timers, stubbed
   globals, the DOM) in `afterEach`, or the next file breaks without naming the cause.
+- `blankMessages: true` empties the i18n messages before every `nuxt` spec, so a `t()` renders its
+  key and a reworded string never fails a spec. A spec that needs copy merges its own messages.
 - Helpers: [`vitest/utils/nuxt`](./src/vitest/utils/nuxt.ts) (`withSetup`, `serveEndpoint`,
   `slotStub`) and [`vitest/utils/nitro`](./src/vitest/utils/nitro.ts) (`stubNitro()` before the
   dynamic `import()` of a server file).
@@ -80,9 +82,11 @@ export default playwright.createConfig({ port, command, env });
   (lint enforces it). Any browser console output fails the test unless `allowedConsole` matches it;
   `page.goto` waits for hydration.
 - The server preload calls `recordServerConsole()` from `@joinery/configs/playwright/setup/server`,
-  and teardown fails the run on anything the server logged.
+  and teardown fails the run on anything the server logged. An app with vendors calls
+  `fakeVendors(...handlers)` from [`setup/vendors`](./src/playwright/setup/vendors.ts) instead,
+  which also fails any request no MSW handler answers.
 - Helpers: [`utils/a11y`](./src/playwright/utils/a11y.ts) (`axeViolations`, asserted with `toEqual([])`) and
-  [`utils/i18n`](./src/playwright/utils/i18n.ts) (`createT`, `rawKeysIn`).
+  [`utils/i18n`](./src/playwright/utils/i18n.ts) (`readMessages`, `createT`, `rawKeysIn`).
 - `@playwright/test` must stay a `catalog:` entry; a second resolved copy fails every spec.
 
 ## What the ESLint factories bundle
@@ -103,7 +107,7 @@ after its factory:
 | `eslint.layerBoundaries({ cores, kit })` | Enforces Nuxt layer directions, auto-imports included | `huella-legal`, `developer-portal` |
 | `eslint.routeMeta` | Every Nitro route has `defineRouteMeta` with `tags` and `summary` | `huella-legal` |
 | `eslint.i18nKeys(localeGlob)` | Every static `t()` key exists | `huella-legal` |
-| `eslint.tailwind(entryPoint)` | `better-tailwindcss` rules | Every app |
+| `eslint.tailwind(entryPoint, bans?)` | `better-tailwindcss` rules, plus `no-restricted-classes` from `bans`: `roles` (palette steps), `typeValues`, `colourValues`, `brackets` and the app's own `restrict` | Every app |
 | `eslint.pureDomain` | No I/O, `process` or `adapters/` in `domain/` | `infrastructure/scripts` |
 
 A rule for everyone goes in `lib/`; a rule for one flavour goes in its factory. The

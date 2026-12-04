@@ -1,10 +1,7 @@
-import { readFileSync } from "node:fs";
-import { createT } from "@joinery/configs/playwright/utils/i18n";
+import { createT, readMessages } from "@joinery/configs/playwright/utils/i18n";
 import { NOT_FOUND_DOCUMENT } from "@joinery/configs/playwright/utils/test";
 
-const MESSAGES = JSON.parse(
-    readFileSync(new URL("../i18n/locales/en.json", import.meta.url), "utf8"),
-) as Record<string, unknown>;
+const MESSAGES = readMessages(new URL("../i18n/locales/en.json", import.meta.url));
 
 /** The app's copy by key, read from the same file the build bundles. */
 export const t = createT(MESSAGES);

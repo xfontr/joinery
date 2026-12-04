@@ -54,7 +54,6 @@ export default defineNuxtConfig({
     typescript: {
         typeCheck: "build",
         tsConfig: {
-            include: ["../vitest.setup.ts"],
             vueCompilerOptions: { checkUnknownComponents: true },
         },
     },
