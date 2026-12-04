@@ -90,7 +90,7 @@ extras:
     dependsOn: [imagekit-vendor, landing-contact, grid-views, scatter-layout, project-page]
     summary: The mock views swapped for ImageKit, as responsive renditions sized from metadata and
       ready before the effects that show them.
-    reuse: { plan: method, from: apps/huella-legal/server/plugins/cdn.ts }
+    reuse: { plan: method, from: apps/huella-legal/nuxt.config.ts }
     doneWhen:
       - Every page reads ImageKit, and the mock views in layers/genres/server/adapters/mock.ts are gone.
       - Every image is served through ImageKit transforms with width and height set.
