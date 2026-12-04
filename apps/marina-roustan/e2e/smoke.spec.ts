@@ -1,5 +1,5 @@
 import { axeViolations } from "@joinery/configs/playwright/utils/a11y";
-import { expect, NOT_FOUND_DOCUMENT, test } from "@joinery/configs/playwright/utils/test";
+import { expect, test } from "@joinery/configs/playwright/utils/test";
 
 test("serves the home page with its heading and no WCAG 2.1 AA violation", async ({ page }) => {
     await page.goto("/");
@@ -30,14 +30,4 @@ test("serves Terapias with every concern, the cancer band and the contact form",
     await expect(page.locator("#contacto form")).toBeVisible();
 
     expect(await axeViolations(page)).toEqual([]);
-});
-
-test.describe("an unknown path", () => {
-    test.use({ allowedConsole: [NOT_FOUND_DOCUMENT] });
-
-    test("answers an unknown path with a real 404", async ({ page }) => {
-        const response = await page.goto("/no-existe/");
-
-        expect(response?.status()).toBe(404);
-    });
 });

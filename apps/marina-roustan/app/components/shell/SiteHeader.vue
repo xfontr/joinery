@@ -10,7 +10,12 @@
             overlay: 'md:hidden',
         }"
     >
-        <UNavigationMenu :items variant="link" :aria-label="$t('nav.label')" />
+        <LazyUNavigationMenu
+            hydrate-on-media-query="(min-width: 768px)"
+            :items
+            variant="link"
+            :aria-label="$t('nav.label')"
+        />
 
         <template #right>
             <UButton :to="site.contactPage" color="secondary" :label="$t('actions.appointment')" />
@@ -28,7 +33,7 @@
         </template>
 
         <template #body>
-            <UNavigationMenu
+            <LazyUNavigationMenu
                 :items
                 orientation="vertical"
                 variant="link"
