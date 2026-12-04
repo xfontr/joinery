@@ -1,0 +1,6 @@
+at,script,command,target,flags,area,caller,exit,outcome,error,ms
+2026-12-04,ship,,,,marina-roustan,claude-code,1,finding,,80520
+2026-12-04,dev,,,,marina-roustan,human,0,ok,,353625
+2026-12-04,map,,,check,repo,claude-code,0,ok,,218
+2026-12-04,tasks,check,,,repo,claude-code,0,ok,,16707
+2026-12-04,issue,pick,,title,alba-tomico,claude-code,0,ok,,17943

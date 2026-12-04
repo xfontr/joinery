@@ -13,7 +13,10 @@ export const useLoadedPhotos = (
     const loaded = ref(new Set<string>());
 
     const preload = ({ src, width, height }: Photo) => {
-        const rendition = $img.getSizes(src, { sizes, modifiers: { width, height } });
+        const rendition = $img.getSizes(src, {
+            sizes,
+            modifiers: { width, height, sourceWidth: width, quality: $img.options.quality },
+        });
         const image = new Image();
 
         image.sizes = rendition.sizes ?? "";
