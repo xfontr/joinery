@@ -1,0 +1,5 @@
+{
+    // The spec helpers run under Vitest, outside every tsconfig Nuxt generates
+    "extends": "@joinery/configs/tsconfig/node.json",
+    "include": ["testing/**/*.ts", "eslint.config.ts", "vitest.config.ts"]
+}

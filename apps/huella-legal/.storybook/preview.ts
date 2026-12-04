@@ -24,7 +24,7 @@ const routes = [
 ].map((route) => ({ ...route, component: { render: () => null } }));
 
 sb.mock("../layers/newsletter/app/composables/useNewsletter.ts");
-sb.mock("../layers/contact/app/composables/useContact.ts");
+sb.mock("../../../packages/forms/app/composables/useContact.ts", { spy: true });
 sb.mock("../layers/publish/app/composables/useSubmission.ts");
 sb.mock("../layers/comments/app/composables/usePostComment.ts");
 sb.mock("../../../packages/forms/app/composables/useReplyPace.ts");

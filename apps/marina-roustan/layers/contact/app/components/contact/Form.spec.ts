@@ -1,7 +1,6 @@
-import { serveEndpoint, slotStub } from "@joinery/configs/vitest/utils/nuxt";
+import { passingChallenge, rejectWith, serveForm } from "@joinery/forms/testing";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
-import { createError, readBody } from "h3";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import Form from "./Form.vue";
 
@@ -13,27 +12,7 @@ const MESSAGES = {
     },
 };
 
-const challenge = vi.hoisted(() =>
-    vi.fn((send: (token: string) => Promise<unknown>) => send("tok")),
-);
-
-const FormChallenge = slotStub({ challenge });
-
-const serveContact = (respond: () => unknown = () => ({})) => {
-    const received: unknown[] = [];
-
-    serveEndpoint("/api/contact", async (event) => {
-        received.push(await readBody(event));
-
-        return respond();
-    });
-
-    return received;
-};
-
-const rejectWith = (statusCode: number, data?: unknown) => () => {
-    throw createError({ statusCode, data });
-};
+const { FormChallenge } = passingChallenge();
 
 type Wrapper = Awaited<ReturnType<typeof mountSuspended>>;
 
@@ -58,7 +37,7 @@ describe("contact form", () => {
     });
 
     it("sends the trimmed fields, the consent and an empty honeypot through the challenge", async () => {
-        const received = serveContact();
+        const received = serveForm("/api/contact");
         const wrapper = await mount();
 
         await fill(wrapper, " Lucía Pérez ", " 696 444 088 ");
@@ -77,7 +56,7 @@ describe("contact form", () => {
     });
 
     it("replaces itself with the success panel once the message is sent", async () => {
-        serveContact();
+        serveForm("/api/contact");
         const wrapper = await mount();
 
         await fill(wrapper, "Lucía Pérez", "lucia@ejemplo.es");
@@ -89,7 +68,7 @@ describe("contact form", () => {
     });
 
     it("keeps what the reader wrote and says so when the send fails", async () => {
-        serveContact(rejectWith(502));
+        serveForm("/api/contact", rejectWith(502));
         const wrapper = await mount();
 
         await fill(wrapper, "Lucía Pérez", "lucia@ejemplo.es");
@@ -105,7 +84,7 @@ describe("contact form", () => {
     });
 
     it("puts a field the server refused back on its field and focuses it", async () => {
-        serveContact(rejectWith(422, [{ name: "reach", message: "invalid" }]));
+        serveForm("/api/contact", rejectWith(422, [{ name: "reach", message: "invalid" }]));
         const wrapper = await mount();
 
         await fill(wrapper, "Lucía Pérez", "lucia@ejemplo.es");
@@ -119,7 +98,7 @@ describe("contact form", () => {
     });
 
     it("holds the message back and moves focus to the first field that needs fixing", async () => {
-        const received = serveContact();
+        const received = serveForm("/api/contact");
         const wrapper = await mount();
 
         await fill(wrapper, "Lucía Pérez", "6964");
@@ -133,7 +112,7 @@ describe("contact form", () => {
     });
 
     it("refuses to send without consent", async () => {
-        const received = serveContact();
+        const received = serveForm("/api/contact");
         const wrapper = await mount();
 
         await fill(wrapper, "Lucía Pérez", "lucia@ejemplo.es", false);
@@ -145,7 +124,7 @@ describe("contact form", () => {
     });
 
     it("clears an error as soon as it is fixed once the reader has tried to send", async () => {
-        serveContact();
+        serveForm("/api/contact");
         const wrapper = await mount();
 
         await fill(wrapper, "", "lucia@ejemplo.es");

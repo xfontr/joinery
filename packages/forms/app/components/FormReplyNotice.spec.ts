@@ -4,18 +4,27 @@ import { flushPromises } from "@vue/test-utils";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import FormReplyNotice from "./FormReplyNotice.vue";
 
-const MESSAGES = { formReplyNotice: { description: "slower than usual", title: "slow" } };
+const props = { title: "slow", description: "slower than usual" };
+
+// The package installs no Nuxt UI of its own; the app that extends it does
+const global = {
+    stubs: {
+        UAlert: {
+            props: ["title", "description"],
+            template: "<p>{{ title }} {{ description }}</p>",
+        },
+    },
+};
 
 beforeEach(() => {
     clearNuxtData();
-    useNuxtApp().$i18n.mergeLocaleMessage("es-ES", MESSAGES);
 });
 
 describe("reply notice", () => {
     it("warns until the last slow day has passed", async () => {
         serveEndpoint("/api/replies", () => ({ slowUntil: "2026-08-31" }));
 
-        const wrapper = await mountSuspended(FormReplyNotice);
+        const wrapper = await mountSuspended(FormReplyNotice, { props, global });
 
         await vi.waitFor(() => expect(wrapper.text()).toContain("slower than usual"));
     });
@@ -29,7 +38,7 @@ describe("reply notice", () => {
             return {};
         });
 
-        const wrapper = await mountSuspended(FormReplyNotice);
+        const wrapper = await mountSuspended(FormReplyNotice, { props, global });
 
         await vi.waitFor(() => expect(asked).toBe(true));
         await flushPromises();

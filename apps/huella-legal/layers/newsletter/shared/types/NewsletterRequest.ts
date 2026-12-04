@@ -1,4 +1,4 @@
-import type { FormRequest } from "@joinery/forms/types/FormRequest";
+import type { FormRequest } from "@joinery/forms/shared/FormRequest";
 
 export interface NewsletterRequest extends FormRequest {
     email: string;

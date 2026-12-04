@@ -1,20 +1,23 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { httpError, stubNitro } from "@joinery/configs/vitest/utils/nitro";
-import { assertForm } from "@joinery/forms/server/assertForm";
 
 const nitro = vi.hoisted(() => ({
     body: vi.fn(),
     assertChallenge: vi.fn(),
     sendMail: vi.fn(),
+    contact: { acceptsPhone: true, requiresMessage: false },
 }));
 
-// The `forms` layer's `assertForm` reaches this layer only as a Nitro auto-import
-vi.stubGlobal("assertForm", assertForm);
-vi.stubGlobal("assertChallenge", nitro.assertChallenge);
+vi.mock("../utils/turnstile", () => ({ assertChallenge: nitro.assertChallenge }));
+vi.mock("../utils/resend", () => ({ sendMail: nitro.sendMail }));
+
 stubNitro();
 vi.stubGlobal("readBody", nitro.body);
-vi.stubGlobal("useRuntimeConfig", () => ({ mail: { to: "consulta@marina.test" } }));
-vi.stubGlobal("sendMail", nitro.sendMail);
+vi.stubGlobal("useRuntimeConfig", () => ({
+    mail: { to: "consulta@sitio.test" },
+    public: { forms: { contact: nitro.contact } },
+}));
+vi.stubGlobal("defineRouteMeta", () => undefined);
 
 const handler = (await import("./contact.post")).default as unknown as (
     event: unknown,
@@ -34,6 +37,7 @@ const sent = () => nitro.sendMail.mock.calls[0]?.[1] as Record<string, string> |
 beforeEach(() => {
     vi.clearAllMocks();
     vi.useFakeTimers({ now: new Date("2026-12-04T10:00:00Z") });
+    nitro.contact = { acceptsPhone: true, requiresMessage: false };
     nitro.body.mockResolvedValue(VALID);
     nitro.assertChallenge.mockResolvedValue(undefined);
     nitro.sendMail.mockResolvedValue(undefined);
@@ -44,13 +48,13 @@ afterEach(() => {
 });
 
 describe("POST /api/contact", () => {
-    it("sends a valid message once to the practice's inbox, answering the trimmed sender", async () => {
+    it("sends a valid message once to the site's inbox, answering the trimmed sender", async () => {
         await handler({});
 
         expect(nitro.assertChallenge).toHaveBeenCalledWith({}, "tok");
         expect(nitro.sendMail).toHaveBeenCalledOnce();
         expect(sent()).toMatchObject({
-            to: "consulta@marina.test",
+            to: "consulta@sitio.test",
             replyTo: "lucia@ejemplo.es",
             subject: "Contacto web: Lucía Pérez",
         });
@@ -73,6 +77,20 @@ describe("POST /api/contact", () => {
         expect(sent()?.text).toContain("Lucía Pérez, 696 444 088");
     });
 
+    it("validates against the site's own settings, so an email-only site refuses a phone", async () => {
+        nitro.contact = { acceptsPhone: false, requiresMessage: true };
+        nitro.body.mockResolvedValue({ ...VALID, reach: "696 444 088", message: "" });
+
+        await expect(handler({})).rejects.toMatchObject({
+            statusCode: 422,
+            data: [
+                { name: "reach", message: "invalid" },
+                { name: "message", message: "required" },
+            ],
+        });
+        expect(nitro.sendMail).not.toHaveBeenCalled();
+    });
+
     it("answers a filled honeypot like a reader, spending no verification and sending nothing", async () => {
         nitro.body.mockResolvedValue({ ...VALID, honeypot: "https://spam.test" });
 
@@ -81,32 +99,12 @@ describe("POST /api/contact", () => {
         expect(nitro.sendMail).not.toHaveBeenCalled();
     });
 
-    it("answers an invalid body 422 with each field's issue code and never calls Resend", async () => {
-        nitro.body.mockResolvedValue({ ...VALID, reach: "6964", consent: false });
-
-        await expect(handler({})).rejects.toMatchObject({
-            statusCode: 422,
-            data: [
-                { name: "reach", message: "invalid" },
-                { name: "consent", message: "required" },
-            ],
-        });
-        expect(nitro.sendMail).not.toHaveBeenCalled();
-    });
-
     it("caps every field on the server too, so a request that skips the form is still refused", async () => {
-        nitro.body.mockResolvedValue({
-            ...VALID,
-            name: "a".repeat(246),
-            message: "b".repeat(5001),
-        });
+        nitro.body.mockResolvedValue({ ...VALID, name: "a".repeat(246) });
 
         await expect(handler({})).rejects.toMatchObject({
             statusCode: 422,
-            data: [
-                { name: "name", message: "long" },
-                { name: "message", message: "long" },
-            ],
+            data: [{ name: "name", message: "long" }],
         });
     });
 

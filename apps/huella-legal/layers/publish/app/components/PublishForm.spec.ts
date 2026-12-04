@@ -1,4 +1,5 @@
-import { serveEndpoint, slotStub } from "@joinery/configs/vitest/utils/nuxt";
+import { passingChallenge } from "@joinery/forms/testing";
+import { serveEndpoint } from "@joinery/configs/vitest/utils/nuxt";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -46,11 +47,7 @@ const FIELDS = {
     summary: "La admisibilidad de los mensajes de WhatsApp como prueba.",
 };
 
-const challenge = vi.hoisted(() =>
-    vi.fn((send: (token: string) => Promise<unknown>) => send("tok")),
-);
-
-const FormChallenge = slotStub({ challenge });
+const { FormChallenge } = passingChallenge();
 
 type Parts = Awaited<ReturnType<typeof readMultipartFormData>>;
 

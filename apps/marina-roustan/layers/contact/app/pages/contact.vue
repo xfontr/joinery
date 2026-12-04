@@ -1,7 +1,10 @@
 <template>
     <ContactSection :level="1">
         <div class="flex flex-col gap-6">
-            <FormReplyNotice />
+            <FormReplyNotice
+                :title="$t('formReplyNotice.title')"
+                :description="$t('formReplyNotice.description')"
+            />
             <ContactForm :level="2" />
         </div>
     </ContactSection>

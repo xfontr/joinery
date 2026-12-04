@@ -1,14 +1,13 @@
-import { serveEndpoint, slotStub } from "@joinery/configs/vitest/utils/nuxt";
+import { passingChallenge, rejectWith, serveForm } from "@joinery/forms/testing";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
-import { createError, readBody } from "h3";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import ContactForm from "./ContactForm.vue";
 
 const MESSAGES = {
     contactForm: {
         consent: { label: "consent label", name: "consent" },
-        email: { label: "email label", name: "email", placeholder: "placeholder" },
+        reach: { label: "email label", name: "email", placeholder: "placeholder" },
         error: { description: "error description", title: "error title" },
         errors: { invalid: "invalid value", required: "required value" },
         message: { label: "message label", name: "message" },
@@ -23,41 +22,21 @@ const MESSAGES = {
 
 const FIELDS = {
     name: "Lucía Pérez",
-    email: "lucia@ejemplo.es",
+    reach: "lucia@ejemplo.es",
     message: "Una pregunta sobre un artículo.",
 };
 
-const challenge = vi.hoisted(() =>
-    vi.fn((send: (token: string) => Promise<unknown>) => send("tok")),
-);
-
-const FormChallenge = slotStub({ challenge });
-
-const serveContact = (respond: () => unknown = () => ({})) => {
-    const received: unknown[] = [];
-
-    serveEndpoint("/api/contact", async (event) => {
-        received.push(await readBody(event));
-
-        return respond();
-    });
-
-    return received;
-};
-
-const rejectWith = (statusCode: number, data?: unknown) => () => {
-    throw createError({ statusCode, data });
-};
+const { FormChallenge } = passingChallenge();
 
 type Wrapper = Awaited<ReturnType<typeof mountSuspended>>;
 
 const mount = () => mountSuspended(ContactForm, { global: { stubs: { FormChallenge } } });
 
 const fill = async (wrapper: Wrapper, fields: Partial<typeof FIELDS>, consent = true) => {
-    const { name = "", email = "", message = "" } = fields;
+    const { name = "", reach = "", message = "" } = fields;
 
     await wrapper.find("input[autocomplete=name]").setValue(name);
-    await wrapper.find("input[type=email]").setValue(email);
+    await wrapper.find("input[type=email]").setValue(reach);
     await wrapper.find("textarea").setValue(message);
     if (consent) await wrapper.find("[role=checkbox]").trigger("click");
 };
@@ -73,17 +52,17 @@ describe("contact form", () => {
     });
 
     it("sends the trimmed fields, the consent and the honeypot through the challenge", async () => {
-        const received = serveContact();
+        const received = serveForm("/api/contact");
         const wrapper = await mount();
 
-        await fill(wrapper, { ...FIELDS, email: ` ${FIELDS.email} ` });
+        await fill(wrapper, { ...FIELDS, reach: ` ${FIELDS.reach} ` });
         await submit(wrapper);
 
         expect(received).toEqual([{ ...FIELDS, consent: true, honeypot: "", token: "tok" }]);
     });
 
     it("withholds the request without consent, and blames the checkbox", async () => {
-        const received = serveContact();
+        const received = serveForm("/api/contact");
         const wrapper = await mount();
 
         await fill(wrapper, FIELDS, false);
@@ -94,10 +73,10 @@ describe("contact form", () => {
     });
 
     it("lists every invalid field in a summary that links to it", async () => {
-        const received = serveContact();
+        const received = serveForm("/api/contact");
         const wrapper = await mount();
 
-        await fill(wrapper, { name: "   ", email: "lucia@" });
+        await fill(wrapper, { name: "   ", reach: "lucia@" });
         await submit(wrapper);
 
         const links = wrapper.findAll("[role=alert] a");
@@ -115,7 +94,7 @@ describe("contact form", () => {
             release = resolve;
         });
 
-        serveContact(() => pending.then(() => ({})));
+        serveForm("/api/contact", () => pending.then(() => ({})));
         const wrapper = await mount();
 
         await fill(wrapper, FIELDS);
@@ -132,7 +111,7 @@ describe("contact form", () => {
     });
 
     it("words the server's codes on their fields and in the summary", async () => {
-        serveContact(rejectWith(422, [{ name: "email", message: "invalid" }]));
+        serveForm("/api/contact", rejectWith(422, [{ name: "reach", message: "invalid" }]));
         const wrapper = await mount();
 
         await fill(wrapper, FIELDS);
@@ -147,7 +126,7 @@ describe("contact form", () => {
     });
 
     it("announces a failed request and keeps the form for a retry", async () => {
-        serveContact(rejectWith(500));
+        serveForm("/api/contact", rejectWith(500));
         const wrapper = await mount();
 
         await fill(wrapper, FIELDS);
@@ -158,7 +137,7 @@ describe("contact form", () => {
     });
 
     it("replaces the form with the success panel, so nobody sends the message twice", async () => {
-        serveContact();
+        serveForm("/api/contact");
         const wrapper = await mount();
 
         await fill(wrapper, FIELDS);

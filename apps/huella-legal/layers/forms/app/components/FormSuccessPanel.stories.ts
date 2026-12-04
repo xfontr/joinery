@@ -1,12 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
-import FormSuccessPanel from "./FormSuccessPanel.vue";
+import FormSuccessPanel from "@joinery/forms/components/FormSuccessPanel.vue";
 
 const meta: Meta<typeof FormSuccessPanel> = {
     component: FormSuccessPanel,
     args: {
         title: "Recibido. Gracias, María-José.",
-        action: { label: "Enviar otra propuesta", to: "#" },
     },
     render: (args) => ({
         components: { FormSuccessPanel },
@@ -20,6 +19,4 @@ export default meta;
 
 type Story = StoryObj<typeof FormSuccessPanel>;
 
-export const WithAction: Story = {};
-
-export const TitleOnly: Story = { args: { action: undefined } };
+export const Sent: Story = {};

@@ -7,6 +7,7 @@ export default defineNuxtConfig({
         },
 
         mail: {
+            to: "",
             baseURL: "https://api.resend.com",
             apiKey: "",
             from: "",
@@ -18,6 +19,10 @@ export default defineNuxtConfig({
         },
 
         public: {
+            forms: {
+                contact: { acceptsPhone: false, requiresMessage: true },
+            },
+
             turnstile: {
                 siteKey: "",
             },

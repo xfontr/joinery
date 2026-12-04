@@ -33,12 +33,12 @@
                 <UFormField name="name" :label="$t('contactForm.name.label')" required>
                     <UInput v-model="state.name" autocomplete="name" class="w-full" />
                 </UFormField>
-                <UFormField name="email" :label="$t('contactForm.email.label')" required>
+                <UFormField name="reach" :label="$t('contactForm.reach.label')" required>
                     <UInput
-                        v-model="state.email"
+                        v-model="state.reach"
                         type="email"
                         autocomplete="email"
-                        :placeholder="$t('contactForm.email.placeholder')"
+                        :placeholder="$t('contactForm.reach.placeholder')"
                         class="w-full"
                     />
                 </UFormField>
@@ -79,21 +79,17 @@
 <script setup lang="ts">
 import { useFormSubmission } from "@joinery/forms/composables/useFormSubmission";
 import type { Form } from "@nuxt/ui";
-import {
-    type Contact,
-    type ContactIssue,
-    contactSchema,
-} from "#layers/contact/shared/schemas/contact";
-import { useContact } from "#layers/contact/app/composables/useContact";
+import { type Contact, type ContactIssue, contactSchema } from "@joinery/forms/schemas/contact";
+import { useContact } from "@joinery/forms/composables/useContact";
 
 const { t } = useI18n();
 const { nav } = useAppConfig();
 const { status, errors, send } = useContact();
 
 const issueMessage = (issue: ContactIssue): string => t(`contactForm.errors.${issue}`);
-const schema = contactSchema(issueMessage);
+const schema = contactSchema(issueMessage, useRuntimeConfig().public.forms.contact);
 
-const state = reactive<Contact>({ name: "", email: "", message: "", consent: false });
+const state = reactive<Contact>({ name: "", reach: "", message: "", consent: false });
 
 const form = useTemplateRef<Form<typeof schema>>("form");
 

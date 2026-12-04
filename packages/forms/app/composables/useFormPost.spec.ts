@@ -1,4 +1,4 @@
-import type { FormRequest } from "../types/FormRequest";
+import type { FormRequest } from "../../shared/types/FormRequest";
 import type { Challenge } from "../types/Challenge";
 import { serveEndpoint, withSetup } from "@joinery/configs/vitest/utils/nuxt";
 import type { FormError } from "@nuxt/ui";

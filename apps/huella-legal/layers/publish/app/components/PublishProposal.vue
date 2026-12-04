@@ -19,7 +19,11 @@
                 </ULink>
             </template>
         </I18nT>
-        <FormReplyNotice class="mb-6" />
+        <FormReplyNotice
+            class="mb-6"
+            :title="$t('formReplyNotice.title')"
+            :description="$t('formReplyNotice.description')"
+        />
         <PublishForm />
     </section>
 </template>

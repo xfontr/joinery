@@ -1,7 +1,8 @@
-import type { ContactRequest } from "#layers/contact/shared/types/ContactRequest";
-import { contactSchema, isEmail } from "#layers/contact/shared/schemas/contact";
-
-const schema = contactSchema((issue) => issue);
+import { contactSchema, isEmail } from "../../shared/schemas/contact";
+import type { ContactRequest } from "../../shared/types/ContactRequest";
+import { assertForm } from "../utils/assertForm";
+import { sendMail } from "../utils/resend";
+import { assertChallenge } from "../utils/turnstile";
 
 export default defineEventHandler(async (event): Promise<void> => {
     const body = (await readBody<Partial<ContactRequest> | null>(event)) ?? {};
@@ -10,10 +11,12 @@ export default defineEventHandler(async (event): Promise<void> => {
 
     await assertChallenge(event, body.token);
 
+    const { mail, public: config } = useRuntimeConfig(event);
+    const schema = contactSchema((issue) => issue, config.forms.contact);
     const { name, reach, message } = assertForm(schema, body);
 
     await sendMail(event, {
-        to: useRuntimeConfig(event).mail.to,
+        to: mail.to,
         replyTo: isEmail(reach) ? reach : undefined,
         subject: `Contacto web: ${name}`,
         text: [
@@ -28,7 +31,7 @@ export default defineEventHandler(async (event): Promise<void> => {
 defineRouteMeta({
     openAPI: {
         tags: ["Forms"],
-        summary: "Send a contact message to the practice",
+        summary: "Send a contact message to the site's inbox",
         responses: {
             204: { description: "Sent, or silently dropped when the honeypot is filled" },
             403: { description: "The Turnstile challenge failed" },

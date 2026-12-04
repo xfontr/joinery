@@ -1,13 +1,24 @@
 import type { Meta, StoryObj } from "@storybook/vue3-vite";
-import { expect, mocked } from "storybook/test";
+import { expect, fn, mocked } from "storybook/test";
+import { readonly, ref } from "vue";
 
 import type { FormPostStatus } from "@joinery/forms/composables/useFormPost";
-import { contactIn } from "#layers/contact/app/composables/__mocks__/useContact";
-import { useContact } from "#layers/contact/app/composables/useContact";
+import { useContact } from "@joinery/forms/composables/useContact";
 import ContactForm from "./ContactForm.vue";
+
+/** A controller held in `status`, so a story shows one state and never sends a request. */
+const contactIn = (status: FormPostStatus): ReturnType<typeof useContact> => ({
+    status: readonly(ref(status)),
+    errors: readonly(ref([])),
+    failure: readonly(ref()),
+    send: fn(),
+});
 
 const meta: Meta<typeof ContactForm> = {
     component: ContactForm,
+    beforeEach: () => {
+        mocked(useContact).mockImplementation(() => contactIn("idle"));
+    },
 };
 
 export default meta;

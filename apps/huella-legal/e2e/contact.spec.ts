@@ -14,7 +14,7 @@ const send = async (page: Page, settled: () => Promise<void>) => {
     await expect(async () => {
         await page.getByRole("textbox", { name: t("contactForm.name.label") }).fill("Lucía Pérez");
         await page
-            .getByRole("textbox", { name: t("contactForm.email.label") })
+            .getByRole("textbox", { name: t("contactForm.reach.label") })
             .fill("lucia@ejemplo.test");
         await page
             .getByRole("textbox", { name: t("contactForm.message.label") })
@@ -78,11 +78,11 @@ test.describe("a refused send", () => {
         await answerWith(page, ENDPOINT, 422, {
             statusCode: 422,
             statusMessage: "Invalid message",
-            data: [{ name: "email", message: "invalid" }],
+            data: [{ name: "reach", message: "invalid" }],
         });
         await page.goto(PATH);
 
-        const email = page.getByRole("textbox", { name: t("contactForm.email.label") });
+        const email = page.getByRole("textbox", { name: t("contactForm.reach.label") });
 
         await send(page, () =>
             expect(email).toHaveAttribute("aria-invalid", "true", { timeout: 2000 }),

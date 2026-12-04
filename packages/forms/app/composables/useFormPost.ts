@@ -1,4 +1,4 @@
-import type { FormRequest } from "../types/FormRequest";
+import type { FormRequest } from "../../shared/types/FormRequest";
 import type { Challenge } from "../types/Challenge";
 import type { FormError } from "@nuxt/ui";
 
