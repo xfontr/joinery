@@ -1,0 +1,39 @@
+---
+name: finish
+description: Commit the branch's work, push it, open the PR and arm auto-merge, in one go and without asking. Use when the owner says "finish", "finish it", "finish this" or "finish and ship" about the work in progress. That word is the ask CLAUDE.md requires before touching git.
+---
+
+# 🏁 Finish
+
+"Finish" means commit, push, open the PR and set it to auto-merge, now and with no questions.
+[`pnpm issue:ship`](../../../infrastructure/scripts/src/ship/README.md) does everything after the commit.
+
+## Steps
+
+1. **Check the branch.** Work from the checkout the work is in; a worktree session's branch is
+   in its own directory. It must match `^(hotfix|fix|feature|release)/[^/]+/[0-9]+-.+`. On
+   `master` or a branch that doesn't match, stop and say so in one line.
+2. **Close the workflow block, if there is one.** When the branch's issue is in a
+   `data/workflows/projects/*.snapshot.json`, the PR must carry an `estimate` line for it in the
+   project's diary and `pnpm workflow:sync <id> --close`.
+   [`workflow-close.sh`](../../hooks/workflow-close.sh) blocks the ship without them.
+3. **Run `pnpm check` once**, with a long timeout. If it fails, fix the problem when it's in this
+   branch's work. Otherwise stop and report it in one line.
+4. **Commit** everything the work touched, and nothing it didn't: no `.wrangler/`, no
+   scratch files, no secrets. Use one Conventional Commit per logical change, shaped
+   `type(<area>): [#N] subject`, where `<area>` is the branch's middle segment. The type is
+   lower-case and the subject isn't capitalised. End the message with the session's attribution
+   line.
+5. **Ship:** `pnpm issue:ship`. It pushes, opens the PR (or reuses the open one), arms auto-merge
+   and watches the checks. It opens a new PR with `--fill`, which copies the commit messages into
+   the body, so then run `gh pr edit --body` with a short summary, `Closes #N` and the PR
+   attribution line.
+6. **Report** the PR link and how the checks went, in two lines.
+
+## Rules
+
+- Don't ask before any step; saying "finish" was the go-ahead.
+- Never merge by hand, never use `--admin`, and never skip hooks with `--no-verify`.
+- A side problem that isn't this branch's work gets one line, not a detour.
+- A red check after the push: run `pnpm ci:failures`. Fix it on the same branch when it's this
+  branch's work, then run `pnpm issue:ship` again.

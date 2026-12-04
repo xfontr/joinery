@@ -6,6 +6,8 @@ date: 2020-05-24T10:36:38
 updated: 2020-05-24T10:36:40
 description: La posición del análisis en el ámbito forense es necesario si se trata de determinar el grado de responsabilidad objetiva de un acusado/a.
 image: /media/2020/05/Estatua-Lug.jpg
+imageWidth: 330
+imageHeight: 440
 ---
 
 ### El lugar de las competencias valorativas, analíticas y éticas del psicólogo/a forense.

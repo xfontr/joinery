@@ -27,7 +27,16 @@ from WordPress and read through Nuxt Content. [`content.config.ts`](./content.co
 | Path | Holds |
 | --- | --- |
 | [`content/posts/`](./content/posts), [`content/pages/`](./content/pages) | One file per post or page: `title`, `seoTitle`, `slug`, `date`, `updated`, `description`, `image`, then the body |
-| `public/media/` | The images they use, at WordPress's upload path |
+| `public/media/` | The images they use, at WordPress's upload path, renamed to ASCII |
+
+A post's `image` carries `imageWidth` and `imageHeight` in pixels, and an image in a body takes
+`{width="…" height="…"}`, so both reserve their space before they load.
+
+## Images
+
+Every image goes through `<NuxtImg>` on the default IPX provider, Markdown bodies included. The
+prerender writes each size a page asks for under `_ipx/`, so the deploy needs no image service.
+IPX can't open a file whose name isn't ASCII, and the build fails naming the image.
 
 ## Copy
 
@@ -36,9 +45,9 @@ Every string a component shows is in [`i18n/locales/es.json`](./i18n/locales/es.
 
 ## Environment
 
-None is required yet. The first one a feature needs brings in
-[`@joinery/nuxt`](../../packages/nuxt/README.md) and goes under `joinery.env`, the
-way [huella-legal](../huella-legal/README.md#environment) lists its own.
+None is required yet. The first one a feature needs goes under `joinery.env` of
+[`@joinery/nuxt`](../../packages/nuxt/README.md), the way
+[huella-legal](../huella-legal/README.md#environment) lists its own.
 
 | Variable | What it is |
 | --- | --- |
@@ -62,9 +71,24 @@ only hosts.
 | Pull request | A preview on the `pr-<number>` branch, listed with every other app's in the PR's one previews comment ([`pr-previews.yml`](../../.github/workflows/pr-previews.yml)) |
 | By hand | Production |
 
+- `nx build-static` switches Nitro to its `cloudflare_pages_static` preset, which writes the
+  route-rule headers, `@joinery/nuxt`'s `security` set included, to `.output/public/_headers`.
+  `nx build`, which e2e serves, stays a Node server.
 - `NUXT_SITE_ENV` is set by the workflow at build time, since a prerendered page bakes it in.
 - `CLOUDFLARE_API_TOKEN` is shared with the portal and the portfolio. Fork and Dependabot PRs get
   none and pass without a preview.
+
+## Rendering and caching
+
+Every route is prerendered, and Cloudflare serves files only.
+
+| Path | Rendering | Cached |
+| --- | --- | --- |
+| Pages, posts, `/_ipx/*` images | Prerendered at build | Cloudflare's default, `max-age=0, must-revalidate`: a browser asks again on every visit |
+| `/_nuxt/*` | Built once, hashed | `immutable` for a year, from Nuxt's own route rules |
+
+An edit reaches readers in one way: a push to `master` that touches the app or `content/`
+rebuilds the whole site and deploys it, and the new deploy replaces every page at once.
 
 ## Testing
 
@@ -87,5 +111,4 @@ axe scan. Conventions are in the [configs README](../../packages/configs/README.
 
 | Need | Plan |
 | --- | --- |
-| SEO, robots, sitemap | The `@nuxtjs/*` SEO modules, as huella-legal has them |
-| Coverage thresholds | Once there's code beyond the scaffold |
+| SEO, robots, sitemap | The `seo` key of `@joinery/nuxt`, as alba-tomico turns it on |

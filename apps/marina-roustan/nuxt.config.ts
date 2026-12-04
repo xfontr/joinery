@@ -16,7 +16,19 @@ const CONTENT_ROUTES = ["posts", "pages"].flatMap((dir) =>
 export default defineNuxtConfig({
     compatibilityDate: "2025-01-15",
 
-    modules: ["@nuxtjs/i18n", "@nuxt/ui", "@nuxt/fonts", "@nuxt/content"],
+    modules: [
+        "@nuxtjs/i18n",
+        "@nuxt/ui",
+        "@nuxt/fonts",
+        "@nuxt/image",
+        "@nuxt/content",
+        "@joinery/nuxt",
+    ],
+
+    joinery: {
+        performance: true,
+        security: true,
+    },
 
     i18n: {
         locales: [{ code: "es", language: "es-ES", file: "es.json" }],
@@ -45,6 +57,15 @@ export default defineNuxtConfig({
 
     typescript: {
         typeCheck: "build",
+    },
+
+    hooks: {
+        // The static preset drops route-rule headers, and this one writes them to `_headers`
+        "nitro:config": (config) => {
+            if (!config.static) return;
+            config.preset = "cloudflare_pages_static";
+            config.output = { dir: ".output/public", publicDir: ".output/public" };
+        },
     },
 
     $production: {

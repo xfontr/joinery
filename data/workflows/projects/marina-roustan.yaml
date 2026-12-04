@@ -42,3 +42,7 @@ settled:
   lab-review:
     status: skipped
     note: Added to the template after the design was approved in #465.
+  observability:
+    status: skipped
+    on: 2026-12-04
+    note: The owner wants no Grafana telemetry on this site; dropped when #463 folded into #607.

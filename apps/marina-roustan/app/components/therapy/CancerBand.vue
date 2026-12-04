@@ -1,8 +1,9 @@
 <template>
     <section class="bg-inverted text-inverted">
         <UContainer class="grid items-center gap-12 py-24 md:grid-cols-[1fr_1.5fr] md:py-32">
-            <img
+            <NuxtImg
                 :src="book.image"
+                sizes="192px md:288px"
                 :alt="$t('cancer.cover', { title: book.title })"
                 width="500"
                 height="800"

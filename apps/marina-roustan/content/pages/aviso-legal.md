@@ -6,6 +6,8 @@ date: 2020-05-20T17:30:03
 updated: 2022-05-01T17:04:53
 description: El presente aviso legal regula la política de privacidad y las condiciones del uso de las páginas web marinaroustan.com o roustan.org, de la que es...
 image: /media/2022/05/Term-of-Use.png
+imageWidth: 534
+imageHeight: 534
 ---
 
 ## Aviso Legal

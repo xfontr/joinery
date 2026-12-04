@@ -9,7 +9,15 @@
                 <time :datetime="post.date">{{ date }}</time>
             </template>
         </I18nT>
-        <img v-if="post.image" :src="post.image" alt="" class="w-full rounded-lg" />
+        <NuxtImg
+            v-if="post.image"
+            :src="post.image"
+            :width="post.imageWidth"
+            :height="post.imageHeight"
+            sizes="100vw md:768px"
+            alt=""
+            class="h-auto w-full rounded-lg"
+        />
         <ContentRenderer :value="post" class="text-lg" />
     </UContainer>
 </template>

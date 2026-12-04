@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-12-04T11:45:54.976Z",
+    "syncedAt": "2026-12-04T12:06:47.904Z",
     "milestone": "Marina Roustan",
     "issues": [
         {
@@ -627,8 +627,8 @@
                 },
                 {
                     "number": 607,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-04T12:06:47.904Z"
                 }
             ],
             "branch": false,
@@ -689,16 +689,20 @@
             "number": 607,
             "title": "Rendering, security headers and images",
             "url": "https://github.com/xfontr/joinery/issues/607",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "images",
                 "rendering-strategy",
                 "security"
             ],
             "createdAt": "2026-12-04T11:41:31Z",
-            "closedAt": null,
-            "activity": [],
+            "closedAt": "2026-12-04T12:06:47.904Z",
+            "activity": [
+                "2026-12-04",
+                "2026-12-04",
+                "2026-12-04"
+            ],
             "blockedBy": [],
             "branch": true,
             "pr": false,

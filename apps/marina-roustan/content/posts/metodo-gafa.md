@@ -6,6 +6,8 @@ date: 2020-05-24T11:35:19
 updated: 2020-05-24T11:39:42
 description: Se diseña un grupo terapéutico GAFA (Grupo Analítico, Formativo y de Ayuda social), que combina los efectos de las tres modalidades de intervención...
 image: /media/2020/05/GAFA-Marina-Roustan.jpg
+imageWidth: 480
+imageHeight: 640
 ---
 
 ### Construir la resiliencia, la perspectiva de futuro y la conciencia interpersonal en una terapia grupal con mujeres con cáncer de mama.

@@ -15,8 +15,11 @@
                 :key="item.title"
                 class="grid items-center gap-7 md:grid-cols-[19rem_1fr] md:gap-20"
             >
-                <img
+                <NuxtImg
                     :src="item.image"
+                    width="304"
+                    height="243"
+                    sizes="304px"
                     alt=""
                     class="aspect-5/4 w-full max-w-76 object-contain"
                     :class="{ 'md:order-last': index % 2 }"
