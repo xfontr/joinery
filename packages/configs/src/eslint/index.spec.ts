@@ -56,6 +56,15 @@ describe("eslint factories", () => {
         expect(await importBans(config, "e2e/home.spec.ts")).toContain("@playwright/test");
     });
 
+    it("keeps a package's or layer's server code out of app/, which ships to the browser", async () => {
+        const config = createNuxtConfig();
+
+        expect(await importBans(config, "app/components/Form.vue")).toContain("server/**");
+        expect(await importBans(config, "server/api/items.get.ts")).not.toContain("server/**");
+        expect(await importBans(config, "app/utils/format.spec.ts")).not.toContain("server/**");
+        expect(await importBans(config, "app/utils/format.spec.ts")).toContain("tools");
+    });
+
     it("bans relative imports in core source, where plain Node loads it, but not in its specs", async () => {
         const config = createNodeConfig();
 
