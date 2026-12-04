@@ -17,7 +17,7 @@ export default vitest.createNuxtConfig({
         "layers/interest/app/{schemas,utils}/**/*.spec.ts",
         "layers/tracking/app/utils/consentTranslation.spec.ts",
     ],
-    setupFiles: ["./vitest.setup.ts"],
+    blankMessages: true,
     coverageExclude: ["**/app/pages/**", "**/__mocks__/**"],
     thresholds: { lines: 91, statements: 91, functions: 88, branches: 89 },
 });

@@ -32,8 +32,9 @@ reads it from source and silently drops an imported constant.
 ## Deployment
 
 GitHub Actions builds, Netlify hosts
-([`deploy-huella-legal.yml`](../../.github/workflows/deploy-huella-legal.yml)). Netlify's own git
-builds stay off.
+([`deploy-huella-legal.yml`](../../.github/workflows/deploy-huella-legal.yml), which calls the shared
+[`deploy-nuxt-site.yml`](../../.github/workflows/deploy-nuxt-site.yml)). Netlify's own git builds
+stay off.
 
 | Trigger | Deploys |
 | --- | --- |
@@ -41,9 +42,9 @@ builds stay off.
 | Pull request | A preview, listed with every other app's in the PR's one previews comment ([`pr-previews.yml`](../../.github/workflows/pr-previews.yml)) |
 | Monday 05:00 UTC, or by hand | Production. Also the way to purge the CDN after an urgent fix |
 
-- The `huella-legal` job is a required check, so it always reports and passes when
-  [`netlify-ignore.sh`](./netlify-ignore.sh) finds nothing relevant changed. That list is kept by
-  hand: a new runtime `@joinery/*` import needs a line there.
+- The `huella-legal` job is a required check that passes when the deploy does, including when it
+  skips because nothing the build reads changed: this app, its `workspace:*` dependencies, and the
+  install.
 - Never split the deploy into `netlify build` + `deploy --no-build`: the upload drops the image CDN
   config and every WordPress image breaks.
 - `NETLIFY_SITE_ID` is a repo variable and `NETLIFY_AUTH_TOKEN` a secret. Fork and Dependabot PRs
@@ -72,10 +73,9 @@ route rules. [0033](../../docs/decisions/0033-huella-legal-hybrid-prerender.md) 
   [`modules/rendering.ts`](./modules/rendering.ts) turns them into route rules. Prerendering only
   happens when `NUXT_SITE_ENV` is set, so CI and e2e builds don't shadow the fakes.
 - A WordPress outage fails the build and the previous deploy stays live. A runtime `5xx` is never
-  cached ([`server/plugins/cdn.ts`](./server/plugins/cdn.ts)).
-- Hydration is deferred to `load` or the first interaction
-  ([`deferHydration.ts`](./server/plugins/deferHydration.ts)), and a click made before then is
-  replayed. [0034](../../docs/decisions/0034-huella-legal-header-navigation.md) has the numbers.
+  cached (`joinery.serverErrors`, from [`@joinery/nuxt`](../../packages/nuxt/README.md)).
+- Hydration is deferred to `load` or the first interaction (`joinery.hydration`), and a click
+  made before then is replayed. [0034](../../docs/decisions/0034-huella-legal-header-navigation.md) has the numbers.
 - An icon rendered client-side first (inside `ClientOnly`, a lazy component, a client navigation)
   must be listed in the design layer's `icon.clientBundle.icons`. A miss shows in Netlify's log as
   `/api/_nuxt_icon/…`.
@@ -96,7 +96,7 @@ domains. Abusive IPs are blocked by hand in Netlify's firewall, never in the rep
 
 ## Environment
 
-A variable a feature can't work without goes under `requiredEnv` in its layer's `nuxt.config.ts`.
+A variable a feature can't work without goes under `joinery.env` in its layer's `nuxt.config.ts`.
 A production build fails naming each unset one; `nuxt dev` warns; other builds ignore them. Every
 variable is read at startup, except that prerendered pages bake in what the build had — so Netlify
 must expose them to builds too.
@@ -129,7 +129,8 @@ Public values that are the same everywhere (site URL, sender, inboxes) are liter
 
 Copy lives in [`i18n/locales/es-ES.json`](./i18n/locales/es-ES.json), handed straight to
 `@nuxtjs/i18n` with no TMS (Tolgee's 500-key cap was outgrown). One locale, `no_prefix`, no browser
-detection. Specs see keys, not copy: [`vitest.setup.ts`](./vitest.setup.ts) empties the messages.
+detection. Specs see keys, not copy: `blankMessages` in [`vitest.config.ts`](./vitest.config.ts)
+empties the messages.
 
 ### Copy keys
 
@@ -231,7 +232,7 @@ off when their URL is unset.
   first interaction or after ten seconds.
 - Server: [`observability.ts`](./server/plugins/observability.ts) wraps the Nitro handler itself and
   names spans for the matched route, never the raw path. Off while prerendering.
-- [`errorLog.ts`](./server/plugins/errorLog.ts) logs every handled `5xx` with its cause.
+- `joinery.serverErrors` logs every handled `5xx` with its cause.
 - Don't set `NUXT_PUBLIC_OBSERVABILITY_APP_VERSION` on Netlify; the build stamps the commit.
 
 ## Testing

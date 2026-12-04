@@ -73,13 +73,13 @@ only, and is required when the provider declares it, forbidden when it doesn't:
 Adding a vendor (the `content-new-vendor` skill walks it):
 
 1. Write `core/adapters/providers/<name>/<Name>Provider.ts` extending `ContentProvider` (or
-   `ContentProvider<YourOptions>`), overriding `listEntries` and `listTerms`. Directory, file, class
-   and registry key share the name. Helpers and wire types go in siblings —
-   [`wordpress/`](./src/core/adapters/providers/wordpress) is the example.
-2. If it takes `options`, override `configProblems()` — see [validation](#validation).
-3. Add one line to `providers`.
-4. Override `getEntry` / `getTerm` only if the vendor has a single-document endpoint, and
-   `getGallery` only if it holds galleries.
+   `ContentProvider<YourOptions>`) and implementing the reader ports for what the vendor holds, and
+   only those. Directory, file, class and registry key share the name.
+2. Put the wire contract (paths, limits, response types) in `<Name>Api.ts` and the mapping to the
+   domain in `<Name>Mappers.ts`, as [`wordpress/`](./src/core/adapters/providers/wordpress) and
+   [`imagekit/`](./src/core/adapters/providers/imagekit) do.
+3. If it takes `options`, override `configProblems()` — see [validation](#validation).
+4. Add one line to `providers`.
 
 The import is lazy, so a deployment ships only the vendor it configured.
 
@@ -91,15 +91,25 @@ interface HttpClient {
 }
 
 abstract class ContentProvider<T extends object = object> {
-    abstract listEntries(resource, query?): Promise<Page<Entry>>
-    abstract listTerms(resource, query?): Promise<Page<Term>>
+    abstract readonly resources: readonly Resource[]
+    readonly baseURL: string
+    readonly options: T
+    listEntries(resource, query?); getEntry(resource, slug)
+    listTerms(resource, query?);   getTerm(resource, slug)
+    getGallery(slug)
     protected configProblems(): string[]
-    getEntry(resource, slug): Promise<Entry>   // a one-item list unless overridden
-    getTerm(resource, slug): Promise<Term>
-    getGallery(slug): Promise<Gallery>         // a 404 unless overridden
 }
 ```
 
+| Vendor | `resources` | Overrides |
+| --- | --- | --- |
+| `WordpressProvider` | posts, pages, categories, tags | the entry and term reads |
+| `ImageKitProvider` | galleries | `getGallery` |
+
+- A read a vendor doesn't override rejects with an `UndefinedResourceError` (404) naming the
+  vendor's `resources`, before any request, so callers just call it.
+- A vendor overrides the read for every resource it lists; the registry spec fails one that
+  doesn't.
 - A provider knows its vendor's URLs but does no I/O itself; the consumer injects the client.
 - `url` is relative to the client's `baseURL`. `HttpResponse` exposes headers, since vendors
   paginate there.
@@ -137,7 +147,7 @@ subclass's own fields aren't initialised yet.
 
 ```ts
 const http = new OfetchHttpClient(ofetch.create({ baseURL }));
-const provider = await createProvider({ name: "wordpress", baseURL }, http);
+const provider = await createProvider({ name: "wordpress", baseURL }, http);   // a WordpressProvider
 const page = await provider.listEntries("posts", { perPage: 6 });
 ```
 

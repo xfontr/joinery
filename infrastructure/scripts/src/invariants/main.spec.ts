@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const files = vi.hoisted(() => ({
+    readBaselineFiles: vi.fn(),
     readManifests: vi.fn(),
     readPackages: vi.fn(),
     readTableSources: vi.fn(),
@@ -26,6 +27,7 @@ beforeEach(() => {
     files.readManifests.mockReturnValue([
         { path: "packages/demo/package.json", manifest: { version: "0.0.2" } },
     ]);
+    files.readBaselineFiles.mockReturnValue([]);
     files.readPackages.mockReturnValue([]);
     files.readTableSources.mockReturnValue({ boundaries: "", readme: "" });
     files.readNuxtSources.mockReturnValue([]);

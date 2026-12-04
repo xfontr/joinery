@@ -8,6 +8,7 @@ import createNodeConfig, { gated } from "./node.ts";
 
 const stubs = fileURLToPath(new URL("./setup/stubs.ts", import.meta.url));
 const autoUnmount = fileURLToPath(new URL("./setup/autoUnmount.ts", import.meta.url));
+const blankMessages = fileURLToPath(new URL("./setup/blankMessages.ts", import.meta.url));
 
 export interface NuxtConfigOptions {
     /** The app root, usually `import.meta.dirname`. */
@@ -16,6 +17,8 @@ export interface NuxtConfigOptions {
     nodeSpecs?: string[];
     /** Setup files for the `nuxt` project, run after the Nuxt entry registers its boot but before it runs. */
     setupFiles?: string[];
+    /** Empties the locale's messages before each `nuxt` spec, so a `t()` renders its key. */
+    blankMessages?: boolean;
     /** Extra paths kept out of the coverage denominator. */
     coverageExclude?: string[];
     thresholds?: CoverageOptions["thresholds"];
@@ -71,6 +74,7 @@ const createNuxtConfig = async ({
     root,
     nodeSpecs = [],
     setupFiles = [],
+    blankMessages: blanks = false,
     coverageExclude = [],
     thresholds,
 }: NuxtConfigOptions) => {
@@ -83,7 +87,12 @@ const createNuxtConfig = async ({
         // Four Nuxt suites booting side by side on a 4-core CI runner have run past the 10 s default
         hookTimeout: 20_000,
         sequence: { groupOrder: 1 },
-        setupFiles: [nodeTest.setupFiles ?? [], autoUnmount, setupFiles].flat(),
+        setupFiles: [
+            nodeTest.setupFiles ?? [],
+            autoUnmount,
+            blanks ? [blankMessages] : [],
+            setupFiles,
+        ].flat(),
         environmentOptions: {
             nuxt: {
                 rootDir: root,

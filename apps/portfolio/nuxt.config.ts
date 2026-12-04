@@ -38,15 +38,15 @@ const isCaseStudy = (file: string): boolean => {
 export default defineNuxtConfig({
     compatibilityDate: "2025-01-15",
 
-    modules: [
-        "@nuxtjs/i18n",
-        "@nuxt/ui",
-        "@nuxt/content",
-        "@nuxtjs/robots",
-        "@nuxtjs/sitemap",
-        "nuxt-schema-org",
-        "nuxt-seo-utils",
-    ],
+    modules: ["@nuxtjs/i18n", "@nuxt/ui", "@nuxt/content", "@joinery/nuxt"],
+
+    joinery: {
+        seo: { sitemap: true, schemaOrg: true },
+        head: { ogImage: "/og-image.png" },
+        errorHead: true,
+        performance: true,
+        hydration: true,
+    },
 
     ssr: true,
     devtools: false,
@@ -64,24 +64,8 @@ export default defineNuxtConfig({
         },
     },
 
-    features: { inlineStyles: true },
-
     experimental: {
         viewTransition: true,
-        defaults: {
-            nuxtLink: { prefetchOn: { visibility: false, interaction: true } },
-        },
-    },
-
-    $production: {
-        hooks: {
-            "build:manifest": (manifest) => {
-                for (const chunk of Object.values(manifest)) {
-                    chunk.prefetch = false;
-                    if (chunk.resourceType === "script") chunk.preload = false;
-                }
-            },
-        },
     },
 
     ui: {
@@ -114,11 +98,6 @@ export default defineNuxtConfig({
         url: SITE_URL,
         name: "Xifré Font",
         trailingSlash: true,
-        separator: "-",
-    },
-
-    robots: {
-        header: false,
     },
 
     schemaOrg: {

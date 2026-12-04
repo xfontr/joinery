@@ -11,7 +11,15 @@
                 ]"
                 class="mb-6 md:mb-8"
             />
-            <slot />
+            <div v-if="$slots.aside" class="grid grid-cols-1 gap-x-12 gap-y-6 lg:grid-cols-12">
+                <div class="lg:col-span-7">
+                    <slot />
+                </div>
+                <div class="self-end lg:col-span-5">
+                    <slot name="aside" />
+                </div>
+            </div>
+            <slot v-else />
         </UContainer>
     </section>
 </template>

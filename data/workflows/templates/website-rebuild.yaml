@@ -338,7 +338,7 @@ capabilities:
     complexity: 8
     dependsOn: [app-scaffold]
     summary: Every host and key from env vars, checked at startup.
-    reuse: { plan: method, from: apps/huella-legal/modules/requiredEnv.ts }
+    reuse: { plan: package, from: packages/nuxt }
     doneWhen:
       - The app refuses to start with a required variable missing, and no host is a literal.
     lessons:
@@ -394,7 +394,7 @@ capabilities:
     complexity: 8
     dependsOn: [content-source, scope-signoff]
     summary: Build in CI, deploy previews per branch, production from master.
-    reuse: { plan: copy, from: .github/workflows }
+    reuse: { plan: method, from: .github/workflows/deploy-nuxt-site.yml }
     doneWhen:
       - Every PR gets a preview URL.
       - A preview deploy renders one real article from the real content source, before any page is built.
@@ -603,7 +603,7 @@ capabilities:
     complexity: 5
     dependsOn: [content-source, scope-signoff]
     summary: Responsive images through Nuxt Image and a CDN.
-    reuse: { plan: method, from: apps/huella-legal/server/plugins/cdn.ts }
+    reuse: { plan: method, from: apps/huella-legal/nuxt.config.ts }
     doneWhen:
       - Content images are served responsive through the CDN, with width and height set.
       - The image provider matches the host signed off in scope.
@@ -729,7 +729,7 @@ capabilities:
     complexity: 5
     dependsOn: [home-page]
     summary: Canonicals, sitemap, robots, structured data, RSS and llms.txt.
-    reuse: { plan: method, from: apps/huella-legal/nuxt.config.ts }
+    reuse: { plan: package, from: packages/nuxt }
     doneWhen:
       - Every page has a canonical URL and structured data that validates.
       - The sitemap, robots.txt, RSS feed and llms.txt answer on a preview deploy.

@@ -7,11 +7,12 @@ description: Add a CMS vendor to @joinery/content — a ContentProvider subclass
 
 The steps are in the [Vendors section](../../../packages/content/README.md#vendors) of the package README. Follow
 them; this file is what the prose can't enforce. Read
-[`wordpress/`](../../../packages/content/src/core/adapters/providers/wordpress) first — it is the only vendor, so it
-*is* the pattern, including the split into a provider, its constants, its mapping helpers and its
-response types.
+[`wordpress/`](../../../packages/content/src/core/adapters/providers/wordpress) and
+[`imagekit/`](../../../packages/content/src/core/adapters/providers/imagekit) first. Both are the
+pattern: `<Name>Provider.ts` makes the requests, `<Name>Api.ts` holds the wire contract (paths,
+limits, response types) and `<Name>Mappers.ts` maps it to the domain.
 
-## The five things that go wrong
+## The six things that go wrong
 
 1. **One `<Name>`, four places.** `contentful` → `contentful/` → `ContentfulProvider.ts` →
    `class ContentfulProvider` → `contentful:` in the registry. The registry key is what appears in
@@ -27,7 +28,10 @@ response types.
        accessToken: string;
    }
 
-   class ContentfulProvider extends ContentProvider<ContentfulProviderOptions> { … }
+   class ContentfulProvider extends ContentProvider<ContentfulProviderOptions> {
+       readonly resources = [...ENTRY_RESOURCES, ...TERM_RESOURCES];
+       …
+   }
 
    export default ContentfulProvider;
    ```
@@ -47,12 +51,16 @@ response types.
    *every* problem as a string, never throw: one `MisconfiguredVendorError` listing all of them
    beats one restart per missing env var.
 
-4. **Only override `getEntry`/`getTerm` for a native single-document endpoint.** The inherited
-   implementation is a one-item list and already handles the 404. Overriding it "for symmetry" adds
-   two methods that can drift from the list path.
+4. **List what the vendor serves in `resources`, and override exactly those reads.** Every read has
+   a default in `ContentProvider` that answers a 404 naming `resources`, so never override one only
+   to throw. Entries and terms come in pairs: a vendor with no single-document endpoint gets one as
+   a one-item list by slug, as `WordpressProvider.getEntry` does.
 
-5. **The registry import stays lazy.** One line, `() => import(…)`. A static import ships every
-   vendor to every deployment.
+5. **The registry import stays lazy.** One line, `() => import("#core/…")`. A static import ships
+   every vendor to every deployment.
+
+6. **Imports are `#core/*`, siblings included.** Plain Node loads the provider through the
+   `testing` entry and can't resolve an extensionless `./X`; lint rejects one outside specs.
 
 ## The domain is not negotiable
 
@@ -79,8 +87,9 @@ file with no behaviour.
 
 ## Finish
 
-A `<Name>Provider.spec.ts` beside it, covering the URL contract, the mapping, and a
-misconfigured construction. Then:
+A `<Name>Provider.spec.ts` beside it, covering the URL contract and a misconfigured construction,
+and a `<Name>Mappers.spec.ts` for the mapping. Add its config to `CONFIGS` in
+`core/registry.spec.ts`, which checks it overrides a read for every resource it lists. Then:
 
 ```sh
 pnpm exec nx run-many -t lint typecheck test --projects @joinery/content

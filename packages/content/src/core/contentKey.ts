@@ -1,6 +1,6 @@
 import { hash } from "ohash";
-import type { EntryQuery, Resource } from "./domain/content";
-import type { VendorConfig } from "./registry";
+import type { EntryQuery, Resource } from "#core/domain/content";
+import type { VendorConfig } from "#core/registry";
 
 const toWordChars = (part: string): string => part.replaceAll("_", "_u").replaceAll("-", "_d");
 

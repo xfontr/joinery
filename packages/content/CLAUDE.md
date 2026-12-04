@@ -12,7 +12,11 @@ The invariants worth losing a build over:
 - The Nuxt half is a separate entry point (`@joinery/content/nuxt`) and its dependencies are
   **optional peer dependencies**. Never promote one to a real dependency — a non-Nuxt consumer would
   start installing it.
-- Use the `#core/*` and `#nuxt/*` subpath imports, never `../../`.
+- Use the `#core/*` and `#nuxt/*` subpath imports, never a relative path, siblings included: plain
+  Node loads `src/core` through the `testing` entry and can't resolve an extensionless `./x`. Lint
+  enforces it outside specs.
+- A provider lists what its vendor holds in `resources` and overrides the reads for exactly those;
+  `ContentProvider`'s defaults answer the rest with a 404. Never override a read only to throw.
 - The vendor contract is `@joinery/i18n`'s: keep the two matching, and change both or neither.
   `baseURL` is validated in `ContentProvider` for every vendor. A provider only overrides
   `configProblems()`, only for its own `options`, and only reading `this.options` — it runs from the

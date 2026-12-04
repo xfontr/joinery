@@ -1,12 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import ImageKitProvider from "./ImageKitProvider";
-import {
-    MisconfiguredVendorError,
-    NotFoundError,
-    UndefinedResourceError,
-} from "#core/domain/errors";
+import { MisconfiguredVendorError, NotFoundError } from "#core/domain/errors";
 import type { HttpClient, RequestOptions } from "#core/ports/HttpClient";
-import type { ImageKitItem } from "./ImageKitTypes";
+import type { ImageKitItem } from "#core/adapters/providers/imagekit/ImageKitApi";
 
 const PRIVATE_KEY = "private_test";
 
@@ -117,15 +113,6 @@ describe("ImageKitProvider", () => {
                 await expect(build().getGallery(slug)).rejects.toBeInstanceOf(NotFoundError);
             },
         );
-    });
-
-    it.each([
-        ["entries", () => build().listEntries("posts")],
-        ["terms", () => build().listTerms("tags")],
-    ])("refuses %s, which ImageKit doesn't hold, naming galleries instead", async (_, read) => {
-        await expect(read()).rejects.toBeInstanceOf(UndefinedResourceError);
-        await expect(read()).rejects.toThrow(/Available: galleries/);
-        expect(get).not.toHaveBeenCalled();
     });
 
     it.each(["", "   ", undefined])("refuses to exist with %o as the private key", (privateKey) => {

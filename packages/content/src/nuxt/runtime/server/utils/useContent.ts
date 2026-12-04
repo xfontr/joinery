@@ -67,9 +67,11 @@ const cachedRead = <R extends Resource, A, T>(
         async (event: H3Event, resource: R, arg: A): Promise<T> => {
             const provider = await resolveProvider(readVendor(event));
 
-            return read(provider, resource, arg).catch((cause) =>
-                throwUnavailableError(cause, resource),
-            );
+            try {
+                return await read(provider, resource, arg);
+            } catch (cause) {
+                return throwUnavailableError(cause, resource);
+            }
         },
         {
             name,
@@ -115,7 +117,7 @@ const readTerm = cachedRead(
 const readGallery = cachedRead(
     "content-gallery",
     "item",
-    (provider, _resource: GalleryResource, slug: string): Promise<Gallery> =>
+    (provider, resource: GalleryResource, slug: string): Promise<Gallery> =>
         provider.getGallery(slug),
     (slug) => ({ slug }),
 );

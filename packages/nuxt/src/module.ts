@@ -1,0 +1,62 @@
+import { defineNuxtModule } from "@nuxt/kit";
+import type { ModuleDependencies, Nuxt } from "@nuxt/schema";
+import type { Feature } from "./feature";
+import env, { type EnvOptions } from "#features/env/module";
+import errorHead from "#features/errorHead/module";
+import head, { type HeadOptions } from "#features/head/module";
+import hydration from "#features/hydration/module";
+import performance from "#features/performance/module";
+import security from "#features/security/module";
+import seo, { type SeoOptions } from "#features/seo/module";
+import serverErrors from "#features/serverErrors/module";
+
+export interface ModuleOptions {
+    env?: EnvOptions;
+    seo?: SeoOptions;
+    head?: HeadOptions | boolean;
+    errorHead?: boolean;
+    performance?: boolean;
+    hydration?: boolean;
+    security?: boolean;
+    serverErrors?: boolean;
+}
+
+type FeatureKey = keyof ModuleOptions;
+
+const FEATURES = {
+    env,
+    seo,
+    head,
+    errorHead,
+    performance,
+    hydration,
+    security,
+    serverErrors,
+} as const satisfies Record<FeatureKey, Feature<never>>;
+
+const enabled = (options: ModuleOptions): [Feature<unknown>, unknown][] =>
+    (Object.keys(FEATURES) as FeatureKey[]).flatMap((key) => {
+        const value: unknown = options[key];
+
+        if (value === undefined || value === false) return [];
+
+        return [[FEATURES[key] as Feature<unknown>, value === true ? {} : value]];
+    });
+
+// `moduleDependencies` runs before Nuxt resolves this module's options, so it reads the raw key
+const configured = (nuxt: Nuxt): ModuleOptions =>
+    (nuxt.options as unknown as { joinery?: ModuleOptions }).joinery ?? {};
+
+export default defineNuxtModule<ModuleOptions>({
+    meta: { name: "@joinery/nuxt", configKey: "joinery" },
+
+    moduleDependencies: (nuxt): ModuleDependencies =>
+        Object.assign(
+            {},
+            ...enabled(configured(nuxt)).map(([feature, value]) => feature.dependencies?.(value)),
+        ) as ModuleDependencies,
+
+    setup: (options, nuxt) => {
+        for (const [feature, value] of enabled(options)) feature.setup?.(value, nuxt);
+    },
+});

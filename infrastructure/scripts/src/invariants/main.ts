@@ -4,6 +4,7 @@ import { ExpectedError } from "../shared/errors.ts";
 import { out } from "../shared/adapters/io.ts";
 import {
     projectRoots,
+    readBaselineFiles,
     readManifests,
     readNuxtSources,
     readPackages,
@@ -11,6 +12,7 @@ import {
     readWorkflows,
 } from "./adapters/files.ts";
 import { assertCommit, manifestAt } from "./adapters/git.ts";
+import { baselineDependents, baselineShape, lonelyFeatures } from "./domain/baseline.ts";
 import { manifestBans } from "./domain/bans.ts";
 import { contractFindings, validatePackage } from "./domain/contracts.ts";
 import type { Finding } from "./domain/findings.ts";
@@ -25,9 +27,12 @@ const versionOf = (manifest: unknown): string | undefined => {
 
 const collect = (base: string | undefined): Finding[] => {
     const { boundaries, readme } = readTableSources();
+    const manifests = readManifests();
+    const nuxtSources = readNuxtSources();
+    const baselineFiles = readBaselineFiles();
 
     return [
-        ...readManifests().flatMap(({ path, manifest }) =>
+        ...manifests.flatMap(({ path, manifest }) =>
             manifestBans({
                 path,
                 manifest,
@@ -35,7 +40,10 @@ const collect = (base: string | undefined): Finding[] => {
             }),
         ),
         ...readPackages().map(validatePackage).flatMap(contractFindings),
-        ...readNuxtSources().flatMap(oneSidedShared),
+        ...nuxtSources.flatMap(oneSidedShared),
+        ...lonelyFeatures(baselineFiles, nuxtSources),
+        ...baselineShape(baselineFiles),
+        ...baselineDependents(manifests),
         ...compareTagTables(boundaries, readme),
         ...compareLayoutBlock(readme, projectRoots()),
         ...readWorkflows().flatMap(misnamedWorkflow),

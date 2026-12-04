@@ -1,13 +1,22 @@
 import { describe, expect, it, vi } from "vitest";
 import createProvider, { isVendorName, VENDOR_NAMES, type VendorConfig } from "./registry";
 import WordpressProvider from "./adapters/providers/wordpress/WordpressProvider";
-import { MisconfiguredVendorError, UndefinedVendorError } from "./domain/errors";
+import type { Resource } from "./domain/content";
+import {
+    MisconfiguredVendorError,
+    UndefinedResourceError,
+    UndefinedVendorError,
+} from "./domain/errors";
+import type ContentProvider from "./ports/ContentProvider";
 import type { HttpClient } from "./ports/HttpClient";
 
 const get = vi.fn().mockResolvedValue({ data: [], headers: new Headers() });
 const http: HttpClient = { get };
 
-const wordpress: VendorConfig = { name: "wordpress", baseURL: "https://wp.test/" };
+const wordpress = {
+    name: "wordpress",
+    baseURL: "https://wp.test/",
+} as const satisfies VendorConfig;
 
 describe("createProvider", () => {
     it("builds the provider the config names, from that vendor's own config", async () => {
@@ -67,4 +76,29 @@ describe("the registered vendors", () => {
             expect(isVendorName(name)).toBe(false);
         },
     );
+});
+
+const CONFIGS = {
+    imagekit: { name: "imagekit", baseURL: "https://api.test/", options: { privateKey: "key" } },
+    wordpress,
+} as const satisfies Record<(typeof VENDOR_NAMES)[number], VendorConfig>;
+
+const READS = {
+    posts: (provider) => provider.listEntries("posts"),
+    pages: (provider) => provider.listEntries("pages"),
+    categories: (provider) => provider.listTerms("categories"),
+    tags: (provider) => provider.listTerms("tags"),
+    galleries: (provider) => provider.getGallery("work"),
+} as const satisfies Record<Resource, (provider: ContentProvider) => Promise<unknown>>;
+
+// A vendor lists its resources and overrides their reads separately, and the two can drift apart
+describe.each(VENDOR_NAMES)("%s", (name) => {
+    it("overrides the read for every resource it lists, so none 404s as undefined", async () => {
+        const offline: HttpClient = { get: vi.fn().mockRejectedValue(new Error("offline")) };
+        const provider = await createProvider(CONFIGS[name], offline);
+
+        for (const resource of provider.resources) {
+            await expect(READS[resource](provider)).rejects.not.toThrow(UndefinedResourceError);
+        }
+    });
 });

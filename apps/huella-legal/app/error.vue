@@ -84,17 +84,10 @@ interface Props {
 
 const { error } = defineProps<Props>();
 
-const { t } = useI18n();
 const searchAction = useRouter().resolve({ name: "search" }).href;
 const { nav } = useAppConfig();
 
 const isDev = import.meta.dev;
 
-useHead(
-    {
-        title: () => t("error.head", { status: error.status }),
-        meta: [{ name: "robots", content: "noindex" }],
-    },
-    { tagPriority: "high" },
-);
+useErrorHead(() => error.status);
 </script>

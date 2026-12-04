@@ -34,6 +34,7 @@ export type { Vendor } from "./core/domain/vendor";
 export {
     default as createProvider,
     isVendorName,
+    type ProviderOf,
     VENDOR_NAMES,
     type VendorConfig,
     type VendorName,

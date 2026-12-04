@@ -10,10 +10,15 @@ export default defineNuxtConfig({
         "@nuxt/fonts",
         "@nuxt/image",
         "@joinery/content/nuxt",
-        "@nuxtjs/robots",
-        "@nuxtjs/sitemap",
-        "nuxt-seo-utils",
+        "@joinery/nuxt",
     ],
+
+    joinery: {
+        seo: { aiCrawlers: "block", sitemap: true },
+        errorHead: true,
+        security: true,
+        serverErrors: true,
+    },
 
     devtools: false,
 
@@ -31,26 +36,6 @@ export default defineNuxtConfig({
         url: "https://albatomico.com",
         name: "Alba Tomico",
         env: "preview",
-        separator: "-",
-    },
-
-    robots: {
-        header: false,
-        // Crawlers that train models on the photos rather than send visitors; search engines stay open
-        groups: [
-            {
-                userAgent: [
-                    "GPTBot",
-                    "CCBot",
-                    "Google-Extended",
-                    "ClaudeBot",
-                    "Bytespider",
-                    "meta-externalagent",
-                    "Applebot-Extended",
-                ],
-                disallow: ["/"],
-            },
-        ],
     },
 
     i18n: {

@@ -1,10 +1,10 @@
-import type { Entry, EntryResource, Gallery, Page, Term, TermResource } from "#core/domain/content";
+import type { Gallery } from "#core/domain/content";
 import { GALLERY_RESOURCES } from "#core/domain/content";
-import { NotFoundError, UndefinedResourceError } from "#core/domain/errors";
+import { NotFoundError } from "#core/domain/errors";
 import ContentProvider from "#core/ports/ContentProvider";
-import { FILES_PATH, PAGE_LIMIT } from "./ImageKitConfigs";
-import { toAlbum, toFolders, toPhotos } from "./ImageKitHelpers";
-import type { ImageKitItem } from "./ImageKitTypes";
+import type { ImageKitItem } from "#core/adapters/providers/imagekit/ImageKitApi";
+import { FILES_PATH, PAGE_LIMIT } from "#core/adapters/providers/imagekit/ImageKitApi";
+import { toAlbum, toFolders, toPhotos } from "#core/adapters/providers/imagekit/ImageKitMappers";
 
 export interface ImageKitProviderOptions {
     privateKey: string;
@@ -12,20 +12,14 @@ export interface ImageKitProviderOptions {
 
 /** A top-level folder is a gallery, its files the photos and its subfolders the albums. */
 class ImageKitProvider extends ContentProvider<ImageKitProviderOptions> {
+    readonly resources = GALLERY_RESOURCES;
+
     protected override configProblems(): string[] {
         return this.options?.privateKey?.trim() ? [] : ["options.privateKey is empty"];
     }
 
-    override listEntries(resource: EntryResource): Promise<Page<Entry>> {
-        return Promise.reject(new UndefinedResourceError(resource, GALLERY_RESOURCES));
-    }
-
-    override listTerms(resource: TermResource): Promise<Page<Term>> {
-        return Promise.reject(new UndefinedResourceError(resource, GALLERY_RESOURCES));
-    }
-
     // ImageKit lists a missing folder as an empty one, so the root says whether it exists
-    override async getGallery(slug: string): Promise<Gallery> {
+    public override async getGallery(slug: string): Promise<Gallery> {
         const [root, items] = await Promise.all([
             this.listFolder("/"),
             this.listFolder(`/${slug}`),

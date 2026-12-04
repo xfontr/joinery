@@ -10,15 +10,15 @@ See [README.md](./README.md) for the commands, the env vars and the test harness
 - **Every per-environment value and every secret is an env var with no default**, ImageKit's
   private key included, which never reaches the browser. Declare the key empty and let the
   `NUXT_`-prefixed var fill it at startup; list one a feature can't work without under
-  `requiredEnv`, and [`modules/requiredEnv.ts`](./modules/requiredEnv.ts) fails a production build
-  naming it. A new env var goes in `.env.example` with a row in the README table.
+  `joinery.env`, and [`@joinery/nuxt`](../../packages/nuxt/README.md) fails a
+  production build naming it. A new env var goes in `.env.example` with a row in the README table.
 - **Local dev and e2e never read the live ImageKit account.** A content source gets a fake in the
   repo before `pnpm dev` or a spec reads it.
 - **No UI copy is hard-coded.** It goes in [`i18n/locales/en.json`](./i18n/locales/en.json) and the
   component calls `t()`; `eslint.i18nKeys` rejects raw text and a missing key.
 - **Domain logic lives in a layer**, per the [README](./README.md#layers): `genres` is the core and
-  the only code that reads content, `gallery` and `menu` are features, and `app/` is the shell and
-  the kit. A new read model is a route in `genres`, never a `server/` in a feature, and its vendor
+  the only code that reads content, `gallery` is the one feature, and `app/` is the shell and the
+  kit. A new read model is a route in `genres`, never a `server/` in a feature, and its vendor
   shapes map into the layer's types in `genres/server/mappers/`.
 - **A photo renders through `GenresPhoto`, never a bare `<img>` or `NuxtImg`**, so it stays an
   ImageKit rendition with its size set. Its `sizes` need a screen key on every entry: an unkeyed

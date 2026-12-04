@@ -60,13 +60,5 @@ interface Props {
 
 const { error } = defineProps<Props>();
 
-const { t } = useI18n();
-
-useHead(
-    {
-        title: () => t("error.head", { status: error.status }),
-        meta: [{ name: "robots", content: "noindex" }],
-    },
-    { tagPriority: "high" },
-);
+useErrorHead(() => error.status);
 </script>

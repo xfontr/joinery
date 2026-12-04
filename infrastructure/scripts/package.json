@@ -16,6 +16,7 @@
     "worktree:prepare": "pnpm --silent cli src/worktree/index.ts",
     "docs:drift": "pnpm --silent cli src/drift/index.ts",
     "docs:map": "pnpm --silent cli src/map/index.ts",
+    "new:app": "pnpm --silent cli src/new-app/index.ts",
     "invariants:check": "pnpm --silent cli src/invariants/index.ts",
     "usage:flush": "pnpm --silent cli src/usage/index.ts",
     "env:sync": "pnpm --silent cli src/env-sync/index.ts",
@@ -49,6 +50,7 @@
     "istanbul-lib-report": "^3.0.1",
     "istanbul-reports": "^3.2.0",
     "postcss": "^8.5.32",
+    "typescript": "catalog:",
     "yaml": "^2.9.1"
   },
   "devDependencies": {
@@ -60,7 +62,6 @@
     "@types/node": "catalog:",
     "@vitest/coverage-v8": "catalog:",
     "eslint": "catalog:",
-    "typescript": "catalog:",
     "vitest": "catalog:"
   }
 }

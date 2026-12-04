@@ -14,15 +14,16 @@
             />
         </BasePageIntro>
         <ArchiveLayout>
-            <ArchiveResults
-                v-model:sort="sort"
-                :listing
-                :to="pageLink"
-                :pending="status === 'pending'"
-                :empty-subject="term.name"
-                class="lg:col-span-8"
-            />
-            <div class="flex flex-col gap-10 lg:col-span-4">
+            <template #main>
+                <ArchiveResults
+                    v-model:sort="sort"
+                    :listing
+                    :to="pageLink"
+                    :pending="status === 'pending'"
+                    :empty-subject="term.name"
+                />
+            </template>
+            <template #aside>
                 <ArchiveSubjects
                     :title="$t('category.subjects')"
                     :subjects="listing.subjects"
@@ -30,7 +31,7 @@
                     archive-link
                 />
                 <NewsletterCard :subject />
-            </div>
+            </template>
         </ArchiveLayout>
     </div>
 </template>

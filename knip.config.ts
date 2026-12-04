@@ -57,6 +57,17 @@ export default {
         "packages/configs": {
             // A spec runs @playwright/test's `playwright` binary by path
             ignoreDependencies: ["playwright"],
+            // Nuxt's alias, which exists only inside the app the setup file runs in
+            ignoreUnresolved: ["#app"],
+        },
+        "packages/nuxt": {
+            // The seo feature installs them by the path `import.meta.resolve` gives, never an import
+            ignoreDependencies: [
+                "@nuxtjs/robots",
+                "@nuxtjs/sitemap",
+                "nuxt-schema-org",
+                "nuxt-seo-utils",
+            ],
         },
     },
 } satisfies KnipConfig;

@@ -1,16 +1,13 @@
 import { wordpressHandlers } from "@joinery/content/testing";
-import { recordServerConsole } from "@joinery/configs/playwright/setup/server";
-import { setupServer } from "msw/node";
+import { fakeVendors } from "@joinery/configs/playwright/setup/vendors";
 import { COMMENTS, CONTENT } from "./fakes.ts";
 import { kitHandlers, turnstileHandlers, wordpressCommentHandlers } from "./vendors.ts";
 
 // Preloaded into the built app with `node --import`, so it reads the same vendor URLs the app does
 // Ahead of the content package's handlers, whose `/:resource` would answer `/comments` with a 404
-setupServer(
+fakeVendors(
     ...wordpressCommentHandlers(process.env.NUXT_CONTENT_VENDOR_BASE_URL ?? "", COMMENTS),
     ...wordpressHandlers(process.env.NUXT_CONTENT_VENDOR_BASE_URL ?? "", CONTENT),
     ...kitHandlers(process.env.NUXT_NEWSLETTER_BASE_URL ?? ""),
     ...turnstileHandlers(),
-).listen({ onUnhandledFrame: "error" });
-
-recordServerConsole();
+);
