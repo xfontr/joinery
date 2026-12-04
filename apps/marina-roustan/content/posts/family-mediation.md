@@ -6,6 +6,8 @@ date: 2020-05-20T16:47:36
 updated: 2020-05-24T10:53:17
 description: The aim of this article is to review the advantages and / or disadvantages presented in the studies with child-inclusive or child-focused interventions...
 image: /media/2020/05/Grp-communication.jpeg
+imageWidth: 320
+imageHeight: 240
 ---
 
 ### A review of studies and future proposals

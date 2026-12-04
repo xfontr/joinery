@@ -6,6 +6,8 @@ date: 2020-05-24T10:40:35
 updated: 2020-05-24T10:40:56
 description: El cuerpo tiene que "constituirse" después del cáncer, así como la persona que albergó la enfermedad tiene que normalizar su vida y re-organizarse.
 image: /media/2020/05/Imagen-3-2.jpeg
+imageWidth: 480
+imageHeight: 640
 ---
 
 ### Psicooncología

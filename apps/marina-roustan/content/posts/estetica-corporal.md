@@ -5,7 +5,9 @@ slug: estetica-corporal
 date: 2020-05-20T16:43:15
 updated: 2020-05-24T10:54:20
 description: ¿Podemos decir que la belleza y la estética corporal son un síndrome de nuestra sociedad?La respuesta es sí, en caso de patentar la ignorancia...
-image: /media/2020/05/Estética-corporal-Marina-Roustan-1-e1590313442162.jpg
+image: /media/2020/05/Estetica-corporal-Marina-Roustan-1-e1590313442162.jpg
+imageWidth: 875
+imageHeight: 1267
 ---
 
 ### ¿Podemos decir que la belleza y la estética corporal son un síndrome de nuestra sociedad?

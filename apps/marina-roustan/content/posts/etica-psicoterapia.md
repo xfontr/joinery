@@ -5,7 +5,9 @@ slug: etica-psicoterapia
 date: 2020-05-24T16:40:55
 updated: 2020-05-24T11:53:39
 description: Un buen conocimiento de la ética en vigor en situaciones profesionales es un requisito necesario en la competencia de los psicoterapeutas cualificados.
-image: /media/2020/05/Ética-y-deontología-Marina-Roustan.jpg
+image: /media/2020/05/Etica-y-deontologia-Marina-Roustan.jpg
+imageWidth: 640
+imageHeight: 480
 ---
 
 Una [psicoterapia de calidad](/servicios) debe ser como un arte que sabe extraer la esencia de las cosas que plasma. Los profesionales de la salud no pueden sellar un pacto de silencio con la enfermedad que tratan, sino imponer un diálogo interdisciplinario y único entre los diferentes aspectos de la misma. Los ámbitos psíquicos, sociales, humanistas y éticos que circunscriben únicamente la persona que padece el mal deben interconectarse para garantizar el mejor tratamiento basado en la evidencia.

@@ -6,6 +6,8 @@ date: 2020-05-20T16:13:57
 updated: 2022-05-01T17:05:25
 description: Terapia individual Relación asistencial calibrada en el paciente. Es necesario conjugar la ciencia con el respeto a la dignidad y los valores de las personas, para imponer un diálogo interdisciplinar y único entre los diferentes aspectos que rodean a la persona. Los aspectos psíquicos, sociales, personales y éticos que concurren en el paciente deben interrelacionarse
 image: /media/2022/05/Success.png
+imageWidth: 534
+imageHeight: 534
 ---
 
 ## Terapia individual
