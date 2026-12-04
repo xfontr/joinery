@@ -58,3 +58,8 @@ at,script,command,target,flags,area,caller,exit,outcome,error,ms
 2026-12-04,map,,,check,marina-roustan,claude-code,0,ok,,176
 2026-12-04,tasks,check,,,marina-roustan,claude-code,1,finding,,5247
 2026-12-04,invariants,,,,marina-roustan,claude-code,0,ok,,246
+2026-12-04,ship,,,,marina-roustan,claude-code,1,refused,,59415
+2026-12-04,map,,,check,marina-roustan,claude-code,0,ok,,207
+2026-12-04,tasks,check,,,marina-roustan,claude-code,1,finding,,126095
+2026-12-04,map,,,check,marina-roustan,claude-code,0,ok,,247
+2026-12-04,tasks,check,,,marina-roustan,claude-code,0,ok,,124411
