@@ -9,7 +9,7 @@ test("serves the home page with its heading and no WCAG 2.1 AA violation", async
     expect(await axeViolations(page)).toEqual([]);
 });
 
-for (const path of ["/metodo-gafa/", "/aviso-legal/"]) {
+for (const path of ["/metodo-gafa/", "/aviso-legal/", "/privacidad/"]) {
     test(`serves the migrated ${path} from content/ at its WordPress path`, async ({ page }) => {
         const response = await page.goto(path);
 
@@ -18,6 +18,19 @@ for (const path of ["/metodo-gafa/", "/aviso-legal/"]) {
         await expect(page.locator("main p").first()).not.toBeEmpty();
     });
 }
+
+test("serves Terapias with every concern, the cancer band and the contact form", async ({
+    page,
+}) => {
+    await page.goto("/terapias/");
+
+    await expect(page.locator("#ayuda li")).toHaveCount(6);
+    await expect(page.locator("#tema-cancer")).toBeVisible();
+    await expect(page.getByRole("img", { name: /cuando habla el cuerpo/ })).toBeVisible();
+    await expect(page.locator("#contacto form")).toBeVisible();
+
+    expect(await axeViolations(page)).toEqual([]);
+});
 
 test.describe("an unknown path", () => {
     test.use({ allowedConsole: [NOT_FOUND_DOCUMENT] });

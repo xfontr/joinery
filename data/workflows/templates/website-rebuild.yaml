@@ -515,6 +515,8 @@ capabilities:
       - A query returns real results from the content source, with an empty state.
       - Only the approved form, a page or a dialog, ships.
     lessons:
+      - text: A small site was filed a search it never needed because nobody asked, so ask at scope sign-off rather than leaving it on the default.
+        issues: [584]
       - text: A search page was replaced by a header dialog the day after it shipped.
         issues: [248, 316]
 

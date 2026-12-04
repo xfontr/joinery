@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-12-04T12:22:25.000Z",
+    "syncedAt": "2026-12-04T13:42:21.608Z",
     "milestone": "Marina Roustan",
     "issues": [
         {
@@ -336,13 +336,13 @@
             "number": 583,
             "title": "Review the component kit",
             "url": "https://github.com/xfontr/joinery/issues/583",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "component-kit"
             ],
             "createdAt": "2026-12-02T16:41:09Z",
-            "closedAt": null,
+            "closedAt": "2026-12-04T12:26:50Z",
             "activity": [
                 "2026-12-04"
             ],
@@ -365,18 +365,17 @@
         },
         {
             "number": 584,
-            "title": "Page shell, Search, Standard, Terapias",
+            "title": "Page shell, Standard, Terapias",
             "url": "https://github.com/xfontr/joinery/issues/584",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
-                "search",
                 "standard-page",
                 "standard-pages",
                 "terapias-page"
             ],
             "createdAt": "2026-12-02T16:41:18Z",
-            "closedAt": null,
+            "closedAt": "2026-12-04T13:42:21.608Z",
             "activity": [],
             "blockedBy": [
                 {
@@ -396,11 +395,11 @@
                 },
                 {
                     "number": 583,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-04T12:26:50Z"
                 }
             ],
-            "branch": false,
+            "branch": true,
             "pr": false,
             "owner": false,
             "complexity": 21
@@ -433,8 +432,8 @@
                 },
                 {
                     "number": 583,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-04T12:26:50Z"
                 }
             ],
             "branch": false,
@@ -467,8 +466,8 @@
                 },
                 {
                     "number": 583,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-04T12:26:50Z"
                 }
             ],
             "branch": false,
@@ -507,8 +506,8 @@
                 },
                 {
                     "number": 583,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-04T12:26:50Z"
                 }
             ],
             "branch": false,
@@ -531,8 +530,8 @@
             "blockedBy": [
                 {
                     "number": 584,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-04T13:42:21.608Z"
                 },
                 {
                     "number": 585,
@@ -580,13 +579,13 @@
                 },
                 {
                     "number": 583,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-04T12:26:50Z"
                 },
                 {
                     "number": 584,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-04T13:42:21.608Z"
                 },
                 {
                     "number": 585,

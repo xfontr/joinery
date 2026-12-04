@@ -112,9 +112,14 @@
         }
     },
     "a11y": {
-        "newTab": "(se abre en una pestaña nueva)"
+        "newTab": "(se abre en una pestaña nueva)",
+        "skip": "Saltar al contenido"
     },
     "header": {
         "menu": "Menú"
+    },
+    "therapies": {
+        "title": "Terapias",
+        "lead": "Individual, de pareja o de grupo, en la consulta del Eixample. Si no sabes qué necesitas, escríbeme y lo vemos juntos."
     }
 }
