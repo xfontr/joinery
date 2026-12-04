@@ -51,5 +51,14 @@ export default {
             // A spec runs @playwright/test's `playwright` binary by path
             ignoreDependencies: ["playwright"],
         },
+        "packages/nuxt-baseline": {
+            // The seo feature installs them by the path `import.meta.resolve` gives, never an import
+            ignoreDependencies: [
+                "@nuxtjs/robots",
+                "@nuxtjs/sitemap",
+                "nuxt-schema-org",
+                "nuxt-seo-utils",
+            ],
+        },
     },
 } satisfies KnipConfig;

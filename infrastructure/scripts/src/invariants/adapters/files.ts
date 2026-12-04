@@ -72,6 +72,12 @@ export const readManifests = (): { path: string; manifest: unknown }[] =>
         },
     );
 
+/** The baseline package's files, package-relative and without generated output. */
+export const readBaselineFiles = (): string[] => {
+    const root = at("packages", "nuxt-baseline");
+    return existsSync(root) ? filesUnder(root, root, [], GENERATED) : [];
+};
+
 export const readTableSources = (): { boundaries: string; readme: string } => ({
     boundaries: readFileSync(at("packages/configs/src/eslint/lib/boundaries.ts"), "utf8"),
     readme: readFileSync(at("README.md"), "utf8"),

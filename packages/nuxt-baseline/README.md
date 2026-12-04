@@ -32,12 +32,14 @@ package's dependencies, so an app lists none of them.
 
 ## Rules
 
+`pnpm invariants:check` holds all four.
+
 - **A feature needs two apps turning it on.** One used by a single app goes back into that app.
 - **It changes how a site is built, served and indexed, never what it renders.** No components, no
   `app/` folder; shared UI follows [0036](../../docs/decisions/0036-huella-legal-owns-its-design-system.md).
 - **Apps only.** No package may depend on it.
-- A feature is `src/features/<key>/module.ts`, listed in [`src/module.ts`](./src/module.ts), with
-  its runtime files beside it under `runtime/`.
+- A feature is `src/features/<key>/module.ts` and at least one spec, listed in
+  [`src/module.ts`](./src/module.ts), with its runtime files beside it under `runtime/`.
 
 ## Gotchas
 
