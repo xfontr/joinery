@@ -80,7 +80,7 @@ unless `/` or the search palette already has.
   menu that changes per route.
 - **The triggers stay links before hydration.** A horizontal trigger is `NavigationMenuTrigger
   as-child` around the item's link, so *Publicaciones*, *Áreas* and *Revista* work as plain `<a>`
-  until window `load`, when [`deferHydration.ts`](../../apps/huella-legal/server/plugins/deferHydration.ts)
+  until window `load`, when [`deferHydration.ts`](https://github.com/xfontr/joinery/blob/b4d13d1/apps/huella-legal/server/plugins/deferHydration.ts)
   starts hydration. *Revista* has a `to` for this reason. In the slideover it is a `trigger`
   instead, because a link there would leave only the chevron to open the accordion.
 - **The viewport needs `shrink-0`.** It is a flex item of a wrapper as wide as the nav, so without

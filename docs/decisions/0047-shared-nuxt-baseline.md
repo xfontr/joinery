@@ -43,11 +43,11 @@ joinery: { env: {}, seo: { aiCrawlers: "block", sitemap: true }, performance: tr
 
 | Feature | Moves from | Day-one consumers |
 | --- | --- | --- |
-| `env` | [`huella-legal/modules/requiredEnv.ts`](../../apps/huella-legal/modules/requiredEnv.ts) (+ spec); layer configs declare `joinery.env.<group>` instead of `requiredEnv.<group>` | alba, huella |
+| `env` | [`huella-legal/modules/requiredEnv.ts`](https://github.com/xfontr/joinery/blob/b4d13d1/apps/huella-legal/modules/requiredEnv.ts) (+ spec); layer configs declare `joinery.env.<group>` instead of `requiredEnv.<group>` | alba, huella |
 | `seo` | `site`/`robots`/`sitemap`/`schemaOrg` blocks: `huella-legal/nuxt.config.ts:121-153`, `alba-tomico/nuxt.config.ts:30-55`, `portfolio/nuxt.config.ts:113-131`, `developer-portal/nuxt.config.ts:70-83`. Installs `@nuxtjs/robots`, `nuxt-seo-utils`, and `@nuxtjs/sitemap`/`nuxt-schema-org` when asked | alba, huella, portfolio, developer-portal |
 | `performance` | `huella-legal/nuxt.config.ts:30-63`, `portfolio/nuxt.config.ts:67-85`, `developer-portal/nuxt.config.ts:44-62` | huella, portfolio, developer-portal |
 | `hydration` | `huella-legal/server/plugins/deferHydration.ts`, `app/plugins/replayClick.client.ts` (+ specs); portfolio's copies deleted | huella, portfolio |
-| `head` | `lang` from i18n + default OG image: [`portfolio/app/plugins/siteHead.ts`](../../apps/portfolio/app/plugins/siteHead.ts), developer-portal's copy, huella's `app/layouts/default.vue` | huella, portfolio, developer-portal |
+| `head` | `lang` from i18n + default OG image: [`portfolio/app/plugins/siteHead.ts`](https://github.com/xfontr/joinery/blob/b4d13d1/apps/portfolio/app/plugins/siteHead.ts), developer-portal's copy, huella's `app/layouts/default.vue` | huella, portfolio, developer-portal |
 | `errorHead` | Auto-imports `useErrorHead()` for the head in each `app/error.vue` | alba, huella, portfolio, developer-portal |
 | `security` | `huella-legal/nuxt.config.ts:95-107` headers | huella, alba (gap closed) |
 | `serverErrors` | `huella-legal/server/plugins/{cdn,errorLog}.ts` (+ specs) | huella, alba (gap closed) |
