@@ -10,7 +10,8 @@ const resolver = createResolver(import.meta.url);
 
 const head = {
     setup: (options, nuxt) => {
-        nuxt.options.appConfig = defu(nuxt.options.appConfig, { joinery: { head: options } });
+        const appConfig = nuxt.options.appConfig as { joinery?: { head?: HeadOptions } };
+        appConfig.joinery = defu(appConfig.joinery, { head: options });
 
         // Appended, so it runs after @nuxtjs/i18n has provided `$i18n`
         addPlugin(resolver.resolve("./runtime/head"), { append: true });

@@ -5,7 +5,7 @@ interface I18n {
 }
 
 /** Titles an error page `error.head` and keeps it out of the index, over any page's own head. */
-export const useErrorHead = (status: () => number): void => {
+export const useErrorHead = (status: () => number | undefined): void => {
     const { $i18n } = useNuxtApp() as unknown as { $i18n: I18n };
 
     useHead(
