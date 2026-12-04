@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-12-04T11:49:11.229Z",
+    "syncedAt": "2026-12-04T12:06:47.904Z",
     "milestone": "Marina Roustan",
     "issues": [
         {
@@ -307,13 +307,13 @@
             "number": 582,
             "title": "Build the interactive components on Nuxt UI",
             "url": "https://github.com/xfontr/joinery/issues/582",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "component-kit"
             ],
             "createdAt": "2026-12-02T16:41:01Z",
-            "closedAt": null,
+            "closedAt": "2026-12-04T11:45:54.976Z",
             "activity": [],
             "blockedBy": [
                 {
@@ -327,8 +327,8 @@
                     "closedAt": "2026-12-02T17:09:22.790Z"
                 }
             ],
-            "branch": false,
-            "pr": true,
+            "branch": true,
+            "pr": false,
             "owner": false,
             "complexity": null
         },
@@ -389,8 +389,8 @@
                 },
                 {
                     "number": 582,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-04T11:45:54.976Z"
                 },
                 {
                     "number": 583,
@@ -426,8 +426,8 @@
                 },
                 {
                     "number": 582,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-04T11:45:54.976Z"
                 },
                 {
                     "number": 583,
@@ -460,8 +460,8 @@
                 },
                 {
                     "number": 582,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-04T11:45:54.976Z"
                 },
                 {
                     "number": 583,
@@ -500,8 +500,8 @@
                 },
                 {
                     "number": 582,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-04T11:45:54.976Z"
                 },
                 {
                     "number": 583,
@@ -573,8 +573,8 @@
                 },
                 {
                     "number": 582,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-04T11:45:54.976Z"
                 },
                 {
                     "number": 583,
@@ -628,7 +628,7 @@
                 {
                     "number": 607,
                     "open": false,
-                    "closedAt": "2026-12-04T11:49:11.229Z"
+                    "closedAt": "2026-12-04T12:06:47.904Z"
                 }
             ],
             "branch": false,
@@ -697,8 +697,12 @@
                 "security"
             ],
             "createdAt": "2026-12-04T11:41:31Z",
-            "closedAt": "2026-12-04T11:49:11.229Z",
-            "activity": [],
+            "closedAt": "2026-12-04T12:06:47.904Z",
+            "activity": [
+                "2026-12-04",
+                "2026-12-04",
+                "2026-12-04"
+            ],
             "blockedBy": [],
             "branch": true,
             "pr": false,
