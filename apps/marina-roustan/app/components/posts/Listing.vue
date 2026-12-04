@@ -1,0 +1,64 @@
+<template>
+    <div>
+        <BasePageIntro :title="$t('publications.title')" :lead="$t('publications.lead')" />
+        <UContainer class="flex flex-col gap-12 py-16 md:py-24">
+            <PostsGrid :posts />
+            <UPagination
+                v-if="total > PER_PAGE"
+                :page
+                :total
+                :items-per-page="PER_PAGE"
+                :to="pageLink"
+                :aria-label="$t('publications.pages')"
+                class="self-center"
+            />
+        </UContainer>
+    </div>
+</template>
+
+<script setup lang="ts">
+interface Props {
+    page: number;
+}
+
+const props = defineProps<Props>();
+
+const PER_PAGE = 9;
+
+const { t } = useI18n();
+
+const { data } = await useAsyncData(
+    () => `posts-${props.page}`,
+    async () => {
+        const [total, rows] = await Promise.all([
+            queryCollection("posts").count(),
+            queryCollection("posts")
+                .select(...POST_SUMMARY_FIELDS)
+                .order("date", "DESC")
+                .skip((props.page - 1) * PER_PAGE)
+                .limit(PER_PAGE)
+                .all(),
+        ]);
+        return { total, posts: rows.map(toPostSummary) };
+    },
+);
+
+if (!data.value?.posts.length) {
+    throw createError({ status: 404, fatal: import.meta.client });
+}
+
+const { total } = data.value;
+const { posts } = data.value;
+
+const pageLink = (target: number) =>
+    target === 1 ? "/publicaciones/" : `/publicaciones/pagina/${target}/`;
+
+useSeoMeta({
+    title: () => {
+        const { page } = props;
+        const title = page === 1 ? t("publications.title") : t("publications.pageTitle", { page });
+        return `${title} - ${t("site.name")}`;
+    },
+    description: t("publications.lead"),
+});
+</script>

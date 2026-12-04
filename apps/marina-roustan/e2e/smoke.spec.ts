@@ -32,6 +32,42 @@ test("serves Terapias with every concern, the cancer band and the contact form",
     expect(await axeViolations(page)).toEqual([]);
 });
 
+test("serves Sobre mí with its CV sections and the CV as a PDF from the site", async ({ page }) => {
+    await page.goto("/sobre-mi/");
+
+    await expect(page.getByRole("heading", { level: 1 })).not.toBeEmpty();
+    await expect(page.getByRole("heading", { level: 2 })).toHaveCount(4);
+
+    const cv = page.locator("a[href$='.pdf']");
+    const pdf = await page.request.get((await cv.getAttribute("href")) ?? "");
+    expect([pdf.status(), pdf.headers()["content-type"]]).toEqual([200, "application/pdf"]);
+
+    expect(await axeViolations(page)).toEqual([]);
+});
+
+test("pages through every post, nine to a page, from Publicaciones", async ({ page }) => {
+    await page.goto("/publicaciones/");
+    await expect(page.locator("main article")).toHaveCount(9);
+    expect(await axeViolations(page)).toEqual([]);
+
+    await page.locator("a[href='/publicaciones/pagina/2/']").first().click();
+    await expect(page).toHaveURL("/publicaciones/pagina/2/");
+    await expect(page.locator("main article")).toHaveCount(1);
+});
+
+test("opens a post from the list and offers three others under it", async ({ page }) => {
+    await page.goto("/publicaciones/");
+    const first = page.locator("main article a").first();
+    const href = await first.getAttribute("href");
+    await first.click();
+
+    await expect(page).toHaveURL(href ?? "");
+    await expect(page.locator("main section article")).toHaveCount(3);
+    await expect(page.locator(`main section a[href='${href}']`)).toHaveCount(0);
+
+    expect(await axeViolations(page)).toEqual([]);
+});
+
 test.describe("an unknown path", () => {
     test.use({ allowedConsole: [NOT_FOUND_DOCUMENT] });
 
@@ -40,4 +76,14 @@ test.describe("an unknown path", () => {
 
         expect(response?.status()).toBe(404);
     });
+
+    for (const path of ["/publicaciones/pagina/1/", "/publicaciones/pagina/3/"]) {
+        test(`answers ${path}, a listing page with no posts of its own, with a 404`, async ({
+            page,
+        }) => {
+            const response = await page.goto(path);
+
+            expect(response?.status()).toBe(404);
+        });
+    }
 });
