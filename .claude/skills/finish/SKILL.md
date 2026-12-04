@@ -28,7 +28,9 @@ description: Commit the branch's work, push it, open the PR and arm auto-merge, 
    and watches the checks. It opens a new PR with `--fill`, which copies the commit messages into
    the body, so then run `gh pr edit --body` with a short summary, `Closes #N` and the PR
    attribution line.
-6. **Report** the PR link and how the checks went, in two lines.
+6. **Report** the PR link and how the checks went, in two lines. When step 2 found a workflow block,
+   end with the *When a ticket ships* report from the
+   [`project-workflow`](../project-workflow/SKILL.md#05-when-a-ticket-ships) skill.
 
 ## Rules
 

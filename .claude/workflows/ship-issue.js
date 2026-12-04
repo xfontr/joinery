@@ -11,6 +11,7 @@ export const meta = {
         { title: "Review", detail: "architecture, tests and correctness reviewers, then fixes" },
         { title: "Polish", detail: "comment-cleanup and doc-drift-check" },
         { title: "Ship", detail: "commit, then pnpm issue:ship" },
+        { title: "Next", detail: "pnpm workflow:next, then what to take and what runs in parallel" },
     ],
 };
 
@@ -127,6 +128,12 @@ const SHIP_SCHEMA = {
         },
     },
     required: ["checksPassed", "merged"],
+};
+
+const NEXT_SCHEMA = {
+    type: "object",
+    properties: { report: { type: "string" } },
+    required: ["report"],
 };
 
 const issueNumbers = () => {
@@ -395,4 +402,16 @@ for (const issue of issues) {
         break;
     }
 }
-return { results, notStarted: issues.slice(results.length) };
+const shippedIssues = results.filter((r) => r.pr).map((r) => `#${r.issue} (PR ${r.pr})`);
+let next = null;
+if (shippedIssues.length) {
+    phase("Next");
+    next = await agent(
+        `These issues just shipped: ${shippedIssues.join(", ")}. Find each one's workflow project ` +
+            `with \`grep -l '"number": <n>,' data/workflows/projects/*.snapshot.json\`; if none ` +
+            `has one, return report="". Otherwise follow section 0.5 of ` +
+            `.claude/skills/project-workflow/SKILL.md and return its report verbatim. Change no files.`,
+        { label: "next", phase: "Next", schema: NEXT_SCHEMA, effort: "low" },
+    );
+}
+return { results, notStarted: issues.slice(results.length), next: next?.report ?? "" };
