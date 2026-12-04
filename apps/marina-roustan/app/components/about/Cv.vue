@@ -29,6 +29,7 @@
                 </p>
                 <UButton
                     :to="cvUrl"
+                    external
                     target="_blank"
                     color="neutral"
                     variant="outline"

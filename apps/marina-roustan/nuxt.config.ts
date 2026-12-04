@@ -1,17 +1,7 @@
-import { readdirSync } from "node:fs";
-import { basename, resolve } from "node:path";
-
 // `@nuxtjs/i18n` imports this too, and loading both at once trips a Node ESM-loader assert
 await import("vue-router/unplugin");
 
 const SITE_URL = "https://marinaroustan.com";
-
-// Each file's name is its `slug`, and nothing links every post yet, so the crawler can't find them
-const CONTENT_ROUTES = ["posts", "pages"].flatMap((dir) =>
-    readdirSync(resolve(import.meta.dirname, "content", dir))
-        .filter((file) => file.endsWith(".md"))
-        .map((file) => `/${basename(file, ".md")}/`),
-);
 
 export default defineNuxtConfig({
     compatibilityDate: "2025-01-15",
@@ -82,9 +72,8 @@ export default defineNuxtConfig({
     nitro: {
         prerender: {
             failOnError: true,
-            routes: CONTENT_ROUTES,
-            // The shell links these before any page answers them; #585, #587 and #592 drop theirs
-            ignore: ["/contacto/", "/sobre-mi/", "/publicaciones/", "/servicios/"],
+            // The shell links these before any page answers them; #585 and #592 drop theirs
+            ignore: ["/contacto/", "/servicios/"],
         },
     },
 

@@ -1,0 +1,30 @@
+<template>
+    <div v-if="about">
+        <AboutHola
+            :portrait="about.portrait"
+            :body="about.body"
+            :credentials="about.credentials"
+            page
+        />
+        <AboutCv
+            :work="about.work"
+            :education="about.education"
+            :publications="about.publications"
+            :memberships="about.memberships"
+            :cv-url="about.cv"
+        />
+    </div>
+</template>
+
+<script setup lang="ts">
+definePageMeta({ path: "/sobre-mi/" });
+
+const { t } = useI18n();
+
+const { data: about } = await useAsyncData("about", () => queryCollection("about").first());
+
+useSeoMeta({
+    title: `${t("hola.pageTitle")} - ${t("site.name")}`,
+    description: about.value?.body[0],
+});
+</script>

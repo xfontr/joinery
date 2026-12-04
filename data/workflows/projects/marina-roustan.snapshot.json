@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-12-04T13:42:21.608Z",
+    "syncedAt": "2026-12-04T15:25:38.565Z",
     "milestone": "Marina Roustan",
     "issues": [
         {
@@ -436,7 +436,7 @@
                     "closedAt": "2026-12-04T12:26:50Z"
                 }
             ],
-            "branch": false,
+            "branch": true,
             "pr": false,
             "owner": false,
             "complexity": 17
@@ -479,14 +479,14 @@
             "number": 587,
             "title": "Sobre mí, Publicaciones",
             "url": "https://github.com/xfontr/joinery/issues/587",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "articulos-page",
                 "sobre-mi-page"
             ],
             "createdAt": "2026-12-02T16:42:00Z",
-            "closedAt": null,
+            "closedAt": "2026-12-04T15:25:38.565Z",
             "activity": [],
             "blockedBy": [
                 {
@@ -510,7 +510,7 @@
                     "closedAt": "2026-12-04T12:26:50Z"
                 }
             ],
-            "branch": false,
+            "branch": true,
             "pr": false,
             "owner": false,
             "complexity": 18
@@ -594,8 +594,8 @@
                 },
                 {
                     "number": 587,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-04T15:25:38.565Z"
                 },
                 {
                     "number": 588,

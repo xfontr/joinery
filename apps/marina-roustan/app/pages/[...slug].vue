@@ -1,9 +1,16 @@
 <template>
-    <PostsBody v-if="post" :post />
+    <div v-if="post">
+        <PostsBody :post />
+        <UPageSection v-if="more?.length" :title="$t('publications.more')" class="bg-muted">
+            <PostsGrid :posts="more" />
+        </UPageSection>
+    </div>
     <PageStandard v-else-if="page" :page />
 </template>
 
 <script setup lang="ts">
+const MORE = 3;
+
 const route = useRoute();
 const slug = [route.params.slug].flat().filter(Boolean).join("/");
 
@@ -11,13 +18,22 @@ const { data: entry } = await useAsyncData(`entry-${slug}`, async () => {
     if (!slug) return null;
 
     const post = await queryCollection("posts").where("slug", "=", slug).first();
-    if (post) return { post };
+    if (post) {
+        const more = await queryCollection("posts")
+            .select(...POST_SUMMARY_FIELDS)
+            .where("slug", "<>", slug)
+            .order("date", "DESC")
+            .limit(MORE)
+            .all();
+        return { post, more: more.map(toPostSummary) };
+    }
 
     const page = await queryCollection("pages").where("slug", "=", slug).first();
     return page ? { page } : null;
 });
 
 const post = computed(() => entry.value?.post);
+const more = computed(() => entry.value?.more);
 const page = computed(() => entry.value?.page);
 
 if (!entry.value) {

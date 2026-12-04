@@ -1,0 +1,49 @@
+portrait: /media/2022/04/marina-roustan-psicologa-barcelona.png
+body:
+  - Soy Marina, psicóloga clínica, forense, psicoterapeuta individual y grupal y coordinadora de parentalidad, en la ciudad de Barcelona.
+  - Llevo más de 25 años ayudando a otras personas a alcanzar la mejor versión de sí mismos, luchando contra los problemas y miedos con los que todos cargamos.
+credentials:
+  - Doctorado magna cum laude (UAB)
+  - Máster en neurociencias (UOC)
+  - Máster en grupoanálisis (UD)
+work:
+  - title: Consulta propia
+    text: "Desde 1994: terapia individual, de pareja y de grupo, intervención familiar y atención a pacientes con cáncer."
+  - title: Psicología forense
+    text: Informes periciales y su defensa en juicio, en juzgados civiles y sociales.
+  - title: Grupos de ayuda contra el cáncer de mama
+    text: Creadora del método GAFA, publicado en 2011.
+  - title: Docencia
+    text: UAB, UB, Universitat Ramon Llull y el Col·legi de l'Advocacia de Barcelona (ICAB).
+education:
+  - year: "2018"
+    text: Advanced Parenting Coordination, William James College (EE. UU.)
+  - year: "2013"
+    text: Posgrado en Derecho de la Infancia, Protección de la Persona y Adopción, UB
+  - year: "2010"
+    text: Doctorado en Psicología Clínica, Universitat Autònoma de Barcelona. Excelente cum laude; Título extraordinario de Excelencia Doctoral (2014)
+  - year: "2008"
+    text: Título de Psicóloga Especialista en Psicología Clínica
+  - year: "2008"
+    text: Psicoterapeuta acreditada y EuroPsy (EFPA), renovado en 2025
+  - year: "2007"
+    text: Máster en Iniciación a la Investigación en Psicología, UAB. Excelente
+  - year: "2004"
+    text: Máster en Neurociencias, Universitat Oberta de Catalunya
+  - year: "2004"
+    text: Máster en Grupoanálisis, Universidad de Deusto
+  - year: "1992"
+    text: Licenciatura en Psicología (homologación), Universitat de Barcelona
+publications:
+  - year: "2020"
+    text: Niños en los procesos de divorcio. Manual de Derecho de Familia, Editorial Leblanc
+  - year: "2015"
+    text: Inclusión de menores en mediación familiar. Papeles del Psicólogo, 36 (2)
+  - year: "2013"
+    text: Sequential analysis of an interactive peer support group. Psicothema, 25 (3)
+  - year: "2011"
+    text: El Método GAFA. Revista de Teoría y Práctica Grupoanalítica, 2
+  - year: "2008"
+    text: "Cáncer: cuando habla el cuerpo. Publi Corinti (libro)"
+memberships: Socia de la EFPA desde 2008 y de las secciones de Psicología Clínica y de la Salud, Psicología Jurídica, Psicoterapia y Resolución de Conflictos del COPC.
+cv: /media/2026/10/CV-Roustan-2026-27.pdf
