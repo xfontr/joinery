@@ -6,6 +6,8 @@ date: 2020-05-24T11:23:52
 updated: 2020-05-24T11:51:28
 description: el presente estudio analiza la comunicación en la intervención en mediación familiar, y presenta una revisión de las investigaciones sobre la comunica...
 image: /media/2020/05/Rol-mediador-familiar-Marina-Roustan.jpg
+imageWidth: 1600
+imageHeight: 1200
 ---
 
 ### Resumen

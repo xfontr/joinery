@@ -19,6 +19,8 @@ const post = {
     date: "2020-05-24T10:40:35",
     updated: "2020-05-24T10:40:56",
     image: "/media/2020/05/Imagen-3-2.jpeg",
+    imageWidth: 480,
+    imageHeight: 640,
 } satisfies PostsCollectionItem;
 
 describe("post body", () => {
@@ -26,6 +28,15 @@ describe("post body", () => {
         const wrapper = await mountSuspended(Body, { props: { post } });
 
         expect(wrapper.text()).toContain("El cuerpo tiene que constituirse.");
+    });
+
+    it("reserves the cover's space and offers it at several widths, so it neither shifts nor oversizes", async () => {
+        const wrapper = await mountSuspended(Body, { props: { post } });
+
+        const cover = wrapper.find("img");
+
+        expect([cover.attributes("width"), cover.attributes("height")]).toEqual(["480", "640"]);
+        expect(cover.attributes("srcset")).toContain(" 768w");
     });
 
     it("leaves out the cover on a post that has none, rather than a broken image", async () => {

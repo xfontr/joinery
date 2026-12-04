@@ -1,8 +1,9 @@
 <template>
     <section class="bg-muted">
         <UContainer class="grid gap-12 pt-16 md:grid-cols-[2fr_3fr] md:pt-24">
-            <img
+            <NuxtImg
                 :src="portrait"
+                sizes="224px md:288px"
                 :alt="$t('hola.portrait')"
                 width="319"
                 height="546"

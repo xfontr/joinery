@@ -56,8 +56,10 @@
     }
   },
   "dependencies": {
+    "@joinery/nuxt": "workspace:*",
     "@nuxt/content": "^3.17.0",
     "@nuxt/fonts": "catalog:",
+    "@nuxt/image": "~2.2.1",
     "@nuxt/ui": "^4.11.0",
     "@nuxtjs/i18n": "catalog:",
     "@sindresorhus/slugify": "^4.0.1",

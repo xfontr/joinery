@@ -78,7 +78,8 @@ far outside that is worth opening. The `comment-cleanup` skill runs the pass.
   the code and stop there — an unprompted "want me to branch off and apply this?" is noise, not
   helpfulness. Act on any of it only when asked in those words; the branch and commit rules under
   [⌨️ Commands](#commands) are reference for when that happens, not a prompt to bring it up.
-  A `/ship-issue` run is that ask, and only its ship step acts on it.
+  A `/ship-issue` run is that ask, and only its ship step acts on it; so is "finish", which runs
+  the `finish` skill.
 - **Never invent structure the repo already solves.** A new file or folder copies the closest
   existing precedent — a huella-legal layer, a developer-portal folder, a scripts
   `domain/`/`adapters/` split — and keeps its naming. A folder shape found nowhere in the repo
@@ -153,7 +154,7 @@ the traps in it.
   the next version.
 - Pre-push runs lint, test and typecheck **in the working tree**, not the pushed commits, so an
   uncommitted fix can pass a push whose commits are red. Only the `TODO`/`FIXME` scan is range-based.
-- CI runs lint, typecheck, **`test:coverage`** (so thresholds bite), **`build`** and `test:e2e`, plus
+- CI runs lint, typecheck, **`test:coverage`** (so the 40% floor bites), **`build`** and `test:e2e`, plus
   `pnpm docs:map --check`, `pnpm invariants:check` and `pnpm unused:check`, so a green push is not
   yet a green pipeline — `apps/huella-legal` typechecks on build, which is where most of that
   difference shows up. The first two also run in pre-commit, the third in pre-push.
@@ -194,6 +195,7 @@ the symptom is `lint` failing to parse every file rather than anything mentionin
 | `doc-drift-check` | A change altered a project's public surface — exports, CLI flags, config shape, documented commands |
 | `comment-cleanup` | Cleaning, pruning or auditing comments in a file, staged diff or PR before committing |
 | `github-issue` | Filing an issue *for* the user — the three templates. They file their own with `pnpm issue:add`, which is deliberately template-free |
+| `finish` | The owner says "finish": commit, push, open the PR and arm auto-merge, without asking |
 | `start-issue` | Starting work on a specific issue — from the branch you're on, or from a number, link or description |
 | `decision-report` | "Do a spike on this" — research an architectural question and write the answer to `docs/decisions/`. Filing the *issue* is `github-issue` |
 | `audit-report` | "Audit X", "static analysis of X" — a numbered findings list for one project, filed to `docs/audits/` and worked down finding by finding |

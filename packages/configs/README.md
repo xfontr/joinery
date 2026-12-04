@@ -37,7 +37,8 @@ export default vitest.createNodeConfig(); // or createVueConfig(viteConfig) / cr
 ## Vitest
 
 - Coverage runs on `test:coverage`, never `test`. A project needs `@vitest/coverage-v8` in its own
-  `devDependencies`. `COVERAGE_THRESHOLDS=off` disables thresholds (the portal deploy sets it).
+  `devDependencies`. Every project gets the same 40% floor on lines, statements, functions and branches, and there
+  is no per-project override. `COVERAGE_THRESHOLDS=off` disables it (the portal deploy sets it).
 - **Any console output fails the test** ([`consoleGuard.ts`](./src/vitest/setup/consoleGuard.ts),
   [0032](../../docs/decisions/0032-console-output-policy.md)). Stub it with
   `vi.spyOn(console, "warn").mockImplementation(() => {})` and assert on the spy.
@@ -48,7 +49,7 @@ export default vitest.createNodeConfig(); // or createVueConfig(viteConfig) / cr
 
 ### Nuxt apps
 
-`createNuxtConfig({ root, nodeSpecs?, setupFiles?, blankMessages?, coverageExclude?, thresholds? })`
+`createNuxtConfig({ root, nodeSpecs?, setupFiles?, blankMessages?, coverageExclude? })`
 builds three projects, each covering the app root and every `layers/*`:
 
 | Project | Specs | Environment |

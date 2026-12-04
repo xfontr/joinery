@@ -22,3 +22,6 @@ at,script,command,target,flags,area,caller,exit,outcome,error,ms
 2026-12-04,map,,,check,repo,claude-code,0,ok,,102
 2026-12-04,tasks,check,,,repo,claude-code,0,ok,,37782
 2026-12-04,workflow,sync,marina-roustan,close,marina-roustan,claude-code,0,ok,,2574
+2026-12-04,workflow,sync,marina-roustan,,marina-roustan,claude-code,0,ok,,2423
+2026-12-04,map,,,check,marina-roustan,claude-code,0,ok,,204
+2026-12-04,tasks,check,,,marina-roustan,claude-code,0,ok,,27289

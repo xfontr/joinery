@@ -7,6 +7,8 @@ updated: 2020-05-24T10:53:40
 lang: en
 description: This article presents a model of practical implication that derives from an empirical research with observational methodology, describes and analyzes the...
 image: /media/2020/05/huevos.jpg
+imageWidth: 640
+imageHeight: 480
 ---
 
 ### One year experience of an interactive support therapeutic group

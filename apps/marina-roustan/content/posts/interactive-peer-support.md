@@ -7,6 +7,8 @@ updated: 2020-05-24T11:11:10
 lang: en
 description: A therapeutic matrix for women who had survived breast cancer was designed by combining the principle of interactive peer support with the exploratory...
 image: /media/2020/05/Imagen-4-2.jpeg
+imageWidth: 640
+imageHeight: 480
 ---
 
 ### Abstract

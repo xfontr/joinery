@@ -11,7 +11,7 @@ description: "Cáncer: Cuando habla el cuerpo Dra. Marina Roustan Padecer cánce
 
 ## Dra. Marina Roustan
 
-![Cáncer cuando habla el cuerpo - Dra. Marina Roustan](/media/2020/05/Cáncer-cuando-habla-el-cuerpo-Dra.-Marina-Roustan.png)
+![Cáncer cuando habla el cuerpo - Dra. Marina Roustan](/media/2020/05/Cancer-cuando-habla-el-cuerpo-Dra.-Marina-Roustan.png){width="500" height="800"}
 
 Padecer cáncer constituye un suceso de vida multi-etiológico, que exige una optimización de los recursos personales y de las intervenciones externas para responderle de un modo tan multidisciplinario como eficiente.
 

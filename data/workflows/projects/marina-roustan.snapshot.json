@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-12-04T12:18:42.118Z",
+    "syncedAt": "2026-12-04T12:22:25.000Z",
     "milestone": "Marina Roustan",
     "issues": [
         {
@@ -336,14 +336,16 @@
             "number": 583,
             "title": "Review the component kit",
             "url": "https://github.com/xfontr/joinery/issues/583",
-            "state": "closed",
-            "reason": "completed",
+            "state": "open",
+            "reason": null,
             "caps": [
                 "component-kit"
             ],
             "createdAt": "2026-12-02T16:41:09Z",
-            "closedAt": "2026-12-04T12:18:42.118Z",
-            "activity": [],
+            "closedAt": null,
+            "activity": [
+                "2026-12-04"
+            ],
             "blockedBy": [
                 {
                     "number": 461,
@@ -356,8 +358,8 @@
                     "closedAt": "2026-12-02T17:09:22.790Z"
                 }
             ],
-            "branch": true,
-            "pr": false,
+            "branch": false,
+            "pr": true,
             "owner": false,
             "complexity": null
         },
@@ -394,8 +396,8 @@
                 },
                 {
                     "number": 583,
-                    "open": false,
-                    "closedAt": "2026-12-04T12:18:42.118Z"
+                    "open": true,
+                    "closedAt": null
                 }
             ],
             "branch": false,
@@ -431,8 +433,8 @@
                 },
                 {
                     "number": 583,
-                    "open": false,
-                    "closedAt": "2026-12-04T12:18:42.118Z"
+                    "open": true,
+                    "closedAt": null
                 }
             ],
             "branch": false,
@@ -465,8 +467,8 @@
                 },
                 {
                     "number": 583,
-                    "open": false,
-                    "closedAt": "2026-12-04T12:18:42.118Z"
+                    "open": true,
+                    "closedAt": null
                 }
             ],
             "branch": false,
@@ -505,8 +507,8 @@
                 },
                 {
                     "number": 583,
-                    "open": false,
-                    "closedAt": "2026-12-04T12:18:42.118Z"
+                    "open": true,
+                    "closedAt": null
                 }
             ],
             "branch": false,
@@ -578,8 +580,8 @@
                 },
                 {
                     "number": 583,
-                    "open": false,
-                    "closedAt": "2026-12-04T12:18:42.118Z"
+                    "open": true,
+                    "closedAt": null
                 },
                 {
                     "number": 584,
@@ -627,8 +629,8 @@
                 },
                 {
                     "number": 607,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-04T12:06:47.904Z"
                 }
             ],
             "branch": false,
@@ -689,19 +691,23 @@
             "number": 607,
             "title": "Rendering, security headers and images",
             "url": "https://github.com/xfontr/joinery/issues/607",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "images",
                 "rendering-strategy",
                 "security"
             ],
             "createdAt": "2026-12-04T11:41:31Z",
-            "closedAt": null,
-            "activity": [],
+            "closedAt": "2026-12-04T12:06:47.904Z",
+            "activity": [
+                "2026-12-04",
+                "2026-12-04",
+                "2026-12-04"
+            ],
             "blockedBy": [],
-            "branch": false,
-            "pr": true,
+            "branch": true,
+            "pr": false,
             "owner": false,
             "complexity": 5
         }
