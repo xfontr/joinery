@@ -551,6 +551,10 @@ capabilities:
     lessons:
       - issues: [311, 313, 390]
         text: A slow-reply notice was added after launch.
+      - issues: [585]
+        text: >-
+          On a Cloudflare Pages host the form's Function can't rate-limit itself in code, so the
+          limit is a dashboard rule on the domain, set at go-live.
 
   - id: spam-protection
     stage: build
