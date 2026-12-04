@@ -8,3 +8,5 @@ at,script,command,target,flags,area,caller,exit,outcome,error,ms
 2026-12-04,workflow,sync,marina-roustan,close,marina-roustan,claude-code,0,ok,,3006
 2026-12-04,map,,,check,marina-roustan,claude-code,0,ok,,156
 2026-12-04,tasks,check,,,marina-roustan,claude-code,0,ok,,14441
+2026-12-04,ship,,,,marina-roustan,claude-code,1,finding,,246485
+2026-12-04,ci-failures,,,,marina-roustan,claude-code,1,finding,,5094
