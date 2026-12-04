@@ -39,3 +39,4 @@ at,script,command,target,flags,area,caller,exit,outcome,error,ms
 2026-12-04,map,,,check,marina-roustan,claude-code,0,ok,,180
 2026-12-04,tasks,check,,,marina-roustan,claude-code,0,ok,,120968
 2026-12-04,tasks,unused:check,,outputStyle,marina-roustan,claude-code,0,ok,,596
+2026-12-04,ship,,,,marina-roustan,claude-code,1,finding,,529340
