@@ -83,6 +83,8 @@ export default defineNuxtConfig({
         prerender: {
             failOnError: true,
             routes: CONTENT_ROUTES,
+            // The shell links these before any page answers them; #585, #587 and #592 drop theirs
+            ignore: ["/contacto/", "/sobre-mi/", "/publicaciones/", "/servicios/"],
         },
     },
 
