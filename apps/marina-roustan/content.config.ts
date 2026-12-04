@@ -6,6 +6,8 @@ const schema = z.object({
     date: z.string(),
     updated: z.string(),
     image: z.string().optional(),
+    imageWidth: z.number().optional(),
+    imageHeight: z.number().optional(),
 });
 
 export default defineContentConfig({
