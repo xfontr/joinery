@@ -24,3 +24,4 @@ What in the workflow worked and what went wrong. The format and when to write ar
 - 2026-11-30 · map · #549 · motion named GSAP for the page transitions; view transitions carried them, and GSAP kept only the scroll-driven parts
 - 2026-11-30 · estimate · #575 · 10 SP, took about 1.5 h: SEO copied from huella-legal almost as-is; the time went to finding the renditions upscaled the owner's already-compressed files, and to a sitemap that's empty on every noindex build
 - 2026-11-30 · map · #575 · the render-modes criterion was already met by #557's upload build hook and the full prerender, so seo-performance drew work that was done
+- 2026-12-04 · estimate · #617 · unpointed prod bug off the map, took about 1 h: headless WebKit on the live site found the cause in the network log, and the new spec caught a second mismatch, the dropped `q-90`, that reading the code had missed

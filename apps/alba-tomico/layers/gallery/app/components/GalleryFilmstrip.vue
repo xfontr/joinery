@@ -7,7 +7,7 @@
             <h1 class="sr-only">{{ project.title }}</h1>
             <div ref="track" class="flex flex-col gap-s wide:h-full wide:w-max wide:flex-row">
                 <figure
-                    v-for="{ photo, style, sizes, priority } in frames"
+                    v-for="{ photo, style, sizes, priority, loading } in frames"
                     :key="photo.src"
                     data-frame
                     class="relative w-full overflow-hidden wide:h-full wide:w-auto wide:shrink-0"
@@ -17,6 +17,7 @@
                         :photo
                         :sizes
                         :fetchpriority="priority"
+                        :loading
                         placeholder
                         data-parallax
                         class="absolute inset-0 size-full object-cover"
@@ -38,6 +39,9 @@ interface Props {
     project: Project;
 }
 
+// Fills the first screen; the browser loads each later frame as the strip nears it
+const EAGER_FRAMES = 3;
+
 const route = useRoute();
 
 const { runwayStyle } = useFilmstrip(
@@ -52,6 +56,7 @@ const frames = computed(() =>
         photo,
         sizes: filmstripSizes(photo),
         priority: order === 0 ? "high" : "low",
+        loading: order < EAGER_FRAMES ? "eager" : "lazy",
         style: {
             aspectRatio: `${photo.width} / ${photo.height}`,
             ...(order === 0 ? carriedStyle(route.path, carried.value) : undefined),
