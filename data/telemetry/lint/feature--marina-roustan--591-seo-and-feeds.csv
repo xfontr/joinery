@@ -1,0 +1,3 @@
+at,rule,project,severity,fixable,caller
+2026-12-05,@typescript-eslint/no-unsafe-assignment,marina-roustan,error,0,claude-code
+2026-12-05,@typescript-eslint/no-unsafe-call,marina-roustan,error,0,claude-code

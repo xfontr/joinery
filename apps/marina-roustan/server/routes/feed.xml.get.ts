@@ -28,7 +28,7 @@ export default defineEventHandler(async (event): Promise<string> => {
             title,
             id: link,
             link,
-            date: new Date(date),
+            date: toInstant(date),
             description,
             image: image ? new URL(image, site.url).href : undefined,
         });

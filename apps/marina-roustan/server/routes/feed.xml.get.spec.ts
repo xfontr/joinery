@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { stubNitro } from "@joinery/configs/vitest/utils/nitro";
+import { toInstant } from "../../shared/utils/toInstant";
 
 interface FakePost {
     slug: string;
@@ -12,6 +13,7 @@ interface FakePost {
 const nitro = vi.hoisted(() => ({ posts: [] as FakePost[], header: vi.fn() }));
 
 stubNitro();
+vi.stubGlobal("toInstant", toInstant);
 vi.stubGlobal("setResponseHeader", nitro.header);
 vi.stubGlobal("useRuntimeConfig", () => ({ public: { site: { url: "https://marina.test" } } }));
 
@@ -63,6 +65,12 @@ describe("GET /feed.xml", () => {
 
     it("points the feed at itself, so readers keep the address they subscribed to", async () => {
         expect(await handler({})).toContain('href="https://marina.test/feed.xml"');
+    });
+
+    it("dates a post at the instant its Madrid wall-clock time names", async () => {
+        const [first] = items(await handler({}));
+
+        expect(first).toContain("<pubDate>Sun, 24 May 2020 09:35:19 GMT</pubDate>");
     });
 
     it("serves RSS, so readers recognise the feed", async () => {
