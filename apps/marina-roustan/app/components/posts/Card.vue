@@ -1,18 +1,26 @@
 <template>
-    <UBlogPost
-        :to="post.path"
-        :title="post.title"
-        :description="post.description"
-        :image="post.image"
-        :date
-        :badge="
-            post.lang === 'en'
-                ? { label: $t('posts.english'), color: 'neutral', variant: 'subtle' }
-                : undefined
-        "
-        :lang="post.lang"
-        variant="naked"
-    />
+    <NuxtLink :to="post.path" :lang="post.lang" class="group flex flex-col gap-1.5">
+        <span class="mb-2.5 block aspect-3/2 overflow-hidden rounded-xl bg-muted">
+            <NuxtImg
+                v-if="post.image"
+                :src="post.image"
+                sizes="100vw sm:50vw lg:360px"
+                alt=""
+                loading="lazy"
+                class="size-full object-cover"
+            />
+        </span>
+        <span class="text-fine/copy text-muted">
+            <time :datetime="post.date">{{ date }}</time>
+            <template v-if="post.lang === 'en'"> · {{ $t("posts.english") }}</template>
+        </span>
+        <span class="text-item text-highlighted underline-offset-[0.2em] group-hover:underline">
+            {{ post.title }}
+        </span>
+        <span v-if="post.description" class="line-clamp-3 text-base/copy text-muted">
+            {{ post.description }}
+        </span>
+    </NuxtLink>
 </template>
 
 <script setup lang="ts">

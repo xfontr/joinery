@@ -1,13 +1,15 @@
 <template>
-    <UContainer as="article" class="flex max-w-3xl flex-col gap-6 py-12 md:py-20" :lang="post.lang">
+    <article :lang="post.lang" class="mx-auto max-w-196 px-5 pt-12 pb-20 min-[900px]:px-10">
         <ULink
             to="/publicaciones/"
-            class="inline-flex min-h-11 items-center self-start font-semibold text-primary"
+            class="mb-4.5 flex min-h-11 w-fit items-center gap-1 text-lg font-semibold text-highlighted hover:underline"
         >
             <span aria-hidden="true">←</span> {{ $t("posts.back") }}
         </ULink>
-        <h1 class="text-4xl/tight md:text-5xl/tight">{{ post.title }}</h1>
-        <I18nT scope="global" keypath="posts.byline" tag="p" class="text-muted">
+        <h1 class="text-3xl/9 md:text-4xl/10 lg:text-5xl/13.5">
+            {{ post.title }}
+        </h1>
+        <I18nT scope="global" keypath="posts.byline" tag="p" class="mt-4 text-base/6.5 text-muted">
             <template #date>
                 <time :datetime="post.date">{{ date }}</time>
             </template>
@@ -19,10 +21,10 @@
             :height="post.imageHeight"
             sizes="100vw md:768px"
             alt=""
-            class="h-auto w-full rounded-lg"
+            class="mt-8 block h-auto w-full rounded-xl"
         />
-        <ContentRenderer :value="post" class="text-lg" />
-    </UContainer>
+        <PageProse :value="post" class="mt-8" />
+    </article>
 </template>
 
 <script setup lang="ts">

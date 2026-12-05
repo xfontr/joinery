@@ -3,6 +3,7 @@
         <div class="site-wrap">
             <h1 class="text-page">{{ title }}</h1>
             <p class="mt-4 max-w-xl text-lead">{{ lead }}</p>
+            <slot />
         </div>
     </section>
 </template>

@@ -1,11 +1,11 @@
 <template>
-    <ol class="border-b border-default">
+    <ol>
         <li
             v-for="row in rows"
             :key="row.text"
-            class="grid gap-x-8 gap-y-1 border-t border-default py-4 md:grid-cols-[5rem_1fr]"
+            class="grid grid-cols-[4rem_1fr] gap-4 border-t border-default py-3"
         >
-            <span class="text-muted">{{ row.year }}</span>
+            <span class="font-semibold tabular-nums">{{ row.year }}</span>
             <span>{{ row.text }}</span>
         </li>
     </ol>
