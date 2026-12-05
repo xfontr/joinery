@@ -2,7 +2,7 @@
     <div>
         <BasePageIntro :title="$t('publications.title')" :lead="$t('publications.lead')" />
         <UContainer class="flex flex-col gap-12 py-16 md:py-24">
-            <PostsGrid :posts />
+            <PostsGrid :posts eager />
             <UPagination
                 v-if="total > PER_PAGE"
                 :page

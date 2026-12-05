@@ -34,6 +34,8 @@ export default defineNuxtConfig({
         experimental: { sqliteConnector: "native" },
     },
 
+    image: { provider: "ipxStatic", quality: 70 },
+
     devtools: false,
 
     // `@nuxt/schema` 4.6 resolves an unset host to `{}`, which `nuxt dev` then crashes on
@@ -74,6 +76,11 @@ export default defineNuxtConfig({
         cloudflare: {
             pages: { defaultRoutes: false, routes: { include: ["/api/*"], exclude: [] } },
         },
+    },
+
+    routeRules: {
+        "/_ipx/**": { headers: { "cache-control": "public, max-age=86400" } },
+        "/media/**": { headers: { "cache-control": "public, max-age=86400" } },
     },
 
     runtimeConfig: {

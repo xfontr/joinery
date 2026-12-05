@@ -16,6 +16,8 @@
                 class="grid items-center gap-7 md:grid-cols-[19rem_1fr] md:gap-20"
             >
                 <NuxtImg
+                    format="webp"
+                    loading="lazy"
                     :src="item.image"
                     width="304"
                     height="243"

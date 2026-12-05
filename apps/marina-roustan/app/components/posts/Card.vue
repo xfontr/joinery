@@ -3,7 +3,7 @@
         :to="post.path"
         :title="post.title"
         :description="post.description"
-        :image="post.image"
+        :image
         :date
         :badge="
             post.lang === 'en'
@@ -28,9 +28,26 @@ interface PostSummary {
 
 interface Props {
     post: PostSummary;
+    eager?: boolean;
 }
 
 const props = defineProps<Props>();
 
 const date = computed(() => formatDate(props.post.date));
+
+const image = computed(() =>
+    props.post.image
+        ? {
+              src: props.post.image,
+              width: 384,
+              height: 216,
+              fit: "cover",
+              modifiers: { position: "top" },
+              sizes: "100vw md:50vw lg:384px",
+              format: "webp",
+              quality: 60,
+              loading: props.eager ? ("eager" as const) : ("lazy" as const),
+          }
+        : undefined,
+);
 </script>

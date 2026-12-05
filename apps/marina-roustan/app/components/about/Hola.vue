@@ -5,6 +5,9 @@
             :class="page ? 'pt-16 md:pt-24' : 'pt-24 md:pt-32'"
         >
             <NuxtImg
+                format="webp"
+                :fetchpriority="page ? 'high' : undefined"
+                :loading="page ? undefined : 'lazy'"
                 :src="portrait"
                 :sizes="page ? '224px md:288px' : '256px md:320px'"
                 :alt="$t('hola.portrait')"

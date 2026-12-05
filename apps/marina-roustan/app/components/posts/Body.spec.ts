@@ -30,13 +30,22 @@ describe("post body", () => {
         expect(wrapper.text()).toContain("El cuerpo tiene que constituirse.");
     });
 
-    it("reserves the cover's space and offers it at several widths, so it neither shifts nor oversizes", async () => {
+    it("reserves the cover's space at its own size, so it does not shift", async () => {
         const wrapper = await mountSuspended(Body, { props: { post } });
 
         const cover = wrapper.find("img");
 
         expect([cover.attributes("width"), cover.attributes("height")]).toEqual(["480", "640"]);
-        expect(cover.attributes("srcset")).toContain(" 768w");
+    });
+
+    it("scales a cover wider than the column down to it, keeping its ratio", async () => {
+        const wrapper = await mountSuspended(Body, {
+            props: { post: { ...post, imageWidth: 1600, imageHeight: 1200 } },
+        });
+
+        const cover = wrapper.find("img");
+
+        expect([cover.attributes("width"), cover.attributes("height")]).toEqual(["768", "576"]);
     });
 
     it("leaves out the cover on a post that has none, rather than a broken image", async () => {
