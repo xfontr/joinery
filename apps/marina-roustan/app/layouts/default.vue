@@ -15,3 +15,32 @@
         <ShellSiteFooter />
     </div>
 </template>
+
+<script setup lang="ts">
+const { t } = useI18n();
+const { contact } = useAppConfig().site;
+const { url } = useSiteConfig();
+
+useSeoMeta({
+    description: t("site.description"),
+    ogImage: "/media/2022/04/marina-roustan-psicologa-barcelona.png",
+});
+
+useSchemaOrg([
+    defineLocalBusiness({
+        "@id": `${url}/#practice`,
+        "@type": "ProfessionalService",
+        name: t("site.name"),
+        description: t("site.description"),
+        telephone: contact.phone,
+        email: contact.email,
+        address: {
+            streetAddress: contact.address,
+            postalCode: contact.postalCode,
+            addressLocality: contact.locality,
+            addressCountry: "ES",
+        },
+        founder: { "@id": `${url}/#identity` },
+    }),
+]);
+</script>

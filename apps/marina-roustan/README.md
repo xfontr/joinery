@@ -29,7 +29,7 @@ from WordPress and read through Nuxt Content. [`content.config.ts`](./content.co
 | [`content/posts/`](./content/posts), [`content/pages/`](./content/pages) | One file per post or page: `title`, `seoTitle`, `slug`, `date`, `updated`, `description`, `image`, then the body |
 | `public/media/` | The images they use, at WordPress's upload path, renamed to ASCII |
 
-A post's `image` carries `imageWidth` and `imageHeight` in pixels, and an image in a body takes
+`date` and `updated` are Madrid wall-clock times, `YYYY-MM-DDTHH:mm:ss`, which the feed and the structured data turn into instants. A post's `image` carries `imageWidth` and `imageHeight` in pixels, and an image in a body takes
 `{width="…" height="…"}`, so both reserve their space before they load.
 
 ## Images
@@ -100,13 +100,29 @@ exactly, so a path is listed with and without it.
 | Old | New |
 | --- | --- |
 | `/servicios/`, `/libro-cancer/` | `/terapias/`, the second at the cancer band |
-| `/blog/`, `/blog/page/N/`, `/category/*`, `/author/*`, `/feed/`, `/<slug>/feed/` | `/publicaciones/`, or its `/pagina/N/` |
+| `/blog/`, `/blog/page/N/`, `/category/*`, `/author/*`, `/<slug>/feed/` | `/publicaciones/`, or its `/pagina/N/` |
+| `/feed/` | `/feed.xml` |
 | `/testarea/` | `/` |
 | `/wp-content/uploads/*` | `/media/*` |
 
 `/wp-admin`, `/wp-login.php`, `/wp-json` and `/xmlrpc.php` fall through to the 404, since
 `_redirects` can't answer a 410. [`e2e/legacy.spec.ts`](./e2e/legacy.spec.ts) runs the file through
 `wrangler pages dev`, since the e2e server doesn't read it.
+
+## SEO
+
+The `seo` key of [`@joinery/nuxt`](../../packages/nuxt/README.md) supplies the canonical, Open Graph
+and `robots.txt`, `@nuxtjs/sitemap` the sitemap and `nuxt-schema-org` the structured data. All of it
+is prerendered, so `NUXT_SITE_ENV` at build decides the result: anything but `production` writes a
+`Disallow: /` `robots.txt`, a `noindex` on every page and an empty sitemap.
+
+| Path | What it is |
+| --- | --- |
+| Every page | A canonical at its own path, a description and an `og:image`, from the layout unless the page sets its own. A title is the whole `<title>`; the site name is not appended |
+| Structured data | The layout adds Marina as `Person` and the practice as `ProfessionalService`; a post adds a `BlogPosting` |
+| `/sitemap.xml`, `/robots.txt` | Every prerendered page; `/lab/**` and `/lab2/**` are left out and `noindex` |
+| `/feed.xml` | RSS 2.0 of every post, newest first, from [`server/routes/feed.xml.get.ts`](./server/routes/feed.xml.get.ts) |
+| `/llms.txt` | `nuxt-llms`, with the sections listed in `nuxt.config.ts` and a link to each post and page as Markdown |
 
 ## Rendering and caching
 
@@ -137,9 +153,3 @@ left out of coverage; Playwright covers them.
 Runs the built server on port 4350 with [`e2e/server.ts`](./e2e/server.ts) preloaded, which only
 records server console output for now. Any console output fails a test, and every page spec runs an
 axe scan. Conventions are in the [configs README](../../packages/configs/README.md#playwright).
-
-## Next
-
-| Need | Plan |
-| --- | --- |
-| SEO, robots, sitemap | The `seo` key of `@joinery/nuxt`, as alba-tomico turns it on |

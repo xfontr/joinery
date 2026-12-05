@@ -1,10 +1,12 @@
 import { defineCollection, defineContentConfig, z } from "@nuxt/content";
 
+const madridTime = z.string().regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$/);
+
 const schema = z.object({
     seoTitle: z.string(),
     slug: z.string(),
-    date: z.string(),
-    updated: z.string(),
+    date: madridTime,
+    updated: madridTime,
     image: z.string().optional(),
     imageWidth: z.number().optional(),
     imageHeight: z.number().optional(),
