@@ -42,5 +42,26 @@ if (!entry.value) {
 }
 
 const item = entry.value.post ?? entry.value.page;
-useSeoMeta({ title: item?.seoTitle, description: item?.description });
+useSeoMeta({
+    title: item?.seoTitle,
+    description: item?.description,
+    ogImage: item?.image,
+    ogType: post.value ? "article" : "website",
+});
+
+if (post.value) {
+    const { title, description, image, date, updated, lang } = post.value;
+    useSchemaOrg([
+        defineArticle({
+            "@type": "BlogPosting",
+            headline: title,
+            description,
+            image,
+            datePublished: date,
+            dateModified: updated,
+            inLanguage: lang,
+            author: { "@id": "#identity" },
+        }),
+    ]);
+}
 </script>
