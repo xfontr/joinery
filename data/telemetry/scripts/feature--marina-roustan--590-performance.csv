@@ -3,3 +3,4 @@ at,script,command,target,flags,area,caller,exit,outcome,error,ms
 2026-12-05,tasks,check,,,marina-roustan,claude-code,1,finding,,17056
 2026-12-05,map,,,check,marina-roustan,claude-code,0,ok,,146
 2026-12-05,tasks,check,,,marina-roustan,claude-code,0,ok,,45440
+2026-12-05,workflow,sync,marina-roustan,close,marina-roustan,claude-code,0,ok,,3040
