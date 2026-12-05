@@ -29,7 +29,7 @@ from WordPress and read through Nuxt Content. [`content.config.ts`](./content.co
 | [`content/posts/`](./content/posts), [`content/pages/`](./content/pages) | One file per post or page: `title`, `seoTitle`, `slug`, `date`, `updated`, `description`, `image`, then the body |
 | `public/media/` | The images they use, at WordPress's upload path, renamed to ASCII |
 
-A post's `image` carries `imageWidth` and `imageHeight` in pixels, and an image in a body takes
+`date` and `updated` are Madrid wall-clock times, `YYYY-MM-DDTHH:mm:ss`, which the feed and the structured data turn into instants. A post's `image` carries `imageWidth` and `imageHeight` in pixels, and an image in a body takes
 `{width="…" height="…"}`, so both reserve their space before they load.
 
 ## Images

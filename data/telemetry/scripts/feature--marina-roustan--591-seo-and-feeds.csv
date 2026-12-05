@@ -4,3 +4,5 @@ at,script,command,target,flags,area,caller,exit,outcome,error,ms
 2026-12-05,invariants,,,,repo,claude-code,0,ok,,365
 2026-12-05,tasks,unused:check,,outputStyle,repo,claude-code,0,ok,,463
 2026-12-05,tasks,unused:check,,outputStyle,repo,claude-code,0,ok,,947
+2026-12-05,map,,,check,marina-roustan,claude-code,0,ok,,169
+2026-12-05,tasks,check,,,marina-roustan,claude-code,0,ok,,43820
