@@ -91,6 +91,23 @@ files; `/api/*`, the contact form's endpoints, runs as a Pages Function.
 - `CLOUDFLARE_API_TOKEN` is shared with the portal and the portfolio. Fork and Dependabot PRs get
   none and pass without a preview.
 
+## Legacy URLs
+
+[`public/_redirects`](./public/_redirects) sends the old WordPress paths to their new home with a
+301, and the preset appends its own 404 fallback after them. Cloudflare matches a trailing slash
+exactly, so a path is listed with and without it.
+
+| Old | New |
+| --- | --- |
+| `/servicios/`, `/libro-cancer/` | `/terapias/`, the second at the cancer band |
+| `/blog/`, `/blog/page/N/`, `/category/*`, `/author/*`, `/feed/`, `/<slug>/feed/` | `/publicaciones/`, or its `/pagina/N/` |
+| `/testarea/` | `/` |
+| `/wp-content/uploads/*` | `/media/*` |
+
+`/wp-admin`, `/wp-login.php`, `/wp-json` and `/xmlrpc.php` fall through to the 404, since
+`_redirects` can't answer a 410. [`e2e/legacy.spec.ts`](./e2e/legacy.spec.ts) runs the file through
+`wrangler pages dev`, since the e2e server doesn't read it.
+
 ## Rendering and caching
 
 Every page is prerendered. Only `/api/*` runs code.

@@ -1,0 +1,22 @@
+# Cloudflare matches the trailing slash exactly, so each path is listed with and without it
+/servicios /terapias/ 301
+/servicios/ /terapias/ 301
+/libro-cancer /terapias/#tema-cancer 301
+/libro-cancer/ /terapias/#tema-cancer 301
+/testarea / 301
+/testarea/ / 301
+/blog /publicaciones/ 301
+/blog/ /publicaciones/ 301
+/blog/page/1 /publicaciones/ 301
+/blog/page/1/ /publicaciones/ 301
+/blog/page/:n /publicaciones/pagina/:n/ 301
+/blog/page/:n/ /publicaciones/pagina/:n/ 301
+/category /publicaciones/ 301
+/category/* /publicaciones/ 301
+/author /publicaciones/ 301
+/author/* /publicaciones/ 301
+/feed /publicaciones/ 301
+/feed/ /publicaciones/ 301
+/:slug/feed /publicaciones/ 301
+/:slug/feed/ /publicaciones/ 301
+/wp-content/uploads/* /media/:splat 301
