@@ -61,22 +61,22 @@ test("serves Sobre mí with its CV sections and the CV as a PDF from the site", 
 
 test("pages through every post, nine to a page, from Publicaciones", async ({ page }) => {
     await page.goto("/publicaciones/");
-    await expect(page.locator("main article")).toHaveCount(9);
+    await expect(page.locator("main li:has(time)")).toHaveCount(9);
     expect(await axeViolations(page)).toEqual([]);
 
     await page.locator("a[href='/publicaciones/pagina/2/']").first().click();
     await expect(page).toHaveURL("/publicaciones/pagina/2/");
-    await expect(page.locator("main article")).toHaveCount(1);
+    await expect(page.locator("main li:has(time)")).toHaveCount(1);
 });
 
 test("opens a post from the list and offers three others under it", async ({ page }) => {
     await page.goto("/publicaciones/");
-    const first = page.locator("main article a").first();
+    const first = page.locator("main li:has(time) a").first();
     const href = await first.getAttribute("href");
     await first.click();
 
     await expect(page).toHaveURL(href ?? "");
-    await expect(page.locator("main section article")).toHaveCount(3);
+    await expect(page.locator("main section li:has(time)")).toHaveCount(3);
     await expect(page.locator(`main section a[href='${href}']`)).toHaveCount(0);
 
     expect(await axeViolations(page)).toEqual([]);

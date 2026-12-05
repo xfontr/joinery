@@ -1,9 +1,14 @@
 <template>
     <div v-if="post">
         <PostsBody :post />
-        <UPageSection v-if="more?.length" :title="$t('publications.more')" class="bg-muted">
-            <PostsGrid :posts="more" />
-        </UPageSection>
+        <section v-if="more?.length" class="bg-muted">
+            <div class="mx-auto max-w-300 px-5 py-18 min-[900px]:px-10 min-[900px]:py-24">
+                <h2 class="mb-4 text-section-sm">
+                    {{ $t("publications.more") }}
+                </h2>
+                <PostsGrid :posts="more" />
+            </div>
+        </section>
     </div>
     <PageStandard v-else-if="page" :page />
 </template>
@@ -42,5 +47,26 @@ if (!entry.value) {
 }
 
 const item = entry.value.post ?? entry.value.page;
-useSeoMeta({ title: item?.seoTitle, description: item?.description });
+useSeoMeta({
+    title: item?.seoTitle,
+    description: item?.description,
+    ogImage: item?.image,
+    ogType: post.value ? "article" : "website",
+});
+
+if (post.value) {
+    const { title, description, image, date, updated, lang } = post.value;
+    useSchemaOrg([
+        defineArticle({
+            "@type": "BlogPosting",
+            headline: title,
+            description,
+            image,
+            datePublished: toInstant(date).toISOString(),
+            dateModified: toInstant(updated).toISOString(),
+            inLanguage: lang,
+            author: { "@id": "#identity" },
+        }),
+    ]);
+}
 </script>

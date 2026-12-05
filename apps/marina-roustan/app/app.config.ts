@@ -1,5 +1,6 @@
 const ADDRESS = "C/ Comte d'Urgell, 237, 7º 3ª";
-const CITY = "08036 Barcelona";
+const POSTAL_CODE = "08036";
+const LOCALITY = "Barcelona";
 const PHONE = "+34696444088";
 const MAPS_QUERY = "Carrer del Comte d'Urgell 237, 08036 Barcelona";
 
@@ -21,7 +22,9 @@ export default defineAppConfig({
             whatsapp: `https://wa.me/${PHONE.slice(1)}`,
             email: "marinaroustan@marinaroustan.com",
             address: ADDRESS,
-            city: CITY,
+            city: `${POSTAL_CODE} ${LOCALITY}`,
+            postalCode: POSTAL_CODE,
+            locality: LOCALITY,
             maps: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(MAPS_QUERY)}`,
         },
     },

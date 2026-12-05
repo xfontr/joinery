@@ -6,8 +6,18 @@ export default defineAppConfig({
             neutral: "ink",
             error: "danger",
         },
+        // Merged into Nuxt UI's `px-4 sm:px-6 lg:px-8`, so every step it sets is named again
+        container: {
+            base: "px-5 sm:px-5 md:px-10 lg:px-10",
+        },
         button: {
-            slots: { base: "rounded-full min-h-11" },
+            slots: { base: "rounded-full min-h-11 min-w-11" },
+        },
+        checkbox: {
+            slots: { label: "flex min-h-11 items-center" },
+        },
+        navigationMenu: {
+            slots: { link: "min-h-11" },
         },
         input: {
             slots: { base: "min-h-11" },

@@ -7,15 +7,15 @@ const NAV = ["Terapias", "Sobre mí", "Publicaciones"];
 const PAGES = ["/", "/terapias/", "/contacto/", "/aviso-legal/"];
 
 const openMenu = async (page: Page) => {
-    const menu = page.getByRole("dialog");
+    const toggle = page.getByRole("button", { name: "Menú" });
 
     await expect(async () => {
-        if (!(await menu.isVisible())) await page.getByRole("button", { name: "Menú" }).click();
+        if ((await toggle.getAttribute("aria-expanded")) !== "true") await toggle.click();
 
-        await expect(menu).toBeVisible({ timeout: 500 });
+        await expect(toggle).toHaveAttribute("aria-expanded", "true", { timeout: 500 });
     }).toPass();
 
-    return menu;
+    return page.locator(`#${await toggle.getAttribute("aria-controls")}`);
 };
 
 for (const path of PAGES) {
@@ -49,20 +49,21 @@ test("the menu lists every section and the phone", { tag: "@mobile" }, async ({ 
     await page.goto("/");
     const menu = await openMenu(page);
 
-    await expect(menu.getByRole("navigation", { name: "Principal" }).getByRole("link")).toHaveText(
-        NAV,
-    );
-    await expect(menu.getByRole("link", { name: "+34 696 444 088" })).toBeVisible();
+    await expect(menu.getByRole("link")).toHaveText([...NAV, "+34 696 444 088"]);
 });
 
 test("the menu opens, moves and closes by keyboard alone", { tag: "@mobile" }, async ({ page }) => {
     await page.goto("/");
 
     const toggle = page.getByRole("button", { name: "Menú" });
-    await toggle.focus();
-    await page.keyboard.press("Enter");
+    await expect(async () => {
+        await toggle.focus();
+        await page.keyboard.press("Enter");
 
-    const menu = page.getByRole("dialog");
+        await expect(toggle).toHaveAttribute("aria-expanded", "true", { timeout: 500 });
+    }).toPass();
+
+    const menu = page.locator(`#${await toggle.getAttribute("aria-controls")}`);
     await expect(menu).toBeVisible();
 
     await page.keyboard.press("Tab");
@@ -80,11 +81,11 @@ test("the open menu has no WCAG AA violations", { tag: "@mobile" }, async ({ pag
     expect(await axeViolations(page)).toEqual([]);
 });
 
-test("the contact page heads with Pide cita and holds the form", async ({ page }) => {
+test("the contact page heads with Escríbeme and holds the form", async ({ page }) => {
     const response = await page.goto("/contacto/");
 
     expect(response?.status()).toBe(200);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Pide cita");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Escríbeme");
     await expect(page.locator("#contacto form")).toBeVisible();
     await expect(page.getByRole("textbox", { name: "Teléfono o email" })).toBeVisible();
 

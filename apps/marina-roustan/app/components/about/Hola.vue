@@ -2,19 +2,21 @@
     <section class="bg-muted">
         <UContainer
             class="grid gap-12 md:grid-cols-[2fr_3fr]"
-            :class="page ? 'pt-16 md:pt-24' : 'pt-24 md:pt-32'"
+            :class="
+                page ? 'max-w-7xl px-5 pt-16 sm:px-5 md:px-10 md:pt-24 lg:px-10' : 'pt-24 md:pt-32'
+            "
         >
             <NuxtImg
                 format="webp"
                 :fetchpriority="page ? 'high' : undefined"
                 :loading="page ? undefined : 'lazy'"
                 :src="portrait"
-                :sizes="page ? '224px md:288px' : '256px md:320px'"
+                :sizes="page ? '208px md:256px' : '256px md:320px'"
                 :alt="$t('hola.portrait')"
                 width="319"
                 height="546"
                 class="order-2 mx-auto self-end md:order-1"
-                :class="page ? 'w-56 md:w-72' : 'w-64 md:w-80'"
+                :class="page ? 'w-52 md:w-64' : 'w-64 md:w-80'"
             />
             <div
                 class="order-1 flex flex-col justify-center gap-6 md:order-2"
@@ -38,11 +40,14 @@
                 <div v-if="!page" class="flex flex-wrap items-center gap-x-6 gap-y-3 pt-2">
                     <UButton
                         to="#contacto"
-                        color="neutral"
+                        color="secondary"
                         size="xl"
                         :label="$t('actions.writeMe')"
+                        class="px-8"
                     />
-                    <span class="text-muted">{{ $t("site.book", { count: articles }) }}</span>
+                    <span class="text-base text-muted">{{
+                        $t("site.book", { count: articles })
+                    }}</span>
                 </div>
             </div>
         </UContainer>

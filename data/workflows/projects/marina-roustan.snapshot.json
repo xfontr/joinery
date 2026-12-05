@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-12-05T13:39:53.531Z",
+    "syncedAt": "2026-12-05T13:42:04.858Z",
     "milestone": "Marina Roustan",
     "issues": [
         {
@@ -457,8 +457,11 @@
                 "accessibility"
             ],
             "createdAt": "2026-12-02T16:41:47Z",
-            "closedAt": "2026-12-05T12:54:32Z",
-            "activity": [],
+            "closedAt": "2026-12-05T12:48:54.353Z",
+            "activity": [
+                "2026-12-05",
+                "2026-12-05"
+            ],
             "blockedBy": [
                 {
                     "number": 581,
@@ -477,7 +480,7 @@
                 }
             ],
             "branch": false,
-            "pr": true,
+            "pr": false,
             "owner": false,
             "complexity": 5
         },
@@ -626,8 +629,9 @@
                 "performance"
             ],
             "createdAt": "2026-12-02T16:42:47Z",
-            "closedAt": "2026-12-05T13:39:53.531Z",
+            "closedAt": "2026-12-05T13:42:04.858Z",
             "activity": [
+                "2026-12-05",
                 "2026-12-05"
             ],
             "blockedBy": [
@@ -658,8 +662,14 @@
                 "seo"
             ],
             "createdAt": "2026-12-02T16:43:01Z",
-            "closedAt": "2026-12-05T12:58:01Z",
-            "activity": [],
+            "closedAt": "2026-12-05T12:55:53.719Z",
+            "activity": [
+                "2026-12-05",
+                "2026-12-05",
+                "2026-12-05",
+                "2026-12-05",
+                "2026-12-05"
+            ],
             "blockedBy": [
                 {
                     "number": 588,
@@ -668,7 +678,7 @@
                 }
             ],
             "branch": false,
-            "pr": true,
+            "pr": false,
             "owner": false,
             "complexity": 18
         },
@@ -682,17 +692,20 @@
                 "legacy-redirects"
             ],
             "createdAt": "2026-12-02T16:43:14Z",
-            "closedAt": "2026-12-05T12:42:12Z",
-            "activity": [],
+            "closedAt": "2026-12-05T12:35:10.420Z",
+            "activity": [
+                "2026-12-05",
+                "2026-12-05"
+            ],
             "blockedBy": [
                 {
                     "number": 591,
                     "open": false,
-                    "closedAt": "2026-12-05T12:58:01Z"
+                    "closedAt": "2026-12-05T12:55:53.719Z"
                 }
             ],
             "branch": false,
-            "pr": true,
+            "pr": false,
             "owner": false,
             "complexity": 3
         },

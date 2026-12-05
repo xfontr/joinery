@@ -1,21 +1,26 @@
 <template>
-    <UPageSection id="ayuda" :title="$t('concerns.title')">
-        <ul class="grid gap-x-14 gap-y-12 md:grid-cols-2">
-            <li
-                v-for="item in anchored"
-                :id="item.anchor"
-                :key="item.title"
-                class="flex scroll-mt-24 flex-col items-start gap-3"
+    <section id="ayuda">
+        <div class="site-wrap py-18 min-[56.25rem]:py-24">
+            <h2 class="text-section-sm">{{ $t("concerns.title") }}</h2>
+            <ul
+                class="mt-10 grid gap-x-12 gap-y-11 min-[43.75rem]:grid-cols-2 min-[62.5rem]:grid-cols-3"
             >
-                <h3 class="text-2xl">{{ item.title }}</h3>
-                <p>{{ item.detail }}</p>
-                <ULink to="#contacto" class="font-semibold text-primary">
-                    {{ $t("actions.tellMe") }} <span aria-hidden="true">→</span>
-                </ULink>
-            </li>
-        </ul>
-        <slot />
-    </UPageSection>
+                <li
+                    v-for="item in anchored"
+                    :id="item.anchor"
+                    :key="item.title"
+                    class="scroll-mt-6 target:bg-muted/35 target:ring-12 target:ring-muted/35"
+                >
+                    <h3 class="mb-1.5 text-item">{{ item.title }}</h3>
+                    <p class="text-muted">{{ item.detail }}</p>
+                    <BaseMore to="#contacto" class="mt-0.5 mb-[-0.475rem]">
+                        {{ $t("actions.tellMe") }}
+                    </BaseMore>
+                </li>
+            </ul>
+            <slot />
+        </div>
+    </section>
 </template>
 
 <script setup lang="ts">
