@@ -3,7 +3,10 @@
         <template #title>
             <span class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
                 {{ $t("latest.title") }}
-                <ULink to="/publicaciones/" class="text-lg font-normal text-primary">
+                <ULink
+                    to="/publicaciones/"
+                    class="inline-flex min-h-11 items-center text-lg font-normal text-primary"
+                >
                     {{ $t("latest.all") }} <span aria-hidden="true">→</span>
                 </ULink>
             </span>

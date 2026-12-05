@@ -4,6 +4,7 @@
         :title="$t('site.name')"
         to="/"
         :ui="{
+            title: 'min-h-11 items-center',
             center: 'hidden md:flex',
             toggle: 'md:hidden',
             content: 'md:hidden',

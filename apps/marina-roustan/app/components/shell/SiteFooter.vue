@@ -13,32 +13,59 @@
                         class="mt-4"
                     />
                 </div>
-                <div class="flex flex-col gap-1">
+                <div class="flex flex-col">
                     <p class="font-medium">{{ $t("footer.practice") }}</p>
                     <p>{{ site.contact.address }}</p>
                     <p>{{ site.contact.city }}</p>
-                    <ULink raw :to="site.contact.maps" target="_blank" class="underline">
+                    <ULink
+                        raw
+                        :to="site.contact.maps"
+                        target="_blank"
+                        class="inline-flex min-h-11 items-center underline"
+                    >
                         {{ $t("actions.directions") }}
                         <span class="sr-only">{{ $t("a11y.newTab") }}</span>
                     </ULink>
                 </div>
-                <div class="flex flex-col items-start gap-1">
+                <div class="flex flex-col items-start">
                     <p class="font-medium">{{ $t("footer.contact") }}</p>
-                    <ULink raw :to="site.contact.phoneHref">{{ site.contact.phone }}</ULink>
-                    <ULink raw :to="whatsapp" target="_blank">
+                    <ULink
+                        raw
+                        :to="site.contact.phoneHref"
+                        class="inline-flex min-h-11 items-center"
+                        >{{ site.contact.phone }}</ULink
+                    >
+                    <ULink
+                        raw
+                        :to="whatsapp"
+                        target="_blank"
+                        class="inline-flex min-h-11 items-center"
+                    >
                         {{ $t("actions.whatsapp") }}
                         <span class="sr-only">{{ $t("a11y.newTab") }}</span>
                     </ULink>
-                    <ULink raw :to="`mailto:${site.contact.email}`">
+                    <ULink
+                        raw
+                        :to="`mailto:${site.contact.email}`"
+                        class="inline-flex min-h-11 items-center"
+                    >
                         {{ site.contact.email }}
                     </ULink>
                 </div>
-                <nav :aria-label="$t('footer.label')" class="flex flex-col items-start gap-1">
+                <nav :aria-label="$t('footer.label')" class="flex flex-col items-start">
                     <p class="font-medium">{{ $t("footer.web") }}</p>
-                    <ULink v-for="item in site.nav" :key="item.to" raw :to="item.to">
+                    <ULink
+                        v-for="item in site.nav"
+                        :key="item.to"
+                        raw
+                        :to="item.to"
+                        class="inline-flex min-h-11 items-center"
+                    >
                         {{ $t(`nav.${item.key}`) }}
                     </ULink>
-                    <ULink raw :to="site.contactPage">{{ $t("nav.contact") }}</ULink>
+                    <ULink raw :to="site.contactPage" class="inline-flex min-h-11 items-center">{{
+                        $t("nav.contact")
+                    }}</ULink>
                 </nav>
             </UContainer>
         </template>
@@ -48,7 +75,13 @@
         </template>
 
         <template #right>
-            <ULink v-for="item in site.legal" :key="item.to" raw :to="item.to" class="text-sm">
+            <ULink
+                v-for="item in site.legal"
+                :key="item.to"
+                raw
+                :to="item.to"
+                class="inline-flex min-h-11 items-center text-sm"
+            >
                 {{ $t(`nav.${item.key}`) }}
             </ULink>
             <p class="text-sm">{{ $t("footer.cookies") }}</p>
