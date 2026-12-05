@@ -1,7 +1,9 @@
 <template>
     <div>
         <BasePageIntro :title="$t('publications.title')" :lead="$t('publications.lead')" />
-        <UContainer class="flex flex-col gap-12 py-16 md:py-24">
+        <div
+            class="mx-auto flex max-w-300 flex-col gap-12 px-5 py-18 min-[900px]:px-10 min-[900px]:py-24"
+        >
             <PostsGrid :posts />
             <UPagination
                 v-if="total > PER_PAGE"
@@ -12,7 +14,7 @@
                 :aria-label="$t('publications.pages')"
                 class="self-center"
             />
-        </UContainer>
+        </div>
     </div>
 </template>
 
