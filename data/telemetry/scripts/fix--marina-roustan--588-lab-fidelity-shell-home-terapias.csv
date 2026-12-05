@@ -1,0 +1,5 @@
+at,script,command,target,flags,area,caller,exit,outcome,error,ms
+2026-12-05,brand,contrast,,,marina-roustan,claude-code,1,finding,,33
+2026-12-05,brand,contrast,,,marina-roustan,claude-code,0,ok,,42
+2026-12-05,map,,,check,marina-roustan,claude-code,0,ok,,157
+2026-12-05,tasks,check,,,marina-roustan,claude-code,0,ok,,47196
