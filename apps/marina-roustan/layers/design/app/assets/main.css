@@ -126,10 +126,16 @@
 @utility site-wrap {
     max-width: 75rem;
     margin-inline: auto;
-    padding-inline: 1.25rem;
+    padding-inline: var(--site-gutter);
+}
 
-    @media (width >= 900px) {
-        padding-inline: 2.5rem;
+:root {
+    --site-gutter: 1.25rem;
+}
+
+@media (width >= 900px) {
+    :root {
+        --site-gutter: 2.5rem;
     }
 }
 
