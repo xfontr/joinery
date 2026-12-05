@@ -9,7 +9,10 @@
             >
                 <h3 class="text-2xl">{{ item.title }}</h3>
                 <p>{{ item.detail }}</p>
-                <ULink to="#contacto" class="font-semibold text-primary">
+                <ULink
+                    to="#contacto"
+                    class="inline-flex min-h-11 items-center font-semibold text-primary"
+                >
                     {{ $t("actions.tellMe") }} <span aria-hidden="true">→</span>
                 </ULink>
             </li>

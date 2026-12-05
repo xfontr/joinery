@@ -1,6 +1,9 @@
 <template>
     <UContainer as="article" class="flex max-w-3xl flex-col gap-6 py-12 md:py-20" :lang="post.lang">
-        <ULink to="/publicaciones/" class="self-start font-semibold text-primary">
+        <ULink
+            to="/publicaciones/"
+            class="inline-flex min-h-11 items-center self-start font-semibold text-primary"
+        >
             <span aria-hidden="true">←</span> {{ $t("posts.back") }}
         </ULink>
         <h1 class="text-4xl/tight md:text-5xl/tight">{{ post.title }}</h1>

@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-12-05T12:35:10.420Z",
+    "syncedAt": "2026-12-05T12:48:54.353Z",
     "milestone": "Marina Roustan",
     "issues": [
         {
@@ -451,14 +451,17 @@
             "number": 586,
             "title": "Accessibility",
             "url": "https://github.com/xfontr/joinery/issues/586",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "accessibility"
             ],
             "createdAt": "2026-12-02T16:41:47Z",
-            "closedAt": null,
-            "activity": [],
+            "closedAt": "2026-12-05T12:48:54.353Z",
+            "activity": [
+                "2026-12-05",
+                "2026-12-05"
+            ],
             "blockedBy": [
                 {
                     "number": 581,
@@ -666,7 +669,7 @@
                 }
             ],
             "branch": false,
-            "pr": false,
+            "pr": true,
             "owner": false,
             "complexity": 18
         },
