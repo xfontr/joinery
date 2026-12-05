@@ -100,7 +100,8 @@ exactly, so a path is listed with and without it.
 | Old | New |
 | --- | --- |
 | `/servicios/`, `/libro-cancer/` | `/terapias/`, the second at the cancer band |
-| `/blog/`, `/blog/page/N/`, `/category/*`, `/author/*`, `/feed/`, `/<slug>/feed/` | `/publicaciones/`, or its `/pagina/N/` |
+| `/blog/`, `/blog/page/N/`, `/category/*`, `/author/*`, `/<slug>/feed/` | `/publicaciones/`, or its `/pagina/N/` |
+| `/feed/` | `/feed.xml` |
 | `/testarea/` | `/` |
 | `/wp-content/uploads/*` | `/media/*` |
 

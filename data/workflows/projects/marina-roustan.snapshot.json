@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-12-05T12:35:10.420Z",
+    "syncedAt": "2026-12-05T12:45:06.060Z",
     "milestone": "Marina Roustan",
     "issues": [
         {
@@ -649,15 +649,19 @@
             "number": 591,
             "title": "SEO and feeds, Quality sweep",
             "url": "https://github.com/xfontr/joinery/issues/591",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "quality-sweep",
                 "seo"
             ],
             "createdAt": "2026-12-02T16:43:01Z",
-            "closedAt": null,
-            "activity": [],
+            "closedAt": "2026-12-05T12:45:06.060Z",
+            "activity": [
+                "2026-12-05",
+                "2026-12-05",
+                "2026-12-05"
+            ],
             "blockedBy": [
                 {
                     "number": 588,
@@ -688,8 +692,8 @@
             "blockedBy": [
                 {
                     "number": 591,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-05T12:45:06.060Z"
                 }
             ],
             "branch": false,
