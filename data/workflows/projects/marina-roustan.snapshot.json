@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-12-05T12:28:42.239Z",
+    "syncedAt": "2026-12-05T12:35:10.420Z",
     "milestone": "Marina Roustan",
     "issues": [
         {
@@ -674,14 +674,17 @@
             "number": 592,
             "title": "Legacy redirects",
             "url": "https://github.com/xfontr/joinery/issues/592",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "legacy-redirects"
             ],
             "createdAt": "2026-12-02T16:43:14Z",
-            "closedAt": null,
-            "activity": [],
+            "closedAt": "2026-12-05T12:35:10.420Z",
+            "activity": [
+                "2026-12-05",
+                "2026-12-05"
+            ],
             "blockedBy": [
                 {
                     "number": 591,
