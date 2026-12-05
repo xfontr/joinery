@@ -1,12 +1,26 @@
 import { axeViolations } from "@joinery/configs/playwright/utils/a11y";
 import { expect, NOT_FOUND_DOCUMENT, test } from "@joinery/configs/playwright/utils/test";
 
-test("serves the home page with its heading and no WCAG 2.1 AA violation", async ({ page }) => {
+test("serves the home page with every section from content and no WCAG 2.1 AA violation", async ({
+    page,
+}) => {
     await page.goto("/");
 
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Marina Roustan");
+    await expect(page.getByRole("heading", { level: 1 })).not.toBeEmpty();
+    await expect(page.locator("#ayuda li")).toHaveCount(6);
+    await expect(page.locator("#servicios article")).toHaveCount(3);
+    await expect(page.getByRole("img", { name: /cuando habla el cuerpo/ })).toBeVisible();
+    await expect(page.locator("#opiniones figure")).toHaveCount(3);
+    await expect(page.locator("main li a").filter({ hasText: /^\s*20\d\d/ })).toHaveCount(4);
+    await expect(page.locator("#contacto form")).toBeVisible();
 
     expect(await axeViolations(page)).toEqual([]);
+});
+
+test("keeps Marina's portrait below the fold on the home page", async ({ page }) => {
+    await page.goto("/");
+
+    await expect(page.getByRole("img", { name: /Retrato/ })).not.toBeInViewport();
 });
 
 for (const path of ["/metodo-gafa/", "/aviso-legal/", "/privacidad/"]) {

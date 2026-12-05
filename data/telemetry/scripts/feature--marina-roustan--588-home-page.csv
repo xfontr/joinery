@@ -1,0 +1,5 @@
+at,script,command,target,flags,area,caller,exit,outcome,error,ms
+2026-12-04,workflow,next,marina-roustan,,repo,claude-code,0,ok,,1622
+2026-12-05,issue,pick,,,marina-roustan,claude-code,0,ok,,17268
+2026-12-05,map,,,check,marina-roustan,claude-code,0,ok,,157
+2026-12-05,tasks,check,,,marina-roustan,claude-code,0,ok,,34813
