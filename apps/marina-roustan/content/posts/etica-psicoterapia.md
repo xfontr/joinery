@@ -10,7 +10,7 @@ imageWidth: 640
 imageHeight: 480
 ---
 
-Una [psicoterapia de calidad](/servicios) debe ser como un arte que sabe extraer la esencia de las cosas que plasma. Los profesionales de la salud no pueden sellar un pacto de silencio con la enfermedad que tratan, sino imponer un diálogo interdisciplinario y único entre los diferentes aspectos de la misma. Los ámbitos psíquicos, sociales, humanistas y éticos que circunscriben únicamente la persona que padece el mal deben interconectarse para garantizar el mejor tratamiento basado en la evidencia.
+Una [psicoterapia de calidad](/terapias/) debe ser como un arte que sabe extraer la esencia de las cosas que plasma. Los profesionales de la salud no pueden sellar un pacto de silencio con la enfermedad que tratan, sino imponer un diálogo interdisciplinario y único entre los diferentes aspectos de la misma. Los ámbitos psíquicos, sociales, humanistas y éticos que circunscriben únicamente la persona que padece el mal deben interconectarse para garantizar el mejor tratamiento basado en la evidencia.
 
 A la rigurosa formación del profesional es necesario añadir su mirada desprovista del reduccionismo disciplinar que corta los puentes con la clarividencia que proveería una visión de conjunto. Trascender las fronteras del conocimiento de una disciplina a otra, de la técnica a la táctica, de lo científico a lo humanitario, del caso al enfermo, permite desarrollar la solidaridad entre las personas, compartir y repartir los conocimientos de una manera responsable para proteger la vida, cuidarla y mejorar el sistema sanitario en general.
 

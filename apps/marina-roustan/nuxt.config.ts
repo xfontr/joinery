@@ -67,8 +67,6 @@ export default defineNuxtConfig({
             crawlLinks: true,
             // Cloudflare Pages answers a missing file with this one, at status 404
             routes: ["/", "/404.html"],
-            // The shell links this before any page answers it; #592 drops it
-            ignore: ["/servicios/"],
         },
         // Every other path is a file, served free and outside the Functions request quota
         cloudflare: {
