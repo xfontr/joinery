@@ -47,9 +47,9 @@ image service. IPX can't open a file whose name isn't ASCII, and the build fails
 
 ## Fonts
 
-Inter Tight loads in its upright style only, which the design layer sets. The book title in the
-cancer band is the only italic text and takes the browser's slant, since the italic file is 48 KB
-that every page carrying it would wait for.
+Inter Tight is declared upright and italic by the design layer, and only the upright face is
+preloaded. The italic file is fetched, swapped in, by a page that sets italic text: the book title
+in the cancer band.
 
 ## Copy
 
