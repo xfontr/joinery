@@ -13,9 +13,12 @@ export default defineNuxtConfig({
         "@nuxt/image",
         "@nuxt/content",
         "@joinery/nuxt",
+        "nuxt-llms",
     ],
 
     joinery: {
+        seo: { aiCrawlers: "block", sitemap: true, schemaOrg: true },
+        head: true,
         errorHead: true,
         performance: true,
         security: true,
@@ -41,13 +44,73 @@ export default defineNuxtConfig({
 
     app: {
         head: {
-            htmlAttrs: { lang: "es" },
             title: "Marina Roustan",
+            titleTemplate: "%s",
         },
     },
 
     typescript: {
         typeCheck: "build",
+    },
+
+    // `NUXT_SITE_ENV` overrides `env`, and anything but `production` is served `noindex`
+    site: {
+        url: SITE_URL,
+        name: "Marina Roustan",
+        trailingSlash: true,
+        env: "preview",
+    },
+
+    routeRules: {
+        "/lab/**": { robots: false },
+        "/lab2/**": { robots: false },
+    },
+
+    sitemap: {
+        exclude: ["/lab/**", "/lab2/**", "/404.html"],
+    },
+
+    schemaOrg: {
+        identity: {
+            type: "Person",
+            name: "Marina Roustan",
+            description: "Psicóloga clínica en Barcelona. Colegiada 7538 COPC.",
+            image: "/media/2022/04/marina-roustan-psicologa-barcelona.png",
+        },
+    },
+
+    llms: {
+        domain: SITE_URL,
+        title: "Marina Roustan",
+        description:
+            "Psicóloga clínica en Barcelona: terapia individual, de pareja y de grupo, psicología forense y ayuda a quien vive un cáncer.",
+        sections: [
+            {
+                title: "Secciones",
+                links: [
+                    {
+                        title: "Terapias",
+                        description: "En qué puede ayudar la terapia y cómo trabaja la consulta",
+                        href: `${SITE_URL}/terapias/`,
+                    },
+                    {
+                        title: "Sobre mí",
+                        description: "Formación, trayectoria y publicaciones",
+                        href: `${SITE_URL}/sobre-mi/`,
+                    },
+                    {
+                        title: "Publicaciones",
+                        description: "Artículos sobre terapia, cáncer, familia y ética",
+                        href: `${SITE_URL}/publicaciones/`,
+                    },
+                    {
+                        title: "Contacto",
+                        description: "Pedir cita o escribir a la consulta",
+                        href: `${SITE_URL}/contacto/`,
+                    },
+                ],
+            },
+        ],
     },
 
     $production: {
@@ -66,7 +129,13 @@ export default defineNuxtConfig({
             failOnError: true,
             crawlLinks: true,
             // Cloudflare Pages answers a missing file with this one, at status 404
+<<<<<<< HEAD
             routes: ["/", "/404.html"],
+=======
+            routes: ["/", "/404.html", "/feed.xml", "/llms.txt", "/robots.txt", "/sitemap.xml"],
+            // The shell links this before any page answers it; #592 drops it
+            ignore: ["/servicios/"],
+>>>>>>> 90846cb9 (feat(marina-roustan): [#591] add canonicals, structured data, sitemap and feeds)
         },
         // Every other path is a file, served free and outside the Functions request quota
         cloudflare: {
