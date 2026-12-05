@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-12-04T16:09:24.543Z",
+    "syncedAt": "2026-12-05T12:28:42.239Z",
     "milestone": "Marina Roustan",
     "issues": [
         {
@@ -525,14 +525,16 @@
             "number": 588,
             "title": "Home page",
             "url": "https://github.com/xfontr/joinery/issues/588",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "home-page"
             ],
             "createdAt": "2026-12-02T16:42:16Z",
-            "closedAt": null,
-            "activity": [],
+            "closedAt": "2026-12-05T12:28:42.239Z",
+            "activity": [
+                "2026-12-05"
+            ],
             "blockedBy": [
                 {
                     "number": 584,
@@ -545,7 +547,7 @@
                     "closedAt": "2026-12-04T16:09:24.543Z"
                 }
             ],
-            "branch": false,
+            "branch": true,
             "pr": false,
             "owner": false,
             "complexity": 3
@@ -605,8 +607,8 @@
                 },
                 {
                     "number": 588,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-05T12:28:42.239Z"
                 }
             ],
             "branch": false,
@@ -629,8 +631,8 @@
             "blockedBy": [
                 {
                     "number": 588,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-05T12:28:42.239Z"
                 },
                 {
                     "number": 607,
@@ -659,8 +661,8 @@
             "blockedBy": [
                 {
                     "number": 588,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-05T12:28:42.239Z"
                 }
             ],
             "branch": false,
