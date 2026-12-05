@@ -49,7 +49,6 @@
                     <UCheckbox
                         v-model="state.consent"
                         :label="$t('contactForm.consent')"
-                        size="xl"
                         required
                     />
                 </UFormField>
@@ -66,7 +65,7 @@
                         keypath="contactForm.orCall"
                         scope="global"
                         tag="span"
-                        class="text-muted"
+                        class="text-base text-muted"
                     >
                         <template #phone>
                             <ULink

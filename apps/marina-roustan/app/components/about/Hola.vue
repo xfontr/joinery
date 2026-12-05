@@ -37,11 +37,14 @@
                 <div v-if="!page" class="flex flex-wrap items-center gap-x-6 gap-y-3 pt-2">
                     <UButton
                         to="#contacto"
-                        color="neutral"
+                        color="secondary"
                         size="xl"
                         :label="$t('actions.writeMe')"
+                        class="px-8"
                     />
-                    <span class="text-muted">{{ $t("site.book", { count: articles }) }}</span>
+                    <span class="text-base text-muted">{{
+                        $t("site.book", { count: articles })
+                    }}</span>
                 </div>
             </div>
         </UContainer>

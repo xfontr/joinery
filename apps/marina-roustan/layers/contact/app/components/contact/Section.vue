@@ -9,7 +9,7 @@
                     {{ $t("contact.lead") }}
                 </p>
                 <div class="flex flex-col gap-3 border-t border-default pt-8">
-                    <p class="text-muted">{{ $t("contact.direct") }}</p>
+                    <p class="text-base text-muted">{{ $t("contact.direct") }}</p>
                     <div class="flex flex-wrap gap-2">
                         <UButton
                             :to="site.contact.phoneHref"
@@ -32,9 +32,10 @@
                         </UButton>
                     </div>
                 </div>
-                <p>
+                <p class="text-base">
                     {{ $t("contact.address", site.contact) }} ·
                     <ULink
+                        raw
                         :to="site.contact.maps"
                         target="_blank"
                         class="underline underline-offset-4"

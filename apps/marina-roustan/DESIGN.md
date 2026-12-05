@@ -23,9 +23,9 @@ It keeps the palette above and changes how it is used.
 | Ingredient | Approved |
 | --- | --- |
 | Paper | `paper-50` as the page, `paper-100` bands behind the hero, Hola and page intros, white behind the contact section |
-| Ink | `ink-700` for body text, `ink-800` for headings, the cancer band and the footer |
+| Ink | `ink-700` for body text at 18 px, `ink-800` for headings, links, the cancer band and the footer; muted text is `ink-500` darkened to `ink-muted` so it passes AA on every surface |
 | Accent | `ochre-600` on every primary button and on the sun in the hero arch, so white text on it passes AA |
-| Type | Inter Tight throughout, headings at 500 with tight tracking |
+| Type | Inter Tight throughout, headings at 500 with −0.03em tracking, on the lab's fluid steps (`text-display`, `text-section`, `text-page`…) |
 | Buttons | Fully rounded, set once on `ui.button` in `app.config.ts`; outline buttons ring in ink |
 
 ## Structure
@@ -47,14 +47,14 @@ token change.
 
 | Role | Token | Surface | Ratio |
 | --- | --- | --- | --- |
-| `--ui-text-dimmed` | `paper-600` | `--ui-bg` → `paper-50` | 7.43:1 |
-| `--ui-text-dimmed` | `paper-600` | `--ui-bg-muted` → `paper-100` | 6.67:1 |
-| `--ui-text-dimmed` | `paper-600` | `--ui-bg-elevated` → `white` | 7.74:1 |
-| `--ui-text-dimmed` | `paper-600` | `--ui-bg-accented` → `paper-200` | 6.16:1 |
-| `--ui-text-muted` | `paper-600` | `--ui-bg` → `paper-50` | 7.43:1 |
-| `--ui-text-muted` | `paper-600` | `--ui-bg-muted` → `paper-100` | 6.67:1 |
-| `--ui-text-muted` | `paper-600` | `--ui-bg-elevated` → `white` | 7.74:1 |
-| `--ui-text-muted` | `paper-600` | `--ui-bg-accented` → `paper-200` | 6.16:1 |
+| `--ui-text-dimmed` | `ink-muted` | `--ui-bg` → `paper-50` | 5.46:1 |
+| `--ui-text-dimmed` | `ink-muted` | `--ui-bg-muted` → `paper-100` | 4.91:1 |
+| `--ui-text-dimmed` | `ink-muted` | `--ui-bg-elevated` → `white` | 5.69:1 |
+| `--ui-text-dimmed` | `ink-muted` | `--ui-bg-accented` → `paper-200` | 4.53:1 |
+| `--ui-text-muted` | `ink-muted` | `--ui-bg` → `paper-50` | 5.46:1 |
+| `--ui-text-muted` | `ink-muted` | `--ui-bg-muted` → `paper-100` | 4.91:1 |
+| `--ui-text-muted` | `ink-muted` | `--ui-bg-elevated` → `white` | 5.69:1 |
+| `--ui-text-muted` | `ink-muted` | `--ui-bg-accented` → `paper-200` | 4.53:1 |
 | `--ui-text-toned` | `ink-600` | `--ui-bg` → `paper-50` | 6.98:1 |
 | `--ui-text-toned` | `ink-600` | `--ui-bg-muted` → `paper-100` | 6.26:1 |
 | `--ui-text-toned` | `ink-600` | `--ui-bg-elevated` → `white` | 7.27:1 |
@@ -79,7 +79,7 @@ token change.
 | `--ui-error` | `danger-600` | `--ui-bg-muted` → `paper-100` | 7.13:1 |
 | `--ui-error` | `danger-600` | `--ui-bg-elevated` → `white` | 8.27:1 |
 | `--ui-error` | `danger-600` | `--ui-bg-accented` → `paper-200` | 6.59:1 |
-| `--ui-text-inverted` | `paper-50` | `--ui-bg-inverted` → `ink-800` | 14.41:1 |
+| `--ui-text-inverted` | `white` | `--ui-bg-inverted` → `ink-800` | 15.01:1 |
 
 The brand tide (`tide-400`, 2.72:1 on paper) and ochre (`ochre-500`, 3.66:1) fail as
 text, so the roles take their 600 steps; the brand steps stay for fills and decoration.

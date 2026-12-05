@@ -10,14 +10,14 @@
                 class="size-full object-cover"
             />
         </span>
-        <span class="text-sm/6 text-muted">
+        <span class="text-fine/copy text-muted">
             <time :datetime="post.date">{{ date }}</time>
             <template v-if="post.lang === 'en'"> · {{ $t("posts.english") }}</template>
         </span>
-        <span class="text-card/7 text-highlighted underline-offset-[0.2em] group-hover:underline">
+        <span class="text-item text-highlighted underline-offset-[0.2em] group-hover:underline">
             {{ post.title }}
         </span>
-        <span v-if="post.description" class="line-clamp-3 text-base/6.5 text-muted">
+        <span v-if="post.description" class="line-clamp-3 text-base/copy text-muted">
             {{ post.description }}
         </span>
     </NuxtLink>

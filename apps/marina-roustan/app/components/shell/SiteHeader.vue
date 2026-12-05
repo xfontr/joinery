@@ -1,63 +1,77 @@
 <template>
-    <UHeader
-        v-model:open="open"
-        :title="$t('site.name')"
-        to="/"
-        :ui="{
-            title: 'min-h-11 items-center',
-            center: 'hidden md:flex',
-            toggle: 'md:hidden',
-            content: 'md:hidden',
-            overlay: 'md:hidden',
-        }"
-    >
-        <LazyUNavigationMenu
-            hydrate-on-media-query="(min-width: 768px)"
-            :items
-            variant="link"
-            :aria-label="$t('nav.label')"
-        />
-
-        <template #right>
-            <UButton :to="site.contactPage" color="secondary" :label="$t('actions.appointment')" />
-        </template>
-
-        <template #toggle="{ toggle, ui }">
-            <UButton
-                color="neutral"
-                variant="outline"
-                :label="$t('header.menu')"
-                :aria-expanded="open"
-                :class="ui.toggle()"
-                @click="toggle"
-            />
-        </template>
-
-        <template #body>
-            <LazyUNavigationMenu
-                :items
-                orientation="vertical"
-                variant="link"
-                :aria-label="$t('nav.label')"
-                :ui="{ link: 'min-h-11 text-lg' }"
-            />
+    <header class="relative" @keydown.esc="close">
+        <div class="site-wrap flex items-center justify-between gap-x-8 gap-y-4 py-[1.1rem]">
             <ULink
-                :to="site.contact.phoneHref"
-                class="mt-4 inline-flex min-h-11 items-center px-2.5 text-lg text-highlighted"
+                raw
+                to="/"
+                class="inline-flex min-h-11 items-center text-brand font-semibold tracking-brand text-highlighted"
             >
+                {{ $t("site.name") }}
+            </ULink>
+            <nav :aria-label="$t('nav.label')" class="mr-4 ml-auto hidden gap-9 min-[47.5rem]:flex">
+                <ULink
+                    v-for="item in site.nav"
+                    :key="item.to"
+                    raw
+                    :to="item.to"
+                    :class="LINK"
+                    active-class="underline"
+                >
+                    {{ $t(`nav.${item.key}`) }}
+                </ULink>
+            </nav>
+            <div class="flex items-center gap-5">
+                <BaseCta :to="site.contactPage">{{ $t("actions.appointment") }}</BaseCta>
+                <button
+                    ref="toggle"
+                    type="button"
+                    :aria-expanded="open"
+                    :aria-controls="panel"
+                    class="min-h-11 min-w-11 shrink-0 px-1 py-[0.7rem] font-semibold min-[47.5rem]:hidden"
+                    @click="open = !open"
+                >
+                    {{ $t("header.menu") }}
+                </button>
+            </div>
+        </div>
+        <nav
+            v-show="open"
+            :id="panel"
+            :aria-label="$t('nav.label')"
+            class="absolute inset-x-0 top-full z-20 grid border-b border-default bg-default px-5 pt-2 pb-5 min-[47.5rem]:hidden"
+        >
+            <ULink v-for="item in site.nav" :key="item.to" raw :to="item.to" :class="MENU_LINK">
+                {{ $t(`nav.${item.key}`) }}
+            </ULink>
+            <ULink raw :to="site.contact.phoneHref" :class="MENU_LINK">
                 {{ site.contact.phone }}
             </ULink>
-        </template>
-    </UHeader>
+        </nav>
+    </header>
 </template>
 
 <script setup lang="ts">
+const LINK =
+    "inline-flex min-h-11 items-center text-highlighted underline-offset-[0.2em] decoration-2 hover:underline";
+const MENU_LINK = "border-t border-default py-[0.8rem] text-lead text-highlighted";
+
 const { site } = useAppConfig();
-const { t } = useI18n();
+const route = useRoute();
 
 const open = ref(false);
+const panel = useId();
+const toggle = useTemplateRef("toggle");
 
-const items = computed(() =>
-    site.nav.map((item) => ({ label: t(`nav.${item.key}`), to: item.to })),
+const close = () => {
+    if (!open.value) return;
+    open.value = false;
+    toggle.value?.focus();
+};
+
+watch(
+    () => route.fullPath,
+    () => {
+        open.value = false;
+    },
 );
 </script>

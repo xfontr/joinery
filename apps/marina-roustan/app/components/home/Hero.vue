@@ -1,39 +1,21 @@
 <template>
     <section class="overflow-hidden bg-muted">
-        <UContainer class="grid gap-10 pt-10 md:grid-cols-[1.15fr_0.85fr] md:gap-12 md:pt-16">
-            <div class="flex flex-col justify-center gap-6 md:pb-16">
-                <h1 class="max-w-[16ch] text-4xl/tight md:text-6xl/tight">
-                    {{ $t("hero.title") }}
-                </h1>
-                <p class="max-w-xl text-xl">
-                    {{ $t("hero.lead") }}
-                </p>
-                <div class="flex flex-wrap gap-3">
-                    <UButton
-                        to="#contacto"
-                        color="secondary"
-                        size="xl"
-                        :label="$t('actions.appointment')"
-                    />
-                    <UButton
-                        :to="whatsapp"
-                        target="_blank"
-                        color="neutral"
-                        variant="outline"
-                        size="xl"
-                        :label="$t('hero.whatsapp')"
-                    >
-                        <template #trailing>
-                            <span class="sr-only">{{ $t("a11y.newTab") }}</span>
-                        </template>
-                    </UButton>
+        <div
+            class="site-wrap grid gap-10 pt-10 min-[56.25rem]:min-h-136 min-[56.25rem]:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] min-[56.25rem]:gap-12 min-[56.25rem]:pt-16"
+        >
+            <div class="self-center min-[56.25rem]:pb-18">
+                <h1 class="max-w-[16ch] text-display">{{ $t("hero.title") }}</h1>
+                <p class="mt-5 max-w-136 text-xl/copy">{{ $t("hero.lead") }}</p>
+                <div class="mt-7 flex flex-wrap gap-3">
+                    <BaseCta to="#contacto">{{ $t("actions.appointment") }}</BaseCta>
+                    <BaseCta :to="whatsapp" variant="outline" external>
+                        {{ $t("hero.whatsapp") }}
+                    </BaseCta>
                 </div>
-                <p class="text-base text-muted">
-                    {{ $t("hero.proof") }}
-                </p>
+                <p class="mt-6 text-proof text-muted">{{ $t("hero.proof") }}</p>
             </div>
-            <HomeArch class="w-full max-w-sm self-end justify-self-center" />
-        </UContainer>
+            <HomeArch class="block h-auto w-full max-w-100 self-end justify-self-center" />
+        </div>
     </section>
 </template>
 

@@ -1,12 +1,10 @@
 <template>
-    <aside class="flex flex-col items-start gap-3 rounded-lg border border-default bg-elevated p-8">
-        <h3 class="text-2xl">{{ $t("courtReferral.title") }}</h3>
-        <p>{{ $t("courtReferral.body") }}</p>
-        <ULink to="#contacto" class="inline-flex min-h-11 items-center font-semibold text-primary">
-            {{ $t("actions.caseContact") }} <span aria-hidden="true">→</span>
-        </ULink>
-        <ULink to="/sobre-mi/" class="inline-flex min-h-11 items-center font-semibold text-primary">
-            {{ $t("courtReferral.trajectory") }} <span aria-hidden="true">→</span>
-        </ULink>
+    <aside class="flex flex-col items-start gap-2 rounded-[12px] bg-elevated p-7">
+        <h3 class="mb-1.5 text-item">{{ $t("courtReferral.title") }}</h3>
+        <p class="mb-1 text-base/copy text-muted">{{ $t("courtReferral.body") }}</p>
+        <BaseMore to="#contacto" class="my-[-0.475rem]">{{ $t("actions.caseContact") }}</BaseMore>
+        <BaseMore to="/sobre-mi/" class="my-[-0.475rem]">
+            {{ $t("courtReferral.trajectory") }}
+        </BaseMore>
     </aside>
 </template>

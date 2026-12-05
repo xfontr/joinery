@@ -28,6 +28,10 @@
     --color-ink-800: #152934;
     --color-ink-900: #0c1920;
     --color-ink-950: #050b0f;
+    /* The lab's ink-500 muted text, darkened until it passes AA on every surface role */
+    --color-ink-muted: #496b7e;
+    /* The lab footer's body text */
+    --color-mist: #e4e9f0;
 
     --color-tide-50: #eefdff;
     --color-tide-100: #e0faff;
@@ -82,6 +86,57 @@
     --text-card--line-height: 1.2;
     --text-body: 1.3125rem;
     --text-body--line-height: 1.6;
+
+    /* The approved lab's steps */
+    --text-display: clamp(2.375rem, 5.2vw, 3.875rem);
+    --text-display--line-height: 1.08;
+    --text-page: clamp(2.375rem, 5vw, 3.5rem);
+    --text-page--line-height: 1.08;
+    --text-section: clamp(2.25rem, 5vw, 3.75rem);
+    --text-section--line-height: 1.1;
+    --text-section-sm: clamp(1.875rem, 3.5vw, 2.625rem);
+    --text-section-sm--line-height: 1.15;
+    --text-service: clamp(1.5rem, 2.4vw, 1.875rem);
+    --text-service--line-height: 1.2;
+    --text-row: clamp(1.25rem, 2.2vw, 1.5rem);
+    --text-row--line-height: 1.3;
+    --text-item: 1.375rem;
+    --text-item--line-height: 1.25;
+    --text-brand: 1.5rem;
+    --text-brand--line-height: 1.6;
+    --text-brand-lg: 1.75rem;
+    --text-brand-lg--line-height: 1.2;
+    --text-lead: 1.1875rem;
+    --text-lead--line-height: 1.6;
+    --text-button: 1.125rem;
+    --text-button--line-height: 1.3;
+    --text-proof: 0.9875rem;
+    --text-proof--line-height: 1.6;
+    --text-fine: 0.9375rem;
+    --text-label: 0.8125rem;
+
+    --leading-copy: 1.6;
+    --leading-loose: 1.7;
+
+    --tracking-brand: -0.02em;
+    --tracking-label: 0.08em;
+}
+
+/* The lab's two widths: `UContainer` (app.config) for its full sections, this for the rest */
+@utility site-wrap {
+    max-width: 75rem;
+    margin-inline: auto;
+    padding-inline: var(--site-gutter);
+}
+
+:root {
+    --site-gutter: 1.25rem;
+}
+
+@media (width >= 900px) {
+    :root {
+        --site-gutter: 2.5rem;
+    }
 }
 
 /* Nuxt UI's semantic roles, pointed at the Marina palette. Light only: colour mode is off. */
@@ -92,14 +147,14 @@
     --ui-bg-accented: var(--color-paper-200);
     --ui-bg-inverted: var(--color-ink-800);
 
-    --ui-text-dimmed: var(--color-paper-600);
-    --ui-text-muted: var(--color-paper-600);
+    --ui-text-dimmed: var(--color-ink-muted);
+    --ui-text-muted: var(--color-ink-muted);
     --ui-text-toned: var(--color-ink-600);
     --ui-text: var(--color-ink-700);
     --ui-text-highlighted: var(--color-ink-800);
-    --ui-text-inverted: var(--color-paper-50);
+    --ui-text-inverted: var(--color-white);
 
-    --ui-border: var(--color-paper-300);
+    --ui-border: color-mix(in srgb, var(--color-ink-800) 14%, transparent);
     --ui-border-muted: var(--color-paper-200);
     --ui-border-accented: var(--color-ink-400);
     --ui-border-inverted: var(--color-ink-800);
@@ -121,13 +176,38 @@ html {
     text-rendering: optimizeLegibility;
 }
 
+body {
+    font-size: 1.125rem;
+    line-height: 1.6;
+}
+
+/* A dark band points the roles at light text, so what sits in it keeps using them */
+[data-dark] {
+    --ui-text: var(--color-ink-200);
+    --ui-text-muted: var(--color-ink-300);
+    --ui-text-highlighted: var(--color-white);
+    --ui-border: rgb(255 255 255 / 16%);
+    background-color: var(--ui-bg-inverted);
+    color: var(--ui-text);
+}
+
+[data-dark] em {
+    color: var(--color-ochre-300);
+}
+
+[data-dark="footer"] {
+    --ui-text: var(--color-mist);
+    --ui-text-inverted: var(--color-ink-800);
+    --ui-border: rgb(255 255 255 / 20%);
+}
+
 @layer base {
     h1,
     h2,
     h3 {
         color: var(--ui-text-highlighted);
         font-weight: 500;
-        letter-spacing: -0.02em;
+        letter-spacing: -0.03em;
     }
 
     /* Any utility outranks this layer, so a component only spells out how its ring differs */

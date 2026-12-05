@@ -70,6 +70,5 @@ defineProps<Props>();
 
 const sheet =
     "mx-auto grid max-w-300 gap-6 px-5 py-18 min-[900px]:grid-cols-[16rem_minmax(0,46rem)] min-[900px]:gap-16 min-[900px]:px-10 min-[900px]:py-24";
-const heading =
-    "mb-4 text-3xl leading-8.5 lg:text-4xl lg:leading-10.5 xl:text-h3-lg xl:leading-11.5";
+const heading = "mb-4 text-section-sm";
 </script>

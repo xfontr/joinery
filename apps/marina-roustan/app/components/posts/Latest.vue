@@ -1,33 +1,28 @@
 <template>
-    <UPageSection class="bg-muted">
-        <template #title>
-            <span class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
-                {{ $t("latest.title") }}
-                <ULink
-                    to="/publicaciones/"
-                    class="inline-flex min-h-11 items-center text-lg font-normal text-primary"
-                >
-                    {{ $t("latest.all") }} <span aria-hidden="true">→</span>
-                </ULink>
-            </span>
-        </template>
+    <section class="bg-muted py-24 md:py-32">
+        <div class="site-wrap">
+            <BaseSectionHead
+                :title="$t('latest.title')"
+                to="/publicaciones/"
+                :more="$t('latest.all')"
+            />
 
-        <ul class="border-b border-default">
-            <li v-for="post in rows" :key="post.path" :lang="post.lang">
-                <ULink
-                    :to="post.path"
-                    class="group grid gap-x-8 gap-y-1 border-t border-default py-5 md:grid-cols-[6rem_1fr] md:items-baseline"
-                >
-                    <span class="text-muted">{{ post.year }}</span>
-                    <span
-                        class="text-xl text-highlighted underline-offset-4 group-hover:underline md:text-2xl"
+            <ul class="border-b border-default">
+                <li v-for="post in rows" :key="post.path" :lang="post.lang">
+                    <ULink
+                        raw
+                        :to="post.path"
+                        class="group grid gap-x-8 gap-y-1 border-t border-default py-5 text-highlighted md:grid-cols-[6rem_1fr] md:items-baseline"
                     >
-                        {{ post.title }}
-                    </span>
-                </ULink>
-            </li>
-        </ul>
-    </UPageSection>
+                        <span class="text-base/copy text-muted">{{ post.year }}</span>
+                        <span class="text-row underline-offset-[0.2em] group-hover:underline">
+                            {{ post.title }}
+                        </span>
+                    </ULink>
+                </li>
+            </ul>
+        </div>
+    </section>
 </template>
 
 <script setup lang="ts">
