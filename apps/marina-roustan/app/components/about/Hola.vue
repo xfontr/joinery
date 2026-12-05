@@ -1,15 +1,22 @@
 <template>
     <section class="bg-muted">
-        <UContainer class="grid gap-12 pt-16 md:grid-cols-[2fr_3fr] md:pt-24">
+        <UContainer
+            class="grid gap-12 md:grid-cols-[2fr_3fr]"
+            :class="page ? 'pt-16 md:pt-24' : 'pt-24 md:pt-32'"
+        >
             <NuxtImg
                 :src="portrait"
-                sizes="224px md:288px"
+                :sizes="page ? '224px md:288px' : '256px md:320px'"
                 :alt="$t('hola.portrait')"
                 width="319"
                 height="546"
-                class="order-2 mx-auto w-56 self-end md:order-1 md:w-72"
+                class="order-2 mx-auto self-end md:order-1"
+                :class="page ? 'w-56 md:w-72' : 'w-64 md:w-80'"
             />
-            <div class="order-1 flex flex-col justify-center gap-6 md:order-2 md:pb-24">
+            <div
+                class="order-1 flex flex-col justify-center gap-6 md:order-2"
+                :class="page ? 'md:pb-24' : 'md:pb-32'"
+            >
                 <component :is="page ? 'h1' : 'h2'" class="text-4xl md:text-6xl">
                     {{ page ? $t("hola.pageTitle") : $t("hola.title") }}
                 </component>

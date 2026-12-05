@@ -18,6 +18,24 @@ export default defineContentConfig({
     collections: {
         posts: defineCollection({ type: "page", source: "posts/*.md", schema }),
         pages: defineCollection({ type: "page", source: "pages/*.md", schema }),
+        home: defineCollection({
+            type: "data",
+            source: "home.yml",
+            schema: z.object({
+                areas: z.array(z.object({ title: z.string(), body: z.string() })),
+                services: z.array(
+                    z.object({
+                        title: z.string(),
+                        lead: z.string(),
+                        body: z.string(),
+                        image: z.string(),
+                    }),
+                ),
+                testimonials: z.array(
+                    z.object({ name: z.string(), lang: z.string(), text: z.string() }),
+                ),
+            }),
+        }),
         therapies: defineCollection({
             type: "data",
             source: "therapies.yml",

@@ -9,7 +9,7 @@
             </span>
         </template>
 
-        <div class="flex flex-col gap-18 md:gap-26">
+        <div ref="rows" class="flex flex-col gap-18 md:gap-26">
             <article
                 v-for="(item, index) in items"
                 :key="item.title"
@@ -21,10 +21,11 @@
                     height="243"
                     sizes="304px"
                     alt=""
+                    data-reveal="0"
                     class="aspect-5/4 w-full max-w-76 object-contain"
                     :class="{ 'md:order-last': index % 2 }"
                 />
-                <div class="flex max-w-xl flex-col gap-3">
+                <div data-reveal="1" class="flex max-w-xl flex-col gap-3">
                     <h3 class="text-2xl md:text-3xl">{{ item.title }}</h3>
                     <p>{{ item.lead }}</p>
                     <p class="text-muted">{{ item.body }}</p>
@@ -54,4 +55,7 @@ interface Props {
 }
 
 defineProps<Props>();
+
+const rows = useTemplateRef("rows");
+useReveal(rows);
 </script>
