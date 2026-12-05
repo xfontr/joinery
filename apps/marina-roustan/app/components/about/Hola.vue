@@ -7,6 +7,9 @@
             "
         >
             <NuxtImg
+                format="webp"
+                :fetchpriority="page ? 'high' : undefined"
+                :loading="page ? undefined : 'lazy'"
                 :src="portrait"
                 :sizes="page ? '208px md:256px' : '256px md:320px'"
                 :alt="$t('hola.portrait')"

@@ -4,7 +4,12 @@
             <NuxtImg
                 v-if="post.image"
                 :src="post.image"
+                width="360"
+                height="240"
+                fit="cover"
                 sizes="100vw sm:50vw lg:360px"
+                format="webp"
+                quality="60"
                 alt=""
                 loading="lazy"
                 class="size-full object-cover"

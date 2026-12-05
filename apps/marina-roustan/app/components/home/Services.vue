@@ -23,6 +23,8 @@
                         width="304"
                         height="243"
                         sizes="304px"
+                        format="webp"
+                        loading="lazy"
                         alt=""
                         data-reveal="0"
                         class="aspect-5/4 w-full max-w-76 object-contain"

@@ -34,9 +34,22 @@ from WordPress and read through Nuxt Content. [`content.config.ts`](./content.co
 
 ## Images
 
-Every image goes through `<NuxtImg>` on the default IPX provider, Markdown bodies included. The
-prerender writes each size a page asks for under `_ipx/`, so the deploy needs no image service.
-IPX can't open a file whose name isn't ASCII, and the build fails naming the image.
+Every image goes through `<NuxtImg>` on the `ipxStatic` provider, Markdown bodies included, set
+explicitly because the `cloudflare_pages` preset would otherwise resolve to `none` and ship the
+originals. The prerender writes each size a page asks for under `_ipx/`, so the deploy needs no
+image service. IPX can't open a file whose name isn't ASCII, and the build fails naming the image.
+
+- Quality is 70 for every size, set once under `image` in [`nuxt.config.ts`](./nuxt.config.ts).
+- Illustrations and cards ask for `format="webp"`. The files keep the source's extension, so
+  Cloudflare labels them `image/png` or `image/jpeg`, which browsers sniff past for images.
+- The image at the top of a page carries `fetchpriority="high"`; every other image is
+  `loading="lazy"`.
+
+## Fonts
+
+Inter Tight loads in its upright style only, which the design layer sets. The book title in the
+cancer band is the only italic text and takes the browser's slant, since the italic file is 48 KB
+that every page carrying it would wait for.
 
 ## Copy
 
@@ -130,7 +143,8 @@ Every page is prerendered. Only `/api/*` runs code.
 
 | Path | Rendering | Cached |
 | --- | --- | --- |
-| Pages, posts, `/_ipx/*` images | Prerendered at build | Cloudflare's default, `max-age=0, must-revalidate`: a browser asks again on every visit |
+| Pages, posts | Prerendered at build | Cloudflare's default, `max-age=0, must-revalidate`: a browser asks again on every visit |
+| `/_ipx/*`, `/media/*` images | Prerendered at build | `max-age=86400`: their names carry no hash, so a replaced image shows within a day |
 | `/_nuxt/*` | Built once, hashed | `immutable` for a year, from Nuxt's own route rules |
 | `/api/contact`, `/api/replies` | A Pages Function, per request | Never |
 

@@ -17,9 +17,12 @@
         <NuxtImg
             v-if="post.image"
             :src="post.image"
-            :width="post.imageWidth"
-            :height="post.imageHeight"
-            sizes="100vw md:768px"
+            :width="image.width"
+            :height="image.height"
+            densities="x1"
+            format="webp"
+            fetchpriority="high"
+            quality="50"
             alt=""
             class="mt-8 block h-auto w-full rounded-xl"
         />
@@ -35,6 +38,15 @@ interface Props {
 }
 
 const props = defineProps<Props>();
+
+const MAX_WIDTH = 768;
+
+const image = computed(() => {
+    const { imageWidth, imageHeight } = props.post;
+    if (!imageWidth || !imageHeight) return {};
+    const width = Math.min(imageWidth, MAX_WIDTH);
+    return { width, height: Math.round((imageHeight * width) / imageWidth) };
+});
 
 const date = computed(() => formatDate(props.post.date));
 </script>
