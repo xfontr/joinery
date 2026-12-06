@@ -1,8 +1,5 @@
 <template>
-    <nav
-        :aria-label="$t('nav.language')"
-        class="items-center text-fine font-semibold uppercase"
-    >
+    <nav :aria-label="$t('nav.language')" class="items-center text-fine font-semibold uppercase">
         <template v-for="(item, index) in items" :key="item.code">
             <span v-if="index" aria-hidden="true" class="text-dimmed">·</span>
             <span
