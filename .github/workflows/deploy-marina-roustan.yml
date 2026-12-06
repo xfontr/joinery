@@ -90,8 +90,6 @@ jobs:
 
             - if: steps.changes.outputs.build == 'true' && github.event_name != 'pull_request'
               uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
-              env:
-                  DEPLOYMENT_URL: ${{ steps.cloudflare.outputs.deployment-url }}
               with:
                   script: |
                       const { data: deployment } = await github.rest.repos.createDeployment({
@@ -107,7 +105,7 @@ jobs:
                           deployment_id: deployment.id,
                           state: "success",
                           environment: "marina-roustan",
-                          environment_url: process.env.DEPLOYMENT_URL,
+                          environment_url: "https://marinaroustan.com",
                       });
 
             # `PR / Previews` lists this URL with every other app's in the PR's one previews comment.

@@ -25,7 +25,7 @@ jobs:
         with:
             app: huella-legal
             site-id: ${{ vars.NETLIFY_SITE_ID }}
-            production-url: ${{ vars.NETLIFY_PRODUCTION_URL }}
+            production-url: https://www.huellalegal.com
             # The prerender would otherwise run a local `ipx` that fetches every image.
             build-env: NUXT_IMAGE_PROVIDER=netlifyImageCdn
         secrets:
