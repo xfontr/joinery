@@ -122,7 +122,7 @@
     --tracking-label: 0.08em;
 }
 
-/* The lab's two widths: `UContainer` (app.config) for its full sections, this for the rest */
+/* Every section's content box; `UContainer` is 5rem wider and switches gutters at 768px instead */
 @utility site-wrap {
     max-width: 75rem;
     margin-inline: auto;

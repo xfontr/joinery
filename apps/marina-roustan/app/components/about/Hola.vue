@@ -1,10 +1,8 @@
 <template>
     <section class="bg-muted">
-        <UContainer
-            class="grid gap-12 md:grid-cols-[2fr_3fr]"
-            :class="
-                page ? 'max-w-7xl px-5 pt-16 sm:px-5 md:px-10 md:pt-24 lg:px-10' : 'pt-24 md:pt-32'
-            "
+        <div
+            class="site-wrap grid gap-12 md:grid-cols-[2fr_3fr]"
+            :class="page ? 'pt-16 md:pt-24' : 'pt-24 md:pt-32'"
         >
             <NuxtImg
                 format="webp"
@@ -48,7 +46,7 @@
                     <BaseMore :to="$localePath('about')">{{ $t("hola.cv") }}</BaseMore>
                 </div>
             </div>
-        </UContainer>
+        </div>
     </section>
 </template>
 

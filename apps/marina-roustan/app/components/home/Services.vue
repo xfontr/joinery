@@ -1,6 +1,6 @@
 <template>
     <section id="servicios" class="py-24 md:py-32">
-        <div class="mx-auto max-w-264 px-5 min-[56.25rem]:px-10">
+        <div class="site-wrap">
             <BaseSectionHead
                 :title="$t('services.title')"
                 :to="$localePath('therapies')"
