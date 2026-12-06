@@ -24,7 +24,7 @@ export default defineAppConfig({
             },
         },
         checkbox: {
-            slots: { root: "min-h-11 items-center" },
+            slots: { root: "items-center", label: "flex min-h-11 items-center" },
         },
         navigationMenu: {
             slots: { link: "min-h-11" },
