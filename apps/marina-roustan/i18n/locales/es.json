@@ -90,6 +90,7 @@
     "posts": {
         "english": "En inglés",
         "back": "Publicaciones",
+        "author": "Escrito por",
         "byline": "{date} · Marina Roustan"
     },
     "contact": {

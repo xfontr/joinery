@@ -1,7 +1,7 @@
 <template>
-    <ul class="grid gap-10 min-[700px]:grid-cols-2 min-[1000px]:grid-cols-3">
+    <ul class="border-b border-default">
         <li v-for="post in posts" :key="post.path">
-            <PostsCard :post />
+            <PostsEntry :post />
         </li>
     </ul>
 </template>

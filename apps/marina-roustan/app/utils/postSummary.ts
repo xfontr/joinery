@@ -1,13 +1,6 @@
 import type { PostsCollectionItem } from "@nuxt/content";
 
-export const POST_SUMMARY_FIELDS = [
-    "slug",
-    "title",
-    "date",
-    "description",
-    "image",
-    "lang",
-] as const;
+export const POST_SUMMARY_FIELDS = ["slug", "title", "date", "description", "lang"] as const;
 
 type PostSummaryFields = Pick<PostsCollectionItem, (typeof POST_SUMMARY_FIELDS)[number]>;
 
