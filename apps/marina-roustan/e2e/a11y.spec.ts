@@ -12,11 +12,11 @@ const PAGES = [
     "/aviso-legal/",
     "/privacidad/",
     "/contacto/",
-    "/en/",
-    "/en/therapies/",
-    "/en/about/",
-    "/en/publications/",
-    "/en/contact/",
+    "/fr/",
+    "/fr/therapies/",
+    "/fr/a-propos/",
+    "/fr/publications/",
+    "/fr/contact/",
 ];
 
 const TOUCH_TARGET = 44;
@@ -128,7 +128,9 @@ test("the contact form is refused, filled and reached by keyboard alone", async 
 
     await page.keyboard.type("Lucía Pérez");
     await page.keyboard.press("Tab");
-    await expect(form.getByRole("textbox", { name: /Teléfono o email/ })).toBeFocused();
+    await expect(form.getByRole("textbox", { name: "Email" })).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(form.getByRole("textbox", { name: "Teléfono" })).toBeFocused();
     await page.keyboard.press("Tab");
     await expect(form.getByRole("textbox", { name: /Si quieres/ })).toBeFocused();
     await page.keyboard.press("Tab");
