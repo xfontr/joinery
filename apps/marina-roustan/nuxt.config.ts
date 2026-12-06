@@ -39,6 +39,9 @@ export default defineNuxtConfig({
 
     image: { provider: "ipxStatic", quality: 70 },
 
+    // `@nuxt/image` 2.2 mounts no `/_ipx` route in dev for `ipxStatic`, so every image 404s
+    $development: { image: { provider: "ipx" } },
+
     devtools: false,
 
     // `@nuxt/schema` 4.6 resolves an unset host to `{}`, which `nuxt dev` then crashes on
@@ -48,6 +51,13 @@ export default defineNuxtConfig({
         head: {
             title: "Marina Roustan",
             titleTemplate: "%s",
+            link: [
+                { rel: "icon", href: "/favicon.ico", sizes: "32x32" },
+                { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+                { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
+                { rel: "manifest", href: "/site.webmanifest" },
+            ],
+            meta: [{ name: "theme-color", content: "#152934" }],
         },
     },
 

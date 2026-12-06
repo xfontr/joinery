@@ -21,10 +21,26 @@ defineProps<Props>();
     margin-top: 1em;
 }
 :deep(:is(h2, h3)) {
-    margin-top: 2em;
-    font-size: 1.5rem;
-    font-weight: 400;
+    margin-top: 2.25em;
+    font-size: 1.625rem;
+    font-weight: 500;
     line-height: 1.25;
+}
+:deep(h3) {
+    font-size: 1.3125rem;
+}
+:deep(:is(h2, h3) + *) {
+    margin-top: 0.75em;
+}
+:deep(strong) {
+    color: var(--ui-text-highlighted);
+    font-weight: 600;
+}
+:deep(blockquote) {
+    border-left: 2px solid var(--ui-border-accented);
+    padding-left: 1.25rem;
+    font-style: normal;
+    color: var(--ui-text-toned);
 }
 :deep(:is(h2, h3) > a > span) {
     display: none;

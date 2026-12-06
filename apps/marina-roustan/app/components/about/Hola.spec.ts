@@ -2,14 +2,10 @@ import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { describe, expect, it } from "vitest";
 import Hola from "./Hola.vue";
 
-// The app's own messages, so a reworded string never fails a spec
-const t = (key: string, params: Record<string, unknown> = {}) => useNuxtApp().$i18n.t(key, params);
-
 const props = {
     portrait: "/portrait.png",
     body: ["Soy Marina."],
     credentials: ["Doctorado"],
-    articles: 10,
 };
 
 describe("hola", () => {
@@ -27,9 +23,9 @@ describe("hola", () => {
         expect(wrapper.find("a[href='#contacto']").exists()).toBe(false);
     });
 
-    it("counts the articles it is given in the books-and-articles line", async () => {
+    it("points the home page's visitor at the full CV on Sobre mí", async () => {
         const wrapper = await mountSuspended(Hola, { props });
 
-        expect(wrapper.text()).toContain(t("site.book", { count: 10 }));
+        expect(wrapper.find("a[href='/sobre-mi/']").exists()).toBe(true);
     });
 });

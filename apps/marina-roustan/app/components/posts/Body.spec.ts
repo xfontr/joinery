@@ -3,6 +3,9 @@ import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { describe, expect, it } from "vitest";
 import Body from "./Body.vue";
 
+// The app's own messages, so a reworded string never fails a spec
+const t = (key: string) => useNuxtApp().$i18n.t(key);
+
 const post = {
     id: "posts/posts/ayuda-contra-cancer.md",
     stem: "posts/ayuda-contra-cancer",
@@ -30,22 +33,19 @@ describe("post body", () => {
         expect(wrapper.text()).toContain("El cuerpo tiene que constituirse.");
     });
 
-    it("reserves the cover's space at its own size, so it does not shift", async () => {
+    it("reserves the cover's space before it loads, so the header does not shift", async () => {
         const wrapper = await mountSuspended(Body, { props: { post } });
 
         const cover = wrapper.find("img");
 
-        expect([cover.attributes("width"), cover.attributes("height")]).toEqual(["480", "640"]);
+        expect([cover.attributes("width"), cover.attributes("height")]).not.toContain(undefined);
     });
 
-    it("scales a cover wider than the column down to it, keeping its ratio", async () => {
-        const wrapper = await mountSuspended(Body, {
-            props: { post: { ...post, imageWidth: 1600, imageHeight: 1200 } },
-        });
+    it("flags a post in English and marks its language for screen readers", async () => {
+        const wrapper = await mountSuspended(Body, { props: { post: { ...post, lang: "en" } } });
 
-        const cover = wrapper.find("img");
-
-        expect([cover.attributes("width"), cover.attributes("height")]).toEqual(["768", "576"]);
+        expect(wrapper.text()).toContain(t("posts.english"));
+        expect(wrapper.find("article").attributes("lang")).toBe("en");
     });
 
     it("leaves out the cover on a post that has none, rather than a broken image", async () => {

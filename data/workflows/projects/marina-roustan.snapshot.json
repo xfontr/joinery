@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-12-05T13:42:04.858Z",
+    "syncedAt": "2026-12-06T14:55:10.007Z",
     "milestone": "Marina Roustan",
     "issues": [
         {
@@ -732,6 +732,35 @@
             "pr": false,
             "owner": false,
             "complexity": 5
+        },
+        {
+            "number": 628,
+            "title": "Polish the last details before go-live",
+            "url": "https://github.com/xfontr/joinery/issues/628",
+            "state": "closed",
+            "reason": "completed",
+            "caps": [
+                "build-review"
+            ],
+            "createdAt": "2026-12-06T13:26:05Z",
+            "closedAt": "2026-12-06T14:54:58.966Z",
+            "activity": [
+                "2026-12-06",
+                "2026-12-06",
+                "2026-12-06",
+                "2026-12-06",
+                "2026-12-06",
+                "2026-12-06",
+                "2026-12-06",
+                "2026-12-06",
+                "2026-12-06",
+                "2026-12-06"
+            ],
+            "blockedBy": [],
+            "branch": true,
+            "pr": false,
+            "owner": false,
+            "complexity": null
         }
     ],
     "noMilestone": []

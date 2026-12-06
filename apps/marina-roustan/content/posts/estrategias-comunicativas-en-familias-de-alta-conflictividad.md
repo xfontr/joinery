@@ -4,7 +4,7 @@ seoTitle: Estrategias comunicativas en familias de alta conflictividad - Marina 
 slug: estrategias-comunicativas-en-familias-de-alta-conflictividad
 date: 2024-06-02T19:50:15
 updated: 2024-06-02T19:50:16
-description: Resumen Este artículo ofrece una guía de ayuda para intervención profesional de coordinación de parentalidad CP. El profesional de coordinación, con sus funciones de educación psicopedagógica, evaluación familiar, coordinación con otros profesionales, gestión del conflicto y toma de decisiones, necesita de una preparación amplia para el uso de herramientas profesionales y flexibles para responder adecuadamente
+description: Este artículo ofrece una guía de ayuda para intervención profesional de coordinación de parentalidad CP. El profesional de coordinación, con sus funciones de educación psicopedagógica, evaluación familiar, coordinación con otros profesionales, gestión del conflicto y toma de decisiones, necesita de una preparación amplia para el uso de herramientas profesionales y flexibles para responder adecuadamente
 ---
 
 ### Resumen

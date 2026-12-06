@@ -36,7 +36,8 @@ from WordPress and read through Nuxt Content. [`content.config.ts`](./content.co
 
 Every image goes through `<NuxtImg>` on the `ipxStatic` provider, Markdown bodies included, set
 explicitly because the `cloudflare_pages` preset would otherwise resolve to `none` and ship the
-originals. The prerender writes each size a page asks for under `_ipx/`, so the deploy needs no
+originals. `pnpm dev` uses the `ipx` provider instead, since `ipxStatic` serves no `/_ipx` route
+there. The prerender writes each size a page asks for under `_ipx/`, so the deploy needs no
 image service. IPX can't open a file whose name isn't ASCII, and the build fails naming the image.
 
 - Quality is 70 for every size, set once under `image` in [`nuxt.config.ts`](./nuxt.config.ts).
@@ -136,6 +137,7 @@ is prerendered, so `NUXT_SITE_ENV` at build decides the result: anything but `pr
 | `/sitemap.xml`, `/robots.txt` | Every prerendered page; `/lab/**` and `/lab2/**` are left out and `noindex` |
 | `/feed.xml` | RSS 2.0 of every post, newest first, from [`server/routes/feed.xml.get.ts`](./server/routes/feed.xml.get.ts) |
 | `/llms.txt` | `nuxt-llms`, with the sections listed in `nuxt.config.ts` and a link to each post and page as Markdown |
+| `/favicon.svg`, `/site.webmanifest` | The m under a rising sun, and the manifest with its theme colour. `favicon.ico` and every PNG in `public/` are renders of `favicon.svg`, the PNGs without its rounded corners; change the SVG and re-render them |
 
 ## Rendering and caching
 

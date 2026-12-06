@@ -122,8 +122,8 @@ not code to copy.
 | Cancer band | Dark band: book cover, kicker, heading, two paragraphs, "Hablar de tu caso" | I, T |
 | Testimonials | One large quote, the rest stacked with rules between; real testimonials only | I |
 | Latest posts | Year and title rows linking to posts | I |
-| Post card | Thumbnail, date, an "En inglés" flag, title and excerpt, two columns on desktop | P, A |
-| Post body | Back link, H1, date and author, cover image, prose | A |
+| Post entry | A ruled row: date and an "En inglés" flag, then title and a two-line excerpt; no image | P, A |
+| Post body | `paper-100` header with back link, H1, byline and a small cover beside it on desktop; prose at 42 rem beside a sticky "Escrito por" aside with "Pide cita" | A |
 | CV sections | Experience as ruled cards, education and publications as year rows, memberships, a PDF download | S |
 | Contact section | Heading, lead, outline call and WhatsApp buttons, address with "Cómo llegar", and the contact form | I, T, C |
 | Contact form | Name and phone-or-email side by side, optional message, consent, "Enviar mensaje" and "o llama al"; no topic step | I, T, C |

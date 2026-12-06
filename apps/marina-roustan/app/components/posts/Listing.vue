@@ -1,10 +1,8 @@
 <template>
     <div>
         <BasePageIntro :title="$t('publications.title')" :lead="$t('publications.lead')" />
-        <div
-            class="mx-auto flex max-w-300 flex-col gap-12 px-5 py-18 min-[900px]:px-10 min-[900px]:py-24"
-        >
-            <PostsGrid :posts />
+        <div class="site-wrap flex flex-col gap-12 py-14 min-[900px]:py-20">
+            <PostsEntries :posts />
             <UPagination
                 v-if="total > PER_PAGE"
                 :page
