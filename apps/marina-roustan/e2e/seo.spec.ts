@@ -101,9 +101,9 @@ test(
         );
 
         expect(response.headers()["content-type"]).toMatch(/xml/);
-        expect(links).toHaveLength(10);
-        expect(links[0]).toBe("/estrategias-comunicativas-en-familias-de-alta-conflictividad/");
-        expect(new Set(links).size).toBe(10);
+        expect(links).toHaveLength(11);
+        expect(links[0]).toBe("/deontologia-psicologia-forense/");
+        expect(new Set(links).size).toBe(11);
     },
 );
 

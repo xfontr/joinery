@@ -66,7 +66,7 @@ test("pages through every post, nine to a page, from Publicaciones", async ({ pa
 
     await page.locator("a[href='/publicaciones/pagina/2/']").first().click();
     await expect(page).toHaveURL("/publicaciones/pagina/2/");
-    await expect(page.locator("main li:has(time)")).toHaveCount(1);
+    await expect(page.locator("main li:has(time)")).toHaveCount(2);
 });
 
 test("opens a post from the list and offers three others under it", async ({ page }) => {
