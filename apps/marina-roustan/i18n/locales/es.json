@@ -7,6 +7,7 @@
     },
     "nav": {
         "label": "Principal",
+        "home": "Inicio",
         "therapies": "Terapias",
         "about": "Sobre mí",
         "posts": "Publicaciones",
@@ -18,9 +19,7 @@
     "actions": {
         "appointment": "Pide cita",
         "whatsapp": "WhatsApp",
-        "call": "Llamar",
         "callNumber": "Llamar al {phone}",
-        "write": "Escribir",
         "writeMe": "Escríbeme",
         "directions": "Cómo llegar",
         "caseContact": "Contactar sobre un caso",
@@ -34,9 +33,6 @@
         "web": "Web",
         "copyright": "© {year} Marina Roustan",
         "cookies": "Esta web no usa cookies."
-    },
-    "callBar": {
-        "label": "Contactar"
     },
     "hero": {
         "title": "Hablar con alguien ayuda. Empecemos por ahí.",
@@ -107,7 +103,14 @@
     },
     "contactForm": {
         "name": "Tu nombre",
-        "reach": "Teléfono o email",
+        "reach": "¿Cómo te respondo? Déjame un email, un teléfono o los dos.",
+        "email": "Email",
+        "phone": "Teléfono",
+        "placeholders": {
+            "name": "Lucía García",
+            "email": "lucia{'@'}ejemplo.com",
+            "phone": "600 123 456"
+        },
         "message": "Si quieres, cuéntame algo más",
         "optional": "Opcional",
         "consent": "Acepto que la Dra. Roustan use estos datos solo para responderme.",
@@ -115,8 +118,9 @@
         "orCall": "o llama al {phone}",
         "errors": {
             "required": "Falta este dato.",
-            "invalid": "Escribe un teléfono o un email válido.",
-            "long": "Es demasiado largo."
+            "invalid": "Revisa este dato, no parece válido.",
+            "long": "Es demasiado largo.",
+            "reach": "Déjame un email o un teléfono."
         },
         "success": {
             "title": "Mensaje enviado",
@@ -132,7 +136,8 @@
         "skip": "Saltar al contenido"
     },
     "header": {
-        "menu": "Menú"
+        "menu": "Menú",
+        "close": "Cerrar"
     },
     "therapies": {
         "title": "Terapias",

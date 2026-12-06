@@ -24,14 +24,41 @@
                 :title="$t('contactForm.error.title')"
                 :description="$t('contactForm.error.description', { phone: site.contact.phone })"
             />
-            <div class="grid gap-6 md:grid-cols-2">
-                <UFormField name="name" :label="$t('contactForm.name')" required eager-validation>
-                    <UInput v-model="state.name" autocomplete="name" size="xl" class="w-full" />
-                </UFormField>
-                <UFormField name="reach" :label="$t('contactForm.reach')" required eager-validation>
-                    <UInput v-model="state.reach" autocomplete="email" size="xl" class="w-full" />
-                </UFormField>
-            </div>
+            <UFormField name="name" :label="$t('contactForm.name')" required eager-validation>
+                <UInput
+                    v-model="state.name"
+                    autocomplete="name"
+                    :placeholder="$t('contactForm.placeholders.name')"
+                    size="xl"
+                    class="w-full"
+                />
+            </UFormField>
+
+            <fieldset>
+                <legend class="mb-4 text-base text-muted">{{ $t("contactForm.reach") }}</legend>
+                <div class="grid gap-6 md:grid-cols-2">
+                    <UFormField name="email" :label="$t('contactForm.email')" eager-validation>
+                        <UInput
+                            v-model="state.email"
+                            type="email"
+                            autocomplete="email"
+                            :placeholder="$t('contactForm.placeholders.email')"
+                            size="xl"
+                            class="w-full"
+                        />
+                    </UFormField>
+                    <UFormField name="phone" :label="$t('contactForm.phone')" eager-validation>
+                        <UInput
+                            v-model="state.phone"
+                            type="tel"
+                            autocomplete="tel"
+                            :placeholder="$t('contactForm.placeholders.phone')"
+                            size="xl"
+                            class="w-full"
+                        />
+                    </UFormField>
+                </div>
+            </fieldset>
 
             <UFormField
                 name="message"
@@ -107,7 +134,13 @@ const { status, errors, send: post } = useContact();
 const issueMessage = (issue: ContactIssue): string => t(`contactForm.errors.${issue}`);
 const schema = contactSchema(issueMessage);
 
-const state = reactive<Contact>({ name: "", reach: "", message: "", consent: false });
+const state = reactive<Contact>({
+    name: "",
+    email: "",
+    phone: "",
+    message: "",
+    consent: false,
+});
 
 const form = useTemplateRef<Form<typeof schema>>("form");
 
@@ -118,11 +151,16 @@ const { honeypot, submitting, validateOn, submit, onError } = useFormSubmission(
     message: issueMessage,
 });
 
+const fieldOrder: readonly string[] = Object.keys(state);
+
 const focusFirst = async (formErrors: readonly FormErrorWithId[]): Promise<void> => {
-    const first = formErrors[0]?.id;
+    // The email-or-phone check runs after every field's own, so its error can arrive out of order
+    const [first] = formErrors.toSorted(
+        (a, b) => fieldOrder.indexOf(a.name ?? "") - fieldOrder.indexOf(b.name ?? ""),
+    );
     // UForm reports errors while its own loading state still has every input disabled
     await nextTick();
-    if (first) document.getElementById(first)?.focus();
+    if (first?.id) document.getElementById(first.id)?.focus();
 };
 
 const fail = async (formErrors: FormErrorWithId[]): Promise<void> => {

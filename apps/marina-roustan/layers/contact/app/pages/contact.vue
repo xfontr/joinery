@@ -11,7 +11,7 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ i18n: { paths: { es: "/contacto/", en: "/contact/" } } });
+definePageMeta({ i18n: { paths: { es: "/contacto/", fr: "/contact/" } } });
 
 const { t } = useI18n();
 

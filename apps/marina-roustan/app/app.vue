@@ -7,8 +7,8 @@
 </template>
 
 <script setup lang="ts">
-import { en, es } from "@nuxt/ui/locale";
+import { es, fr } from "@nuxt/ui/locale";
 
-const locales = { es, en };
+const locales = { es, fr };
 const { locale } = useI18n();
 </script>

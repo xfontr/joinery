@@ -14,7 +14,6 @@
         <ContactSection>
             <ContactForm />
         </ContactSection>
-        <ShellCallBar />
     </div>
 </template>
 

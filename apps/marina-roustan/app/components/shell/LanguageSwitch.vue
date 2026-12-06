@@ -30,7 +30,7 @@ const { locale, locales } = useI18n();
 const switchLocalePath = useSwitchLocalePath();
 const localePath = useLocalePath();
 
-// A Spanish-only page has no English twin, so it offers the English home instead
+// A Spanish-only page has no French twin, so it offers the French home instead
 const items = computed(() =>
     locales.value.map(({ code, name, language }) => ({
         code,

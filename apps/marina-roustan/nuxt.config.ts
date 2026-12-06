@@ -27,7 +27,7 @@ export default defineNuxtConfig({
     i18n: {
         locales: [
             { code: "es", language: "es-ES", name: "Español", file: "es.json" },
-            { code: "en", language: "en", name: "English", file: "en.json" },
+            { code: "fr", language: "fr-FR", name: "Français", file: "fr.json" },
         ],
         defaultLocale: "es",
         strategy: "prefix_except_default",
@@ -88,7 +88,7 @@ export default defineNuxtConfig({
     sitemap: {
         // One sitemap with hreflang alternates, rather than one per language behind an index
         sitemaps: false,
-        exclude: ["/lab/**", "/lab2/**", "/en/lab/**", "/en/lab2/**", "/404.html"],
+        exclude: ["/lab/**", "/lab2/**", "/fr/lab/**", "/fr/lab2/**", "/404.html"],
     },
 
     schemaOrg: {

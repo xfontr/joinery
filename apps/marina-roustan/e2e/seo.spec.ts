@@ -7,8 +7,8 @@ const PAGES = [
     "/contacto/",
     "/publicaciones/",
     "/metodo-gafa/",
-    "/en/",
-    "/en/therapies/",
+    "/fr/",
+    "/fr/therapies/",
 ];
 
 // Read off the prerendered HTML a crawler gets, so no browser is involved
@@ -143,8 +143,8 @@ test(
             )?.[1];
 
         expect(
-            [alternate("es"), alternate("en")].map((href) => new URL(href ?? "").pathname),
-        ).toEqual(["/terapias/", "/en/therapies/"]);
+            [alternate("es"), alternate("fr")].map((href) => new URL(href ?? "").pathname),
+        ).toEqual(["/terapias/", "/fr/therapies/"]);
     },
 );
 

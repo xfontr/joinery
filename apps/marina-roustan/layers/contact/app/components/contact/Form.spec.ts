@@ -7,7 +7,12 @@ import Form from "./Form.vue";
 const MESSAGES = {
     contactForm: {
         error: { description: "error description", title: "error title" },
-        errors: { invalid: "invalid value", long: "long value", required: "required value" },
+        errors: {
+            invalid: "invalid value",
+            long: "long value",
+            reach: "reach value",
+            required: "required value",
+        },
         success: { description: "success description", title: "success title" },
     },
 };
@@ -19,9 +24,20 @@ type Wrapper = Awaited<ReturnType<typeof mountSuspended>>;
 const mount = () =>
     mountSuspended(Form, { attachTo: document.body, global: { stubs: { FormChallenge } } });
 
-const fill = async (wrapper: Wrapper, name: string, reach: string, consent = true) => {
+interface Fields {
+    name?: string;
+    email?: string;
+    phone?: string;
+    consent?: boolean;
+}
+
+const fill = async (
+    wrapper: Wrapper,
+    { name = "Lucía Pérez", email = "lucia@ejemplo.es", phone = "", consent = true }: Fields = {},
+) => {
     await wrapper.find("input[autocomplete=name]").setValue(name);
-    await wrapper.find("input[autocomplete=email]").setValue(reach);
+    await wrapper.find("input[autocomplete=email]").setValue(email);
+    await wrapper.find("input[autocomplete=tel]").setValue(phone);
     if (consent) await wrapper.find("[role=checkbox]").trigger("click");
 };
 
@@ -40,13 +56,14 @@ describe("contact form", () => {
         const received = serveForm("/api/contact");
         const wrapper = await mount();
 
-        await fill(wrapper, " Lucía Pérez ", " 696 444 088 ");
+        await fill(wrapper, { name: " Lucía Pérez ", email: "", phone: " 696 444 088 " });
         await submit(wrapper);
 
         await vi.waitFor(() => expect(received).toHaveLength(1));
         expect(received[0]).toEqual({
             name: "Lucía Pérez",
-            reach: "696 444 088",
+            email: "",
+            phone: "696 444 088",
             message: "",
             consent: true,
             honeypot: "",
@@ -59,7 +76,7 @@ describe("contact form", () => {
         serveForm("/api/contact");
         const wrapper = await mount();
 
-        await fill(wrapper, "Lucía Pérez", "lucia@ejemplo.es");
+        await fill(wrapper);
         await submit(wrapper);
 
         await vi.waitFor(() => expect(wrapper.text()).toContain("success title"));
@@ -71,7 +88,7 @@ describe("contact form", () => {
         serveForm("/api/contact", rejectWith(502));
         const wrapper = await mount();
 
-        await fill(wrapper, "Lucía Pérez", "lucia@ejemplo.es");
+        await fill(wrapper);
         await submit(wrapper);
 
         await vi.waitFor(() =>
@@ -84,16 +101,16 @@ describe("contact form", () => {
     });
 
     it("puts a field the server refused back on its field and focuses it", async () => {
-        serveForm("/api/contact", rejectWith(422, [{ name: "reach", message: "invalid" }]));
+        serveForm("/api/contact", rejectWith(422, [{ name: "email", message: "invalid" }]));
         const wrapper = await mount();
 
-        await fill(wrapper, "Lucía Pérez", "lucia@ejemplo.es");
+        await fill(wrapper);
         await submit(wrapper);
 
-        const reach = wrapper.find("input[autocomplete=email]");
-        await vi.waitFor(() => expect(reach.attributes("aria-invalid")).toBe("true"));
+        const email = wrapper.find("input[autocomplete=email]");
+        await vi.waitFor(() => expect(email.attributes("aria-invalid")).toBe("true"));
         expect(wrapper.text()).toContain("invalid value");
-        expect(document.activeElement).toBe(reach.element);
+        expect(document.activeElement).toBe(email.element);
         wrapper.unmount();
     });
 
@@ -101,13 +118,27 @@ describe("contact form", () => {
         const received = serveForm("/api/contact");
         const wrapper = await mount();
 
-        await fill(wrapper, "Lucía Pérez", "6964");
+        await fill(wrapper, { email: "", phone: "6964" });
         await submit(wrapper);
 
-        const reach = wrapper.find("input[autocomplete=email]");
+        const phone = wrapper.find("input[autocomplete=tel]");
         expect(received).toHaveLength(0);
-        expect(reach.attributes("aria-invalid")).toBe("true");
-        expect(document.activeElement).toBe(reach.element);
+        expect(phone.attributes("aria-invalid")).toBe("true");
+        expect(document.activeElement).toBe(phone.element);
+        wrapper.unmount();
+    });
+
+    it("asks for an email or a phone on the email field, ahead of a later error", async () => {
+        const received = serveForm("/api/contact");
+        const wrapper = await mount();
+
+        await fill(wrapper, { email: "", consent: false });
+        await submit(wrapper);
+
+        const email = wrapper.find("input[autocomplete=email]");
+        expect(received).toHaveLength(0);
+        expect(wrapper.text()).toContain("reach value");
+        expect(document.activeElement).toBe(email.element);
         wrapper.unmount();
     });
 
@@ -115,7 +146,7 @@ describe("contact form", () => {
         const received = serveForm("/api/contact");
         const wrapper = await mount();
 
-        await fill(wrapper, "Lucía Pérez", "lucia@ejemplo.es", false);
+        await fill(wrapper, { consent: false });
         await submit(wrapper);
 
         expect(received).toHaveLength(0);
@@ -127,7 +158,7 @@ describe("contact form", () => {
         serveForm("/api/contact");
         const wrapper = await mount();
 
-        await fill(wrapper, "", "lucia@ejemplo.es");
+        await fill(wrapper, { name: "" });
         await submit(wrapper);
         await wrapper.find("input[autocomplete=name]").setValue("Lucía");
 

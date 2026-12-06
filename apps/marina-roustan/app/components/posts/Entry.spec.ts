@@ -25,8 +25,8 @@ describe("post entry", () => {
         expect(wrapper.text()).not.toContain(t("posts.language.es"));
     });
 
-    it("flags a Spanish post on the English site, marked as Spanish", async () => {
-        const wrapper = await mountSuspended(Entry, { props: { post }, route: "/en/" });
+    it("flags a Spanish post on the French site, marked as Spanish", async () => {
+        const wrapper = await mountSuspended(Entry, { props: { post }, route: "/fr/" });
 
         expect([wrapper.text(), wrapper.find("a").attributes("lang")]).toEqual([
             expect.stringContaining(t("posts.language.es")),

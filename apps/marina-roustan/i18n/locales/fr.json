@@ -1,0 +1,174 @@
+{
+    "site": {
+        "name": "Marina Roustan",
+        "role": "Psychologue clinicienne à Barcelone",
+        "credentials": "N° d'inscription au COPC 7538 · Centre de santé agréé n° E08947240",
+        "description": "Psychologue clinicienne à Barcelone. Thérapie individuelle, de couple et de groupe dans un cabinet de l'Eixample, psychologie légale et accompagnement face au cancer."
+    },
+    "nav": {
+        "label": "Principal",
+        "home": "Accueil",
+        "therapies": "Thérapies",
+        "about": "À propos",
+        "posts": "Publications",
+        "contact": "Contact",
+        "legal": "Mentions légales",
+        "privacy": "Confidentialité",
+        "language": "Langue"
+    },
+    "actions": {
+        "appointment": "Prendre rendez-vous",
+        "whatsapp": "WhatsApp",
+        "callNumber": "Appeler le {phone}",
+        "writeMe": "M'écrire",
+        "directions": "Itinéraire",
+        "caseContact": "Me contacter au sujet d'un dossier",
+        "tellMe": "Parlez-m'en"
+    },
+    "footer": {
+        "label": "Pied de page",
+        "practice": "Cabinet",
+        "contact": "Contact",
+        "whatsapp": "M'écrire sur WhatsApp",
+        "web": "Site",
+        "copyright": "© {year} Marina Roustan",
+        "cookies": "Ce site n'utilise pas de cookies."
+    },
+    "hero": {
+        "title": "En parler à quelqu'un aide. Commençons par là.",
+        "lead": "Je suis Marina Roustan, psychologue clinicienne. Je vous reçois à mon cabinet de l'Eixample, en thérapie individuelle, de couple ou de groupe.",
+        "whatsapp": "M'écrire sur WhatsApp",
+        "proof": "Spécialiste en psychologie clinique · Inscrite sous le n° 7538 · En cabinet depuis 1994"
+    },
+    "areas": {
+        "title": "En quoi je peux vous aider"
+    },
+    "services": {
+        "title": "Services",
+        "more": "En savoir plus sur la thérapie",
+        "forensic": "Orienté par un tribunal ou un avocat ? Je travaille aussi en psychologie légale."
+    },
+    "testimonials": {
+        "title": "Ce qu'en disent mes patients"
+    },
+    "latest": {
+        "title": "Publications",
+        "all": "Toutes les publications"
+    },
+    "cancer": {
+        "kicker": "Cancer",
+        "title": "Plus de 15 ans aux côtés des personnes touchées par un cancer",
+        "lead": "En séances individuelles et de groupe, pour travailler ce que la maladie laisse derrière elle, dans votre vie et dans votre corps.",
+        "book": "J'en parle dans mon livre, {title} : la résilience face au cancer, à travers le récit de vie de quatre femmes.",
+        "cover": "Couverture du livre {title}",
+        "cta": "Parler de votre situation"
+    },
+    "concerns": {
+        "title": "En quoi je peux vous aider"
+    },
+    "courtReferral": {
+        "title": "Orienté par un tribunal ou un avocat ?",
+        "body": "J'interviens comme coordinatrice parentale et je rédige des expertises psychologiques, que je défends devant les tribunaux.",
+        "trajectory": "Voir mon parcours"
+    },
+    "hola": {
+        "title": "Bonjour, je suis Marina",
+        "pageTitle": "À propos",
+        "portrait": "Portrait de la Dre Marina Roustan",
+        "cv": "Voir mon CV complet"
+    },
+    "cv": {
+        "work": "Expérience",
+        "education": "Formation",
+        "publications": "Publications",
+        "full": "Le CV complet",
+        "fullLead": "Avec les cours, interventions et congrès depuis 1996. Avocats et tribunaux le demandent souvent.",
+        "download": "Télécharger le CV (PDF, 7 pages, en espagnol)"
+    },
+    "posts": {
+        "language": {
+            "en": "En anglais",
+            "es": "En espagnol"
+        },
+        "back": "Publications",
+        "author": "Écrit par",
+        "byline": "{date} · Marina Roustan"
+    },
+    "contact": {
+        "title": "Écrivez-moi",
+        "lead": "Dites-moi ce qui vous amène. Votre nom et un téléphone ou un e-mail suffisent.",
+        "direct": "Vous préférez en parler directement ?",
+        "address": "{address}, {city}",
+        "whatsappText": "Bonjour, je souhaiterais prendre rendez-vous. Merci."
+    },
+    "contactForm": {
+        "name": "Votre nom",
+        "reach": "Comment vous répondre ? Laissez un e-mail, un téléphone ou les deux.",
+        "email": "E-mail",
+        "phone": "Téléphone",
+        "placeholders": {
+            "name": "Camille Martin",
+            "email": "camille{'@'}exemple.fr",
+            "phone": "+33 6 12 34 56 78"
+        },
+        "message": "Autre chose que vous souhaitez me dire",
+        "optional": "Facultatif",
+        "consent": "J'accepte que la Dre Roustan utilise ces données uniquement pour me répondre.",
+        "submit": "Envoyer le message",
+        "orCall": "ou appelez le {phone}",
+        "errors": {
+            "required": "Ce champ est obligatoire.",
+            "invalid": "Vérifiez cette information, elle ne semble pas valide.",
+            "long": "Ce texte est trop long.",
+            "reach": "Laissez-moi un e-mail ou un téléphone."
+        },
+        "success": {
+            "title": "Message envoyé",
+            "description": "Merci. Je vous répondrai moi-même, par téléphone ou par e-mail, en général sous un ou deux jours ouvrés."
+        },
+        "error": {
+            "title": "Votre message ne m'est pas parvenu",
+            "description": "Ce n'est pas de votre faute, et ce que vous avez écrit est toujours là. Réessayez dans quelques minutes, ou appelez-moi au {phone}."
+        }
+    },
+    "a11y": {
+        "newTab": "(s'ouvre dans un nouvel onglet)",
+        "skip": "Aller au contenu"
+    },
+    "header": {
+        "menu": "Menu",
+        "close": "Fermer"
+    },
+    "therapies": {
+        "title": "Thérapies",
+        "lead": "Thérapie individuelle, de couple ou de groupe, à mon cabinet de l'Eixample. Si vous ne savez pas bien ce dont vous avez besoin, écrivez-moi et nous y verrons clair ensemble."
+    },
+    "publications": {
+        "title": "Publications",
+        "lead": "Des articles sur la thérapie, le cancer, la famille et l'éthique, dont certains parus dans des revues scientifiques. La plupart sont en espagnol.",
+        "pageTitle": "Publications, page {page}",
+        "more": "Plus de publications",
+        "pages": "Pages de publications"
+    },
+    "formHoneypot": {
+        "label": "Laissez ce champ vide"
+    },
+    "formReplyNotice": {
+        "title": "Je réponds plus lentement en ce moment",
+        "description": "Votre message me parviendra, mais ma réponse peut prendre plus de temps que d'habitude. En cas d'urgence, appelez-moi."
+    },
+    "error": {
+        "head": "Erreur {status}",
+        "kicker": "Erreur {status}",
+        "notFound": {
+            "title": "Cette page n'existe pas ou a changé d'adresse",
+            "lead": "Le lien n'est peut-être plus à jour. Tout le reste est accessible depuis l'accueil.",
+            "home": "Aller à l'accueil"
+        },
+        "server": {
+            "title": "Cette page n'a pas pu se charger",
+            "lead": "Le problème vient de chez nous, pas de vous. Réessayez dans quelques minutes ; si cela continue, appelez-moi.",
+            "retry": "Réessayer"
+        }
+    }
+}

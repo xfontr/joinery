@@ -2,7 +2,7 @@
     <UApp :locale="locales[locale]">
         <NuxtLayout>
             <div class="bg-muted pt-12 pb-14 min-[900px]:pt-18 min-[900px]:pb-20">
-                <div class="mx-auto max-w-300 px-5 min-[900px]:px-10">
+                <div class="site-wrap">
                     <section
                         v-if="error.status === 404"
                         data-error="not-found"
@@ -53,7 +53,7 @@
 
 <script lang="ts" setup>
 import type { NuxtError } from "#app";
-import { en, es } from "@nuxt/ui/locale";
+import { es, fr } from "@nuxt/ui/locale";
 
 interface Props {
     error: NuxtError;
@@ -61,7 +61,7 @@ interface Props {
 
 const { error } = defineProps<Props>();
 
-const locales = { es, en };
+const locales = { es, fr };
 const { locale } = useI18n();
 
 const { site } = useAppConfig();

@@ -1,4 +1,4 @@
-import { contactSchema, isEmail } from "#layers/contact/shared/schemas/contact";
+import { contactSchema } from "#layers/contact/shared/schemas/contact";
 
 const schema = contactSchema((issue) => issue);
 
@@ -7,16 +7,16 @@ export default defineEventHandler(async (event): Promise<void> => {
 
     if (!contact) return;
 
-    const { name, reach, message } = contact;
+    const { name, email, phone, message } = contact;
 
     await sendMail(event, {
         to: useRuntimeConfig(event).mail.to,
-        replyTo: isEmail(reach) ? reach : undefined,
+        replyTo: email || undefined,
         subject: `Contacto web: ${name}`,
         text: [
             message || "(Sin mensaje)",
             "",
-            `— ${name}, ${reach}`,
+            `— ${[name, email, phone].filter(Boolean).join(", ")}`,
             `Aceptó el uso de sus datos para responderle el ${new Date().toISOString()}.`,
         ].join("\n"),
     });

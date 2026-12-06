@@ -24,7 +24,8 @@ const handler = (await import("./contact.post")).default as unknown as (
 
 const VALID = {
     name: "Lucía Pérez",
-    reach: " lucia@ejemplo.es ",
+    email: " lucia@ejemplo.es ",
+    phone: "",
     message: "Me gustaría pedir cita.",
     consent: true,
     honeypot: "",
@@ -67,12 +68,21 @@ describe("POST /api/contact", () => {
     });
 
     it("sends a phone-only enquiry with the number in the body and no Reply-To", async () => {
-        nitro.body.mockResolvedValue({ ...VALID, reach: "696 444 088", message: "" });
+        nitro.body.mockResolvedValue({ ...VALID, email: "", phone: "696 444 088", message: "" });
 
         await handler({});
 
         expect(sent()?.replyTo).toBeUndefined();
         expect(sent()?.text).toContain("Lucía Pérez, 696 444 088");
+    });
+
+    it("signs off with both ways back when the reader leaves an email and a phone", async () => {
+        nitro.body.mockResolvedValue({ ...VALID, phone: "696 444 088" });
+
+        await handler({});
+
+        expect(sent()?.replyTo).toBe("lucia@ejemplo.es");
+        expect(sent()?.text).toContain("Lucía Pérez, lucia@ejemplo.es, 696 444 088");
     });
 
     it("answers a filled honeypot like a reader, spending no verification and sending nothing", async () => {
@@ -84,12 +94,12 @@ describe("POST /api/contact", () => {
     });
 
     it("answers an invalid body 422 with each field's issue code and never calls Resend", async () => {
-        nitro.body.mockResolvedValue({ ...VALID, reach: "6964", consent: false });
+        nitro.body.mockResolvedValue({ ...VALID, phone: "6964", consent: false });
 
         await expect(handler({})).rejects.toMatchObject({
             statusCode: 422,
             data: [
-                { name: "reach", message: "invalid" },
+                { name: "phone", message: "invalid" },
                 { name: "consent", message: "required" },
             ],
         });

@@ -4,7 +4,7 @@
 
 <script setup lang="ts">
 definePageMeta({
-    i18n: { paths: { es: "/publicaciones/pagina/[page]/", en: "/publications/page/[page]/" } },
+    i18n: { paths: { es: "/publicaciones/pagina/[page]/", fr: "/publications/page/[page]/" } },
 });
 
 // Page 1 is the listing's own path alone, so `1` and `01` 404 like any unknown path

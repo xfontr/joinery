@@ -4,7 +4,7 @@ export default playwright.createConfig({
     port: 4350,
     // The header shows its links inline from Tailwind's `md`
     desktopFrom: 768,
-    // A Spanish browser, so `/` isn't redirected to `/en/`
+    // A Spanish browser, so `/` isn't redirected to `/fr/`
     locale: "es-ES",
     command: "node --import ./e2e/server.ts .output/server/index.mjs",
     env: {

@@ -1,6 +1,6 @@
 <template>
     <section data-dark>
-        <UContainer class="grid items-center gap-12 py-24 md:grid-cols-[1fr_1.5fr] md:py-32">
+        <div class="site-wrap grid items-center gap-12 py-24 md:grid-cols-[1fr_1.5fr] md:py-32">
             <NuxtImg
                 format="webp"
                 loading="lazy"
@@ -32,7 +32,7 @@
                     class="mt-2 px-8"
                 />
             </div>
-        </UContainer>
+        </div>
     </section>
 </template>
 

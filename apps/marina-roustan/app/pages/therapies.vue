@@ -12,7 +12,7 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ i18n: { paths: { es: "/terapias/", en: "/therapies/" } } });
+definePageMeta({ i18n: { paths: { es: "/terapias/", fr: "/therapies/" } } });
 
 const { t, locale } = useI18n();
 
