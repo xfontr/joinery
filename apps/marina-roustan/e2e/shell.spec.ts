@@ -6,8 +6,11 @@ const NAV = ["Terapias", "Sobre mí", "Publicaciones"];
 
 const PAGES = ["/", "/terapias/", "/contacto/", "/aviso-legal/"];
 
+// The open menu is modal and hides the page behind it, toggle included, from the accessibility tree
+const menuToggle = (page: Page) => page.getByRole("button", { name: "Menú", includeHidden: true });
+
 const openMenu = async (page: Page) => {
-    const toggle = page.getByRole("button", { name: "Menú" });
+    const toggle = menuToggle(page);
 
     await expect(async () => {
         if ((await toggle.getAttribute("aria-expanded")) !== "true") await toggle.click();
@@ -15,19 +18,18 @@ const openMenu = async (page: Page) => {
         await expect(toggle).toHaveAttribute("aria-expanded", "true", { timeout: 500 });
     }).toPass();
 
-    return page.locator(`#${await toggle.getAttribute("aria-controls")}`);
+    return page.getByRole("dialog", { name: "Menú" });
 };
 
 for (const path of PAGES) {
-    test(`${path} sits in the header and footer, with the call to book in both`, async ({
+    test(`${path} sits in the header and footer, with the call to book in the footer`, async ({
         page,
     }) => {
         await page.goto(path);
 
-        const header = page.getByRole("banner");
         const footer = page.getByRole("contentinfo");
 
-        await expect(header.getByRole("link", { name: "Pide cita" })).toBeVisible();
+        await expect(page.getByRole("banner")).toBeVisible();
         await expect(footer.getByRole("link", { name: "Pide cita" })).toBeVisible();
         await expect(footer.getByRole("navigation", { name: "Pie" }).getByRole("link")).toHaveText([
             ...NAV,
@@ -37,31 +39,35 @@ for (const path of PAGES) {
     });
 }
 
-test("a page switches to its English version and back", { tag: "@desktop" }, async ({ page }) => {
+test("the header carries the call to book", { tag: "@desktop" }, async ({ page }) => {
+    await page.goto("/");
+
+    await expect(page.getByRole("banner").getByRole("link", { name: "Pide cita" })).toBeVisible();
+});
+
+test("a page switches to its French version and back", { tag: "@desktop" }, async ({ page }) => {
     await page.goto("/terapias/");
 
-    await page.getByRole("banner").getByRole("link", { name: "English" }).click();
-    await expect(page).toHaveURL("/en/therapies/");
-    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await page.getByRole("banner").getByRole("link", { name: "Français" }).click();
+    await expect(page).toHaveURL("/fr/therapies/");
+    await expect(page.locator("html")).toHaveAttribute("lang", "fr-FR");
 
     await page.getByRole("banner").getByRole("link", { name: "Español" }).click();
     await expect(page).toHaveURL("/terapias/");
 });
 
-test("an English browser landing on the home page is sent to the English one", async ({
-    browser,
-}) => {
-    const context = await browser.newContext({ locale: "en-GB" });
+test("a French browser landing on the home page is sent to the French one", async ({ browser }) => {
+    const context = await browser.newContext({ locale: "fr-FR" });
     const page = await context.newPage();
 
     await page.goto("/");
 
-    await expect(page).toHaveURL("/en/");
+    await expect(page).toHaveURL("/fr/");
     await context.close();
 });
 
-test("an English browser can still read a Spanish page it was linked to", async ({ browser }) => {
-    const context = await browser.newContext({ locale: "en-GB" });
+test("a French browser can still read a Spanish page it was linked to", async ({ browser }) => {
+    const context = await browser.newContext({ locale: "fr-FR" });
     const page = await context.newPage();
 
     await page.goto("/terapias/");
@@ -82,13 +88,40 @@ test("the menu lists every section and the phone", { tag: "@mobile" }, async ({ 
     await page.goto("/");
     const menu = await openMenu(page);
 
-    await expect(menu.getByRole("link")).toHaveText([...NAV, "+34 696 444 088", "en"]);
+    await expect(menu.getByRole("link")).toHaveText([
+        "Marina Roustan",
+        "Inicio",
+        ...NAV,
+        "Pide cita",
+        "+34 696 444 088",
+        "fr",
+    ]);
+});
+
+test("the menu closes from its own close button", { tag: "@mobile" }, async ({ page }) => {
+    await page.goto("/");
+    const menu = await openMenu(page);
+
+    await menu.getByRole("button", { name: "Cerrar" }).click();
+
+    await expect(menu).toBeHidden();
+    await expect(page.getByRole("button", { name: "Menú" })).toBeFocused();
+});
+
+test("the menu keeps focus inside while it is open", { tag: "@mobile" }, async ({ page }) => {
+    await page.goto("/");
+    const menu = await openMenu(page);
+
+    for (let step = 0; step < 10; step++) {
+        await page.keyboard.press("Tab");
+        await expect(menu.locator(":focus")).toHaveCount(1);
+    }
 });
 
 test("the menu opens, moves and closes by keyboard alone", { tag: "@mobile" }, async ({ page }) => {
     await page.goto("/");
 
-    const toggle = page.getByRole("button", { name: "Menú" });
+    const toggle = menuToggle(page);
     await expect(async () => {
         await toggle.focus();
         await page.keyboard.press("Enter");
@@ -96,7 +129,7 @@ test("the menu opens, moves and closes by keyboard alone", { tag: "@mobile" }, a
         await expect(toggle).toHaveAttribute("aria-expanded", "true", { timeout: 500 });
     }).toPass();
 
-    const menu = page.locator(`#${await toggle.getAttribute("aria-controls")}`);
+    const menu = page.getByRole("dialog", { name: "Menú" });
     await expect(menu).toBeVisible();
 
     await page.keyboard.press("Tab");
