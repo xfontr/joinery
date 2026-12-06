@@ -677,6 +677,17 @@ capabilities:
         criteria:
           - The overview is linked in a comment, and every change asked for is filed or settled.
 
+  - id: site-icons
+    stage: hardening
+    title: Favicon and web manifest
+    complexity: 3
+    dependsOn: [design-approval, app-scaffold]
+    summary: A favicon, touch icon, web manifest and theme colour drawn from the approved brand, picked by you from a few candidates and iterated until it holds at 16 px.
+    reuse: { plan: method, from: apps/huella-legal/public/site.webmanifest }
+    doneWhen:
+      - You picked the mark from candidates on the approved tokens, checked at 16, 32 and 180 px on light and dark tabs.
+      - favicon.svg, favicon.ico, apple-touch-icon.png, the 192 and 512 px manifest icons and theme-color answer on a preview deploy.
+
   - id: performance
     stage: hardening
     title: Performance
@@ -787,7 +798,7 @@ capabilities:
     title: Go-live approval
     complexity: 1
     kind: owner
-    dependsOn: [build-review, ai-review, seo, performance, security, accessibility, legacy-redirects, quality-sweep, env-discipline, images, observability, content-migration, search, newsletter, contact-form, comments, consent-analytics, i18n]
+    dependsOn: [build-review, ai-review, seo, site-icons, performance, security, accessibility, legacy-redirects, quality-sweep, env-discipline, images, observability, content-migration, search, newsletter, contact-form, comments, consent-analytics, i18n]
     summary: You approve the cutover once every switched-on feature is done and a preview deploy passes the field performance, axe, security-header and SEO checks.
     reuse: { plan: new }
     doneWhen:

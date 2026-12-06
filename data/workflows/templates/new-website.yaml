@@ -629,6 +629,17 @@ capabilities:
       - text: Landed three days before cutover.
         issues: [250]
 
+  - id: site-icons
+    stage: hardening
+    title: Favicon and web manifest
+    complexity: 3
+    dependsOn: [design-approval, app-scaffold]
+    summary: A favicon, touch icon, web manifest and theme colour drawn from the approved brand, picked by you from a few candidates and iterated until it holds at 16 px.
+    reuse: { plan: method, from: apps/huella-legal/public/site.webmanifest }
+    doneWhen:
+      - You picked the mark from candidates on the approved tokens, checked at 16, 32 and 180 px on light and dark tabs.
+      - favicon.svg, favicon.ico, apple-touch-icon.png, the 192 and 512 px manifest icons and theme-color answer on a preview deploy.
+
   - id: performance
     stage: hardening
     title: Performance
@@ -706,6 +717,7 @@ capabilities:
       - build-review
       - ai-review
       - seo
+      - site-icons
       - performance
       - accessibility
       - security
