@@ -39,6 +39,9 @@ export default defineNuxtConfig({
 
     image: { provider: "ipxStatic", quality: 70 },
 
+    // `@nuxt/image` 2.2 mounts no `/_ipx` route in dev for `ipxStatic`, so every image 404s
+    $development: { image: { provider: "ipx" } },
+
     devtools: false,
 
     // `@nuxt/schema` 4.6 resolves an unset host to `{}`, which `nuxt dev` then crashes on
