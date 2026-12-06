@@ -12,7 +12,8 @@
         "posts": "Publicaciones",
         "contact": "Contacto",
         "legal": "Aviso legal",
-        "privacy": "Privacidad"
+        "privacy": "Privacidad",
+        "language": "Idioma"
     },
     "actions": {
         "appointment": "Pide cita",
@@ -89,7 +90,10 @@
         "download": "Descargar el CV (PDF, 7 páginas)"
     },
     "posts": {
-        "english": "En inglés",
+        "language": {
+            "en": "En inglés",
+            "es": "En español"
+        },
         "back": "Publicaciones",
         "author": "Escrito por",
         "byline": "{date} · Marina Roustan"

@@ -25,10 +25,15 @@ export default defineNuxtConfig({
     },
 
     i18n: {
-        locales: [{ code: "es", language: "es-ES", file: "es.json" }],
+        locales: [
+            { code: "es", language: "es-ES", name: "Español", file: "es.json" },
+            { code: "en", language: "en", name: "English", file: "en.json" },
+        ],
         defaultLocale: "es",
-        strategy: "no_prefix",
-        detectBrowserLanguage: false,
+        strategy: "prefix_except_default",
+        customRoutes: "meta",
+        // Runs on the first load only, so a visitor who then picks Spanish stays there
+        detectBrowserLanguage: { useCookie: false, redirectOn: "root" },
         trailingSlash: true,
     },
 
@@ -81,7 +86,9 @@ export default defineNuxtConfig({
     },
 
     sitemap: {
-        exclude: ["/lab/**", "/lab2/**", "/404.html"],
+        // One sitemap with hreflang alternates, rather than one per language behind an index
+        sitemaps: false,
+        exclude: ["/lab/**", "/lab2/**", "/en/lab/**", "/en/lab2/**", "/404.html"],
     },
 
     schemaOrg: {

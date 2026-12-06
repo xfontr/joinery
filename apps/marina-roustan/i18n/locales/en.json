@@ -1,0 +1,169 @@
+{
+    "site": {
+        "name": "Marina Roustan",
+        "role": "Clinical psychologist in Barcelona",
+        "credentials": "COPC licence no. 7538 · Registered health centre no. E08947240",
+        "description": "Clinical psychologist in Barcelona. Individual, couples and group therapy at a practice in the Eixample, forensic psychology and support through cancer."
+    },
+    "nav": {
+        "label": "Main",
+        "therapies": "Therapy",
+        "about": "About me",
+        "posts": "Publications",
+        "contact": "Contact",
+        "legal": "Legal notice",
+        "privacy": "Privacy",
+        "language": "Language"
+    },
+    "actions": {
+        "appointment": "Book a session",
+        "whatsapp": "WhatsApp",
+        "call": "Call",
+        "callNumber": "Call {phone}",
+        "write": "Write",
+        "writeMe": "Write to me",
+        "directions": "Get directions",
+        "caseContact": "Get in touch about a case",
+        "tellMe": "Tell me more"
+    },
+    "footer": {
+        "label": "Footer",
+        "practice": "Practice",
+        "contact": "Contact",
+        "whatsapp": "Message me on WhatsApp",
+        "web": "Site",
+        "copyright": "© {year} Marina Roustan",
+        "cookies": "This site uses no cookies."
+    },
+    "callBar": {
+        "label": "Contact"
+    },
+    "hero": {
+        "title": "Talking to someone helps. Let's start there.",
+        "lead": "I'm Marina Roustan, a clinical psychologist. I see clients at my practice in the Eixample, for individual, couples or group therapy.",
+        "whatsapp": "Message me on WhatsApp",
+        "proof": "Specialist in Clinical Psychology · Licence no. 7538 · In private practice since 1994"
+    },
+    "areas": {
+        "title": "How I can help"
+    },
+    "services": {
+        "title": "Services",
+        "more": "More about therapy",
+        "forensic": "Referred by a court or a lawyer? I also work in forensic psychology."
+    },
+    "testimonials": {
+        "title": "What clients say"
+    },
+    "latest": {
+        "title": "Publications",
+        "all": "All publications"
+    },
+    "cancer": {
+        "kicker": "Cancer",
+        "title": "Over 15 years supporting people living with cancer",
+        "lead": "In individual and group sessions, to work through what the illness leaves behind, in your life and in your body.",
+        "book": "I write about it in my book, {title}: resilience in the face of cancer, told through the life stories of four women.",
+        "cover": "Cover of the book {title}",
+        "cta": "Talk about your situation"
+    },
+    "concerns": {
+        "title": "How I can help"
+    },
+    "courtReferral": {
+        "title": "Referred by a court or a lawyer?",
+        "body": "I work as a parenting coordinator and write expert witness reports, which I defend in court.",
+        "trajectory": "See my background"
+    },
+    "hola": {
+        "title": "Hello, I'm Marina",
+        "pageTitle": "About me",
+        "portrait": "Portrait of Dr Marina Roustan",
+        "cv": "See my full CV"
+    },
+    "cv": {
+        "work": "Experience",
+        "education": "Education",
+        "publications": "Publications",
+        "full": "The full CV",
+        "fullLead": "With courses, talks and conferences since 1996. Lawyers and courts often ask for it.",
+        "download": "Download the CV (PDF, 7 pages, in Spanish)"
+    },
+    "posts": {
+        "language": {
+            "en": "In English",
+            "es": "In Spanish"
+        },
+        "back": "Publications",
+        "author": "Written by",
+        "byline": "{date} · Marina Roustan"
+    },
+    "contact": {
+        "title": "Write to me",
+        "lead": "Tell me what brings you here. Your name and a phone number or email are all I need.",
+        "direct": "Would you rather talk directly?",
+        "address": "{address}, {city}",
+        "whatsappText": "Hello, I'd like to book a session. Thank you."
+    },
+    "contactForm": {
+        "name": "Your name",
+        "reach": "Phone or email",
+        "message": "Anything else you'd like to tell me",
+        "optional": "Optional",
+        "consent": "I agree that Dr Roustan may use these details only to reply to me.",
+        "submit": "Send message",
+        "orCall": "or call {phone}",
+        "errors": {
+            "required": "Please fill this in.",
+            "invalid": "Enter a valid phone number or email.",
+            "long": "This is too long."
+        },
+        "success": {
+            "title": "Message sent",
+            "description": "Thank you. I'll reply myself, by phone or email, usually within one or two working days."
+        },
+        "error": {
+            "title": "Your message didn't reach me",
+            "description": "It's not your fault, and what you wrote is still here. Try again in a few minutes, or call me on {phone}."
+        }
+    },
+    "a11y": {
+        "newTab": "(opens in a new tab)",
+        "skip": "Skip to content"
+    },
+    "header": {
+        "menu": "Menu"
+    },
+    "therapies": {
+        "title": "Therapy",
+        "lead": "Individual, couples or group therapy, at my practice in the Eixample. If you're not sure what you need, write to me and we'll work it out together."
+    },
+    "publications": {
+        "title": "Publications",
+        "lead": "Articles on therapy, cancer, family and ethics, some of them published in scientific journals. Most are in Spanish.",
+        "pageTitle": "Publications, page {page}",
+        "more": "More publications",
+        "pages": "Publication pages"
+    },
+    "formHoneypot": {
+        "label": "Leave this field empty"
+    },
+    "formReplyNotice": {
+        "title": "I'm replying more slowly at the moment",
+        "description": "Your message will still reach me, but it may take longer than usual for me to answer. If it's urgent, please call."
+    },
+    "error": {
+        "head": "Error {status}",
+        "kicker": "Error {status}",
+        "notFound": {
+            "title": "This page doesn't exist or has moved",
+            "lead": "The link may be out of date. You can reach everything else from the home page.",
+            "home": "Go to the home page"
+        },
+        "server": {
+            "title": "This page couldn't be loaded",
+            "lead": "The problem is on our side, not yours. Try again in a few minutes; if it keeps happening, give me a call.",
+            "retry": "Try again"
+        }
+    }
+}

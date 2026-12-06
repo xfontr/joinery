@@ -3,5 +3,5 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ path: "/publicaciones/" });
+definePageMeta({ i18n: { paths: { es: "/publicaciones/", en: "/publications/" } } });
 </script>

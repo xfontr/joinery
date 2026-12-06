@@ -1,6 +1,15 @@
 import { expect, test } from "@joinery/configs/playwright/utils/test";
 
-const PAGES = ["/", "/terapias/", "/sobre-mi/", "/contacto/", "/publicaciones/", "/metodo-gafa/"];
+const PAGES = [
+    "/",
+    "/terapias/",
+    "/sobre-mi/",
+    "/contacto/",
+    "/publicaciones/",
+    "/metodo-gafa/",
+    "/en/",
+    "/en/therapies/",
+];
 
 // Read off the prerendered HTML a crawler gets, so no browser is involved
 const html = async (
@@ -120,6 +129,22 @@ test(
 
         expect(response.ok()).toBe(true);
         expect(await response.text()).toMatch(/^Disallow: \/$/m);
+    },
+);
+
+test(
+    "points crawlers from each language's page to the other's, at absolute URLs",
+    { tag: "@any-width" },
+    async ({ request }) => {
+        const document = await html(request, "/terapias/");
+        const alternate = (lang: string) =>
+            new RegExp(`<link[^>]*rel="alternate"[^>]*href="([^"]*)"[^>]*hreflang="${lang}"`).exec(
+                document,
+            )?.[1];
+
+        expect(
+            [alternate("es"), alternate("en")].map((href) => new URL(href ?? "").pathname),
+        ).toEqual(["/terapias/", "/en/therapies/"]);
     },
 );
 

@@ -12,6 +12,11 @@ const PAGES = [
     "/aviso-legal/",
     "/privacidad/",
     "/contacto/",
+    "/en/",
+    "/en/therapies/",
+    "/en/about/",
+    "/en/publications/",
+    "/en/contact/",
 ];
 
 const TOUCH_TARGET = 44;

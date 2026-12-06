@@ -21,13 +21,13 @@
 <script setup lang="ts">
 const LATEST = 4;
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
 
-const { data } = await useAsyncData("home", async () => {
+const { data } = await useAsyncData(`home-${locale.value}`, async () => {
     const [home, about, therapies, latest] = await Promise.all([
-        queryCollection("home").first(),
-        queryCollection("about").first(),
-        queryCollection("therapies").first(),
+        queryCollection("home").where("stem", "=", `${locale.value}/home`).first(),
+        queryCollection("about").where("stem", "=", `${locale.value}/about`).first(),
+        queryCollection("therapies").where("stem", "=", `${locale.value}/therapies`).first(),
         queryCollection("posts")
             .select(...POST_SUMMARY_FIELDS)
             .order("date", "DESC")

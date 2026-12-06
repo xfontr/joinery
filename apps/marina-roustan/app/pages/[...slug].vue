@@ -5,7 +5,7 @@
             <div class="site-wrap">
                 <BaseSectionHead
                     :title="$t('publications.more')"
-                    to="/publicaciones/"
+                    :to="$localePath('posts')"
                     :more="$t('latest.all')"
                 />
                 <PostsEntries :posts="more" />
@@ -16,6 +16,9 @@
 </template>
 
 <script setup lang="ts">
+// Posts and legal pages exist in Spanish only, at their WordPress paths
+definePageMeta({ i18n: false });
+
 const MORE = 3;
 
 const route = useRoute();

@@ -10,7 +10,7 @@
                     </p>
                     <p>{{ $t("site.role") }}</p>
                     <p class="mt-1 text-fine/loose">{{ $t("site.credentials") }}</p>
-                    <BaseCta :to="site.contactPage" variant="light" class="mt-6">
+                    <BaseCta :to="$localePath(site.contactPage)" variant="light" class="mt-6">
                         {{ $t("actions.appointment") }}
                     </BaseCta>
                 </div>
@@ -47,12 +47,12 @@
                 <nav :aria-label="$t('footer.label')">
                     <p :class="LABEL">{{ $t("footer.web") }}</p>
                     <p v-for="item in site.nav" :key="item.to">
-                        <ULink raw :to="item.to" :class="LINK">
+                        <ULink raw :to="$localePath(item.to)" :class="LINK">
                             {{ $t(`nav.${item.key}`) }}
                         </ULink>
                     </p>
                     <p>
-                        <ULink raw :to="site.contactPage" :class="LINK">
+                        <ULink raw :to="$localePath(site.contactPage)" :class="LINK">
                             {{ $t("nav.contact") }}
                         </ULink>
                     </p>

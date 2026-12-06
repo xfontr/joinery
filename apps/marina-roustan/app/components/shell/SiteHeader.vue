@@ -3,7 +3,7 @@
         <div class="site-wrap flex items-center justify-between gap-x-8 gap-y-4 py-[1.1rem]">
             <ULink
                 raw
-                to="/"
+                :to="$localePath('index')"
                 class="inline-flex min-h-11 items-center text-brand font-semibold tracking-brand text-highlighted"
             >
                 {{ $t("site.name") }}
@@ -13,7 +13,7 @@
                     v-for="item in site.nav"
                     :key="item.to"
                     raw
-                    :to="item.to"
+                    :to="$localePath(item.to)"
                     :class="LINK"
                     active-class="underline"
                 >
@@ -21,7 +21,10 @@
                 </ULink>
             </nav>
             <div class="flex items-center gap-5">
-                <BaseCta :to="site.contactPage">{{ $t("actions.appointment") }}</BaseCta>
+                <ShellLanguageSwitch class="hidden min-[47.5rem]:flex" />
+                <BaseCta :to="$localePath(site.contactPage)">{{
+                    $t("actions.appointment")
+                }}</BaseCta>
                 <button
                     ref="toggle"
                     type="button"
@@ -40,12 +43,19 @@
             :aria-label="$t('nav.label')"
             class="absolute inset-x-0 top-full z-20 grid border-b border-default bg-default px-5 pt-2 pb-5 min-[47.5rem]:hidden"
         >
-            <ULink v-for="item in site.nav" :key="item.to" raw :to="item.to" :class="MENU_LINK">
+            <ULink
+                v-for="item in site.nav"
+                :key="item.to"
+                raw
+                :to="$localePath(item.to)"
+                :class="MENU_LINK"
+            >
                 {{ $t(`nav.${item.key}`) }}
             </ULink>
             <ULink raw :to="site.contact.phoneHref" :class="MENU_LINK">
                 {{ site.contact.phone }}
             </ULink>
+            <ShellLanguageSwitch class="flex border-t border-default pt-1" />
         </nav>
     </header>
 </template>

@@ -18,8 +18,22 @@
 
 <script setup lang="ts">
 const { t } = useI18n();
+const localeHead = useLocaleHead();
+const route = useRoute();
 const { contact } = useAppConfig().site;
 const { url } = useSiteConfig();
+
+// `nuxt-seo-utils` already writes an absolute canonical and `og:url`; the module's are relative
+useHead(() =>
+    route.meta.i18n === false
+        ? {}
+        : {
+              link: localeHead.value.link
+                  .filter((link) => link.rel === "alternate")
+                  .map((link) => ({ ...link, href: new URL(String(link.href), url).href })),
+              meta: localeHead.value.meta.filter((meta) => meta.property !== "og:url"),
+          },
+);
 
 useSeoMeta({
     description: t("site.description"),

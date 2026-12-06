@@ -3,12 +3,12 @@
         <div class="site-wrap">
             <BaseSectionHead
                 :title="$t('latest.title')"
-                to="/publicaciones/"
+                :to="$localePath('posts')"
                 :more="$t('latest.all')"
             />
 
             <ul class="border-b border-default">
-                <li v-for="post in rows" :key="post.path" :lang="post.lang">
+                <li v-for="post in rows" :key="post.path" :lang="post.lang ?? 'es'">
                     <ULink
                         raw
                         :to="post.path"

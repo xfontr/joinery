@@ -17,11 +17,13 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ path: "/sobre-mi/" });
+definePageMeta({ i18n: { paths: { es: "/sobre-mi/", en: "/about/" } } });
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
 
-const { data: about } = await useAsyncData("about", () => queryCollection("about").first());
+const { data: about } = await useAsyncData(`about-${locale.value}`, () =>
+    queryCollection("about").where("stem", "=", `${locale.value}/about`).first(),
+);
 
 useSeoMeta({
     title: `${t("hola.pageTitle")} - ${t("site.name")}`,

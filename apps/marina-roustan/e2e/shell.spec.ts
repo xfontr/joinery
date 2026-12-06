@@ -37,6 +37,39 @@ for (const path of PAGES) {
     });
 }
 
+test("a page switches to its English version and back", { tag: "@desktop" }, async ({ page }) => {
+    await page.goto("/terapias/");
+
+    await page.getByRole("banner").getByRole("link", { name: "English" }).click();
+    await expect(page).toHaveURL("/en/therapies/");
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+
+    await page.getByRole("banner").getByRole("link", { name: "Español" }).click();
+    await expect(page).toHaveURL("/terapias/");
+});
+
+test("an English browser landing on the home page is sent to the English one", async ({
+    browser,
+}) => {
+    const context = await browser.newContext({ locale: "en-GB" });
+    const page = await context.newPage();
+
+    await page.goto("/");
+
+    await expect(page).toHaveURL("/en/");
+    await context.close();
+});
+
+test("an English browser can still read a Spanish page it was linked to", async ({ browser }) => {
+    const context = await browser.newContext({ locale: "en-GB" });
+    const page = await context.newPage();
+
+    await page.goto("/terapias/");
+
+    await expect(page.locator("html")).toHaveAttribute("lang", "es-ES");
+    await context.close();
+});
+
 test("the header lists every section inline", { tag: "@desktop" }, async ({ page }) => {
     await page.goto("/");
 
@@ -49,7 +82,7 @@ test("the menu lists every section and the phone", { tag: "@mobile" }, async ({ 
     await page.goto("/");
     const menu = await openMenu(page);
 
-    await expect(menu.getByRole("link")).toHaveText([...NAV, "+34 696 444 088"]);
+    await expect(menu.getByRole("link")).toHaveText([...NAV, "+34 696 444 088", "en"]);
 });
 
 test("the menu opens, moves and closes by keyboard alone", { tag: "@mobile" }, async ({ page }) => {
