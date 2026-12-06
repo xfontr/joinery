@@ -17,7 +17,6 @@
         <path d="M0 460V180A200 180 0 0 1 400 180V460Z" fill="var(--ui-bg)" stroke="none" />
         <g :clip-path="`url(#${sky})`">
             <circle data-rise cx="200" cy="175" r="58" fill="var(--ui-secondary)" stroke="none" />
-            <circle data-halo cx="200" cy="175" r="58" stroke="var(--ui-secondary)" />
         </g>
         <path data-draw style="--d: 0s" pathLength="1" d="M40 420H360" />
         <g
@@ -108,10 +107,6 @@ const sky = useId();
 </script>
 
 <style scoped>
-[data-halo] {
-    opacity: 0;
-}
-
 @media (prefers-reduced-motion: no-preference) {
     [data-draw] {
         stroke-dasharray: 1 2;
@@ -138,11 +133,6 @@ const sky = useId();
 
     [data-rise] {
         animation: rise 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
-    }
-
-    [data-halo] {
-        transform-origin: 200px 175px;
-        animation: halo 1.4s cubic-bezier(0.16, 1, 0.3, 1) 1.3s;
     }
 
     [data-pop] {
@@ -180,18 +170,6 @@ const sky = useId();
 @keyframes rise {
     from {
         transform: translateY(310px);
-    }
-}
-
-@keyframes halo {
-    from {
-        opacity: 0.9;
-        transform: scale(1);
-    }
-
-    to {
-        opacity: 0;
-        transform: scale(1.6);
     }
 }
 
