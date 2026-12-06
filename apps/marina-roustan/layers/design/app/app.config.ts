@@ -13,6 +13,16 @@ export default defineAppConfig({
         button: {
             slots: { base: "rounded-full min-h-11 min-w-11 justify-center" },
         },
+        // Nuxt UI renders first and last only alongside prev and next, so they're hidden here.
+        // Invisible rather than removed, so the page numbers don't shift at either end.
+        pagination: {
+            slots: {
+                first: "hidden",
+                prev: "disabled:invisible aria-disabled:invisible",
+                next: "disabled:invisible aria-disabled:invisible",
+                last: "hidden",
+            },
+        },
         checkbox: {
             slots: { root: "min-h-11 items-center" },
         },
