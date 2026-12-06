@@ -1,0 +1,3 @@
+at,script,command,target,flags,area,caller,exit,outcome,error,ms
+2026-12-06,issue,pick,,title,marina-roustan,claude-code,1,crash,gh:exit,5356
+2026-12-06,issue,pick,,title,marina-roustan,claude-code,1,crash,gh:exit,3896

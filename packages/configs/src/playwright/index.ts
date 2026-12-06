@@ -11,6 +11,8 @@ interface PlaywrightOptions {
     widths?: number[];
     /** The first width a `@desktop` test runs at; a `@mobile` test runs only below it. */
     desktopFrom?: number;
+    /** The browser's language, for a site that redirects on it. Chromium's own is `en-US`. */
+    locale?: string;
 }
 
 /** Chromium at each width, with specs in `e2e/`, failing the run on anything the server logs. */
@@ -20,6 +22,7 @@ export const createConfig = ({
     env = {},
     widths = [390, 768, 1280],
     desktopFrom = 1024,
+    locale,
 }: PlaywrightOptions): PlaywrightTestConfig => {
     const baseURL = `http://localhost:${port}`;
     // Outside `outputDir`, which Playwright empties after the server may already have written
@@ -34,7 +37,7 @@ export const createConfig = ({
         workers: process.env.CI ? undefined : 2,
         reporter: "list",
         globalTeardown: fileURLToPath(new URL("./setup/teardown.ts", import.meta.url)),
-        use: { baseURL },
+        use: { baseURL, locale },
         projects: widths.map((width, index) => ({
             name: `${width}px`,
             use: { browserName: "chromium", viewport: { width, height: 900 } },
