@@ -3,7 +3,6 @@
         "name": "Marina Roustan",
         "role": "Psicóloga clínica en Barcelona",
         "credentials": "Colegiada 7538 COPC · Centro Sanitario n.º E08947240",
-        "book": "Autora de un libro y de {count} artículos",
         "description": "Psicóloga clínica en Barcelona. Terapia individual, de pareja y de grupo en la consulta del Eixample, psicología forense y acompañamiento en el cáncer."
     },
     "nav": {
@@ -77,7 +76,8 @@
     "hola": {
         "title": "Hola, soy Marina",
         "pageTitle": "Sobre mí",
-        "portrait": "Retrato de la Dra. Marina Roustan"
+        "portrait": "Retrato de la Dra. Marina Roustan",
+        "cv": "Ver mi currículum completo"
     },
     "cv": {
         "work": "Experiencia",

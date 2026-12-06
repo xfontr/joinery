@@ -45,9 +45,7 @@
                         :label="$t('actions.writeMe')"
                         class="px-8"
                     />
-                    <span class="text-base text-muted">{{
-                        $t("site.book", { count: articles })
-                    }}</span>
+                    <BaseMore to="/sobre-mi/">{{ $t("hola.cv") }}</BaseMore>
                 </div>
             </div>
         </UContainer>
@@ -59,8 +57,6 @@ interface Props {
     portrait: string;
     body: string[];
     credentials: string[];
-    /** How many articles the books-and-articles line counts, which only the home page shows. */
-    articles?: number;
     /** Sobre mí's own intro: the page's h1, with no call to write. */
     page?: boolean;
 }
