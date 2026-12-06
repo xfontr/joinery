@@ -12,14 +12,16 @@ describe("arch illustration", () => {
         expect(wrapper.find("svg").attributes("aria-hidden")).toBe("true");
     });
 
-    // Two drawings sharing one id would mirror the first drawing's chair into the second
-    it("mirrors each drawing's own chair when a page holds two", async () => {
+    // Two drawings sharing one id would clip the second sun to the first drawing's sky
+    it("clips each drawing's sun to its own sky when a page holds two", async () => {
         const wrapper = await mountSuspended(Twice);
 
-        const uses = wrapper.findAll("use").map((use) => use.attributes("href"));
-        const chairs = wrapper.findAll("g[id]").map((chair) => `#${chair.attributes("id")}`);
+        const clipped = wrapper
+            .findAll("g[clip-path]")
+            .map((group) => group.attributes("clip-path"));
+        const skies = wrapper.findAll("clipPath").map((sky) => `url(#${sky.attributes("id")})`);
 
-        expect(uses).toEqual(chairs);
-        expect(new Set(chairs).size).toBe(2);
+        expect(clipped).toEqual(skies);
+        expect(new Set(skies).size).toBe(2);
     });
 });
