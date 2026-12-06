@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-12-06T14:55:10.007Z",
+    "syncedAt": "2026-12-06T15:31:38.184Z",
     "milestone": "Marina Roustan",
     "issues": [
         {
@@ -763,5 +763,22 @@
             "complexity": null
         }
     ],
-    "noMilestone": []
+    "noMilestone": [
+        {
+            "number": 630,
+            "title": "Serve Marina Roustan's site in English",
+            "url": "https://github.com/xfontr/joinery/issues/630",
+            "state": "open",
+            "reason": null,
+            "caps": [],
+            "createdAt": "2026-12-06T15:23:20Z",
+            "closedAt": null,
+            "activity": [],
+            "blockedBy": [],
+            "branch": false,
+            "pr": false,
+            "owner": false,
+            "complexity": null
+        }
+    ]
 }
