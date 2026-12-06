@@ -44,7 +44,7 @@ describe("post body", () => {
     it("flags a post in English and marks its language for screen readers", async () => {
         const wrapper = await mountSuspended(Body, { props: { post: { ...post, lang: "en" } } });
 
-        expect(wrapper.text()).toContain(t("posts.english"));
+        expect(wrapper.text()).toContain(t("posts.language.en"));
         expect(wrapper.find("article").attributes("lang")).toBe("en");
     });
 

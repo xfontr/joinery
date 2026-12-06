@@ -4,6 +4,8 @@ export default playwright.createConfig({
     port: 4350,
     // The header shows its links inline from Tailwind's `md`
     desktopFrom: 768,
+    // A Spanish browser, so `/` isn't redirected to `/en/`
+    locale: "es-ES",
     command: "node --import ./e2e/server.ts .output/server/index.mjs",
     env: {
         NUXT_PUBLIC_SITE_URL: "http://localhost:4350",

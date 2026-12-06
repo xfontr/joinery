@@ -1,5 +1,5 @@
 <template>
-    <UApp :locale="es">
+    <UApp :locale="locales[locale]">
         <NuxtLayout>
             <div class="bg-muted pt-12 pb-14 min-[900px]:pt-18 min-[900px]:pb-20">
                 <div class="mx-auto max-w-300 px-5 min-[900px]:px-10">
@@ -14,7 +14,7 @@
                         </h1>
                         <p class="max-w-xl text-lg/7.5">{{ $t("error.notFound.lead") }}</p>
                         <UButton
-                            to="/"
+                            :to="$localePath('index')"
                             color="secondary"
                             size="xl"
                             :label="$t('error.notFound.home')"
@@ -53,13 +53,16 @@
 
 <script lang="ts" setup>
 import type { NuxtError } from "#app";
-import { es } from "@nuxt/ui/locale";
+import { en, es } from "@nuxt/ui/locale";
 
 interface Props {
     error: NuxtError;
 }
 
 const { error } = defineProps<Props>();
+
+const locales = { es, en };
+const { locale } = useI18n();
 
 const { site } = useAppConfig();
 

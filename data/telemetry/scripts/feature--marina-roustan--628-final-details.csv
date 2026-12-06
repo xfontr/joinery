@@ -10,3 +10,6 @@ at,script,command,target,flags,area,caller,exit,outcome,error,ms
 2026-12-06,workflow,sync,marina-roustan,close,marina-roustan,claude-code,1,refused,,2673
 2026-12-06,workflow,sync,marina-roustan,close,marina-roustan,claude-code,1,refused,,2519
 2026-12-06,workflow,sync,marina-roustan,close,marina-roustan,claude-code,0,ok,,2118
+2026-12-06,dev,,marina-roustan,,marina-roustan,human,0,ok,,6427139
+2026-12-06,ci-failures,,,,marina-roustan,claude-code,1,finding,,6014
+2026-12-06,worktree,,,,marina-roustan,claude-code,0,ok,,12047

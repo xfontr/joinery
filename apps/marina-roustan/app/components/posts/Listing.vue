@@ -26,6 +26,7 @@ const props = defineProps<Props>();
 const PER_PAGE = 9;
 
 const { t } = useI18n();
+const localePath = useLocalePath();
 
 const { data } = await useAsyncData(
     () => `posts-${props.page}`,
@@ -51,7 +52,9 @@ const { total } = data.value;
 const { posts } = data.value;
 
 const pageLink = (target: number) =>
-    target === 1 ? "/publicaciones/" : `/publicaciones/pagina/${target}/`;
+    target === 1
+        ? localePath("posts")
+        : localePath({ name: "posts-page", params: { page: String(target) } });
 
 useSeoMeta({
     title: () => {

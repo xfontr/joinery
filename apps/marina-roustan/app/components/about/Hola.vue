@@ -45,7 +45,7 @@
                         :label="$t('actions.writeMe')"
                         class="px-8"
                     />
-                    <BaseMore to="/sobre-mi/">{{ $t("hola.cv") }}</BaseMore>
+                    <BaseMore :to="$localePath('about')">{{ $t("hola.cv") }}</BaseMore>
                 </div>
             </div>
         </UContainer>

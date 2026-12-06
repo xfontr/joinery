@@ -22,7 +22,7 @@ export default defineContentConfig({
         pages: defineCollection({ type: "page", source: "pages/*.md", schema }),
         home: defineCollection({
             type: "data",
-            source: "home.yml",
+            source: "*/home.yml",
             schema: z.object({
                 areas: z.array(z.object({ title: z.string(), body: z.string() })),
                 services: z.array(
@@ -40,7 +40,7 @@ export default defineContentConfig({
         }),
         therapies: defineCollection({
             type: "data",
-            source: "therapies.yml",
+            source: "*/therapies.yml",
             schema: z.object({
                 concerns: z.array(z.object({ title: z.string(), detail: z.string() })),
                 book: z.object({ title: z.string(), image: z.string() }),
@@ -48,7 +48,7 @@ export default defineContentConfig({
         }),
         about: defineCollection({
             type: "data",
-            source: "about.yml",
+            source: "*/about.yml",
             schema: z.object({
                 portrait: z.string(),
                 body: z.array(z.string()),

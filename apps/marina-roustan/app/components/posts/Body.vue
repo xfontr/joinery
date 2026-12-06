@@ -1,10 +1,10 @@
 <template>
-    <article :lang="post.lang">
+    <article :lang="post.lang ?? 'es'">
         <header class="bg-muted pt-8 pb-14 min-[56.25rem]:pt-12 min-[56.25rem]:pb-20">
             <div class="site-wrap grid items-end gap-12 md:grid-cols-[minmax(0,1fr)_auto]">
                 <div>
                     <ULink
-                        to="/publicaciones/"
+                        :to="$localePath('posts')"
                         class="mb-6 flex min-h-11 w-fit items-center gap-1.5 font-semibold text-highlighted hover:underline"
                     >
                         <span aria-hidden="true">←</span> {{ $t("posts.back") }}
@@ -18,7 +18,7 @@
                                 <time :datetime="post.date">{{ date }}</time>
                             </template>
                         </I18nT>
-                        <PostsLanguageFlag v-if="post.lang === 'en'" />
+                        <PostsLanguageFlag :lang="post.lang ?? 'es'" />
                     </p>
                 </div>
                 <NuxtImg
@@ -53,8 +53,10 @@
                 <div
                     class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 lg:flex-col lg:items-start"
                 >
-                    <BaseCta :to="site.contactPage">{{ $t("actions.appointment") }}</BaseCta>
-                    <BaseMore to="/sobre-mi/">{{ $t("nav.about") }}</BaseMore>
+                    <BaseCta :to="$localePath(site.contactPage)">{{
+                        $t("actions.appointment")
+                    }}</BaseCta>
+                    <BaseMore :to="$localePath('about')">{{ $t("nav.about") }}</BaseMore>
                 </div>
             </aside>
         </div>
@@ -71,6 +73,7 @@ interface Props {
 const props = defineProps<Props>();
 
 const { site } = useAppConfig();
+const { locale } = useI18n();
 
-const date = computed(() => formatDate(props.post.date));
+const date = computed(() => formatDate(props.post.date, locale.value));
 </script>

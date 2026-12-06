@@ -3,7 +3,7 @@
         <h3 class="mb-1.5 text-item">{{ $t("courtReferral.title") }}</h3>
         <p class="mb-1 text-base/copy text-muted">{{ $t("courtReferral.body") }}</p>
         <BaseMore to="#contacto" class="my-[-0.475rem]">{{ $t("actions.caseContact") }}</BaseMore>
-        <BaseMore to="/sobre-mi/" class="my-[-0.475rem]">
+        <BaseMore :to="$localePath('about')" class="my-[-0.475rem]">
             {{ $t("courtReferral.trajectory") }}
         </BaseMore>
     </aside>

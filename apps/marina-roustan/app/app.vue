@@ -1,5 +1,5 @@
 <template>
-    <UApp :locale="es">
+    <UApp :locale="locales[locale]">
         <NuxtLayout>
             <NuxtPage />
         </NuxtLayout>
@@ -7,5 +7,8 @@
 </template>
 
 <script setup lang="ts">
-import { es } from "@nuxt/ui/locale";
+import { en, es } from "@nuxt/ui/locale";
+
+const locales = { es, en };
+const { locale } = useI18n();
 </script>

@@ -15,14 +15,23 @@ describe("post entry", () => {
     it("flags a post in English and marks its language for screen readers", async () => {
         const wrapper = await mountSuspended(Entry, { props: { post: { ...post, lang: "en" } } });
 
-        expect(wrapper.text()).toContain(t("posts.english"));
+        expect(wrapper.text()).toContain(t("posts.language.en"));
         expect(wrapper.find("[lang='en']").exists()).toBe(true);
     });
 
-    it("flags nothing on a post in the site's Spanish", async () => {
+    it("flags nothing on a post in the page's own language", async () => {
         const wrapper = await mountSuspended(Entry, { props: { post } });
 
-        expect(wrapper.text()).not.toContain(t("posts.english"));
+        expect(wrapper.text()).not.toContain(t("posts.language.es"));
+    });
+
+    it("flags a Spanish post on the English site, marked as Spanish", async () => {
+        const wrapper = await mountSuspended(Entry, { props: { post }, route: "/en/" });
+
+        expect([wrapper.text(), wrapper.find("a").attributes("lang")]).toEqual([
+            expect.stringContaining(t("posts.language.es")),
+            "es",
+        ]);
     });
 
     it("dates the post as Spanish readers write it", async () => {

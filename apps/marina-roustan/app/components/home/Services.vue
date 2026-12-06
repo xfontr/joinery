@@ -3,7 +3,7 @@
         <div class="mx-auto max-w-264 px-5 min-[56.25rem]:px-10">
             <BaseSectionHead
                 :title="$t('services.title')"
-                to="/terapias/"
+                :to="$localePath('therapies')"
                 :more="$t('services.more')"
             />
 

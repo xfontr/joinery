@@ -7,11 +7,12 @@ const MAPS_QUERY = "Carrer del Comte d'Urgell 237, 08036 Barcelona";
 export default defineAppConfig({
     site: {
         nav: [
-            { key: "therapies", to: "/terapias/" },
-            { key: "about", to: "/sobre-mi/" },
-            { key: "posts", to: "/publicaciones/" },
+            { key: "therapies", to: "therapies" },
+            { key: "about", to: "about" },
+            { key: "posts", to: "posts" },
         ],
-        contactPage: "/contacto/",
+        // Route names, which `localePath` turns into each language's path
+        contactPage: "contact",
         legal: [
             { key: "legal", to: "/aviso-legal/" },
             { key: "privacy", to: "/privacidad/" },

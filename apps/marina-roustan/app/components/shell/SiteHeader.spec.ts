@@ -13,6 +13,33 @@ describe("site header", () => {
         );
     });
 
+    it("offers this page in English, marked so it is read with English rules", async () => {
+        const wrapper = await mountSuspended(SiteHeader, { route: "/terapias/" });
+
+        const link = wrapper.find("a[hreflang='en']");
+
+        expect([link.attributes("href"), link.attributes("lang")]).toEqual([
+            "/en/therapies/",
+            "en",
+        ]);
+    });
+
+    it("links the English sections once the page is in English", async () => {
+        const wrapper = await mountSuspended(SiteHeader, { route: "/en/therapies/" });
+
+        const hrefs = wrapper.findAll("a").map((link) => link.attributes("href"));
+
+        expect(hrefs).toEqual(
+            expect.arrayContaining([
+                "/en/therapies/",
+                "/en/about/",
+                "/en/publications/",
+                "/en/contact/",
+                "/terapias/",
+            ]),
+        );
+    });
+
     it("opens a menu on phones that holds the sections and the phone number", async () => {
         const wrapper = await mountSuspended(SiteHeader);
         const toggle = wrapper.find("button[aria-expanded]");
@@ -27,7 +54,7 @@ describe("site header", () => {
         ]).toEqual([
             "true",
             true,
-            ["/terapias/", "/sobre-mi/", "/publicaciones/", "tel:+34696444088"],
+            ["/terapias/", "/sobre-mi/", "/publicaciones/", "tel:+34696444088", "/en/"],
         ]);
     });
 

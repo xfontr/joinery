@@ -12,12 +12,12 @@
 </template>
 
 <script setup lang="ts">
-definePageMeta({ path: "/terapias/" });
+definePageMeta({ i18n: { paths: { es: "/terapias/", en: "/therapies/" } } });
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
 
-const { data: therapies } = await useAsyncData("therapies", () =>
-    queryCollection("therapies").first(),
+const { data: therapies } = await useAsyncData(`therapies-${locale.value}`, () =>
+    queryCollection("therapies").where("stem", "=", `${locale.value}/therapies`).first(),
 );
 
 useSeoMeta({
