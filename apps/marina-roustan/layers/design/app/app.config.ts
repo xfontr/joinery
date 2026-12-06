@@ -11,10 +11,10 @@ export default defineAppConfig({
             base: "px-5 sm:px-5 md:px-10 lg:px-10",
         },
         button: {
-            slots: { base: "rounded-full min-h-11 min-w-11" },
+            slots: { base: "rounded-full min-h-11 min-w-11 justify-center" },
         },
         checkbox: {
-            slots: { label: "flex min-h-11 items-center" },
+            slots: { root: "min-h-11 items-center" },
         },
         navigationMenu: {
             slots: { link: "min-h-11" },

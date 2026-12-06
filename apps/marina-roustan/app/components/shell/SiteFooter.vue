@@ -34,7 +34,7 @@
                     </p>
                     <p>
                         <ULink raw :to="whatsapp" target="_blank" :class="LINK">
-                            {{ $t("actions.whatsapp") }}
+                            {{ $t("footer.whatsapp") }}
                             <span class="sr-only">{{ $t("a11y.newTab") }}</span>
                         </ULink>
                     </p>
