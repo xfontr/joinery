@@ -64,6 +64,7 @@ defineProps<Props>();
     font-weight: inherit;
     text-decoration: underline;
     text-underline-offset: 0.2em;
+    overflow-wrap: anywhere;
 }
 :deep(:is(h2, h3) a) {
     text-decoration: none;
