@@ -30,6 +30,7 @@ export default defineNuxtConfig({
             { code: "fr", language: "fr-FR", name: "Français", file: "fr.json" },
         ],
         defaultLocale: "es",
+        baseUrl: SITE_URL,
         strategy: "prefix_except_default",
         customRoutes: "meta",
         // Runs on the first load only, so a visitor who then picks Spanish stays there
