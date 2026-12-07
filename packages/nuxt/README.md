@@ -23,6 +23,7 @@ joinery: {
 | `seo` | `aiCrawlers: "block"`, `sitemap`, `schemaOrg` | Installs `@nuxtjs/robots` and `nuxt-seo-utils`, plus `@nuxtjs/sitemap` and `nuxt-schema-org` when asked. `robots.header: false` and `site.separator: "-"` sit under the app's own values; `"block"` disallows crawlers that train models |
 | `head` | `ogImage?` | Sets `<html lang>` from the i18n locale, on error pages too, and a 1200×630 default card image, which `seo` makes absolute |
 | `errorHead` | — | Auto-imports `useErrorHead(() => error.status)` for `error.vue`: the `error.head` title and `noindex`, above the layout's head |
+| `cachedFetch` | — | Auto-imports `useCachedFetch`: `useFetch` that keeps each response for the whole visit and fetches again only on `refresh()`. Nuxt's default reuses data only while hydrating, so a lazy section or a second visit to a page fetches it again. `cached: false` opts a call out. `createNuxtConfig` then bans `useFetch` and `useLazyFetch` |
 | `performance` | — | Inlines styles, prefetches links on interaction only, and drops prefetch and script preload from production builds |
 | `hydration` | — | Holds the entry script until `load` or the first interaction, and replays a click made before hydration |
 | `security` | — | HSTS, `nosniff`, `DENY` framing, referrer, permissions and `frame-ancestors` CSP on every route. A header the app sets wins |
@@ -54,3 +55,6 @@ package's dependencies, so an app lists none of them.
   it shows up twice in `_installedModules`; only one copy's plugins register.
 - Runtime files import from `#app`, which this package maps to `nuxt/app` for its own typecheck;
   inside an app, Nuxt's alias wins, so the app's own Nuxt instance is the one used.
+- `createUseFetch` must come from `#app/composables/fetch`, or Nuxt injects no keys and the call
+  throws. `nuxt/app` doesn't export it, so `tsconfig.json` points that path at Nuxt's file for the
+  typecheck, and `package.json` maps it to `nuxt/app` so specs can mock it.

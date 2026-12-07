@@ -1,7 +1,6 @@
 import { withSetup } from "@joinery/configs/vitest/utils/nuxt";
 import { registerEndpoint } from "@nuxt/test-utils/runtime";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { useCachedFetch } from "./useCachedFetch";
 
 const endpoint = vi.hoisted(() => ({ hits: 0 }));
 

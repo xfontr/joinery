@@ -36,3 +36,9 @@ at,script,command,target,flags,area,caller,exit,outcome,error,ms
 2026-12-07,map,,,check,huella-legal,claude-code,0,ok,,216
 2026-12-07,invariants,,,,huella-legal,claude-code,0,ok,,272
 2026-12-07,tasks,check,,,huella-legal,claude-code,0,ok,,70127
+2026-12-07,map,,,check,huella-legal,claude-code,0,ok,,255
+2026-12-07,invariants,,,,huella-legal,claude-code,0,ok,,286
+2026-12-07,tasks,check,,,huella-legal,claude-code,1,finding,,102840
+2026-12-07,map,,,check,huella-legal,claude-code,0,ok,,244
+2026-12-07,invariants,,,,huella-legal,claude-code,0,ok,,273
+2026-12-07,tasks,check,,,huella-legal,claude-code,0,ok,,98161

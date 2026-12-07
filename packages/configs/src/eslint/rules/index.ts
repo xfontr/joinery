@@ -5,6 +5,7 @@ import lookupTableShape from "./lookupTableShape.ts";
 import namedDefaultExport from "./namedDefaultExport.ts";
 import noImplementationDetails from "./noImplementationDetails.ts";
 import noParentImports from "./noParentImports.ts";
+import noPlainFetch from "./noPlainFetch.ts";
 import noTemplateCall from "./noTemplateCall.ts";
 import propsShape from "./propsShape.ts";
 import requireRouteMeta from "./requireRouteMeta.ts";
@@ -19,6 +20,7 @@ const joinery: ESLint.Plugin = {
         "named-default-export": namedDefaultExport,
         "no-implementation-details": noImplementationDetails,
         "no-parent-imports": noParentImports,
+        "no-plain-fetch": noPlainFetch,
         "no-template-call": noTemplateCall,
         "props-shape": propsShape,
         "require-route-meta": requireRouteMeta,

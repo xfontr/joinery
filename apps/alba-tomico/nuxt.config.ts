@@ -16,6 +16,7 @@ export default defineNuxtConfig({
     joinery: {
         seo: { aiCrawlers: "block", sitemap: true },
         errorHead: true,
+        cachedFetch: true,
         security: true,
         serverErrors: true,
     },

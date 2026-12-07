@@ -5,6 +5,7 @@ import vue from "eslint-plugin-vue";
 import vueParser from "vue-eslint-parser";
 
 import { shared, vueOnly, vitestConfig, baseIgnores } from "./lib/index.ts";
+import joinery from "./rules/index.ts";
 
 const ignores = {
     ignores: [...baseIgnores, ".nuxt/**", ".output/**"],
@@ -94,4 +95,12 @@ const createBaseVueConfig = (typeChecked: boolean): object[] => {
 
 export const createVueConfig = (): object[] => createBaseVueConfig(true);
 
-export const createNuxtConfig = (): object[] => createBaseVueConfig(false);
+// Reports only in an app whose `nuxt.config.ts` turns on `joinery.cachedFetch`
+const cachedFetch = {
+    files: ["**/*.ts", "**/*.vue"],
+    ignores: ["**/*.spec.ts"],
+    plugins: { joinery },
+    rules: { "joinery/no-plain-fetch": "error" },
+};
+
+export const createNuxtConfig = (): object[] => [...createBaseVueConfig(false), cachedFetch];
