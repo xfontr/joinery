@@ -1,7 +1,7 @@
 {
   "name": "@joinery/configs",
   "version": "0.0.19",
-  "description": "shared ESLint, Vitest, Playwright and tsconfig presets",
+  "description": "shared ESLint, Vitest, Playwright and tsconfig presets, and an Nx plugin",
   "private": true,
   "author": "Xifré Font",
   "license": "ISC",
@@ -38,6 +38,7 @@
     "@eslint/js": "^10.0.1",
     "@intlify/eslint-plugin-vue-i18n": "^4.5.1",
     "@nuxt/test-utils": "^4.3.2",
+    "@nx/devkit": "24.0.6",
     "@nx/eslint-plugin": "24.0.6",
     "@playwright/test": "catalog:",
     "@types/node": "catalog:",

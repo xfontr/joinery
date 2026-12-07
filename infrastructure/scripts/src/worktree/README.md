@@ -18,7 +18,7 @@ index.ts               hands main to run()
 main.ts                resolve the path, copy env files, install, report
 adapters/git.ts        git worktree list, the ignored env files of a checkout
 adapters/files.ts      copy-if-missing, the node_modules probe, realpath
-adapters/pnpm.ts       pnpm install --frozen-lockfile --ignore-scripts in the worktree
+adapters/pnpm.ts       pnpm install, then nuxt-prepare on every Nuxt project, in the worktree
 domain/worktree.ts     the porcelain parser and which paths count as env files
 ```
 
@@ -29,6 +29,6 @@ domain/worktree.ts     the porcelain parser and which paths count as env files
 | Find the path in `git worktree list` | Refuses a directory that isn't a linked worktree, so it never installs over the main checkout |
 | Copy `.env` and `.env.*` from the main checkout | They're git-ignored, so a worktree starts without them. `.env.example` is tracked, so it's never listed; an existing file is never overwritten |
 | `pnpm install --frozen-lockfile --ignore-scripts` | The same install every CI workflow runs. The pnpm store is shared, so it takes seconds |
+| `nx run-many -t nuxt-prepare` | A bare `vitest` or editor run never goes through Nx, so `.nuxt` has to exist before it |
 
-No `nuxi prepare` is needed (Nx and the Vitest presets handle `.nuxt`), and hooks already work
-through the shared `core.hooksPath`.
+Hooks already work through the shared `core.hooksPath`.

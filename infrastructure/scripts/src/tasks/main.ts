@@ -4,7 +4,7 @@ import process from "node:process";
 import type { Command } from "../shared/cli.ts";
 import { appendTasks, currentBranch } from "../shared/adapters/usage.ts";
 import { areaOf, callerOf, hookOf, isTimed } from "../shared/domain/usage.ts";
-import { docsMapCheck, lastRun, nx } from "./adapters/nx.ts";
+import { docsMapCheck, invariantsCheck, lastRun, nx } from "./adapters/nx.ts";
 import { CHECK_STEPS, checkExit, loadOf, taskRowsOf, type RunContext } from "./domain/runs.ts";
 
 /** The root commands that hand their Nx arguments through; `check` builds its own. */
@@ -49,7 +49,7 @@ const check: Command = () => {
         if (status !== 0) break;
     }
 
-    process.exitCode = checkExit(steps, docsMapCheck());
+    process.exitCode = checkExit(steps, [docsMapCheck(), invariantsCheck()]);
 };
 
 export const commands: Record<string, Command> = {

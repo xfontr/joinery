@@ -24,7 +24,7 @@ practices, the shared packages they build on, and the tooling that keeps them co
 <!-- docs:map:layout -->
 ```
 packages/
-    configs/                      @joinery/configs — shared ESLint, Vitest, Playwright and tsconfig presets
+    configs/                      @joinery/configs — shared ESLint, Vitest, Playwright and tsconfig presets, and an Nx plugin
     content/                      @joinery/content — CMS entries, taxonomies and galleries + a Nuxt module
     forms/                        @joinery/forms — turnstile, honeypot and resend for nuxt forms, as a nuxt layer
     i18n/                         @joinery/i18n — translations core + a Nuxt module

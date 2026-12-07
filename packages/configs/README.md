@@ -1,6 +1,6 @@
 # 📦 @joinery/configs
 
-Shared ESLint, Vitest, Playwright and TypeScript presets every project wraps.
+Shared ESLint, Vitest, Playwright and TypeScript presets every project wraps, and the Nx plugin that wires `.nuxt`.
 
 Raw TypeScript, tagged `type:config`: it depends on nothing in the workspace. `apps/huella-legal`
 extends no tsconfig preset (it references Nuxt's generated ones), so a compiler option added here
@@ -42,8 +42,6 @@ export default vitest.createNodeConfig(); // or createVueConfig(viteConfig) / cr
 - **Any console output fails the test** ([`consoleGuard.ts`](./src/vitest/setup/consoleGuard.ts),
   [0032](../../docs/decisions/0032-console-output-policy.md)). Stub it with
   `vi.spyOn(console, "warn").mockImplementation(() => {})` and assert on the spy.
-- [`prepareNuxt.mjs`](./src/vitest/setup/prepareNuxt.mjs) runs `nuxi prepare` when a Nuxt project
-  has no `.nuxt` yet.
 - This package's own `test:e2e` runs its `browser` Vitest project, the specs that launch
   Playwright; `test` and `test:coverage` leave them out.
 
@@ -69,6 +67,14 @@ builds three projects, each covering the app root and every `layers/*`:
   `@vue/test-utils` and `happy-dom`.
 - The test boot builds into `node_modules/.cache/nuxt-vitest`, never `.nuxt`, and runs with
   `JITI_MODULE_CACHE=0`. Both prevent failures that take down every `nx` command.
+
+## Nx
+
+[`nx/plugin.ts`](./src/nx/plugin.ts) is registered in the root [`nx.json`](../../nx.json) by path.
+It gives every project with a `nuxt.config.ts` and a `package.json` a `nuxt-prepare` target, and
+`nx.json`'s `targetDefaults` make every target that reads `.nuxt` depend on it. A new Nuxt project
+needs nothing added by hand. A run outside Nx, such as a bare `vitest`, needs `.nuxt` to exist
+already: `pnpm quick-start` and `pnpm worktree:prepare` generate it.
 
 ## Playwright
 

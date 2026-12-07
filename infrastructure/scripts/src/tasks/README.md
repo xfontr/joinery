@@ -5,7 +5,7 @@ Nx rewrites `run.json` in its cache folder after every command, with each task's
 cache status; this reads it straight after Nx exits.
 
 ```sh
-pnpm check                    # nuxt-prepare, then eslint:lint typecheck test, then docs:map --check
+pnpm check                    # eslint:lint typecheck test, then docs:map --check and invariants:check
 pnpm lint                     # any root Nx command: the subcommand names it, the rest goes to nx
 ```
 

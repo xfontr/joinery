@@ -42,10 +42,6 @@ fails a task.
 0005 is marked superseded by this report. Only its Nx Cloud row is reversed. Its outcome on
 generators, `nx:set-up-ai-agents` and `.mcp.json` stands.
 
-[`0015`](./0015-nuxt-prepare-wiring.md) asked to be revisited if Nx Cloud was adopted, because Cloud
-runs the atomized `test-ci--*` targets directly. CI runs `-t test`, not `test-ci`, so those targets
-are still latent, and the Vitest self-heal covers them if that changes.
-
 `nxCloudId` is an instance ID written into the repo, which `AGENTS.md` otherwise forbids. The docs
 audit tracks that exception separately.
 

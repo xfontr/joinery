@@ -33,6 +33,11 @@
             ],
             "cache": true
         },
+        "eslint:lint": {
+            "dependsOn": [
+                "nuxt-prepare"
+            ]
+        },
         "typecheck": {
             "dependsOn": [
                 "^typecheck",
@@ -66,7 +71,10 @@
             "outputs": [
                 "{projectRoot}/storybook-static"
             ],
-            "cache": true
+            "cache": true,
+            "dependsOn": [
+                "nuxt-prepare"
+            ]
         },
         "test": {
             "dependsOn": [
@@ -77,6 +85,11 @@
                 "^production"
             ],
             "cache": true
+        },
+        "test:dev": {
+            "dependsOn": [
+                "nuxt-prepare"
+            ]
         },
         "nuxt-prepare": {
             "inputs": [
@@ -146,6 +159,7 @@
     "defaultBase": "master",
     "analytics": false,
     "plugins": [
+        "./packages/configs/src/nx/plugin.ts",
         {
             "plugin": "@nx/nuxt/plugin",
             "options": {

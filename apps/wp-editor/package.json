@@ -9,7 +9,6 @@
     "dev:api": "nuxt dev",
     "mocks:reset": "node -e \"require('node:fs').rmSync('.data/mocks', { recursive: true, force: true })\"",
     "lint": "nx eslint:lint",
-    "nuxt-prepare": "nuxi prepare",
     "typecheck": "nuxt typecheck",
     "test": "vitest . --watch=false",
     "test:dev": "vitest .",

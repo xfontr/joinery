@@ -4,11 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "nuxi prepare && nx nuxt:build",
+    "build": "nx nuxt:build",
     "dev": "nx serve",
     "preview": "nuxt preview",
     "lint": "nx eslint:lint",
-    "nuxt-prepare": "nuxi prepare",
     "typecheck": "nuxt typecheck",
     "test": "vitest . --watch=false",
     "test:dev": "vitest .",

@@ -76,7 +76,7 @@ const createNuxtConfig = async ({
     coverageExclude = [],
 }: NuxtConfigOptions) => {
     const nodeConfig = createNodeConfig();
-    const { globalSetup, coverage, ...nodeTest } = nodeConfig.test ?? {};
+    const { coverage, ...nodeTest } = nodeConfig.test ?? {};
     const mockingSpecs = findMockingSpecs(root);
 
     const nuxtBase = await defineNuxtProject(root, {
@@ -145,7 +145,6 @@ const createNuxtConfig = async ({
 
     return defineConfig({
         test: {
-            globalSetup,
             // Vitest reads coverage only from the root, so a block on either project is ignored
             coverage: {
                 ...coverage,

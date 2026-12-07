@@ -44,10 +44,11 @@ jobs:
 
             - run: pnpm exec nx collect @joinery/developer-portal
 
-            # Built beneath developer-portal so one deploy carries both. The script, not a bare
-            # `storybook build`, because it runs `nuxi prepare` first.
+            # Built beneath developer-portal so one deploy carries both
             - name: Build Huella Legal Storybook
-              run: pnpm --filter @joinery/huella-legal run build:storybook --output-dir ../developer-portal/public/huella-legal-storybook
+              run: |
+                  pnpm exec nx nuxt-prepare @joinery/huella-legal
+                  pnpm --filter @joinery/huella-legal run build:storybook --output-dir ../developer-portal/public/huella-legal-storybook
               env:
                   STORYBOOK_BASE_URL: /huella-legal-storybook/
 

@@ -42,9 +42,8 @@ export const taskRowsOf = (nxRun: NxRun, context: RunContext, since: number): Ta
 export const loadOf = (loadAverage: number, cores: number): string =>
     (loadAverage / Math.max(cores, 1)).toFixed(2);
 
-/** `check` runs these two Nx steps, then `docs:map --check`, and fails if any of them did. */
+/** `check` runs these Nx steps, then `docs:map --check` and `invariants:check`, and fails if any did. */
 export const CHECK_STEPS: readonly (readonly string[])[] = [
-    ["affected", "--base=master", "-t", "nuxt-prepare", "--outputStyle=static-failures-only"],
     [
         "affected",
         "--base=master",
@@ -56,9 +55,12 @@ export const CHECK_STEPS: readonly (readonly string[])[] = [
     ],
 ];
 
-/** Same as the shell's `a && b; s=$?; c || s=1`: a failed first step skips the second, never `c`. */
-export const checkExit = (steps: readonly (number | null)[], docs: number | null): number => {
+/** A failed Nx step skips the ones after it and sets the code; the trailing checks always run. */
+export const checkExit = (
+    steps: readonly (number | null)[],
+    checks: readonly (number | null)[],
+): number => {
     const failed = steps.find((status) => status !== 0);
     if (failed !== undefined) return failed ?? 1;
-    return docs === 0 ? 0 : 1;
+    return checks.every((status) => status === 0) ? 0 : 1;
 };

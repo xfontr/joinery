@@ -11,6 +11,9 @@ export const nx = (args: readonly string[]): number | null =>
 export const docsMapCheck = (): number | null =>
     inherit("pnpm", ["-C", repoRoot(), "docs:map", "--check"]);
 
+export const invariantsCheck = (): number | null =>
+    inherit("pnpm", ["-C", repoRoot(), "invariants:check"]);
+
 /** The cache folder is `~/.nx/<workspace hash>/cache` unless configured, so ask Nx for it. */
 const cacheDir = (): string =>
     (createRequire(at("package.json"))("nx/src/utils/cache-directory") as { cacheDir: string })
