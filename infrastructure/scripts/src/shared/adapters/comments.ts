@@ -1,6 +1,6 @@
-import { assertNotFlagLike } from "../../shared/adapters/exec.ts";
-import { gh } from "../../shared/adapters/gh.ts";
-import type { Comment } from "../domain/comment.ts";
+import type { Comment } from "../domain/comments.ts";
+import { assertNotFlagLike } from "./exec.ts";
+import { gh } from "./gh.ts";
 
 interface ApiComment {
     id: number;

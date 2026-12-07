@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { MARKER, planComment, type Comment } from "./comment.ts";
+import type { Comment } from "../../shared/domain/comments.ts";
+import { MARKER, planComment } from "./comment.ts";
 
 const FINDINGS = "### Possible documentation drift\n\n- README lists a removed flag";
 

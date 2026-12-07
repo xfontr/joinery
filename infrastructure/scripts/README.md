@@ -32,6 +32,7 @@ domain/      pure functions and their types. No fs, no subprocess, no clack, no 
 | [`brand`](./src/brand/README.md) | `pnpm brand:extract`, `brand:contrast` | Reading a live site's brand, and checking a token file's contrast |
 | [`drift`](./src/drift/README.md) | `pnpm docs:drift` | Warning when a changed project's docs look stale, and offering to file it |
 | [`docs-review`](./src/docs-review/README.md) | `pnpm docs-review:prepare`, `docs-review:comment` | The PR docs review's context and comment, run by its workflow |
+| [`lighthouse`](./src/lighthouse/README.md) | `pnpm lighthouse:compare` | The PR Lighthouse comment, master against the preview, run by its workflow |
 | [`map`](./src/map/README.md) | `pnpm docs:map` | Rendering the feature index, and asserting in CI that it's current |
 | [`new-app`](./src/new-app/README.md) | `pnpm new:app` | Scaffolding a Nuxt app with its kind's baseline block and boundary row |
 | [`invariants`](./src/invariants/README.md) | `pnpm invariants:check` | The repo rules every author is held to, run by hooks and CI |
