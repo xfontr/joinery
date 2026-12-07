@@ -394,7 +394,7 @@ capabilities:
     complexity: 8
     dependsOn: [content-source, scope-signoff]
     summary: Build in CI, deploy previews per branch, production from master.
-    reuse: { plan: method, from: .github/workflows/deploy-nuxt-site.yml }
+    reuse: { plan: method, from: .github/workflows/shared-deploy-nuxt-site.yml }
     doneWhen:
       - Every PR gets a preview URL.
       - A preview deploy renders one real article from the real content source, before any page is built.

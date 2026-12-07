@@ -16,6 +16,8 @@
     "worktree:prepare": "pnpm --silent cli src/worktree/index.ts",
     "docs:drift": "pnpm --silent cli src/drift/index.ts",
     "docs:map": "pnpm --silent cli src/map/index.ts",
+    "docs-review:prepare": "pnpm --silent cli src/docs-review/index.ts prepare",
+    "docs-review:comment": "pnpm --silent cli src/docs-review/index.ts comment",
     "new:app": "pnpm --silent cli src/new-app/index.ts",
     "invariants:check": "pnpm --silent cli src/invariants/index.ts",
     "usage:flush": "pnpm --silent cli src/usage/index.ts",

@@ -33,7 +33,7 @@ It asks nothing, so an agent runs it the same way. It refuses a folder that alre
 - Then it runs `pnpm install` and `pnpm docs:map`.
 
 Deploy, e2e and design are left to the app. A Netlify deploy is a `Deploy / <App>` workflow calling
-[`deploy-nuxt-site.yml`](../../../../.github/workflows/deploy-nuxt-site.yml), as alba-tomico's does.
+[`shared-deploy-nuxt-site.yml`](../../../../.github/workflows/shared-deploy-nuxt-site.yml), as alba-tomico's does.
 
 ## Structure
 

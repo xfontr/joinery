@@ -6,6 +6,7 @@
 [![Deploy / Developer portal](https://github.com/xfontr/joinery/actions/workflows/deploy-developer-portal.yml/badge.svg)](https://github.com/xfontr/joinery/actions/workflows/deploy-developer-portal.yml)
 [![Release](https://github.com/xfontr/joinery/actions/workflows/release.yml/badge.svg)](https://github.com/xfontr/joinery/actions/workflows/release.yml)
 [![Deploy / Huella Legal](https://github.com/xfontr/joinery/actions/workflows/deploy-huella-legal.yml/badge.svg)](https://github.com/xfontr/joinery/actions/workflows/deploy-huella-legal.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/xfontr/joinery/badge)](https://scorecard.dev/viewer/?uri=github.com/xfontr/joinery)
 
 A pnpm + Nx monorepo maintained by Xifré Font: Nuxt websites for small publications and
 practices, the shared packages they build on, and the tooling that keeps them consistent. The
@@ -158,8 +159,17 @@ Each rule is enforced by a hook or workflow;
   ([`pr-metadata.yml`](./.github/workflows/pr-metadata.yml)), path labels
   ([`pr-labeler.yml`](./.github/workflows/pr-labeler.yml)), an advisory docs review
   ([`pr-docs-review.yml`](./.github/workflows/pr-docs-review.yml)) and one comment listing every
-  app's preview ([`pr-previews.yml`](./.github/workflows/pr-previews.yml)). Closing one deletes its Actions
+  app's preview ([`pr-previews.yml`](./.github/workflows/pr-previews.yml)), each measured by
+  Lighthouse against a `baseline` preview of `master` that every deploy from `master` refreshes
+  ([`pr-lighthouse.yml`](./.github/workflows/pr-lighthouse.yml)). Closing one deletes its Actions
   caches ([`pr-cache-cleanup.yml`](./.github/workflows/pr-cache-cleanup.yml)).
+- Every push lints the workflows ([`security.yml`](./.github/workflows/security.yml)), and
+  [`security-scorecard.yml`](./.github/workflows/security-scorecard.yml) grades the repo's
+  supply-chain practices on `master` into the Security tab.
+- Every app with a `deploy-<app>.yml` is watched in production from its latest GitHub deployment:
+  [`monitor-uptime.yml`](./.github/workflows/monitor-uptime.yml) daily,
+  [`monitor-links.yml`](./.github/workflows/monitor-links.yml) weekly over each sitemap's pages
+  ([0048](./docs/decisions/0048-production-monitoring.md)).
 - [`post-checkout`](./.husky/post-checkout) and [`post-merge`](./.husky/post-merge) warn when
   `pnpm-lock.yaml` changed, run [`pnpm env:sync`](./infrastructure/scripts/src/env-sync/README.md)
   when a `.env.example` did, and refresh
