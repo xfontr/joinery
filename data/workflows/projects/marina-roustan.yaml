@@ -7,7 +7,6 @@ summary: Personal site rebuild
 
 switches:
   content-migration: true
-  staging-gate: false
   newsletter: false
   consent-analytics: false
   search: false
@@ -32,6 +31,10 @@ extras:
     title: Publicaciones
     summary: Builds /lab2/e/blog and /lab2/e/blog/[slug] — the post list and the post page.
 settled:
+  site-icons:
+    status: done
+    on: 2026-12-07
+    note: favicon.ico, favicon.svg, apple-touch-icon.png and site.webmanifest are in public/.
   scope-signoff:
     status: done
     on: 2026-11-15
