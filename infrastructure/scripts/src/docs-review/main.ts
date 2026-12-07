@@ -1,7 +1,12 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { at } from "../shared/adapters/git.ts";
-import { annotate, requireEnv, setOutput, summarise } from "./adapters/actions.ts";
-import { createComment, deleteComment, listComments, updateComment } from "./adapters/comments.ts";
+import { annotate, requireEnv, setOutput, summarise } from "../shared/adapters/actions.ts";
+import {
+    createComment,
+    deleteComment,
+    listComments,
+    updateComment,
+} from "../shared/adapters/comments.ts";
 import { changedFiles, diffOf, isText } from "./adapters/git.ts";
 import { planComment, RESOLVED_BODY } from "./domain/comment.ts";
 import { boundDocumentation, documentationPaths, isPublicSurface } from "./domain/context.ts";

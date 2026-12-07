@@ -16,8 +16,6 @@ Run both from `infrastructure/scripts`.
 ```
 main.ts                both commands
 adapters/git.ts        changed files, binary check, the diff
-adapters/actions.ts    step outputs, the run summary, annotations
-adapters/comments.ts   the PR's comments through `gh api`
 domain/context.ts      which files count, which docs go in, the character budget
 domain/comment.ts      what one answer does to the marked comment
 ```

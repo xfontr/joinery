@@ -167,7 +167,7 @@ Each rule is enforced by a hook or workflow;
   [`security-scorecard.yml`](./.github/workflows/security-scorecard.yml) grades the repo's
   supply-chain practices on `master` into the Security tab.
 - Every app with a `deploy-<app>.yml` is watched in production from its latest GitHub deployment:
-  [`monitor-uptime.yml`](./.github/workflows/monitor-uptime.yml) daily,
+  [`monitor-uptime.yml`](./.github/workflows/monitor-uptime.yml) hourly,
   [`monitor-links.yml`](./.github/workflows/monitor-links.yml) weekly over each sitemap's pages
   ([0048](./docs/decisions/0048-production-monitoring.md)).
 - [`post-checkout`](./.husky/post-checkout) and [`post-merge`](./.husky/post-merge) warn when

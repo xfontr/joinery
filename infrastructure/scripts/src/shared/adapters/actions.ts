@@ -1,6 +1,6 @@
 import { appendFileSync } from "node:fs";
 import process from "node:process";
-import { ExpectedError } from "../../shared/errors.ts";
+import { ExpectedError } from "../errors.ts";
 
 export const requireEnv = (name: string): string => {
     const value = process.env[name];

@@ -1,14 +1,10 @@
+import type { Comment } from "../../shared/domain/comments.ts";
+
 export const MARKER = "<!-- focused-doc-review -->";
 
 const NO_DRIFT = "NO_DOCUMENTATION_DRIFT";
 const FINDINGS_HEADING = "### Possible documentation drift";
 const BOT = "github-actions[bot]";
-
-export interface Comment {
-    id: number;
-    author: string;
-    body: string;
-}
 
 export type Plan =
     | { kind: "clear"; ids: number[] }
