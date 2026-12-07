@@ -49,13 +49,6 @@ stay off.
 - `NETLIFY_SITE_ID` is a repo variable and `NETLIFY_AUTH_TOKEN` a secret. Fork and Dependabot PRs
   get neither and pass without a preview.
 
-### Staging login
-
-`staging.huellalegal.com` and every `*.netlify.app` URL ask for Basic Auth; the public host doesn't.
-[`modules/stagingGate.ts`](./modules/stagingGate.ts) writes a Netlify edge function on production
-builds only. With `STAGING_USERNAME` or `STAGING_PASSWORD` unset, gated hosts answer `401`. A new
-alias outside those two patterns stays open until it's added to `GATED_HOSTS`.
-
 ### Rendering
 
 Pages that read no query string are prerendered; the rest are cached by Netlify's CDN through `isr`
@@ -107,7 +100,6 @@ must expose them to builds too.
 | `NUXT_PUBLIC_SITE_URL` | Optional. Overrides the public origin used for permalinks and canonicals |
 | `NUXT_PUBLIC_PAGE_SLUGS` | JSON array of WordPress page slugs served at `/:slug/`. Leave unset for the default |
 | `NUXT_ARTICLES_HIDDEN_TERMS` | Optional. JSON array of category/tag slugs whose posts stay out of every listing |
-| `STAGING_USERNAME`, `STAGING_PASSWORD` | The [staging login](#staging-login). Needs Netlify's Functions scope |
 | `NUXT_NEWSLETTER_API_KEY`, `_FORM_ID` | Kit API key and the form new readers join |
 | `NUXT_NEWSLETTER_BASE_URL` | Optional. Kit API origin, **without** `/v4` |
 | `NUXT_MAIL_API_KEY` | Resend API key for Contacto and Publicar |
@@ -267,4 +259,3 @@ coverage floor; pages are left to Playwright.
 | `hl-quote`, `hl-callout` and friends render unstyled | No design covers them yet |
 | Netlify image CDN answers `max-age=0` | Fix is on WordPress's side (LiteSpeed browser cache) |
 | No `script-src` CSP | `isr`-cached HTML rules out nonces |
-| `staging.` serves the production deploy | The login hides nothing `www` doesn't show |

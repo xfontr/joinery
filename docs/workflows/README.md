@@ -36,8 +36,8 @@ data/workflows/
 
 | Template | For | Blocks with defaults on |
 | --- | --- | --- |
-| [`website-rebuild`](../../data/workflows/templates/website-rebuild.yaml) | An existing site, usually WordPress, rebuilt on the same brand: discovery spikes, migration, redirects and a domain cutover | 44 |
-| [`new-website`](../../data/workflows/templates/new-website.yaml) | A site started from nothing: no audit, migration, redirects or cutover, but a brand, a content model and the launch copy to create | 36 |
+| [`website-rebuild`](../../data/workflows/templates/website-rebuild.yaml) | An existing site, usually WordPress, rebuilt on the same brand: discovery spikes, migration, redirects and a domain cutover | 43 |
+| [`new-website`](../../data/workflows/templates/new-website.yaml) | A site started from nothing: no audit, migration, redirects or cutover, but a brand, a content model and the launch copy to create | 35 |
 | [`custom`](../../data/workflows/templates/custom.yaml) | Anything no template fits, such as a developer tool, a package or an internal feature: three stages, six recommended blocks (scope sign-off, 404 and error pages, build review, AI design and copy review, docs, go live) the project switches off where they don't fit, and the rest of the map in its `extras`, drafted with the `project-workflow` skill | 6 |
 
 ## Three kinds of block

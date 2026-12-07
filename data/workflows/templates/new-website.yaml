@@ -345,22 +345,6 @@ capabilities:
       - text: The app was fully server-rendered with no route rules until a week before launch.
         issues: [302, 304, 308, 236]
 
-  - id: staging-gate
-    stage: foundations
-    title: Preview login gate
-    complexity: 2
-    dependsOn: [ci-deploy]
-    summary: Previews behind a login so they aren't indexed or shared.
-    optional: true
-    default: true
-    reuse: { plan: method, from: apps/huella-legal/modules/stagingGate.ts }
-    doneWhen:
-      - A preview URL asks for a login and sends noindex.
-      - Production hosts never ask for the login.
-    lessons:
-      - text: The gate ran on production hosts too and cost article TTFB until it was scoped.
-        issues: [385, 402]
-
   # ── Build ──────────────────────────────────────────────────────────────────────────────────────
   - id: component-kit
     stage: build
