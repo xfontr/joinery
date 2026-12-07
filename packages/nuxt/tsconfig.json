@@ -1,4 +1,9 @@
 {
     "extends": "@joinery/configs/tsconfig/node.json",
+    "compilerOptions": {
+        "paths": {
+            "#app/composables/fetch": ["./node_modules/nuxt/dist/app/composables/fetch"]
+        }
+    },
     "include": ["src", "eslint.config.ts"]
 }

@@ -2,7 +2,7 @@
 
 ### 🚀 Features
 
-- **repo:** [#536] fail pushes on broken docs instead of showing them on the portal ([#536](https://github.com/xfontr/joinery/issues/536))
+- **repo:** [#652] fail pushes on broken docs instead of showing them on the portal ([#652](https://github.com/xfontr/joinery/issues/652))
 - **portfolio:** [#512] split the personal site out of the developer portal ([#512](https://github.com/xfontr/joinery/issues/512))
 - **developer-portal:** [#490] deploy to cloudflare pages and draw the project map natively ([#490](https://github.com/xfontr/joinery/issues/490))
 - **developer-portal:** [#490] add an about page and tidy the repo for visitors ([#490](https://github.com/xfontr/joinery/issues/490))

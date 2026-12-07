@@ -3,6 +3,7 @@ import {
     BASELINE,
     baselineDependents,
     baselineShape,
+    deployedWithoutBaseline,
     joineryKeys,
     lonelyFeatures,
 } from "./baseline.ts";
@@ -132,4 +133,29 @@ describe("baselineDependents", () => {
             ).toEqual(["packages/content/package.json"]);
         },
     );
+});
+
+describe("deployedWithoutBaseline", () => {
+    const flagged = (workflows: string[], apps: NuxtSources[]): string[] =>
+        deployedWithoutBaseline(workflows, apps).map(({ evidence }) => evidence[0] ?? "");
+
+    it("fails an app with a deploy workflow that doesn't load the baseline", () => {
+        const apps = [app("alba", { "nuxt.config.ts": "export default defineNuxtConfig({});\n" })];
+
+        expect(flagged(["deploy-alba.yml"], apps)).toEqual(["apps/alba/nuxt.config.ts"]);
+    });
+
+    it("passes a deployed app that loads it", () => {
+        const apps = [app("alba", { "nuxt.config.ts": config("{}") })];
+
+        expect(flagged(["deploy-alba.yml"], apps)).toEqual([]);
+    });
+
+    it("leaves an app with no deploy workflow alone, since it never reaches production", () => {
+        const apps = [
+            app("wp-editor", { "nuxt.config.ts": "export default defineNuxtConfig({});\n" }),
+        ];
+
+        expect(flagged(["deploy-alba.yml", "ci.yml"], apps)).toEqual([]);
+    });
 });

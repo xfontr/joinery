@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-12-06T16:08:19.342Z",
+    "syncedAt": "2026-12-07T14:55:41.952Z",
     "milestone": "Marina Roustan",
     "issues": [
         {
@@ -559,13 +559,13 @@
             "number": 589,
             "title": "[OWNER] Review the build as a whole",
             "url": "https://github.com/xfontr/joinery/issues/589",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "build-review"
             ],
             "createdAt": "2026-12-02T16:42:30Z",
-            "closedAt": null,
+            "closedAt": "2026-12-07T14:55:29Z",
             "activity": [],
             "blockedBy": [
                 {

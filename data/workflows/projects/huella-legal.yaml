@@ -11,6 +11,13 @@ switches:
   i18n: false
 
 settled:
+  site-icons:
+    status: done
+    on: 2026-12-07
+    note: favicon.ico, apple-touch-icon.png and site.webmanifest shipped in public/ before the block joined the template.
+  build-review:
+    status: skipped
+    note: Added to the template after the site had been live for weeks.
   ci-deploy:
     status: done
     on: 2026-10-01

@@ -9,6 +9,7 @@
   "sideEffects": false,
   "imports": {
     "#app": "nuxt/app",
+    "#app/composables/fetch": "nuxt/app",
     "#features/*": "./src/features/*.ts"
   },
   "exports": {

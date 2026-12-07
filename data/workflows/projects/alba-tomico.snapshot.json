@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-12-04T18:24:56.855Z",
+    "syncedAt": "2026-12-07T15:03:06.355Z",
     "milestone": "Alba Tomico",
     "issues": [
         {
@@ -279,13 +279,13 @@
             "number": 573,
             "title": "Cutover runbook",
             "url": "https://github.com/xfontr/joinery/issues/573",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "not_planned",
             "caps": [
                 "cutover-runbook"
             ],
             "createdAt": "2026-11-30T21:32:28Z",
-            "closedAt": null,
+            "closedAt": "2026-12-07T14:55:32Z",
             "activity": [],
             "blockedBy": [
                 {
@@ -350,19 +350,19 @@
             "number": 576,
             "title": "[OWNER] Approve the release",
             "url": "https://github.com/xfontr/joinery/issues/576",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "go-live"
             ],
             "createdAt": "2026-11-30T21:41:22Z",
-            "closedAt": null,
+            "closedAt": "2026-12-07T14:55:34Z",
             "activity": [],
             "blockedBy": [
                 {
                     "number": 573,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-07T14:55:32Z"
                 },
                 {
                     "number": 575,

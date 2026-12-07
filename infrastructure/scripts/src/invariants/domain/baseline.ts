@@ -152,3 +152,22 @@ export const baselineDependents = (manifests: { path: string; manifest: unknown 
                   },
               ];
     });
+
+/** An app with a `deploy-<app>.yml` whose `nuxt.config.ts` doesn't load the baseline, which holds the favicon check. */
+export const deployedWithoutBaseline = (workflows: string[], apps: NuxtSources[]): Finding[] =>
+    apps.flatMap(({ app, files }) => {
+        const workflow = `deploy-${posix.basename(app)}.yml`;
+        if (!workflows.includes(workflow)) return [];
+
+        const config = files.find(({ path }) => path === "nuxt.config.ts");
+        if (config?.text.includes(`"${BASELINE}"`)) return [];
+
+        return [
+            {
+                id: "baseline-not-deployed",
+                title: `A deployed app doesn't load ${BASELINE}`,
+                detail: `${app} deploys through .github/workflows/${workflow} but its nuxt.config.ts doesn't list "${BASELINE}" in modules, so nothing stops a production build without a favicon.`,
+                evidence: [`${app}/nuxt.config.ts`],
+            },
+        ];
+    });

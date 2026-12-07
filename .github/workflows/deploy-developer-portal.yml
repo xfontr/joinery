@@ -57,6 +57,7 @@ jobs:
             - name: Prerender the site
               run: pnpm exec nx build-static @joinery/developer-portal
               env:
+                  NUXT_SITE_ENV: production
                   NUXT_PUBLIC_REPO_URL: ${{ github.server_url }}/${{ github.repository }}
 
             # Published by the portfolio's deploy beneath `/portal/`, since the view switch's

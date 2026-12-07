@@ -1,0 +1,14 @@
+at,rule,project,severity,fixable,caller
+2026-12-07,@typescript-eslint/no-unsafe-assignment,nuxt,error,0,claude-code
+2026-12-07,@typescript-eslint/no-unsafe-call,nuxt,error,0,claude-code
+2026-12-07,@typescript-eslint/no-unsafe-member-access,nuxt,error,0,claude-code
+2026-12-07,@typescript-eslint/no-unsafe-member-access,nuxt,error,0,claude-code
+2026-12-07,@typescript-eslint/no-unsafe-member-access,nuxt,error,0,claude-code
+2026-12-07,@typescript-eslint/no-unsafe-member-access,nuxt,error,0,claude-code
+2026-12-07,sonarjs/cognitive-complexity,configs,error,0,claude-code
+2026-12-07,format/prettier,configs,error,1,claude-code
+2026-12-07,@typescript-eslint/no-unsafe-return,configs,error,0,claude-code
+2026-12-07,@typescript-eslint/no-unsafe-argument,configs,error,0,claude-code
+2026-12-07,@typescript-eslint/no-unused-vars,configs,error,0,claude-code
+2026-12-07,sonarjs/unused-import,configs,error,0,claude-code
+2026-12-07,format/prettier,configs,error,1,claude-code

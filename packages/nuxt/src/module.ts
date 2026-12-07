@@ -1,10 +1,12 @@
 import { defineNuxtModule } from "@nuxt/kit";
 import type { ModuleDependencies, Nuxt } from "@nuxt/schema";
 import type { Feature } from "./feature";
+import cachedFetch from "#features/cachedFetch/module";
 import env, { type EnvOptions } from "#features/env/module";
 import errorHead from "#features/errorHead/module";
 import head, { type HeadOptions } from "#features/head/module";
 import hydration from "#features/hydration/module";
+import favicon from "./favicon";
 import performance from "#features/performance/module";
 import security from "#features/security/module";
 import seo, { type SeoOptions } from "#features/seo/module";
@@ -15,6 +17,7 @@ export interface ModuleOptions {
     seo?: SeoOptions;
     head?: HeadOptions | boolean;
     errorHead?: boolean;
+    cachedFetch?: boolean;
     performance?: boolean;
     hydration?: boolean;
     security?: boolean;
@@ -28,6 +31,7 @@ const FEATURES = {
     seo,
     head,
     errorHead,
+    cachedFetch,
     performance,
     hydration,
     security,
@@ -57,6 +61,7 @@ export default defineNuxtModule<ModuleOptions>({
         ) as ModuleDependencies,
 
     setup: (options, nuxt) => {
+        favicon.setup({}, nuxt);
         for (const [feature, value] of enabled(options)) feature.setup?.(value, nuxt);
     },
 });

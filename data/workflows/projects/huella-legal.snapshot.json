@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-12-07T10:33:07.608Z",
+    "syncedAt": "2026-12-07T14:57:23.654Z",
     "milestone": "Huella Legal",
     "issues": [
         {
@@ -1026,13 +1026,13 @@
             "number": 280,
             "title": "Decide whether @monorepo/observability ships a Nuxt module",
             "url": "https://github.com/xfontr/joinery/issues/280",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "not_planned",
             "caps": [
                 "observability"
             ],
             "createdAt": "2026-10-21T09:50:38Z",
-            "closedAt": null,
+            "closedAt": "2026-12-07T14:48:35Z",
             "activity": [],
             "blockedBy": [],
             "branch": false,
@@ -1855,7 +1855,7 @@
             "state": "closed",
             "reason": "completed",
             "caps": [
-                "staging-gate"
+                "ci-deploy"
             ],
             "createdAt": "2026-11-07T16:20:33Z",
             "closedAt": "2026-11-07T16:24:08Z",
