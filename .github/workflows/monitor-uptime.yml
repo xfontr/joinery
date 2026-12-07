@@ -35,7 +35,7 @@ jobs:
                   } >> "$GITHUB_STEP_SUMMARY"
 
                   while read -r app url; do
-                      status=$(curl --silent --location --output /dev/null --write-out '%{http_code}' \
+                      status=$(curl --silent --proto =https --proto-redir =https --location --output /dev/null --write-out '%{http_code}' \
                           --max-time 30 --retry 2 --retry-delay 10 "$url" || true)
                       echo "| $app | $url | $status |" >> "$GITHUB_STEP_SUMMARY"
                       if [[ "$status" != 200 ]]; then

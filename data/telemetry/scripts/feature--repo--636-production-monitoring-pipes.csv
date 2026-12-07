@@ -17,3 +17,8 @@ at,script,command,target,flags,area,caller,exit,outcome,error,ms
 2026-12-07,issue,pick,,title,repo,claude-code,1,crash,gh:exit,3692
 2026-12-07,issue,pick,,title,repo,claude-code,1,crash,gh:exit,4262
 2026-12-07,issue,pick,,title,repo,claude-code,0,ok,,14110
+2026-12-07,map,,,,repo,claude-code,0,ok,,715
+2026-12-07,map,,,check,repo,claude-code,0,ok,,207
+2026-12-07,tasks,check,,,repo,claude-code,0,ok,,11717
+2026-12-07,ship,,,,repo,claude-code,1,finding,,384727
+2026-12-07,ci-failures,,,,repo,claude-code,1,finding,,1661

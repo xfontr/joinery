@@ -30,14 +30,14 @@ jobs:
                   set -euo pipefail
                   while read -r app url; do
                       sitemap="${url%/}/sitemap.xml"
-                      if ! curl --silent --fail --location --max-time 60 "$sitemap" > sitemap.xml; then
+                      if ! curl --silent --fail --proto =https --proto-redir =https --location --max-time 60 "$sitemap" > sitemap.xml; then
                           echo "::notice::$app has no $sitemap, so only its home page is checked"
                           echo "$url" >> pages.txt
                           continue
                       fi
                       python3 -I -c '
                   import sys, xml.etree.ElementTree as ET
-                  for loc in ET.parse(sys.argv[1]).iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc"):
+                  for loc in (el for el in ET.parse(sys.argv[1]).iter() if el.tag.endswith("}loc")):
                       print(loc.text.strip())
                   ' sitemap.xml >> pages.txt
                   done < "$URLS"
