@@ -25,7 +25,7 @@ Two scheduled workflows check production from outside, and Grafana stays where t
 | Piece | What it does |
 | --- | --- |
 | [`production-urls`](../../.github/actions/production-urls/action.yml) | For each `.github/workflows/deploy-<app>.yml`, reads the URL of the latest successful GitHub deployment to environment `<app>`. Fails when a deploy workflow has none |
-| [`monitor-uptime.yml`](../../.github/workflows/monitor-uptime.yml) | Hourly. Every production URL must answer 200 after redirects, with two retries |
+| [`monitor-uptime.yml`](../../.github/workflows/monitor-uptime.yml) | Hourly. Every production URL must answer 200 after redirects, with two retries, and render some visible text, so a blank page that answers 200 still fails. A failing app gets one open `incident` issue, assigned to the owner and closed by the next run that passes |
 | [`monitor-links.yml`](../../.github/workflows/monitor-links.yml) | Weekly. Lists every page in each site's `/sitemap.xml` and runs lychee over the links on them, outbound ones included. A site without a sitemap gets its home page checked |
 
 - **No hand-kept list.** The URLs come from the deployments that the deploy workflows already

@@ -15,6 +15,7 @@ jobs:
         permissions:
             contents: read
             deployments: read
+            issues: write
         steps:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
               with:
@@ -24,24 +25,70 @@ jobs:
             - id: production
               uses: ./.github/actions/production-urls
 
-            - env:
+            # A blank page still answers 200, so the page itself has to look rendered
+            - id: check
+              env:
                   URLS: ${{ steps.production.outputs.file }}
               run: |
                   set -euo pipefail
+                  results="$RUNNER_TEMP/uptime.tsv"
+                  : > "$results"
                   down=0
                   {
-                      echo "| App | URL | Status |"
-                      echo "| --- | --- | --- |"
+                      echo "| App | URL | Status | Problem |"
+                      echo "| --- | --- | --- | --- |"
                   } >> "$GITHUB_STEP_SUMMARY"
 
                   while read -r app url; do
-                      status=$(curl --silent --proto =https --proto-redir =https --location --output /dev/null --write-out '%{http_code}' \
+                      body="$RUNNER_TEMP/$app.html"
+                      status=$(curl --silent --proto =https --proto-redir =https --location --output "$body" --write-out '%{http_code}' \
                           --max-time 30 --retry 2 --retry-delay 10 "$url" || true)
-                      echo "| $app | $url | $status |" >> "$GITHUB_STEP_SUMMARY"
                       if [[ "$status" != 200 ]]; then
-                          echo "::error::$app answered $status at $url"
+                          problem="answered $status"
+                      else
+                          problem=$(python3 -I -c '
+                  import html, re, sys
+                  page = open(sys.argv[1], encoding="utf-8", errors="replace").read()
+                  body = re.search(r"<body[^>]*>(.*)</body>", page, re.S | re.I)
+                  text = re.sub(r"<(script|style|noscript|template)\b.*?</\1>", "", body.group(1) if body else page, flags=re.S | re.I)
+                  if not html.unescape(re.sub(r"<[^>]+>", " ", text)).strip():
+                      print("rendered no visible text")
+                  ' "$body")
+                      fi
+                      printf '%s\t%s\t%s\n' "$app" "$url" "$problem" >> "$results"
+                      echo "| $app | $url | $status | ${problem:-—} |" >> "$GITHUB_STEP_SUMMARY"
+                      if [[ -n "$problem" ]]; then
+                          echo "::error::$app $problem at $url"
                           down=1
                       fi
                   done < "$URLS"
 
-                  exit "$down"
+                  echo "results=$results" >> "$GITHUB_OUTPUT"
+                  echo "down=$down" >> "$GITHUB_OUTPUT"
+
+            # One open issue per app while it's down, closed by the first green run after
+            - if: always() && steps.check.outputs.results
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  GH_REPO: ${{ github.repository }}
+                  OWNER: ${{ github.repository_owner }}
+                  RESULTS: ${{ steps.check.outputs.results }}
+                  RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+              run: |
+                  set -euo pipefail
+                  gh label create incident --color B60205 --description "A production site failed its uptime check" --force > /dev/null
+
+                  while IFS=$'\t' read -r app url problem; do
+                      title="Production down: $app"
+                      number=$(gh issue list --label incident --state open --limit 100 --json number,title \
+                          --jq "map(select(.title == \"$title\"))[0].number // empty")
+                      if [[ -n "$problem" && -z "$number" ]]; then
+                          gh issue create --title "$title" --label incident --assignee "$OWNER" \
+                              --body "$url $problem in [this run]($RUN_URL). The next run that passes closes this issue."
+                      elif [[ -z "$problem" && -n "$number" ]]; then
+                          gh issue close "$number" --comment "$url passes again in [this run]($RUN_URL)."
+                      fi
+                  done < "$RESULTS"
+
+            - if: steps.check.outputs.down == '1'
+              run: exit 1
