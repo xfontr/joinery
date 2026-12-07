@@ -30,7 +30,6 @@ The tokens and their contrast table are in [`DESIGN.md`](./DESIGN.md); every tok
 | `pnpm preview` | Preview the production build |
 | `pnpm test` | Vitest. `pnpm test:coverage` adds coverage |
 | `pnpm test:e2e` | Playwright against `.output/`. Build first, or run `nx test:e2e` |
-| `pnpm exec nx nuxt-prepare @joinery/alba-tomico` | Regenerate `.nuxt` by hand; Nx already runs it before lint, typecheck, test and build |
 
 ## Environment
 

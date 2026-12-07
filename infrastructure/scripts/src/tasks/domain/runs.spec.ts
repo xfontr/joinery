@@ -77,14 +77,15 @@ describe("loadOf", () => {
 });
 
 describe("checkExit", () => {
-    it("fails with the first failed Nx step's code even when docs:map passes", () => {
-        expect(checkExit([0, 1], 0)).toBe(1);
-        expect(checkExit([2], 0)).toBe(2);
+    it("fails with the first failed Nx step's code even when the trailing checks pass", () => {
+        expect(checkExit([0, 1], [0, 0])).toBe(1);
+        expect(checkExit([2], [0, 0])).toBe(2);
     });
 
-    it("fails on drift alone, and on a step a signal ended", () => {
-        expect(checkExit([0, 0], 1)).toBe(1);
-        expect(checkExit([0, null], 0)).toBe(1);
-        expect(checkExit([0, 0], 0)).toBe(0);
+    it("fails on one trailing check alone, and on a step a signal ended", () => {
+        expect(checkExit([0], [0, 1])).toBe(1);
+        expect(checkExit([0], [1, 0])).toBe(1);
+        expect(checkExit([0, null], [0, 0])).toBe(1);
+        expect(checkExit([0], [0, 0])).toBe(0);
     });
 });

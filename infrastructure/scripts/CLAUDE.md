@@ -6,8 +6,6 @@ See [README.md](./README.md) for the layout rule and the per-script docs it link
 - **This is CLI tooling, not a library.** Nothing in the workspace imports it — scripts are run as
   CLIs, which is also why it's `infrastructure/` rather than `packages/`, same reasoning as
   [`translations`](../translations/CLAUDE.md).
-- `private: true` and outside `nx release`'s `packages/*`, so it has **no `CHANGELOG.md` and no
-  version to bump**.
 - **One folder per script, laid out entry → command → `adapters/` → `domain/`** — the README has the
   layout and [`0004`](../../docs/decisions/0004-scripts-architecture.md) the reasoning. There is no
   `helpers/`, no `types/` and no `constants.ts` here; 0004 says why each was rejected, so don't re-add
@@ -23,8 +21,3 @@ See [README.md](./README.md) for the layout rule and the per-script docs it link
   Extract and test any real logic a script grows (a parser, a diff, a mapping or a formatting
   decision), keeping the spec beside its subject; don't write specs that assert a mock of `gh` against
   itself.
-- Tagged `type:tooling`, so it may depend only on `@joinery/configs`. Nothing else may depend on
-  `type:tooling` — it's a leaf nothing imports, enforced the same way `type:infra` is.
-- The TODO/FIXME push gate is **not** here any more. It's a few lines of `awk` in
-  [`.husky/pre-push`](../../.husky/pre-push), which only points at `pnpm issue:add` in its error
-  message.

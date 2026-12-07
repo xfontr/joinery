@@ -14,7 +14,6 @@ Nuxt 4 redesign of the Huella Legal blog, fed by WordPress. Spanish only.
 | `pnpm test:e2e` | Playwright against `.output/`. Build first, or run `nx test:e2e` |
 | `pnpm storybook` | Storybook on port 6007; `pnpm build:storybook` for a static build |
 | `pnpm cache:clear` | Empty the local `articles` and `content` caches so the next request rereads WordPress |
-| `pnpm exec nx nuxt-prepare @joinery/huella-legal` | Regenerate `.nuxt` by hand; Nx already runs it before lint, typecheck, test and build |
 
 ### Dev mocks
 

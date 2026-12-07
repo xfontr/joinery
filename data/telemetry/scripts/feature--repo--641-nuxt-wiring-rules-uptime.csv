@@ -1,0 +1,13 @@
+at,script,command,target,flags,area,caller,exit,outcome,error,ms
+2026-12-07,issue,pick,,title,repo,claude-code,1,refused,,833
+2026-12-07,issue,pick,,project=repo;title;type=feature,repo,claude-code,1,crash,gh:exit,3366
+2026-12-07,issue,pick,,project=repo;title;type=feature,repo,claude-code,1,crash,gh:exit,3417
+2026-12-07,map,,,,repo,claude-code,0,ok,,427
+2026-12-07,map,,,check,repo,claude-code,0,ok,,235
+2026-12-07,invariants,,,,repo,claude-code,0,ok,,241
+2026-12-07,tasks,check,,,repo,claude-code,0,ok,,116550
+2026-12-07,tasks,unused:check,,outputStyle,repo,claude-code,0,ok,,1189
+2026-12-07,tasks,unused:check,,outputStyle,repo,claude-code,0,ok,,1842
+2026-12-07,map,,,check,repo,claude-code,0,ok,,198
+2026-12-07,invariants,,,,repo,claude-code,0,ok,,308
+2026-12-07,tasks,check,,,repo,claude-code,0,ok,,1977

@@ -1,210 +1,85 @@
 # 🤖 Working in this repo
 
 Architecture, boundaries, commands and release rules live in [README.md](./README.md), and every
-project has its own README — read those first. This file only holds what they don't say, or what
-gets got wrong anyway. Shared checks live in scripts and CI; Claude additionally uses
-[`.claude/settings.json`](./.claude/settings.json), two `PostToolUse` hooks for earlier feedback
-and a `PreToolUse` guard that keeps agents off live systems.
+project has its own README — read those first. This file holds only what no check enforces: lint,
+`invariants:check`, `docs:map --check`, the git hooks and the hooks in
+[`.claude/settings.json`](./.claude/settings.json) catch the rest, and their messages say the fix.
 
 ## Style
 
-- 4-space indent, double quotes, semicolons, 100 columns. Prettier enforces it as an ESLint rule
-  through `@joinery/configs`, so `pnpm exec eslint --fix`, run from the project's directory since
-  the root has no `eslint` binary, settles any argument. There is no
-  `.prettierrc`, so a Prettier editor extension would format with its own defaults; the workspace
-  settings turn it off and leave formatting to the ESLint extension.
+- Prettier runs as an ESLint rule, so `pnpm exec eslint --fix` settles formatting. Run it from the
+  project's directory: the root has no `eslint` binary.
 - `package.json` files are 2-space because pnpm rewrites them that way. Leave them alone.
-- **A comment carries one fact that isn't in the code, in one sentence.** See
-  [💬 Comments](#comments).
-- Same rule for docs. When writing or editing markdown, follow the `house-docs` skill.
+- Markdown follows the `house-docs` skill.
 
 ## Comments
 
-Default to none. **A comment carries one fact that isn't in the code, in one sentence.** The rule is
-not "a comment must justify its line" — that one is satisfied by writing a better argument, which is
-how `infrastructure/scripts` reached one comment line per four lines of code.
-[`0009`](./docs/decisions/0009-comment-discipline.md) has the measurement.
+Default to none. **A comment carries one fact that isn't in the code, in one sentence.**
+[`0009`](./docs/decisions/0009-comment-discipline.md) has the reasoning and the `comment-cleanup`
+skill runs the pass.
 
-- The keep-test is **whether the next reader can reconstruct it from present state.** History and
-  outside constraint can't be: what a scanner flagged, the bug behind a strange sort order, a trap
-  in a type, units a type can't express, "do not simplify this", cross-file sync obligations.
-- Never restate the code, the names, or the signature. No `// loop over users`, no `// end if`. A
-  human reads the line faster than the comment, and so does an agent.
-- Never argue. A comment informs the next reader; it does not persuade a critic that the decision
-  was right. That belongs in the PR or in a decision report.
-- Never repeat what a README, a `CLAUDE.md` or a decision report already says. It's a third copy, free to
-  drift, and both readers reach the original anyway.
-- Never address the diff. "Updated to v2", "as requested" belong in the commit message. Every
-  comment must read correctly to someone opening the file cold in a year.
-- Never point at a moving target — a spec section, a design doc, or *another comment*. Encode the
-  fact. Ticket IDs and stable README paths are fine as trailing breadcrumbs.
-- One sentence, two at most. A cap, not a target: nobody reads a five-line comment, and a fact that
-  doesn't get read might as well not be written. A rationale with more than one part becomes several
-  short comments next to the lines each part governs, not one paragraph above all of them. The cap
-  is on the sentence, not the line — wrap at ~100 columns like everything else here; a 150-character
-  one-liner is the same comment with the breaks deleted.
-- A comment asserting how an API or a tool behaves is a claim, and a wrong one is worse than none.
-  Verify it before writing or rewording it; if you can't, leave the existing wording alone.
+- Keep it only if the next reader can't reconstruct it from present state: history, an outside
+  constraint, a trap in a type, units, "do not simplify this", a cross-file sync obligation.
+- Never restate the code, argue for a decision, repeat a README, address the diff or point at
+  another comment.
+- A comment claiming how an API or tool behaves must be verified first; if you can't, leave the
+  existing wording alone.
 - One-line summary on a public function or endpoint: fine.
-- **`TODO` and `FIXME` never survive a push** — [`.husky/pre-push`](./.husky/pre-push) fails on
-  any added one. Fine while you work; before pushing, file it with `pnpm issue:add` and delete the
-  comment. Never delete one without filing it.
-
-`packages/content` and `apps/huella-legal` sit at 4–6% comment lines and are the calibration; a file
-far outside that is worth opening. The `comment-cleanup` skill runs the pass.
+- A `TODO` or `FIXME` is fine while you work. Before handing over, file it with `pnpm issue:add` and
+  delete it; never delete one unfiled.
 
 ## Things that look reasonable and are wrong here
 
-- **Never add a build step to a package.** `packages/*` export raw TypeScript/Vue source; consumers
-  compile them. No `build` script, no `dist/`, no `tsup`/`unbuild`, no `main`/`types` fields — the
-  `exports` map points straight at source.
-- **Never add a lifecycle script** (`postinstall`, `prepare`, `prepublish`). Every CI workflow
-  installs with `--ignore-scripts`, so anything hung off one works locally and silently does nothing
-  in CI. There are none in the workspace today; keep it that way.
-- **Never hand-edit [`docs/FEATURES.md`](./docs/FEATURES.md).** `pnpm docs:map` renders it and CI
-  runs `pnpm docs:map --check`, so an edit survives exactly until the next render. A capability with
-  no doc shows as `—`; the fix is to write the missing doc where it belongs, then re-render — never
-  to fill the cell in.
-- **Never hand-edit a `CHANGELOG.md` or a `version`.** `nx release` derives both from Conventional
-  Commit messages. Releases run from the **Release** workflow (`workflow_dispatch`), never locally.
 - **Never write a secret, or a value that changes per environment, into the repo.** Tokens, API
   keys, the user half of a credential, and anything that differs between dev, preview and
   production — or that switches a feature off when unset — are env vars with no default;
   `.env.example` documents the names and nothing else. A public value that is the same in every
-  environment, such as a vendor's API base URL or a project ID, is a literal in the config, where
-  changing it is one reviewed line rather than a dashboard edit.
+  environment, such as a vendor's API base URL or a project ID, is a literal in the config.
 - **Never raise git.** Branching, committing, pushing, PRs and releases belong to the user and they
-  do not want them suggested, offered, prepared for or asked about. Answer the question or change
-  the code and stop there — an unprompted "want me to branch off and apply this?" is noise, not
-  helpfulness. Act on any of it only when asked in those words; the branch and commit rules under
-  [⌨️ Commands](#commands) are reference for when that happens, not a prompt to bring it up.
-  A `/ship-issue` run is that ask, and only its ship step acts on it; so is "finish", which runs
-  the `finish` skill.
+  do not want them suggested, offered, prepared for or asked about. Act on any of it only when
+  asked in those words; a `/ship-issue` run's ship step and "finish" (the `finish` skill) are that
+  ask. [`docs/guides/change-lifecycle.md`](./docs/guides/change-lifecycle.md) has the branch, commit
+  and push rules for when it happens.
 - **Never invent structure the repo already solves.** A new file or folder copies the closest
   existing precedent — a huella-legal layer, a developer-portal folder, a scripts
   `domain/`/`adapters/` split — and keeps its naming. A folder shape found nowhere in the repo
-  needs the user's agreement first. The settled naming rules are in
+  needs the user's agreement first. Naming rules are in
   [`docs/concepts/conventions.md`](./docs/concepts/conventions.md).
-- **Never screenshot a feature you built to check it.** Nobody looks at those, Claude included;
-  lint, specs and the build are the check. Screenshots the work itself calls for, such as benchmark
-  captures or lab pages for the owner's review, are a different thing and stay.
-- **Never build from a lab without its checklist.** A ticket that names a `/lab/...` path gets a
-  `## Lab checklist` comment listing every lab page's features before any code, and every box
-  ticked before the PR; `start-issue` step 4 has the shape and a hook enforces it.
-- **Never write a decision report unprompted.** Only when the user asks for one; you may ask whether
-  they want one, but never write it on your own judgement. A `/ship-issue` run on a `spike` ticket
-  is that ask.
+- **Never screenshot a feature you built to check it.** Lint, specs and the build are the check.
+  Screenshots the work itself calls for, such as benchmark captures or lab pages for the owner's
+  review, stay.
+- **Never build from a lab without its checklist.** A ticket that names a `/lab/...` path gets its
+  `## Lab checklist` comment before any code; `start-issue` step 4 has the shape.
+- **Never write a decision report unprompted.** You may ask whether the user wants one. A
+  `/ship-issue` run on a `spike` ticket is that ask.
 
 ## Dependencies
 
 - **Prefer a maintained library to hand-rolled code.** For a solved problem — parsing, decoding,
-  escaping, validation, dates — add the package to the project that needs it, without asking. A new
-  dependency is not a cost to argue down; reimplementing one is. A short dependency list is not a
-  reason to keep it short.
+  escaping, validation, dates — add the package to the project that needs it, without asking.
 - Internal: `"@joinery/x": "workspace:*"`. Every project also has `@joinery/configs` in
   `devDependencies`.
 - Shared third-party (nuxt, vue, typescript, vitest, playwright, eslint, node types, hono):
-  `"catalog:"`,
-  pinned once in `pnpm-workspace.yaml`. Adding or bumping a catalog entry is an Nx `sharedGlobals`
-  input — it invalidates every project's cache, which is intended but worth knowing before you
-  bump something to fix one package.
+  `"catalog:"`, pinned once in `pnpm-workspace.yaml`. A catalog change invalidates every project's
+  Nx cache.
 - Everything else: a version range in the package that needs it.
 
 ## Commands
 
-`pnpm lint | typecheck | test | build` at the root run against **affected** projects only — what
-changed since `master`, same as CI and the pre-push hook.
+Root `pnpm lint | typecheck | test | build` run on **affected** projects only, as CI and pre-push do.
 
 | Need | Command |
 | --- | --- |
-| Is my change green? | `pnpm check` — lint, typecheck and test on affected projects with failing output inline, then `docs:map --check` |
+| Is my change green? | `pnpm check` — lint, typecheck and test on affected projects with failures inline, then `docs:map --check` and `invariants:check` |
 | What an issue says and points at | `pnpm issue:brief [number]` — no number reads it off the branch |
 | Why CI is red on a PR | `pnpm ci:failures [pr]` — no PR means the current branch's |
 | A new Nuxt app | `pnpm new:app <name> --kind=site\|static\|tool` — never by hand or by copying an app |
-| Branch off an issue | `pnpm issue:pick <number> [--type=…] [--project=…] [--title=…]` — only when asked |
 | A new worktree that won't lint | `pnpm worktree:prepare <path>`, from an installed checkout |
-| The whole workspace | `pnpm exec nx run-many -t <target>` |
 | One project | `pnpm exec nx <target> @joinery/<name>` |
 | What targets a project has | `pnpm exec nx show project @joinery/<name>` |
-| Why something rebuilt | `pnpm graph` |
 
-Reach for `pnpm check` over a bare `nx` call. Nx switches to `--outputStyle=summary` when it detects
-an agent, which prints only a log path per failed task; `check` asks for `static-failures-only`, so
-the errors arrive inline. It runs `eslint:lint` rather than `lint`, because `lint` is a nested
-`nx eslint:lint` that would pick `summary` again, and runs `nuxt-prepare` first, because
-`eslint:lint` lacks that dependency. A run with a cold cache can take longer than the shell's
-default two-minute timeout, so give it a longer one.
-
-Run `pnpm check` once, before handing work over, not after every edit. While iterating, run only the
-spec you touched with `pnpm exec vitest run <path>` from its project. Parallel sessions share one
-machine, so each extra full run slows every other session's.
-
-The rest of this section is reference for when the user asks for it, not licence to offer it.
-[`docs/guides/change-lifecycle.md`](./docs/guides/change-lifecycle.md) has the whole flow; these are
-the traps in it.
-
-- Branches must match `^(hotfix|fix|feature|release)/[^/]+/[0-9]+-.+`, and `master` is not
-  pushable. `pnpm issue:pick` builds `<type>/<area>/<issue number>-<slug>`, `<area>` being the
-  folder the issue's `app:`/`package:`/`infra:` label names, or `repo` without one. There is one gh
-  Project board, `Joinery`; a finite effort is a milestone, not a new board.
-- [`commitlint.config.mjs`](./commitlint.config.mjs) just extends `@commitlint/config-conventional`
-  with no overrides, and two of that preset's rules aren't obvious from a rejection message: the
-  **type is lower-case** and the **subject is not** sentence-case, start-case, Pascal-case or
-  upper-case — so `feat: add the thing` passes and `feat: Add the thing` does not. The type decides
-  the next version.
-- Pre-push runs lint, test and typecheck **in the working tree**, not the pushed commits, so an
-  uncommitted fix can pass a push whose commits are red. Only the `TODO`/`FIXME` scan is range-based.
-- CI runs lint, typecheck, **`test:coverage`** (so the 40% floor bites), **`build`** and `test:e2e`, plus
-  `pnpm docs:map --check`, `pnpm invariants:check` and `pnpm unused:check`, so a green push is not
-  yet a green pipeline — `apps/huella-legal` typechecks on build, which is where most of that
-  difference shows up. The first two also run in pre-commit, the third in pre-push.
-- A fresh clone gets no hooks until `pnpm quick-start` runs, because lifecycle scripts are banned
-  and `husky` has no `prepare` script to install itself.
-
-## The two places that must agree
-
-The root README's tag tables and workspace-layout block sit between `<!-- docs:map:… -->` markers
-and are rendered by `pnpm docs:map` from
-[`boundaries.ts`](./packages/configs/src/eslint/lib/boundaries.ts) and each project's
-`package.json` — `nx.tags` for the tables, `description` for its layout line. Edit those and
-re-render; CI's `docs:map --check` fails a hand edit between the markers, the way it does for
-`docs/FEATURES.md`.
-
-A Nuxt app's `tsconfig.json` is `files: []` plus references into `.nuxt/`, so anything that opens it
-fails while that directory is missing. Two mechanisms cover it. In [`nx.json`](./nx.json), `lint`,
-`typecheck`, `test`, `test:coverage` and `build` depend on a `nuxt-prepare` target that only
-exists where a project defines that script — currently every app: `alba-tomico`,
-`developer-portal`, `huella-legal`, `marina-roustan`, `wp-editor` and `portfolio`, plus the
-`forms` package, which is a Nuxt layer. Everything else
-is covered by
-[`prepareNuxt.mjs`](./packages/configs/src/vitest/setup/prepareNuxt.mjs), which every Vitest preset carries
-and which runs `nuxi prepare` when a project has a `nuxt.config.ts` and no `.nuxt`: the per-spec
-targets `@nx/vitest` generates, and a bare `pnpm vitest`. `pnpm new:app` writes the script; an
-app made any other way needs it added by hand, and Nx **silently drops** an edge naming a target a project doesn't have, so
-the symptom is `lint` failing to parse every file rather than anything mentioning `.nuxt`.
-[`0015`](./docs/decisions/0015-nuxt-prepare-wiring.md) has the measurements and
-[`0024`](./docs/decisions/0024-nuxt-prepare-test-edge.md) why `test` and `test:coverage` have the edge.
-
-## Skills
-
-| Skill | Use it when |
-| --- | --- |
-| `new-package` | Adding a project under `packages/`, `apps/` or `infrastructure/` |
-| `nuxt-module-route` | Adding a BFF route or a cached server import to a package's `src/nuxt/runtime` |
-| `writing-tests` | Adding or changing any `*.spec.ts` |
-| `house-docs` | Writing or editing any markdown |
-| `doc-drift-check` | A change altered a project's public surface — exports, CLI flags, config shape, documented commands |
-| `comment-cleanup` | Cleaning, pruning or auditing comments in a file, staged diff or PR before committing |
-| `github-issue` | Filing an issue *for* the user — the three templates. They file their own with `pnpm issue:add`, which is deliberately template-free |
-| `finish` | The owner says "finish": commit, push, open the PR and arm auto-merge, without asking |
-| `start-issue` | Starting work on a specific issue — from the branch you're on, or from a number, link or description |
-| `decision-report` | "Do a spike on this" — research an architectural question and write the answer to `docs/decisions/`. Filing the *issue* is `github-issue` |
-| `audit-report` | "Audit X", "static analysis of X" — a numbered findings list for one project, filed to `docs/audits/` and worked down finding by finding |
-| `benchmark` | "Benchmark X", "find references for X" — sourced from juried galleries, analysed site by site, synthesised into what to take and how; written up with `decision-report` |
-| `content-new-vendor` | Adding a CMS vendor to `@joinery/content` |
-| `i18n-new-vendor` | Adding a TMS vendor to `@joinery/i18n` |
-| `scripts-new-script` | Adding a repo-local CLI under `infrastructure/scripts` |
-| `configs-new-rule` | Adding, changing or scoping a lint rule in `@joinery/configs`, or turning a review finding into one |
-| `wp-bulk-edit` | A site-wide content pass on the blog through `@joinery/wp-editor`: open a changeset, write proposals in batches, validate |
-| `project-workflow` | Starting, ticketing, organising or reporting on an effort tracked in [`docs/workflows/`](./docs/workflows/README.md) — a site rebuild, a launch |
-| `ship-issue` | Taking issues to merged PRs unattended, as `/ship-issue <numbers>`. A saved workflow in [`.claude/workflows/`](./.claude/workflows/ship-issue.js), not a skill; see [agent setup](./docs/concepts/agent-setup.md#the-ship-issue-pipeline) |
+Reach for `pnpm check` over a bare `nx` call: Nx prints only a log path per failed task when it
+detects an agent, and `check` gets the errors inline. A cold cache can outrun the shell's two-minute
+default, so give it a longer timeout. Run it once, before handing work over; while iterating, run
+only the spec you touched with `pnpm exec vitest run <path>` from its project, since parallel
+sessions share one machine.

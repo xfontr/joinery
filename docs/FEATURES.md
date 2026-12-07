@@ -48,11 +48,8 @@ and are documented once in the [root README](../README.md#getting-started).
 | `pnpm release` | [`package.json`](../package.json) | [`README.md`](../README.md) |
 | `pnpm release:dry` | [`package.json`](../package.json) | [`README.md`](../README.md) |
 | `pnpm exec nx test:e2e @joinery/configs` | [`packages/configs/package.json`](../packages/configs/package.json) | [`packages/configs/README.md`](../packages/configs/README.md) |
-| `pnpm exec nx nuxt-prepare @joinery/forms` | [`packages/forms/package.json`](../packages/forms/package.json) | [`apps/alba-tomico/README.md`](../apps/alba-tomico/README.md) |
 | `pnpm exec nx preview @joinery/alba-tomico` | [`apps/alba-tomico/package.json`](../apps/alba-tomico/package.json) | [`apps/alba-tomico/README.md`](../apps/alba-tomico/README.md) |
-| `pnpm exec nx nuxt-prepare @joinery/alba-tomico` | [`apps/alba-tomico/package.json`](../apps/alba-tomico/package.json) | [`apps/alba-tomico/README.md`](../apps/alba-tomico/README.md) |
 | `pnpm exec nx test:e2e @joinery/alba-tomico` | [`apps/alba-tomico/package.json`](../apps/alba-tomico/package.json) | [`apps/alba-tomico/README.md`](../apps/alba-tomico/README.md) |
-| `pnpm exec nx nuxt-prepare @joinery/developer-portal` | [`apps/developer-portal/package.json`](../apps/developer-portal/package.json) | [`apps/developer-portal/README.md`](../apps/developer-portal/README.md) |
 | `pnpm exec nx test:e2e @joinery/developer-portal` | [`apps/developer-portal/package.json`](../apps/developer-portal/package.json) | [`apps/developer-portal/README.md`](../apps/developer-portal/README.md) |
 | `pnpm exec nx collect @joinery/developer-portal` | [`apps/developer-portal/package.json`](../apps/developer-portal/package.json) | [`apps/developer-portal/README.md`](../apps/developer-portal/README.md) |
 | `pnpm exec nx verify @joinery/developer-portal` | [`apps/developer-portal/package.json`](../apps/developer-portal/package.json) | [`apps/developer-portal/README.md`](../apps/developer-portal/README.md) |
@@ -61,16 +58,12 @@ and are documented once in the [root README](../README.md#getting-started).
 | `pnpm exec nx dev:api @joinery/huella-legal` | [`apps/huella-legal/package.json`](../apps/huella-legal/package.json) | [`apps/huella-legal/README.md`](../apps/huella-legal/README.md) |
 | `pnpm exec nx cache:clear @joinery/huella-legal` | [`apps/huella-legal/package.json`](../apps/huella-legal/package.json) | [`apps/huella-legal/README.md`](../apps/huella-legal/README.md) |
 | `pnpm exec nx preview @joinery/huella-legal` | [`apps/huella-legal/package.json`](../apps/huella-legal/package.json) | [`apps/huella-legal/README.md`](../apps/huella-legal/README.md) |
-| `pnpm exec nx nuxt-prepare @joinery/huella-legal` | [`apps/huella-legal/package.json`](../apps/huella-legal/package.json) | [`apps/huella-legal/README.md`](../apps/huella-legal/README.md) |
 | `pnpm exec nx test:e2e @joinery/huella-legal` | [`apps/huella-legal/package.json`](../apps/huella-legal/package.json) | [`apps/huella-legal/README.md`](../apps/huella-legal/README.md) |
 | `pnpm exec nx preview @joinery/marina-roustan` | [`apps/marina-roustan/package.json`](../apps/marina-roustan/package.json) | [`apps/marina-roustan/README.md`](../apps/marina-roustan/README.md) |
-| `pnpm exec nx nuxt-prepare @joinery/marina-roustan` | [`apps/marina-roustan/package.json`](../apps/marina-roustan/package.json) | [`apps/marina-roustan/README.md`](../apps/marina-roustan/README.md) |
 | `pnpm exec nx test:e2e @joinery/marina-roustan` | [`apps/marina-roustan/package.json`](../apps/marina-roustan/package.json) | [`apps/marina-roustan/README.md`](../apps/marina-roustan/README.md) |
-| `pnpm exec nx nuxt-prepare @joinery/portfolio` | [`apps/portfolio/package.json`](../apps/portfolio/package.json) | [`apps/alba-tomico/README.md`](../apps/alba-tomico/README.md) |
 | `pnpm exec nx test:e2e @joinery/portfolio` | [`apps/portfolio/package.json`](../apps/portfolio/package.json) | [`apps/portfolio/README.md`](../apps/portfolio/README.md) |
 | `pnpm exec nx dev:api @joinery/wp-editor` | [`apps/wp-editor/package.json`](../apps/wp-editor/package.json) | [`apps/wp-editor/README.md`](../apps/wp-editor/README.md) |
 | `pnpm exec nx mocks:reset @joinery/wp-editor` | [`apps/wp-editor/package.json`](../apps/wp-editor/package.json) | [`apps/wp-editor/README.md`](../apps/wp-editor/README.md) |
-| `pnpm exec nx nuxt-prepare @joinery/wp-editor` | [`apps/wp-editor/package.json`](../apps/wp-editor/package.json) | [`apps/wp-editor/README.md`](../apps/wp-editor/README.md) |
 | `pnpm exec nx editor @joinery/wp-editor` | [`apps/wp-editor/package.json`](../apps/wp-editor/package.json) | [`apps/wp-editor/README.md`](../apps/wp-editor/README.md) |
 | `pnpm exec nx editor:dev @joinery/wp-editor` | [`apps/wp-editor/package.json`](../apps/wp-editor/package.json) | [`apps/wp-editor/README.md`](../apps/wp-editor/README.md) |
 | `pnpm exec nx lighthouse:compare @joinery/scripts` | [`infrastructure/scripts/package.json`](../infrastructure/scripts/package.json) | [`infrastructure/scripts/README.md`](../infrastructure/scripts/README.md) |
@@ -129,21 +122,21 @@ shortest statement of how a task is meant to go here.
 
 | Capability | Declared in | Explained in |
 | --- | --- | --- |
-| `/audit-report` | [`.claude/skills/audit-report/SKILL.md`](../.claude/skills/audit-report/SKILL.md) | [`CLAUDE.md`](../CLAUDE.md) |
+| `/audit-report` | [`.claude/skills/audit-report/SKILL.md`](../.claude/skills/audit-report/SKILL.md) | [`docs/audits/README.md`](../docs/audits/README.md) |
 | `/benchmark` | [`.claude/skills/benchmark/SKILL.md`](../.claude/skills/benchmark/SKILL.md) | [`CLAUDE.md`](../CLAUDE.md) |
 | `/comment-cleanup` | [`.claude/skills/comment-cleanup/SKILL.md`](../.claude/skills/comment-cleanup/SKILL.md) | [`CLAUDE.md`](../CLAUDE.md) |
-| `/configs-new-rule` | [`.claude/skills/configs-new-rule/SKILL.md`](../.claude/skills/configs-new-rule/SKILL.md) | [`CLAUDE.md`](../CLAUDE.md) |
-| `/content-new-vendor` | [`.claude/skills/content-new-vendor/SKILL.md`](../.claude/skills/content-new-vendor/SKILL.md) | [`CLAUDE.md`](../CLAUDE.md) |
-| `/decision-report` | [`.claude/skills/decision-report/SKILL.md`](../.claude/skills/decision-report/SKILL.md) | [`CLAUDE.md`](../CLAUDE.md) |
-| `/doc-drift-check` | [`.claude/skills/doc-drift-check/SKILL.md`](../.claude/skills/doc-drift-check/SKILL.md) | [`CLAUDE.md`](../CLAUDE.md) |
+| `/configs-new-rule` | [`.claude/skills/configs-new-rule/SKILL.md`](../.claude/skills/configs-new-rule/SKILL.md) | [`packages/configs/README.md`](../packages/configs/README.md) |
+| `/content-new-vendor` | [`.claude/skills/content-new-vendor/SKILL.md`](../.claude/skills/content-new-vendor/SKILL.md) | [`packages/content/README.md`](../packages/content/README.md) |
+| `/decision-report` | [`.claude/skills/decision-report/SKILL.md`](../.claude/skills/decision-report/SKILL.md) | [`docs/decisions/README.md`](../docs/decisions/README.md) |
+| `/doc-drift-check` | [`.claude/skills/doc-drift-check/SKILL.md`](../.claude/skills/doc-drift-check/SKILL.md) | [`docs/concepts/agent-setup.md`](../docs/concepts/agent-setup.md) |
 | `/finish` | [`.claude/skills/finish/SKILL.md`](../.claude/skills/finish/SKILL.md) | [`CLAUDE.md`](../CLAUDE.md) |
-| `/github-issue` | [`.claude/skills/github-issue/SKILL.md`](../.claude/skills/github-issue/SKILL.md) | [`CLAUDE.md`](../CLAUDE.md) |
+| `/github-issue` | [`.claude/skills/github-issue/SKILL.md`](../.claude/skills/github-issue/SKILL.md) | [`infrastructure/scripts/src/issue/README.md`](../infrastructure/scripts/src/issue/README.md) |
 | `/house-docs` | [`.claude/skills/house-docs/SKILL.md`](../.claude/skills/house-docs/SKILL.md) | [`CLAUDE.md`](../CLAUDE.md) |
-| `/i18n-new-vendor` | [`.claude/skills/i18n-new-vendor/SKILL.md`](../.claude/skills/i18n-new-vendor/SKILL.md) | [`CLAUDE.md`](../CLAUDE.md) |
-| `/new-package` | [`.claude/skills/new-package/SKILL.md`](../.claude/skills/new-package/SKILL.md) | [`CLAUDE.md`](../CLAUDE.md) |
-| `/nuxt-module-route` | [`.claude/skills/nuxt-module-route/SKILL.md`](../.claude/skills/nuxt-module-route/SKILL.md) | [`CLAUDE.md`](../CLAUDE.md) |
-| `/project-workflow` | [`.claude/skills/project-workflow/SKILL.md`](../.claude/skills/project-workflow/SKILL.md) | [`CLAUDE.md`](../CLAUDE.md) |
-| `/scripts-new-script` | [`.claude/skills/scripts-new-script/SKILL.md`](../.claude/skills/scripts-new-script/SKILL.md) | [`CLAUDE.md`](../CLAUDE.md) |
+| `/i18n-new-vendor` | [`.claude/skills/i18n-new-vendor/SKILL.md`](../.claude/skills/i18n-new-vendor/SKILL.md) | [`packages/i18n/README.md`](../packages/i18n/README.md) |
+| `/new-package` | [`.claude/skills/new-package/SKILL.md`](../.claude/skills/new-package/SKILL.md) | [`docs/audits/2026-09-25-docs.md`](../docs/audits/2026-09-25-docs.md) |
+| `/nuxt-module-route` | [`.claude/skills/nuxt-module-route/SKILL.md`](../.claude/skills/nuxt-module-route/SKILL.md) | [`docs/audits/2026-09-25-docs.md`](../docs/audits/2026-09-25-docs.md) |
+| `/project-workflow` | [`.claude/skills/project-workflow/SKILL.md`](../.claude/skills/project-workflow/SKILL.md) | [`data/README.md`](../data/README.md) |
+| `/scripts-new-script` | [`.claude/skills/scripts-new-script/SKILL.md`](../.claude/skills/scripts-new-script/SKILL.md) | [`infrastructure/scripts/README.md`](../infrastructure/scripts/README.md) |
 | `/start-issue` | [`.claude/skills/start-issue/SKILL.md`](../.claude/skills/start-issue/SKILL.md) | [`CLAUDE.md`](../CLAUDE.md) |
-| `/wp-bulk-edit` | [`.claude/skills/wp-bulk-edit/SKILL.md`](../.claude/skills/wp-bulk-edit/SKILL.md) | [`CLAUDE.md`](../CLAUDE.md) |
-| `/writing-tests` | [`.claude/skills/writing-tests/SKILL.md`](../.claude/skills/writing-tests/SKILL.md) | [`CLAUDE.md`](../CLAUDE.md) |
+| `/wp-bulk-edit` | [`.claude/skills/wp-bulk-edit/SKILL.md`](../.claude/skills/wp-bulk-edit/SKILL.md) | [`apps/wp-editor/README.md`](../apps/wp-editor/README.md) |
+| `/writing-tests` | [`.claude/skills/writing-tests/SKILL.md`](../.claude/skills/writing-tests/SKILL.md) | [`.claude/agents/review-tests.md`](../.claude/agents/review-tests.md) |

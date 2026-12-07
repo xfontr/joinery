@@ -2,8 +2,6 @@ import { fileURLToPath } from "node:url";
 import { configDefaults, coverageConfigDefaults, defineConfig } from "vitest/config";
 import type { CoverageOptions } from "vitest/node";
 
-// A `globalSetup` path resolves against the consuming project's root, never against this file.
-const prepareNuxt = fileURLToPath(new URL("./setup/prepareNuxt.mjs", import.meta.url));
 const consoleGuard = fileURLToPath(new URL("./setup/consoleGuard.ts", import.meta.url));
 
 const FLOOR = { lines: 40, statements: 40, functions: 40, branches: 40 };
@@ -17,7 +15,6 @@ const createNodeConfig = () =>
         test: {
             globals: false,
             exclude: [...configDefaults.exclude, "dist/**/*"],
-            globalSetup: [prepareNuxt],
             setupFiles: [consoleGuard],
             coverage: {
                 provider: "v8",
