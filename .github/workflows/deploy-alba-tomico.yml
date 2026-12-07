@@ -19,7 +19,7 @@ jobs:
         permissions:
             contents: read
             deployments: write
-        uses: ./.github/workflows/deploy-nuxt-site.yml
+        uses: ./.github/workflows/shared-deploy-nuxt-site.yml
         with:
             app: alba-tomico
             site-id: ${{ vars.ALBA_TOMICO_NETLIFY_SITE_ID }}

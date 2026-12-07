@@ -1,4 +1,4 @@
-name: Deploy / Nuxt site
+name: Shared / Deploy Nuxt site
 
 # Called by each app's own `Deploy / <App>` workflow, which keeps the triggers and concurrency
 on:
@@ -64,7 +64,7 @@ jobs:
                   # and both workflows, less what only tests, lints or documents them
                   read_paths() {
                       printf '%s\n' "apps/$APP" package.json pnpm-lock.yaml pnpm-workspace.yaml .nvmrc \
-                          ".github/workflows/deploy-$APP.yml" .github/workflows/deploy-nuxt-site.yml
+                          ".github/workflows/deploy-$APP.yml" .github/workflows/shared-deploy-nuxt-site.yml
                       # shellcheck disable=SC2016 # the script's own template literals, not the shell's
                       node -e '
                           const { dependencies = {} } = require(`./apps/${process.argv[1]}/package.json`);
@@ -190,6 +190,21 @@ jobs:
                           environment_url: url,
                       });
                       core.setOutput("url", url);
+
+            # `PR / Lighthouse` measures each PR's preview against this, built with the same settings
+            - if: steps.changes.outputs.build == 'true' && github.event_name != 'pull_request'
+              env:
+                  BUILD_ENV: ${{ inputs.build-env }}
+                  BUILD_SECRETS: ${{ secrets.BUILD_SECRETS }}
+                  NX_SKIP_NX_CACHE: "true"
+                  NITRO_PRESET: netlify
+              run: |
+                  while IFS= read -r line; do
+                      # shellcheck disable=SC2163 # each line is KEY=value, which export takes whole
+                      [ -n "$line" ] && export "$line"
+                  done <<< "$BUILD_ENV"$'\n'"$BUILD_SECRETS"
+                  npx --yes "$NETLIFY_CLI" deploy --alias baseline --context deploy-preview \
+                      --filter "@joinery/$APP" --message "baseline ${GITHUB_SHA::7}"
 
             # `PR / Previews` lists this URL with every other app's in the PR's one previews comment.
             - if: steps.changes.outputs.build == 'true' && github.event_name == 'pull_request'

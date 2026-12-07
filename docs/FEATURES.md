@@ -73,6 +73,8 @@ and are documented once in the [root README](../README.md#getting-started).
 | `pnpm exec nx nuxt-prepare @joinery/wp-editor` | [`apps/wp-editor/package.json`](../apps/wp-editor/package.json) | [`apps/wp-editor/README.md`](../apps/wp-editor/README.md) |
 | `pnpm exec nx editor @joinery/wp-editor` | [`apps/wp-editor/package.json`](../apps/wp-editor/package.json) | [`apps/wp-editor/README.md`](../apps/wp-editor/README.md) |
 | `pnpm exec nx editor:dev @joinery/wp-editor` | [`apps/wp-editor/package.json`](../apps/wp-editor/package.json) | [`apps/wp-editor/README.md`](../apps/wp-editor/README.md) |
+| `pnpm exec nx docs-review:prepare @joinery/scripts` | [`infrastructure/scripts/package.json`](../infrastructure/scripts/package.json) | [`infrastructure/scripts/README.md`](../infrastructure/scripts/README.md) |
+| `pnpm exec nx docs-review:comment @joinery/scripts` | [`infrastructure/scripts/package.json`](../infrastructure/scripts/package.json) | [`infrastructure/scripts/README.md`](../infrastructure/scripts/README.md) |
 | `pnpm exec nx coverage @joinery/scripts` | [`infrastructure/scripts/package.json`](../infrastructure/scripts/package.json) | [`infrastructure/scripts/README.md`](../infrastructure/scripts/README.md) |
 | `pnpm exec nx tasks @joinery/scripts` | [`infrastructure/scripts/package.json`](../infrastructure/scripts/package.json) | [`infrastructure/scripts/README.md`](../infrastructure/scripts/README.md) |
 | `pnpm exec nx cli @joinery/scripts` | [`infrastructure/scripts/package.json`](../infrastructure/scripts/package.json) | [`infrastructure/scripts/README.md`](../infrastructure/scripts/README.md) |
@@ -105,15 +107,19 @@ GitHub Actions, named as the Actions tab shows them rather than by filename.
 | `Deploy / Developer portal` | [`.github/workflows/deploy-developer-portal.yml`](../.github/workflows/deploy-developer-portal.yml) | [`README.md`](../README.md) |
 | `Deploy / Huella Legal` | [`.github/workflows/deploy-huella-legal.yml`](../.github/workflows/deploy-huella-legal.yml) | [`README.md`](../README.md) |
 | `Deploy / Marina Roustan` | [`.github/workflows/deploy-marina-roustan.yml`](../.github/workflows/deploy-marina-roustan.yml) | [`apps/marina-roustan/README.md`](../apps/marina-roustan/README.md) |
-| `Deploy / Nuxt site` | [`.github/workflows/deploy-nuxt-site.yml`](../.github/workflows/deploy-nuxt-site.yml) | [`apps/huella-legal/README.md`](../apps/huella-legal/README.md) |
 | `Deploy / Portfolio` | [`.github/workflows/deploy-portfolio.yml`](../.github/workflows/deploy-portfolio.yml) | [`apps/portfolio/README.md`](../apps/portfolio/README.md) |
+| `Monitor / Links` | [`.github/workflows/monitor-links.yml`](../.github/workflows/monitor-links.yml) | [`README.md`](../README.md) |
+| `Monitor / Uptime` | [`.github/workflows/monitor-uptime.yml`](../.github/workflows/monitor-uptime.yml) | [`README.md`](../README.md) |
 | `PR / Cache cleanup` | [`.github/workflows/pr-cache-cleanup.yml`](../.github/workflows/pr-cache-cleanup.yml) | [`README.md`](../README.md) |
 | `PR / Docs review` | [`.github/workflows/pr-docs-review.yml`](../.github/workflows/pr-docs-review.yml) | [`README.md`](../README.md) |
 | `PR / Labeler` | [`.github/workflows/pr-labeler.yml`](../.github/workflows/pr-labeler.yml) | [`README.md`](../README.md) |
+| `PR / Lighthouse` | [`.github/workflows/pr-lighthouse.yml`](../.github/workflows/pr-lighthouse.yml) | [`README.md`](../README.md) |
 | `PR / Metadata` | [`.github/workflows/pr-metadata.yml`](../.github/workflows/pr-metadata.yml) | [`README.md`](../README.md) |
 | `PR / Previews` | [`.github/workflows/pr-previews.yml`](../.github/workflows/pr-previews.yml) | [`README.md`](../README.md) |
 | `Release` | [`.github/workflows/release.yml`](../.github/workflows/release.yml) | [`README.md`](../README.md) |
-| `Security` | [`.github/workflows/security.yml`](../.github/workflows/security.yml) | — |
+| `Security / Scorecard` | [`.github/workflows/security-scorecard.yml`](../.github/workflows/security-scorecard.yml) | [`README.md`](../README.md) |
+| `Security` | [`.github/workflows/security.yml`](../.github/workflows/security.yml) | [`README.md`](../README.md) |
+| `Shared / Deploy Nuxt site` | [`.github/workflows/shared-deploy-nuxt-site.yml`](../.github/workflows/shared-deploy-nuxt-site.yml) | [`apps/huella-legal/README.md`](../apps/huella-legal/README.md) |
 
 ## Agent skills
 

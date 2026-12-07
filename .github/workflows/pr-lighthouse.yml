@@ -1,0 +1,151 @@
+name: PR / Lighthouse
+
+# Reads only the deploys' `preview` artifacts and never checks out the PR's code
+on:
+    workflow_run: # zizmor: ignore[dangerous-triggers]
+        workflows: ["Deploy / Alba Tomico", "Deploy / Huella Legal", "Deploy / Marina Roustan"]
+        types: [completed]
+
+permissions:
+    actions: read
+    pull-requests: write
+
+concurrency:
+    group: pr-lighthouse-${{ github.event.workflow_run.head_branch }}-${{ github.event.workflow_run.name }}
+    cancel-in-progress: true
+
+env:
+    LIGHTHOUSE: lighthouse@13.7.0
+    RUNS: 3
+
+jobs:
+    lighthouse:
+        if: >-
+            github.event.workflow_run.event == 'pull_request' &&
+            github.event.workflow_run.conclusion == 'success' &&
+            github.event.workflow_run.pull_requests[0]
+        runs-on: ubuntu-latest
+        steps:
+            - id: urls
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  GH_REPO: ${{ github.repository }}
+                  RUN: ${{ github.event.workflow_run.id }}
+                  PR: ${{ github.event.workflow_run.pull_requests[0].number }}
+                  WORKFLOW: ${{ github.event.workflow_run.name }}
+              run: |
+                  set -euo pipefail
+                  # No artifact means the deploy built nothing for this PR
+                  if ! gh run download "$RUN" --name preview --dir preview 2>/dev/null; then
+                      echo "measure=false" >> "$GITHUB_OUTPUT"
+                      exit 0
+                  fi
+                  preview=$(head -n 1 preview/preview-url.txt)
+
+                  # The artifact is the PR's to write, so only this PR's own preview alias gets through,
+                  # and the baseline is derived rather than read
+                  if [[ "$preview" =~ ^https://pr-${PR}(--[a-z0-9-]+\.netlify\.app)$ ]]; then
+                      baseline="https://baseline${BASH_REMATCH[1]}"
+                  elif [[ "$preview" =~ ^https://pr-${PR}(\.[a-z0-9-]+\.pages\.dev)$ ]]; then
+                      baseline="https://baseline${BASH_REMATCH[1]}"
+                  else
+                      echo "::error::Unexpected preview URL: $preview"
+                      exit 1
+                  fi
+
+                  if [[ $(curl --silent --output /dev/null --write-out '%{http_code}' --location "$baseline") != 200 ]]; then
+                      echo "::notice::No baseline at $baseline yet; it appears after the app's next deploy from master."
+                      echo "measure=false" >> "$GITHUB_OUTPUT"
+                      exit 0
+                  fi
+
+                  {
+                      echo "measure=true"
+                      echo "app=${WORKFLOW#Deploy / }"
+                      echo "preview=$preview"
+                      echo "baseline=$baseline"
+                  } >> "$GITHUB_OUTPUT"
+
+            # Alternating the two sites spreads any slowdown on the runner across both
+            - if: steps.urls.outputs.measure == 'true'
+              env:
+                  PREVIEW: ${{ steps.urls.outputs.preview }}
+                  BASELINE: ${{ steps.urls.outputs.baseline }}
+              run: |
+                  set -euo pipefail
+                  mkdir -p reports
+                  for run in $(seq "$RUNS"); do
+                      for side in baseline preview; do
+                          url=$([[ $side == baseline ]] && echo "$BASELINE" || echo "$PREVIEW")
+                          npx --yes "$LIGHTHOUSE" "$url" --quiet --only-categories=performance \
+                              --chrome-flags="--headless=new --no-sandbox" \
+                              --output=json --output-path="reports/$side-$run.json"
+                      done
+                  done
+
+            - if: steps.urls.outputs.measure == 'true'
+              uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+              env:
+                  APP: ${{ steps.urls.outputs.app }}
+                  PREVIEW: ${{ steps.urls.outputs.preview }}
+                  BASELINE: ${{ steps.urls.outputs.baseline }}
+                  PR: ${{ github.event.workflow_run.pull_requests[0].number }}
+              with:
+                  script: |
+                      const fs = require("node:fs");
+                      const { APP, PREVIEW, BASELINE, PR, RUNS } = process.env;
+
+                      const reports = (side) =>
+                          Array.from({ length: Number(RUNS) }, (_, i) =>
+                              JSON.parse(fs.readFileSync(`reports/${side}-${i + 1}.json`, "utf8")),
+                          );
+                      const median = (values) => values.sort((a, b) => a - b)[Math.floor(values.length / 2)];
+                      const resource = (lhr, type, field) =>
+                          lhr.audits["resource-summary"].details.items.find((item) => item.resourceType === type)?.[field] ?? 0;
+
+                      // `min` is the smallest change worth flagging: below it, runs of the same build differ by as much
+                      const kb = (bytes) => `${(bytes / 1024).toFixed(1)} KB`;
+                      const ms = (value) => `${Math.round(value)} ms`;
+                      const METRICS = [
+                          { name: "Performance score", get: (l) => l.categories.performance.score * 100, show: (v) => `${Math.round(v)}`, min: 5, higherIsBetter: true },
+                          { name: "Largest Contentful Paint", get: (l) => l.audits["largest-contentful-paint"].numericValue, show: ms, min: 150 },
+                          { name: "Total Blocking Time", get: (l) => l.audits["total-blocking-time"].numericValue, show: ms, min: 50 },
+                          { name: "Cumulative Layout Shift", get: (l) => l.audits["cumulative-layout-shift"].numericValue, show: (v) => v.toFixed(3), min: 0.02 },
+                          { name: "JavaScript", get: (l) => resource(l, "script", "transferSize"), show: kb, min: 1024 },
+                          { name: "CSS", get: (l) => resource(l, "stylesheet", "transferSize"), show: kb, min: 1024 },
+                          { name: "Images", get: (l) => resource(l, "image", "transferSize"), show: kb, min: 1024 },
+                          { name: "Total transfer", get: (l) => resource(l, "total", "transferSize"), show: kb, min: 2048 },
+                          { name: "Requests", get: (l) => resource(l, "total", "requestCount"), show: (v) => `${v}`, min: 1 },
+                      ];
+
+                      const before = reports("baseline");
+                      const after = reports("preview");
+                      const rows = METRICS.map(({ name, get, show, min, higherIsBetter }) => {
+                          const a = median(before.map(get));
+                          const b = median(after.map(get));
+                          const delta = b - a;
+                          const worse = higherIsBetter ? delta < 0 : delta > 0;
+                          const mark = Math.abs(delta) < min ? "≈" : worse ? "🔺 worse" : "🟢 better";
+                          return `| ${name} | ${show(a)} | ${show(b)} | ${mark} |`;
+                      });
+
+                      const marker = `<!-- lighthouse:${APP} -->`;
+                      const body = [
+                          marker,
+                          `**Lighthouse: ${APP}**, home page, median of ${RUNS} mobile runs`,
+                          "",
+                          `| Metric | [master](${BASELINE}) | [this PR](${PREVIEW}) | Change |`,
+                          "| --- | --- | --- | --- |",
+                          ...rows,
+                      ].join("\n");
+
+                      const comments = await github.paginate(github.rest.issues.listComments, {
+                          ...context.repo,
+                          issue_number: Number(PR),
+                      });
+                      const existing = comments.find((c) => c.user.type === "Bot" && c.body.startsWith(marker));
+                      if (existing) {
+                          await github.rest.issues.updateComment({ ...context.repo, comment_id: existing.id, body });
+                      } else {
+                          await github.rest.issues.createComment({ ...context.repo, issue_number: Number(PR), body });
+                      }

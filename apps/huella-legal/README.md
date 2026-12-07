@@ -33,7 +33,7 @@ reads it from source and silently drops an imported constant.
 
 GitHub Actions builds, Netlify hosts
 ([`deploy-huella-legal.yml`](../../.github/workflows/deploy-huella-legal.yml), which calls the shared
-[`deploy-nuxt-site.yml`](../../.github/workflows/deploy-nuxt-site.yml)). Netlify's own git builds
+[`shared-deploy-nuxt-site.yml`](../../.github/workflows/shared-deploy-nuxt-site.yml)). Netlify's own git builds
 stay off.
 
 | Trigger | Deploys |
