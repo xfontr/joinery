@@ -16,10 +16,9 @@
                 :locale="false"
                 :lang="item.language"
                 :hreflang="item.language"
-                :aria-label="item.name"
                 class="inline-flex min-h-11 min-w-11 items-center justify-center text-muted hover:text-highlighted"
             >
-                {{ item.code }}
+                {{ item.code }} <span class="sr-only">{{ item.name }}</span>
             </ULink>
         </template>
     </nav>

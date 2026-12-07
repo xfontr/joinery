@@ -94,7 +94,7 @@ test("the menu lists every section and the phone", { tag: "@mobile" }, async ({ 
         ...NAV,
         "Pide cita",
         "+34 696 444 088",
-        "fr",
+        "fr Français",
     ]);
 });
 
@@ -153,7 +153,7 @@ test("the contact page heads with Escríbeme and holds the form", async ({ page 
     expect(response?.status()).toBe(200);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Escríbeme");
     await expect(page.locator("#contacto form")).toBeVisible();
-    await expect(page.getByRole("textbox", { name: "Teléfono o email" })).toBeVisible();
+    await expect(page.getByRole("textbox", { name: "Email" })).toBeVisible();
 
     expect(await axeViolations(page)).toEqual([]);
 });
