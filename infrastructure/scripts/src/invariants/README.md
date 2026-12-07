@@ -32,6 +32,7 @@ domain/        the bans, the package contracts, the shared/ sides, workflow name
 | Name, version, `type`, export targets, peer metadata | `packages/*` | The export contract consumers compile against |
 | A `shared/` file reached from only `app/`, or only from `server/`, `tools/`, `modules/` or a `nuxt.config.ts` | every app with a `nuxt.config.ts` | `shared/` is for code both sides use; specs and stories don't count, and a file nothing uses yet passes |
 | A `@joinery/nuxt` feature fewer than two apps turn on under `joinery:` | each app's `nuxt.config.ts` and its layers' | A feature lands with its second consumer and moves back into the app at one ([0047](../../../../docs/decisions/0047-shared-nuxt-baseline.md)) |
+| An app with a `deploy-<app>.yml` whose `nuxt.config.ts` doesn't load `@joinery/nuxt` | `.github/workflows/` and each app's `nuxt.config.ts` | The module fails a production build with no favicon, so a deployed app without it could ship none |
 | A `.vue` file, an `app/`, `components/`, `composables/` or `utils/` dir, or a feature folder without `module.ts` and a spec | `packages/nuxt` | The package changes how an app is built, served and indexed, never what it renders |
 | A manifest outside `apps/` that depends on `@joinery/nuxt` | every project manifest | A `modules:` string is not an import, so the boundary lint can't see it |
 | A workflow's file isn't its `name` slugged (`Deploy / Portfolio` → `deploy-portfolio.yml`) | `.github/workflows/` | The Actions sidebar is flat and sorts by name, so the category prefix is what groups it |

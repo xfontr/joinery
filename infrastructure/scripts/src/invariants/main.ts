@@ -12,7 +12,12 @@ import {
     readWorkflows,
 } from "./adapters/files.ts";
 import { assertCommit, manifestAt } from "./adapters/git.ts";
-import { baselineDependents, baselineShape, lonelyFeatures } from "./domain/baseline.ts";
+import {
+    baselineDependents,
+    baselineShape,
+    deployedWithoutBaseline,
+    lonelyFeatures,
+} from "./domain/baseline.ts";
 import { manifestBans } from "./domain/bans.ts";
 import { contractFindings, validatePackage } from "./domain/contracts.ts";
 import type { Finding } from "./domain/findings.ts";
@@ -30,6 +35,7 @@ const collect = (base: string | undefined): Finding[] => {
     const manifests = readManifests();
     const nuxtSources = readNuxtSources();
     const baselineFiles = readBaselineFiles();
+    const workflows = readWorkflows();
 
     return [
         ...manifests.flatMap(({ path, manifest }) =>
@@ -44,9 +50,13 @@ const collect = (base: string | undefined): Finding[] => {
         ...lonelyFeatures(baselineFiles, nuxtSources),
         ...baselineShape(baselineFiles),
         ...baselineDependents(manifests),
+        ...deployedWithoutBaseline(
+            workflows.map(({ file }) => file),
+            nuxtSources,
+        ),
         ...compareTagTables(boundaries, readme),
         ...compareLayoutBlock(readme, projectRoots()),
-        ...readWorkflows().flatMap(misnamedWorkflow),
+        ...workflows.flatMap(misnamedWorkflow),
     ];
 };
 

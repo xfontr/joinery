@@ -5,6 +5,7 @@ import env, { type EnvOptions } from "#features/env/module";
 import errorHead from "#features/errorHead/module";
 import head, { type HeadOptions } from "#features/head/module";
 import hydration from "#features/hydration/module";
+import favicon from "./favicon";
 import performance from "#features/performance/module";
 import security from "#features/security/module";
 import seo, { type SeoOptions } from "#features/seo/module";
@@ -57,6 +58,7 @@ export default defineNuxtModule<ModuleOptions>({
         ) as ModuleDependencies,
 
     setup: (options, nuxt) => {
+        favicon.setup({}, nuxt);
         for (const [feature, value] of enabled(options)) feature.setup?.(value, nuxt);
     },
 });

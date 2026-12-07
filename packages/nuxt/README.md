@@ -1,7 +1,8 @@
 # 📦 @joinery/nuxt
 
 One Nuxt module holding what the sites share: env checks, SEO, headers, performance, hydration.
-Every feature is off until an app turns its key on, so an app's config says what it runs.
+Every feature is off until an app turns its key on, so an app's config says what it runs. The
+favicon check is the exception: it has no key, so no app can forget it.
 [0047](../../docs/decisions/0047-shared-nuxt-baseline.md) has why it is a module, not a layer.
 
 ```ts
@@ -26,6 +27,10 @@ joinery: {
 | `hydration` | — | Holds the entry script until `load` or the first interaction, and replays a click made before hydration |
 | `security` | — | HSTS, `nosniff`, `DENY` framing, referrer, permissions and `frame-ancestors` CSP on every route. A header the app sets wins |
 | `serverErrors` | — | Keeps a `5xx` out of Netlify's CDN cache and logs every handled `5xx` with its cause |
+
+Always on: a production build (`NUXT_SITE_ENV=production`) fails with no `favicon.ico` or
+`favicon.svg` in `public/`, its layers' included. `invariants:check` fails an app with a
+`deploy-<app>.yml` that doesn't load this module.
 
 `seo` and `head` need `@nuxtjs/i18n` listed before this module. The third-party SEO modules are this
 package's dependencies, so an app lists none of them.
