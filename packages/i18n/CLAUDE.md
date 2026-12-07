@@ -5,10 +5,8 @@ See [README.md](./README.md) for the vendors, the ports and the errors. Use the
 
 The invariants worth losing a build over:
 
-- **Nothing under `src/core/` may import the Nuxt or Nitro runtime**
-  ([the enforced list](../configs/README.md#what-the-eslint-factories-bundle)). `ofetch` and
-  `ohash` are the package's only real dependencies; everything the Nuxt entry point needs is an **optional peer
-  dependency**. Never promote one.
+- `ofetch` and `ohash` are the package's only real dependencies; everything the Nuxt entry point
+  needs is an **optional peer dependency**. Never promote one.
 - Use the `#core/*` and `#nuxt/*` subpath imports, never `../../`.
 - The vendor contract is `@joinery/content`'s: keep the two matching, and change both or neither.
   `baseURL` and `project` are validated in `TranslationProvider` for every vendor. A provider only
@@ -29,8 +27,6 @@ The invariants worth losing a build over:
   transport's own message.
 - No service layer over the port. Locale fallback or merging local overrides would be the day that
   changes.
-
-Tagged `type:integration`, so it may depend only on `@joinery/configs`.
 
 [`runtime/locales/loader.ts`](./src/nuxt/runtime/locales/loader.ts) is one line on purpose. It hands
 the failure to the BFF route, which already maps every `TranslationsError` to a status — a

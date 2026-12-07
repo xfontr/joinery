@@ -19,6 +19,3 @@ The invariants worth losing a build over:
   Keep that property when adding instrumentation.
 - `app.version` is supplied by the caller. Nothing here invents one; telemetry stamped `0.0.0`
   cannot be attributed to a release.
-
-Tagged `type:observability`, so it may depend only on `@joinery/configs`. Nothing in the workspace
-may depend on it except an app.

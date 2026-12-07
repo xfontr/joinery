@@ -35,4 +35,3 @@ See [README.md](./README.md) for what each page reads, the snapshot and the depl
   [`/embed/data.json`](./README.md#the-payload) payload, never in a page here or an import there.
 - **`build` delegates to `build-static`.** CI builds the prerendered artifact that deploys; don't
   point `build` back at the SSR build, which verifies a mode nothing runs.
-- Tagged `type:app`. It depends on `@joinery/configs` only today, and nothing may depend on it.
