@@ -2,6 +2,7 @@ import { expect, test } from "@joinery/configs/playwright/utils/test";
 import {
     baseContent,
     button,
+    itemLevel,
     itemState,
     liveContent,
     openItem,
@@ -14,7 +15,7 @@ test.beforeEach(resetMocks);
 test("marks an unreviewed article seen once it is opened", async ({ page }) => {
     await openItem(page, "posts-103");
 
-    await expect.poll(() => itemState("posts-103").level).toBe("seen");
+    await expect.poll(() => itemLevel("posts-103")).toBe("seen");
 });
 
 test("saves a hand edit of the proposal and drops a confirmed article back to seen", async ({
