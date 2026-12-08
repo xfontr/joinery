@@ -2,9 +2,9 @@
 
 Shared ESLint, Vitest, Playwright and TypeScript presets every project wraps, and the Nx plugin that wires `.nuxt`.
 
-Raw TypeScript, tagged `type:config`: it depends on nothing in the workspace. `apps/huella-legal`
-extends no tsconfig preset (it references Nuxt's generated ones), so a compiler option added here
-doesn't reach it.
+Raw TypeScript, tagged `type:config`: it depends on nothing in the workspace. The Nuxt apps
+and `packages/forms` extend no tsconfig preset (they reference Nuxt's generated ones), so a compiler
+option added here doesn't reach them.
 
 ## Layout
 
@@ -32,7 +32,8 @@ export default vitest.createNodeConfig(); // or createVueConfig(viteConfig) / cr
 { "extends": "@joinery/configs/tsconfig/node.json" }
 ```
 
-`tsconfig/base.json` is strict plus `noUncheckedIndexedAccess`; every consumer extends `node.json`.
+`tsconfig/base.json` is strict plus `noUncheckedIndexedAccess`; every non-Nuxt consumer extends
+`node.json`.
 
 ## Vitest
 
@@ -115,9 +116,9 @@ after its factory:
 
 | Export | Does | Used by |
 | --- | --- | --- |
-| `eslint.layerBoundaries({ cores, kit })` | Enforces Nuxt layer directions, auto-imports included | `huella-legal`, `developer-portal` |
+| `eslint.layerBoundaries({ cores, kit })` | Enforces Nuxt layer directions, auto-imports included | `huella-legal`, `developer-portal`, `alba-tomico` |
 | `eslint.routeMeta` | Every Nitro route has `defineRouteMeta` with `tags` and `summary` | `huella-legal` |
-| `eslint.i18nKeys(localeGlob)` | Every static `t()` key exists | `huella-legal` |
+| `eslint.i18nKeys(localeGlob)` | Every static `t()` key exists | `huella-legal`, `developer-portal`, `alba-tomico`, `marina-roustan`, `portfolio` |
 | `eslint.tailwind(entryPoint, bans?)` | `better-tailwindcss` rules, plus `no-restricted-classes` from `bans`: `roles` (palette steps), `typeValues`, `colourValues`, `brackets` and the app's own `restrict` | Every app |
 | `eslint.pureDomain` | No I/O, `process` or `adapters/` in `domain/` | `infrastructure/scripts` |
 
