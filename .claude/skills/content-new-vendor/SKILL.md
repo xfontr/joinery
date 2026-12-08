@@ -71,7 +71,7 @@ are relative. On top of those:
 - All I/O goes through the injected `HttpClient`; a provider that imports `ofetch` directly has
   bound itself to a transport.
 - A resource family the domain doesn't have is a change to `core/domain/content.ts`, where
-  `Resource` is two closed unions. Raise it with the user before opening it up.
+  `Resource` is a closed union. Raise it with the user before opening it up.
 
 ## Finish
 

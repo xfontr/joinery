@@ -12,7 +12,7 @@ Under `pnpm dev developer-portal` it reads the working tree live. The deployed s
 | `pnpm dev developer-portal` | Start the portal, from the workspace root |
 | `pnpm exec nx collect @joinery/developer-portal` | Rebuild the snapshot in `.report/`: graph, coverage, metrics, docs, usage |
 | `pnpm exec nx build-static @joinery/developer-portal` | `nuxt build --prerender`, the build that deploys |
-| `pnpm exec nx test:e2e @joinery/developer-portal` | Playwright over the build: skip link, SEO tags, the published payload, axe on the 404 page |
+| `pnpm exec nx test:e2e @joinery/developer-portal` | Playwright over the build: skip link, SEO tags, axe on the 404 page |
 
 Coverage is only as fresh as the last root `pnpm test:coverage`.
 
@@ -97,8 +97,8 @@ Its spec pins the keys, since renaming one blanks that site's figures without fa
 
 Docs link to files the GitHub way. [`remarkDocLinks`](./tools/lib/remarkDocLinks.ts) rewrites each
 link at parse time: a markdown target becomes a route, anything else a link to the repo. A broken
-link is counted on Home, never a build failure. Fix a link that breaks here in
-[`docLinks.ts`](./layers/docs/shared/docLinks.ts), not in the doc.
+link renders as plain text, and [`pnpm docs:verify`](#pnpm-docsverify) fails on it. Fix a link that
+breaks here in [`docLinks.ts`](./layers/docs/shared/docLinks.ts), not in the doc.
 
 `@nuxt/content` lower-cases every route, so anything joining a route to a repo path goes through
 [`toCollectionPath`](./layers/docs/shared/docPages.ts).

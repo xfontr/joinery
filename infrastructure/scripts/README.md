@@ -71,8 +71,9 @@ The `scripts-new-script` skill has the steps. The rules:
 
 - A folder under `src/` with `index.ts`, `main.ts`, `adapters/`, `domain/` and a `README.md`, a line
   in this package's `scripts` (`pnpm --silent cli src/<name>/index.ts`) and a row in the table above.
-- Every `index.ts` is the same five lines; only [`dev/index.ts`](./src/dev/index.ts) differs, since
-  it runs before `pnpm install`:
+- Every `index.ts` is the shape below, or passes `run` an object of commands when the script has
+  several (`issue`, `workflow`). Only [`dev/index.ts`](./src/dev/index.ts) differs, since it runs
+  before `pnpm install`:
 
 ```ts
 #!/usr/bin/env node
@@ -88,7 +89,7 @@ await run(main);
 - Entries run on plain `node` with type stripping, so internal imports use the `.ts` extension.
 - Real logic (parsers, diffs, formatting) goes in its own file with a spec; prompts and `gh` calls
   aren't unit-tested.
-- Don't name a folder `coverage/` or `types/`: both are in ESLint's
+- Don't name a folder `coverage/`: it's in ESLint's
   [`baseIgnores`](../../packages/configs/src/eslint/lib/ignores.ts) and would go unlinted.
 
 ## Requirements

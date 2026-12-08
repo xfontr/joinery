@@ -25,7 +25,7 @@ domain/projects.ts   rows, their order, and matching a typed name
   nothing else to register. `@joinery/scripts` itself is left out.
 - Rows are apps first, then `infrastructure`, then `packages`, alphabetical within each, with the
   layer in the row (`Huella Legal · apps`). Labels come from the package name; `ACRONYMS` in
-  [`projects.ts`](./domain/projects.ts) fixes words like `UI`.
-- [`index.ts`](./index.ts) is the one entry that isn't the standard five lines: on a clone with no
+  [`layout.ts`](../shared/domain/layout.ts) fixes words like `UI`.
+- [`index.ts`](./index.ts) is the one entry that doesn't import `run` statically: on a clone with no
   `node_modules`, a static import of the prompt library would crash before it could install.
 - Ctrl+C stops the dev server and exits 0.

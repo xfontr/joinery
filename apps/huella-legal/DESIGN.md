@@ -97,6 +97,6 @@ An abandoned Penpot sheet (P5) supplied the original tokens. These are the devia
 | Area | State |
 | --- | --- |
 | Interest calculator, comments | Built from Nuxt UI parts without a design pass |
-| `hl-law`, `hl-note`, `hl-num` | Need mapping to Gutenberg block classes |
+| `hl-law`, `hl-num` | No Gutenberg class in the corpus to map from ([0027](../../docs/decisions/0027-huella-legal-content-model.md)) |
 | Article imagery | Cards fall back to a `§` tile |
 | Dark theme | `ui.colorMode` is off; needs a second set of `--ui-*` roles and a contrast pass |

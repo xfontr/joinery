@@ -1,0 +1,13 @@
+at,rule,project,severity,fixable,caller
+2026-12-08,format/prettier,wp-editor,error,1,claude-code
+2026-12-08,format/prettier,wp-editor,error,1,claude-code
+2026-12-08,format/prettier,wp-editor,error,1,claude-code
+2026-12-08,format/prettier,wp-editor,error,1,claude-code
+2026-12-08,format/prettier,wp-editor,error,1,claude-code
+2026-12-08,format/prettier,wp-editor,error,1,claude-code
+2026-12-08,prefer-destructuring,wp-editor,error,1,claude-code
+2026-12-08,format/prettier,wp-editor,error,1,claude-code
+2026-12-08,format/prettier,wp-editor,error,1,claude-code
+2026-12-08,format/prettier,wp-editor,error,1,claude-code
+2026-12-08,format/prettier,wp-editor,error,1,claude-code
+2026-12-08,format/prettier,wp-editor,error,1,claude-code
