@@ -176,15 +176,6 @@ A block's state comes from its switch, the project file and its tickets, in this
 A block is blocked by the map as well as by GitHub's links. **Progress** is done blocks over blocks
 that are on and not skipped.
 
-## The page
-
-A day-by-day replay from the first commit, the blocks left, and the blocks as stage cards, a list or
-a map of what blocks what. A click on a block shows it in a side pane, which folds into a corner
-button and grows back out of it; a second click or empty map space clears it. `?block=` and
-`?view=` keep both in the link.
-**Settings** (features, ticket size, details, delete) writes the project file under `pnpm dev` and
-is read-only when deployed.
-
 ## How a ticket finds its place
 
 | The issue has | It shows |
@@ -202,20 +193,11 @@ Place a ticket by adding the milestone and a `cap:` label on GitHub.
 The sync reads `git log`: each commit naming a ticket as `[#N]` marks a day of activity on it. It
 shows when work happened, not how long it took.
 
-## Commands
+## Outside the commands
 
-| Need | How |
-| --- | --- |
-| Create a project | The plus card on the Workflows page under `pnpm dev developer-portal`. Deployed, it downloads the file for a PR |
-| Create its milestone and labels | `pnpm workflow:setup <id> --yes` |
-| Refresh the portal's snapshot | `pnpm workflow:sync [<id>]`; post-merge also runs it in the main checkout, and post-checkout on any branch but `master` |
-| See what can be taken now | `pnpm workflow:next <id>` |
-| File everything that can be filed (dry run without `--yes`) | `pnpm workflow:file <id> --yes` |
-| Abandon a project | `pnpm workflow:drop <id> --yes`, then delete it in Settings |
-| Switch features, ticket size, edit, delete | The project's Settings page under `pnpm dev` |
-| Settle a block without a ticket | Its panel on the project page under `pnpm dev`: done or skipped, with a note and `on:` date |
-| Add an extra or a page | Edit `projects/<id>.yaml` |
-| Change the generic map | Edit the template |
+Create, switch, edit, settle and delete a project on its pages under `pnpm dev developer-portal`;
+deployed, they are read-only. Extras and pages are edits to `projects/<id>.yaml`, the generic map
+an edit to the template.
 
 ## Diary
 

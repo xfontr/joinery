@@ -140,14 +140,9 @@ site's `locales/en.json`.
 
 ## Testing
 
-| Layer | Runs | Where | Command |
-| --- | --- | --- | --- |
-| `node` | Vitest on the [node preset](../../packages/configs/README.md) | `modules/`, every layer's `server/` and `shared/`, and `eslint.config.spec.ts` | `pnpm test` |
-| `nuxt` | Vitest in a booted Nuxt app on happy-dom, via `@nuxt/test-utils` | `app/` and every layer's `app/` | `pnpm test` |
-| e2e | Playwright, Chromium only, at 1280 px | [`e2e/`](./e2e) | `pnpm exec nx test:e2e @joinery/alba-tomico` |
-
-Both configs wrap the [`@joinery/configs`](../../packages/configs/README.md) presets. Pages are
-left out of coverage; Playwright covers them.
+Vitest runs a `node` project for server code and a `nuxt` one for every `app/`, both on the
+[`@joinery/configs`](../../packages/configs/README.md) presets; pages are left to Playwright, which
+runs Chromium at 1280 px (`pnpm exec nx test:e2e @joinery/alba-tomico`).
 
 ### e2e
 

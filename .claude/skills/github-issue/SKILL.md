@@ -10,16 +10,12 @@ are drafted.
 
 ## 0. Don't read the repo
 
-The user's request is almost always enough on its own — as much context as a ticket would need
-from a human. Draft straight from what they said; don't `Read`, `Grep`, or spawn an agent to go
-looking through the codebase first. If you genuinely can't draft without seeing something specific
-(a file, a script, a config), ask the user before reading it rather than reading on your own
-judgment. Reading is the exception here, not the default.
+Draft straight from what the user said. If you can't draft without seeing a specific file, ask
+before reading it.
 
 ## 1. Pick the kind
 
-Ask if it isn't obvious from the request — the wrong pick produces a body with dead sections
-(acceptance criteria on a bug, repro steps on a task).
+Ask if it isn't obvious from the request.
 
 | Kind | When | Label |
 | --- | --- | --- |
@@ -27,19 +23,11 @@ Ask if it isn't obvious from the request — the wrong pick produces a body with
 | Bug | Something that works today works incorrectly | `bug` |
 | Spike | A decision has to get made before work can start | `spike` (+ `question` if it's a genuinely open call, e.g. #26) |
 
-Check `gh label list` if a label looks stale — the mapping above is what this repo's tracker uses
-today, not a guarantee it always will.
-
 ## 2. Pick the area and the board
 
-Every issue also gets one **area label**, which says which folder the work lives in:
-`app:<name>`, `package:<name>` or `infra:<name>`, or `repo` for work that spans the whole repo
-(CI, docs, conventions). The kind label from step 1 sits next to it. Deployment and pipeline work
-for an app takes that app's label, not `repo`. Ask if the folder isn't obvious from the request.
-
-There is one board, `Joinery`, and every issue goes on it: pass it through to `gh issue create`
-(step 4) so the issue actually lands there instead of just existing in the repo. A finite effort,
-such as a launch, is a milestone, not a board.
+Every issue gets one **area label** for the folder the work lives in: `app:<name>`,
+`package:<name>`, `infra:<name>`, or `repo` for repo-wide work. An app's deploy work takes the app's
+label. Every issue goes on the one board, `Joinery`; a finite effort is a milestone, not a board.
 
 ## 3. The templates
 
@@ -78,8 +66,7 @@ Title: the symptom, not the fix — "Contact form submits twice", not "Fix doubl
 
 ### Spike
 
-Modeled on the one spike already in this tracker (#26) — a decision, framed as a real choice, plus
-what's waiting on it:
+A decision framed as a real choice, plus what waits on it:
 
 ```markdown
 **Decision needed.** <context: what's planned or assumed, and what it's in tension with>
@@ -91,29 +78,10 @@ what's waiting on it:
 
 ## 4. File it
 
-Show the drafted title, body, label and project to the user before running this — filing an issue
-is outward-facing (it notifies watchers) even though it's easy to edit or close after the fact:
+Show the user the draft first; filing notifies watchers.
 
 ```sh
 gh issue create --title "<title>" --body "<body>" --label "<kind>" --label "<area>" --project "Joinery"
 ```
 
-Drop `--project` only if the user says so.
-Add `--milestone "<name>"` only if the user names one — don't invent a milestone. Report back the
-issue number and URL `gh issue create` prints, not just "done".
-
-## 5. Offer to pick it
-
-Once it's filed, ask whether the user also wants to pick it up now. If yes, run the same script
-they would, with the number so it asks nothing:
-
-```sh
-pnpm issue:pick <issue number>
-```
-
-It takes the branch's middle segment from the area label and the branch type from the kind label:
-`enhancement` is `feature`, `bug` is `fix`. It fails rather than guessing for a `spike`, and the
-message names the flag to pass — `--type=<feature|fix|hotfix|release>`; ask the user if it isn't
-obvious. Pass a short
-`--title="…"` when the issue title would make a long slug. A failed assignment or board move only
-warns; the branch is still checked out.
+Add `--milestone` only when the user names one. Report the number and URL it prints.

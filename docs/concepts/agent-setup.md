@@ -12,8 +12,8 @@ file loads every turn; a project's loads once Claude reads something there.
 
 ## The hooks
 
-Two `PostToolUse` hooks fire after every edit, and four `PreToolUse` hooks before every shell
-command.
+Two `PostToolUse` hooks fire after every edit, three `PreToolUse` hooks before every shell command,
+and one on `SessionEnd`.
 
 | Hook | Enforces |
 | --- | --- |
