@@ -222,3 +222,13 @@ test("rests the menu's card where the old site put each item's carousel", async 
 
     await expect.poll(() => corner(menu.locator("img"))).toEqual(anchor);
 });
+
+test("tells a screen reader which page a page change reached", async ({ page }) => {
+    await page.goto("/work");
+    await hydrated(page);
+
+    await page.getByRole("link", { name: t("menu.contact"), exact: true }).click();
+    await page.waitForURL((url) => url.pathname === "/contact");
+
+    await expect(page.getByRole("status")).toContainText(t("menu.contact"));
+});
