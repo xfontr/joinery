@@ -28,3 +28,19 @@ test("the page states its language, so a screen reader reads it in English", asy
 
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
 });
+
+test(
+    "a page change tells a screen reader which page it reached",
+    { tag: "@desktop" },
+    async ({ page }) => {
+        await page.goto("/portal/");
+
+        await page
+            .getByRole("navigation", { name: t("app.dev.navLabel") })
+            .getByRole("link", { name: t("app.apps.health") })
+            .click();
+        await expect(page).toHaveURL(/\/coverage\/?$/);
+
+        await expect(page.getByRole("status")).toContainText(t("coverage.title"));
+    },
+);

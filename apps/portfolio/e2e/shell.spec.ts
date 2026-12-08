@@ -127,3 +127,16 @@ test("a page change stays still for a reader who asked for reduced motion", asyn
         }),
     ).toBe(false);
 });
+
+test(
+    "a page change tells a screen reader which page it reached",
+    { tag: "@any-width" },
+    async ({ page }) => {
+        await page.goto("/");
+
+        await (await mainNav(page)).getByRole("link", { name: t("app.visitor.nav.about") }).click();
+        await expect(page).toHaveURL(/\/about\/?$/);
+
+        await expect(page.getByRole("status")).toContainText(t("about.head"));
+    },
+);

@@ -201,3 +201,20 @@ test("the open mobile menu has no WCAG AA violations", { tag: "@mobile" }, async
 
     expect(await axeViolations(page)).toEqual([]);
 });
+
+test(
+    "a page change tells a screen reader which page it reached",
+    { tag: "@desktop" },
+    async ({ page }) => {
+        await page.goto("/");
+
+        await page
+            .getByRole("banner")
+            .getByRole("navigation", { name: t("app.header.nav.label") })
+            .getByRole("link", { name: "Publicaciones" })
+            .click();
+        await expect(page).toHaveURL(/\/publicaciones\/$/);
+
+        await expect(page.getByRole("status")).toContainText(t("publications.title"));
+    },
+);

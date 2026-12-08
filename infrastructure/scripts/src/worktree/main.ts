@@ -6,7 +6,7 @@ import { excerpt } from "../shared/domain/logs.ts";
 import { ExpectedError } from "../shared/errors.ts";
 import { canonical, copyMissing, isInstalled } from "./adapters/files.ts";
 import { envFiles, worktreeList } from "./adapters/git.ts";
-import { install, prepareNuxt } from "./adapters/pnpm.ts";
+import { install, installHooks, prepareNuxt } from "./adapters/pnpm.ts";
 import { parseWorktrees, preparedLine } from "./domain/worktree.ts";
 
 const usage = (unprepared: string[]): string =>
@@ -37,6 +37,7 @@ export const main = ({ positionals }: Args): void => {
 
     for (const [step, run] of [
         ["pnpm install", install],
+        ["husky", installHooks],
         ["nuxt-prepare", prepareNuxt],
     ] as const) {
         const { status, stdout, stderr } = run(target.path);
