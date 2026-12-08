@@ -5,5 +5,5 @@
             "#app/composables/fetch": ["./node_modules/nuxt/dist/app/composables/fetch"]
         }
     },
-    "include": ["src", "eslint.config.ts"]
+    "include": ["src", "e2e", "eslint.config.ts", "playwright.config.ts"]
 }

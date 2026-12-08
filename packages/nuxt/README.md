@@ -47,6 +47,12 @@ package's dependencies, so an app lists none of them.
 - A feature is `src/features/<key>/module.ts` and at least one spec, listed in
   [`src/module.ts`](./src/module.ts), with its runtime files beside it under `runtime/`.
 
+## E2E
+
+A feature whose behaviour only shows in a browser keeps a bare app in `src/features/<key>/fixture/`
+with only that key on, and its spec in `e2e/`. `pnpm test:e2e` builds the fixture and runs Playwright
+against it. `hydration`'s checks that a tap made while the entry script is held is replayed once.
+
 ## Gotchas
 
 - Third-party modules install through `moduleDependencies`, keyed by a path resolved from here. Their

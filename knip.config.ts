@@ -61,6 +61,8 @@ export default {
             ignoreUnresolved: ["#app"],
         },
         "packages/nuxt": {
+            // Built by path from `test:e2e`, never imported
+            entry: ["src/features/*/fixture/nuxt.config.ts", "src/features/*/fixture/app/app.vue"],
             // The seo feature installs them by the path `import.meta.resolve` gives, never an import
             ignoreDependencies: [
                 "@nuxtjs/robots",
