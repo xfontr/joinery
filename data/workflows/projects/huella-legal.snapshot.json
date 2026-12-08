@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-12-07T14:57:23.654Z",
+    "syncedAt": "2026-12-08T11:54:58.502Z",
     "milestone": "Huella Legal",
     "issues": [
         {
@@ -1568,16 +1568,16 @@
             "number": 346,
             "title": "Cover the wp-editor app end to end with tests",
             "url": "https://github.com/xfontr/joinery/issues/346",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "editorial-tooling"
             ],
             "createdAt": "2026-11-02T22:32:14Z",
-            "closedAt": null,
+            "closedAt": "2026-12-08T11:54:58.502Z",
             "activity": [],
             "blockedBy": [],
-            "branch": false,
+            "branch": true,
             "pr": false,
             "owner": false,
             "complexity": 5
