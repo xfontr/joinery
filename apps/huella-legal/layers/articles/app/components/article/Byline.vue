@@ -10,7 +10,7 @@
             />
         </UAvatarGroup>
         <div class="overflow-hidden">
-            <ul class="-ml-5 list-dotted flex flex-wrap gap-y-1">
+            <ul class="hl-byline -ml-5 flex flex-wrap gap-y-1">
                 <li class="text-toned">
                     <!-- One inline box: as flex items, the separators would lose the spaces around "y" -->
                     <span>
@@ -82,3 +82,17 @@ const names = computed(() =>
 
 const date = computed<string | undefined>(() => props.publishedAt && d(props.publishedAt, "long"));
 </script>
+
+<style>
+.hl-byline > li {
+    display: flex;
+}
+
+.hl-byline > li::before {
+    content: "·" / "";
+    width: 1.25rem;
+    flex-shrink: 0;
+    text-align: center;
+    color: var(--ui-text-dimmed);
+}
+</style>

@@ -271,21 +271,6 @@ html {
     transition-duration: var(--default-transition-duration);
 }
 
-/* A list whose items after the first are led by a centred middle dot */
-@utility list-dotted {
-    & > li {
-        display: flex;
-    }
-
-    & > li::before {
-        content: "·" / "";
-        width: calc(var(--spacing) * 5);
-        flex-shrink: 0;
-        text-align: center;
-        color: var(--ui-text-dimmed);
-    }
-}
-
 @layer base {
     /* Any utility outranks this layer, so a component only spells out how its ring differs */
     :focus-visible {
