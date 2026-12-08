@@ -62,28 +62,16 @@ limits, response types) and `<Name>Mappers.ts` maps it to the domain.
 6. **Imports are `#core/*`, siblings included.** Plain Node loads the provider through the
    `testing` entry and can't resolve an extensionless `./X`; lint rejects one outside specs.
 
-## The domain is not negotiable
+## Boundaries
 
-A vendor's shapes never leave its adapter. Map to `Entry`, `Term` and `Page` in the provider; ids
-are strings even when the vendor numbers them. If the vendor cannot serve a query axis, refuse it
-with a 400 naming the vendor and the parameter — never silently drop it, because the result gets
-cached under the value that was asked for. There is no error class for that yet, since every axis
-in `Query` is one WordPress serves; write one beside the axis that needs it. A transport failure
-surfaces as `UpstreamError` and nothing else; anything
-other than a 400 or 404 becomes a 502, since an upstream 401 means *our* credentials are wrong.
+The package [`CLAUDE.md`](../../../packages/content/CLAUDE.md) holds the invariants a provider
+keeps: vendor shapes stay in the adapter, ids are strings, an unservable query axis is a 400, URLs
+are relative. On top of those:
 
-URLs are **relative**: the consumer builds the client with `ofetch.create({ baseURL })`, so a
-provider passes the path its API defines (`/wp-json/wp/v2/posts`). All I/O goes through the
-injected `HttpClient`; a provider that imports `ofetch` directly has bound itself to a transport.
-
-If the vendor needs a resource family the domain doesn't have, that is a change to
-`core/domain/content.ts` and a conversation about `Resource` being two closed unions; raise it with
-the user before opening it up.
-
-## No service layer
-
-Callers talk to the port directly. A class forwarding one call to one collaborator is a name and a
-file with no behaviour.
+- All I/O goes through the injected `HttpClient`; a provider that imports `ofetch` directly has
+  bound itself to a transport.
+- A resource family the domain doesn't have is a change to `core/domain/content.ts`, where
+  `Resource` is two closed unions. Raise it with the user before opening it up.
 
 ## Finish
 

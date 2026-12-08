@@ -1,6 +1,6 @@
 ---
 name: benchmark
-description: Benchmark a site or app's design against strong references — source them from juried and curated galleries, capture each in full, analyse every site on the same dimensions with measured type and colour, then synthesise what to take, what to avoid and how it fits this project. Use on "benchmark X", "find references for X", "design research for X", "what are the best sites like X", or a `cap:benchmark` spike. Writing the result up is `decision-report`.
+description: Benchmark a design against strong references from juried galleries, measured and synthesised into what to take and avoid. Use on "benchmark X", "find references for X", "design research for X", "what are the best sites like X", or a `cap:benchmark` spike. Writing the result up is `decision-report`.
 ---
 
 # Benchmarking a design
@@ -120,18 +120,3 @@ The analyses are evidence. The synthesis is the deliverable.
 The result is a decision report: follow the `decision-report` skill. The synthesis is the Result's
 lead; the per-site reviews stay in the library and the report links each entry rather than
 copying it.
-
-## Lessons
-
-- **#472.** References were picked from memory, mostly famous developer portfolios; the user
-  rejected six of ten. Of that first pass, rauno.me, linear.app/method, primer.style and
-  carbondesignsystem.com held up and are the taste calibration for this repo.
-- **#472.** Only the first screen of each site was captured and each verdict was a sentence, with
-  no measurements, no inner pages and no reference for the project's dense pages. The redo followed
-  steps 3–5.
-- **The first library.** Each site was written up as a table of observations, one cell per
-  dimension, with no judgement in it; the user called it worthless and every entry was rewritten
-  as a critique. Measuring a site is not reviewing it.
-- **The first library.** Autopilot was filed as the example to avoid from one first-screen
-  capture, while its point was the scroll story the capture couldn't show. A verdict needs the
-  whole page; `avoid` needs the user's word.
