@@ -26,6 +26,7 @@ Coverage is only as fresh as the last root `pnpm test:coverage`.
 | `server/routes/embed/data.json.ts` | The figures [`apps/portfolio`](../portfolio/README.md) shows, prerendered — see [📤 The payload](#the-payload) |
 | `layers/` | One Nuxt layer per capability — see [🧱 Layers](#layers) |
 | `tools/collect/` | The collector that builds the snapshot |
+| `tools/verify/` | `pnpm docs:verify`, the check that no page renders broken — see [its README](./tools/verify/README.md) |
 | `tools/lib/` | Node-only helpers: paths, `git`, the shape checks, the doc-link rewriter |
 
 ## Layers
@@ -34,7 +35,7 @@ Coverage is only as fresh as the last root `pnpm test:coverage`.
 | --- | --- | --- |
 | `snapshot` | Core | The `.report/` artifacts, bundled at build time by one `<name>Artifact()` util each, and their types |
 | `design` | Core | Tokens, shared classes and the Nuxt UI theme |
-| `docs` | Core | Link rewriting and `ProseA` for rendered markdown |
+| `docs` | Core | Link rewriting and `ProseA` for rendered markdown ([README](./layers/docs/README.md)) |
 | `github` | Core | Browser-side reads of GitHub issues |
 | `decisions`, `audits`, `benchmarks` | Feature | Each record type's list and pages |
 | `projects` | Feature | Projects, Architecture and What's new |
@@ -93,23 +94,6 @@ Its spec pins the keys, since renaming one blanks that site's figures without fa
 | Engineering health | Coverage, `pnpm audit` and outdated deps |
 | Tooling usage | `data/telemetry/` CSVs, enabled lint rules, `eslint-disable` comments, and the last 20 green `ci.yml` runs' step times through `gh` |
 
-### Doc links
-
-Docs link to files the GitHub way. [`remarkDocLinks`](./tools/lib/remarkDocLinks.ts) rewrites each
-link at parse time: a markdown target becomes a route, anything else a link to the repo. A broken
-link renders as plain text, and [`pnpm docs:verify`](#pnpm-docsverify) fails on it. Fix a link that
-breaks here in [`docLinks.ts`](./layers/docs/shared/docLinks.ts), not in the doc.
-
-`@nuxt/content` lower-cases every route, so anything joining a route to a repo path goes through
-[`toCollectionPath`](./layers/docs/shared/docPages.ts).
-
-### The wiki tree
-
-Derived from paths alone, so a new doc appears on its own. Changelogs, dated audits, numbered
-decisions and benchmark entries are left out of the tree since each has its own page; CLAUDE.md
-files are left out of the collection and link to GitHub. ⌘K search fetches the docs' sections on first
-open rather than with the layout, which kept them out of every page's payload.
-
 ### GitHub reads
 
 Issues are fetched unauthenticated from the browser, so the site needs no server or
@@ -148,18 +132,6 @@ huella-legal's Storybook is built into the same output under `/huella-legal-stor
 | Title, description, canonical | `useSeoMeta` on the dashboard; `nuxt-seo-utils` signs the title with the site name |
 | Indexing | None: one `/**` route rule in [`nuxt.config.ts`](./nuxt.config.ts) sets `noindex, follow` on every page, so links out are still followed |
 | First paint | Styles inlined; no script preload or chunk prefetch; links prefetch on interaction |
-
-## `pnpm docs:verify`
-
-[`tools/verify`](./tools/verify/index.ts) fails on anything the portal would otherwise render broken.
-It runs at pre-push and in CI, over the whole repo. The portal shows none of it.
-
-| Check | Fails on |
-| --- | --- |
-| [`brokenLinks`](./tools/lib/brokenLinks.ts) | A relative link in any tracked `*.md` whose target isn't on disk |
-| `auditProblems` | An audit with a bad filename, missing frontmatter, a reused ID or an unknown status |
-| `decisionProblems` | A decision with a bad filename, reused number, unknown `status:`/`decision:`, no `issue:` or a dangling `supersededBy:` |
-| `workflowProblems` | A workflow file that breaks [the workflow rules](../../docs/workflows/README.md) |
 
 ## Design system
 

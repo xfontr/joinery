@@ -32,4 +32,14 @@ describe("site footer", () => {
             ),
         ).toEqual([true, true]);
     });
+
+    it("links the French legal pages from a French page", async () => {
+        const wrapper = await mountSuspended(SiteFooter, { route: "/fr/" });
+
+        expect(
+            ["/fr/mentions-legales/", "/fr/confidentialite/"].map((href) =>
+                wrapper.find(`a[href='${href}']`).exists(),
+            ),
+        ).toEqual([true, true]);
+    });
 });

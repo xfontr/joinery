@@ -33,6 +33,16 @@ for (const path of ["/metodo-gafa/", "/aviso-legal/", "/privacidad/"]) {
     });
 }
 
+for (const path of ["/fr/mentions-legales/", "/fr/confidentialite/"]) {
+    test(`serves ${path} in French`, async ({ page }) => {
+        const response = await page.goto(path);
+
+        expect(response?.status()).toBe(200);
+        await expect(page.locator("html")).toHaveAttribute("lang", "fr-FR");
+        await expect(page.getByRole("heading", { level: 1 })).not.toBeEmpty();
+    });
+}
+
 test("serves Terapias with every concern, the cancer band and the contact form", async ({
     page,
 }) => {

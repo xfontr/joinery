@@ -9,7 +9,7 @@ export default [
     }),
     {
         ...eslint.i18nKeys("i18n/locales/*.json"),
-        ignores: ["**/*.spec.ts", "**/e2e/**", "app/lab*/**", "app/pages/lab*/**"],
+        ignores: ["**/*.spec.ts", "**/e2e/**"],
     },
-    { ignores: [".bench-shots.mjs", ".lab-*.mjs"] },
+    { ignores: [".bench-shots.mjs"] },
 ];

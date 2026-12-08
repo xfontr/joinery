@@ -1,9 +1,41 @@
 # 🧱 Why the boundary system exists
 
 Every project has one `type:*` and one `scope:*` tag in its `package.json`, and
-[`boundaries.ts`](../../packages/configs/src/eslint/lib/boundaries.ts) turns them into lint rules.
-The table itself is in the [root README](../../README.md#architecture--boundaries); this page is
-the reasoning behind it.
+[`boundaries.ts`](../../packages/configs/src/eslint/lib/boundaries.ts) turns them into lint rules
+that `@nx/enforce-module-boundaries` checks. Apps compose, everything else stays a leaf, and nothing
+reaches into another product's scope.
+
+## The tag tables
+
+`pnpm docs:map` renders both from `boundaries.ts`, so never edit them by hand.
+
+<!-- docs:map:type-tags -->
+| Tag | May depend on | Who has it |
+| --- | --- | --- |
+| `type:app` | `type:nuxt`, `type:integration`, `type:observability`, `type:config` | `alba-tomico`, `developer-portal`, `huella-legal`, `marina-roustan`, `portfolio`, `testimonios-para-la-historia`, `wp-editor` |
+| `type:nuxt` | `type:integration`, `type:observability`, `type:config` | `nuxt` |
+| `type:integration` | `type:config` | `content`, `forms`, `i18n` |
+| `type:observability` | `type:config` | `observability` |
+| `type:infra` | `type:config` | `translations` |
+| `type:tooling` | `type:config` | `scripts` |
+| `type:config` | nothing | `configs` |
+<!-- /docs:map:type-tags -->
+
+Every project also carries exactly one `scope:*` tag, and both rules apply at once:
+
+<!-- docs:map:scope-tags -->
+| Scope | May depend on | Who has it |
+| --- | --- | --- |
+| `scope:shared` | `scope:shared` | `configs`, `content`, `forms`, `i18n`, `nuxt`, `observability` |
+| `scope:alba-tomico` | `scope:alba-tomico`, `scope:shared` | `alba-tomico` |
+| `scope:huella-legal` | `scope:huella-legal`, `scope:shared` | `huella-legal` |
+| `scope:marina-roustan` | `scope:marina-roustan`, `scope:shared` | `marina-roustan` |
+| `scope:portfolio` | `scope:portfolio`, `scope:shared` | `portfolio` |
+| `scope:testimonios-para-la-historia` | `scope:testimonios-para-la-historia`, `scope:shared` | `testimonios-para-la-historia` |
+| `scope:internal` | `scope:internal`, `scope:shared` | `developer-portal`, `wp-editor` |
+| `scope:tooling` | `scope:tooling`, `scope:shared` | `scripts` |
+| `scope:infra` | `scope:infra`, `scope:shared` | `translations` |
+<!-- /docs:map:scope-tags -->
 
 ## Tags, not folders
 

@@ -19,7 +19,7 @@ const yearRows = z.array(z.object({ year: z.string(), text: z.string() }));
 export default defineContentConfig({
     collections: {
         posts: defineCollection({ type: "page", source: "posts/*.md", schema }),
-        pages: defineCollection({ type: "page", source: "pages/*.md", schema }),
+        pages: defineCollection({ type: "page", source: "pages/*/*.md", schema }),
         home: defineCollection({
             type: "data",
             source: "*/home.yml",

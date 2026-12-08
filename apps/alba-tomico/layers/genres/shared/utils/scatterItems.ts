@@ -7,13 +7,14 @@ import type { Project } from "#layers/genres/shared/types/Project";
 import type { ScatterItem } from "#layers/genres/shared/types/Scatter";
 import type { ScatteredGenreName } from "#layers/genres/shared/types/ScatteredGenreName";
 
-export const isGenre = (name: string): name is GenreName => GENRES.some((genre) => genre === name);
+export const isGenre = (name: string): name is GenreName =>
+    (GENRES as readonly string[]).includes(name);
 
 export const isBackdrop = (name: string): name is BackdropName =>
-    BACKDROPS.some((backdrop) => backdrop === name);
+    (BACKDROPS as readonly string[]).includes(name);
 
 export const isScattered = (name: GenreName): name is ScatteredGenreName =>
-    SCATTERED_GENRES.some((genre) => genre === name);
+    (SCATTERED_GENRES as readonly GenreName[]).includes(name);
 
 export const projectCover = (project: Project): Photo | undefined =>
     project.photos.find(({ featured }) => featured);

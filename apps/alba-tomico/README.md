@@ -18,8 +18,8 @@ use cores but never another feature, except that a feature's page may render one
 
 ## Design
 
-The tokens and their contrast table are in [`DESIGN.md`](./DESIGN.md); every token lives in
-[`layers/design`](./layers/design), on Nuxt UI and Tailwind v4.
+Every token lives in [`layers/design`](./layers/design), on Nuxt UI and Tailwind v4.
+`pnpm brand:contrast apps/alba-tomico/layers/design/app/assets/main.css` prints the contrast table.
 
 ## Development
 
@@ -40,7 +40,7 @@ needs goes under `joinery.env` in its layer's `nuxt.config.ts`, checked by
 
 | Variable | What it is |
 | --- | --- |
-| `NUXT_CONTENT_VENDOR_OPTIONS_PRIVATE_KEY` | ImageKit's private key. Server-only, read by [`@joinery/content`](../../packages/content/README.md#imagekit); a production build fails without it |
+| `NUXT_CONTENT_VENDOR_OPTIONS_PRIVATE_KEY` | ImageKit's private key. Server-only, read by [`@joinery/content`](../../packages/content/src/core/adapters/providers/imagekit/README.md); a production build fails without it |
 | `NUXT_SITE_ENV` | `production` on the production deploy and `preview` on every other deploy, unset in dev, CI and e2e builds. Only `production` fails on an unset required variable or is indexable, and only a build with it set reads the live account |
 
 A new variable goes in [`.env.example`](./.env.example) and a row here.

@@ -1,6 +1,6 @@
 <template>
     <div v-if="about">
-        <AboutHola
+        <AboutIntro
             :portrait="about.portrait"
             :body="about.body"
             :credentials="about.credentials"
@@ -26,7 +26,7 @@ const { data: about } = await useAsyncData(`about-${locale.value}`, () =>
 );
 
 useSeoMeta({
-    title: `${t("hola.pageTitle")} - ${t("site.name")}`,
+    title: `${t("intro.pageTitle")} - ${t("site.name")}`,
     description: about.value?.body[0],
 });
 </script>

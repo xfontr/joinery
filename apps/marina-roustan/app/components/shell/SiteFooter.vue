@@ -62,7 +62,13 @@
                 class="mt-16 flex flex-wrap items-center gap-x-8 gap-y-2 border-t border-default pt-6 text-fine/loose"
             >
                 <p>{{ $t("footer.copyright", { year }) }}</p>
-                <ULink v-for="item in site.legal" :key="item.to" raw :to="item.to" :class="LINK">
+                <ULink
+                    v-for="item in site.legal"
+                    :key="item.to"
+                    raw
+                    :to="$localePath(item.to)"
+                    :class="LINK"
+                >
                     {{ $t(`nav.${item.key}`) }}
                 </ULink>
                 <p>{{ $t("footer.cookies") }}</p>

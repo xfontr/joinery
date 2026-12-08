@@ -60,7 +60,7 @@ extras:
       `docs/decisions/0039-developer-portal-benchmark.md` and the front page's sections in
       `docs/decisions/0040-developer-portal-visitor-structure.md`; the door and toggle pages
       already under `app/pages/lab/` are a measurement mock to replace, not a design.
-    reuse: { plan: method, from: apps/huella-legal/DESIGN.md }
+    reuse: { plan: method, from: apps/huella-legal/layers/design }
     doneWhen:
       - Each direction renders the same three pages on real data under `pnpm dev`, and none is
         served by the deployed site.

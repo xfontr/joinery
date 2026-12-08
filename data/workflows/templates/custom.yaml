@@ -54,6 +54,22 @@ capabilities:
       - text: The developer portal shipped with neither page because no block in its map named them.
         issues: [505]
 
+  - id: color-modes
+    stage: build
+    title: Light and dark themes
+    complexity: 5
+    dependsOn: [scope-signoff]
+    optional: true
+    default: false
+    summary: A second set of colour roles and a visible theme toggle. Off, the app ships one theme with Nuxt UI's colour mode switched off.
+    reuse: { plan: method, from: apps/developer-portal/app/layouts/default.vue }
+    doneWhen:
+      - "`pnpm brand:contrast` passes for every text-on-surface pair in both themes."
+      - A visible toggle switches the theme on every page, and the choice survives a reload; the system setting only picks the first visit's theme.
+    lessons:
+      - text: The portfolio shipped a light and a dark theme nobody asked for, switching with the OS and with no toggle, because no block made the theme count a decision.
+        issues: [667]
+
   - id: build-review
     stage: ship
     kind: owner

@@ -11,10 +11,12 @@ import { frontmatterFields } from "../lib/decisions.ts";
 import { WORKSPACE_ROOT } from "../lib/paths.ts";
 import { git } from "../lib/run.ts";
 
-const HEADING = /^#{1,3}[^\S\n]+\S.*$/gm;
+const HEADING = /^#{1,3}[^\S\n]+(\S.*)$|^<h1[^>]*>([^<]+)<\/h1>/m;
 
 const DECISION_PATH = /^docs\/decisions\/\d{4}-/;
 const AUDIT_PATH = /^docs\/audits\/\d{4}-/;
+/** A translated README mirrors its English one, so listing it would show every page twice. */
+const TRANSLATION = /(?:^|\/)README\.[a-z]{2}(?:-[A-Z]{2})?\.md$/;
 
 const exists = async (path: string): Promise<boolean> => {
     try {
@@ -87,7 +89,7 @@ export const collectDocs = async (generatedAt: string): Promise<DocsArtifact> =>
         await git(["ls-files", "--cached", "--others", "--exclude-standard", "--", "*.md"])
     )
         .split("\n")
-        .filter(Boolean);
+        .filter((path) => path && !TRANSLATION.test(path));
     const read = await Promise.all(
         paths.map(async (path): Promise<DocPage | undefined> => {
             const absolute = resolve(WORKSPACE_ROOT, path);
@@ -96,7 +98,8 @@ export const collectDocs = async (generatedAt: string): Promise<DocsArtifact> =>
 
             const source = await readFile(absolute, "utf8");
 
-            const title = source.match(HEADING)?.[0]?.replace(/^#{1,3}\s+/, "");
+            const [, markdownTitle, htmlTitle] = HEADING.exec(source) ?? [];
+            const title = markdownTitle ?? htmlTitle;
             const updatedAt = (await git(["log", "-1", "--format=%cI", "--", path])).trim();
             const decisionMeta = decisionMetaOf(path, source);
 

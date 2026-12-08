@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
 
-/* Ramps from `pnpm brand:extract`, except danger, generated from #B84D43; see DESIGN.md */
+/* Ramps from `pnpm brand:extract`, except danger, generated from #B84D43 */
 @theme static {
     --color-white: #ffffff;
 

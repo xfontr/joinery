@@ -14,8 +14,8 @@ export default defineAppConfig({
         // Route names, which `localePath` turns into each language's path
         contactPage: "contact",
         legal: [
-            { key: "legal", to: "/aviso-legal/" },
-            { key: "privacy", to: "/privacidad/" },
+            { key: "legal", to: "legal" },
+            { key: "privacy", to: "privacy" },
         ],
         contact: {
             phone: "+34 696 444 088",

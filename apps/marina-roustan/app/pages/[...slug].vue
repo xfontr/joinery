@@ -12,11 +12,10 @@
             </div>
         </section>
     </div>
-    <PageStandard v-else-if="page" :page />
 </template>
 
 <script setup lang="ts">
-// Posts and legal pages exist in Spanish only, at their WordPress paths
+// Posts exist in Spanish only, at their WordPress paths
 definePageMeta({ i18n: false });
 
 const MORE = 3;
@@ -38,25 +37,22 @@ const { data: entry } = await useAsyncData(`entry-${slug}`, async () => {
         return { post, more: more.map(toPostSummary) };
     }
 
-    const page = await queryCollection("pages").where("slug", "=", slug).first();
-    return page ? { page } : null;
+    return null;
 });
 
 const post = computed(() => entry.value?.post);
 const more = computed(() => entry.value?.more);
-const page = computed(() => entry.value?.page);
 
 if (!entry.value) {
     // The server renders the error page either way, and Nitro logs every fatal error it serves
     throw createError({ status: 404, fatal: import.meta.client });
 }
 
-const item = entry.value.post ?? entry.value.page;
 useSeoMeta({
-    title: item?.seoTitle,
-    description: item?.description,
-    ogImage: item?.image,
-    ogType: post.value ? "article" : "website",
+    title: entry.value.post.seoTitle,
+    description: entry.value.post.description,
+    ogImage: entry.value.post.image,
+    ogType: "article",
 });
 
 if (post.value) {

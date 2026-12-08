@@ -101,7 +101,7 @@ describe("decisionMetaOf", () => {
 });
 
 describe("collectDocs", () => {
-    it("collects only tracked and unignored markdown paths with titles, fallback names and timestamps", async () => {
+    it("collects only tracked and unignored markdown paths, never a translated README, with titles, fallback names and timestamps", async () => {
         const files = [
             ["README.md", "# Workspace\n"],
             ["CLAUDE.md", "## Agent guidance\n"],
@@ -110,11 +110,13 @@ describe("collectDocs", () => {
             ["docs/decisions/0001-first.md", "# Decision\n"],
             ["docs/guides/no-heading.md", "word word\n"],
             ["docs/README.md", "# Docs\n"],
+            ["packages/ui/README.md", '<h1 align="center">🪵 UI</h1>\n\n## Usage\n'],
         ] as const;
         files.forEach(([path, source], index) =>
             addFile(path, source, `2026-09-${String(index + 1).padStart(2, "0")}T10:00:00Z`),
         );
-        state.paths = [...files.map(([path]) => path), "docs/ignored.md"];
+        addFile("README.es.md", "# Espacio de trabajo\n");
+        state.paths = [...files.map(([path]) => path), "README.es.md", "docs/ignored.md"];
 
         const result = await collectDocs("now");
 
@@ -144,6 +146,9 @@ describe("collectDocs", () => {
         ).toMatchObject({ kind: "doc", title: "docs/guides/no-heading.md", words: 2 });
         expect(result.pages.find((page) => page.path === "docs/README.md")).toMatchObject({
             kind: "doc",
+        });
+        expect(result.pages.find((page) => page.path === "packages/ui/README.md")).toMatchObject({
+            title: "🪵 UI",
         });
         expect(result.pages).toHaveLength(files.length);
     });

@@ -18,7 +18,7 @@ seconds, such as no unused exports, goes in `pnpm unused:check`, which runs at p
 ```
 index.ts       hands main to run()
 main.ts        collects every finding, prints it, fails on any
-adapters/      reads manifests, package files, workflows and the README; reads a manifest at a git ref
+adapters/      reads manifests, package files, workflows, the README and the boundaries doc; reads a manifest at a git ref
 domain/        the bans, the package contracts, the shared/ sides, workflow names and the tag tables
 ```
 
@@ -36,7 +36,7 @@ domain/        the bans, the package contracts, the shared/ sides, workflow name
 | A `.vue` file, an `app/`, `components/`, `composables/` or `utils/` dir, or a feature folder without `module.ts` and a spec | `packages/nuxt`, except a feature's `fixture/` app for its e2e | The package changes how an app is built, served and indexed, never what it renders |
 | A manifest outside `apps/` that depends on `@joinery/nuxt` | every project manifest | A `modules:` string is not an import, so the boundary lint can't see it |
 | A workflow's file isn't its `name` slugged (`Deploy / Portfolio` → `deploy-portfolio.yml`) | `.github/workflows/` | The Actions sidebar is flat and sorts by name, so the category prefix is what groups it |
-| The README tag table names the same tags as [`boundaries.ts`](../../../../packages/configs/src/eslint/lib/boundaries.ts) | `README.md` | `pnpm docs:map` renders it; a new tag needs a re-render |
+| The tag tables name the same tags as [`boundaries.ts`](../../../../packages/configs/src/eslint/lib/boundaries.ts) | `docs/concepts/boundaries.md` | `pnpm docs:map` renders it; a new tag needs a re-render |
 | Every project is in the README's workspace-layout block | `README.md` | Same, from each project's `description` |
 
 CI passes `--base` on a pull request. `pre-commit` doesn't, since merging `master` brings in release

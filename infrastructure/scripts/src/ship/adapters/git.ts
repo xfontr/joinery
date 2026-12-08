@@ -24,3 +24,18 @@ export const checkoutMaster = (): void => {
 export const pullMaster = (): void => {
     git("pull", "origin", "master");
 };
+
+/** Git refuses to check out `master` in a linked worktree while the main checkout has it. */
+export const inLinkedWorktree = (): boolean => {
+    const [gitDir, commonDir] = git(
+        "rev-parse",
+        "--path-format=absolute",
+        "--git-dir",
+        "--git-common-dir",
+    ).split("\n");
+    return gitDir !== commonDir;
+};
+
+export const fetchMaster = (): void => {
+    git("fetch", "origin", "master");
+};

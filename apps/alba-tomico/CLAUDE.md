@@ -24,8 +24,8 @@ See [README.md](./README.md) for the commands, the env vars and the test harness
   backdrop** is the photos behind a page that isn't one (home, contact). The old site called both
   a "view", which names neither, so new code takes the specific word.
 - A token change in [`layers/design/app/assets/main.css`](./layers/design/app/assets/main.css)
-  re-runs `pnpm brand:contrast apps/alba-tomico/layers/design/app/assets/main.css` and pastes its
-  table into [`DESIGN.md`](./DESIGN.md).
+  re-runs `pnpm brand:contrast apps/alba-tomico/layers/design/app/assets/main.css`, which fails on
+  any pair below 4.5:1.
 - Typechecking runs on build (`typescript.typeCheck: "build"`), so `pnpm build` already covers what
   `pnpm typecheck` would.
 - [`e2e/server.ts`](./e2e/server.ts) stays a `node --import` preload even with nothing to fake: the

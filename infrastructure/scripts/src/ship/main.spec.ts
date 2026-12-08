@@ -10,6 +10,8 @@ const gh = vi.hoisted(() => ({
 const git = vi.hoisted(() => ({
     checkoutMaster: vi.fn(),
     currentBranch: vi.fn(),
+    fetchMaster: vi.fn(),
+    inLinkedWorktree: vi.fn(),
     pullMaster: vi.fn(),
     push: vi.fn(),
 }));
@@ -31,6 +33,7 @@ beforeEach(() => {
     gh.prUrlForBranch.mockReturnValue("https://example.test/pr/1");
     gh.watchChecks.mockReturnValue({ passed: true, output: "" });
     gh.waitForMerge.mockReturnValue(true);
+    git.inLinkedWorktree.mockReturnValue(false);
 });
 
 afterEach(() => {
@@ -53,6 +56,16 @@ describe("ship main", () => {
         expect(gh.enableAutoMerge).toHaveBeenCalledWith("https://example.test/pr/1", "merge");
         expect(git.checkoutMaster).toHaveBeenCalledOnce();
         expect(git.pullMaster).toHaveBeenCalledOnce();
+        expect(process.exitCode).toBeUndefined();
+    });
+
+    it("stays on the branch in a linked worktree, where checking out master would fail", () => {
+        git.inLinkedWorktree.mockReturnValue(true);
+
+        main();
+
+        expect(git.checkoutMaster).not.toHaveBeenCalled();
+        expect(git.fetchMaster).toHaveBeenCalledOnce();
         expect(process.exitCode).toBeUndefined();
     });
 

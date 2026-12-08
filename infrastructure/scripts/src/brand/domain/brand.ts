@@ -164,7 +164,7 @@ export const summarise = (samples: Sample[]): BrandSummary => {
     };
 };
 
-/** The DESIGN.md brand table; Tone stays `—` because it is judged by a person, not measured. */
+/** The brand table; Tone stays `—` because it is judged by a person, not measured. */
 export const brandTable = (summary: BrandSummary): string =>
     [
         "| Ingredient | Direction |",
