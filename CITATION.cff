@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: >-
+  If you reference Joinery in a paper, a talk or another project,
+  please cite it with the metadata below.
+type: software
+title: "Joinery"
+abstract: >-
+  A pnpm and Nx monorepo of Nuxt websites for small publications and
+  practices, the shared packages they build on, and the tooling that keeps
+  them consistent: enforced boundaries, CI gates, decision reports and a
+  developer portal over all of it.
+authors:
+  - given-names: Xifré
+    family-names: Font
+    alias: xfontr
+repository-code: "https://github.com/xfontr/joinery"
+url: "https://xifre.dev/portal/"
+license: ISC
+keywords:
+  - nuxt
+  - vue
+  - nx
+  - monorepo
+  - developer portal

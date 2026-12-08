@@ -78,8 +78,13 @@ export const readBaselineFiles = (): string[] => {
     return existsSync(root) ? filesUnder(root, root, [], GENERATED) : [];
 };
 
-export const readTableSources = (): { boundaries: string; readme: string } => ({
+export const readTableSources = (): {
+    boundaries: string;
+    boundariesDoc: string;
+    readme: string;
+} => ({
     boundaries: readFileSync(at("packages/configs/src/eslint/lib/boundaries.ts"), "utf8"),
+    boundariesDoc: readFileSync(at("docs/concepts/boundaries.md"), "utf8"),
     readme: readFileSync(at("README.md"), "utf8"),
 });
 

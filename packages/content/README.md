@@ -6,7 +6,7 @@ CMS client for entries, taxonomies and image galleries, with an optional cached 
 | --- | --- | --- |
 | `@joinery/content` | Domain, ports, adapters, vendor registry, cache key | `ofetch`, `ohash`, `entities` |
 | `@joinery/content/nuxt` | The Nuxt module — see [`src/nuxt/README.md`](./src/nuxt/README.md) | `@nuxt/kit`, `h3`, `nitropack` |
-| `@joinery/content/testing` | Seeded fakes and MSW handlers per vendor — see [🧪 Fake vendors](#fake-vendors) | `msw`, `@faker-js/faker` |
+| `@joinery/content/testing` | Seeded fakes and MSW handlers per vendor — see [`src/testing/README.md`](./src/testing/README.md) | `msw`, `@faker-js/faker` |
 
 The second and third entries' dependencies are optional peers, so a plain consumer of the core
 installs none of them.
@@ -16,7 +16,7 @@ installs none of them.
 ```
 src/core/domain/      Entry, Term, Gallery, Page, errors, vendor config — imports nothing
 src/core/ports/       HttpClient and ContentProvider
-src/core/adapters/    OfetchHttpClient, and one folder per vendor under providers/
+src/core/adapters/    OfetchHttpClient, and one folder per vendor under providers/ (ImageKit has a README)
 src/core/registry.ts  vendor name → provider, and the config type
 src/core/contentKey.ts  the cache key
 src/nuxt/             the Nuxt module
@@ -94,24 +94,6 @@ The import is lazy, so a deployment ships only the vendor it configured.
 - Every failed request becomes an `UpstreamError`, including a `200` that isn't JSON (a bot filter's
   HTML challenge page).
 
-## ImageKit
-
-A top-level folder is a gallery: its files are the photos and its subfolders the albums. The model
-and its real counts are in [`0046`](../../docs/decisions/0046-alba-tomico-discovery.md#imagekit-content-model).
-
-| ImageKit | Domain |
-| --- | --- |
-| The integer before a name's first hyphen | The order. Unnumbered names come first, ties keep ImageKit's order, `00` is 0 |
-| Folder name without that number, hyphens as spaces | `Album.title`; the slug lower-cases it, spaces as hyphens |
-| Tag `front` | `featured` |
-| `customMetadata.<locale>` | `alt[<locale>]` |
-| The file's `width` and `height` | The same, so nothing probes them in the browser |
-
-- The private key is the only credential and the only option. It can change the whole account, so
-  it stays on the server.
-- A gallery is `1 + albums` listing requests, plus one to the root to tell a missing folder from an
-  empty one.
-
 ## Validation
 
 A provider can't exist misconfigured: `baseURL` and `configProblems()` are checked in the
@@ -128,28 +110,6 @@ const page = await provider.listEntries("posts", { perPage: 6 });
 The core doesn't cache. It provides `contentKey(vendor, resource, query)`, the identity of an
 upstream document: the vendor config minus `options` (credentials aren't identity), plus the sorted
 query, hashed to word characters only because Nitro's storage splits keys on `/`, `:` and `?`.
-
-## Fake vendors
-
-```ts
-import { fakeEntry, fakeTerm, wordpressHandlers } from "@joinery/content/testing";
-
-const entry = fakeEntry({ terms: [fakeTerm({ slug: "derecho-penal" })] });
-setupServer(...wordpressHandlers(baseURL, { posts: [entry] })).listen();
-```
-
-| Export | Gives |
-| --- | --- |
-| `wordpressHandlers(baseURL, content)` | MSW handlers for `/wp-json/wp/v2/:resource`: slug, term, search and paging filters, WordPress's headers and error codes |
-| `imagekitHandlers(baseURL, galleries)` | MSW handlers for ImageKit's `/files`: folders, paging, the 401 without a key and the empty list for a missing folder |
-| `fakeEntry`, `fakeTerm`, `fakeAuthor`, `fakeAsset` | Domain values; pass only the fields a spec asserts on |
-| `fakeGallery`, `fakeAlbum`, `fakePhoto` | The same for galleries. An album's slug follows its title, as the provider derives it |
-| `faker` | The seeded Spanish `faker` instance, for any other value |
-
-The faker is seeded, so values are stable — but adding a call shifts every value after it. Use the
-exported `faker`, not your own import. [`wordpress.spec.ts`](./src/testing/wordpress.spec.ts) and
-[`imagekit.spec.ts`](./src/testing/imagekit.spec.ts) run the real provider against the handlers so
-the fake can't drift.
 
 ## Errors
 

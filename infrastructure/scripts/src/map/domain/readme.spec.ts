@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { ProjectManifest } from "./readme.ts";
-import { constraintsIn, readmeRegions, spliceRegions } from "./readme.ts";
+import { boundaryRegions, constraintsIn, readmeRegions, spliceRegions } from "./readme.ts";
 
 const BOUNDARIES = `
 depConstraints: [
@@ -30,9 +30,10 @@ const PROJECTS = [
 ];
 
 const linesOf = (name: string): string[] =>
-    readmeRegions(constraintsIn(BOUNDARIES), PROJECTS, ["packages", "apps"]).find(
-        (region) => region.name === name,
-    )?.lines ?? [];
+    [
+        ...readmeRegions(PROJECTS, ["packages", "apps"]),
+        ...boundaryRegions(constraintsIn(BOUNDARIES), PROJECTS),
+    ].find((region) => region.name === name)?.lines ?? [];
 
 describe("constraintsIn", () => {
     it("reads a constraint whose allowed list wraps over several lines", () => {
@@ -44,7 +45,7 @@ describe("constraintsIn", () => {
     });
 });
 
-describe("readmeRegions", () => {
+describe("boundaryRegions", () => {
     it("keeps type and scope tags in separate tables, in boundaries.ts order", () => {
         expect(linesOf("type-tags")).toEqual([
             "| Tag | May depend on | Who has it |",
@@ -55,6 +56,12 @@ describe("readmeRegions", () => {
         expect(linesOf("scope-tags")).toHaveLength(3);
     });
 
+    it("refuses to render when boundaries.ts yields no constraints", () => {
+        expect(() => boundaryRegions([], PROJECTS)).toThrow("No depConstraints parsed");
+    });
+});
+
+describe("readmeRegions", () => {
     it("lists layout roots in the given order with every name aligned to one column", () => {
         expect(linesOf("layout")).toEqual([
             "```",
@@ -66,24 +73,20 @@ describe("readmeRegions", () => {
             "```",
         ]);
     });
-
-    it("refuses to render when boundaries.ts yields no constraints", () => {
-        expect(() => readmeRegions([], PROJECTS, ["apps"])).toThrow("No depConstraints parsed");
-    });
 });
 
 describe("spliceRegions", () => {
     it("replaces only what sits between the markers, leaving the prose around them", () => {
         const readme = "intro\n<!-- docs:map:layout -->\nstale\n<!-- /docs:map:layout -->\noutro";
 
-        expect(spliceRegions(readme, [{ name: "layout", lines: ["fresh"] }])).toBe(
+        expect(spliceRegions(readme, [{ name: "layout", lines: ["fresh"] }], "README.md")).toBe(
             "intro\n<!-- docs:map:layout -->\nfresh\n<!-- /docs:map:layout -->\noutro",
         );
     });
 
-    it("names the missing marker instead of dropping the region", () => {
-        expect(() => spliceRegions("no markers", [{ name: "layout", lines: [] }])).toThrow(
-            "<!-- docs:map:layout -->",
-        );
+    it("names the file and the missing marker instead of dropping the region", () => {
+        expect(() =>
+            spliceRegions("no markers", [{ name: "layout", lines: [] }], "docs/x.md"),
+        ).toThrow("docs/x.md is missing the <!-- docs:map:layout -->");
     });
 });

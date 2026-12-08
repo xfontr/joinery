@@ -4,7 +4,7 @@ import {
     compareTagTables,
     projectsInLayoutBlock,
     tagsInBoundaries,
-    tagsInReadmeTable,
+    tagsInDocTable,
 } from "./tables.ts";
 
 const BOUNDARIES = `
@@ -39,14 +39,14 @@ packages/
 `;
 
 describe("tagsInBoundaries", () => {
-    it("reads every enforced source tag, which is the list the README has to match", () => {
+    it("reads every enforced source tag, which is the list the boundaries doc has to match", () => {
         expect(tagsInBoundaries(BOUNDARIES)).toEqual(["type:app", "type:ui"]);
     });
 });
 
-describe("tagsInReadmeTable", () => {
+describe("tagsInDocTable", () => {
     it("reads only the leftmost column, so a tag named in the 'may depend on' column is not counted twice", () => {
-        expect(tagsInReadmeTable(README)).toEqual(["type:app", "type:ui"]);
+        expect(tagsInDocTable(README)).toEqual(["type:app", "type:ui"]);
     });
 });
 

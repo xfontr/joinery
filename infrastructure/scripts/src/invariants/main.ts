@@ -31,7 +31,7 @@ const versionOf = (manifest: unknown): string | undefined => {
 };
 
 const collect = (base: string | undefined): Finding[] => {
-    const { boundaries, readme } = readTableSources();
+    const { boundaries, boundariesDoc, readme } = readTableSources();
     const manifests = readManifests();
     const nuxtSources = readNuxtSources();
     const baselineFiles = readBaselineFiles();
@@ -54,7 +54,7 @@ const collect = (base: string | undefined): Finding[] => {
             workflows.map(({ file }) => file),
             nuxtSources,
         ),
-        ...compareTagTables(boundaries, readme),
+        ...compareTagTables(boundaries, boundariesDoc),
         ...compareLayoutBlock(readme, projectRoots()),
         ...workflows.flatMap(misnamedWorkflow),
     ];

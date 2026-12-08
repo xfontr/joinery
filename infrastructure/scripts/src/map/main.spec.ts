@@ -11,13 +11,15 @@ const files = vi.hoisted(() => ({
     writeMap: vi.fn(),
     projectManifests: vi.fn(),
     readBoundaries: vi.fn(),
-    readReadme: vi.fn(),
-    writeReadme: vi.fn(),
+    readDoc: vi.fn(),
+    writeDoc: vi.fn(),
 }));
 const readme = vi.hoisted(() => ({
     README_PATH: "README.md",
+    BOUNDARIES_DOC_PATH: "docs/concepts/boundaries.md",
     constraintsIn: vi.fn(),
     readmeRegions: vi.fn(),
+    boundaryRegions: vi.fn(),
     spliceRegions: vi.fn(),
 }));
 const domain = vi.hoisted(() => ({
@@ -55,8 +57,8 @@ beforeEach(() => {
     domain.render.mockReturnValue("rendered");
     files.readMap.mockReturnValue("rendered");
     files.projectManifests.mockReturnValue([]);
-    files.readReadme.mockReturnValue("readme");
-    readme.spliceRegions.mockReturnValue("readme");
+    files.readDoc.mockReturnValue("doc");
+    readme.spliceRegions.mockReturnValue("doc");
 });
 
 describe("map main", () => {
@@ -65,13 +67,16 @@ describe("map main", () => {
 
         expect(files.writeMap).toHaveBeenCalledWith("rendered");
         expect(io.out.success).toHaveBeenCalledWith("Wrote docs/FEATURES.md.");
-        expect(files.writeReadme).toHaveBeenCalledWith("readme");
+        expect(files.writeDoc).toHaveBeenCalledWith("README.md", "doc");
+        expect(files.writeDoc).toHaveBeenCalledWith("docs/concepts/boundaries.md", "doc");
     });
 
     it("accepts a current generated map under check", () => {
         main({ flags: new Set(["check"]), positionals: [] });
 
-        expect(io.out.success).toHaveBeenCalledWith("docs/FEATURES.md and README.md up to date.");
+        expect(io.out.success).toHaveBeenCalledWith(
+            "docs/FEATURES.md, README.md, docs/concepts/boundaries.md up to date.",
+        );
         expect(files.writeMap).not.toHaveBeenCalled();
     });
 
@@ -83,12 +88,14 @@ describe("map main", () => {
         );
     });
 
-    it("rejects a README whose rendered tables were edited by hand under check", () => {
-        readme.spliceRegions.mockReturnValue("re-rendered");
+    it("rejects a doc whose rendered tables were edited by hand under check", () => {
+        readme.spliceRegions.mockImplementation((current: string, _regions, path: string) =>
+            path === "docs/concepts/boundaries.md" ? "re-rendered" : current,
+        );
 
         expect(() => main({ flags: new Set(["check"]), positionals: [] })).toThrow(
-            /^README\.md out of date/,
+            /^docs\/concepts\/boundaries\.md out of date/,
         );
-        expect(files.writeReadme).not.toHaveBeenCalled();
+        expect(files.writeDoc).not.toHaveBeenCalled();
     });
 });

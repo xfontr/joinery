@@ -134,29 +134,6 @@ empties the messages.
 | `common` only for copy that means the same everywhere | `common.loading` |
 | Keys sorted alphabetically at every level | — |
 
-## Content
-
-Only the `articles` layer's server routes call `useContent`; every page reads those routes. The
-routes map WordPress entries into view models, so neither the CMS URL nor raw HTML reaches the
-browser. Listings, search suggestions and counts slice one cached index of every post (an hour in
-production, five minutes in dev), so a new post can take a couple of hours plus the CDN's day to
-list. The [module README](../../packages/content/src/nuxt/README.md) has the cache options.
-
-### The body pipeline
-
-`toArticleBody` turns a post's HTML into markup safe for `v-html`, server-side.
-[0027](../../docs/decisions/0027-huella-legal-content-model.md) has the corpus behind each rule.
-
-| Step | What it does |
-| --- | --- |
-| Class map | WordPress classes → `hl-note`, `hl-quote`, `hl-quote-short`, `hl-callout`, `hl-highlight`; `wp-block-table` kept. Everything else dropped |
-| Sanitise | `rehype-sanitize`, GitHub schema, ids unprefixed |
-| Notes | `#_ftnN` / `#_ftnrefN` links become `notes`; any other shape renders as written |
-| Bibliography | Split off at the last *Bibliografía*, *Fuentes* or *Referencias* heading |
-| TOC | Every `h2`/`h3` gets a unique ASCII id |
-| Images | Lazy, and `/wp-content/` URLs repointed at `content.vendor.baseURL` |
-| Lead | Up to the first paragraph; the featured image goes after it |
-
 ## Structure
 
 `app/` is the thin shell: layout, header, footer, error page and client plugins. Domain code lives
@@ -175,7 +152,7 @@ included.
 
 | Layer | Holds |
 | --- | --- |
-| [`articles`](./layers/articles) | View models, WordPress mappers, every content route, the cached index, comments, sitemap and RSS |
+| [`articles`](./layers/articles) | View models, WordPress mappers, every content route, the cached index, comments, sitemap and RSS ([README](./layers/articles/README.md)) |
 | [`archive`](./layers/archive) | Home, the four listings, áreas, colaboradores and the about page |
 | [`reading`](./layers/reading) | The article and WordPress-page views |
 | [`search`](./layers/search) | `/buscar/` and the header's ⌘K palette |

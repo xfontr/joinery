@@ -24,10 +24,10 @@ See [README.md](./README.md) for what each page reads, the snapshot and the depl
   per file, never exported from a route, and a component at a layer's
   root carries the layer's name (`TelemetryDayStrip`), per
   [`conventions.md`](../../docs/concepts/conventions.md).
-- **No value is chosen outside the `design` layer.** The [README](./README.md#design-system) lists
+- **No value is chosen outside the `design` layer.** [DESIGN.md](./DESIGN.md) lists
   the tokens and classes; a new size or colour is a token there, not a bracketed class.
 - **A page never shows the repo as broken.** A broken link or malformed doc fails
-  [`pnpm docs:verify`](./README.md#pnpm-docsverify) before it is pushed, so no page needs a
+  [`pnpm docs:verify`](./tools/verify/README.md) before it is pushed, so no page needs a
   warning for it. A repo rule belongs in that gate or the
   [invariants gate](../../infrastructure/scripts/src/invariants/README.md), not in a page.
 - **Visitor pages and their copy live in [`apps/portfolio`](../portfolio/README.md).** This app

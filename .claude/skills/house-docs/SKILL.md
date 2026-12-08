@@ -23,6 +23,11 @@ code, ADRs and git history; a doc earns its place by holding what those can't sh
 - `##` and deeper headings are plain text in sentence case, no emoji: the title carries the only one.
   Use only the sections the thing needs.
 - Hard-wrap at roughly 100 columns.
+- The root `README.md` is the exception: it's the repo's front door, so it opens with a centred
+  `<h1>`, the logo, at most five shields.io badges and the language line, and ends with the support
+  footer. The `<h1>` comes first and HTML `src`/`href` values are absolute, because the portal
+  takes its title from the first heading and rewrites only markdown links. Any change to it lands
+  in `README.es.md` in the same diff.
 
 ## Length
 

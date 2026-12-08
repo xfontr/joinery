@@ -24,7 +24,7 @@ and are documented once in the [root README](../README.md#getting-started).
 | `pnpm test:coverage` | [`package.json`](../package.json) | [`README.md`](../README.md) |
 | `pnpm graph` | [`package.json`](../package.json) | [`README.md`](../README.md) |
 | `pnpm issue:add` | [`package.json`](../package.json) | [`infrastructure/scripts/README.md`](../infrastructure/scripts/README.md) |
-| `pnpm issue:pick` | [`package.json`](../package.json) | [`README.md`](../README.md) |
+| `pnpm issue:pick` | [`package.json`](../package.json) | [`docs/guides/README.md`](../docs/guides/README.md) |
 | `pnpm issue:brief` | [`package.json`](../package.json) | [`infrastructure/scripts/README.md`](../infrastructure/scripts/README.md) |
 | `pnpm issue:ship` | [`package.json`](../package.json) | [`infrastructure/scripts/README.md`](../infrastructure/scripts/README.md) |
 | `pnpm check` | [`package.json`](../package.json) | [`README.md`](../README.md) |
@@ -44,7 +44,7 @@ and are documented once in the [root README](../README.md#getting-started).
 | `pnpm workflow:file` | [`package.json`](../package.json) | [`docs/workflows/README.md`](../docs/workflows/README.md) |
 | `pnpm workflow:drop` | [`package.json`](../package.json) | [`infrastructure/scripts/README.md`](../infrastructure/scripts/README.md) |
 | `pnpm brand:extract` | [`package.json`](../package.json) | [`infrastructure/scripts/README.md`](../infrastructure/scripts/README.md) |
-| `pnpm brand:contrast` | [`package.json`](../package.json) | [`apps/developer-portal/README.md`](../apps/developer-portal/README.md) |
+| `pnpm brand:contrast` | [`package.json`](../package.json) | [`infrastructure/scripts/README.md`](../infrastructure/scripts/README.md) |
 | `pnpm release` | [`package.json`](../package.json) | [`README.md`](../README.md) |
 | `pnpm release:dry` | [`package.json`](../package.json) | [`README.md`](../README.md) |
 | `pnpm exec nx test:e2e @joinery/configs` | [`packages/configs/package.json`](../packages/configs/package.json) | [`packages/configs/README.md`](../packages/configs/README.md) |
@@ -99,8 +99,8 @@ GitHub Actions, named as the Actions tab shows them rather than by filename.
 | --- | --- | --- |
 | `CI` | [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) | [`README.md`](../README.md) |
 | `Deploy / Alba Tomico` | [`.github/workflows/deploy-alba-tomico.yml`](../.github/workflows/deploy-alba-tomico.yml) | [`apps/alba-tomico/README.md`](../apps/alba-tomico/README.md) |
-| `Deploy / Developer portal` | [`.github/workflows/deploy-developer-portal.yml`](../.github/workflows/deploy-developer-portal.yml) | [`README.md`](../README.md) |
-| `Deploy / Huella Legal` | [`.github/workflows/deploy-huella-legal.yml`](../.github/workflows/deploy-huella-legal.yml) | [`README.md`](../README.md) |
+| `Deploy / Developer portal` | [`.github/workflows/deploy-developer-portal.yml`](../.github/workflows/deploy-developer-portal.yml) | [`apps/developer-portal/README.md`](../apps/developer-portal/README.md) |
+| `Deploy / Huella Legal` | [`.github/workflows/deploy-huella-legal.yml`](../.github/workflows/deploy-huella-legal.yml) | [`apps/huella-legal/README.md`](../apps/huella-legal/README.md) |
 | `Deploy / Marina Roustan` | [`.github/workflows/deploy-marina-roustan.yml`](../.github/workflows/deploy-marina-roustan.yml) | [`apps/marina-roustan/README.md`](../apps/marina-roustan/README.md) |
 | `Deploy / Portfolio` | [`.github/workflows/deploy-portfolio.yml`](../.github/workflows/deploy-portfolio.yml) | [`apps/portfolio/README.md`](../apps/portfolio/README.md) |
 | `Monitor / Links` | [`.github/workflows/monitor-links.yml`](../.github/workflows/monitor-links.yml) | [`docs/decisions/0048-production-monitoring.md`](../docs/decisions/0048-production-monitoring.md) |

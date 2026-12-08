@@ -29,7 +29,7 @@ beforeEach(() => {
     ]);
     files.readBaselineFiles.mockReturnValue([]);
     files.readPackages.mockReturnValue([]);
-    files.readTableSources.mockReturnValue({ boundaries: "", readme: "" });
+    files.readTableSources.mockReturnValue({ boundaries: "", boundariesDoc: "", readme: "" });
     files.readNuxtSources.mockReturnValue([]);
     files.readWorkflows.mockReturnValue([]);
     files.projectRoots.mockReturnValue([]);

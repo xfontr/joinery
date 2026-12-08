@@ -24,6 +24,7 @@ export default defineContentConfig({
                     "**/dist/**",
                     "**/coverage/**",
                     "**/CLAUDE.md",
+                    "**/README.??.md",
                     "apps/portfolio/content/**",
                     "**/storybook-static/**",
                     "**/.claude/worktrees/**",

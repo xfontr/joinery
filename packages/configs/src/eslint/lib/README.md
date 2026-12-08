@@ -20,7 +20,7 @@ different objects under one name meet on a file.
 | File | What it configures |
 | --- | --- |
 | [`index.ts`](./index.ts) | The `shared` and `vueOnly` lists the factories spread, in order. A plugin preset that needs no local customization is composed straight here instead of getting its own file |
-| [`boundaries.ts`](./boundaries.ts) | `@nx/enforce-module-boundaries` and the `depConstraints` table — the enforced copy of the Nx tag table; `pnpm docs:map` renders the readable one into the [root README](../../../../../README.md#architecture--boundaries) |
+| [`boundaries.ts`](./boundaries.ts) | `@nx/enforce-module-boundaries` and the `depConstraints` table — the enforced copy of the Nx tag table; `pnpm docs:map` renders the readable one into [`boundaries.md`](../../../../../docs/concepts/boundaries.md#the-tag-tables) |
 | [`coreIsolation.ts`](./coreIsolation.ts) | `no-restricted-imports` under `**/src/core/**`, keeping the framework-agnostic half of `content`/`i18n` free of the Nuxt and Nitro runtime, and its non-spec files free of relative imports, since plain Node loads them through the `testing` entry and can't resolve an extensionless `./x` — the list is in the [package README](../../../README.md#what-the-eslint-factories-bundle) |
 | [`pureDomain.ts`](./pureDomain.ts) | `no-restricted-imports` and `no-restricted-globals` under `**/domain/**`, keeping a `domain/` folder free of `fs`, subprocesses, `process`, `@clack/prompts` and `adapters/`. Opt-in, appended by `infrastructure/scripts` |
 | [`layerIsolation.ts`](./layerIsolation.ts) | `no-restricted-imports` under `app/` and `server/`, keeping both free of the Node-only `tools/` layer and `app/` free of any `server/` path, a package's `server/*` export included, since `app/` ships to the browser |

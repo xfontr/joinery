@@ -3,6 +3,15 @@
 Where each kind of file lives and what it's called, across projects. A rule only one project follows
 stays in that project's README.
 
+## Workspace
+
+| Rule | Where |
+| --- | --- |
+| Shared framework versions are pinned once and referenced as `catalog:` | [`pnpm-workspace.yaml`](../../pnpm-workspace.yaml) |
+| No `project.json`: Nx infers targets from plugins and package scripts, metadata lives in each `package.json`'s `nx` block | every `package.json` |
+| `packages/*` export TypeScript and Vue source with no build step | each package's `exports` |
+| Every ESLint, Vitest, Playwright and tsconfig file wraps a preset | [`@joinery/configs`](../../packages/configs/README.md) |
+
 ## Target names
 
 Plugin-inferred targets are namespaced. Every project's `package.json` scripts publish the stable

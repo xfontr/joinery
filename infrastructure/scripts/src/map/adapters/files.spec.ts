@@ -96,12 +96,13 @@ describe("map filesystem adapter", () => {
         ]);
     });
 
-    it("finds named skills and walks markdown while excluding ignored docs and changelogs", () => {
+    it("finds named skills and walks markdown while excluding ignored docs, changelogs and translations", () => {
         mkdirSync(join(directory, ".claude", "skills", "demo"), { recursive: true });
         mkdirSync(join(directory, "docs"), { recursive: true });
         mkdirSync(join(directory, "worktrees", "old"), { recursive: true });
         writeFileSync(join(directory, ".claude", "skills", "demo", "SKILL.md"), "name: Demo\n");
         writeFileSync(join(directory, "README.md"), "readme");
+        writeFileSync(join(directory, "README.es.md"), "léeme");
         writeFileSync(join(directory, "CLAUDE.md"), "guidance");
         writeFileSync(join(directory, "docs", "guide.md"), "guide");
         writeFileSync(join(directory, "docs", "CHANGELOG.md"), "change");

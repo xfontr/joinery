@@ -14,6 +14,8 @@ interface Constraint {
 
 export const README_PATH = "README.md";
 
+export const BOUNDARIES_DOC_PATH = "docs/concepts/boundaries.md";
+
 export const BOUNDARIES_PATH = "packages/configs/src/eslint/lib/boundaries.ts";
 
 /** Read as text, the way the portal's invariants do: a cross-project import would trip the boundary rule. */
@@ -72,10 +74,13 @@ interface Region {
     lines: string[];
 }
 
-export const readmeRegions = (
+export const readmeRegions = (projects: ProjectManifest[], tops: string[]): Region[] => [
+    { name: "layout", lines: layout(projects, tops) },
+];
+
+export const boundaryRegions = (
     constraints: Constraint[],
     projects: ProjectManifest[],
-    tops: string[],
 ): Region[] => {
     if (constraints.length === 0) {
         throw new ExpectedError(`No depConstraints parsed from ${BOUNDARIES_PATH}.`);
@@ -85,14 +90,13 @@ export const readmeRegions = (
         constraints.filter(({ tag }) => tag.startsWith(prefix));
 
     return [
-        { name: "layout", lines: layout(projects, tops) },
         { name: "type-tags", lines: tagTable("Tag", ofKind("type:"), projects) },
         { name: "scope-tags", lines: tagTable("Scope", ofKind("scope:"), projects) },
     ];
 };
 
 /** Replace what sits between each region's markers, leaving the prose around them hand-written. */
-export const spliceRegions = (readme: string, regions: Region[]): string =>
+export const spliceRegions = (markdown: string, regions: Region[], path: string): string =>
     regions.reduce((text, { name, lines }) => {
         const open = `<!-- docs:map:${name} -->`;
         const close = `<!-- /docs:map:${name} -->`;
@@ -100,8 +104,8 @@ export const spliceRegions = (readme: string, regions: Region[]): string =>
         const end = text.indexOf(close);
 
         if (start === -1 || end < start) {
-            throw new ExpectedError(`${README_PATH} is missing the ${open} … ${close} markers.`);
+            throw new ExpectedError(`${path} is missing the ${open} … ${close} markers.`);
         }
 
         return [text.slice(0, start + open.length), ...lines, text.slice(end)].join("\n");
-    }, readme);
+    }, markdown);

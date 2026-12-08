@@ -18,7 +18,7 @@ affected set that `pnpm lint` and CI run is already the whole workspace. Don't r
   `./src/...` **relatively**, not through `@joinery/configs`. That is deliberate — a
   self-reference would be a dependency cycle.
 - [`lib/boundaries.ts`](./src/eslint/lib/boundaries.ts) is the enforced copy of the Nx tag table. The
-  readable copy in the [root README](../../README.md#architecture--boundaries) is rendered from
+  readable copy in [`boundaries.md`](../../docs/concepts/boundaries.md#the-tag-tables) is rendered from
   it, so run `pnpm docs:map` after changing it.
 - The nuxt ESLint config is deliberately **not** type-checked — Nuxt's generated files make a
   type-aware pass more trouble than it's worth. Don't "fix" that by turning it on.

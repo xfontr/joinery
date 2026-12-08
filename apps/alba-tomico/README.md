@@ -40,7 +40,7 @@ needs goes under `joinery.env` in its layer's `nuxt.config.ts`, checked by
 
 | Variable | What it is |
 | --- | --- |
-| `NUXT_CONTENT_VENDOR_OPTIONS_PRIVATE_KEY` | ImageKit's private key. Server-only, read by [`@joinery/content`](../../packages/content/README.md#imagekit); a production build fails without it |
+| `NUXT_CONTENT_VENDOR_OPTIONS_PRIVATE_KEY` | ImageKit's private key. Server-only, read by [`@joinery/content`](../../packages/content/src/core/adapters/providers/imagekit/README.md); a production build fails without it |
 | `NUXT_SITE_ENV` | `production` on the production deploy and `preview` on every other deploy, unset in dev, CI and e2e builds. Only `production` fails on an unset required variable or is indexable, and only a build with it set reads the live account |
 
 A new variable goes in [`.env.example`](./.env.example) and a row here.
