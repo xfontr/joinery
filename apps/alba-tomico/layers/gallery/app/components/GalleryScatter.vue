@@ -7,7 +7,7 @@
                 :to="item.to"
                 data-scatter-box
                 :style
-                class="group absolute transform-[translateY(var(--drift,0))]"
+                class="group absolute translate-y-(--drift)"
                 @click="carried = item.to"
             >
                 <GenresPhoto
@@ -18,11 +18,11 @@
                     class="relative block size-full object-cover backface-hidden"
                 />
                 <span
-                    class="absolute inset-0 transition-all duration-300 ease-[ease] group-hover:backdrop-blur-sm group-focus-visible:backdrop-blur-sm"
+                    class="absolute inset-0 transition-all duration-300 group-hover:backdrop-blur-sm group-focus-visible:backdrop-blur-sm"
                 />
                 <span
                     data-theme="default"
-                    class="absolute inset-0 z-s flex items-center justify-center text-default opacity-0 transition-all duration-300 ease-[ease] group-hover:opacity-100 group-focus-visible:opacity-100"
+                    class="absolute inset-0 z-s flex items-center justify-center text-default opacity-0 transition-all duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
                 >
                     <span class="max-w-1/2 text-center uppercase">{{ item.title }}</span>
                 </span>
@@ -31,7 +31,7 @@
                 v-else
                 data-scatter-box
                 :style
-                class="pointer-events-none absolute transform-[translateY(var(--drift,0))]"
+                class="pointer-events-none absolute translate-y-(--drift)"
             >
                 <GenresPhoto
                     :photo="item.photo"

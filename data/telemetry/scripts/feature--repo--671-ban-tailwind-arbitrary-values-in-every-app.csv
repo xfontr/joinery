@@ -1,0 +1,9 @@
+at,script,command,target,flags,area,caller,exit,outcome,error,ms
+2026-12-08,brand,contrast,,,repo,claude-code,0,ok,,28
+2026-12-08,map,,,check,repo,claude-code,0,ok,,208
+2026-12-08,invariants,,,,repo,claude-code,0,ok,,203
+2026-12-08,tasks,check,,,repo,claude-code,1,finding,,93558
+2026-12-08,map,,,check,repo,claude-code,0,ok,,245
+2026-12-08,invariants,,,,repo,claude-code,0,ok,,258
+2026-12-08,tasks,check,,,repo,claude-code,0,ok,,16156
+2026-12-08,issue,pick,,,repo,claude-code,0,ok,,12607

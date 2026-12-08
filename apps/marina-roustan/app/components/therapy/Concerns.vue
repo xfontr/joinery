@@ -1,10 +1,8 @@
 <template>
     <section id="ayuda">
-        <div class="site-wrap py-18 min-[56.25rem]:py-24">
+        <div class="site-wrap py-18 wide:py-24">
             <h2 class="text-section-sm">{{ $t("concerns.title") }}</h2>
-            <ul
-                class="mt-10 grid gap-x-12 gap-y-11 min-[43.75rem]:grid-cols-2 min-[62.5rem]:grid-cols-3"
-            >
+            <ul class="mt-10 grid gap-x-12 gap-y-11 md:grid-cols-2 lg:grid-cols-3">
                 <li
                     v-for="item in anchored"
                     :id="item.anchor"
@@ -13,7 +11,7 @@
                 >
                     <h3 class="mb-1.5 text-item">{{ item.title }}</h3>
                     <p class="text-muted">{{ item.detail }}</p>
-                    <BaseMore to="#contacto" class="mt-0.5 mb-[-0.475rem]">
+                    <BaseMore to="#contacto" class="mt-0.5 -mb-2">
                         {{ $t("actions.tellMe") }}
                     </BaseMore>
                 </li>

@@ -1,7 +1,7 @@
 <template>
     <section class="bg-muted">
         <div
-            class="site-wrap grid gap-12 md:grid-cols-[2fr_3fr]"
+            class="site-wrap grid gap-12 md:grid-cols-narrow-wide"
             :class="page ? 'pt-16 md:pt-24' : 'pt-24 md:pt-32'"
         >
             <NuxtImg

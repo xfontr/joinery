@@ -7,16 +7,12 @@
                 :more="$t('services.more')"
             />
 
-            <div ref="rows" class="flex flex-col gap-18 min-[56.25rem]:gap-26">
+            <div ref="rows" class="flex flex-col gap-18 wide:gap-26">
                 <article
                     v-for="(item, index) in items"
                     :key="item.title"
-                    class="grid items-center gap-7 min-[56.25rem]:gap-20"
-                    :class="
-                        index % 2
-                            ? 'min-[56.25rem]:grid-cols-[minmax(0,1fr)_minmax(0,19rem)]'
-                            : 'min-[56.25rem]:grid-cols-[minmax(0,19rem)_minmax(0,1fr)]'
-                    "
+                    class="grid items-center gap-7 wide:gap-20"
+                    :class="index % 2 ? 'wide:grid-cols-text-media' : 'wide:grid-cols-media-text'"
                 >
                     <NuxtImg
                         :src="item.image"
@@ -28,7 +24,7 @@
                         alt=""
                         data-reveal="0"
                         class="aspect-5/4 w-full max-w-76 object-contain"
-                        :class="{ 'min-[56.25rem]:order-last': index % 2 }"
+                        :class="{ 'wide:order-last': index % 2 }"
                     />
                     <div data-reveal="1" class="max-w-xl">
                         <h3 class="text-service">{{ item.title }}</h3>

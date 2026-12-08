@@ -2,7 +2,7 @@
     <section id="opiniones">
         <div class="site-wrap flex flex-col gap-16 py-24 md:py-32">
             <h2 class="text-4xl/tight md:text-6xl">{{ $t("testimonials.title") }}</h2>
-            <div class="grid gap-16 lg:grid-cols-[3fr_2fr]">
+            <div class="grid gap-16 lg:grid-cols-wide-narrow">
                 <figure v-if="first" :lang="first.lang" class="flex flex-col gap-6">
                     <blockquote class="text-2xl/snug tracking-tight text-highlighted md:text-4xl">
                         «{{ first.text }}»

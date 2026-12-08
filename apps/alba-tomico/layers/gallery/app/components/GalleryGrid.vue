@@ -8,7 +8,7 @@
             v-for="{ item, order, revealed, delay, coverStyle } in cells"
             :key="order"
             :data-order="order"
-            class="aspect-3/4 transition-[opacity,translate] duration-500 ease-settle"
+            class="aspect-3/4 transition duration-500 ease-settle"
             :class="[
                 zoomable ? 'hover:z-m' : 'overflow-hidden',
                 !revealed && 'motion-safe:translate-y-6 motion-safe:opacity-0',

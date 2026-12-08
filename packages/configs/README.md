@@ -119,7 +119,7 @@ after its factory:
 | `eslint.layerBoundaries({ cores, kit })` | Enforces Nuxt layer directions, auto-imports included | `huella-legal`, `developer-portal`, `alba-tomico` |
 | `eslint.routeMeta` | Every Nitro route has `defineRouteMeta` with `tags` and `summary` | `huella-legal` |
 | `eslint.i18nKeys(localeGlob)` | Every static `t()` key exists | `huella-legal`, `developer-portal`, `alba-tomico`, `marina-roustan`, `portfolio` |
-| `eslint.tailwind(entryPoint, bans?)` | `better-tailwindcss` rules, plus `no-restricted-classes` from `bans`: `roles` (palette steps), `typeValues`, `colourValues`, `brackets` and the app's own `restrict` | Every app |
+| `eslint.tailwind(entryPoint, bans?)` | `better-tailwindcss` rules, plus `no-restricted-classes` from `bans`: `roles` (palette steps), `typeValues`, `colourValues`, the app's own `restrict`, then `brackets` (any `-[…]` value and any `min-[…]`/`max-[…]` breakpoint) | Every app |
 | `eslint.pureDomain` | No I/O, `process` or `adapters/` in `domain/` | `infrastructure/scripts` |
 
 A rule for everyone goes in `lib/`; a rule for one flavour goes in its factory. The

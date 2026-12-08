@@ -8,6 +8,7 @@ export default [
     eslint.tailwind("layers/design/app/assets/main.css", {
         roles: "bg-default/inverted, text-default/inverted or border-default/inverted",
         typeValues: true,
+        brackets: true,
         colourValues: true,
         restrict: [
             {

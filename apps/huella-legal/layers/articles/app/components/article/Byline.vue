@@ -10,9 +10,7 @@
             />
         </UAvatarGroup>
         <div class="overflow-hidden">
-            <ul
-                class="-ml-5 flex flex-wrap gap-y-1 [&>li]:flex [&>li]:before:w-5 [&>li]:before:shrink-0 [&>li]:before:text-center [&>li]:before:text-dimmed [&>li]:before:content-['·'/'']"
-            >
+            <ul class="-ml-5 list-dotted flex flex-wrap gap-y-1">
                 <li class="text-toned">
                     <!-- One inline box: as flex items, the separators would lose the spaces around "y" -->
                     <span>

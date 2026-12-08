@@ -12,7 +12,8 @@
     @variant md { font-size: var(--text-reading); }
 }
 
-.hl-prose > * + * { margin-top: 1.25em; }
+.hl-prose > * + *,
+.hl-prose + .hl-prose { margin-top: 1.25em; }
 
 .hl-prose h2 {
     margin-top: 2.4em;
