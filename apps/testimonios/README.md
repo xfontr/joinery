@@ -6,10 +6,19 @@ Testimonios para la Historia, a website rebuild (Nuxt 4).
 
 | Command | What it does |
 | --- | --- |
-| `pnpm dev` | Dev server |
+| `pnpm dev` | Dev server against the [fake WordPress](#dev-mocks), never testimoniosparalahistoria.com |
 | `pnpm build` | Production build into `.output/`. Also typechecks |
 | `pnpm preview` | Preview the production build |
 | `pnpm test` | Vitest. `pnpm test:coverage` adds coverage |
+| `pnpm test:e2e` | Playwright at 390, 768 and 1280 px against `.output/` and a fake WordPress. Build first, or run `nx test:e2e` |
+
+### Dev mocks
+
+`pnpm dev` preloads [`mocks/server.ts`](./mocks/server.ts), an MSW fake of WordPress serving
+[`mocks/content.json`](./mocks/content.json). An unknown slug is a `404`, and any request to
+testimoniosparalahistoria.com fails as a network error, so dev never reaches the live site. E2E
+preloads its own fake from [`e2e/server.ts`](./e2e/server.ts), seeded from
+[`e2e/fakes.ts`](./e2e/fakes.ts).
 
 ## Baseline
 
@@ -39,4 +48,5 @@ reference sites are in [`docs/benchmarks/`](../../docs/benchmarks/), under
 
 | Variable | What it is |
 | --- | --- |
+| `NUXT_CONTENT_VENDOR_BASE_URL` | The WordPress site root, without `/wp-json`. Required: a production build fails without it |
 | `NUXT_SITE_ENV` | `production` on the production deploy and `preview` on every other deploy, unset in dev and CI |
