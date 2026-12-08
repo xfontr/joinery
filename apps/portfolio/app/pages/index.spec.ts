@@ -24,7 +24,7 @@ const WORK = [
         stage: "Mid-redesign",
         line: "The site you're reading.",
         caseStudy: false,
-        live: { href: "/", label: "Open the developer view" },
+        live: { href: "/", label: "Open the developer portal" },
     },
 ];
 

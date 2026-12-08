@@ -63,8 +63,6 @@
 </template>
 
 <script setup lang="ts">
-const { t } = useI18n();
-
 const {
     id,
     base,
@@ -105,8 +103,6 @@ const block = computed(() => {
 });
 
 const paneEvents = { select: pick, settle, hide: () => (paneShown.value = false) };
-
-useHead({ title: () => base.value?.project.title ?? t("workflow.fallback") });
 
 await ready;
 </script>

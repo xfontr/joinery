@@ -21,9 +21,5 @@
 </template>
 
 <script setup lang="ts">
-const { t } = useI18n();
-
-useHead({ title: t("workflows.title") });
-
 const { data } = await useWorkflows();
 </script>

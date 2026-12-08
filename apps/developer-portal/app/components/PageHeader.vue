@@ -70,7 +70,7 @@ interface Props {
 
 const { title, lead = "", crumbs = [], tabs } = defineProps<Props>();
 
-useHead({ title: () => title }, { tagPriority: "low" });
+useHead({ title: () => title });
 
 const { nav }: { nav: Record<string, NavLink | undefined> } = useAppConfig();
 const route = useRoute();
