@@ -185,3 +185,20 @@ test.describe("the not-found page", () => {
         expect(await axeViolations(page)).toEqual([]);
     });
 });
+
+test(
+    "a page change tells a screen reader which page it reached",
+    { tag: "@desktop" },
+    async ({ page }) => {
+        await page.goto("/");
+
+        await page
+            .getByRole("banner")
+            .getByRole("navigation", { name: "Principal" })
+            .getByRole("link", { name: "Terapias" })
+            .click();
+        await expect(page).toHaveURL(/\/terapias\/?$/);
+
+        await expect(page.getByRole("status")).toContainText("Terapias");
+    },
+);
