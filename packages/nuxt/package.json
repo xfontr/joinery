@@ -22,7 +22,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest . --watch=false",
     "test:dev": "vitest .",
-    "test:coverage": "vitest . --watch=false --coverage"
+    "test:coverage": "vitest . --watch=false --coverage",
+    "test:e2e": "nuxt build src/features/hydration/fixture && playwright test"
   },
   "nx": {
     "tags": [
@@ -47,6 +48,7 @@
     "@joinery/configs": "workspace:*",
     "@nuxt/kit": "^4.7.0",
     "@nuxt/schema": "^4.7.0",
+    "@playwright/test": "catalog:",
     "@types/node": "catalog:",
     "@vitest/coverage-v8": "catalog:",
     "eslint": "catalog:",

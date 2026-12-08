@@ -174,27 +174,6 @@ test.describe("the not-found page", () => {
     });
 });
 
-test(
-    "a tap on the menu before the page hydrates still opens it once the app wakes",
-    { tag: "@mobile" },
-    async ({ page, baseURL }) => {
-        let release = () => {};
-        const held = new Promise<void>((resolve) => (release = resolve));
-
-        await page.route("**/_nuxt/*.js", async (route) => {
-            await held;
-            await route.continue();
-        });
-
-        // The frame's goto, since the fixture's `page.goto` waits for a hydration the held JS blocks
-        await page.mainFrame().goto(`${baseURL}/`, { waitUntil: "domcontentloaded" });
-        await page.getByRole("button", { name: "Abrir menú" }).click();
-        release();
-
-        await expect(page.getByRole("dialog", { name: t("app.header.menu.title") })).toBeVisible();
-    },
-);
-
 test("the open mobile menu has no WCAG AA violations", { tag: "@mobile" }, async ({ page }) => {
     await page.goto("/");
     await openMenu(page);

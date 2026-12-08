@@ -40,7 +40,13 @@ const toSearchText = ({ title, excerpt, category, tags, authors }: ArticleSummar
         ),
     );
 
-const isMatch = (article: ArticleSummary, words: string[]): boolean => {
+const isMatch = (
+    article: ArticleSummary,
+    words: string[],
+    cmsMatches: ReadonlySet<string>,
+): boolean => {
+    if (cmsMatches.has(article.id)) return true;
+
     const text = toSearchText(article);
 
     return words.every((word) => text.includes(word));
@@ -55,16 +61,19 @@ export const toFormats = (articles: ArticleSummary[]): Facet<ArticleSummary["for
         count: articles.filter(({ format }) => format === value).length,
     }));
 
+/** `cmsMatches` holds the ids the CMS's own search found, since only it reads the body. */
 export const toArticleListing = (
     index: ArticleSummary[],
     query: ListingQuery,
     scope?: ListingScope,
+    cmsMatches: ReadonlySet<string> = new Set(),
 ): ArticleListing => {
     const words = normalizeText(query.query ?? "")
         .split(/\s+/)
         .filter(Boolean);
     const scoped = index.filter(
-        (article) => isInScope(article, scope) && (!words.length || isMatch(article, words)),
+        (article) =>
+            isInScope(article, scope) && (!words.length || isMatch(article, words, cmsMatches)),
     );
     const matches = query.format ? scoped.filter(({ format }) => format === query.format) : scoped;
     const sorted = query.sort === "oldest" ? oldestFirst(matches) : matches;

@@ -8,6 +8,19 @@ browser. Listings, search suggestions and counts slice one cached index of every
 production, five minutes in dev), so a new post can take a couple of hours plus the CDN's day to
 list. The [module README](../../../../packages/content/src/nuxt/README.md) has the cache options.
 
+## Search
+
+`/publicaciones/`, `/buscar/` and the palette share one matcher, `toArticleListing`, over that
+index.
+
+| A post matches when | Source |
+| --- | --- |
+| Every word is in its title, excerpt, subject, tags or authors, ignoring accents and case | The index |
+| WordPress's own search finds it, which reads the body too | Ids only, from `listPostsMatching`, cached per query like the index |
+
+Hidden posts never reach the index, so totals and page counts are exact. Body matches follow
+WordPress's own matching rules.
+
 ## The body pipeline
 
 [`toArticleBody`](./server/mappers/articleBody.ts) turns a post's HTML into markup safe for `v-html`, server-side.

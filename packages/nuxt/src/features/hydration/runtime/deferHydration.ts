@@ -1,7 +1,7 @@
 import { defineNitroPlugin } from "nitropack/runtime";
+import { PENDING_CLICK } from "./pendingClick";
 
 const ENTRY_SCRIPT = /<script(?=[^>]*\stype="module")[^>]*\ssrc="([^"]+)"[^>]*><\/script>/;
-const PENDING_CLICK = "__pendingClick";
 
 interface EventSource {
     addEventListener(

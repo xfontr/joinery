@@ -8,6 +8,7 @@ import { toArticleSummary } from "#layers/articles/server/mappers/articleSummary
 
 const nitro = vi.hoisted(() => ({
     getTerm: vi.fn(),
+    getSearchMatches: vi.fn(),
     query: {} as Record<string, unknown>,
     index: [] as ArticleSummary[],
 }));
@@ -25,6 +26,10 @@ vi.mock("#layers/articles/server/services/articleIndex", () => ({
     getArticleIndex: () => Promise.resolve(nitro.index),
 }));
 
+vi.mock("#layers/articles/server/services/searchMatches", () => ({
+    getSearchMatches: nitro.getSearchMatches,
+}));
+
 const handler = (await import("./index.get")).default as unknown as (
     event: unknown,
 ) => Promise<ArticleListing>;
@@ -40,6 +45,7 @@ const OLDEST = fakeEntry({
 beforeEach(() => {
     vi.clearAllMocks();
     nitro.query = {};
+    nitro.getSearchMatches.mockResolvedValue(new Set());
     nitro.index = [
         ...Array.from({ length: 21 }, () => toArticleSummary(fakeEntry())),
         toArticleSummary(OLDEST),
@@ -78,6 +84,16 @@ describe("GET /api/articles", () => {
         nitro.query = query;
 
         await expect(handler({})).rejects.toMatchObject({ statusCode: 404 });
+    });
+
+    it("finds a post the CMS matched on its body, so the archive searches what the site search does", async () => {
+        nitro.query = { query: "responsabilidad extracontractual" };
+        nitro.getSearchMatches.mockResolvedValue(new Set([OLDEST.id]));
+
+        const listing = await handler({});
+
+        expect(nitro.getSearchMatches).toHaveBeenCalledWith({}, "responsabilidad extracontractual");
+        expect(listing.items.map(({ id }) => id)).toEqual([OLDEST.id]);
     });
 
     it("answers a query of only spaces with the whole archive, so an empty submit is no 404", async () => {

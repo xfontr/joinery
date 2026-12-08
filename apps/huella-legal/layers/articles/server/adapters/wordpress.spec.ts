@@ -9,7 +9,8 @@ vi.stubGlobal("useRuntimeConfig", () => ({
 vi.stubGlobal("$fetch", Object.assign(nitro.fetch, { raw: nitro.raw }));
 stubNitro();
 
-const { isOpenForComments, listCommentedPosts, listComments } = await import("./wordpress");
+const { isOpenForComments, listCommentedPosts, listComments, listPostsMatching } =
+    await import("./wordpress");
 
 const page = (items: unknown[], totalPages: number) => ({
     _data: items,
@@ -63,6 +64,20 @@ describe("listCommentedPosts", () => {
             "/wp-json/wp/v2/comments",
             expect.objectContaining({ query: expect.objectContaining({ _fields: "post" }) }),
         );
+    });
+});
+
+describe("listPostsMatching", () => {
+    it("asks WordPress's post search for ids only, on every page, as strings", async () => {
+        nitro.raw.mockImplementation((_path: string, { query }: { query: { page: number } }) =>
+            Promise.resolve(page([{ id: query.page * 10 }], 2)),
+        );
+
+        await expect(listPostsMatching({} as never, "culpa")).resolves.toEqual(["10", "20"]);
+        expect(nitro.raw).toHaveBeenCalledWith("/wp-json/wp/v2/posts", {
+            baseURL: "https://cms.test",
+            query: expect.objectContaining({ search: "culpa", _fields: "id", per_page: 100 }),
+        });
     });
 });
 

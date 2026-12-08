@@ -99,6 +99,15 @@ describe("baselineShape", () => {
         ]);
     });
 
+    it("passes a feature's e2e fixture app, which never ships to a site", () => {
+        const fixture = [
+            "src/features/hydration/fixture/nuxt.config.ts",
+            "src/features/hydration/fixture/app/app.vue",
+        ];
+
+        expect(baselineShape([...FEATURE_FILES, ...fixture])).toEqual([]);
+    });
+
     it("flags a feature folder without a spec or without its module.ts", () => {
         const details = baselineShape([
             "src/features/seo/module.ts",
