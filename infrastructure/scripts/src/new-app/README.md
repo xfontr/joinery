@@ -26,8 +26,8 @@ It asks nothing, so an agent runs it the same way. It refuses a folder that alre
 
 ## What it writes
 
-- The app: `package.json`, the three wrapper configs,
-  `nuxt.config.ts`, a README, the app shell and its spec.
+- The app: `package.json`, the three wrapper configs, `nuxt.config.ts`, a README, the app shell and
+  its spec, and for `site` and `static` the error page and its spec.
 - A `scope:<name>` row in
   [`boundaries.ts`](../../../../packages/configs/src/eslint/lib/boundaries.ts).
 - Then it runs `pnpm install` and `pnpm docs:map`.

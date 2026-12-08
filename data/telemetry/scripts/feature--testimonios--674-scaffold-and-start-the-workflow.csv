@@ -22,3 +22,5 @@ at,script,command,target,flags,area,caller,exit,outcome,error,ms
 2026-12-08,workflow,sync,testimonios,,testimonios-para-la-historia,claude-code,0,ok,,2440
 2026-12-08,workflow,next,testimonios,,testimonios,claude-code,0,ok,,2026
 2026-12-08,workflow,sync,testimonios,close,testimonios,claude-code,0,ok,,2527
+2026-12-08,ship,,,,testimonios,claude-code,1,finding,,649501
+2026-12-08,ci-failures,,,,testimonios,claude-code,1,finding,,6798
