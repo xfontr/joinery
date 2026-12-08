@@ -24,7 +24,7 @@ vi.mock("#layers/articles/server/services/articleIndex", () => ({
 }));
 
 vi.mock("#layers/articles/server/services/searchMatches", () => ({
-    getSearchMatches: nitro.getSearchMatches,
+    getSearchMatches: (event: unknown, query: string) => nitro.getSearchMatches(event, query),
 }));
 
 const handler = (await import("./search.get")).default as unknown as (
