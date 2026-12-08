@@ -110,14 +110,6 @@ files; `/api/*`, the contact form's endpoints, runs as a Pages Function.
 301, and the preset appends its own 404 fallback after them. Cloudflare matches a trailing slash
 exactly, so a path is listed with and without it.
 
-| Old | New |
-| --- | --- |
-| `/servicios/`, `/libro-cancer/` | `/terapias/`, the second at the cancer band |
-| `/blog/`, `/blog/page/N/`, `/category/*`, `/author/*`, `/<slug>/feed/` | `/publicaciones/`, or its `/pagina/N/` |
-| `/feed/` | `/feed.xml` |
-| `/testarea/` | `/` |
-| `/wp-content/uploads/*` | `/media/*` |
-
 `/wp-admin`, `/wp-login.php`, `/wp-json` and `/xmlrpc.php` fall through to the 404, since
 `_redirects` can't answer a 410. [`e2e/legacy.spec.ts`](./e2e/legacy.spec.ts) runs the file through
 `wrangler pages dev`, since the e2e server doesn't read it.
@@ -154,14 +146,9 @@ rebuilds the whole site and deploys it, and the new deploy replaces every page a
 
 ## Testing
 
-| Layer | Runs | Where | Command |
-| --- | --- | --- | --- |
-| `node` | Vitest on the [node preset](../../packages/configs/README.md) | `eslint.config.spec.ts` | `pnpm test` |
-| `nuxt` | Vitest in a booted Nuxt app on happy-dom, via `@nuxt/test-utils` | `app/` | `pnpm test` |
-| e2e | Playwright, Chromium only, at 390, 768 and 1280 px | [`e2e/`](./e2e) | `pnpm exec nx test:e2e @joinery/marina-roustan` |
-
-Both configs wrap the [`@joinery/configs`](../../packages/configs/README.md) presets. Pages are
-left out of coverage; Playwright covers them.
+Vitest runs a `node` project and a `nuxt` one for `app/`, both on the
+[`@joinery/configs`](../../packages/configs/README.md) presets; pages are left to Playwright, which
+runs Chromium at 390, 768 and 1280 px (`pnpm exec nx test:e2e @joinery/marina-roustan`).
 
 ### e2e
 

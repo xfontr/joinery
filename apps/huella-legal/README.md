@@ -194,25 +194,11 @@ included.
 Components link by route name (`{ name: "article", params: { slug } }`), never by a built string.
 A page sets its path in `definePageMeta`; `typedPages` fails typecheck on a wrong name.
 
-| Name | Path |
-| --- | --- |
-| `index` | `/` |
-| `publications` | `/publicaciones/` |
-| `article` | `/:slug/` |
-| `categories`, `category` | `/areas/`, `/areas/:slug/` |
-| `tag` | `/etiquetas/:slug/` |
-| `authors`, `author` | `/colaboradores/`, `/colaboradores/:slug/` |
-| `search` | `/buscar/` |
-| `about` | `/sobre/` |
-| `contact` | `/contacto/` |
-| `publish` | `/publicar/` |
-
 ## Storybook
 
 Stories sit beside their component as `*.stories.ts`. It's plain `@storybook/vue3-vite` (the Nuxt
 integration stops at Nuxt 3), so [`.storybook/`](./.storybook) wires Nuxt UI, fonts, i18n,
-auto-imports and stubs for `NuxtImg` and `NuxtTurnstile` by hand. Its router repeats the
-[route table](#links) by hand too. The published copy lives on the developer portal.
+auto-imports and stubs for `NuxtImg` and `NuxtTurnstile` by hand. Its router repeats the routes by hand too. The published copy lives on the developer portal.
 
 ## Observability
 
@@ -228,15 +214,9 @@ off when their URL is unset.
 
 ## Testing
 
-| Project | Covers | Command |
-| --- | --- | --- |
-| `node` | `server/`, `shared/`, `modules/`, `tools/` in the app and each layer | `pnpm test` |
-| `nuxt` | `app/` specs, one shared Nuxt environment | `pnpm test` |
-| `nuxt-isolated` | `app/` specs that mock a module | `pnpm test` |
-| e2e | Playwright, Chromium, at 390, 768 and 1280 px | `pnpm test:e2e` |
-
-Configs wrap the presets in [`@joinery/configs`](../../packages/configs/README.md), which sets the
-coverage floor; pages are left to Playwright.
+Vitest runs a `node` project for server code and two Nuxt projects for `app/` (`nuxt-isolated` for
+specs that mock a module). The presets in [`@joinery/configs`](../../packages/configs/README.md) set
+the coverage floor; pages are left to Playwright.
 
 ### e2e
 
