@@ -28,6 +28,25 @@ skill runs the pass.
 - A `TODO` or `FIXME` is fine while you work. Before handing over, file it with `pnpm issue:add` and
   delete it; never delete one unfiled.
 
+## Working with the owner
+
+- **Act, don't offer.** When the next step sits inside what the owner asked, do it and say what you
+  did. End a turn with a result, not "Should I…?"; ask only at a real fork, before something
+  destructive, or before an outward action nobody asked for.
+- **A question gets an answer, not edits.** When a message mixes a question and an order, answer
+  first, then carry out the order. A question or a brainstorm is answered in chat, not in plan mode.
+- **A correction is narrow.** Undo, remove or clean up exactly what was named and nothing beside
+  it; when unsure, list what you'll touch before touching it.
+- **Other sessions share this checkout.** Never stash, reset, restore or revert a file you didn't
+  change. Keep working on your own files and don't stop to ask about theirs.
+- **Check a fact before stating it.** `git fetch` before calling a branch missing, the app's README
+  or CI before naming its host, `origin/master` before reviewing what may have moved.
+- **A ticket says what, not how.** Its acceptance criteria and its lab are what to build; its
+  reasoning and constraints are input. Where it contradicts an ADR or the workflow, say so and
+  follow the ADR.
+- **Answers are short and plain.** Lead with the verdict, a few lines, no jargon, no history the
+  owner didn't ask for.
+
 ## Things that look reasonable and are wrong here
 
 - **Never write a secret, or a value that changes per environment, into the repo.** Tokens, API
