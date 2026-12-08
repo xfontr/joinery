@@ -46,7 +46,7 @@ guarded against. The rules themselves live in the root [`CLAUDE.md`](../../CLAUD
 | Ending a turn on "Should I…?" when the answer is plainly yes | `CLAUDE.md`, *Act, don't offer* |
 | Editing when asked a question; plan mode for a brainstorm | `CLAUDE.md`, *A question gets an answer* |
 | Widening a narrow correction into a sweep | `CLAUDE.md`, *A correction is narrow* |
-| Stashing, resetting or committing another session's work | `CLAUDE.md`, *Other sessions share this checkout* |
+| Stashing, resetting or committing another session's work | `CLAUDE.md`, *Other sessions share this checkout*, and [`guard-live.sh`](../../.claude/hooks/guard-live.sh) asks before a stash or a reset |
 | Stating a host, a branch or a ticket's status without checking | `CLAUDE.md`, *Check a fact before stating it* |
 | Treating a ticket's reasoning as law over an ADR | `CLAUDE.md`, *A ticket says what, not how* |
 | Long, jargon-heavy answers | `CLAUDE.md`, *Answers are short and plain* |
