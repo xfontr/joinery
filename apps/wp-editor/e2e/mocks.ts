@@ -1,4 +1,4 @@
-import { cpSync, readFileSync, rmSync } from "node:fs";
+import { cpSync, existsSync, readFileSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";
 import type { Locator, Page } from "@playwright/test";
 import type { WpPost } from "../server/adapters/wordpress.ts";
@@ -44,8 +44,12 @@ export const baseContent = (key: string): string =>
 export const proposedContent = (key: string): string =>
     readFileSync(changesetFile("proposed", `${key}.html`), "utf8");
 
-export const itemState = (key: string): ItemState =>
-    readJson<ItemState>(changesetFile("state", `${key}.json`));
+/** An article's review state, `unreviewed` until its first write, as the store reads it. */
+export const itemState = (key: string): ItemState => {
+    const path = changesetFile("state", `${key}.json`);
+
+    return existsSync(path) ? readJson<ItemState>(path) : { level: "unreviewed" };
+};
 
 export const openItem = (page: Page, key: string) =>
     page.goto(`/changesets/${CHANGESET}?item=${key}`);
