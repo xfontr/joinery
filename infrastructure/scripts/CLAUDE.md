@@ -9,7 +9,7 @@ See [README.md](./README.md) for the layout rule and the per-script docs it link
 - **One folder per script, laid out entry → command → `adapters/` → `domain/`** — the README has the
   layout and [`0004`](../../docs/decisions/0004-scripts-architecture.md) the reasoning. There is no
   `helpers/`, no `types/` and no `constants.ts` here; 0004 says why each was rejected, so don't re-add
-  one. (`types/` also can't work: `**/types` is in `baseIgnores`, so ESLint would never see it.)
+  one.
 - **No side effects at module scope.** No `run()`, `git()` or `readFileSync` at the top level of a
   file, and read `process.argv`/`process.env` inside a command (or via `flag()`), never into a
   module-level const. Both rules exist because breaking them made two modules unimportable outside a

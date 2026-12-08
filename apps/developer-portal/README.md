@@ -12,11 +12,9 @@ Under `pnpm dev developer-portal` it reads the working tree live. The deployed s
 | `pnpm dev developer-portal` | Start the portal, from the workspace root |
 | `pnpm exec nx collect @joinery/developer-portal` | Rebuild the snapshot in `.report/`: graph, coverage, metrics, docs, usage |
 | `pnpm exec nx build-static @joinery/developer-portal` | `nuxt build --prerender`, the build that deploys |
-| `pnpm exec nx test:e2e @joinery/developer-portal` | Playwright over the build: skip link, SEO tags, the published payload, axe on the 404 page |
+| `pnpm exec nx test:e2e @joinery/developer-portal` | Playwright over the build: skip link, SEO tags, axe on the 404 page |
 
-- Coverage is only as fresh as the last root `pnpm test:coverage`.
-- `build` delegates to `build-static`, so CI builds what deploys.
-- `.report/` is gitignored and every page must render without it.
+Coverage is only as fresh as the last root `pnpm test:coverage`.
 
 ## Structure
 
@@ -99,8 +97,8 @@ Its spec pins the keys, since renaming one blanks that site's figures without fa
 
 Docs link to files the GitHub way. [`remarkDocLinks`](./tools/lib/remarkDocLinks.ts) rewrites each
 link at parse time: a markdown target becomes a route, anything else a link to the repo. A broken
-link is counted on Home, never a build failure. Fix a link that breaks here in
-[`docLinks.ts`](./layers/docs/shared/docLinks.ts), not in the doc.
+link renders as plain text, and [`pnpm docs:verify`](#pnpm-docsverify) fails on it. Fix a link that
+breaks here in [`docLinks.ts`](./layers/docs/shared/docLinks.ts), not in the doc.
 
 `@nuxt/content` lower-cases every route, so anything joining a route to a repo path goes through
 [`toCollectionPath`](./layers/docs/shared/docPages.ts).
@@ -130,7 +128,6 @@ huella-legal's Storybook is built into the same output under `/huella-legal-stor
 
 - The old `xfontr-monorepo` Pages project gets only a `_redirects` file, sending every path to the
   same path under `/portal/`.
-
 - Every page is as old as the last deploy, except issues (live) and workflows (as
   old as the last committed `pnpm workflow:sync`).
 - The site is served from `/portal/` under `SITE_URL` in [`nuxt.config.ts`](./nuxt.config.ts),
@@ -203,28 +200,8 @@ system in [`main.css`](./layers/design/app/assets/main.css), whose tokens [`apps
 | View transitions | Every page change crossfades in 0.15 s |
 | `data-prose`, `data-readme` | Rendered markdown keeps a 72-character measure; a README drops its own `#` title |
 
-Every text role clears 4.5:1 on every surface. Each cell is light / dark:
-
-| Text | `bg` | `bg-muted` | `bg-elevated` | `bg-accented` |
-| --- | ---: | ---: | ---: | ---: |
-| `dimmed`, `muted` | 5.9 / 6.7 | 5.3 / 7.3 | 6.4 / 6.3 | 4.8 / 5.8 |
-| `toned` | 12.9 / 12.0 | 11.7 / 13.0 | 14.0 / 11.3 | 10.5 / 10.5 |
-| default | 14.0 / 13.5 | 12.6 / 14.6 | 15.1 / 12.6 | 11.3 / 11.7 |
-| `highlighted` | 14.9 / 16.1 | 13.5 / 17.4 | 16.1 / 15.1 | 12.0 / 14.0 |
-| `primary` | 5.7 / 7.1 | 5.2 / 7.7 | 6.2 / 6.6 | 4.6 / 6.2 |
-| `--tone-good` | 6.0 / 5.5 | 5.4 / 6.0 | 6.5 / 5.2 | 4.8 / 4.8 |
-| `--tone-warn` | 6.9 / 5.5 | 6.3 / 5.9 | 7.5 / 5.1 | 5.6 / 4.7 |
-| `--tone-bad` | 5.9 / 5.4 | 5.3 / 5.8 | 6.4 / 5.0 | 4.7 / 4.7 |
-| `inverted` on `bg-inverted` | 16.1 / 14.9 | | | |
-
-| Text on `surface-ink` | Fill | `bg-elevated` |
-| --- | ---: | ---: |
-| `muted` | 7.3 | 6.7 |
-| default | 16.1 | 14.9 |
-| `highlighted` | 17.4 | 16.1 |
-| `primary` | 7.7 | 7.1 |
-| `inverted` on `bg-primary` | 7.7 | |
-| `--tone-good`, `-warn`, `-bad`, lowest | 5.0 | 4.6 |
+Every text role clears 4.5:1 on every surface, `surface-ink` included;
+`pnpm brand:contrast apps/developer-portal/layers/design/app/assets/main.css` prints the table.
 
 ## Boundaries
 

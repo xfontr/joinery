@@ -29,34 +29,8 @@ Copy the shape from the closest sibling rather than writing it fresh —
 plainest example, [`packages/content/package.json`](../../../packages/content/package.json) the one
 with two entry points and optional peers. 2-space indent, because pnpm rewrites it that way.
 
-```json
-{
-  "name": "@joinery/<dirname>",
-  "version": "0.0.1",
-  "description": "<three words, no marketing>",
-  "private": true,
-  "author": "Xifré Font",
-  "license": "ISC",
-  "type": "module",
-  "exports": { ".": { "import": "./src/index.ts" } },
-  "scripts": {
-    "lint": "nx eslint:lint",
-    "typecheck": "tsc --noEmit",
-    "test": "vitest . --watch=false",
-    "test:dev": "vitest .",
-    "test:coverage": "vitest . --watch=false --coverage"
-  },
-  "nx": { "tags": ["type:<kind>", "scope:<area>"] },
-  "devDependencies": {
-    "@joinery/configs": "workspace:*",
-    "@types/node": "catalog:",
-    "@vitest/coverage-v8": "catalog:",
-    "eslint": "catalog:",
-    "typescript": "catalog:",
-    "vitest": "catalog:"
-  }
-}
-```
+Keep its scripts (`lint`, `typecheck`, `test`, `test:dev`, `test:coverage`), `"type": "module"`,
+`"private": true`, an `exports` map and `@joinery/configs` in `devDependencies`.
 
 - **No build step**: the `exports` map points at source. No `main`, no `types`, no `dist`.
 - **Script names are the stable ones** — `lint`, `typecheck`, `test`, `build` — delegating to the
@@ -76,30 +50,8 @@ with two entry points and optional peers. 2-space indent, because pnpm rewrites 
 
 ## 3. The three wrapper configs
 
-Never hand-roll these. Each is a one-liner over a `@joinery/configs` factory:
-
-```ts
-// eslint.config.ts
-import { eslint } from "@joinery/configs";
-
-export default eslint.createNodeConfig();   // or createVueConfig() / createNuxtConfig()
-```
-
-```ts
-// vitest.config.ts
-import { vitest } from "@joinery/configs";
-
-export default vitest.createNodeConfig();   // or createVueConfig(viteConfig)
-```
-
-```json
-// tsconfig.json
-{
-    "extends": "@joinery/configs/tsconfig/node.json",
-    "include": ["src", "eslint.config.ts"]
-}
-```
-
+Never hand-roll these: copy them from the same sibling. Each is a one-liner over a
+`@joinery/configs` factory (`createNodeConfig`, `createVueConfig`, `createNuxtConfig`).
 `tsconfig/base.json` when the package needs no Node types, `tsconfig/node.json` when it does.
 
 ## 4. `README.md`

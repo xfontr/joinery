@@ -5,32 +5,23 @@ description: The spec conventions for this repo — globals are off, specs sit b
 
 # Writing specs here
 
-One recipe. None of it is configured per project — every `vitest.config.ts` in the workspace builds
-on [`@joinery/configs`](../../../packages/configs/src/vitest/node.ts), so the conventions below are
-the whole of what makes a spec fit in. The test a spec has to pass: **a change to behaviour fails
-it, and a change that alters no behaviour — rewording copy, moving a margin, reordering two
-independent calls — leaves it green.**
+Every `vitest.config.ts` wraps a [`@joinery/configs`](../../../packages/configs/src/vitest/node.ts)
+preset, so these conventions hold everywhere. **A change to behaviour fails a spec; a change that
+alters none (copy, a margin, two independent calls reordered) leaves it green.**
 
 ## The three things that break first
 
-- **`globals: false`.** Import `describe`, `it`, `expect` and `vi` from `vitest` in every file. A
-  spec written against the ambient globals fails to typecheck, not to run, so the error arrives from
-  somewhere unhelpful.
-- **The spec sits beside its subject**, same basename: `translationsKey.ts` →
-  `translationsKey.spec.ts`. There is no `__tests__` and no fixtures directory anywhere in the
-  workspace; the `__mocks__` folders in huella-legal's layers feed Storybook and no spec reads them.
-  Test data is a `const` at the top of the file it belongs to, and a content domain value (`Entry`,
-  `Term`, `Author`, `Asset`) comes from the seeded `fake*` factories in `@joinery/content/testing`,
-  overriding only the fields the test asserts on. Any other incidental value (a bio, a heading, a
-  paragraph) comes from the same entry's seeded `faker`. The one exception is an app's `e2e/`:
-  Playwright specs, the `server.ts` MSW preload, its `fakes.ts` data, `vendors.ts`, the shared
-  steps in `forms.ts` and the copy lookup in `copy.ts` sit there, since they test the built app
-  rather than a file.
-- **Console output fails the spec.** The presets' setup file records every `console` call and throws
-  after the test, so expected output is stubbed and asserted on:
-  `vi.spyOn(console, "warn").mockImplementation(() => {})`. The guard restores every spy after each
-  test. Playwright specs import `test` from `@joinery/configs/playwright/utils/test`, which fails on browser
-  output. [`0032`](../../../docs/decisions/0032-console-output-policy.md) has the policy.
+- **`globals: false`.** Import `describe`, `it`, `expect` and `vi` from `vitest` in every file.
+- **The spec sits beside its subject**, same basename. No `__tests__`, no fixtures directory; the
+  `__mocks__` folders in huella-legal's layers feed Storybook only. Test data is a `const` in the
+  spec; a content value (`Entry`, `Term`, `Author`, `Asset`) comes from the seeded `fake*`
+  factories in `@joinery/content/testing`, overriding only the asserted fields, and other
+  incidental text from the same seeded `faker`. An app's `e2e/` is the exception: it tests the
+  built app, so its specs, MSW preload, fakes and helpers live there.
+- **Console output fails the spec.** Stub and assert expected output:
+  `vi.spyOn(console, "warn").mockImplementation(() => {})`; spies are restored after each test.
+  Playwright specs import `test` from `@joinery/configs/playwright/utils/test`.
+  [`0032`](../../../docs/decisions/0032-console-output-policy.md) has the policy.
 
 ## Titles name the failure, not the function
 
@@ -42,15 +33,12 @@ it("hands the transport to the provider, so it can never be built unable to fetc
 it("rejects an unregistered vendor name instead of returning a broken provider", async () => {
 ```
 
-A comment above a `describe` or a tricky `it` explains why the test exists — the same rule the root
-[`CLAUDE.md`](../../../CLAUDE.md) applies to code comments. `it.each` covers validation matrices;
-[`TolgeeProvider.spec.ts`](../../../packages/i18n/src/core/adapters/providers/TolgeeProvider.spec.ts)
-is the example.
+`it.each` covers validation matrices, as in
+[`TolgeeProvider.spec.ts`](../../../packages/i18n/src/core/adapters/providers/TolgeeProvider.spec.ts).
 
 ## What not to test
 
-Every spec is run by every agent on every check, so one that pins nothing costs time forever. Before
-writing one, check this table; when a row fits, write no spec, or delete the one that's there.
+A spec that pins nothing costs every check forever. When a row fits, write no spec, or delete it.
 
 | Don't spec | Because |
 | --- | --- |
@@ -77,16 +65,13 @@ delete a `mockNuxtImport("useSeoMeta" | "useHead")` that nothing asserts on.
 | The values that matter | A snapshot | It passes whatever it was first given and fails on every unrelated change. Lint bans it |
 | The real implementation, or a working fake | A copy of production logic written into the spec | A copy drifts from the original and keeps passing; the copied `assertForm` in four route specs had |
 
-**Fakes before mocks.** A fake that behaves — a store that keeps what it was given, an endpoint that
-answers — lets a spec assert state. [`operations.spec.ts`](../../../apps/wp-editor/server/services/operations.spec.ts)
-runs the real store in a `mkdtemp` folder against a stateful fake WordPress, with no mocks at all.
-A call assertion is fine when the call is the outcome — the mail sent, the branch created — and
-never as a stand-in for the state it causes. Mocking a one-line adapter and asserting the argv it
-was handed tests the mock; [the scripts `CLAUDE.md`](../../../infrastructure/scripts/CLAUDE.md) bans it.
+**Fakes before mocks.** A fake that behaves lets a spec assert state;
+[`operations.spec.ts`](../../../apps/wp-editor/server/services/operations.spec.ts) uses no mocks at
+all. Assert a call only when the call is the outcome (the mail sent), never as a stand-in for state.
+Asserting the argv handed to a mocked one-line adapter tests the mock.
 
-**Type every fixture.** A fixture for a view model or an artifact is built by the real mapper
-(`toArticleSummary(fakeEntry())`, `assembleWorkflows(…)`) or written with `satisfies` its type, so a
-schema change fails the spec at typecheck instead of passing on a stale shape.
+**Type every fixture**: build it with the real mapper (`toArticleSummary(fakeEntry())`) or write it
+with `satisfies`, so a schema change fails at typecheck.
 
 ## The boundary recipes
 
@@ -110,9 +95,6 @@ build time, so a server file imports none of them and they do not exist under vi
 stubs `defineEventHandler` and h3's own `createError`; anything else the file reads is a
 `vi.stubGlobal` beside it. Another layer's server util (`assertForm`) is stubbed with the real
 export, imported by relative path — `#layers/…` resolves for types only in the node project.
-
-A provider never needs `vi.mock`. The `HttpClient` port exists so the transport can be passed in;
-reaching for a module mock there means the injection was skipped.
 
 ## Mounting
 
@@ -146,26 +128,12 @@ reaching for a module mock there means the injection was skipped.
 | WCAG 2.1 AA | `expect(await axeViolations(page)).toEqual([])` from `@joinery/configs/playwright/utils/a11y` |
 | No bare message keys | `rawKeysIn(text, MESSAGES)` from `@joinery/configs/playwright/utils/i18n`; huella-legal's `smoke.spec.ts` walks the main routes with it |
 
-## The two specs that pin invariants rather than behaviour
+## Two specs pin invariants, not behaviour
 
-Both are easy to break by accident and neither is optional:
-
-- **`src/index.spec.ts`** asserts `Object.keys(api).sort()` against a literal list, so widening the
-  public API is a decision rather than a side effect of adding a file. Add an export, add the line.
-- **`core/ports/*Provider.spec.ts`** pins that `configProblems()` / `optionProblems()` runs from the
-  base constructor, before a subclass's field initialisers. Both `*:new-vendor` skills lean on it.
+- **`src/index.spec.ts`** lists the public API; add an export, add the line.
+- **`core/ports/*Provider.spec.ts`** pins that `configProblems()` runs from the base constructor.
 
 ## Verify
 
-```sh
-pnpm check                                 # affected lint, typecheck and test, failures inline
-pnpm exec nx test @joinery/<name>         # the test target alone, full output
-pnpm exec nx run-many -t test              # the whole workspace
-```
-
-To check a spec earns its place, break the line it guards — flip a comparison, drop a branch — and
-watch it fail, then revert. A spec that stays green has pinned nothing.
-
-Every project has a `test` target, and every `vitest.config.ts` is a short wrapper. The Nuxt apps
-use `vitest.createNuxtConfig`, which adds a `nuxt` project through `@nuxt/test-utils`, so a spec
-under their `app/` can `mount` a component and `mockNuxtImport` a composable.
+Run the spec you touched with `pnpm exec vitest run <path>` from its project, and `pnpm check` once
+before handing over. To check a spec earns its place, break the line it guards and watch it fail.

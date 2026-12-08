@@ -41,7 +41,8 @@ code, ADRs and git history; a doc earns its place by holding what those can't sh
 ## Rules
 
 - Link to the source when naming an invariant, with a relative path.
-- Don't restate the root README or another project's README — link to it.
+- A fact lives in one file. Don't restate the root README, another project's README, or in a
+  skill an invariant its project's `CLAUDE.md` already holds: link to it.
 - A known stub or inconsistency gets one line saying so, not a section.
 - `docs/FEATURES.md` is rendered by `pnpm docs:map` and matches each capability to the doc that
   names it. Cutting the only mention of a command leaves its row empty, so re-render and check.

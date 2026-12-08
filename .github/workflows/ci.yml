@@ -98,6 +98,7 @@ jobs:
                       apps/huella-legal/.playwright
                       apps/marina-roustan/.playwright
                       apps/portfolio/.playwright
+                      apps/wp-editor/.playwright
                       packages/nuxt/.playwright
 
     # PRs run only affected projects, so a red master push run reaches nobody unless it opens an issue.

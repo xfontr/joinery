@@ -1,6 +1,6 @@
 ---
 name: audit-report
-description: Statically read one project or directory for bugs, duplication and weak code, and file the findings as a dated audit under docs/audits/ — then, on later turns, flip a finding's Status as it gets fixed. Use on "audit X", "do a static analysis of X", "static review of X", "find the bugs in X", "what's wrong with X", or "fix B3 from the X audit". Answering an architectural question is `decision-report`.
+description: Statically read one project for bugs, duplication and weak code and file a dated audit under docs/audits/, then flip a finding's Status as it gets fixed. Use on "audit X", "do a static analysis of X", "static review of X", "find the bugs in X", "what's wrong with X", or "fix B3 from the X audit". Answering an architectural question is `decision-report`.
 ---
 
 # Writing an audit
@@ -58,6 +58,5 @@ over the same project months later is a new audit with a new date, not an edit t
 
 ## 4. Check it
 
-`pnpm exec nx collect @joinery/developer-portal` parses the file into the portal's Audits section.
-An audit with a bad filename, a missing `scope`/`commit`, a reused ID or a status outside
-`open | fixed | wont-fix` shows up as an `audit-shape-mismatch` finding on the Overview page.
+`pnpm docs:verify` fails on an audit with a bad filename, a missing `scope`/`commit`, a reused ID or
+a status outside `open | fixed | wont-fix`. It runs at pre-push and in CI.

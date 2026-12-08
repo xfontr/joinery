@@ -38,4 +38,27 @@ const formatVue: object = {
     },
 };
 
-export { format, formatVue };
+// pnpm rewrites every `package.json` with 2-space indentation, so they keep it.
+const formatJson: object[] = [
+    {
+        files: ["**/*.json"],
+        plugins: { format: formatPlugin },
+        languageOptions: { parser: formatPlugin.parserPlain },
+        rules: {
+            "format/prettier": ["error", { ...prettierOptions, parser: "json" }],
+            // The plain parser yields no string tokens, so a no-break space in locale copy is reported.
+            "no-irregular-whitespace": "off",
+        },
+    },
+    {
+        files: ["**/package.json"],
+        rules: {
+            "format/prettier": [
+                "error",
+                { ...prettierOptions, tabWidth: 2, parser: "json-stringify" },
+            ],
+        },
+    },
+];
+
+export { format, formatVue, formatJson };

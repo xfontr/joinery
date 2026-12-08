@@ -13,6 +13,7 @@ Runs on `127.0.0.1` only and **never deploys**.
 | [`server/services/operations.ts`](./server/services/operations.ts) | Open, apply, bulk apply, restore, restore all, re-pull: the rules run against both adapters |
 | [`server/plugins/storeLock.ts`](./server/plugins/storeLock.ts) | Claims the store at server start, so only one server writes to it |
 | [`server/api/`](./server/api) | Thin routes over the operations; a broken rule comes back as a 409 with its reason |
+| [`server/testing/`](./server/testing) | The route specs' setup: a fresh copy of `mocks/` per test. Nitro never scans it |
 | [`tools/cli/`](./tools/cli) | `pnpm editor`, which imports the same adapters and operations |
 | [`app/`](./app) | Registry, review screen and settings, on Nuxt UI |
 
@@ -32,6 +33,7 @@ The CLI imports from `server/`, never the reverse (lint forbids `app/` and `serv
 | `pnpm editor status` | Counts per state, per changeset |
 | `pnpm editor probe` | Step 0 below; creates and force-deletes one draft |
 | `pnpm editor:dev <command>` | Any of the above against the mocks, never the live site |
+| `pnpm test:e2e` | Playwright against `.output/` and the mocks. Build first, or run `nx test:e2e` |
 
 ### Dev mocks
 
@@ -45,6 +47,10 @@ and fakes WordPress with MSW. Nothing reaches the network.
 
 Writes go to a copy in the gitignored `.data/mocks/`. The two fixtures must agree on content and
 `modified_gmt` for every article but `posts-105`, so edit them together.
+
+The e2e suite runs on the same mocks: [`e2e/server.ts`](./e2e/server.ts) starts the built server
+from fresh fixtures, and every test puts them back first, so the tests run one at a time. It wipes
+`.data/mocks/` on start, so stop `pnpm dev` first.
 
 Claude's batch loop is the [`wp-bulk-edit` skill](../../.claude/skills/wp-bulk-edit/SKILL.md).
 Claude never drives the UI.

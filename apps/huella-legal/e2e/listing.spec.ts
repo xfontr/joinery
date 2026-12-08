@@ -101,7 +101,9 @@ test.describe("the archive search", () => {
         page.getByRole("searchbox", { name: t("archiveSearch.label") });
     const articles = (page: Page) => page.getByRole("main").getByRole("article");
 
-    test("submitting a query narrows the archive and puts it in the URL", async ({ page }) => {
+    test("submitting a query narrows the archive to the posts the site search finds, body included, and puts it in the URL", async ({
+        page,
+    }) => {
         await page.goto("/publicaciones/");
 
         // Hydration empties anything typed before it, so the runner retries
@@ -112,8 +114,7 @@ test.describe("the archive search", () => {
                 timeout: 1000,
             });
         }).toPass();
-        await expect(articles(page)).toHaveCount(1);
-        await expect(articles(page).getByRole("heading", { level: 3 })).toContainText(SOUGHT);
+        await expect(articles(page)).toHaveCount(2);
     });
 
     test("an accented, upper-case query finds the same post", async ({ page }) => {

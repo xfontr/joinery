@@ -27,15 +27,7 @@ Nothing under `core/` may import Nuxt or Nitro; lint enforces it.
 
 ## The domain
 
-```ts
-interface Entry  { id, slug, title, excerpt?, body, wordCount?, publishedAt?, updatedAt?, image?, terms, authors, seo?, fields? }
-interface Term   { id, resource, slug, name, description?, seo? }
-interface Author { id, slug, name, bio?, avatar? }
-interface Page<T> { items, page, perPage, total, totalPages }
-interface Gallery { slug, photos, albums }
-interface Album  { id, slug, title, photos }
-interface Photo  { id, url, alt, width, height, featured }
-```
+The types are in [`core/domain/`](./src/core/domain).
 
 | Family | Resources | Read with |
 | --- | --- | --- |
@@ -85,21 +77,7 @@ The import is lazy, so a deployment ships only the vendor it configured.
 
 ## The ports
 
-```ts
-interface HttpClient {
-    get<T>(url: string, options?: RequestOptions): Promise<HttpResponse<T>>
-}
-
-abstract class ContentProvider<T extends object = object> {
-    abstract readonly resources: readonly Resource[]
-    readonly baseURL: string
-    readonly options: T
-    listEntries(resource, query?); getEntry(resource, slug)
-    listTerms(resource, query?);   getTerm(resource, slug)
-    getGallery(slug)
-    protected configProblems(): string[]
-}
-```
+[`ContentProvider`](./src/core/ports/ContentProvider.ts) has a default for every read.
 
 | Vendor | `resources` | Overrides |
 | --- | --- | --- |
@@ -136,12 +114,8 @@ and its real counts are in [`0046`](../../docs/decisions/0046-alba-tomico-discov
 
 ## Validation
 
-A provider validates its config in its constructor, so it can't exist misconfigured. `baseURL` must
-be an absolute URL; `configProblems()` checks the vendor's `options`. All problems are reported at
-once in one `MisconfiguredVendorError` (a `500`).
-
-`configProblems()` runs from the base constructor, so an override may only read `options` — a
-subclass's own fields aren't initialised yet.
+A provider can't exist misconfigured: `baseURL` and `configProblems()` are checked in the
+constructor, and every problem comes back at once in one `MisconfiguredVendorError` (a `500`).
 
 ## Framework-agnostic use
 

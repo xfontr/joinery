@@ -23,28 +23,28 @@ and are documented once in the [root README](../README.md#getting-started).
 | `pnpm test` | [`package.json`](../package.json) | [`README.md`](../README.md) |
 | `pnpm test:coverage` | [`package.json`](../package.json) | [`README.md`](../README.md) |
 | `pnpm graph` | [`package.json`](../package.json) | [`README.md`](../README.md) |
-| `pnpm issue:add` | [`package.json`](../package.json) | [`README.md`](../README.md) |
+| `pnpm issue:add` | [`package.json`](../package.json) | [`infrastructure/scripts/README.md`](../infrastructure/scripts/README.md) |
 | `pnpm issue:pick` | [`package.json`](../package.json) | [`README.md`](../README.md) |
 | `pnpm issue:brief` | [`package.json`](../package.json) | [`infrastructure/scripts/README.md`](../infrastructure/scripts/README.md) |
-| `pnpm issue:ship` | [`package.json`](../package.json) | [`README.md`](../README.md) |
+| `pnpm issue:ship` | [`package.json`](../package.json) | [`infrastructure/scripts/README.md`](../infrastructure/scripts/README.md) |
 | `pnpm check` | [`package.json`](../package.json) | [`README.md`](../README.md) |
 | `pnpm ci:failures` | [`package.json`](../package.json) | [`infrastructure/scripts/README.md`](../infrastructure/scripts/README.md) |
 | `pnpm worktree:prepare` | [`package.json`](../package.json) | [`infrastructure/scripts/README.md`](../infrastructure/scripts/README.md) |
-| `pnpm docs:drift` | [`package.json`](../package.json) | [`README.md`](../README.md) |
+| `pnpm docs:drift` | [`package.json`](../package.json) | [`infrastructure/scripts/README.md`](../infrastructure/scripts/README.md) |
 | `pnpm docs:map` | [`package.json`](../package.json) | [`README.md`](../README.md) |
 | `pnpm new:app` | [`package.json`](../package.json) | [`README.md`](../README.md) |
 | `pnpm docs:verify` | [`package.json`](../package.json) | [`apps/developer-portal/README.md`](../apps/developer-portal/README.md) |
 | `pnpm invariants:check` | [`package.json`](../package.json) | [`README.md`](../README.md) |
-| `pnpm unused:check` | [`package.json`](../package.json) | [`README.md`](../README.md) |
-| `pnpm usage:flush` | [`package.json`](../package.json) | [`README.md`](../README.md) |
-| `pnpm env:sync` | [`package.json`](../package.json) | [`README.md`](../README.md) |
-| `pnpm workflow:setup` | [`package.json`](../package.json) | [`docs/workflows/README.md`](../docs/workflows/README.md) |
-| `pnpm workflow:sync` | [`package.json`](../package.json) | [`README.md`](../README.md) |
-| `pnpm workflow:next` | [`package.json`](../package.json) | [`docs/workflows/README.md`](../docs/workflows/README.md) |
+| `pnpm unused:check` | [`package.json`](../package.json) | [`infrastructure/scripts/README.md`](../infrastructure/scripts/README.md) |
+| `pnpm usage:flush` | [`package.json`](../package.json) | [`data/README.md`](../data/README.md) |
+| `pnpm env:sync` | [`package.json`](../package.json) | [`infrastructure/scripts/README.md`](../infrastructure/scripts/README.md) |
+| `pnpm workflow:setup` | [`package.json`](../package.json) | [`infrastructure/scripts/README.md`](../infrastructure/scripts/README.md) |
+| `pnpm workflow:sync` | [`package.json`](../package.json) | [`data/README.md`](../data/README.md) |
+| `pnpm workflow:next` | [`package.json`](../package.json) | [`infrastructure/scripts/README.md`](../infrastructure/scripts/README.md) |
 | `pnpm workflow:file` | [`package.json`](../package.json) | [`docs/workflows/README.md`](../docs/workflows/README.md) |
-| `pnpm workflow:drop` | [`package.json`](../package.json) | [`docs/workflows/README.md`](../docs/workflows/README.md) |
+| `pnpm workflow:drop` | [`package.json`](../package.json) | [`infrastructure/scripts/README.md`](../infrastructure/scripts/README.md) |
 | `pnpm brand:extract` | [`package.json`](../package.json) | [`infrastructure/scripts/README.md`](../infrastructure/scripts/README.md) |
-| `pnpm brand:contrast` | [`package.json`](../package.json) | [`infrastructure/scripts/README.md`](../infrastructure/scripts/README.md) |
+| `pnpm brand:contrast` | [`package.json`](../package.json) | [`apps/developer-portal/README.md`](../apps/developer-portal/README.md) |
 | `pnpm release` | [`package.json`](../package.json) | [`README.md`](../README.md) |
 | `pnpm release:dry` | [`package.json`](../package.json) | [`README.md`](../README.md) |
 | `pnpm exec nx test:e2e @joinery/configs` | [`packages/configs/package.json`](../packages/configs/package.json) | [`packages/configs/README.md`](../packages/configs/README.md) |
@@ -65,6 +65,7 @@ and are documented once in the [root README](../README.md#getting-started).
 | `pnpm exec nx test:e2e @joinery/portfolio` | [`apps/portfolio/package.json`](../apps/portfolio/package.json) | [`apps/portfolio/README.md`](../apps/portfolio/README.md) |
 | `pnpm exec nx dev:api @joinery/wp-editor` | [`apps/wp-editor/package.json`](../apps/wp-editor/package.json) | [`apps/wp-editor/README.md`](../apps/wp-editor/README.md) |
 | `pnpm exec nx mocks:reset @joinery/wp-editor` | [`apps/wp-editor/package.json`](../apps/wp-editor/package.json) | [`apps/wp-editor/README.md`](../apps/wp-editor/README.md) |
+| `pnpm exec nx test:e2e @joinery/wp-editor` | [`apps/wp-editor/package.json`](../apps/wp-editor/package.json) | [`apps/wp-editor/README.md`](../apps/wp-editor/README.md) |
 | `pnpm exec nx editor @joinery/wp-editor` | [`apps/wp-editor/package.json`](../apps/wp-editor/package.json) | [`apps/wp-editor/README.md`](../apps/wp-editor/README.md) |
 | `pnpm exec nx editor:dev @joinery/wp-editor` | [`apps/wp-editor/package.json`](../apps/wp-editor/package.json) | [`apps/wp-editor/README.md`](../apps/wp-editor/README.md) |
 | `pnpm exec nx lighthouse:compare @joinery/scripts` | [`infrastructure/scripts/package.json`](../infrastructure/scripts/package.json) | [`infrastructure/scripts/README.md`](../infrastructure/scripts/README.md) |
@@ -103,17 +104,17 @@ GitHub Actions, named as the Actions tab shows them rather than by filename.
 | `Deploy / Huella Legal` | [`.github/workflows/deploy-huella-legal.yml`](../.github/workflows/deploy-huella-legal.yml) | [`README.md`](../README.md) |
 | `Deploy / Marina Roustan` | [`.github/workflows/deploy-marina-roustan.yml`](../.github/workflows/deploy-marina-roustan.yml) | [`apps/marina-roustan/README.md`](../apps/marina-roustan/README.md) |
 | `Deploy / Portfolio` | [`.github/workflows/deploy-portfolio.yml`](../.github/workflows/deploy-portfolio.yml) | [`apps/portfolio/README.md`](../apps/portfolio/README.md) |
-| `Monitor / Links` | [`.github/workflows/monitor-links.yml`](../.github/workflows/monitor-links.yml) | [`README.md`](../README.md) |
-| `Monitor / Uptime` | [`.github/workflows/monitor-uptime.yml`](../.github/workflows/monitor-uptime.yml) | [`README.md`](../README.md) |
-| `PR / Cache cleanup` | [`.github/workflows/pr-cache-cleanup.yml`](../.github/workflows/pr-cache-cleanup.yml) | [`README.md`](../README.md) |
-| `PR / Docs review` | [`.github/workflows/pr-docs-review.yml`](../.github/workflows/pr-docs-review.yml) | [`README.md`](../README.md) |
-| `PR / Labeler` | [`.github/workflows/pr-labeler.yml`](../.github/workflows/pr-labeler.yml) | [`README.md`](../README.md) |
-| `PR / Lighthouse` | [`.github/workflows/pr-lighthouse.yml`](../.github/workflows/pr-lighthouse.yml) | [`README.md`](../README.md) |
-| `PR / Metadata` | [`.github/workflows/pr-metadata.yml`](../.github/workflows/pr-metadata.yml) | [`README.md`](../README.md) |
-| `PR / Previews` | [`.github/workflows/pr-previews.yml`](../.github/workflows/pr-previews.yml) | [`README.md`](../README.md) |
+| `Monitor / Links` | [`.github/workflows/monitor-links.yml`](../.github/workflows/monitor-links.yml) | [`docs/decisions/0048-production-monitoring.md`](../docs/decisions/0048-production-monitoring.md) |
+| `Monitor / Uptime` | [`.github/workflows/monitor-uptime.yml`](../.github/workflows/monitor-uptime.yml) | [`docs/decisions/0048-production-monitoring.md`](../docs/decisions/0048-production-monitoring.md) |
+| `PR / Cache cleanup` | [`.github/workflows/pr-cache-cleanup.yml`](../.github/workflows/pr-cache-cleanup.yml) | [`docs/decisions/0044-nx-cache-in-github-actions.md`](../docs/decisions/0044-nx-cache-in-github-actions.md) |
+| `PR / Docs review` | [`.github/workflows/pr-docs-review.yml`](../.github/workflows/pr-docs-review.yml) | [`infrastructure/scripts/src/docs-review/README.md`](../infrastructure/scripts/src/docs-review/README.md) |
+| `PR / Labeler` | [`.github/workflows/pr-labeler.yml`](../.github/workflows/pr-labeler.yml) | [`docs/guides/change-lifecycle.md`](../docs/guides/change-lifecycle.md) |
+| `PR / Lighthouse` | [`.github/workflows/pr-lighthouse.yml`](../.github/workflows/pr-lighthouse.yml) | [`infrastructure/scripts/src/lighthouse/README.md`](../infrastructure/scripts/src/lighthouse/README.md) |
+| `PR / Metadata` | [`.github/workflows/pr-metadata.yml`](../.github/workflows/pr-metadata.yml) | [`docs/decisions/0001-feature-discoverability.md`](../docs/decisions/0001-feature-discoverability.md) |
+| `PR / Previews` | [`.github/workflows/pr-previews.yml`](../.github/workflows/pr-previews.yml) | [`apps/alba-tomico/README.md`](../apps/alba-tomico/README.md) |
 | `Release` | [`.github/workflows/release.yml`](../.github/workflows/release.yml) | [`README.md`](../README.md) |
-| `Security / Scorecard` | [`.github/workflows/security-scorecard.yml`](../.github/workflows/security-scorecard.yml) | [`README.md`](../README.md) |
-| `Security` | [`.github/workflows/security.yml`](../.github/workflows/security.yml) | [`README.md`](../README.md) |
+| `Security / Scorecard` | [`.github/workflows/security-scorecard.yml`](../.github/workflows/security-scorecard.yml) | [`docs/guides/change-lifecycle.md`](../docs/guides/change-lifecycle.md) |
+| `Security` | [`.github/workflows/security.yml`](../.github/workflows/security.yml) | [`docs/guides/change-lifecycle.md`](../docs/guides/change-lifecycle.md) |
 | `Shared / Deploy Nuxt site` | [`.github/workflows/shared-deploy-nuxt-site.yml`](../.github/workflows/shared-deploy-nuxt-site.yml) | [`apps/huella-legal/README.md`](../apps/huella-legal/README.md) |
 
 ## Agent skills

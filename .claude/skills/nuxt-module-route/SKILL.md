@@ -5,19 +5,17 @@ description: Add a BFF route or a cached server import to the Nuxt half of @join
 
 # Adding to a package's Nuxt module
 
-The `*:new-vendor` skills stop at `src/core/`. This is the other half: the files that have to agree,
-where the two that live outside `runtime/server/` are the ones that get missed.
-
-The two modules expose their core differently, and the first decision is which shape you need:
+The `*:new-vendor` skills stop at `src/core/`; this is the Nuxt half. The package's `CLAUDE.md`
+holds the invariants (relative URLs, ceilings before the cache key, no vendor text in
+`statusMessage`). First pick the shape:
 
 | Shape | When | Example |
 | --- | --- | --- |
 | A cached **route** (`addServerHandler`) | The browser, or a framework loader that only speaks HTTP, needs the data, and it is meant to be public | [`@joinery/i18n`](../../../packages/i18n/src/nuxt): `/api/translations/:locale` |
 | A cached **server import** (`addServerImports`) | Only the app's own server code reads it, and the app decides what reaches the browser | [`@joinery/content`](../../../packages/content/src/nuxt): `useContent(event)` |
 
-Never add a public route just so the app's server can `$fetch` it in-process — that is a self-call
-with a second set of paths, casts and status codes, and an endpoint nobody needed.
-[`0031`](../../../docs/decisions/0031-content-server-accessor.md) is why content has no route.
+Never add a public route only so the app's server can `$fetch` it
+([`0031`](../../../docs/decisions/0031-content-server-accessor.md)).
 
 ## The files
 
@@ -31,8 +29,7 @@ src/nuxt/runtime/server/utils/<useName>.ts      an import: module-scope defineCa
 
 ## 1. The path and the TTLs are consts, not literals
 
-Everything that names a route imports it from `config.ts` — the module registering the handler and
-whatever calls it. That is the only thing stopping the two from drifting.
+Everything that names a route imports it from `config.ts`, so registration and callers can't drift.
 
 ```ts
 export const TRANSLATIONS_API_PATH = "/api/translations";
@@ -44,11 +41,9 @@ export const TRANSLATIONS_STALE_MAX_AGE = 60 * 60 * 24;
 `staleMaxAge` belongs on a `defineCachedEventHandler` only, which turns it into the
 `stale-while-revalidate` of its `Cache-Control`. `defineCachedFunction` ignores it, so don't pass one.
 
-Nitro reads cache options when the handler or function is defined, so a TTL cannot vary per call —
-a genuinely different TTL means a different cached handler or function. Don't work around it with a
-conditional inside `getKey`. A window an app should tune, such as a short one for local dev, is
-module options instead: `@joinery/content` takes `content.cache` with defaults in `config.ts` and
-reads it from `useRuntimeConfig()` once, at module scope.
+Nitro reads cache options at definition, so a TTL can't vary per call: a different TTL is a
+different cached handler, never a branch in `getKey`. A window an app tunes is a module option, as
+`content.cache` is, read from `useRuntimeConfig()` once at module scope.
 
 ## 2. Two places declare the runtime config
 
@@ -98,10 +93,8 @@ const readList = defineCachedFunction(async (event: H3Event, resource: Resource,
 });
 ```
 
-**The key is built from the normalised input, never the raw one.** Defaults and the `MAX_PAGE` /
-`MAX_PER_PAGE` / `MAX_SEARCH_LENGTH` ceilings are applied first, so `{}` and `{ page: 1 }` collapse
-to one entry — and a crafted query cannot mint unbounded ones. A route does it inside `getKey`; a
-server import does it before calling the cached function.
+**The key is built from the normalised input**, defaults and ceilings applied first, so `{}` and
+`{ page: 1 }` share an entry. A route normalises inside `getKey`; a server import before the call.
 [`useContent.ts`](../../../packages/content/src/nuxt/runtime/server/utils/useContent.ts) and
 [`contentKey.ts`](../../../packages/content/src/core/contentKey.ts) are the pattern.
 
@@ -122,8 +115,7 @@ The core throws domain errors; this layer is the only place they become HTTP sta
 | `rethrowAsHttpError(cause)` | anything the core already diagnosed — a non-domain error keeps its stack and reports as unhandled |
 | `throwUnavailableError(cause, resource)` | a provider call that failed; an `UpstreamError` already carries its status and passes through untouched rather than flattening to 502 |
 
-`statusMessage` reaches the client, so no message may repeat the vendor's URL or the transport's own
-text. Both packages carry this pair verbatim — copy it, don't re-derive it.
+Both packages carry this pair verbatim; copy it, don't re-derive it.
 
 ## 6. The spec
 
@@ -149,13 +141,6 @@ For a server import,
 wraps the function so every call records the key it would be stored under. That pins that a refused
 query mints no key at all. The rest follows the repo's spec conventions — see the `writing-tests`
 skill.
-
-## Building the transport
-
-Both packages build the client from the vendor config, as
-`new OfetchHttpClient(ofetch.create({ baseURL: vendor.baseURL }))`, and providers pass relative
-paths. A route that builds it any other way, or hands a provider an absolute URL, breaks the
-contract the two packages share.
 
 ## Verify
 

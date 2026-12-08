@@ -13,6 +13,7 @@
     "test": "vitest . --watch=false",
     "test:dev": "vitest .",
     "test:coverage": "vitest . --watch=false --coverage",
+    "test:e2e": "playwright test",
     "editor": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env tools/cli/index.ts",
     "editor:dev": "node --disable-warning=ExperimentalWarning --import ./mocks/server.ts tools/cli/index.ts"
   },
@@ -28,6 +29,15 @@
             "NODE_OPTIONS": "--import ./mocks/server.ts"
           }
         }
+      },
+      "test:e2e": {
+        "inputs": [
+          "default",
+          "^production",
+          {
+            "env": "CI"
+          }
+        ]
       }
     }
   },
@@ -46,6 +56,7 @@
   "devDependencies": {
     "@joinery/configs": "workspace:*",
     "@nuxt/test-utils": "^4.3.2",
+    "@playwright/test": "catalog:",
     "@types/node": "catalog:",
     "@vitest/coverage-v8": "catalog:",
     "@vue/test-utils": "^2.4.11",

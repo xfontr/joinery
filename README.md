@@ -17,7 +17,7 @@ practices, the shared packages they build on, and the tooling that keeps them co
 | [`apps/huella-legal`](./apps/huella-legal/README.md) | The main product: a Nuxt 4 rebuild of a WordPress law magazine |
 | [`@joinery/configs`](./packages/configs/README.md) | Shared presets and the in-house ESLint rules every project runs |
 | [Architecture & boundaries](#architecture--boundaries) | How projects may depend on each other, enforced at lint time |
-| [0028](./docs/decisions/0028-huella-legal-urls-and-cutover.md), [0030](./docs/decisions/0030-huella-legal-rendering-hosting-and-cost.md) | Two decisions: keeping old URLs working, and hosting cost |
+| [0028](./docs/decisions/0028-huella-legal-urls-and-cutover.md), [0033](./docs/decisions/0033-huella-legal-hybrid-prerender.md) | Two decisions: keeping old URLs working, and what gets prerendered |
 
 ## Workspace layout
 
@@ -128,7 +128,7 @@ like CI. For everything, `pnpm exec nx run-many -t <target>`.
 | `pnpm lint` | Lint affected projects |
 | `pnpm typecheck` | Typecheck affected projects |
 | `pnpm test` | Test affected projects |
-| `pnpm check` | Lint, typecheck and test affected projects, failures inline, then `docs:map --check` |
+| `pnpm check` | Lint, typecheck and test affected projects, failures inline, then `docs:map --check` and `invariants:check` |
 | `pnpm test:coverage` | The **whole workspace** with coverage, merged into [`coverage/index.html`](./infrastructure/scripts/src/coverage-report/README.md) |
 | `pnpm build` | Build affected projects |
 | `pnpm graph` | Open the Nx project graph |
@@ -138,45 +138,12 @@ like CI. For everything, `pnpm exec nx run-many -t <target>`.
 
 ## Git conventions
 
-Each rule is enforced by a hook or workflow;
-[`change-lifecycle.md`](./docs/guides/change-lifecycle.md) has the order they fire in.
-
-- Branches match `^(hotfix|fix|feature|release)/[^/]+/[0-9]+-.+`, so `master` can't be pushed.
-  [`pnpm issue:pick`](./infrastructure/scripts/src/issue/README.md#pnpm-issuepick) makes one.
-- Commits are [Conventional Commits](https://www.conventionalcommits.org)
-  ([`commitlint.config.mjs`](./commitlint.config.mjs)). [`commit-msg`](./.husky/commit-msg) adds the
-  branch's issue number: `feat: [#50] add thing`.
-- [`pre-commit`](./.husky/pre-commit) blocks on a stale `docs/FEATURES.md` or a failing
-  [`pnpm invariants:check`](./infrastructure/scripts/src/invariants/README.md), and stages
-  [`pnpm usage:flush`](./infrastructure/scripts/src/usage/README.md)'s telemetry.
-- [`pre-push`](./.husky/pre-push) rejects a bad branch name or an added `TODO`/`FIXME` (file it with
-  [`pnpm issue:add`](./infrastructure/scripts/src/issue/README.md)), then runs lint, test,
-  typecheck and `pnpm unused:check`, which fails on any export, file or dependency nothing uses
-  ([`knip.config.ts`](./knip.config.ts)). A spec counts as a user.
-- [`pnpm issue:ship`](./infrastructure/scripts/src/ship/README.md) pushes, opens the PR and arms
-  auto-merge.
-- PRs get their title, assignees and project from the issue
-  ([`pr-metadata.yml`](./.github/workflows/pr-metadata.yml)), path labels
-  ([`pr-labeler.yml`](./.github/workflows/pr-labeler.yml)), an advisory docs review
-  ([`pr-docs-review.yml`](./.github/workflows/pr-docs-review.yml)) and one comment listing every
-  app's preview ([`pr-previews.yml`](./.github/workflows/pr-previews.yml)), each measured by
-  Lighthouse against a `baseline` preview of `master` that every deploy from `master` refreshes
-  ([`pr-lighthouse.yml`](./.github/workflows/pr-lighthouse.yml)). Closing one deletes its Actions
-  caches ([`pr-cache-cleanup.yml`](./.github/workflows/pr-cache-cleanup.yml)).
-- Every push lints the workflows ([`security.yml`](./.github/workflows/security.yml)), and
-  [`security-scorecard.yml`](./.github/workflows/security-scorecard.yml) grades the repo's
-  supply-chain practices on `master` into the Security tab.
-- Every app with a `deploy-<app>.yml` is watched in production from its latest GitHub deployment:
-  [`monitor-uptime.yml`](./.github/workflows/monitor-uptime.yml) hourly,
-  [`monitor-links.yml`](./.github/workflows/monitor-links.yml) weekly over each sitemap's pages
-  ([0048](./docs/decisions/0048-production-monitoring.md)).
-- [`post-checkout`](./.husky/post-checkout) and [`post-merge`](./.husky/post-merge) warn when
-  `pnpm-lock.yaml` changed, run [`pnpm env:sync`](./infrastructure/scripts/src/env-sync/README.md)
-  when a `.env.example` did, and refresh
-  [`pnpm workflow:sync`](./infrastructure/scripts/src/workflow/README.md) in the background.
-- Manual only: [`pnpm docs:drift`](./infrastructure/scripts/src/drift/README.md).
-- Four secrets nothing provisions; see
-  [`docs/guides/repo-secrets.md`](./docs/guides/repo-secrets.md).
+Branches match `^(hotfix|fix|feature|release)/[^/]+/[0-9]+-.+`, so `master` can't be pushed, and
+[`pnpm issue:pick`](./infrastructure/scripts/src/issue/README.md#pnpm-issuepick) makes one. Commits
+are [Conventional Commits](https://www.conventionalcommits.org), and
+[`commit-msg`](./.husky/commit-msg) adds the issue number: `feat: [#50] add thing`.
+[`change-lifecycle.md`](./docs/guides/change-lifecycle.md) has what `pre-commit`, `pre-push`,
+`post-checkout`, `post-merge` and every PR and CI workflow do, in the order they fire.
 
 ## Versioning
 

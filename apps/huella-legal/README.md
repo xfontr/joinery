@@ -142,6 +142,19 @@ browser. Listings, search suggestions and counts slice one cached index of every
 production, five minutes in dev), so a new post can take a couple of hours plus the CDN's day to
 list. The [module README](../../packages/content/src/nuxt/README.md) has the cache options.
 
+### Search
+
+`/publicaciones/`, `/buscar/` and the palette share one matcher, `toArticleListing`, over that
+index.
+
+| A post matches when | Source |
+| --- | --- |
+| Every word is in its title, excerpt, subject, tags or authors, ignoring accents and case | The index |
+| WordPress's own search finds it, which reads the body too | Ids only, from `listPostsMatching`, cached per query like the index |
+
+Hidden posts never reach the index, so totals and page counts are exact. Body matches follow
+WordPress's own matching rules.
+
 ### The body pipeline
 
 `toArticleBody` turns a post's HTML into markup safe for `v-html`, server-side.
@@ -149,7 +162,7 @@ list. The [module README](../../packages/content/src/nuxt/README.md) has the cac
 
 | Step | What it does |
 | --- | --- |
-| Class map | WordPress classes → `hl-note`, `hl-quote`, `hl-quote-short`, `hl-callout`, `hl-highlight`. Everything else dropped |
+| Class map | WordPress classes → `hl-note`, `hl-quote`, `hl-quote-short`, `hl-callout`, `hl-highlight`; `wp-block-table` kept. Everything else dropped |
 | Sanitise | `rehype-sanitize`, GitHub schema, ids unprefixed |
 | Notes | `#_ftnN` / `#_ftnrefN` links become `notes`; any other shape renders as written |
 | Bibliography | Split off at the last *Bibliografía*, *Fuentes* or *Referencias* heading |
@@ -194,25 +207,11 @@ included.
 Components link by route name (`{ name: "article", params: { slug } }`), never by a built string.
 A page sets its path in `definePageMeta`; `typedPages` fails typecheck on a wrong name.
 
-| Name | Path |
-| --- | --- |
-| `index` | `/` |
-| `publications` | `/publicaciones/` |
-| `article` | `/:slug/` |
-| `categories`, `category` | `/areas/`, `/areas/:slug/` |
-| `tag` | `/etiquetas/:slug/` |
-| `authors`, `author` | `/colaboradores/`, `/colaboradores/:slug/` |
-| `search` | `/buscar/` |
-| `about` | `/sobre/` |
-| `contact` | `/contacto/` |
-| `publish` | `/publicar/` |
-
 ## Storybook
 
 Stories sit beside their component as `*.stories.ts`. It's plain `@storybook/vue3-vite` (the Nuxt
 integration stops at Nuxt 3), so [`.storybook/`](./.storybook) wires Nuxt UI, fonts, i18n,
-auto-imports and stubs for `NuxtImg` and `NuxtTurnstile` by hand. Its router repeats the
-[route table](#links) by hand too. The published copy lives on the developer portal.
+auto-imports and stubs for `NuxtImg` and `NuxtTurnstile` by hand. Its router repeats the routes by hand too. The published copy lives on the developer portal.
 
 ## Observability
 
@@ -228,15 +227,9 @@ off when their URL is unset.
 
 ## Testing
 
-| Project | Covers | Command |
-| --- | --- | --- |
-| `node` | `server/`, `shared/`, `modules/`, `tools/` in the app and each layer | `pnpm test` |
-| `nuxt` | `app/` specs, one shared Nuxt environment | `pnpm test` |
-| `nuxt-isolated` | `app/` specs that mock a module | `pnpm test` |
-| e2e | Playwright, Chromium, at 390, 768 and 1280 px | `pnpm test:e2e` |
-
-Configs wrap the presets in [`@joinery/configs`](../../packages/configs/README.md), which sets the
-coverage floor; pages are left to Playwright.
+Vitest runs a `node` project for server code and two Nuxt projects for `app/` (`nuxt-isolated` for
+specs that mock a module). The presets in [`@joinery/configs`](../../packages/configs/README.md) set
+the coverage floor; pages are left to Playwright.
 
 ### e2e
 
