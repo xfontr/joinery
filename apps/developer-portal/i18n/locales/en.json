@@ -486,11 +486,10 @@
         }
     },
     "overview": {
-        "head": "Overview",
         "description": "The front door to one developer's monorepo: its docs, projects, architecture, decisions and engineering health.",
         "customize": "Customize",
         "done": "Done",
-        "title": "Home",
+        "title": "Overview",
         "widgets": {
             "activity": "Tooling runs",
             "featured": "Featured projects",

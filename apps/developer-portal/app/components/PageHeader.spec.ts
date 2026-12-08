@@ -1,6 +1,6 @@
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import type { VueWrapper } from "@vue/test-utils";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import PageHeader from "./PageHeader.vue";
 
 const trail = (wrapper: VueWrapper) =>
@@ -41,5 +41,11 @@ describe("PageHeader", () => {
         expect(wrapper.find("h1").exists()).toBe(false);
         expect(wrapper.text()).toContain("Custom title");
         expect(wrapper.text()).toContain("Action placeholder");
+    });
+
+    it("names the browser tab after the page, not just the portal", async () => {
+        await mountSuspended(PageHeader, { props: { title: "Decisions" } });
+
+        await vi.waitFor(() => expect(document.title).toContain("Decisions"));
     });
 });

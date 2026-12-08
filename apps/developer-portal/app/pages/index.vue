@@ -36,7 +36,7 @@
 
 <script setup lang="ts">
 const { t } = useI18n();
-useSeoMeta({ title: t("overview.head"), description: t("overview.description") });
+useSeoMeta({ description: t("overview.description") });
 
 const editing = ref(false);
 
