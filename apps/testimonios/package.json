@@ -1,0 +1,66 @@
+{
+  "name": "@joinery/testimonios",
+  "description": "Testimonios para la Historia, a website rebuild (Nuxt 4)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "nx nuxt:build",
+    "dev": "nx serve",
+    "preview": "nuxt preview",
+    "lint": "nx eslint:lint",
+    "typecheck": "nuxt typecheck",
+    "test": "vitest . --watch=false",
+    "test:dev": "vitest .",
+    "test:coverage": "vitest . --watch=false --coverage"
+  },
+  "nx": {
+    "tags": [
+      "type:app",
+      "scope:testimonios"
+    ],
+    "targets": {
+      "build": {
+        "inputs": [
+          "production",
+          "^production",
+          {
+            "env": "NUXT_SITE_ENV"
+          }
+        ]
+      },
+      "nuxt:build": {
+        "inputs": [
+          "production",
+          "^production",
+          {
+            "externalDependencies": [
+              "nuxt"
+            ]
+          },
+          {
+            "env": "NUXT_SITE_ENV"
+          }
+        ]
+      }
+    }
+  },
+  "dependencies": {
+    "@joinery/nuxt": "workspace:*",
+    "@nuxtjs/i18n": "catalog:",
+    "nuxt": "catalog:"
+  },
+  "devDependencies": {
+    "@joinery/configs": "workspace:*",
+    "@nuxt/test-utils": "^4.3.2",
+    "@types/node": "catalog:",
+    "@vitest/coverage-v8": "catalog:",
+    "@vue/test-utils": "^2.4.11",
+    "eslint": "catalog:",
+    "happy-dom": "^21.0.1",
+    "typescript": "catalog:",
+    "vitest": "catalog:",
+    "vue": "catalog:",
+    "vue-router": "^5.5.3",
+    "vue-tsc": "catalog:"
+  }
+}

@@ -1,0 +1,11 @@
+{
+    "home": {
+        "title": "Testimonios para la Historia"
+    },
+    "error": {
+        "head": "{status} · Testimonios para la Historia",
+        "notFound": "Esta página no existe.",
+        "server": "Algo ha fallado.",
+        "home": "Ir a la portada"
+    }
+}

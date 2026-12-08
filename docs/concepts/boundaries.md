@@ -12,7 +12,7 @@ reaches into another product's scope.
 <!-- docs:map:type-tags -->
 | Tag | May depend on | Who has it |
 | --- | --- | --- |
-| `type:app` | `type:nuxt`, `type:integration`, `type:observability`, `type:config` | `alba-tomico`, `developer-portal`, `huella-legal`, `marina-roustan`, `portfolio`, `testimonios-para-la-historia`, `wp-editor` |
+| `type:app` | `type:nuxt`, `type:integration`, `type:observability`, `type:config` | `alba-tomico`, `developer-portal`, `huella-legal`, `marina-roustan`, `portfolio`, `testimonios`, `wp-editor` |
 | `type:nuxt` | `type:integration`, `type:observability`, `type:config` | `nuxt` |
 | `type:integration` | `type:config` | `content`, `forms`, `i18n` |
 | `type:observability` | `type:config` | `observability` |
@@ -31,7 +31,7 @@ Every project also carries exactly one `scope:*` tag, and both rules apply at on
 | `scope:huella-legal` | `scope:huella-legal`, `scope:shared` | `huella-legal` |
 | `scope:marina-roustan` | `scope:marina-roustan`, `scope:shared` | `marina-roustan` |
 | `scope:portfolio` | `scope:portfolio`, `scope:shared` | `portfolio` |
-| `scope:testimonios-para-la-historia` | `scope:testimonios-para-la-historia`, `scope:shared` | `testimonios-para-la-historia` |
+| `scope:testimonios` | `scope:testimonios`, `scope:shared` | `testimonios` |
 | `scope:internal` | `scope:internal`, `scope:shared` | `developer-portal`, `wp-editor` |
 | `scope:tooling` | `scope:tooling`, `scope:shared` | `scripts` |
 | `scope:infra` | `scope:infra`, `scope:shared` | `translations` |

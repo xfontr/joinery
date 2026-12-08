@@ -1,0 +1,8 @@
+id: testimonios
+title: Testimonios para la Historia
+template: website-rebuild
+area: app:testimonios
+milestone: Testimonios para la Historia
+summary: Publisher site rebuild
+
+ticketSize: fast

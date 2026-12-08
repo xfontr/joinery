@@ -51,11 +51,8 @@ const boundaries: object = {
                         onlyDependOnLibsWithTags: ["scope:portfolio", "scope:shared"],
                     },
                     {
-                        sourceTag: "scope:testimonios-para-la-historia",
-                        onlyDependOnLibsWithTags: [
-                            "scope:testimonios-para-la-historia",
-                            "scope:shared",
-                        ],
+                        sourceTag: "scope:testimonios",
+                        onlyDependOnLibsWithTags: ["scope:testimonios", "scope:shared"],
                     },
                     {
                         sourceTag: "scope:internal",
