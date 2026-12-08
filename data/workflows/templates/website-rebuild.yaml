@@ -227,7 +227,8 @@ capabilities:
     summary: Semantic colour roles, a type scale and a contrast table, with raw palette classes banned from day one.
     reuse: { plan: method, from: apps/huella-legal/layers/design }
     doneWhen:
-      - Every text-on-surface pair has a contrast ratio in the app's DESIGN.md.
+      - "`pnpm brand:contrast` passes for every text-on-surface pair."
+      - One theme, with Nuxt UI's `colorMode` off, unless the project switches `color-modes` on.
       - The app's eslint config bans raw palette steps.
     lessons:
       - text: Semantic roles and the raw-palette ban only arrived after launch, and the theme file reached 260 lines before it was split.
@@ -235,13 +236,29 @@ capabilities:
       - text: A headless shared UI package was weighed and dropped; each app owns its design system.
         issues: [26]
 
+  - id: color-modes
+    stage: design
+    title: Light and dark themes
+    complexity: 5
+    dependsOn: [design-tokens]
+    optional: true
+    default: false
+    summary: A second set of colour roles and a visible theme toggle. Off, the app ships one theme with Nuxt UI's colour mode switched off.
+    reuse: { plan: method, from: apps/developer-portal/app/layouts/default.vue }
+    doneWhen:
+      - "`pnpm brand:contrast` passes for every text-on-surface pair in both themes."
+      - A visible toggle switches the theme on every page, and the choice survives a reload; the system setting only picks the first visit's theme.
+    lessons:
+      - text: The portfolio shipped a light and a dark theme nobody asked for, switching with the OS and with no toggle, because no block made the theme count a decision.
+        issues: [667]
+
   - id: design-lab
     stage: design
     title: Design lab
     complexity: 13
     dependsOn: [design-tokens, content-audit, feature-inventory]
     summary: Two or three directions as dev-only lab pages on real content, reviewed as screenshots at three widths.
-    reuse: { plan: method, from: apps/huella-legal/DESIGN.md }
+    reuse: { plan: method, from: apps/huella-legal/layers/design }
     doneWhen:
       - One direction is approved for every page in the feature inventory.
     lessons:
@@ -321,12 +338,12 @@ capabilities:
     title: Storybook
     complexity: 8
     dependsOn: [app-scaffold]
-    summary: Components in light and dark, published beside the developer portal.
+    summary: Components in every theme the app ships, published beside the developer portal.
     optional: true
     default: false
     reuse: { plan: method, from: apps/huella-legal/.storybook }
     doneWhen:
-      - Every component in the kit has a story in light and dark.
+      - Every component in the kit has a story in every theme the app ships.
       - The Storybook build runs in CI and publishes beside the developer portal without breaking its deploy.
     lessons:
       - text: Storybook broke on layer imports and broke the portal deploy once each.

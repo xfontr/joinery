@@ -24,7 +24,7 @@ See [README.md](./README.md) for what each page reads, the snapshot and the depl
   per file, never exported from a route, and a component at a layer's
   root carries the layer's name (`TelemetryDayStrip`), per
   [`conventions.md`](../../docs/concepts/conventions.md).
-- **No value is chosen outside the `design` layer.** [DESIGN.md](./DESIGN.md) lists
+- **No value is chosen outside the `design` layer.** The [README](./README.md#design-system) lists
   the tokens and classes; a new size or colour is a token there, not a bracketed class.
 - **A page never shows the repo as broken.** A broken link or malformed doc fails
   [`pnpm docs:verify`](./tools/verify/README.md) before it is pushed, so no page needs a

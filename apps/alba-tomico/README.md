@@ -18,8 +18,8 @@ use cores but never another feature, except that a feature's page may render one
 
 ## Design
 
-The tokens and their contrast table are in [`DESIGN.md`](./DESIGN.md); every token lives in
-[`layers/design`](./layers/design), on Nuxt UI and Tailwind v4.
+Every token lives in [`layers/design`](./layers/design), on Nuxt UI and Tailwind v4.
+`pnpm brand:contrast apps/alba-tomico/layers/design/app/assets/main.css` prints the contrast table.
 
 ## Development
 

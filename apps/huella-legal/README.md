@@ -164,7 +164,7 @@ included.
 | [`tracking`](./layers/tracking) | Consent banner and third-party scripts, loaded only when an ID is set |
 | [`legacy`](./layers/legacy) | 301s from old WordPress URLs ([README](./layers/legacy/README.md)) |
 | [`forms`](./layers/forms) | The success panel and error summary, over [`@joinery/forms`](../../packages/forms/README.md) |
-| [`design`](./layers/design) | Tokens and the Nuxt UI theme ([DESIGN.md](./DESIGN.md)) |
+| [`design`](./layers/design) | Tokens and the Nuxt UI theme |
 
 ### Links
 

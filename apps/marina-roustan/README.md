@@ -4,8 +4,8 @@ Nuxt 4 rebuild of Marina Roustan's website.
 
 ## Design
 
-The brand, the tokens and their contrast table are in [`DESIGN.md`](./DESIGN.md); every token
-lives in [`layers/design`](./layers/design), on Nuxt UI and Tailwind v4.
+Every token lives in [`layers/design`](./layers/design), on Nuxt UI and Tailwind v4.
+`pnpm brand:contrast apps/marina-roustan/layers/design/app/assets/main.css` prints the contrast table.
 
 ## Development
 
