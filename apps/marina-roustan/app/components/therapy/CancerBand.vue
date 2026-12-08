@@ -25,7 +25,7 @@
                     </template>
                 </I18nT>
                 <UButton
-                    to="#contacto"
+                    :to="{ hash: '#contacto' }"
                     color="secondary"
                     size="xl"
                     :label="$t('cancer.cta')"

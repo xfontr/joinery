@@ -7,3 +7,7 @@ at,script,command,target,flags,area,caller,exit,outcome,error,ms
 2026-12-08,invariants,,,,repo,claude-code,0,ok,,258
 2026-12-08,tasks,check,,,repo,claude-code,0,ok,,16156
 2026-12-08,issue,pick,,,repo,claude-code,0,ok,,12607
+2026-12-08,dev,,marina-roustan,,repo,human,0,ok,,34771
+2026-12-08,map,,,check,repo,claude-code,0,ok,,220
+2026-12-08,invariants,,,,repo,claude-code,0,ok,,291
+2026-12-08,tasks,check,,,repo,claude-code,0,ok,,14823

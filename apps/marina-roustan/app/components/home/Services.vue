@@ -36,7 +36,7 @@
 
             <p class="mt-20 border-t border-default pt-6 text-base/copy text-muted">
                 {{ $t("services.forensic") }}
-                <ULink raw to="#contacto" class="ml-1 font-semibold text-highlighted">
+                <ULink raw :to="{ hash: '#contacto' }" class="ml-1 font-semibold text-highlighted">
                     {{ $t("actions.caseContact") }}
                 </ULink>
             </p>

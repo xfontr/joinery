@@ -11,7 +11,7 @@
                 >
                     <h3 class="mb-1.5 text-item">{{ item.title }}</h3>
                     <p class="text-muted">{{ item.detail }}</p>
-                    <BaseMore to="#contacto" class="mt-0.5 -mb-2">
+                    <BaseMore :to="{ hash: '#contacto' }" class="mt-0.5 -mb-2">
                         {{ $t("actions.tellMe") }}
                     </BaseMore>
                 </li>

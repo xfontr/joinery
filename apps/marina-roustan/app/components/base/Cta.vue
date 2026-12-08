@@ -12,10 +12,12 @@
 </template>
 
 <script setup lang="ts">
+import type { RouteLocationRaw } from "vue-router";
+
 type Variant = "solid" | "outline" | "light";
 
 interface Props {
-    to: string;
+    to: RouteLocationRaw;
     variant?: Variant;
     /** Opens in a new tab, and says so to screen readers. */
     external?: boolean;

@@ -13,14 +13,14 @@ describe("intro", () => {
         const wrapper = await mountSuspended(Intro, { props });
 
         expect([wrapper.find("h1").exists(), wrapper.find("h2").exists()]).toEqual([false, true]);
-        expect(wrapper.find("a[href='#contacto']").exists()).toBe(true);
+        expect(wrapper.find("a[href='/#contacto']").exists()).toBe(true);
     });
 
     it("is Sobre mí's own h1 there, with no call to write", async () => {
         const wrapper = await mountSuspended(Intro, { props: { ...props, page: true } });
 
         expect(wrapper.find("h1").exists()).toBe(true);
-        expect(wrapper.find("a[href='#contacto']").exists()).toBe(false);
+        expect(wrapper.find("a[href='/#contacto']").exists()).toBe(false);
     });
 
     it("points the home page's visitor at the full CV on Sobre mí", async () => {

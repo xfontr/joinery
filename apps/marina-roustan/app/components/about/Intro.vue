@@ -37,7 +37,7 @@
                 </ul>
                 <div v-if="!page" class="flex flex-wrap items-center gap-x-6 gap-y-3 pt-2">
                     <UButton
-                        to="#contacto"
+                        :to="{ hash: '#contacto' }"
                         color="secondary"
                         size="xl"
                         :label="$t('actions.writeMe')"
