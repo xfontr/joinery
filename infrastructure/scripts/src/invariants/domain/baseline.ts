@@ -11,6 +11,9 @@ const FEATURES = "src/features/";
 
 const RENDERING_DIRS = new Set(["app", "components", "composables", "utils"]);
 
+// A feature's e2e builds this app around it, and nothing in it ships to a site
+const FIXTURE_DIR = "fixture";
+
 const DEPENDENCY_FIELDS = ["dependencies", "devDependencies", "peerDependencies"] as const;
 
 const CONFIG = /^(?:layers\/[^/]+\/)?nuxt\.config\.ts$/;
@@ -88,12 +91,12 @@ export const lonelyFeatures = (files: string[], apps: NuxtSources[]): Finding[] 
 };
 
 const shapeProblem = (file: string): string | undefined => {
+    const segments = posix.dirname(file).split("/");
+    if (segments.includes(FIXTURE_DIR)) return undefined;
+
     if (file.endsWith(".vue")) return "is a .vue file";
 
-    const directory = posix
-        .dirname(file)
-        .split("/")
-        .find((segment) => RENDERING_DIRS.has(segment));
+    const directory = segments.find((segment) => RENDERING_DIRS.has(segment));
     return directory === undefined ? undefined : `sits under a ${directory}/ directory`;
 };
 
