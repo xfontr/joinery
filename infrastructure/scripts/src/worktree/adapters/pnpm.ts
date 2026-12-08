@@ -5,3 +5,6 @@ export const install = (root: string): Captured =>
 
 export const prepareNuxt = (root: string): Captured =>
     capture("pnpm", ["--dir", root, "exec", "nx", "run-many", "-t", "nuxt-prepare"]);
+
+export const installHooks = (root: string): Captured =>
+    capture("pnpm", ["--dir", root, "exec", "husky"]);
