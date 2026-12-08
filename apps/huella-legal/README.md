@@ -162,7 +162,7 @@ WordPress's own matching rules.
 
 | Step | What it does |
 | --- | --- |
-| Class map | WordPress classes → `hl-note`, `hl-quote`, `hl-quote-short`, `hl-callout`, `hl-highlight`. Everything else dropped |
+| Class map | WordPress classes → `hl-note`, `hl-quote`, `hl-quote-short`, `hl-callout`, `hl-highlight`; `wp-block-table` kept. Everything else dropped |
 | Sanitise | `rehype-sanitize`, GitHub schema, ids unprefixed |
 | Notes | `#_ftnN` / `#_ftnrefN` links become `notes`; any other shape renders as written |
 | Bibliography | Split off at the last *Bibliografía*, *Fuentes* or *Referencias* heading |

@@ -34,9 +34,11 @@ capitalised. `feat: add thing` passes; `feat: Add thing` doesn't.
 1. Branch name must match `^(hotfix|fix|feature|release)/[^/]+/[0-9]+-.+`.
 2. No new `TODO`/`FIXME` in the pushed commits — file it with `pnpm issue:add` instead.
 3. `pnpm audit`, warning only.
-4. Lint, test and typecheck on affected projects — **in the working tree**, so uncommitted changes
+4. `pnpm docs:verify` on the whole repo: broken relative links and malformed audits, decisions and
+   workflow files. Whole-repo because a link breaks when its target moves.
+5. Lint, test and typecheck on affected projects — **in the working tree**, so uncommitted changes
    count.
-5. `pnpm unused:check` on the whole workspace, since an export goes unused when its last importer
+6. `pnpm unused:check` on the whole workspace, since an export goes unused when its last importer
    changes, not itself ([`knip.config.ts`](../../knip.config.ts)). A spec counts as a user.
 
 [`pnpm docs:drift`](../../infrastructure/scripts/src/drift/README.md) is manual; no hook runs it.
@@ -69,7 +71,7 @@ The secrets these workflows need and nothing provisions are in
 | Step | Scope | Already run locally? |
 | --- | --- | --- |
 | `docs:map --check`, `invariants:check` | Whole workspace | Yes, pre-commit |
-| `unused:check` | Whole workspace | Yes, pre-push |
+| `docs:verify`, `unused:check` | Whole workspace | Yes, pre-push |
 | `lint`, `typecheck`, `test:coverage`, `build` | Affected | Lint, typecheck and test (without coverage) at pre-push |
 | `test:e2e` | Affected, in parallel with `checks` and not required | No |
 | Dependency review | The PR's diff | `pnpm audit`, roughly |

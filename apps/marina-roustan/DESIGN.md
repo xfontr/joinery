@@ -110,7 +110,6 @@ not code to copy.
 | --- | --- | --- |
 | Site header | Name, Terapias · Sobre mí · Publicaciones, a "Pide cita" button; under 760 px the links fold into a "Menú" disclosure with the phone | All |
 | Site footer | Name, credentials and a "Pide cita" button; address with "Cómo llegar"; phone, WhatsApp and email; the nav; © and legal links | All |
-| Call bar | Phone, WhatsApp and "Escribir" pinned to the bottom on phones, shown once the hero scrolls away | I |
 | Hero | H1, lead, solid and outline buttons, a credentials line, and the arch illustration rising from the band's bottom edge | I |
 | Arch illustration | Inline SVG: two chairs, a table with a plant, the sun in `ochre-600`, filled with the page colour so it melts into the next section | I |
 | Page intro | H1 and a lead on a `paper-100` band | T, P |

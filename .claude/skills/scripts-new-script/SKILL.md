@@ -41,9 +41,9 @@ a folder that skips a layer because it only needed one file breaks exactly that.
    `docs/FEATURES.md` is re-rendered. Never hand-edit that file. If the new row shows `—` in the
    *Explained in* column, the fix is the missing `README.md`, not the cell.
 
-2. **Never name a directory `coverage` or `types`.** Both are in
+2. **Never name a directory `coverage`.** It is in
    [`baseIgnores`](../../../packages/configs/src/eslint/lib/ignores.ts), so ESLint silently
-   skips them, which is why the folder is `coverage-report/` and the pure layer `domain/`.
+   skips it, which is why the folder is `coverage-report/`.
 
 3. **No side effects at module scope, and `process.exit` never.** Read `process.env` inside `main`,
    read flags through `flag()` from
@@ -87,8 +87,7 @@ of scrolled. A fixed taxonomy of a handful of values — the four branch types �
 with a spec rather than inline: `#63` matching `63`, or a label matching its description, is real
 logic, and the prompt is the one place you can't see it go wrong in review.
 
-That split is not cosmetic: `map/` runs in CI and `drift/` runs from a pre-push hook a GUI git
-client can invoke with no terminal attached.
+That split is not cosmetic: `map/` runs in CI, with no terminal to prompt.
 
 ## Reuse, and when to promote
 
@@ -96,8 +95,8 @@ A helper stays in the script that needs it until a **second** script needs it, t
 [`shared/`](../../../infrastructure/scripts/src/shared/README.md) — which is laid out the same way,
 so it lands in
 `shared/adapters/` or `shared/domain/`, not at the root. The root of `shared/` is only `cli.ts` and
-`errors.ts`. Don't pre-emptively share, and don't reach for a validation or utility dependency: the
-package has four, all of them load-bearing.
+`errors.ts`. Don't pre-emptively share, and don't reach for a validation or utility dependency: every
+dependency the package has is load-bearing.
 
 Two script folders never import each other.
 

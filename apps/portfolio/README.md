@@ -64,4 +64,5 @@ Cloudflare only hosts.
 
 ## Boundaries
 
-`type:app`, `scope:portfolio`. Depends only on `@joinery/configs`; nothing depends on it.
+`type:app`, `scope:portfolio`. Depends on `@joinery/nuxt` and `@joinery/configs`; nothing depends
+on it.

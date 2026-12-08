@@ -58,6 +58,5 @@ over the same project months later is a new audit with a new date, not an edit t
 
 ## 4. Check it
 
-`pnpm exec nx collect @joinery/developer-portal` parses the file into the portal's Audits section.
-An audit with a bad filename, a missing `scope`/`commit`, a reused ID or a status outside
-`open | fixed | wont-fix` shows up as an `audit-shape-mismatch` finding on the Overview page.
+`pnpm docs:verify` fails on an audit with a bad filename, a missing `scope`/`commit`, a reused ID or
+a status outside `open | fixed | wont-fix`. It runs at pre-push and in CI.

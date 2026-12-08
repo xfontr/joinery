@@ -19,8 +19,8 @@ lives in [`layers/design`](./layers/design), on Nuxt UI and Tailwind v4.
 
 ## Content
 
-The live site's 10 posts and its aviso legal, servicios and libro cáncer pages, migrated once
-from WordPress and read through Nuxt Content. [`content.config.ts`](./content.config.ts) holds a
+The posts and the aviso legal and privacidad pages, read through Nuxt Content; the posts and aviso
+legal were migrated once from WordPress. [`content.config.ts`](./content.config.ts) holds a
 `posts` and a `pages` collection, and both answer at `/<slug>/`.
 
 | Path | Holds |
@@ -54,7 +54,8 @@ in the cancer band.
 ## Copy
 
 Every string a component shows is in [`i18n/locales/es.json`](./i18n/locales/es.json), read through
-`@nuxtjs/i18n` with Spanish as the only locale. `eslint.i18nKeys` rejects raw text and a missing key.
+`@nuxtjs/i18n`: Spanish by default, plus French under `/fr`. `eslint.i18nKeys` rejects raw text and
+a missing key.
 
 ## Environment
 
