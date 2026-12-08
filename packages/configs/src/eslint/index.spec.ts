@@ -47,6 +47,29 @@ describe("eslint factories", () => {
         );
     });
 
+    it("reports a JSON attribute indented off the file's layout", async () => {
+        const eslint = new ESLint({
+            overrideConfigFile: true,
+            overrideConfig: createNodeConfig() as Linter.Config[],
+        });
+        const ruleIds = async (text: string, file: string) => {
+            const [result] = await eslint.lintText(text, {
+                filePath: `${process.cwd()}/${file}`,
+            });
+            return result?.messages.map(({ ruleId }) => ruleId) ?? [];
+        };
+
+        expect(await ruleIds('{\n  "name": "x",\n  "private": true\n}\n', "package.json")).toEqual(
+            [],
+        );
+        expect(
+            await ruleIds('{\n      "name": "x",\n  "private": true\n}\n', "package.json"),
+        ).toContain("format/prettier");
+        expect(await ruleIds('{\n    "a": 1,\n      "b": 2\n}\n', "data/settings.json")).toContain(
+            "format/prettier",
+        );
+    });
+
     it("bans plain useFetch only in Nuxt app code, never in specs or plain Vue projects", async () => {
         const rule = "joinery/no-plain-fetch";
 

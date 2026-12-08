@@ -1,4 +1,4 @@
-import { format, formatVue } from "./format.ts";
+import { format, formatVue, formatJson } from "./format.ts";
 import arrowFunctions from "./arrowFunctions.ts";
 import destructuring from "./destructuring.ts";
 import jsonc from "./jsonc.ts";
@@ -34,6 +34,7 @@ import sonarjs from "./sonarjs.ts";
 
 const shared: object[] = [
     format,
+    ...formatJson,
     arrowFunctions,
     destructuring,
     jsonc,
