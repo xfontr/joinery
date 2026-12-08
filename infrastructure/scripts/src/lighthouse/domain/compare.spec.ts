@@ -83,8 +83,8 @@ describe("ownComment", () => {
     });
 
     it("never edits a person's comment that quotes the marker", () => {
-        expect(ownComment([{ id: 3, author: "someone", body: marker }], "Alba Tomico")).toBe(
-            undefined,
-        );
+        expect(
+            ownComment([{ id: 3, author: "someone", body: marker }], "Alba Tomico"),
+        ).toBeUndefined();
     });
 });

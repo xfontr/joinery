@@ -3,7 +3,7 @@ import type { Rule } from "eslint";
 
 const LAYERS = "/layers/";
 
-const MOCKERS = ["mock", "doMock", "unmock", "doUnmock", "importActual", "importMock"];
+const MOCKERS = new Set(["mock", "doMock", "unmock", "doUnmock", "importActual", "importMock"]);
 
 const aliasFor = (filename: string, appRoot: string, source: string): string | undefined => {
     const target = posix.resolve(posix.dirname(filename), source);
@@ -64,7 +64,7 @@ const noParentImports: Rule.RuleModule = {
                     callee.object.type === "Identifier" &&
                     callee.object.name === "vi" &&
                     callee.property.type === "Identifier" &&
-                    MOCKERS.includes(callee.property.name)
+                    MOCKERS.has(callee.property.name)
                 ) {
                     check(node.arguments[0] as Rule.Node | undefined);
                 }

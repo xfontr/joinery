@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-12-08T11:54:58.502Z",
+    "syncedAt": "2026-12-08T15:50:23.944Z",
     "milestone": "Huella Legal",
     "issues": [
         {
@@ -1966,7 +1966,7 @@
             "activity": [],
             "blockedBy": [],
             "branch": false,
-            "pr": false,
+            "pr": true,
             "owner": false,
             "complexity": 8
         }
