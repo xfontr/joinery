@@ -7,7 +7,7 @@
                 "noTracking": "Nothing here tracks you.",
                 "line": "Every decision, plan, audit and check, raw.",
                 "title": "Want everything?",
-                "titleMark": "Open the developer view."
+                "titleMark": "Open the developer portal."
             },
             "menu": {
                 "close": "Close",
@@ -99,7 +99,7 @@
                     "question": "Can a stray console message reach production?"
                 },
                 "visitor": {
-                    "answer": "Here, in the visitor view. The developer view is one click away.",
+                    "answer": "Here. The code, docs and tooling have their own site, the developer portal, one link away.",
                     "question": "Where does someone who doesn't code land on this site?"
                 }
             }
@@ -209,7 +209,7 @@
         },
         "title": "Ok cool, but",
         "titleMark": "who is this?",
-        "developerView": "developer view"
+        "developerView": "developer portal"
     },
     "work": {
         "cta": "Read the case study",
@@ -271,7 +271,7 @@
             }
         },
         "templates": {
-            "all": "Every template, in the developer view",
+            "all": "Every template, on the developer portal",
             "items": {
                 "custom": "Anything the other two don't fit, like a developer tool or a package. It starts from the few blocks every project needs, and the rest is drafted for that project.",
                 "new-website": "A new site with nothing to migrate. The owner signs off four times: scope, brand, design and go-live.",

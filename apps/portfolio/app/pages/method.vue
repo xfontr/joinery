@@ -57,7 +57,7 @@ const DECISIONS = {
     comments: "0009-comment-discipline",
     console: "0032-console-output-policy",
     board: "0035-one-board-area-labels",
-    visitor: "0040-developer-portal-visitor-structure",
+    visitor: "0041-personal-site-splits-from-developer-portal",
 } as const;
 
 const { t } = useI18n();

@@ -13,8 +13,8 @@
             "search": "Search pages, projects and docs…",
             "source": "Source",
             "sourceLabel": "View source on GitHub",
-            "visitorSwitch": "Switch to the visitor view",
-            "visitorSwitchTitle": "Visitor view",
+            "visitorSwitch": "Go to the personal site",
+            "visitorSwitchTitle": "Personal site",
             "wordmark": "joinery"
         },
         "menu": {
@@ -506,7 +506,7 @@
         "breadcrumb": "Breadcrumb",
         "wordmark": "joinery"
     },
-    "personalSiteLink": "Visitor site",
+    "personalSiteLink": "Personal site",
     "project": {
         "missing": {
             "description": "No collected project lives in a folder called {name}.",

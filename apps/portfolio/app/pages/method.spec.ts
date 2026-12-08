@@ -92,7 +92,7 @@ describe("method page", () => {
             expect.arrayContaining(
                 [
                     "/decisions/0009-comment-discipline",
-                    "/decisions/0040-developer-portal-visitor-structure",
+                    "/decisions/0041-personal-site-splits-from-developer-portal",
                 ].map(portalUrl),
             ),
         );
