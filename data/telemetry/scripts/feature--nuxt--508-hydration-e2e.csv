@@ -19,3 +19,6 @@ at,script,command,target,flags,area,caller,exit,outcome,error,ms
 2026-12-08,invariants,,,,repo,claude-code,0,ok,,210
 2026-12-08,tasks,check,,,repo,claude-code,1,finding,,118804
 2026-12-08,worktree,,,,repo,claude-code,0,ok,,26889
+2026-12-08,map,,,check,nuxt,claude-code,0,ok,,166
+2026-12-08,invariants,,,,nuxt,claude-code,0,ok,,232
+2026-12-08,tasks,check,,,nuxt,claude-code,130,finding,,62789

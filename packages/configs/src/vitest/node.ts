@@ -14,7 +14,7 @@ const createNodeConfig = () =>
     defineConfig({
         test: {
             globals: false,
-            exclude: [...configDefaults.exclude, "dist/**/*"],
+            exclude: [...configDefaults.exclude, "dist/**/*", "e2e/**/*"],
             setupFiles: [consoleGuard],
             coverage: {
                 provider: "v8",
