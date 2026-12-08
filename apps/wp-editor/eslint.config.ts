@@ -16,4 +16,11 @@ export default [
             "vue/no-restricted-syntax": "warn",
         },
     },
+    {
+        // The store writes these with `JSON.stringify(value, null, 2)`.
+        files: ["mocks/**/*.json"],
+        rules: {
+            "format/prettier": ["error", { tabWidth: 2, parser: "json-stringify" }],
+        },
+    },
 ];
