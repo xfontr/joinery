@@ -2,15 +2,11 @@ import { MAX_SEARCH_LENGTH } from "@joinery/content";
 import type { H3Event } from "h3";
 import * as v from "valibot";
 import type { ArticleSearch } from "#layers/articles/shared/types/ArticleSearch";
-import {
-    toArticleSearch,
-    toSuggestedSubjects,
-} from "#layers/articles/server/mappers/articleSearch";
+import { toArticleListing } from "#layers/articles/server/mappers/articleListing";
+import { toArticleSearch } from "#layers/articles/server/mappers/articleSearch";
 import { getArticleIndex } from "#layers/articles/server/services/articleIndex";
 import { withCommentCounts } from "#layers/articles/server/services/commentCounts";
-import { isListed } from "#layers/articles/server/services/hiddenTerms";
-
-const PER_PAGE = 20;
+import { getSearchMatches } from "#layers/articles/server/services/searchMatches";
 
 const searchQuerySchema = v.object({
     query: v.pipe(v.string(), v.trim(), v.nonEmpty(), v.maxLength(MAX_SEARCH_LENGTH)),
@@ -30,41 +26,31 @@ const parseSearchQuery = (event: H3Event) => {
 
 export default defineEventHandler(async (event): Promise<ArticleSearch> => {
     const { query, page } = parseSearchQuery(event);
+    const [index, matches] = await Promise.all([
+        getArticleIndex(event),
+        getSearchMatches(event, query),
+    ]);
+    const listing = toArticleListing(index, { query, page, sort: "newest" }, undefined, matches);
 
-    const results = await useContent(event).listEntries("posts", {
-        search: query,
-        page,
-        perPage: PER_PAGE,
-    });
+    if (page > listing.totalPages) throw notFound(`"page" is past the end for "${query}"`);
 
-    const found = toArticleSearch(query, results);
-    const listed = found.items.filter(isListed);
-    const search = {
-        ...found,
-        items: await withCommentCounts(event, listed),
-        // Only this page's hidden matches are known, so a later page can still overcount
-        total: found.total - (found.items.length - listed.length),
-    };
+    const items = await withCommentCounts(event, listing.items);
 
-    // WP only refuses a page past the end when something matched
-    if (page > search.totalPages) throw notFound(`"page" is past the end for "${query}"`);
-
-    if (search.total) return search;
-
-    return { ...search, subjects: toSuggestedSubjects(await getArticleIndex(event)) };
+    return toArticleSearch(query, { ...listing, items }, index);
 });
 
 defineRouteMeta({
     openAPI: {
         tags: ["Articles"],
-        summary: "Search articles, suggesting subjects when nothing matches",
+        summary: "Search articles, newest first, suggesting subjects when nothing matches",
         parameters: [
             {
                 name: "query",
                 in: "query",
                 required: true,
                 // `MAX_SEARCH_LENGTH` from `@joinery/content`, since route meta only takes literals
-                description: "1 to 100 characters, trimmed",
+                description:
+                    "1 to 100 characters, trimmed; matches as `GET /api/articles?query=` does",
                 schema: { type: "string" },
             },
             { name: "page", in: "query", schema: { type: "integer", minimum: 1, default: 1 } },

@@ -150,6 +150,46 @@ describe("toArticleListing", () => {
         ]);
     });
 
+    it("finds a post the CMS matched on its body, though no field in the index holds the words", () => {
+        const [byBody, ...rest] = index(3);
+
+        const listing = toArticleListing(
+            [byBody!, ...rest],
+            { ...QUERY, query: "responsabilidad extracontractual" },
+            undefined,
+            new Set([byBody!.id]),
+        );
+
+        expect(listing.items).toEqual([byBody]);
+        expect(listing.total).toBe(1);
+    });
+
+    it("ignores a CMS match missing from the index, so a hidden post is never counted", () => {
+        const listing = toArticleListing(
+            index(2),
+            { ...QUERY, query: "culpa" },
+            undefined,
+            new Set(["oculto"]),
+        );
+
+        expect(listing.total).toBe(0);
+    });
+
+    it("keeps a CMS match within the scope, so a subject's search stays in that subject", () => {
+        const [civil] = index(1);
+        const [penal] = index(1, { terms: [PENAL] });
+        const scope = { kind: "category", term: toCategory(PENAL) } as const;
+
+        const listing = toArticleListing(
+            [civil!, penal!],
+            { ...QUERY, query: "culpa" },
+            scope,
+            new Set([civil!.id, penal!.id]),
+        );
+
+        expect(listing.items).toEqual([penal]);
+    });
+
     it("lists the whole archive for a blank query rather than nothing", () => {
         expect(toArticleListing(index(3), { ...QUERY, query: "" }).total).toBe(3);
     });

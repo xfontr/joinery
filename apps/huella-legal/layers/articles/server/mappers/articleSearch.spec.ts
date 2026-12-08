@@ -1,5 +1,6 @@
 import { fakeEntry, fakeTerm } from "@joinery/content/testing";
 import { describe, expect, it } from "vitest";
+import type { ArticleSummary } from "#layers/articles/shared/types/ArticleSummary";
 import { toArticleSearch, toSuggestedSubjects } from "./articleSearch";
 import { toArticleSummary, toCategory } from "./articleSummary";
 
@@ -11,31 +12,28 @@ const summaries = (count: number, term: typeof CIVIL) =>
     Array.from({ length: count }, () => toArticleSummary(fakeEntry({ terms: [term] })));
 
 describe("toArticleSearch", () => {
-    it("maps every match into a summary, so no raw entry reaches the browser", () => {
-        const entry = fakeEntry({ title: "La “culpa”" });
-
-        const search = toArticleSearch("culpa", {
-            items: [entry],
-            page: 1,
-            perPage: 20,
-            total: 1,
-            totalPages: 1,
-        });
-
-        expect(search.items).toEqual([toArticleSummary(entry)]);
-        expect(search).toMatchObject({ query: "culpa", total: 1, subjects: [] });
+    const page = (items: ArticleSummary[]) => ({
+        items,
+        page: 1,
+        perPage: 20,
+        total: items.length,
+        totalPages: 1,
     });
 
-    it("still answers one page when nothing matched, so its first page is not past the end", () => {
-        const search = toArticleSearch("nada", {
-            items: [],
-            page: 1,
-            perPage: 20,
-            total: 0,
-            totalPages: 0,
-        });
+    it("suggests no subject while something matched, so the results stand alone", () => {
+        const found = summaries(1, CIVIL);
 
-        expect(search.totalPages).toBe(1);
+        expect(toArticleSearch("culpa", page(found), found)).toMatchObject({
+            query: "culpa",
+            items: found,
+            subjects: [],
+        });
+    });
+
+    it("suggests subjects from the index when nothing matched", () => {
+        expect(toArticleSearch("nada", page([]), summaries(1, PENAL)).subjects).toEqual([
+            toCategory(PENAL),
+        ]);
     });
 });
 

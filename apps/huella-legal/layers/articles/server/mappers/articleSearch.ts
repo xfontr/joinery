@@ -1,8 +1,7 @@
-import type { Entry, Page } from "@joinery/content";
+import type { Page } from "@joinery/content";
 import type { ArticleSearch } from "#layers/articles/shared/types/ArticleSearch";
 import type { ArticleSummary } from "#layers/articles/shared/types/ArticleSummary";
 import type { Category } from "#layers/articles/shared/types/Category";
-import { toArticleSummary } from "./articleSummary";
 import { toFacets } from "./facet";
 
 const SUGGESTED_SUBJECTS = 4;
@@ -13,13 +12,17 @@ export const toSuggestedSubjects = (index: ArticleSummary[]): Category[] =>
         .slice(0, SUGGESTED_SUBJECTS)
         .map(({ value }) => value);
 
-// WordPress reports zero pages for zero matches, which would put the first page past the end
-export const toArticleSearch = (query: string, page: Page<Entry>): ArticleSearch => ({
-    items: page.items.map(toArticleSummary),
+/** Suggests subjects from the index only when nothing matched. */
+export const toArticleSearch = (
+    query: string,
+    page: Page<ArticleSummary>,
+    index: ArticleSummary[],
+): ArticleSearch => ({
+    items: page.items,
     page: page.page,
     perPage: page.perPage,
     total: page.total,
-    totalPages: Math.max(1, page.totalPages),
+    totalPages: page.totalPages,
     query,
-    subjects: [],
+    subjects: page.total ? [] : toSuggestedSubjects(index),
 });

@@ -1,5 +1,5 @@
 import { MAX_SEARCH_LENGTH } from "@joinery/content";
-import { fakeEntry, fakeTerm } from "@joinery/content/testing";
+import { fakeAuthor, fakeEntry, fakeTerm } from "@joinery/content/testing";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { stubNitro } from "@joinery/configs/vitest/utils/nitro";
 import type { ArticleSearch } from "#layers/articles/shared/types/ArticleSearch";
@@ -7,15 +7,13 @@ import type { ArticleSummary } from "#layers/articles/shared/types/ArticleSummar
 import { toArticleSummary, toCategory } from "#layers/articles/server/mappers/articleSummary";
 
 const nitro = vi.hoisted(() => ({
-    listEntries: vi.fn(),
+    getSearchMatches: vi.fn(),
     query: {} as Record<string, unknown>,
     index: [] as ArticleSummary[],
 }));
 
 stubNitro();
 vi.stubGlobal("getQuery", () => nitro.query);
-vi.stubGlobal("useContent", () => ({ listEntries: nitro.listEntries }));
-vi.stubGlobal("useRuntimeConfig", () => ({ articles: { hiddenTerms: ["oculta"] } }));
 
 vi.mock("#layers/articles/server/services/commentCounts", () => ({
     withCommentCounts: (_event: unknown, summaries: unknown) => Promise.resolve(summaries),
@@ -25,57 +23,71 @@ vi.mock("#layers/articles/server/services/articleIndex", () => ({
     getArticleIndex: () => Promise.resolve(nitro.index),
 }));
 
+vi.mock("#layers/articles/server/services/searchMatches", () => ({
+    getSearchMatches: nitro.getSearchMatches,
+}));
+
 const handler = (await import("./search.get")).default as unknown as (
     event: unknown,
 ) => Promise<ArticleSearch>;
 
 const CIVIL = fakeTerm();
-const MATCH = fakeEntry();
+const BY_AUTHOR = toArticleSummary(
+    fakeEntry({ terms: [CIVIL], authors: [fakeAuthor({ name: "Ana Ruiz" })] }),
+);
+const BY_BODY = toArticleSummary(fakeEntry({ terms: [CIVIL] }));
 
-const page = (items: ReturnType<typeof fakeEntry>[]) => ({
-    items,
-    page: 1,
-    perPage: 20,
-    total: items.length,
-    totalPages: items.length ? 1 : 0,
-});
+const others = (count: number) =>
+    Array.from({ length: count }, () => toArticleSummary(fakeEntry({ terms: [CIVIL] })));
 
 beforeEach(() => {
     vi.clearAllMocks();
-    nitro.query = { query: "culpa" };
-    nitro.index = [toArticleSummary(fakeEntry({ terms: [CIVIL] }))];
-    nitro.listEntries.mockResolvedValue(page([MATCH]));
+    nitro.query = { query: "ruiz" };
+    nitro.index = [BY_AUTHOR, BY_BODY, ...others(3)];
+    nitro.getSearchMatches.mockResolvedValue(new Set());
 });
 
 describe("GET /api/search", () => {
-    it("drops a match carrying a hidden tag and counts it out of the total", async () => {
-        const hidden = fakeEntry({ terms: [fakeTerm({ resource: "tags", slug: "oculta" })] });
-        nitro.listEntries.mockResolvedValue(page([hidden, MATCH]));
+    it("finds a post by its author, which the CMS's own search never reads", async () => {
+        const search = await handler({});
+
+        expect(search).toMatchObject({ query: "ruiz", items: [BY_AUTHOR], total: 1 });
+    });
+
+    it("finds a post the CMS matched on its body, beside the index's own matches", async () => {
+        nitro.getSearchMatches.mockResolvedValue(new Set([BY_BODY.id]));
 
         const search = await handler({});
 
-        expect(search.items.map(({ id }) => id)).toEqual([MATCH.id]);
-        expect(search.total).toBe(1);
+        expect(search.items).toEqual([BY_AUTHOR, BY_BODY]);
     });
 
-    it("asks the CMS for the trimmed query twenty at a time and maps what it answers", async () => {
+    it("counts only listed posts, so a hidden post the CMS matched never inflates the total", async () => {
+        nitro.query = { query: "culpa" };
+        nitro.getSearchMatches.mockResolvedValue(new Set(["oculto", BY_BODY.id]));
+
+        const search = await handler({});
+
+        expect(search).toMatchObject({ total: 1, totalPages: 1 });
+    });
+
+    it("pages twenty at a time with an exact page count", async () => {
+        const many = others(25);
+        nitro.index = many;
         nitro.query = { query: "  culpa  ", page: "2" };
-        nitro.listEntries.mockResolvedValue({ ...page([MATCH]), page: 2, totalPages: 2 });
+        nitro.getSearchMatches.mockResolvedValue(new Set(many.map(({ id }) => id)));
 
         const search = await handler({});
 
-        expect(nitro.listEntries).toHaveBeenCalledWith("posts", {
-            search: "culpa",
-            page: 2,
-            perPage: 20,
-        });
-        expect(search).toMatchObject({ query: "culpa", items: [toArticleSummary(MATCH)] });
+        expect(nitro.getSearchMatches).toHaveBeenCalledWith({}, "culpa");
+        expect(search).toMatchObject({ page: 2, total: 25, totalPages: 2 });
+        expect(search.items).toEqual(many.slice(20));
     });
 
-    it("suggests subjects only when nothing matched, so a hit never pays for the index", async () => {
+    it("suggests subjects only when nothing matched", async () => {
         expect((await handler({})).subjects).toEqual([]);
 
-        nitro.listEntries.mockResolvedValue(page([]));
+        nitro.query = { query: "nada" };
 
         expect((await handler({})).subjects).toEqual([toCategory(CIVIL)]);
     });
@@ -91,19 +103,21 @@ describe("GET /api/search", () => {
         nitro.query = query;
 
         await expect(handler({})).rejects.toMatchObject({ statusCode: 404 });
-        expect(nitro.listEntries).not.toHaveBeenCalled();
+        expect(nitro.getSearchMatches).not.toHaveBeenCalled();
     });
 
-    it("answers a page past the end of a search with no match with a 404 too", async () => {
-        nitro.query = { query: "culpa", page: "2" };
-        nitro.listEntries.mockResolvedValue({ ...page([]), page: 2 });
+    it.each([
+        ["one match", "ruiz"],
+        ["no match", "nada"],
+    ])("answers a page past the end of a search with %s with a 404", async (_case, query) => {
+        nitro.query = { query, page: "2" };
 
         await expect(handler({})).rejects.toMatchObject({ statusCode: 404 });
     });
 
-    it("lets any other CMS failure through, so an outage is never reported as no results", async () => {
+    it("lets a CMS failure through, so an outage is never reported as no results", async () => {
         const outage = Object.assign(new Error("upstream"), { statusCode: 502 });
-        nitro.listEntries.mockRejectedValue(outage);
+        nitro.getSearchMatches.mockRejectedValue(outage);
 
         await expect(handler({})).rejects.toBe(outage);
     });
