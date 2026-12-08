@@ -9,7 +9,7 @@ const FIXTURES = resolve(import.meta.dirname, "../mocks");
 /** Where `mocks/server.ts` keeps the state the e2e server reads on every request. */
 export const MOCKS = resolve(import.meta.dirname, "../.data/mocks");
 
-export const CHANGESET = "0002-limpiar-encabezados";
+const CHANGESET = "0002-limpiar-encabezados";
 
 /** Puts the fixtures back under the running server, keeping its `.server.lock`. */
 export const resetMocks = (): void => {
