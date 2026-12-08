@@ -64,6 +64,7 @@ and are documented once in the [root README](../README.md#getting-started).
 | `pnpm exec nx test:e2e @joinery/marina-roustan` | [`apps/marina-roustan/package.json`](../apps/marina-roustan/package.json) | [`apps/marina-roustan/README.md`](../apps/marina-roustan/README.md) |
 | `pnpm exec nx test:e2e @joinery/portfolio` | [`apps/portfolio/package.json`](../apps/portfolio/package.json) | [`apps/portfolio/README.md`](../apps/portfolio/README.md) |
 | `pnpm exec nx preview @joinery/testimonios` | [`apps/testimonios/package.json`](../apps/testimonios/package.json) | [`apps/testimonios/README.md`](../apps/testimonios/README.md) |
+| `pnpm exec nx test:e2e @joinery/testimonios` | [`apps/testimonios/package.json`](../apps/testimonios/package.json) | [`apps/testimonios/README.md`](../apps/testimonios/README.md) |
 | `pnpm exec nx dev:api @joinery/wp-editor` | [`apps/wp-editor/package.json`](../apps/wp-editor/package.json) | [`apps/wp-editor/README.md`](../apps/wp-editor/README.md) |
 | `pnpm exec nx mocks:reset @joinery/wp-editor` | [`apps/wp-editor/package.json`](../apps/wp-editor/package.json) | [`apps/wp-editor/README.md`](../apps/wp-editor/README.md) |
 | `pnpm exec nx test:e2e @joinery/wp-editor` | [`apps/wp-editor/package.json`](../apps/wp-editor/package.json) | [`apps/wp-editor/README.md`](../apps/wp-editor/README.md) |

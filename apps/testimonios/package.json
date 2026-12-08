@@ -11,7 +11,8 @@
     "typecheck": "nuxt typecheck",
     "test": "vitest . --watch=false",
     "test:dev": "vitest .",
-    "test:coverage": "vitest . --watch=false --coverage"
+    "test:coverage": "vitest . --watch=false --coverage",
+    "test:e2e": "playwright test"
   },
   "nx": {
     "tags": [
@@ -41,22 +42,43 @@
             "env": "NUXT_SITE_ENV"
           }
         ]
+      },
+      "serve": {
+        "options": {
+          "env": {
+            "NODE_OPTIONS": "--import ./mocks/server.ts",
+            "NUXT_CONTENT_VENDOR_BASE_URL": "http://localhost/wordpress"
+          }
+        }
+      },
+      "test:e2e": {
+        "inputs": [
+          "default",
+          "^production",
+          {
+            "env": "CI"
+          }
+        ]
       }
     }
   },
   "dependencies": {
+    "@joinery/content": "workspace:*",
     "@joinery/nuxt": "workspace:*",
     "@nuxtjs/i18n": "catalog:",
     "nuxt": "catalog:"
   },
   "devDependencies": {
+    "@faker-js/faker": "^10.6.0",
     "@joinery/configs": "workspace:*",
     "@nuxt/test-utils": "^4.3.2",
+    "@playwright/test": "catalog:",
     "@types/node": "catalog:",
     "@vitest/coverage-v8": "catalog:",
     "@vue/test-utils": "^2.4.11",
     "eslint": "catalog:",
     "happy-dom": "^21.0.1",
+    "msw": "^3.0.1",
     "typescript": "catalog:",
     "vitest": "catalog:",
     "vue": "catalog:",

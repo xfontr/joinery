@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-12-08T20:36:10.727Z",
+    "syncedAt": "2026-12-08T21:12:24.489Z",
     "milestone": "Testimonios para la Historia",
     "issues": [
         {
@@ -46,14 +46,14 @@
             "number": 676,
             "title": "Brand extraction, Design tokens",
             "url": "https://github.com/xfontr/joinery/issues/676",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "not_planned",
             "caps": [
                 "brand-extraction",
                 "design-tokens"
             ],
             "createdAt": "2026-12-08T20:19:13Z",
-            "closedAt": null,
+            "closedAt": "2026-12-08T21:00:39Z",
             "activity": [],
             "blockedBy": [],
             "branch": false,
@@ -65,14 +65,14 @@
             "number": 677,
             "title": "Test harness and fake content, Environment discipline",
             "url": "https://github.com/xfontr/joinery/issues/677",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "env-discipline",
                 "test-harness"
             ],
             "createdAt": "2026-12-08T20:19:23Z",
-            "closedAt": null,
+            "closedAt": "2026-12-08T21:12:24.489Z",
             "activity": [],
             "blockedBy": [
                 {
@@ -81,7 +81,7 @@
                     "closedAt": "2026-12-08T20:36:10.727Z"
                 }
             ],
-            "branch": false,
+            "branch": true,
             "pr": false,
             "owner": false,
             "complexity": 16

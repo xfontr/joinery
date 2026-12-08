@@ -6,3 +6,7 @@ What in the workflow worked and what went wrong. The format and when to write ar
 - 2026-12-08 · friction · #674 · `issue:pick` slugs the whole area and title, so the branch ran to 105 characters; the owner renamed the project to `testimonios`
 - 2026-12-08 · estimate · #674 · 2 SP, about 25 min from filing to PR; the time went to two renames (to `tplh`, then `testimonios`) and a branch-length limit the long branch prompted
 - 2026-12-08 · friction · #674 · `pnpm new:app` wrote an `error.vue` with no spec, so the fresh app failed CI's 40% coverage threshold; the generator now writes the spec too
+- 2026-12-08 · map · #676 · `website-rebuild` files brand and tokens before the lab, but this redesign changes the brand, so tokens can't come before the direction; closed as not planned until design approval
+- 2026-12-08 · estimate · #677 · 16 SP, about 55 min from filing to PR; huella-legal's e2e and the `env` feature covered most of it, so the points ran high
+- 2026-12-08 · friction · #677 · `pnpm new:app` writes no catch-all page, so the first e2e run failed on vue-router's no-match warning for an unknown path; copied alba-tomico's `[...slug].vue`
+- 2026-12-08 · friction · #677 · huella-legal's dev mock only logs a request to the live host and lets it through; this one fails it as a network error so dev never reaches the live site

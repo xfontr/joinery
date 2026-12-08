@@ -4,10 +4,10 @@ await import("vue-router/unplugin");
 export default defineNuxtConfig({
     compatibilityDate: "2025-01-15",
 
-    modules: ["@nuxtjs/i18n", "@joinery/nuxt"],
+    modules: ["@nuxtjs/i18n", "@joinery/content/nuxt", "@joinery/nuxt"],
 
     joinery: {
-        env: [],
+        env: ["NUXT_CONTENT_VENDOR_BASE_URL"],
         seo: { aiCrawlers: "block", sitemap: true },
         errorHead: true,
         performance: true,
@@ -29,6 +29,13 @@ export default defineNuxtConfig({
         url: "https://www.testimoniosparalahistoria.com",
         name: "Testimonios para la Historia",
         env: "preview",
+    },
+
+    content: {
+        vendor: {
+            name: "wordpress",
+            baseURL: "",
+        },
     },
 
     i18n: {
