@@ -4,7 +4,7 @@ kind: editorial
 page-types: [landing, collection]
 traits: [light, serif-display, photo-led]
 verdict: strong
-used-for: [testimonios-para-la-historia]
+used-for: [testimonios]
 analysed: 2026-11-29
 ---
 

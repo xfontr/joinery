@@ -37,23 +37,23 @@ shared packages they build on, and the tooling that keeps them consistent. The
 <!-- docs:map:layout -->
 ```
 packages/
-    configs/                      @joinery/configs — shared ESLint, Vitest, Playwright and tsconfig presets, and an Nx plugin
-    content/                      @joinery/content — CMS entries, taxonomies and galleries + a Nuxt module
-    forms/                        @joinery/forms — turnstile, honeypot and resend for nuxt forms, as a nuxt layer
-    i18n/                         @joinery/i18n — translations core + a Nuxt module
-    nuxt/                         @joinery/nuxt — Opt-in Nuxt features the sites share: env checks, SEO, headers, performance, hydration
-    observability/                @joinery/observability — Grafana Faro in the browser, OpenTelemetry on the server
+    configs/          @joinery/configs — shared ESLint, Vitest, Playwright and tsconfig presets, and an Nx plugin
+    content/          @joinery/content — CMS entries, taxonomies and galleries + a Nuxt module
+    forms/            @joinery/forms — turnstile, honeypot and resend for nuxt forms, as a nuxt layer
+    i18n/             @joinery/i18n — translations core + a Nuxt module
+    nuxt/             @joinery/nuxt — Opt-in Nuxt features the sites share: env checks, SEO, headers, performance, hydration
+    observability/    @joinery/observability — Grafana Faro in the browser, OpenTelemetry on the server
 apps/
-    alba-tomico/                  @joinery/alba-tomico — Alba Tomico, a photographer's portfolio port (Nuxt 4)
-    developer-portal/             @joinery/developer-portal — the repository's developer portal over its docs, projects, architecture, workflows and engineering health
-    huella-legal/                 @joinery/huella-legal — Huella Legal, a WIP law blog redesign (Nuxt 4)
-    marina-roustan/               @joinery/marina-roustan — Marina Roustan, a website rebuild (Nuxt 4)
-    portfolio/                    @joinery/portfolio — Xifré Font's personal site: the method, the work and the project maps
-    testimonios-para-la-historia/ @joinery/testimonios-para-la-historia — raw design mock-ups for the Testimonios para la Historia redesign
-    wp-editor/                    @joinery/wp-editor — local-only review-and-apply tool for bulk edits to WordPress posts and pages
+    alba-tomico/      @joinery/alba-tomico — Alba Tomico, a photographer's portfolio port (Nuxt 4)
+    developer-portal/ @joinery/developer-portal — the repository's developer portal over its docs, projects, architecture, workflows and engineering health
+    huella-legal/     @joinery/huella-legal — Huella Legal, a WIP law blog redesign (Nuxt 4)
+    marina-roustan/   @joinery/marina-roustan — Marina Roustan, a website rebuild (Nuxt 4)
+    portfolio/        @joinery/portfolio — Xifré Font's personal site: the method, the work and the project maps
+    testimonios/      @joinery/testimonios — Testimonios para la Historia, a website rebuild (Nuxt 4)
+    wp-editor/        @joinery/wp-editor — local-only review-and-apply tool for bulk edits to WordPress posts and pages
 infrastructure/
-    scripts/                      @joinery/scripts — repo-local dev tooling, one folder per script
-    translations/                 @joinery/translations — TMS serving the locale files over HTTP
+    scripts/          @joinery/scripts — repo-local dev tooling, one folder per script
+    translations/     @joinery/translations — TMS serving the locale files over HTTP
 ```
 <!-- /docs:map:layout -->
 

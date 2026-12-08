@@ -1,0 +1,91 @@
+{
+    "syncedAt": "2026-12-08T20:36:10.727Z",
+    "milestone": "Testimonios para la Historia",
+    "issues": [
+        {
+            "number": 674,
+            "title": "Scaffold the Testimonios para la Historia app and start its workflow",
+            "url": "https://github.com/xfontr/joinery/issues/674",
+            "state": "closed",
+            "reason": "completed",
+            "caps": [
+                "app-scaffold"
+            ],
+            "createdAt": "2026-12-08T20:16:17Z",
+            "closedAt": "2026-12-08T20:36:10.727Z",
+            "activity": [],
+            "blockedBy": [],
+            "branch": true,
+            "pr": false,
+            "owner": false,
+            "complexity": null
+        },
+        {
+            "number": 675,
+            "title": "Content audit, URL inventory, Feature inventory, Forms, integrations and providers, Hosting prototype",
+            "url": "https://github.com/xfontr/joinery/issues/675",
+            "state": "open",
+            "reason": null,
+            "caps": [
+                "content-audit",
+                "feature-inventory",
+                "hosting-prototype",
+                "integrations-inventory",
+                "url-inventory"
+            ],
+            "createdAt": "2026-12-08T20:19:03Z",
+            "closedAt": null,
+            "activity": [],
+            "blockedBy": [],
+            "branch": false,
+            "pr": false,
+            "owner": false,
+            "complexity": 19
+        },
+        {
+            "number": 676,
+            "title": "Brand extraction, Design tokens",
+            "url": "https://github.com/xfontr/joinery/issues/676",
+            "state": "open",
+            "reason": null,
+            "caps": [
+                "brand-extraction",
+                "design-tokens"
+            ],
+            "createdAt": "2026-12-08T20:19:13Z",
+            "closedAt": null,
+            "activity": [],
+            "blockedBy": [],
+            "branch": false,
+            "pr": false,
+            "owner": false,
+            "complexity": 10
+        },
+        {
+            "number": 677,
+            "title": "Test harness and fake content, Environment discipline",
+            "url": "https://github.com/xfontr/joinery/issues/677",
+            "state": "open",
+            "reason": null,
+            "caps": [
+                "env-discipline",
+                "test-harness"
+            ],
+            "createdAt": "2026-12-08T20:19:23Z",
+            "closedAt": null,
+            "activity": [],
+            "blockedBy": [
+                {
+                    "number": 674,
+                    "open": false,
+                    "closedAt": "2026-12-08T20:36:10.727Z"
+                }
+            ],
+            "branch": false,
+            "pr": false,
+            "owner": false,
+            "complexity": 16
+        }
+    ],
+    "noMilestone": []
+}

@@ -4,7 +4,7 @@ kind: editorial
 page-types: [landing]
 traits: [light, serif-display]
 verdict: partial
-used-for: [testimonios-para-la-historia]
+used-for: [testimonios]
 analysed: 2026-11-29
 ---
 

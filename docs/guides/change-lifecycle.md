@@ -31,7 +31,8 @@ capitalised. `feat: add thing` passes; `feat: Add thing` doesn't.
 
 [`pre-push`](../../.husky/pre-push), in order:
 
-1. Branch name must match `^(hotfix|fix|feature|release)/[^/]+/[0-9]+-.+`.
+1. Branch name must match `^(hotfix|fix|feature|release)/[^/]+/[0-9]+-.+` and, unless it is
+   already on `origin`, be at most 60 characters. `issue:pick` cuts the slug to fit.
 2. No new `TODO`/`FIXME` in the pushed commits — file it with `pnpm issue:add` instead.
 3. `pnpm audit`, warning only.
 4. `pnpm docs:verify` on the whole repo: broken relative links and malformed audits, decisions and

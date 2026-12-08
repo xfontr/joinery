@@ -59,6 +59,18 @@ if ! echo "$BRANCH" | grep -Eq "$VALID_REGEX"; then
   exit 1
 fi
 
+# Keep in step with MAX_BRANCH_LENGTH in infrastructure/scripts/src/issue/domain/branch.ts. A
+# branch already on origin is let through, so one pushed before the limit can still push.
+MAX_BRANCH_LENGTH=60
+
+if [ ${#BRANCH} -gt $MAX_BRANCH_LENGTH ] && ! git rev-parse --verify --quiet "refs/remotes/origin/$BRANCH" >/dev/null; then
+  echo ""
+  error "Branch name is ${#BRANCH} characters; the limit is $MAX_BRANCH_LENGTH."
+  echo "Shorten the slug: git branch -m <type>/<project>/<issue number>-<shorter-slug>"
+  echo ""
+  exit 1
+fi
+
 success "Branch name is valid"
 
 # =========================
