@@ -97,10 +97,3 @@ All extend `TranslationsError` and carry their own `statusCode`.
 | `UndefinedLocaleProviderError` | 500 | The vendor doesn't hold a locale the config claims |
 | `UpstreamError` | 502 | The vendor failed. Always 502: the locale is checked first, so no upstream answer is the caller's fault |
 | `TranslationsUnavailableError` | 502 | Any other read failure, such as a mapping bug |
-
-## Known gaps
-
-| Gap | Note |
-| --- | --- |
-| No locale fallback or local overrides | Add a service over the port when there's behaviour to put in it |
-| Vendor plumbing duplicated with `@joinery/content` | Deliberate until a third consumer ([D2](../../docs/audits/2026-10-21-monorepo.md)) |

@@ -207,12 +207,3 @@ the coverage floor; pages are left to Playwright.
   `@joinery/configs/playwright/utils/test`.
 - Bumping `@playwright/test` means moving the image tag in [`ci.yml`](../../.github/workflows/ci.yml)
   in the same PR. Pre-push doesn't run e2e.
-
-## Known gaps
-
-| Gap | Note |
-| --- | --- |
-| A new post reaches `/` only on the next build | WordPress has no webhooks ([0030](../../docs/decisions/0030-huella-legal-rendering-hosting-and-cost.md)) |
-| `hl-quote`, `hl-callout` and friends render unstyled | No design covers them yet |
-| Netlify image CDN answers `max-age=0` | Fix is on WordPress's side (LiteSpeed browser cache) |
-| No `script-src` CSP | `isr`-cached HTML rules out nonces |

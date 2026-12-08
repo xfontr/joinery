@@ -114,14 +114,6 @@ All of them live in [`shared/rules.ts`](./shared/rules.ts) and are pinned by its
 `pnpm editor probe` checks what the tool assumes about the site: block vs classic markup, revisions,
 whether a draft keeps custom classes and `<style>`, and that `modified_gmt` moves on `PUT`.
 
-**Not yet run against the live site.** The output goes here once it has been.
-
-## Known caveats
-
-- **Custom CSS may not survive.** WordPress strips `<style>` without `unfiltered_html`, and Huella
-  Legal's sanitizer strips `<style>` and unknown classes.
-- **LiteSpeed** is expected to purge its cache on save. Verify it once on the first real apply.
-
 ## Boundaries
 
 `type:app`, `scope:internal`; depends on `@joinery/configs` only. It has its own WordPress client

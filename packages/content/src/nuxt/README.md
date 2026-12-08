@@ -65,9 +65,3 @@ runtime/server/utils/query.ts       query defaults and ceilings
 - **Config is checked at read time**, since env vars replace it at boot. A misconfigured deploy
   answers `500` naming what's missing on every cache miss, with nothing logged at startup. The
   vendor name is also checked at build.
-
-## Known gaps
-
-| Gap | Note |
-| --- | --- |
-| No purge when the CMS changes | Nitro's cache is per instance; huella-legal rebuilds instead ([#236](https://github.com/xfontr/monorepo/issues/236)) |
