@@ -126,13 +126,3 @@ vendor's URL; the real failure is on `cause`, and logging it is the app's job.
 | `ContentUnavailableError` | 502 | Any other read failure, including a mapping bug |
 | `UndefinedVendorError` | 500 | Config names an unregistered vendor |
 | `MisconfiguredVendorError` | 500 | The vendor's config can't work; `problems` lists why |
-
-## Known gaps
-
-| Gap | Note |
-| --- | --- |
-| No timeout or retry | A slow vendor holds an SSR request open. ofetch supports both |
-| Lists fetch every body | ~53 KB per post when a listing needs only `wordCount` |
-| No sanitising of `body` | Fine while the CMS is first-party |
-| No locale axis | Adding one later must touch the query, the cache key and the Nuxt reader together |
-| Vendor plumbing duplicated with `@joinery/i18n` | Deliberate until a third consumer ([D2](../../docs/audits/2026-10-21-monorepo.md)) |

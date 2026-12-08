@@ -36,11 +36,3 @@ To check the deployed rules once, on a preview and then on production:
 NITRO_PRESET=netlify pnpm exec nuxt build && grep -vE '\s301$' dist/_redirects  # prints nothing
 curl -so /dev/null -w '%{http_code} %{redirect_url}\n' https://<host>/Categoria/<slug>/
 ```
-
-## Known gaps
-
-| Gap | Note |
-| --- | --- |
-| Old post bodies link to `www` by absolute URL | They resolve through one 301 |
-| `/?p=<id>` renders the home page | Would need a map of every post ID |
-| Deleting the layer | Once Search Console shows no traffic to old URLs — but move the `/wp-admin/` forward first; the footer relies on it |

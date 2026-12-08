@@ -56,10 +56,3 @@ The inbound span is *not* included — see the gotcha below.
 - **Stack traces arrive minified.** No app uploads source maps yet.
 - **The first page load's server trace stands alone**: a document navigation carries no
   `traceparent`. Everything fetched afterwards joins up.
-
-## Known gaps
-
-| Gap | Note |
-| --- | --- |
-| Cross-origin propagation | Today every browser request is same-origin. Calling another origin needs Faro's `propagateTraceHeaderCorsUrls` |
-| No metrics | RED metrics can be derived from spans in Grafana; runtime metrics need a `MeterProvider` |

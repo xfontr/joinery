@@ -39,8 +39,8 @@ code, ADRs and git history; a doc earns its place by holding what those can't sh
 - Don't explain what the code, a type or a file name already says. Don't list every file — name the
   folders a reader would look for.
 - Code blocks: the three lines that matter.
-- No "Deliberately deferred" section by default. Add one only when the user asks or a known gap
-  would surprise the next person; one row per gap, one line per row.
+- No known-gaps, TODO, caveats or pending section, and no `TODO`/`FIXME`. Open work is a GitHub
+  issue and a decision is a report in `docs/decisions/`; a README describes only what exists.
 - No marketing tone, no closing summary, no history of how it got this way.
 
 ## Rules

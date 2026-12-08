@@ -38,10 +38,3 @@ can read it.
   the pointer mid-click.
 - Amounts are text inputs with `inputmode="decimal"`, never `type="number"`: Chrome read `1.000` as
   100. `parseDecimal` reads Spanish formatting and refuses ambiguous input like `1,000.50`.
-
-## Known gaps
-
-| Gap | Note |
-| --- | --- |
-| One rate for the whole period | The guide tells readers to split by year and sum in the table |
-| No calendar picker | Typing is faster for dates years back; `UInputDate` is the one worth trying |

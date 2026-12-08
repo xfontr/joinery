@@ -154,6 +154,6 @@ runs Chromium at 390, 768 and 1280 px (`pnpm exec nx test:e2e @joinery/marina-ro
 
 ### e2e
 
-Runs the built server on port 4350 with [`e2e/server.ts`](./e2e/server.ts) preloaded, which only
-records server console output for now. Any console output fails a test, and every page spec runs an
+Runs the built server on port 4350 with [`e2e/server.ts`](./e2e/server.ts) preloaded, which
+records server console output. Any console output fails a test, and every page spec runs an
 axe scan. Conventions are in the [configs README](../../packages/configs/README.md#playwright).
