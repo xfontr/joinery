@@ -2,7 +2,7 @@
     <NuxtLink
         :to="post.path"
         :lang="post.lang ?? 'es'"
-        class="group grid gap-x-10 gap-y-3 border-t border-default py-8 md:grid-cols-[11rem_minmax(0,1fr)] md:py-10"
+        class="group grid gap-x-10 gap-y-3 border-t border-default py-8 md:grid-cols-post-entry md:py-10"
     >
         <span
             class="flex flex-wrap items-center gap-x-3 gap-y-2 md:flex-col md:items-start md:pt-1"
@@ -12,7 +12,7 @@
         </span>
         <span class="flex max-w-3xl flex-col gap-3">
             <span
-                class="text-service text-pretty text-highlighted underline-offset-[0.2em] group-hover:underline"
+                class="text-service text-pretty text-highlighted underline-offset-5 group-hover:underline"
             >
                 {{ post.title }}
             </span>

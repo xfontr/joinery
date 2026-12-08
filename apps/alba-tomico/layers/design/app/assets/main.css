@@ -49,6 +49,17 @@
     }
 }
 
+/* The error page's block: most of the viewport, less the layout's top and bottom padding */
+@utility h-status {
+    height: calc(70vh - 2 * var(--spacing-m));
+}
+
+@utility transition-clip {
+    transition-property: clip-path;
+    transition-timing-function: var(--default-transition-timing-function);
+    transition-duration: var(--default-transition-duration);
+}
+
 /* Nuxt UI's semantic roles on the site's two colours. Dark only: colour mode is off. */
 :root,
 [data-theme="default"] {

@@ -14,9 +14,9 @@ export interface TailwindBans {
     typeValues?: boolean;
     /** Bans a colour written as a value: a hex, a colour function, a variable or a named colour. */
     colourValues?: boolean;
-    /** Bans every arbitrary value in brackets. */
+    /** Bans every arbitrary value in brackets, and every `min-[…]`/`max-[…]` breakpoint. */
     brackets?: boolean;
-    /** The app's own restrictions, checked after these. */
+    /** The app's own restrictions, checked after the colour and type bans and before `brackets`. */
     restrict?: Restriction[];
 }
 
@@ -46,6 +46,11 @@ const BRACKETS: Restriction = {
     message: '"$0" hard-codes a value: use the scale, or add a token to main.css.',
 };
 
+const BREAKPOINTS: Restriction = {
+    pattern: String.raw`(^|:)(min|max)-\[`,
+    message: '"$0" hard-codes a breakpoint: add a --breakpoint-* token to main.css.',
+};
+
 // The plugin reports only a class's first matching restriction, so `text-[#333]` is a type value
 const restrictionsFor = ({
     roles,
@@ -57,8 +62,8 @@ const restrictionsFor = ({
     ...(roles === undefined ? [] : [paletteSteps(roles)]),
     ...(typeValues ? [TYPE_VALUES] : []),
     ...(colourValues ? [COLOUR_VALUES] : []),
-    ...(brackets ? [BRACKETS] : []),
     ...restrict,
+    ...(brackets ? [BREAKPOINTS, BRACKETS] : []),
 ];
 
 const tailwind = (entryPoint: string, bans: TailwindBans = {}): object => {

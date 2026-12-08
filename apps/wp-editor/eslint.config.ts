@@ -2,7 +2,7 @@ import { eslint } from "@joinery/configs";
 
 export default [
     ...eslint.createNuxtConfig(),
-    eslint.tailwind("app/assets/css/main.css"),
+    eslint.tailwind("app/assets/css/main.css", { brackets: true }),
     {
         // Pages that predate the page-shape rules; drop a path once its page is split into sections.
         files: [

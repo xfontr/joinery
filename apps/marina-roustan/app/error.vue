@@ -1,7 +1,7 @@
 <template>
     <UApp :locale="locales[locale]">
         <NuxtLayout>
-            <div class="bg-muted pt-12 pb-14 min-[900px]:pt-18 min-[900px]:pb-20">
+            <div class="bg-muted pt-12 pb-14 wide:pt-18 wide:pb-20">
                 <div class="site-wrap">
                     <section
                         v-if="error.status === 404"

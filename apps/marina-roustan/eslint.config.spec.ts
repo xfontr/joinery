@@ -65,8 +65,26 @@ describe("eslint config", () => {
         },
     );
 
-    it.each(["border-[2px]", "border-(length:--border-w)"])(
-        "lets a non-colour arbitrary value through, so the colour ban never blocks a size (%s)",
+    it.each(["border-[2px]", "md:grid-cols-[6rem_1fr]", "underline-offset-[0.2em]"])(
+        "rejects any other arbitrary value, so sizes and layouts come from the scale or main.css (%s)",
+        async (classes) => {
+            expect(await restrictedClasses(classes)).toEqual([
+                expect.stringContaining("hard-codes a value"),
+            ]);
+        },
+    );
+
+    it.each(["min-[900px]:pt-18", "max-[43.75rem]:hidden"])(
+        "rejects an ad-hoc breakpoint, so every layout switches at a --breakpoint-* token (%s)",
+        async (classes) => {
+            expect(await restrictedClasses(classes)).toEqual([
+                expect.stringContaining("hard-codes a breakpoint"),
+            ]);
+        },
+    );
+
+    it.each(["wide:grid-cols-hero", "data-[state=open]:animate-panel-in"])(
+        "lets a token or an attribute variant through, so the ban never blocks the way values are meant to arrive (%s)",
         async (classes) => {
             expect(await restrictedClasses(classes)).toEqual([]);
         },

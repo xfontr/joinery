@@ -16,7 +16,7 @@
         :description="$t('searchDialog.description')"
         :ui="{
             content:
-                'max-sm:inset-0 max-sm:h-dvh max-sm:max-h-none max-sm:w-full max-sm:max-w-none max-sm:translate-none max-sm:rounded-none max-sm:shadow-none max-sm:ring-0 sm:top-[10vh] sm:max-h-[78vh] sm:max-w-2xl sm:translate-y-0',
+                'max-sm:inset-0 max-sm:h-dvh max-sm:max-h-none max-sm:w-full max-sm:max-w-none max-sm:translate-none max-sm:rounded-none max-sm:shadow-none max-sm:ring-0 sm:top-1/10 sm:max-h-4/5 sm:max-w-2xl sm:translate-y-0',
         }"
     >
         <template #content>

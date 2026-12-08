@@ -13,7 +13,7 @@
                 class="aspect-video w-full rounded-xs object-cover"
             />
         </figure>
-        <div class="hl-prose mt-[1.25em] max-w-measure" v-html="html" />
+        <div class="hl-prose max-w-measure" v-html="html" />
         <!-- eslint-enable vue/no-v-html -->
     </div>
 </template>

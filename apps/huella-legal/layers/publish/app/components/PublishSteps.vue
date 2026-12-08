@@ -5,7 +5,7 @@
             <li
                 v-for="(step, index) in STEPS"
                 :key="step"
-                class="relative grid grid-cols-[auto_1fr] gap-4 lg:flex lg:flex-col lg:pr-6"
+                class="relative grid grid-cols-fit-fill gap-4 lg:flex lg:flex-col lg:pr-6"
             >
                 <span
                     aria-hidden="true"

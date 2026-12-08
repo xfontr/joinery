@@ -157,6 +157,7 @@
     /* About 70 characters of Georgia at the reading size */
     --container-measure: 42.5rem;
     --container-site: 75rem;
+    --container-headline: 18ch;
 }
 
 /* Nuxt UI's semantic roles, pointed at the Huella palette. Light only: colour mode is off. */
@@ -221,6 +222,53 @@ html {
 @utility underline-title {
     text-decoration-color: var(--ui-border-accented);
     text-underline-offset: 0.2em;
+}
+
+@utility grid-cols-fit-fill {
+    grid-template-columns: auto 1fr;
+}
+
+@utility grid-cols-author {
+    grid-template-columns: auto 1fr 16rem;
+}
+
+@utility grid-cols-note {
+    grid-template-columns: 1.75rem 1fr;
+}
+
+@utility grid-cols-numbered {
+    grid-template-columns: 2rem 1fr;
+}
+
+@utility grid-cols-comment {
+    grid-template-columns: 2.25rem 1fr;
+}
+
+@utility grid-cols-interest-row {
+    grid-template-columns: 1fr 1fr 1.5fr;
+}
+
+@utility grid-cols-topics {
+    grid-template-columns: minmax(0, 18rem) 1fr;
+}
+
+@utility grid-cols-publications {
+    grid-template-columns: 11rem 1fr;
+}
+
+@utility grid-cols-summary-sm {
+    grid-template-columns: 1fr 9rem;
+}
+
+@utility grid-cols-summary {
+    grid-template-columns: 1fr 11rem;
+}
+
+/* The table of contents' sliding marker */
+@utility transition-indicator {
+    transition-property: translate, height;
+    transition-timing-function: var(--default-transition-timing-function);
+    transition-duration: var(--default-transition-duration);
 }
 
 @layer base {

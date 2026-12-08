@@ -32,7 +32,7 @@
                 <span
                     v-if="indicator"
                     aria-hidden="true"
-                    class="absolute top-0 -left-px w-0.5 rounded-full bg-primary transition-[translate,height] duration-200 ease-out motion-reduce:transition-none"
+                    class="absolute top-0 -left-px w-0.5 rounded-full bg-primary transition-indicator duration-200 ease-out motion-reduce:transition-none"
                     :style="{ height: `${indicator.height}px`, translate: `0 ${indicator.top}px` }"
                 />
                 <ol class="flex flex-col border-l border-default">

@@ -1,7 +1,7 @@
 <template>
     <section class="bg-muted">
         <div
-            class="site-wrap grid gap-12 md:grid-cols-[2fr_3fr]"
+            class="site-wrap grid gap-12 md:grid-cols-narrow-wide"
             :class="page ? 'pt-16 md:pt-24' : 'pt-24 md:pt-32'"
         >
             <NuxtImg
@@ -37,7 +37,7 @@
                 </ul>
                 <div v-if="!page" class="flex flex-wrap items-center gap-x-6 gap-y-3 pt-2">
                     <UButton
-                        to="#contacto"
+                        :to="{ hash: '#contacto' }"
                         color="secondary"
                         size="xl"
                         :label="$t('actions.writeMe')"

@@ -4,7 +4,7 @@
         <div class="pointer-events-none fixed inset-0 z-xxl h-screen w-screen">
             <div
                 data-lens
-                class="absolute inset-0 backdrop-invert transition-[clip-path] duration-600 ease-pan motion-reduce:transition-none"
+                class="absolute inset-0 backdrop-invert transition-clip duration-600 ease-pan motion-reduce:transition-none"
                 :style="{ clipPath }"
             />
             <!-- Its own view transition, so a page's pan leaves the toggle where it is -->
@@ -13,7 +13,7 @@
                 type="button"
                 :aria-label="$t('invert.label')"
                 :aria-pressed="inverted"
-                class="pointer-events-auto absolute right-toggle bottom-m flex size-11 items-center justify-center text-l filter-[grayscale(1)_brightness(100)] [view-transition-name:invert-toggle]"
+                class="pointer-events-auto absolute right-toggle bottom-m flex size-11 items-center justify-center text-l brightness-10000 grayscale [view-transition-name:invert-toggle]"
                 @click="inverted = !inverted"
             >
                 {{ $t("invert.toggle") }}

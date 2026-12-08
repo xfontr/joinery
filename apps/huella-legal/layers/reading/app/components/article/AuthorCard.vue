@@ -1,7 +1,7 @@
 <template>
     <section
         :aria-labelledby="id"
-        class="grid grid-cols-[auto_1fr] gap-x-5 gap-y-3 border-t-2 border-inverted pt-6"
+        class="grid grid-cols-fit-fill gap-x-5 gap-y-3 border-t-2 border-inverted pt-6"
     >
         <UAvatar
             :src="author.avatar?.url"

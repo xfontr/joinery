@@ -15,6 +15,6 @@ describe("cancer band", () => {
     it("sends the call to talk to the contact section on the same page", async () => {
         const wrapper = await mountSuspended(CancerBand, { props: { book } });
 
-        expect(wrapper.find("a[href='#contacto']").exists()).toBe(true);
+        expect(wrapper.find("a[href='/#contacto']").exists()).toBe(true);
     });
 });

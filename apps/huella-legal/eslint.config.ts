@@ -5,6 +5,7 @@ export default [
     eslint.routeMeta,
     eslint.tailwind("layers/design/app/assets/main.css", {
         typeValues: true,
+        brackets: true,
         restrict: [
             {
                 pattern:

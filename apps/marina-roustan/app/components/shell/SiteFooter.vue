@@ -1,10 +1,8 @@
 <template>
     <footer data-dark="footer" class="pt-20 pb-8 text-base/loose">
         <div class="site-wrap">
-            <div
-                class="grid gap-10 sm:grid-cols-3 min-[62.5rem]:grid-cols-[1.6fr_repeat(3,1fr)] min-[62.5rem]:gap-12"
-            >
-                <div class="sm:col-span-full min-[62.5rem]:col-span-1">
+            <div class="grid gap-10 sm:grid-cols-3 lg:grid-cols-footer lg:gap-12">
+                <div class="sm:col-span-full lg:col-span-1">
                     <p class="mb-2 text-brand-lg font-semibold tracking-brand text-highlighted">
                         {{ $t("site.name") }}
                     </p>

@@ -1,7 +1,7 @@
 <template>
     <div>
         <BasePageIntro :title="$t('publications.title')" :lead="$t('publications.lead')" />
-        <div class="site-wrap flex flex-col gap-12 py-14 min-[900px]:py-20">
+        <div class="site-wrap flex flex-col gap-12 py-14 wide:py-20">
             <PostsEntries :posts />
             <UPagination
                 v-if="total > PER_PAGE"
