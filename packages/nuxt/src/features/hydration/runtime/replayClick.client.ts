@@ -1,6 +1,5 @@
 import { defineNuxtPlugin } from "#app";
-
-const PENDING_CLICK = "__pendingClick";
+import { PENDING_CLICK } from "./pendingClick";
 
 interface Control {
     isConnected: boolean;
