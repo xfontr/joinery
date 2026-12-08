@@ -10,7 +10,7 @@
                 :loading="page ? undefined : 'lazy'"
                 :src="portrait"
                 :sizes="page ? '208px md:256px' : '256px md:320px'"
-                :alt="$t('hola.portrait')"
+                :alt="$t('intro.portrait')"
                 width="319"
                 height="546"
                 class="order-2 mx-auto self-end md:order-1"
@@ -21,7 +21,7 @@
                 :class="page ? 'md:pb-24' : 'md:pb-32'"
             >
                 <component :is="page ? 'h1' : 'h2'" class="text-4xl md:text-6xl">
-                    {{ page ? $t("hola.pageTitle") : $t("hola.title") }}
+                    {{ page ? $t("intro.pageTitle") : $t("intro.title") }}
                 </component>
                 <p v-for="line in body" :key="line" class="max-w-2xl text-lg md:text-xl">
                     {{ line }}
@@ -43,7 +43,7 @@
                         :label="$t('actions.writeMe')"
                         class="px-8"
                     />
-                    <BaseMore :to="$localePath('about')">{{ $t("hola.cv") }}</BaseMore>
+                    <BaseMore :to="$localePath('about')">{{ $t("intro.cv") }}</BaseMore>
                 </div>
             </div>
         </div>

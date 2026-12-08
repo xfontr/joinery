@@ -21,11 +21,12 @@ Every token lives in [`layers/design`](./layers/design), on Nuxt UI and Tailwind
 
 The posts and the aviso legal and privacidad pages, read through Nuxt Content; the posts and aviso
 legal were migrated once from WordPress. [`content.config.ts`](./content.config.ts) holds a
-`posts` and a `pages` collection, and both answer at `/<slug>/`.
+`posts` collection, Spanish only and answering at `/<slug>/`, and a `pages` collection with one
+folder per language, served by `app/pages/legal.vue` and `privacy.vue` at each language's path.
 
 | Path | Holds |
 | --- | --- |
-| [`content/posts/`](./content/posts), [`content/pages/`](./content/pages) | One file per post or page: `title`, `seoTitle`, `slug`, `date`, `updated`, `description`, `image`, then the body |
+| [`content/posts/`](./content/posts), [`content/pages/<locale>/`](./content/pages) | One file per post or page: `title`, `seoTitle`, `slug`, `date`, `updated`, `description`, `image`, then the body |
 | `public/media/` | The images they use, at WordPress's upload path, renamed to ASCII |
 
 `date` and `updated` are Madrid wall-clock times, `YYYY-MM-DDTHH:mm:ss`, which the feed and the structured data turn into instants. A post's `image` carries `imageWidth` and `imageHeight` in pixels, and an image in a body takes
@@ -126,7 +127,7 @@ is prerendered, so `NUXT_SITE_ENV` at build decides the result: anything but `pr
 | --- | --- |
 | Every page | A canonical at its own path, a description and an `og:image`, from the layout unless the page sets its own. A title is the whole `<title>`; the site name is not appended |
 | Structured data | The layout adds Marina as `Person` and the practice as `ProfessionalService`; a post adds a `BlogPosting` |
-| `/sitemap.xml`, `/robots.txt` | Every prerendered page; `/lab/**` and `/lab2/**` are left out and `noindex` |
+| `/sitemap.xml`, `/robots.txt` | Every prerendered page |
 | `/feed.xml` | RSS 2.0 of every post, newest first, from [`server/routes/feed.xml.get.ts`](./server/routes/feed.xml.get.ts) |
 | `/llms.txt` | `nuxt-llms`, with the sections listed in `nuxt.config.ts` and a link to each post and page as Markdown |
 | `/favicon.svg`, `/site.webmanifest` | The m under a rising sun, and the manifest with its theme colour. `favicon.ico` and every PNG in `public/` are renders of `favicon.svg`, the PNGs without its rounded corners; change the SVG and re-render them |

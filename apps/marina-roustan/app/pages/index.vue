@@ -2,7 +2,7 @@
     <div v-if="data">
         <HomeHero />
         <HomeAreas :items="data.home.areas" />
-        <AboutHola
+        <AboutIntro
             :portrait="data.about.portrait"
             :body="data.about.body"
             :credentials="data.about.credentials"

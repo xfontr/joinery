@@ -80,8 +80,6 @@ export default defineNuxtConfig({
     },
 
     routeRules: {
-        "/lab/**": { robots: false },
-        "/lab2/**": { robots: false },
         "/_ipx/**": { headers: { "cache-control": "public, max-age=86400" } },
         "/media/**": { headers: { "cache-control": "public, max-age=86400" } },
     },
@@ -89,7 +87,7 @@ export default defineNuxtConfig({
     sitemap: {
         // One sitemap with hreflang alternates, rather than one per language behind an index
         sitemaps: false,
-        exclude: ["/lab/**", "/lab2/**", "/fr/lab/**", "/fr/lab2/**", "/404.html"],
+        exclude: ["/404.html"],
     },
 
     schemaOrg: {
@@ -133,16 +131,6 @@ export default defineNuxtConfig({
                 ],
             },
         ],
-    },
-
-    $production: {
-        hooks: {
-            "pages:extend": (pages) => {
-                for (let index = pages.length - 1; index >= 0; index--) {
-                    if (pages[index]?.path.startsWith("/lab")) pages.splice(index, 1);
-                }
-            },
-        },
     },
 
     // Every page is prerendered; on Cloudflare Pages only `/api/*` reaches the Function
