@@ -1,28 +1,20 @@
 <template>
     <section
-        ref="grid"
         class="grid grid-cols-2 gap-s phone:grid-cols-3 tablet:grid-cols-4 laptop:grid-cols-6 desktop:grid-cols-8"
     >
         <slot />
         <div
-            v-for="{ item, order, revealed, delay, coverStyle } in cells"
+            v-for="{ item, order } in cells"
             :key="order"
-            :data-order="order"
-            class="aspect-3/4 transition-[opacity,translate] duration-500 ease-settle"
-            :class="[
-                zoomable ? 'hover:z-m' : 'overflow-hidden',
-                !revealed && 'motion-safe:translate-y-6 motion-safe:opacity-0',
-            ]"
-            :style="{ transitionDelay: delay }"
+            class="aspect-3/4"
+            :class="zoomable ? 'hover:z-m' : 'overflow-hidden'"
         >
             <NuxtLink
                 v-if="item?.to"
                 :to="item.to"
                 class="group relative block focus-visible:-outline-offset-2"
-                @click="carried = item.to"
             >
                 <GenresPhoto
-                    :style="coverStyle"
                     :photo="item.photo"
                     :sizes="PHOTO_SIZES.grid"
                     decorative
@@ -57,18 +49,5 @@ interface Props {
     zoomable: boolean;
 }
 
-const STAGGER_MS = 40;
-
-const seen = useSeen(useTemplateRef("grid"));
-const carried = useCarriedCover();
-
-const cells = computed(() =>
-    gridSlots(items).map((item, order) => ({
-        item,
-        order,
-        revealed: seen.value.has(order),
-        delay: `${(seen.value.get(order) ?? 0) * STAGGER_MS}ms`,
-        coverStyle: item?.to ? carriedStyle(item.to, carried.value) : undefined,
-    })),
-);
+const cells = computed(() => gridSlots(items).map((item, order) => ({ item, order })));
 </script>

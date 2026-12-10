@@ -9,7 +9,7 @@ ImageKit as its content source.
 | --- | --- | --- |
 | `design` | Core | Every token, on Nuxt UI and Tailwind v4 |
 | `genres` | Core | The content: `/api/genres/<genre>`, `/api/backdrops/<home\|contact>`, `/api/menu`, the server-side scatter layout, `GenresPhoto`, its `photo` image provider and the types |
-| `gallery` | Feature | Every page but the 404, each page's search tags, the prerender list, and the menu: the navigation bar, the landing menu, the full menu with its carousels, and which way each page change pans |
+| `gallery` | Feature | Every page but the 404, each page's search tags, the prerender list, and the menu: the navigation bar, the landing menu, and the full menu with its carousels |
 
 The rules match [huella-legal's](../huella-legal/CLAUDE.md): the kit (`app/components/`,
 `app/composables/`, `i18n/`) uses only itself, cores use themselves and the kit, and features also
@@ -95,19 +95,16 @@ preview build, serves `noindex`, disallows every crawler and writes an empty sit
 
 ## Motion
 
-The site reads as one strip, left to right: contact, the landing, the menu, a genre, a project.
-A page change pans the way the strip runs, from [`strip.ts`](./layers/gallery/app/utils/strip.ts).
+The client turned down a motion layer, so the site moves only as the old one did.
 
 | What moves | How |
 | --- | --- |
-| Page changes and the menu opening | View transitions (`experimental.viewTransition`); the pan's direction is a transition type, the keyframes are in [`main.css`](./layers/design/app/assets/main.css) |
-| A cover opening its project | The cover and the project's first photo share the `cover` transition name ([`useCarriedCover`](./layers/gallery/app/composables/useCarriedCover.ts)); back on the genre, the page lands where the cover was |
-| A project's photos | GSAP ScrollTrigger from 500 px up: scrolling down or sideways slides the strip, and each photo zooms out to whole as it comes into view ([`useFilmstrip`](./layers/gallery/app/composables/useFilmstrip.ts)); narrower, they stack |
-| The scatter's photos | GSAP ScrollTrigger: each drifts at a speed set by its size ([`driftTravel`](./layers/gallery/app/utils/driftTravel.ts)) |
-| Scrolling | Lenis, stepped on GSAP's ticker ([`lenis.client.ts`](./app/plugins/lenis.client.ts)) |
-| The invert toggle, the menu card, the grid's covers, the landing title | CSS transitions and the `--ease-*` and `--animate-rise` tokens |
+| The landing photo | Flips to the next loaded photo as the pointer moves, at most every 100 ms |
+| A project's photos | From 500 px up they sit in one row that a vertical wheel scrolls sideways; narrower, they stack |
+| The scatter's photos | Each lifts once as it scrolls into view |
+| The menu's carousels, the covers' titles, travel's zoom | CSS transitions on hover |
 
-`prefers-reduced-motion` turns every one of them off.
+`prefers-reduced-motion` stops the landing flip and the menu carousels.
 
 ## Deployment
 

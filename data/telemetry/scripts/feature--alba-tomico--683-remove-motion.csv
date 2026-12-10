@@ -1,0 +1,7 @@
+at,script,command,target,flags,area,caller,exit,outcome,error,ms
+2026-12-06,dev,,marina-roustan,,marina-roustan,human,0,ok,,4063125
+2026-12-10,map,,,check,repo,claude-code,0,ok,,238
+2026-12-10,invariants,,,,repo,claude-code,0,ok,,323
+2026-12-10,tasks,check,,,repo,claude-code,0,ok,,202162
+2026-12-10,issue,pick,,title,repo,claude-code,1,crash,gh:exit,6123
+2026-12-10,issue,pick,,title,repo,claude-code,1,crash,gh:exit,4168

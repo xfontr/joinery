@@ -32,19 +32,12 @@ const run = async (loaded = ["/a.jpg", "/b.jpg", "/c.jpg"]) => {
 };
 
 describe("useBackdropFlip", () => {
-    it("starts on the first photo and holds it until the pointer has travelled far enough", async () => {
+    it("starts on the first photo and flips to the next as soon as the pointer moves", async () => {
         const { photo: shown, flip } = await run();
-
-        flip(move(59, 1000));
 
         expect(shown.value?.src).toBe("/a.jpg");
-    });
 
-    it("flips to the next photo once the pointer has travelled 60 px", async () => {
-        const { photo: shown, flip } = await run();
-
-        flip(move(30, 1000));
-        flip(move(30, 1010));
+        flip(move(1, 1000));
 
         expect(shown.value?.src).toBe("/b.jpg");
     });
@@ -52,12 +45,12 @@ describe("useBackdropFlip", () => {
     it("keeps a photo up at least 100 ms however fast the pointer moves", async () => {
         const { photo: shown, flip } = await run();
 
-        flip(move(60, 1000));
-        flip(move(60, 1050));
+        flip(move(1, 1000));
+        flip(move(1, 1050));
 
         expect(shown.value?.src).toBe("/b.jpg");
 
-        flip(move(60, 1100));
+        flip(move(1, 1100));
 
         expect(shown.value?.src).toBe("/c.jpg");
     });

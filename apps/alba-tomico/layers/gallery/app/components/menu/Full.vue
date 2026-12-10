@@ -14,47 +14,26 @@
                     <MenuBar is-full-menu-open />
                 </header>
 
-                <div
-                    aria-hidden="true"
-                    class="pointer-events-none fixed top-0 left-0 z-m"
-                    :class="
-                        gliding &&
-                        'transition-transform duration-500 ease-settle motion-reduce:transition-none'
-                    "
-                    :style="place"
-                >
-                    <Transition
-                        enter-from-class="opacity-0"
-                        enter-active-class="transition-opacity duration-250 motion-reduce:transition-none"
-                    >
-                        <div v-if="shown">
-                            <MenuCarousel
-                                :key="shown"
-                                :photos="carousels[shown]"
-                                class="-translate-full"
-                            />
-                        </div>
-                    </Transition>
-                </div>
-
                 <ul class="flex flex-col items-center gap-m text-xl font-black wide:text-xxl">
                     <li
-                        v-for="{ item, to, isHome, anchorStyle } in links"
+                        v-for="{ item, to, isHome, carouselStyle } in links"
                         :key="item"
                         class="relative"
                         :class="isHome && 'wide:hidden'"
-                        @mouseenter="show(item, $event)"
-                        @mouseleave="hide"
-                        @focusin="show(item, $event)"
-                        @focusout="hide"
+                        @mouseenter="hovered = item"
+                        @mouseleave="hovered = undefined"
+                        @focusin="hovered = item"
+                        @focusout="hovered = undefined"
                     >
                         <NuxtLink :to>
                             {{ $t(`menu.${item}`) }}
                         </NuxtLink>
-                        <span
-                            data-anchor
+                        <MenuCarousel
+                            v-if="hovered === item"
+                            aria-hidden="true"
+                            :photos="carousels[item]"
                             class="pointer-events-none absolute"
-                            :style="anchorStyle"
+                            :style="carouselStyle"
                         />
                     </li>
                 </ul>
@@ -74,7 +53,7 @@ const links = MENU_ITEMS.map((item) => ({
     item,
     to: item === "home" ? "/" : `/${item}`,
     isHome: item === "home",
-    anchorStyle: { bottom: "-30%", right: carouselOffset(item) },
+    carouselStyle: { bottom: "-30%", right: carouselOffset(item) },
 }));
 
 const carousels = await useRequiredFetch<MenuPhotos>("/api/menu");
@@ -92,9 +71,8 @@ useLoadedPhotos(
 const dialog = useTemplateRef("dialog");
 let opener: HTMLElement | null = null;
 
-const { shown, gliding, place, show, hide } = useMenuCard();
+const hovered = ref<keyof MenuPhotos>();
 
-// On the document, which a keydown reaches before the window the filmstrip listens on
 onKeyStroke(
     "Escape",
     (event) => {
@@ -115,7 +93,7 @@ watch(open, async (isOpen) => {
         return;
     }
 
-    shown.value = undefined;
+    hovered.value = undefined;
     opener?.focus();
     opener = null;
 });
