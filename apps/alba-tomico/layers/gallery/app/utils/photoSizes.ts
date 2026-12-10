@@ -7,9 +7,6 @@ export const PHOTO_SIZES = {
     scatter: "xs:100vw tablet:50vw",
 } as const;
 
-/** How much bigger than its frame a filmstrip photo is drawn, so its parallax never shows an edge. */
-export const FILMSTRIP_OVERSCAN = 1.25;
-
 // A typical screen's height over its width from each key on, read on the tall side so a frame is
 // never cut blurry; `@nuxt/image` takes no `vh`, so a screen-tall frame is sized in `vw` by these
 const SCREEN_SHAPES = { wide: 1.4, tablet: 1.4, laptop: 0.75, desktop: 0.65 };
@@ -22,7 +19,7 @@ export const filmstripSizes = ({ width, height }: Photo) =>
     [
         "xs:100vw phone:100vw",
         ...Object.entries(SCREEN_SHAPES).map(([screen, shape]) => {
-            const share = (width / height) * shape * FILMSTRIP_OVERSCAN * 100;
+            const share = (width / height) * shape * 100;
 
             return `${screen}:${Math.ceil(share)}vw`;
         }),

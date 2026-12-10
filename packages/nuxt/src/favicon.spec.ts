@@ -71,7 +71,7 @@ describe("the favicon check", () => {
         },
     );
 
-    it.each([{ dev: true }, { _prepare: true }])("stays out of %o", (options) => {
+    it.each([{ dev: true }, { _prepare: true }, { test: true }])("stays out of %o", (options) => {
         expect(() => install(options)).not.toThrow();
     });
 });
