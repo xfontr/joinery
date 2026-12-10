@@ -25,6 +25,3 @@ What in the workflow worked and what went wrong. The format and when to write ar
 - 2026-11-30 · estimate · #575 · 10 SP, took about 1.5 h: SEO copied from huella-legal almost as-is; the time went to finding the renditions upscaled the owner's already-compressed files, and to a sitemap that's empty on every noindex build
 - 2026-11-30 · map · #575 · the render-modes criterion was already met by #557's upload build hook and the full prerender, so seo-performance drew work that was done
 - 2026-12-04 · estimate · #617 · unpointed prod bug off the map, took about 1 h: headless WebKit on the live site found the cause in the network log, and the new spec caught a second mismatch, the dropped `q-90`, that reading the code had missed
-- 2026-12-10 · estimate · #683 · unpointed client rejection off the map, took about 1 h: #570 couldn't be reverted outright since #575, #604 and #617 had built on it, so the motion came out by hand against the pre-#549 files
-- 2026-12-10 · friction · #549 · the client rejected every animation #549 added, after the owner had approved them; motion for this client needs her sign-off, not only the owner's
-- 2026-12-10 · map · #557 · the ImageKit build hook fires on upload only, so a deleted photo stayed live until the next build; #683 adds a twice-monthly scheduled rebuild
