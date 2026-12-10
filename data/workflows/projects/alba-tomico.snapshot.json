@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-12-10T06:53:58.272Z",
+    "syncedAt": "2026-12-10T07:04:28.911Z",
     "milestone": "Alba Tomico",
     "issues": [
         {
@@ -397,6 +397,28 @@
             "pr": false,
             "owner": false,
             "complexity": null
+        },
+        {
+            "number": 683,
+            "title": "Remove the motion layer the client turned down",
+            "url": "https://github.com/xfontr/joinery/issues/683",
+            "state": "closed",
+            "reason": "completed",
+            "caps": [
+                "motion"
+            ],
+            "createdAt": "2026-12-10T06:53:26Z",
+            "closedAt": "2026-12-10T07:04:28.911Z",
+            "activity": [
+                "2026-12-10",
+                "2026-12-10",
+                "2026-12-10"
+            ],
+            "blockedBy": [],
+            "branch": true,
+            "pr": false,
+            "owner": false,
+            "complexity": null
         }
     ],
     "noMilestone": [
@@ -406,10 +428,16 @@
             "url": "https://github.com/xfontr/joinery/issues/683",
             "state": "open",
             "reason": null,
-            "caps": [],
+            "caps": [
+                "motion"
+            ],
             "createdAt": "2026-12-10T06:53:26Z",
             "closedAt": null,
-            "activity": [],
+            "activity": [
+                "2026-12-10",
+                "2026-12-10",
+                "2026-12-10"
+            ],
             "blockedBy": [],
             "branch": false,
             "pr": false,
