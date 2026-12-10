@@ -117,7 +117,7 @@ Netlify project holds the build command, the publish directory and `NUXT_SITE_EN
 | --- | --- |
 | Push to `master` | Production, when something the build reads changed |
 | Pull request | A preview, listed with every other app's in the PR's one previews comment ([`pr-previews.yml`](../../.github/workflows/pr-previews.yml)) |
-| The 1st and 15th of each month | Production, so a photo deleted in ImageKit leaves the site |
+| Every third day of the month (1st, 4th, … 31st) | Production, so a photo deleted in ImageKit leaves the site |
 | By hand | Production |
 | Upload to ImageKit | Production, built by Netlify itself through the project's `ImageKit upload` build hook |
 
