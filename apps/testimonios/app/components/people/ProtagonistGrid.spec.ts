@@ -1,0 +1,64 @@
+import { mountSuspended } from "@nuxt/test-utils/runtime";
+import { describe, expect, it } from "vitest";
+import type { Protagonist } from "~/types/Protagonist";
+import ProtagonistGrid from "./ProtagonistGrid.vue";
+
+const PEOPLE = [
+    { name: "Adolfo Suárez", role: "Presidente del Gobierno", image: "/f/1.jpg" },
+    { name: "Julia Otero", role: "Periodista", image: "/f/2.jpg", to: "/entrevista/julia-otero/" },
+    { name: "Iñaki Gabilondo", role: "Periodista", image: "/f/3.jpg" },
+] satisfies Protagonist[];
+
+const mountGrid = () =>
+    mountSuspended(ProtagonistGrid, {
+        props: { people: PEOPLE },
+        slots: { title: ({ count }: { count: number }) => `${count} rostros` },
+    });
+
+describe("protagonist grid", () => {
+    it("finds a name typed without its accents, and counts what it found", async () => {
+        const wrapper = await mountGrid();
+
+        await wrapper.find("input").setValue("suarez");
+
+        expect([wrapper.find("h2").text(), wrapper.findAll("li").length]).toEqual(["1 rostros", 1]);
+    });
+
+    it("finds people by their role too", async () => {
+        const wrapper = await mountGrid();
+
+        await wrapper.find("input").setValue("periodista");
+
+        expect(wrapper.findAll("li")).toHaveLength(2);
+    });
+
+    it("announces how many match, so a screen reader hears the search land", async () => {
+        const wrapper = await mountGrid();
+
+        await wrapper.find("input").setValue("periodista");
+
+        expect(wrapper.find("[role='status']").text()).toContain("2");
+    });
+
+    it("says nothing matched instead of leaving an empty grid", async () => {
+        const wrapper = await mountGrid();
+
+        await wrapper.find("input").setValue("zzz");
+
+        expect([wrapper.find("ul").exists(), wrapper.text()]).toEqual([
+            false,
+            expect.stringContaining("zzz"),
+        ]);
+    });
+
+    it("links only a protagonist with a page and prints every role, so touch readers get it too", async () => {
+        const wrapper = await mountGrid();
+
+        const links = wrapper.findAll("li a").map((link) => link.attributes("href"));
+
+        expect([links, wrapper.text()]).toEqual([
+            ["/entrevista/julia-otero/"],
+            expect.stringContaining("Presidente del Gobierno"),
+        ]);
+    });
+});

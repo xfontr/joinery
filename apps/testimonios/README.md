@@ -37,6 +37,18 @@ carries `data-dark`, which re-points the roles at light text, and the portada `d
 `pnpm brand:contrast apps/testimonios/layers/design/app/assets/main.css` prints the contrast table
 and fails on any pair below 4.5:1. A token change re-runs it.
 
+## Components
+
+[`app/components/`](./app/components/) is the kit lab A is built from, on Nuxt UI over the design
+layer, one folder per thing shown: `shell`, `base`, `portada`, `home`, `quotes`, `books`, `people`
+and `letters`. The contact band is not here.
+
+| Rule | Why |
+| --- | --- |
+| `site.nav` in [`app.config.ts`](./app/app.config.ts) holds route names, and the header links one only once a page has it | A section not built yet never prerenders as a 404 |
+| Links end in `/` (`nuxtLink.trailingSlash: "append"`) | Every page is a folder's `index.html`, so a bare path costs a redirect |
+| The portada's faces take no focus and name themselves in `alt` | 160 silent tab stops stood between a keyboard and the content |
+
 ## Design lab
 
 `pnpm dev` serves the lab at `/lab`; a production build strips every `/lab` route. It is a visual
