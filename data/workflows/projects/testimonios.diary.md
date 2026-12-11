@@ -16,3 +16,4 @@ What in the workflow worked and what went wrong. The format and when to write ar
 - 2026-12-11 · map · #691 · `lab-review` was filed after `design-approval` had settled, so its findings could only be posted on the closed #682 for the build to apply instead of shaping the pick
 - 2026-12-11 · friction · #691 · ADR 0043's `detect <url>` timed out at 30 s on the Vite dev server at both widths; scanned over `--cdp` with Chrome at 1280 and Chromium headless shell at 390, since headless Chrome won't go under 500 px
 - 2026-12-11 · estimate · #691 · 3 SP, about 1 h 15 min from pick to PR; most of it went to getting the detector to scan the dev server, not to the review
+- 2026-12-11 · estimate · #692 · 3 SP, about 15 min from filing to PR; the live site's TH book mark redrawn on the lab tokens left little to pick, and the owner was away so the agent chose among four candidates

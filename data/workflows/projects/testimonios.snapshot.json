@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-12-11T16:33:05.921Z",
+    "syncedAt": "2026-12-11T16:38:24.888Z",
     "milestone": "Testimonios para la Historia",
     "issues": [
         {
@@ -134,10 +134,12 @@
                 "lab-review"
             ],
             "createdAt": "2026-12-11T11:12:10Z",
-            "closedAt": "2026-12-11T16:33:05.921Z",
-            "activity": [],
+            "closedAt": "2026-12-11T16:38:24.888Z",
+            "activity": [
+                "2026-12-11"
+            ],
             "blockedBy": [],
-            "branch": true,
+            "branch": false,
             "pr": false,
             "owner": false,
             "complexity": 3
@@ -146,17 +148,17 @@
             "number": 692,
             "title": "Favicon and web manifest",
             "url": "https://github.com/xfontr/joinery/issues/692",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "site-icons"
             ],
             "createdAt": "2026-12-11T11:12:19Z",
-            "closedAt": null,
+            "closedAt": "2026-12-11T16:00:09.319Z",
             "activity": [],
             "blockedBy": [],
-            "branch": false,
-            "pr": true,
+            "branch": true,
+            "pr": false,
             "owner": false,
             "complexity": 3
         }
