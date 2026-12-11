@@ -6,3 +6,9 @@ milestone: Testimonios para la Historia
 summary: Publisher site rebuild
 
 ticketSize: fast
+
+settled:
+  design-approval:
+    status: done
+    on: 2026-12-11
+    note: The owner picked lab A in #682, #560's D with the Acercar hero and B's A–Z index.

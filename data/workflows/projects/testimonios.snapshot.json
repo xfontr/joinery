@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-12-08T21:12:24.489Z",
+    "syncedAt": "2026-12-11T11:08:02.702Z",
     "milestone": "Testimonios para la Historia",
     "issues": [
         {
@@ -36,7 +36,13 @@
             "createdAt": "2026-12-08T20:19:03Z",
             "closedAt": null,
             "activity": [],
-            "blockedBy": [],
+            "blockedBy": [
+                {
+                    "number": 680,
+                    "open": true,
+                    "closedAt": null
+                }
+            ],
             "branch": false,
             "pr": false,
             "owner": false,
@@ -85,6 +91,24 @@
             "pr": false,
             "owner": false,
             "complexity": 16
+        },
+        {
+            "number": 682,
+            "title": "Design lab",
+            "url": "https://github.com/xfontr/joinery/issues/682",
+            "state": "closed",
+            "reason": "completed",
+            "caps": [
+                "design-lab"
+            ],
+            "createdAt": "2026-12-09T17:39:13Z",
+            "closedAt": "2026-12-11T11:08:02.702Z",
+            "activity": [],
+            "blockedBy": [],
+            "branch": true,
+            "pr": false,
+            "owner": false,
+            "complexity": 13
         }
     ],
     "noMilestone": []
