@@ -69,9 +69,10 @@ jobs:
             - if: steps.changes.outputs.build == 'true'
               # Without `.nuxt`, Nx's graph step prepares it for Vitest, whose tsconfig fails the typecheck.
               # Nuxt alone gets the preload: under Nx it reaches the plugin workers, which then fail to start
+              working-directory: apps/testimonios
               run: |
                   pnpm exec nx nuxt-prepare @joinery/testimonios
-                  NODE_OPTIONS="$PRELOAD" pnpm --dir apps/testimonios exec nuxt build
+                  NODE_OPTIONS="$PRELOAD" pnpm exec nuxt build
               env:
                   NUXT_SITE_ENV: ${{ steps.changes.outputs.site-env }}
                   NITRO_PRESET: cloudflare_pages
@@ -113,7 +114,8 @@ jobs:
 
             # `PR / Lighthouse` measures each PR's preview against this, built with the same settings
             - if: steps.changes.outputs.build == 'true' && github.event_name != 'pull_request'
-              run: NODE_OPTIONS="$PRELOAD" pnpm --dir apps/testimonios exec nuxt build
+              working-directory: apps/testimonios
+              run: NODE_OPTIONS="$PRELOAD" pnpm exec nuxt build
               env:
                   NUXT_SITE_ENV: preview
                   NITRO_PRESET: cloudflare_pages

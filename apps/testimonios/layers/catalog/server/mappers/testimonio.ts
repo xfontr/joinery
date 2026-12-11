@@ -39,7 +39,7 @@ const sanitiser = unified()
     .use(rehypeStringify);
 
 /** The body as markup safe for `v-html`: GitHub's schema, which also drops every inline `style`. */
-export const toSafeHtml = (html: string): string => String(sanitiser.processSync(html));
+const toSafeHtml = (html: string): string => String(sanitiser.processSync(html));
 
 export const toTestimonioBody = (html: string): TestimonioBody => {
     const pdf = PDF_ONLY.exec(html)?.[1];

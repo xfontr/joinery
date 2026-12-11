@@ -9,7 +9,7 @@ const VOLUME: Term = fakeTerm({
     name: "TH, 6è VOLUM. Crisi i Perspectiva",
 });
 
-export const INTERVIEW = fakeEntry({
+const INTERVIEW = fakeEntry({
     slug: "antoni-daura-i-jorba",
     title: "ANTONI DAURA I JORBA",
     body: {
@@ -21,7 +21,7 @@ export const INTERVIEW = fakeEntry({
     authors: [],
 });
 
-export const PDF_INTERVIEW = fakeEntry({
+const PDF_INTERVIEW = fakeEntry({
     slug: "sr-felipe-merino-inaraja",
     title: "Sr. Felipe Merino Inaraja",
     body: {
