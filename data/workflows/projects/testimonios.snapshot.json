@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-12-11T16:49:52.246Z",
+    "syncedAt": "2026-12-11T19:55:28.639Z",
     "milestone": "Testimonios para la Historia",
     "issues": [
         {
@@ -111,19 +111,23 @@
             "number": 690,
             "title": "Brand extraction, Design tokens, Component inventory",
             "url": "https://github.com/xfontr/joinery/issues/690",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "brand-extraction",
                 "component-inventory",
                 "design-tokens"
             ],
             "createdAt": "2026-12-11T11:12:02Z",
-            "closedAt": null,
-            "activity": [],
+            "closedAt": "2026-12-11T19:55:28.639Z",
+            "activity": [
+                "2026-12-11",
+                "2026-12-11",
+                "2026-12-11"
+            ],
             "blockedBy": [],
             "branch": false,
-            "pr": true,
+            "pr": false,
             "owner": false,
             "complexity": 12
         },
@@ -164,6 +168,24 @@
             "pr": false,
             "owner": false,
             "complexity": 3
+        },
+        {
+            "number": 698,
+            "title": "[OWNER] Sign off scope, providers and host",
+            "url": "https://github.com/xfontr/joinery/issues/698",
+            "state": "open",
+            "reason": null,
+            "caps": [
+                "scope-signoff"
+            ],
+            "createdAt": "2026-12-11T17:08:04Z",
+            "closedAt": null,
+            "activity": [],
+            "blockedBy": [],
+            "branch": false,
+            "pr": false,
+            "owner": true,
+            "complexity": 1
         }
     ],
     "noMilestone": [

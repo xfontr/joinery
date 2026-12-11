@@ -21,3 +21,4 @@ What in the workflow worked and what went wrong. The format and when to write ar
 - 2026-12-11 · friction · #675 · wrangler 4.168 under an agent turned `pages project create` into Workers auto-config and failed; ran it with `AI_AGENT` and `CLAUDECODE` unset
 - 2026-12-11 · rule · #675 · Data before taste paid off after the fact: 44% of sampled interviews are only a PDF link and 95% carry no role, which the approved lab's index assumes
 - 2026-12-11 · estimate · #675 · 19 SP, about 3 h from pick to PR; most of it the slow crawl of the live site
+- 2026-12-11 · estimate · #690 · 8 SP, about 1 h from pick to PR; the lab already held every value, so brand:extract only filled radius and error, and the lab's class names needed the tailwind lint scoped off `app/lab`

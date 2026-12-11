@@ -27,6 +27,16 @@ preloads its own fake from [`e2e/server.ts`](./e2e/server.ts), seeded from
 starts with: `env`, `seo`, `errorHead`, `performance`, `security`, `serverErrors`. A variable a feature can't work without goes under
 `joinery.env`, which fails a production build naming it.
 
+## Design
+
+Every token lives in [`layers/design`](./layers/design), on Nuxt UI and Tailwind v4, taken from
+the approved lab rather than the live site, since the redesign changes the brand. Colour reaches a
+component only through a Nuxt UI role: eslint rejects a palette step or a named colour. A dark band
+carries `data-dark`, which re-points the roles at light text, and the portada `data-dark="hero"`.
+
+`pnpm brand:contrast apps/testimonios/layers/design/app/assets/main.css` prints the contrast table
+and fails on any pair below 4.5:1. A token change re-runs it.
+
 ## Design lab
 
 `pnpm dev` serves the lab at `/lab`; a production build strips every `/lab` route. It is a visual
