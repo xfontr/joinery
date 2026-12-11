@@ -5,7 +5,42 @@ area: app:testimonios
 milestone: Testimonios para la Historia
 summary: Publisher site rebuild
 
+switches:
+  newsletter: false
+  consent-analytics: false
+  search: false
+
 ticketSize: fast
+
+extras:
+  - id: standard-page
+    type: page-template
+    title: Standard
+    summary: Aviso legal on one prose layout, linked from the footer; a new legal page is a WordPress page slug.
+  - id: testimonio-page
+    type: page-template
+    title: Testimonio
+    summary: The 5,793 interviews at /entrevista/<slug>/ and the 78 prologues at /prologo/<slug>/ on one layout, the old Elementor template 21437, with a variant for the ~1,900 whose text is only a PDF; no lab page, so it is built on the tokens of /lab/a.
+  - id: libro-page
+    type: page-template
+    title: Libro
+    summary: Every book on one layout, the volumes at /<slug>/ with their protagonists and the other titles at /obra/<slug>/; the volume covers and copy of the Colección band on /lab/a.
+  - id: protagonistas-page
+    type: custom-page
+    title: Nuestros protagonistas
+    summary: /nuestros-protagonistas/ becomes the whole A–Z index from /lab/a, every protagonist linked to their testimonio, with the founder band.
+  - id: prologos-page
+    type: custom-page
+    title: Prólogos
+    summary: /prologos/ lists the 78 prologues by volume, on the index pattern of /lab/a.
+  - id: reconocimientos-page
+    type: custom-page
+    title: Reconocimientos
+    summary: /reconocimientos/ shows all 116 letters in the Cartas recibidas pattern of /lab/a, replacing the six paginated listings and the one-letter pages.
+  - id: contacto-page
+    type: custom-page
+    title: Contacto
+    summary: /contacto/ with the contact form, the address and phone from LabContact on /lab/a.
 
 settled:
   design-approval:

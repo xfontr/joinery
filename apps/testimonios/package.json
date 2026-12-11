@@ -26,6 +26,9 @@
           "^production",
           {
             "env": "NUXT_SITE_ENV"
+          },
+          {
+            "env": "NITRO_PRESET"
           }
         ]
       },
@@ -40,6 +43,9 @@
           },
           {
             "env": "NUXT_SITE_ENV"
+          },
+          {
+            "env": "NITRO_PRESET"
           }
         ]
       },
@@ -83,6 +89,7 @@
     "vitest": "catalog:",
     "vue": "catalog:",
     "vue-router": "^5.5.3",
-    "vue-tsc": "catalog:"
+    "vue-tsc": "catalog:",
+    "wrangler": "^4.168.0"
   }
 }

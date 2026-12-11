@@ -60,6 +60,20 @@ export default defineNuxtConfig({
         },
     },
 
+    // Every page is prerendered; on Cloudflare Pages only `/api/*` reaches the Function
+    nitro: {
+        prerender: {
+            failOnError: true,
+            crawlLinks: true,
+            // Cloudflare Pages answers a missing file with this one, at status 404
+            routes: ["/", "/404.html", "/robots.txt"],
+        },
+        // Every other path is a file, served free and outside the Functions request quota
+        cloudflare: {
+            pages: { defaultRoutes: false, routes: { include: ["/api/*"], exclude: [] } },
+        },
+    },
+
     i18n: {
         locales: [{ code: "es", language: "es-ES", file: "es.json" }],
         defaultLocale: "es",

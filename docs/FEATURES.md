@@ -106,6 +106,7 @@ GitHub Actions, named as the Actions tab shows them rather than by filename.
 | `Deploy / Huella Legal` | [`.github/workflows/deploy-huella-legal.yml`](../.github/workflows/deploy-huella-legal.yml) | [`apps/huella-legal/README.md`](../apps/huella-legal/README.md) |
 | `Deploy / Marina Roustan` | [`.github/workflows/deploy-marina-roustan.yml`](../.github/workflows/deploy-marina-roustan.yml) | [`apps/marina-roustan/README.md`](../apps/marina-roustan/README.md) |
 | `Deploy / Portfolio` | [`.github/workflows/deploy-portfolio.yml`](../.github/workflows/deploy-portfolio.yml) | [`apps/portfolio/README.md`](../apps/portfolio/README.md) |
+| `Deploy / Testimonios` | [`.github/workflows/deploy-testimonios.yml`](../.github/workflows/deploy-testimonios.yml) | [`apps/testimonios/README.md`](../apps/testimonios/README.md) |
 | `Monitor / Links` | [`.github/workflows/monitor-links.yml`](../.github/workflows/monitor-links.yml) | [`docs/decisions/0048-production-monitoring.md`](../docs/decisions/0048-production-monitoring.md) |
 | `Monitor / Uptime` | [`.github/workflows/monitor-uptime.yml`](../.github/workflows/monitor-uptime.yml) | [`docs/decisions/0048-production-monitoring.md`](../docs/decisions/0048-production-monitoring.md) |
 | `PR / Cache cleanup` | [`.github/workflows/pr-cache-cleanup.yml`](../.github/workflows/pr-cache-cleanup.yml) | [`docs/decisions/0044-nx-cache-in-github-actions.md`](../docs/decisions/0044-nx-cache-in-github-actions.md) |
