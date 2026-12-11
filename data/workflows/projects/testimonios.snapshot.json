@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-12-11T11:08:02.702Z",
+    "syncedAt": "2026-12-11T16:46:52.939Z",
     "milestone": "Testimonios para la Historia",
     "issues": [
         {
@@ -24,8 +24,8 @@
             "number": 675,
             "title": "Content audit, URL inventory, Feature inventory, Forms, integrations and providers, Hosting prototype",
             "url": "https://github.com/xfontr/joinery/issues/675",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "content-audit",
                 "feature-inventory",
@@ -34,16 +34,10 @@
                 "url-inventory"
             ],
             "createdAt": "2026-12-08T20:19:03Z",
-            "closedAt": null,
+            "closedAt": "2026-12-11T16:46:52.939Z",
             "activity": [],
-            "blockedBy": [
-                {
-                    "number": 680,
-                    "open": true,
-                    "closedAt": null
-                }
-            ],
-            "branch": false,
+            "blockedBy": [],
+            "branch": true,
             "pr": false,
             "owner": false,
             "complexity": 19
@@ -109,7 +103,80 @@
             "pr": false,
             "owner": false,
             "complexity": 13
+        },
+        {
+            "number": 690,
+            "title": "Brand extraction, Design tokens, Component inventory",
+            "url": "https://github.com/xfontr/joinery/issues/690",
+            "state": "open",
+            "reason": null,
+            "caps": [
+                "brand-extraction",
+                "component-inventory",
+                "design-tokens"
+            ],
+            "createdAt": "2026-12-11T11:12:02Z",
+            "closedAt": null,
+            "activity": [],
+            "blockedBy": [],
+            "branch": false,
+            "pr": true,
+            "owner": false,
+            "complexity": 12
+        },
+        {
+            "number": 691,
+            "title": "Lab design review",
+            "url": "https://github.com/xfontr/joinery/issues/691",
+            "state": "closed",
+            "reason": "completed",
+            "caps": [
+                "lab-review"
+            ],
+            "createdAt": "2026-12-11T11:12:10Z",
+            "closedAt": "2026-12-11T16:41:19Z",
+            "activity": [],
+            "blockedBy": [],
+            "branch": false,
+            "pr": true,
+            "owner": false,
+            "complexity": 3
+        },
+        {
+            "number": 692,
+            "title": "Favicon and web manifest",
+            "url": "https://github.com/xfontr/joinery/issues/692",
+            "state": "closed",
+            "reason": "completed",
+            "caps": [
+                "site-icons"
+            ],
+            "createdAt": "2026-12-11T11:12:19Z",
+            "closedAt": "2026-12-11T16:33:19Z",
+            "activity": [],
+            "blockedBy": [],
+            "branch": false,
+            "pr": true,
+            "owner": false,
+            "complexity": 3
         }
     ],
-    "noMilestone": []
+    "noMilestone": [
+        {
+            "number": 680,
+            "title": "Expose the hidden content types and log wrangler in",
+            "url": "https://github.com/xfontr/joinery/issues/680",
+            "state": "open",
+            "reason": null,
+            "caps": [],
+            "createdAt": "2026-12-08T21:21:56Z",
+            "closedAt": null,
+            "activity": [],
+            "blockedBy": [],
+            "branch": false,
+            "pr": false,
+            "owner": false,
+            "complexity": null
+        }
+    ]
 }

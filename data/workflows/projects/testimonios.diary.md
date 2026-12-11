@@ -13,3 +13,7 @@ What in the workflow worked and what went wrong. The format and when to write ar
 - 2026-12-09 · map · #682 · the client approved #560's D before any discovery closed, so `design-lab` was filed by hand ahead of `content-audit`, `feature-inventory` and `design-tokens`; `workflow:file` has no way to file a block whose needs a decision already made moot
 - 2026-12-10 · friction · #682 · the hero took six rounds: captions over every face buried them, and test pages drawn at one face size while the real pages used another misread "a little bigger" twice
 - 2026-12-11 · estimate · #682 · 13 SP, three days from filing to PR; most of it went to the hero, and the owner picked A with B's A–Z index over three new directions
+- 2026-12-11 · friction · #675 · guard-live.sh blocks `/wp-json` for subagents and #680's snippet isn't in, so the audit came from the sitemaps and a crawl of the public HTML, at about 35 pages a minute; 2,570 of 5,793 interviews were read
+- 2026-12-11 · friction · #675 · wrangler 4.168 under an agent turned `pages project create` into Workers auto-config and failed; ran it with `AI_AGENT` and `CLAUDECODE` unset
+- 2026-12-11 · rule · #675 · Data before taste paid off after the fact: 44% of sampled interviews are only a PDF link and 95% carry no role, which the approved lab's index assumes
+- 2026-12-11 · estimate · #675 · 19 SP, about 3 h from pick to PR; most of it the slow crawl of the live site
