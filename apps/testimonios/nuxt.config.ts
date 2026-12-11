@@ -20,6 +20,18 @@ export default defineNuxtConfig({
     // `@nuxt/schema` 4.6 resolves an unset host to `{}`, which `nuxt dev` then crashes on
     devServer: { host: "localhost" },
 
+    app: {
+        head: {
+            link: [
+                { rel: "icon", href: "/favicon.ico", sizes: "32x32" },
+                { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+                { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
+                { rel: "manifest", href: "/site.webmanifest" },
+            ],
+            meta: [{ name: "theme-color", content: "#16130f" }],
+        },
+    },
+
     $production: {
         hooks: {
             "pages:extend": (pages) => {
@@ -45,6 +57,20 @@ export default defineNuxtConfig({
         vendor: {
             name: "wordpress",
             baseURL: "",
+        },
+    },
+
+    // Every page is prerendered; on Cloudflare Pages only `/api/*` reaches the Function
+    nitro: {
+        prerender: {
+            failOnError: true,
+            crawlLinks: true,
+            // Cloudflare Pages answers a missing file with this one, at status 404
+            routes: ["/", "/404.html", "/robots.txt"],
+        },
+        // Every other path is a file, served free and outside the Functions request quota
+        cloudflare: {
+            pages: { defaultRoutes: false, routes: { include: ["/api/*"], exclude: [] } },
         },
     },
 

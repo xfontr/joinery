@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-12-11T16:31:21.764Z",
+    "syncedAt": "2026-12-11T19:55:28.639Z",
     "milestone": "Testimonios para la Historia",
     "issues": [
         {
@@ -24,8 +24,8 @@
             "number": 675,
             "title": "Content audit, URL inventory, Feature inventory, Forms, integrations and providers, Hosting prototype",
             "url": "https://github.com/xfontr/joinery/issues/675",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "content-audit",
                 "feature-inventory",
@@ -34,10 +34,13 @@
                 "url-inventory"
             ],
             "createdAt": "2026-12-08T20:19:03Z",
-            "closedAt": null,
-            "activity": [],
+            "closedAt": "2026-12-11T16:49:52.246Z",
+            "activity": [
+                "2026-12-11",
+                "2026-12-11"
+            ],
             "blockedBy": [],
-            "branch": true,
+            "branch": false,
             "pr": false,
             "owner": false,
             "complexity": 19
@@ -116,10 +119,14 @@
                 "design-tokens"
             ],
             "createdAt": "2026-12-11T11:12:02Z",
-            "closedAt": "2026-12-11T16:31:21.764Z",
-            "activity": [],
+            "closedAt": "2026-12-11T19:55:28.639Z",
+            "activity": [
+                "2026-12-11",
+                "2026-12-11",
+                "2026-12-11"
+            ],
             "blockedBy": [],
-            "branch": true,
+            "branch": false,
             "pr": false,
             "owner": false,
             "complexity": 12
@@ -128,16 +135,18 @@
             "number": 691,
             "title": "Lab design review",
             "url": "https://github.com/xfontr/joinery/issues/691",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "lab-review"
             ],
             "createdAt": "2026-12-11T11:12:10Z",
-            "closedAt": null,
-            "activity": [],
+            "closedAt": "2026-12-11T16:38:24.888Z",
+            "activity": [
+                "2026-12-11"
+            ],
             "blockedBy": [],
-            "branch": true,
+            "branch": false,
             "pr": false,
             "owner": false,
             "complexity": 3
@@ -146,19 +155,37 @@
             "number": 692,
             "title": "Favicon and web manifest",
             "url": "https://github.com/xfontr/joinery/issues/692",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "site-icons"
             ],
             "createdAt": "2026-12-11T11:12:19Z",
+            "closedAt": "2026-12-11T16:00:09.319Z",
+            "activity": [],
+            "blockedBy": [],
+            "branch": true,
+            "pr": false,
+            "owner": false,
+            "complexity": 3
+        },
+        {
+            "number": 698,
+            "title": "[OWNER] Sign off scope, providers and host",
+            "url": "https://github.com/xfontr/joinery/issues/698",
+            "state": "open",
+            "reason": null,
+            "caps": [
+                "scope-signoff"
+            ],
+            "createdAt": "2026-12-11T17:08:04Z",
             "closedAt": null,
             "activity": [],
             "blockedBy": [],
             "branch": false,
-            "pr": true,
-            "owner": false,
-            "complexity": 3
+            "pr": false,
+            "owner": true,
+            "complexity": 1
         }
     ],
     "noMilestone": [

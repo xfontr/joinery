@@ -46,6 +46,8 @@ export default {
         "apps/testimonios": {
             // Preloaded through NODE_OPTIONS, never imported
             entry: ["mocks/server.ts"],
+            // Run by cloudflare/wrangler-action in the deploy workflow, never imported
+            ignoreDependencies: ["wrangler"],
         },
         "packages/i18n": {
             // Handed to @nuxtjs/i18n by its folder and file name, never imported
