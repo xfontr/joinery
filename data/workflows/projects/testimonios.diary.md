@@ -13,3 +13,4 @@ What in the workflow worked and what went wrong. The format and when to write ar
 - 2026-12-09 · map · #682 · the client approved #560's D before any discovery closed, so `design-lab` was filed by hand ahead of `content-audit`, `feature-inventory` and `design-tokens`; `workflow:file` has no way to file a block whose needs a decision already made moot
 - 2026-12-10 · friction · #682 · the hero took six rounds: captions over every face buried them, and test pages drawn at one face size while the real pages used another misread "a little bigger" twice
 - 2026-12-11 · estimate · #682 · 13 SP, three days from filing to PR; most of it went to the hero, and the owner picked A with B's A–Z index over three new directions
+- 2026-12-11 · estimate · #692 · 3 SP, about 15 min from filing to PR; the live site's TH book mark redrawn on the lab tokens left little to pick, and the owner was away so the agent chose among four candidates
