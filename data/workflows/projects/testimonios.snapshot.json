@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-12-11T19:55:28.639Z",
+    "syncedAt": "2026-12-11T21:00:55.932Z",
     "milestone": "Testimonios para la Historia",
     "issues": [
         {
@@ -173,19 +173,509 @@
             "number": 698,
             "title": "[OWNER] Sign off scope, providers and host",
             "url": "https://github.com/xfontr/joinery/issues/698",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "scope-signoff"
             ],
             "createdAt": "2026-12-11T17:08:04Z",
-            "closedAt": null,
+            "closedAt": "2026-12-11T20:49:46Z",
             "activity": [],
             "blockedBy": [],
             "branch": false,
             "pr": false,
             "owner": true,
             "complexity": 1
+        },
+        {
+            "number": 701,
+            "title": "Content source, CI build and preview deploys",
+            "url": "https://github.com/xfontr/joinery/issues/701",
+            "state": "closed",
+            "reason": "completed",
+            "caps": [
+                "ci-deploy",
+                "content-source"
+            ],
+            "createdAt": "2026-12-11T20:50:24Z",
+            "closedAt": "2026-12-11T21:00:55.932Z",
+            "activity": [],
+            "blockedBy": [],
+            "branch": true,
+            "pr": false,
+            "owner": false,
+            "complexity": 21
+        },
+        {
+            "number": 702,
+            "title": "Rendering and caching",
+            "url": "https://github.com/xfontr/joinery/issues/702",
+            "state": "open",
+            "reason": null,
+            "caps": [
+                "rendering-strategy"
+            ],
+            "createdAt": "2026-12-11T20:50:36Z",
+            "closedAt": null,
+            "activity": [],
+            "blockedBy": [
+                {
+                    "number": 701,
+                    "open": false,
+                    "closedAt": "2026-12-11T21:00:55.932Z"
+                }
+            ],
+            "branch": false,
+            "pr": false,
+            "owner": false,
+            "complexity": 13
+        },
+        {
+            "number": 703,
+            "title": "Build the content components on Nuxt UI",
+            "url": "https://github.com/xfontr/joinery/issues/703",
+            "state": "open",
+            "reason": null,
+            "caps": [
+                "component-kit"
+            ],
+            "createdAt": "2026-12-11T20:50:46Z",
+            "closedAt": null,
+            "activity": [],
+            "blockedBy": [
+                {
+                    "number": 701,
+                    "open": false,
+                    "closedAt": "2026-12-11T21:00:55.932Z"
+                }
+            ],
+            "branch": false,
+            "pr": false,
+            "owner": false,
+            "complexity": null
+        },
+        {
+            "number": 704,
+            "title": "Build the interactive components on Nuxt UI",
+            "url": "https://github.com/xfontr/joinery/issues/704",
+            "state": "open",
+            "reason": null,
+            "caps": [
+                "component-kit"
+            ],
+            "createdAt": "2026-12-11T20:50:51Z",
+            "closedAt": null,
+            "activity": [],
+            "blockedBy": [
+                {
+                    "number": 701,
+                    "open": false,
+                    "closedAt": "2026-12-11T21:00:55.932Z"
+                }
+            ],
+            "branch": false,
+            "pr": false,
+            "owner": false,
+            "complexity": null
+        },
+        {
+            "number": 705,
+            "title": "Review the component kit",
+            "url": "https://github.com/xfontr/joinery/issues/705",
+            "state": "open",
+            "reason": null,
+            "caps": [
+                "component-kit"
+            ],
+            "createdAt": "2026-12-11T20:50:57Z",
+            "closedAt": null,
+            "activity": [],
+            "blockedBy": [
+                {
+                    "number": 701,
+                    "open": false,
+                    "closedAt": "2026-12-11T21:00:55.932Z"
+                }
+            ],
+            "branch": false,
+            "pr": false,
+            "owner": false,
+            "complexity": null
+        },
+        {
+            "number": 706,
+            "title": "Images",
+            "url": "https://github.com/xfontr/joinery/issues/706",
+            "state": "open",
+            "reason": null,
+            "caps": [
+                "images"
+            ],
+            "createdAt": "2026-12-11T20:51:02Z",
+            "closedAt": null,
+            "activity": [],
+            "blockedBy": [
+                {
+                    "number": 701,
+                    "open": false,
+                    "closedAt": "2026-12-11T21:00:55.932Z"
+                }
+            ],
+            "branch": false,
+            "pr": false,
+            "owner": false,
+            "complexity": 5
+        },
+        {
+            "number": 707,
+            "title": "Security hardening, Observability",
+            "url": "https://github.com/xfontr/joinery/issues/707",
+            "state": "open",
+            "reason": null,
+            "caps": [
+                "observability",
+                "security"
+            ],
+            "createdAt": "2026-12-11T20:51:14Z",
+            "closedAt": null,
+            "activity": [],
+            "blockedBy": [
+                {
+                    "number": 701,
+                    "open": false,
+                    "closedAt": "2026-12-11T21:00:55.932Z"
+                }
+            ],
+            "branch": false,
+            "pr": false,
+            "owner": false,
+            "complexity": 16
+        },
+        {
+            "number": 708,
+            "title": "Page shell, Standard, Testimonio, Libro",
+            "url": "https://github.com/xfontr/joinery/issues/708",
+            "state": "open",
+            "reason": null,
+            "caps": [
+                "libro-page",
+                "standard-page",
+                "standard-pages",
+                "testimonio-page"
+            ],
+            "createdAt": "2026-12-11T20:51:27Z",
+            "closedAt": null,
+            "activity": [],
+            "blockedBy": [
+                {
+                    "number": 701,
+                    "open": false,
+                    "closedAt": "2026-12-11T21:00:55.932Z"
+                },
+                {
+                    "number": 703,
+                    "open": true,
+                    "closedAt": null
+                },
+                {
+                    "number": 704,
+                    "open": true,
+                    "closedAt": null
+                },
+                {
+                    "number": 705,
+                    "open": true,
+                    "closedAt": null
+                }
+            ],
+            "branch": false,
+            "pr": false,
+            "owner": false,
+            "complexity": 18
+        },
+        {
+            "number": 709,
+            "title": "404 and error pages, Header, footer and navigation, Contact form, Captcha and honeypot",
+            "url": "https://github.com/xfontr/joinery/issues/709",
+            "state": "open",
+            "reason": null,
+            "caps": [
+                "contact-form",
+                "error-pages",
+                "navigation-shell",
+                "spam-protection"
+            ],
+            "createdAt": "2026-12-11T20:51:39Z",
+            "closedAt": null,
+            "activity": [],
+            "blockedBy": [
+                {
+                    "number": 703,
+                    "open": true,
+                    "closedAt": null
+                },
+                {
+                    "number": 704,
+                    "open": true,
+                    "closedAt": null
+                },
+                {
+                    "number": 705,
+                    "open": true,
+                    "closedAt": null
+                }
+            ],
+            "branch": false,
+            "pr": false,
+            "owner": false,
+            "complexity": 17
+        },
+        {
+            "number": 710,
+            "title": "Accessibility",
+            "url": "https://github.com/xfontr/joinery/issues/710",
+            "state": "open",
+            "reason": null,
+            "caps": [
+                "accessibility"
+            ],
+            "createdAt": "2026-12-11T20:51:51Z",
+            "closedAt": null,
+            "activity": [],
+            "blockedBy": [
+                {
+                    "number": 703,
+                    "open": true,
+                    "closedAt": null
+                },
+                {
+                    "number": 704,
+                    "open": true,
+                    "closedAt": null
+                },
+                {
+                    "number": 705,
+                    "open": true,
+                    "closedAt": null
+                }
+            ],
+            "branch": false,
+            "pr": false,
+            "owner": false,
+            "complexity": 5
+        },
+        {
+            "number": 711,
+            "title": "Nuestros protagonistas, Prólogos, Reconocimientos, Contacto",
+            "url": "https://github.com/xfontr/joinery/issues/711",
+            "state": "open",
+            "reason": null,
+            "caps": [
+                "contacto-page",
+                "prologos-page",
+                "protagonistas-page",
+                "reconocimientos-page"
+            ],
+            "createdAt": "2026-12-11T20:52:02Z",
+            "closedAt": null,
+            "activity": [],
+            "blockedBy": [
+                {
+                    "number": 701,
+                    "open": false,
+                    "closedAt": "2026-12-11T21:00:55.932Z"
+                },
+                {
+                    "number": 703,
+                    "open": true,
+                    "closedAt": null
+                },
+                {
+                    "number": 704,
+                    "open": true,
+                    "closedAt": null
+                },
+                {
+                    "number": 705,
+                    "open": true,
+                    "closedAt": null
+                }
+            ],
+            "branch": false,
+            "pr": false,
+            "owner": false,
+            "complexity": 20
+        },
+        {
+            "number": 712,
+            "title": "Home page",
+            "url": "https://github.com/xfontr/joinery/issues/712",
+            "state": "open",
+            "reason": null,
+            "caps": [
+                "home-page"
+            ],
+            "createdAt": "2026-12-11T20:52:15Z",
+            "closedAt": null,
+            "activity": [],
+            "blockedBy": [
+                {
+                    "number": 708,
+                    "open": true,
+                    "closedAt": null
+                },
+                {
+                    "number": 709,
+                    "open": true,
+                    "closedAt": null
+                }
+            ],
+            "branch": false,
+            "pr": false,
+            "owner": false,
+            "complexity": 3
+        },
+        {
+            "number": 713,
+            "title": "[OWNER] Review the build as a whole",
+            "url": "https://github.com/xfontr/joinery/issues/713",
+            "state": "open",
+            "reason": null,
+            "caps": [
+                "build-review"
+            ],
+            "createdAt": "2026-12-11T20:52:28Z",
+            "closedAt": null,
+            "activity": [],
+            "blockedBy": [
+                {
+                    "number": 701,
+                    "open": false,
+                    "closedAt": "2026-12-11T21:00:55.932Z"
+                },
+                {
+                    "number": 703,
+                    "open": true,
+                    "closedAt": null
+                },
+                {
+                    "number": 704,
+                    "open": true,
+                    "closedAt": null
+                },
+                {
+                    "number": 705,
+                    "open": true,
+                    "closedAt": null
+                },
+                {
+                    "number": 706,
+                    "open": true,
+                    "closedAt": null
+                },
+                {
+                    "number": 708,
+                    "open": true,
+                    "closedAt": null
+                },
+                {
+                    "number": 709,
+                    "open": true,
+                    "closedAt": null
+                },
+                {
+                    "number": 711,
+                    "open": true,
+                    "closedAt": null
+                },
+                {
+                    "number": 712,
+                    "open": true,
+                    "closedAt": null
+                }
+            ],
+            "branch": false,
+            "pr": false,
+            "owner": true,
+            "complexity": 3
+        },
+        {
+            "number": 714,
+            "title": "Performance",
+            "url": "https://github.com/xfontr/joinery/issues/714",
+            "state": "open",
+            "reason": null,
+            "caps": [
+                "performance"
+            ],
+            "createdAt": "2026-12-11T20:52:42Z",
+            "closedAt": null,
+            "activity": [],
+            "blockedBy": [
+                {
+                    "number": 702,
+                    "open": true,
+                    "closedAt": null
+                },
+                {
+                    "number": 712,
+                    "open": true,
+                    "closedAt": null
+                }
+            ],
+            "branch": false,
+            "pr": false,
+            "owner": false,
+            "complexity": 13
+        },
+        {
+            "number": 715,
+            "title": "SEO and feeds, Quality sweep",
+            "url": "https://github.com/xfontr/joinery/issues/715",
+            "state": "open",
+            "reason": null,
+            "caps": [
+                "quality-sweep",
+                "seo"
+            ],
+            "createdAt": "2026-12-11T20:52:53Z",
+            "closedAt": null,
+            "activity": [],
+            "blockedBy": [
+                {
+                    "number": 712,
+                    "open": true,
+                    "closedAt": null
+                }
+            ],
+            "branch": false,
+            "pr": false,
+            "owner": false,
+            "complexity": 18
+        },
+        {
+            "number": 716,
+            "title": "Legacy redirects",
+            "url": "https://github.com/xfontr/joinery/issues/716",
+            "state": "open",
+            "reason": null,
+            "caps": [
+                "legacy-redirects"
+            ],
+            "createdAt": "2026-12-11T20:53:05Z",
+            "closedAt": null,
+            "activity": [],
+            "blockedBy": [
+                {
+                    "number": 715,
+                    "open": true,
+                    "closedAt": null
+                }
+            ],
+            "branch": false,
+            "pr": false,
+            "owner": false,
+            "complexity": 3
         }
     ],
     "noMilestone": [
