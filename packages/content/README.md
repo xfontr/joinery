@@ -35,6 +35,11 @@ The types are in [`core/domain/`](./src/core/domain).
 | Terms | `categories`, `tags` | `listTerms`, `getTerm` |
 | Galleries | `galleries` | `getGallery` |
 
+- A site's own post types and taxonomies join the two families by augmenting `CustomResources`
+  (`declare module "@joinery/content" { interface CustomResources { entrevista: "entry"; volumen: "term" } }`);
+  WordPress reads each at `/wp-json/wp/v2/<name>`. An embedded term of a custom taxonomy keeps its
+  taxonomy as its resource; WordPress's own (`wp_*`, `post_format`, `nav_menu`) are dropped. Only a
+  built-in taxonomy can filter a list.
 - `body` and `excerpt` are HTML (`{ format: "html", value }`). **Every other string is plain text**,
   already decoded.
 - `seo` comes from Yoast, `avatar` from Simple Local Avatars, `fields` from ACF — each unset when the
@@ -134,5 +139,6 @@ vendor's URL; the real failure is on `cause`, and logging it is the app's job.
 | No timeout or retry | A slow vendor holds an SSR request open. ofetch supports both |
 | Lists fetch every body | ~53 KB per post when a listing needs only `wordCount` |
 | No sanitising of `body` | Fine while the CMS is first-party |
+| No list filter by a custom taxonomy | `query.ts` bounds the term's resource against the built-ins; a custom one needs a runtime list of the app's names |
 | No locale axis | Adding one later must touch the query, the cache key and the Nuxt reader together |
 | Vendor plumbing duplicated with `@joinery/i18n` | Deliberate until a third consumer ([D2](../../docs/audits/2026-10-21-monorepo.md)) |

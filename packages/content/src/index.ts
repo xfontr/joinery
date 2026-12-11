@@ -4,6 +4,7 @@ export type {
     Album,
     Asset,
     Author,
+    CustomResources,
     Entry,
     EntryQuery,
     EntryResource,
