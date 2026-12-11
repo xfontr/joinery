@@ -47,3 +47,24 @@ filled in by hand. The reference sites are in [`docs/benchmarks/`](../../docs/be
 | --- | --- |
 | `NUXT_CONTENT_VENDOR_BASE_URL` | The WordPress site root, without `/wp-json`. Required: a production build fails without it |
 | `NUXT_SITE_ENV` | `production` on the production deploy and `preview` on every other deploy, unset in dev and CI |
+
+## Deployment
+
+GitHub Actions builds with Nitro's `cloudflare_pages` preset (`NITRO_PRESET=cloudflare_pages nx
+build`), which prerenders every page, and publishes `dist` to the `testimonios` Cloudflare Pages
+project with `wrangler pages deploy`
+([`deploy-testimonios.yml`](../../.github/workflows/deploy-testimonios.yml)). Production is
+[testimonios-a8l.pages.dev](https://testimonios-a8l.pages.dev) until cutover.
+
+| Trigger | Deploys |
+| --- | --- |
+| Push to `master` | Production, when [`deploy-ignore.sh`](./deploy-ignore.sh) finds a relevant change |
+| Pull request | A preview on the `pr-<number>` branch, listed in the PR's previews comment ([`pr-previews.yml`](../../.github/workflows/pr-previews.yml)) |
+| By hand | Production, the way a WordPress edit reaches the site |
+
+- The preset writes a `_routes.json` that sends only `/api/*` to the Function; every other request
+  is a file, outside the free plan's 100,000 Function requests a day.
+- Cloudflare answers a missing path with `dist/404.html` at status 404.
+- `NUXT_SITE_ENV` is set by the workflow at build time, since a prerendered page bakes it in.
+- The free plan caps a deploy at 20,000 files; [0051](../../docs/decisions/0051-testimonios-discovery.md)
+  measured the site at about 6,100 pages.
