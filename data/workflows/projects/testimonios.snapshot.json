@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-12-11T16:46:52.939Z",
+    "syncedAt": "2026-12-11T16:49:52.246Z",
     "milestone": "Testimonios para la Historia",
     "issues": [
         {
@@ -34,10 +34,13 @@
                 "url-inventory"
             ],
             "createdAt": "2026-12-08T20:19:03Z",
-            "closedAt": "2026-12-11T16:46:52.939Z",
-            "activity": [],
+            "closedAt": "2026-12-11T16:49:52.246Z",
+            "activity": [
+                "2026-12-11",
+                "2026-12-11"
+            ],
             "blockedBy": [],
-            "branch": true,
+            "branch": false,
             "pr": false,
             "owner": false,
             "complexity": 19
@@ -134,11 +137,13 @@
                 "lab-review"
             ],
             "createdAt": "2026-12-11T11:12:10Z",
-            "closedAt": "2026-12-11T16:41:19Z",
-            "activity": [],
+            "closedAt": "2026-12-11T16:38:24.888Z",
+            "activity": [
+                "2026-12-11"
+            ],
             "blockedBy": [],
             "branch": false,
-            "pr": true,
+            "pr": false,
             "owner": false,
             "complexity": 3
         },
@@ -152,11 +157,11 @@
                 "site-icons"
             ],
             "createdAt": "2026-12-11T11:12:19Z",
-            "closedAt": "2026-12-11T16:33:19Z",
+            "closedAt": "2026-12-11T16:00:09.319Z",
             "activity": [],
             "blockedBy": [],
-            "branch": false,
-            "pr": true,
+            "branch": true,
+            "pr": false,
             "owner": false,
             "complexity": 3
         }
