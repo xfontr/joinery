@@ -10,7 +10,11 @@ import type {
 } from "#core/domain/content";
 import { DEFAULT_PER_PAGE } from "#core/domain/content";
 import type { HttpResponse, RequestOptions } from "#core/ports/HttpClient";
-import { TAXONOMIES, WP_MAX_PER_PAGE } from "#core/adapters/providers/wordpress/WordpressApi";
+import {
+    INTERNAL_TAXONOMIES,
+    TAXONOMIES,
+    WP_MAX_PER_PAGE,
+} from "#core/adapters/providers/wordpress/WordpressApi";
 import { countWords, toPlainText } from "#core/adapters/providers/wordpress/WordpressText";
 import type {
     WordpressEntry,
@@ -76,10 +80,14 @@ export const toTerm = (term: WordpressTerm, resource: TermResource): Term => ({
     seo: toSEO(term.yoast_head_json),
 });
 
-const toEmbeddedTerm = (term: WordpressTerm): Term[] => {
-    const resource = TAXONOMIES[term.taxonomy];
+const isInternalTaxonomy = (taxonomy: string): boolean =>
+    taxonomy.startsWith("wp_") || INTERNAL_TAXONOMIES.has(taxonomy);
 
-    return resource ? [toTerm(term, resource)] : [];
+// A site's own taxonomy keeps its name as its resource, which is its REST base unless the site set another
+const toEmbeddedTerm = (term: WordpressTerm): Term[] => {
+    if (isInternalTaxonomy(term.taxonomy)) return [];
+
+    return [toTerm(term, (TAXONOMIES[term.taxonomy] ?? term.taxonomy) as TermResource)];
 };
 
 const toAvatar = (user: WordpressUser): Asset | undefined => {

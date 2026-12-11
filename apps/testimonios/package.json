@@ -75,7 +75,11 @@
     "@nuxt/ui": "^4.13.1",
     "@nuxtjs/i18n": "catalog:",
     "nuxt": "catalog:",
-    "tailwindcss": "^4.3.5"
+    "rehype-parse": "^9.0.1",
+    "rehype-sanitize": "^6.0.0",
+    "rehype-stringify": "^10.0.1",
+    "tailwindcss": "^4.3.5",
+    "unified": "^11.0.5"
   },
   "devDependencies": {
     "@faker-js/faker": "^10.6.0",

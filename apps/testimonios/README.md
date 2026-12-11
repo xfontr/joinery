@@ -20,6 +20,28 @@ testimoniosparalahistoria.com fails as a network error, so dev never reaches the
 preloads its own fake from [`e2e/server.ts`](./e2e/server.ts), seeded from
 [`e2e/fakes.ts`](./e2e/fakes.ts).
 
+`content.json` is a sample read from the live site's public HTML on 11 Dec 2026: 26 interviews (two
+of them PDF-only), 4 prologues, 4 `obra`s, 9 letters, `aviso-legal` and the 14 volumes they name.
+Bodies, titles, dates, Yoast descriptions and featured images are the live ones; the volume term ids
+are made up, since only REST shows them. Images point at the live uploads, where they stay.
+
+## Content
+
+Every read goes through the [`catalog`](./layers/catalog/README.md) layer, on `@joinery/content`'s
+WordPress provider.
+
+`entrevista`, `prologo`, `obra`, `agradecimiento` and `volumen` are hidden from REST until the owner
+adds [#680](https://github.com/xfontr/joinery/issues/680)'s snippet, so the deploy has nothing to
+prerender them from. Until then, every deploy build preloads the dev mock (`NODE_OPTIONS` in
+[`deploy-testimonios.yml`](../../.github/workflows/deploy-testimonios.yml)), so previews and the
+`pages.dev` production show the sample. Once #680 lands, deleting those two lines makes the build
+read the live site, with nothing to change in the app. No snapshot of the site is committed: it
+would be the HTML scrape [0051](../../docs/decisions/0051-testimonios-discovery.md) turned down.
+
+A build with `NUXT_CONTENT_VENDOR_BASE_URL` set prerenders `/entrevista/antoni-daura-i-jorba/`, the
+proof that a deploy renders from the content source until `testimonio-page` lists every interview.
+CI's e2e build sets none, and serves the page at runtime instead.
+
 ## Baseline
 
 [`nuxt.config.ts`](./nuxt.config.ts) turns on the

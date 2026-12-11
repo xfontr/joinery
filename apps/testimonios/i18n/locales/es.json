@@ -7,5 +7,8 @@
         "notFound": "Esta página no existe.",
         "server": "Algo ha fallado.",
         "home": "Ir a la portada"
+    },
+    "testimonio": {
+        "pdf": "Leer el testimonio (PDF)"
     }
 }

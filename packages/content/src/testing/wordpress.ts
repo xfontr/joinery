@@ -96,12 +96,10 @@ const toWordpressEntry = (entry: Entry): WordpressEntry => ({
 const toWordpress = (
     resource: keyof WordpressContent,
     content: WordpressContent,
-): (WordpressEntry | WordpressTerm)[] | undefined => {
-    if (resource === "posts" || resource === "pages")
-        return content[resource]?.map(toWordpressEntry);
-
-    return content[resource]?.map(toWordpressTerm);
-};
+): (WordpressEntry | WordpressTerm)[] | undefined =>
+    (content[resource] as (Entry | Term)[] | undefined)?.map((item) =>
+        "body" in item ? toWordpressEntry(item) : toWordpressTerm(item),
+    );
 
 /** MSW handlers that serve domain entries and terms the way WordPress's REST API would. */
 export const wordpressHandlers = (baseURL: string, content: WordpressContent): HttpHandler[] => [
