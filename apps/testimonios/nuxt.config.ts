@@ -20,6 +20,16 @@ export default defineNuxtConfig({
     // `@nuxt/schema` 4.6 resolves an unset host to `{}`, which `nuxt dev` then crashes on
     devServer: { host: "localhost" },
 
+    $production: {
+        hooks: {
+            "pages:extend": (pages) => {
+                for (let index = pages.length - 1; index >= 0; index--) {
+                    if (pages[index]?.path.startsWith("/lab")) pages.splice(index, 1);
+                }
+            },
+        },
+    },
+
     typescript: {
         typeCheck: "build",
     },

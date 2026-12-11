@@ -44,8 +44,8 @@ export default {
             ignoreDependencies: ["wrangler"],
         },
         "apps/testimonios": {
-            // The mock-ups' <script> tags load the first; NODE_OPTIONS preloads the second
-            entry: ["designs/*.js", "mocks/server.ts"],
+            // Preloaded through NODE_OPTIONS, never imported
+            entry: ["mocks/server.ts"],
         },
         "packages/i18n": {
             // Handed to @nuxtjs/i18n by its folder and file name, never imported
