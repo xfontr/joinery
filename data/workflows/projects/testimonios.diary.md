@@ -13,3 +13,4 @@ What in the workflow worked and what went wrong. The format and when to write ar
 - 2026-12-09 · map · #682 · the client approved #560's D before any discovery closed, so `design-lab` was filed by hand ahead of `content-audit`, `feature-inventory` and `design-tokens`; `workflow:file` has no way to file a block whose needs a decision already made moot
 - 2026-12-10 · friction · #682 · the hero took six rounds: captions over every face buried them, and test pages drawn at one face size while the real pages used another misread "a little bigger" twice
 - 2026-12-11 · estimate · #682 · 13 SP, three days from filing to PR; most of it went to the hero, and the owner picked A with B's A–Z index over three new directions
+- 2026-12-11 · estimate · #690 · 8 SP, about 1 h from pick to PR; the lab already held every value, so brand:extract only filled radius and error, and the lab's class names needed the tailwind lint scoped off `app/lab`
