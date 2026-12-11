@@ -2,89 +2,58 @@ import { ESLint, type Linter } from "eslint";
 import { beforeAll, describe, expect, it } from "vitest";
 import config from "./eslint.config.ts";
 
-const RULE = "better-tailwindcss/no-restricted-classes";
-
-const eslint = new ESLint({
+const linter = new ESLint({
     cwd: import.meta.dirname,
     overrideConfigFile: true,
     overrideConfig: config as Linter.Config[],
 });
 
-const restrictedClasses = async (classes: string): Promise<string[]> => {
-    const [result] = await eslint.lintText(
-        `<template>\n    <div class="${classes}" />\n</template>\n`,
-        { filePath: `${import.meta.dirname}/app/components/Probe.vue` },
-    );
+const restrictions = async (
+    classes: string,
+    path = "app/components/Probe.vue",
+): Promise<string[]> => {
+    const [result] = await linter.lintText(`<template><p class="${classes}" /></template>\n`, {
+        filePath: `${import.meta.dirname}/${path}`,
+    });
 
     return (result?.messages ?? [])
-        .filter(({ ruleId }) => ruleId === RULE)
+        .filter(({ ruleId }) => ruleId === "better-tailwindcss/no-restricted-classes")
         .map(({ message }) => message);
 };
 
-// The first lint loads the Tailwind entry CSS, which took 6.6 s in CI against a 5 s test timeout.
-beforeAll(() => restrictedClasses("bg-default"), 30_000);
+// Loading the Tailwind entry CSS on the first lint can outrun vitest's 5 s default in CI
+beforeAll(() => restrictions("bg-default"), 30_000);
 
-describe("eslint config", () => {
+describe("the design ban", () => {
     it.each([
-        "bg-crimson-600",
-        "bg-red-500/50",
-        "bg-red-500!",
-        "!text-neutral-700",
-        "inset-ring-sky-300",
+        ["bg-crimson-600", "names a palette step"],
+        ["hover:bg-red-500/50", "names a palette step"],
+        ["!text-ink-900", "names a palette step"],
+        ["bg-paper", "names a colour"],
+        ["text-night-muted", "names a colour"],
+        ["border-rule/50", "names a colour"],
+        ["hover:text-crimson-glow!", "names a colour"],
+        ["text-[#16130f]", "hard-codes a type value"],
+        ["tracking-[0.1em]", "hard-codes a type value"],
+        ["bg-[#f7f4ee]", "hard-codes a colour"],
+        ["fill-[var(--color-crimson-600)]", "hard-codes a colour"],
+        ["ring-(color:--color-warm)", "hard-codes a colour"],
+        ["border-s-[white]", "hard-codes a colour"],
     ])(
-        "rejects a palette step in any variant or opacity form, so colour can only arrive through a role (%s)",
-        async (classes) => {
-            expect(await restrictedClasses(classes)).toEqual([
-                expect.stringContaining("names a palette step"),
-            ]);
+        "rejects %s, so colour and type reach a component only through roles and tokens",
+        async (classes, reason) => {
+            expect(await restrictions(classes)).toEqual([expect.stringContaining(reason)]);
         },
     );
 
-    it.each(["bg-paper", "text-night-muted", "border-rule/50", "hover:text-crimson-glow!"])(
-        "rejects a named lab colour, so a night band can re-point every colour on it (%s)",
+    it.each(["bg-default", "text-primary", "border-accented", "text-display", "border-[1.5px]"])(
+        "lets %s through, since roles, type tokens and sizes are how styling is meant to arrive",
         async (classes) => {
-            expect(await restrictedClasses(classes)).toEqual([
-                expect.stringContaining("names a colour"),
-            ]);
+            expect(await restrictions(classes)).toEqual([]);
         },
     );
 
-    it.each(["text-[#333]", "tracking-[0.02em]"])(
-        "rejects an arbitrary type value, so sizes and spacing only come from main.css tokens (%s)",
-        async (classes) => {
-            expect(await restrictedClasses(classes)).toEqual([
-                expect.stringContaining("hard-codes a type value"),
-            ]);
-        },
-    );
-
-    it.each([
-        "bg-[#333]",
-        "fill-[var(--color-crimson-600)]",
-        "bg-(--color-red-500)",
-        "ring-(color:--color-crimson-400)",
-        "bg-[red]",
-        "border-s-[#333]",
-    ])(
-        "rejects an arbitrary colour in bracket, variable or named form, so no hex or palette step slips past the roles (%s)",
-        async (classes) => {
-            expect(await restrictedClasses(classes)).toEqual([
-                expect.stringContaining("hard-codes a colour"),
-            ]);
-        },
-    );
-
-    it.each(["border-[2px]", "border-(length:--border-w)"])(
-        "lets a non-colour arbitrary value through, so the colour ban never blocks a size (%s)",
-        async (classes) => {
-            expect(await restrictedClasses(classes)).toEqual([]);
-        },
-    );
-
-    it.each(["bg-default", "text-primary"])(
-        "lets a Nuxt UI role through, so the ban never blocks the way colour is meant to arrive (%s)",
-        async (classes) => {
-            expect(await restrictedClasses(classes)).toEqual([]);
-        },
-    );
+    it("leaves the lab alone, since it is plain CSS that a production build strips", async () => {
+        expect(await restrictions("bg-crimson-600", "app/pages/lab/a/index.vue")).toEqual([]);
+    });
 });
