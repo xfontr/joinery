@@ -13,3 +13,6 @@ What in the workflow worked and what went wrong. The format and when to write ar
 - 2026-12-09 · map · #682 · the client approved #560's D before any discovery closed, so `design-lab` was filed by hand ahead of `content-audit`, `feature-inventory` and `design-tokens`; `workflow:file` has no way to file a block whose needs a decision already made moot
 - 2026-12-10 · friction · #682 · the hero took six rounds: captions over every face buried them, and test pages drawn at one face size while the real pages used another misread "a little bigger" twice
 - 2026-12-11 · estimate · #682 · 13 SP, three days from filing to PR; most of it went to the hero, and the owner picked A with B's A–Z index over three new directions
+- 2026-12-11 · map · #691 · `lab-review` was filed after `design-approval` had settled, so its findings could only be posted on the closed #682 for the build to apply instead of shaping the pick
+- 2026-12-11 · friction · #691 · ADR 0043's `detect <url>` timed out at 30 s on the Vite dev server at both widths; scanned over `--cdp` with Chrome at 1280 and Chromium headless shell at 390, since headless Chrome won't go under 500 px
+- 2026-12-11 · estimate · #691 · 3 SP, about 1 h 15 min from pick to PR; most of it went to getting the detector to scan the dev server, not to the review
