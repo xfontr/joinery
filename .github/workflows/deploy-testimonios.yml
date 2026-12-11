@@ -68,15 +68,16 @@ jobs:
 
             - if: steps.changes.outputs.build == 'true'
               # Without `.nuxt`, Nx's graph step prepares it for Vitest, whose tsconfig fails the typecheck.
+              # Nuxt alone gets the preload: under Nx it reaches the plugin workers, which then fail to start
               run: |
                   pnpm exec nx nuxt-prepare @joinery/testimonios
-                  pnpm exec nx build @joinery/testimonios
+                  NODE_OPTIONS="$PRELOAD" pnpm --dir apps/testimonios exec nuxt build
               env:
                   NUXT_SITE_ENV: ${{ steps.changes.outputs.site-env }}
                   NITRO_PRESET: cloudflare_pages
                   NUXT_CONTENT_VENDOR_BASE_URL: https://www.testimoniosparalahistoria.com
                   # WordPress hides the interviews from REST until #680, so the build reads the dev sample
-                  NODE_OPTIONS: --import ${{ github.workspace }}/apps/testimonios/mocks/server.ts
+                  PRELOAD: --import ${{ github.workspace }}/apps/testimonios/mocks/server.ts
 
             - id: cloudflare
               if: steps.changes.outputs.build == 'true'
@@ -112,13 +113,13 @@ jobs:
 
             # `PR / Lighthouse` measures each PR's preview against this, built with the same settings
             - if: steps.changes.outputs.build == 'true' && github.event_name != 'pull_request'
-              run: pnpm exec nx build @joinery/testimonios --skip-nx-cache
+              run: NODE_OPTIONS="$PRELOAD" pnpm --dir apps/testimonios exec nuxt build
               env:
                   NUXT_SITE_ENV: preview
                   NITRO_PRESET: cloudflare_pages
                   NUXT_CONTENT_VENDOR_BASE_URL: https://www.testimoniosparalahistoria.com
                   # WordPress hides the interviews from REST until #680, so the build reads the dev sample
-                  NODE_OPTIONS: --import ${{ github.workspace }}/apps/testimonios/mocks/server.ts
+                  PRELOAD: --import ${{ github.workspace }}/apps/testimonios/mocks/server.ts
 
             - if: steps.changes.outputs.build == 'true' && github.event_name != 'pull_request'
               uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
