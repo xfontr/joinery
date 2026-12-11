@@ -27,21 +27,18 @@ preloads its own fake from [`e2e/server.ts`](./e2e/server.ts), seeded from
 starts with: `env`, `seo`, `errorHead`, `performance`, `security`, `serverErrors`. A variable a feature can't work without goes under
 `joinery.env`, which fails a production build naming it.
 
-## Design mock-ups
+## Design lab
 
-[`designs/`](./designs/) holds the raw HTML, CSS and JS directions from
-[#560](https://github.com/xfontr/joinery/issues/560). They open straight from disk, with no build.
+`pnpm dev` serves the lab at `/lab`; a production build strips every `/lab` route. It is a visual
+reference for the build, never imported by the site.
 
-| Page | Direction |
-| --- | --- |
-| [`designs/a.html`](./designs/a.html) | Muro: a light page that opens on a live wall of 300 faces with a paper card over it |
-| [`designs/b.html`](./designs/b.html) | Revista: a sepia wall under a large serif headline, then an editor's letter |
-| [`designs/c.html`](./designs/c.html) | Nocturna: the whole site at night, columns of faces drifting behind the headline |
-| [`designs/d.html`](./designs/d.html) | Rostros: B with about 50 recognisable people, large, named and static, around the headline |
+`/lab/a` is the direction the client approved from
+[#560](https://github.com/xfontr/joinery/issues/560): a wall of faces that glides in to the
+best-known ones, then the editor's letter, the collection and an A–Z index of the protagonists.
 
-The portraits, covers, quotes and contact details are copied from the live site. Job titles the
-live site leaves out were filled in by hand in `designs/stars.js` and `designs/data.js`. The
-reference sites are in [`docs/benchmarks/`](../../docs/benchmarks/), under
+[`app/lab/`](./app/lab/) holds the shared pieces and [`fixtures.ts`](./app/lab/fixtures.ts), the
+portraits, covers, quotes and letters copied from the live site. Roles the live site leaves out were
+filled in by hand. The reference sites are in [`docs/benchmarks/`](../../docs/benchmarks/), under
 `used-for: [testimonios]`.
 
 ## Environment

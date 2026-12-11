@@ -10,3 +10,6 @@ What in the workflow worked and what went wrong. The format and when to write ar
 - 2026-12-08 · estimate · #677 · 16 SP, about 55 min from filing to PR; huella-legal's e2e and the `env` feature covered most of it, so the points ran high
 - 2026-12-08 · friction · #677 · `pnpm new:app` writes no catch-all page, so the first e2e run failed on vue-router's no-match warning for an unknown path; copied alba-tomico's `[...slug].vue`
 - 2026-12-08 · friction · #677 · huella-legal's dev mock only logs a request to the live host and lets it through; this one fails it as a network error so dev never reaches the live site
+- 2026-12-09 · map · #682 · the client approved #560's D before any discovery closed, so `design-lab` was filed by hand ahead of `content-audit`, `feature-inventory` and `design-tokens`; `workflow:file` has no way to file a block whose needs a decision already made moot
+- 2026-12-10 · friction · #682 · the hero took six rounds: captions over every face buried them, and test pages drawn at one face size while the real pages used another misread "a little bigger" twice
+- 2026-12-11 · estimate · #682 · 13 SP, three days from filing to PR; most of it went to the hero, and the owner picked A with B's A–Z index over three new directions

@@ -1,0 +1,245 @@
+.lab {
+    --paper: #f7f4ee;
+    --paper2: #efe9df;
+    --ink: #16130f;
+    --ink2: #564f46;
+    --rule: #d9d0c3;
+    --red: #a3161c;
+    --red-on-dark: #e2575c;
+    --warm: #f0c9a8;
+    --night: #121010;
+    --night2: #1e1a18;
+    --hero: #14110f;
+    --nink: #f3eee6;
+    --nink2: #b4ab9e;
+    --nrule: #38322f;
+    --serif: "Newsreader", Georgia, serif;
+    --sans: "Inter", system-ui, sans-serif;
+    --w: 1320px;
+    --g: clamp(16px, 3.2vw, 44px);
+
+    min-height: 100vh;
+    background: var(--paper);
+    color: var(--ink);
+    font: 17px/1.6 var(--serif);
+    -webkit-font-smoothing: antialiased;
+}
+
+body:has(.lab) {
+    margin: 0;
+}
+
+.lab *,
+.lab *::before,
+.lab *::after {
+    box-sizing: border-box;
+}
+
+.lab img {
+    display: block;
+    max-width: 100%;
+}
+
+.lab a {
+    color: inherit;
+}
+
+.lab a,
+.lab button,
+.lab summary,
+.lab [role="button"] {
+    cursor: pointer;
+}
+
+.lab ul,
+.lab ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.lab :is(p, h1, h2, h3, h4, figure, blockquote, dl, dd) {
+    margin: 0;
+}
+
+.lab :is(h1, h2, h3) {
+    font-weight: 450;
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+
+.lab .wrap {
+    max-width: var(--w);
+    margin: 0 auto;
+    padding: 0 var(--g);
+}
+
+.lab .eyebrow {
+    margin-bottom: 14px;
+    font: 600 12px var(--sans);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink2);
+}
+
+.lab .btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 46px;
+    padding: 0 22px;
+    font: 500 15px var(--sans);
+    text-decoration: none;
+    border: 1.5px solid currentcolor;
+    background: none;
+}
+
+.lab .btn.solid {
+    background: var(--paper);
+    color: var(--ink);
+    border-color: var(--paper);
+}
+
+.lab .btn.solid:hover,
+.lab .btn.ink:hover {
+    background: var(--red);
+    border-color: var(--red);
+    color: #fff;
+}
+
+.lab .btn.ghost {
+    color: #fff;
+}
+
+.lab .btn.ghost:hover {
+    background: #fff;
+    color: var(--ink);
+}
+
+.lab .btn.ink {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+}
+
+.lab section.block {
+    padding: 96px 0;
+}
+
+.lab .head {
+    max-width: 820px;
+    margin-bottom: 48px;
+}
+
+.lab .head h2 {
+    font-size: clamp(32px, 3.2vw, 48px);
+}
+
+.lab .head p:not(.eyebrow) {
+    max-width: 52ch;
+    margin-top: 14px;
+    color: var(--ink2);
+}
+
+.lab .dark {
+    background: var(--night);
+    color: var(--nink);
+}
+
+.lab .dark .eyebrow,
+.lab .dark .head p:not(.eyebrow) {
+    color: var(--nink2);
+}
+
+.lab :focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 2px;
+}
+
+@media (width <= 640px) {
+    .lab section.block {
+        padding: 64px 0;
+    }
+}
+
+/* The portada: a wall of faces with the card at the bottom left */
+.lab .portada {
+    position: relative;
+    overflow: hidden;
+    background: var(--hero);
+}
+
+.lab .hero-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    padding: clamp(22px, 2.4vw, 44px);
+    color: #fff;
+    background: var(--hero);
+}
+
+.lab .hero-card .eyebrow {
+    color: #d9d0c3;
+}
+
+.lab .hero-card h1 {
+    margin-bottom: 18px;
+    font-size: clamp(34px, 3.4vw, 56px);
+    font-weight: 400;
+}
+
+.lab .hero-card h1 em {
+    font-style: italic;
+    color: var(--warm);
+}
+
+.lab .hero-card p:not(.eyebrow, .note) {
+    max-width: 42ch;
+    margin-bottom: 24px;
+    font-size: 17px;
+    line-height: 1.5;
+    color: #e9e2d8;
+}
+
+.lab .hero-card p b {
+    font-weight: 600;
+    color: #fff;
+}
+
+.lab .hero-card .note {
+    padding-top: 14px;
+    margin-top: 28px;
+    font: 14px/1.45 var(--sans);
+    color: var(--nink2);
+    border-top: 1px solid rgb(255 255 255 / 15%);
+}
+
+.lab .hero-card .note b {
+    font: 500 20px var(--serif);
+    color: #fff;
+}
+
+.lab .hero-card .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* The card lies over the wall rather than inside its grid */
+.lab .portada > .hero-card {
+    position: absolute;
+    bottom: 3px;
+    left: 3px;
+    z-index: 3;
+    width: calc(40% - 4px);
+    height: calc(75% - 4px);
+}
+
+@media (width <= 1024px) {
+    .lab .portada > .hero-card {
+        position: static;
+        width: auto;
+        height: auto;
+    }
+}
