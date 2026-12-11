@@ -1,14 +1,56 @@
-import { fakeAuthor, fakeEntry, fakeTerm, type WordpressContent } from "@joinery/content/testing";
+import type { Term } from "@joinery/content";
+import { fakeAsset, fakeEntry, fakeTerm, type WordpressContent } from "@joinery/content/testing";
 
-const CATEGORY = fakeTerm();
+export const PDF_URL = "http://localhost/wordpress/wp-content/uploads/2020/12/10.pdf";
 
-const POSTS = Array.from({ length: 3 }, () =>
-    fakeEntry({ terms: [CATEGORY], authors: [fakeAuthor()] }),
-);
+const VOLUME: Term = fakeTerm({
+    resource: "volumen",
+    slug: "crisi-i-perspectiva",
+    name: "TH, 6è VOLUM. Crisi i Perspectiva",
+});
+
+export const INTERVIEW = fakeEntry({
+    slug: "antoni-daura-i-jorba",
+    title: "ANTONI DAURA I JORBA",
+    body: {
+        format: "html",
+        value: "<p><em>Text del 08-01-14</em></p><h1>Llibreteria al cor de Manresa</h1><p>Llibres Parcir és una llibreria creada l’any 1973.</p>",
+    },
+    image: fakeAsset({ alt: "", width: 2040, height: 3072 }),
+    terms: [VOLUME],
+    authors: [],
+});
+
+export const PDF_INTERVIEW = fakeEntry({
+    slug: "sr-felipe-merino-inaraja",
+    title: "Sr. Felipe Merino Inaraja",
+    body: {
+        format: "html",
+        value: `<a href="${PDF_URL}" class="pdfemb-viewer">Felipe Merino Inaraja</a>`,
+    },
+    terms: [VOLUME],
+    authors: [],
+});
 
 export const CONTENT: WordpressContent = {
-    posts: POSTS,
-    pages: [],
-    categories: [CATEGORY],
-    tags: [],
+    entrevista: [INTERVIEW, PDF_INTERVIEW],
+    prologo: [
+        fakeEntry({
+            slug: "antoni-canete-prologo",
+            title: "Antoni Cañete",
+            terms: [VOLUME],
+            authors: [],
+        }),
+    ],
+    obra: [fakeEntry({ slug: "la-web-de-dios", title: "La web de Dios", terms: [], authors: [] })],
+    agradecimiento: [
+        fakeEntry({
+            slug: "mariano-rajoy-brey",
+            title: "Mariano Rajoy Brey. Presidente del Gobierno",
+            terms: [],
+            authors: [],
+        }),
+    ],
+    pages: [fakeEntry({ slug: "aviso-legal", title: "Aviso legal", terms: [], authors: [] })],
+    volumen: [VOLUME],
 };

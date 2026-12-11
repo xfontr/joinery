@@ -6,6 +6,7 @@
         "mocks/**/*.ts",
         "playwright.config.ts",
         "eslint.config.ts",
-        "eslint.config.spec.ts"
+        "eslint.config.spec.ts",
+        "layers/catalog/shared/resources.d.ts"
     ]
 }
