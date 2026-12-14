@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-12-14T18:52:25.622Z",
+    "syncedAt": "2026-12-14T18:54:09.940Z",
     "milestone": "Testimonios para la Historia",
     "issues": [
         {
@@ -234,8 +234,12 @@
                 "rendering-strategy"
             ],
             "createdAt": "2026-12-11T20:50:36Z",
-            "closedAt": "2026-12-14T18:52:25.622Z",
-            "activity": [],
+            "closedAt": "2026-12-14T18:54:09.940Z",
+            "activity": [
+                "2026-12-14",
+                "2026-12-14",
+                "2026-12-14"
+            ],
             "blockedBy": [
                 {
                     "number": 701,
@@ -348,14 +352,14 @@
             "number": 707,
             "title": "Security hardening, Observability",
             "url": "https://github.com/xfontr/joinery/issues/707",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "observability",
                 "security"
             ],
             "createdAt": "2026-12-11T20:51:14Z",
-            "closedAt": null,
+            "closedAt": "2026-12-14T18:47:10.885Z",
             "activity": [],
             "blockedBy": [
                 {
@@ -365,7 +369,7 @@
                 }
             ],
             "branch": false,
-            "pr": true,
+            "pr": false,
             "owner": false,
             "complexity": 16
         },
@@ -633,7 +637,7 @@
                 {
                     "number": 702,
                     "open": false,
-                    "closedAt": "2026-12-14T18:52:25.622Z"
+                    "closedAt": "2026-12-14T18:54:09.940Z"
                 },
                 {
                     "number": 712,
