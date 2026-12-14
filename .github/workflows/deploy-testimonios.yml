@@ -71,8 +71,6 @@ jobs:
               # Nuxt alone gets the preload: under Nx it reaches the plugin workers, which then fail to start
               working-directory: apps/testimonios
               run: |
-                  curl -sS -A node -o /tmp/probe -D - "https://www.testimoniosparalahistoria.com/wp-content/uploads/2016/05/Sr.-DAURA-I-JORBA-ANTONI-a-publicar.jpg" | head -20; head -c 300 /tmp/probe | od -c | head -5
-                  node -e 'fetch("https://www.testimoniosparalahistoria.com/wp-content/uploads/2016/05/Sr.-DAURA-I-JORBA-ANTONI-a-publicar.jpg").then(async r=>console.log("PROBE", r.status, r.headers.get("content-type"), (await r.arrayBuffer()).byteLength))'
                   pnpm exec nx nuxt-prepare @joinery/testimonios
                   NODE_OPTIONS="$PRELOAD" pnpm exec nuxt build
               env:
