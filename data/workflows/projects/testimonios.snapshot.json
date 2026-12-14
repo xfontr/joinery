@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-12-11T21:00:55.932Z",
+    "syncedAt": "2026-12-14T18:51:05.850Z",
     "milestone": "Testimonios para la Historia",
     "issues": [
         {
@@ -88,6 +88,24 @@
             "pr": false,
             "owner": false,
             "complexity": 16
+        },
+        {
+            "number": 680,
+            "title": "Expose the hidden content types and log wrangler in",
+            "url": "https://github.com/xfontr/joinery/issues/680",
+            "state": "open",
+            "reason": null,
+            "caps": [
+                "content-audit"
+            ],
+            "createdAt": "2026-12-08T21:21:56Z",
+            "closedAt": null,
+            "activity": [],
+            "blockedBy": [],
+            "branch": false,
+            "pr": false,
+            "owner": false,
+            "complexity": null
         },
         {
             "number": 682,
@@ -225,7 +243,7 @@
                     "closedAt": "2026-12-11T21:00:55.932Z"
                 }
             ],
-            "branch": false,
+            "branch": true,
             "pr": false,
             "owner": false,
             "complexity": 13
@@ -250,7 +268,7 @@
                 }
             ],
             "branch": false,
-            "pr": false,
+            "pr": true,
             "owner": false,
             "complexity": null
         },
@@ -274,7 +292,7 @@
                 }
             ],
             "branch": false,
-            "pr": false,
+            "pr": true,
             "owner": false,
             "complexity": null
         },
@@ -298,7 +316,7 @@
                 }
             ],
             "branch": false,
-            "pr": false,
+            "pr": true,
             "owner": false,
             "complexity": null
         },
@@ -306,13 +324,13 @@
             "number": 706,
             "title": "Images",
             "url": "https://github.com/xfontr/joinery/issues/706",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "images"
             ],
             "createdAt": "2026-12-11T20:51:02Z",
-            "closedAt": null,
+            "closedAt": "2026-12-14T18:51:05.850Z",
             "activity": [],
             "blockedBy": [
                 {
@@ -321,7 +339,7 @@
                     "closedAt": "2026-12-11T21:00:55.932Z"
                 }
             ],
-            "branch": false,
+            "branch": true,
             "pr": false,
             "owner": false,
             "complexity": 5
@@ -570,8 +588,8 @@
                 },
                 {
                     "number": 706,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-14T18:51:05.850Z"
                 },
                 {
                     "number": 708,
@@ -678,22 +696,5 @@
             "complexity": 3
         }
     ],
-    "noMilestone": [
-        {
-            "number": 680,
-            "title": "Expose the hidden content types and log wrangler in",
-            "url": "https://github.com/xfontr/joinery/issues/680",
-            "state": "open",
-            "reason": null,
-            "caps": [],
-            "createdAt": "2026-12-08T21:21:56Z",
-            "closedAt": null,
-            "activity": [],
-            "blockedBy": [],
-            "branch": false,
-            "pr": false,
-            "owner": false,
-            "complexity": null
-        }
-    ]
+    "noMilestone": []
 }
