@@ -39,13 +39,6 @@ export default defineNuxtConfig({
                     if (pages[index]?.path.startsWith("/lab")) pages.splice(index, 1);
                 }
             },
-            // One real interview proves a deploy renders from the content source, until the
-            // testimonio-page block lists them all. CI's e2e build has no WordPress, so it skips it
-            "nitro:config": (config) => {
-                if (process.env.NUXT_CONTENT_VENDOR_BASE_URL) {
-                    config.prerender?.routes?.push("/entrevista/antoni-daura-i-jorba/");
-                }
-            },
         },
     },
 
@@ -79,11 +72,25 @@ export default defineNuxtConfig({
             failOnError: true,
             crawlLinks: true,
             // Cloudflare Pages answers a missing file with this one, at status 404
-            routes: ["/", "/404.html", "/robots.txt"],
+            routes: ["/", "/404.html", "/robots.txt", "/sitemap.xml"],
         },
         // Every other path is a file, served free and outside the Functions request quota
         cloudflare: {
-            pages: { defaultRoutes: false, routes: { include: ["/api/*"], exclude: [] } },
+            pages: {
+                defaultRoutes: false,
+                // The prerender alone reads content; a reader's navigation reads `_payload.json`
+                routes: {
+                    include: ["/api/*"],
+                    exclude: [
+                        "/api/testimonios/*",
+                        "/api/obras",
+                        "/api/obras/*",
+                        "/api/cartas",
+                        "/api/volumenes",
+                        "/api/pages/*",
+                    ],
+                },
+            },
         },
     },
 
