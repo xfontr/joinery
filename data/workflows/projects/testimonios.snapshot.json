@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-12-14T18:51:05.850Z",
+    "syncedAt": "2026-12-14T19:02:52.380Z",
     "milestone": "Testimonios para la Historia",
     "issues": [
         {
@@ -243,8 +243,8 @@
                     "closedAt": "2026-12-11T21:00:55.932Z"
                 }
             ],
-            "branch": true,
-            "pr": false,
+            "branch": false,
+            "pr": true,
             "owner": false,
             "complexity": 13
         },
@@ -330,8 +330,12 @@
                 "images"
             ],
             "createdAt": "2026-12-11T20:51:02Z",
-            "closedAt": "2026-12-14T18:51:05.850Z",
-            "activity": [],
+            "closedAt": "2026-12-14T19:02:52.380Z",
+            "activity": [
+                "2026-12-14",
+                "2026-12-14",
+                "2026-12-14"
+            ],
             "blockedBy": [
                 {
                     "number": 701,
@@ -339,7 +343,7 @@
                     "closedAt": "2026-12-11T21:00:55.932Z"
                 }
             ],
-            "branch": true,
+            "branch": false,
             "pr": false,
             "owner": false,
             "complexity": 5
@@ -348,14 +352,14 @@
             "number": 707,
             "title": "Security hardening, Observability",
             "url": "https://github.com/xfontr/joinery/issues/707",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "observability",
                 "security"
             ],
             "createdAt": "2026-12-11T20:51:14Z",
-            "closedAt": null,
+            "closedAt": "2026-12-14T18:47:10.885Z",
             "activity": [],
             "blockedBy": [
                 {
@@ -589,7 +593,7 @@
                 {
                     "number": 706,
                     "open": false,
-                    "closedAt": "2026-12-14T18:51:05.850Z"
+                    "closedAt": "2026-12-14T19:02:52.380Z"
                 },
                 {
                     "number": 708,
