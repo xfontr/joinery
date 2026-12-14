@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-12-14T19:02:52.380Z",
+    "syncedAt": "2026-12-14T19:13:14.384Z",
     "milestone": "Testimonios para la Historia",
     "issues": [
         {
@@ -228,14 +228,18 @@
             "number": 702,
             "title": "Rendering and caching",
             "url": "https://github.com/xfontr/joinery/issues/702",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "rendering-strategy"
             ],
             "createdAt": "2026-12-11T20:50:36Z",
-            "closedAt": null,
-            "activity": [],
+            "closedAt": "2026-12-14T18:54:09.940Z",
+            "activity": [
+                "2026-12-14",
+                "2026-12-14",
+                "2026-12-14"
+            ],
             "blockedBy": [
                 {
                     "number": 701,
@@ -243,8 +247,8 @@
                     "closedAt": "2026-12-11T21:00:55.932Z"
                 }
             ],
-            "branch": false,
-            "pr": true,
+            "branch": true,
+            "pr": false,
             "owner": false,
             "complexity": 13
         },
@@ -330,8 +334,9 @@
                 "images"
             ],
             "createdAt": "2026-12-11T20:51:02Z",
-            "closedAt": "2026-12-14T19:02:52.380Z",
+            "closedAt": "2026-12-14T19:13:14.384Z",
             "activity": [
+                "2026-12-14",
                 "2026-12-14",
                 "2026-12-14",
                 "2026-12-14"
@@ -593,7 +598,7 @@
                 {
                     "number": 706,
                     "open": false,
-                    "closedAt": "2026-12-14T19:02:52.380Z"
+                    "closedAt": "2026-12-14T19:13:14.384Z"
                 },
                 {
                     "number": 708,
@@ -636,8 +641,8 @@
             "blockedBy": [
                 {
                     "number": 702,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-14T18:54:09.940Z"
                 },
                 {
                     "number": 712,

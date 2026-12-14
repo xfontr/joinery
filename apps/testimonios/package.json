@@ -76,6 +76,7 @@
     "@nuxt/ui": "^4.13.1",
     "@nuxtjs/i18n": "catalog:",
     "nuxt": "catalog:",
+    "ofetch": "^1.5.1",
     "rehype-parse": "^9.0.1",
     "rehype-sanitize": "^6.0.0",
     "rehype-stringify": "^10.0.1",

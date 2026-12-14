@@ -63,13 +63,15 @@ const ESCAPED: Entry = fakeEntry({
     terms: [{ ...CIVIL, name: "Civil & Mercantil", description: "Contratos & <obligaciones>" }],
 });
 
+const ENCODED: Entry = fakeEntry({ slug: "il%c2%b7lustre" });
+
 const server = setupServer(
     ...wordpressHandlers(BASE_URL, {
         posts: [...POSTS, GENERATED],
         pages: [BARE_PAGE],
         categories: [CIVIL],
     }),
-    ...wordpressHandlers(SITE_URL, { posts: [ESCAPED] }),
+    ...wordpressHandlers(SITE_URL, { posts: [ESCAPED, ENCODED] }),
 );
 
 const provider = (baseURL = BASE_URL) =>
@@ -132,6 +134,15 @@ describe("the fake WordPress", () => {
         await expect(wordpress.getEntry("posts", "post-2")).resolves.toEqual(POSTS[1]);
         await expect(wordpress.getEntry("posts", "missing")).rejects.toBeInstanceOf(NotFoundError);
     });
+
+    it.each(["il·lustre", "il%c2%b7lustre"])(
+        "finds a non-ASCII slug WordPress stores encoded, asked as %s",
+        async (slug) => {
+            await expect((await provider(SITE_URL)).getEntry("posts", slug)).resolves.toEqual(
+                ENCODED,
+            );
+        },
+    );
 
     it("filters entries by term, so a category listing doesn't serve every post", async () => {
         const { items } = await (
