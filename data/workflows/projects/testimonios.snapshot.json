@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-12-11T21:00:55.932Z",
+    "syncedAt": "2026-12-14T18:44:32.108Z",
     "milestone": "Testimonios para la Historia",
     "issues": [
         {
@@ -88,6 +88,24 @@
             "pr": false,
             "owner": false,
             "complexity": 16
+        },
+        {
+            "number": 680,
+            "title": "Expose the hidden content types and log wrangler in",
+            "url": "https://github.com/xfontr/joinery/issues/680",
+            "state": "open",
+            "reason": null,
+            "caps": [
+                "content-audit"
+            ],
+            "createdAt": "2026-12-08T21:21:56Z",
+            "closedAt": null,
+            "activity": [],
+            "blockedBy": [],
+            "branch": false,
+            "pr": false,
+            "owner": false,
+            "complexity": null
         },
         {
             "number": 682,
@@ -225,7 +243,7 @@
                     "closedAt": "2026-12-11T21:00:55.932Z"
                 }
             ],
-            "branch": false,
+            "branch": true,
             "pr": false,
             "owner": false,
             "complexity": 13
@@ -234,14 +252,16 @@
             "number": 703,
             "title": "Build the content components on Nuxt UI",
             "url": "https://github.com/xfontr/joinery/issues/703",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "component-kit"
             ],
             "createdAt": "2026-12-11T20:50:46Z",
-            "closedAt": null,
-            "activity": [],
+            "closedAt": "2026-12-14T18:44:32.108Z",
+            "activity": [
+                "2026-12-11"
+            ],
             "blockedBy": [
                 {
                     "number": 701,
@@ -321,7 +341,7 @@
                     "closedAt": "2026-12-11T21:00:55.932Z"
                 }
             ],
-            "branch": false,
+            "branch": true,
             "pr": false,
             "owner": false,
             "complexity": 5
@@ -374,8 +394,8 @@
                 },
                 {
                     "number": 703,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-14T18:44:32.108Z"
                 },
                 {
                     "number": 704,
@@ -411,8 +431,8 @@
             "blockedBy": [
                 {
                     "number": 703,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-14T18:44:32.108Z"
                 },
                 {
                     "number": 704,
@@ -445,8 +465,8 @@
             "blockedBy": [
                 {
                     "number": 703,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-14T18:44:32.108Z"
                 },
                 {
                     "number": 704,
@@ -487,8 +507,8 @@
                 },
                 {
                     "number": 703,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-14T18:44:32.108Z"
                 },
                 {
                     "number": 704,
@@ -555,8 +575,8 @@
                 },
                 {
                     "number": 703,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-14T18:44:32.108Z"
                 },
                 {
                     "number": 704,
@@ -678,22 +698,5 @@
             "complexity": 3
         }
     ],
-    "noMilestone": [
-        {
-            "number": 680,
-            "title": "Expose the hidden content types and log wrangler in",
-            "url": "https://github.com/xfontr/joinery/issues/680",
-            "state": "open",
-            "reason": null,
-            "caps": [],
-            "createdAt": "2026-12-08T21:21:56Z",
-            "closedAt": null,
-            "activity": [],
-            "blockedBy": [],
-            "branch": false,
-            "pr": false,
-            "owner": false,
-            "complexity": null
-        }
-    ]
+    "noMilestone": []
 }
