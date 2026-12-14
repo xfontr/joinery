@@ -75,17 +75,17 @@
             :style="{ left: `${tip.x}px`, top: `${tip.y}px` }"
         >
             <b class="block text-control font-semibold text-highlighted">{{ tip.name }}</b>
-            <span class="block text-meta text-muted">{{ tip.role }}</span>
+            <span v-if="tip.role" class="block text-meta text-muted">{{ tip.role }}</span>
         </div>
     </section>
 </template>
 
 <script setup lang="ts">
-import type { Protagonist } from "~/types/Protagonist";
+import type { ProtagonistPortrait } from "~/types/ProtagonistPortrait";
 
 interface Props {
     /** Best known first: the first ones fill the corner the close-up shows. */
-    people: Protagonist[];
+    people: ProtagonistPortrait[];
     eyebrow?: string;
     /** Opens on the whole wall and glides in to the big faces once, on its own. */
     intro?: boolean;
@@ -103,14 +103,14 @@ const INTRO_DELAY_MS = 1800;
 const field = computed(() => wallField(props.people, COLS, ROWS, ZOOM));
 const chosen = ref<boolean>();
 const near = computed(() => chosen.value ?? !props.intro);
-const tip = ref<{ name: string; role: string; x: number; y: number }>();
+const tip = ref<{ name: string; role?: string; x: number; y: number }>();
 
 const zoom = (value: boolean): void => {
     chosen.value = value;
     tip.value = undefined;
 };
 
-const showTip = (person: Protagonist, tile: HTMLElement): void => {
+const showTip = (person: ProtagonistPortrait, tile: HTMLElement): void => {
     const box = tile.getBoundingClientRect();
 
     tip.value = {

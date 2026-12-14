@@ -39,6 +39,13 @@ export default defineNuxtConfig({
                     if (pages[index]?.path.startsWith("/lab")) pages.splice(index, 1);
                 }
             },
+            // One real interview proves a deploy renders from the content source, until the
+            // testimonio-page block lists them all. CI's e2e build has no WordPress, so it skips it
+            "nitro:config": (config) => {
+                if (process.env.NUXT_CONTENT_VENDOR_BASE_URL) {
+                    config.prerender?.routes?.push("/entrevista/antoni-daura-i-jorba/");
+                }
+            },
         },
     },
 

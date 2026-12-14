@@ -1,6 +1,6 @@
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { Protagonist } from "~/types/Protagonist";
+import type { ProtagonistPortrait } from "~/types/ProtagonistPortrait";
 import Portada from "./Portada.vue";
 
 const PEOPLE = Array.from(
@@ -10,7 +10,7 @@ const PEOPLE = Array.from(
             name: `Persona ${index}`,
             role: `Cargo ${index}`,
             image: `/f/${index}.jpg`,
-        }) satisfies Protagonist,
+        }) satisfies ProtagonistPortrait,
 );
 
 const stubMotion = (reduced: boolean) =>

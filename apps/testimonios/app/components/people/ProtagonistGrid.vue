@@ -56,10 +56,10 @@
 
 <script setup lang="ts">
 import { ULink } from "#components";
-import type { Protagonist } from "~/types/Protagonist";
+import type { ProtagonistPortrait } from "~/types/ProtagonistPortrait";
 
 interface Props {
-    people: Protagonist[];
+    people: ProtagonistPortrait[];
     eyebrow?: string;
 }
 
@@ -72,7 +72,7 @@ const found = computed(() => {
 
     return term
         ? props.people.filter((person) =>
-              normalizeText(`${person.name} ${person.role}`).includes(term),
+              normalizeText(`${person.name} ${person.role ?? ""}`).includes(term),
           )
         : props.people;
 });

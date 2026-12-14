@@ -1,7 +1,7 @@
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import type { DOMWrapper } from "@vue/test-utils";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { Protagonist } from "~/types/Protagonist";
+import type { ProtagonistPortrait } from "~/types/ProtagonistPortrait";
 import AzIndex from "./AzIndex.vue";
 
 const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
@@ -14,7 +14,7 @@ const PEOPLE = [...LETTERS].flatMap((letter) =>
                 name: `${letter}lvaro ${index}`,
                 role: `Cargo ${letter}${index}`,
                 image: `/f/${letter}${index}.jpg`,
-            }) satisfies Protagonist,
+            }) satisfies ProtagonistPortrait,
     ),
 );
 
@@ -31,7 +31,7 @@ describe("A–Z index", () => {
             { name: "Ángel Font", role: "", image: "/1.jpg" },
             { name: "Beatriz", role: "", image: "/2.jpg" },
             { name: "Albert", role: "", image: "/3.jpg" },
-        ] satisfies Protagonist[];
+        ] satisfies ProtagonistPortrait[];
         const wrapper = await mountSuspended(AzIndex, { props: { people } });
 
         const firstGroup = wrapper

@@ -73,10 +73,10 @@
 </template>
 
 <script setup lang="ts">
-import type { Protagonist } from "~/types/Protagonist";
+import type { ProtagonistPortrait } from "~/types/ProtagonistPortrait";
 
 interface Props {
-    people: Protagonist[];
+    people: ProtagonistPortrait[];
 }
 
 const props = defineProps<Props>();
@@ -91,7 +91,7 @@ const found = computed(() => {
     const term = normalizeText(query.value.trim());
     const matches = term
         ? props.people.filter((person) =>
-              normalizeText(`${person.name} ${person.role}`).includes(term),
+              normalizeText(`${person.name} ${person.role ?? ""}`).includes(term),
           )
         : props.people;
 

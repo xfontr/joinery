@@ -30,3 +30,10 @@ at,script,command,target,flags,area,caller,exit,outcome,error,ms
 2026-12-11,tasks,unused:check,,outputStyle,testimonios,claude-code,0,ok,,524
 2026-12-11,tasks,unused:check,,outputStyle,testimonios,claude-code,0,ok,,5388
 2026-12-11,tasks,unused:check,,outputStyle,testimonios,claude-code,0,ok,,462
+2026-12-11,issue,brief,,,repo,claude-code,0,ok,,2243
+2026-12-11,issue,pick,,,testimonios,claude-code,0,ok,,10669
+2026-12-11,issue,brief,,,testimonios,claude-code,0,ok,,1661
+2026-12-11,issue,pick,,,testimonios,claude-code,0,ok,,14337
+2026-12-11,issue,brief,,,testimonios,claude-code,0,ok,,1784
+2026-12-11,issue,pick,,,testimonios,claude-code,0,ok,,14168
+2026-12-14,workflow,next,testimonios,,repo,claude-code,0,ok,,1641

@@ -22,3 +22,6 @@ What in the workflow worked and what went wrong. The format and when to write ar
 - 2026-12-11 · rule · #675 · Data before taste paid off after the fact: 44% of sampled interviews are only a PDF link and 95% carry no role, which the approved lab's index assumes
 - 2026-12-11 · estimate · #675 · 19 SP, about 3 h from pick to PR; most of it the slow crawl of the live site
 - 2026-12-11 · estimate · #690 · 8 SP, about 1 h from pick to PR; the lab already held every value, so brand:extract only filled radius and error, and the lab's class names needed the tailwind lint scoped off `app/lab`
+- 2026-12-11 · friction · #701 · `@joinery/content` held only WordPress's four built-in types, so a site with custom post types needed the package opened first (the 2026-10 audit's Q1 and Q2)
+- 2026-12-11 · friction · #701 · built before its ticket existed, on a `prebuild/` branch the commit-msg hook refuses, so the staged work had to be carried onto the ticket branch by hand
+- 2026-12-11 · estimate · #701 · 21 SP, about 2 h 30 min from start to PR; most of it the custom-type support in the package and the dev sample read from the live site's HTML

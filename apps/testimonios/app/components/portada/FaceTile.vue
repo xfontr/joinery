@@ -18,10 +18,10 @@
 </template>
 
 <script setup lang="ts">
-import type { Protagonist } from "~/types/Protagonist";
+import type { ProtagonistPortrait } from "~/types/ProtagonistPortrait";
 
 interface Props {
-    person: Protagonist;
+    person: ProtagonistPortrait;
     /** Already shown large: rings on hover instead of growing. */
     steady?: boolean;
     /** Hidden at some widths, so it loads only where it shows. */

@@ -1,13 +1,13 @@
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { describe, expect, it } from "vitest";
-import type { Protagonist } from "~/types/Protagonist";
+import type { ProtagonistPortrait } from "~/types/ProtagonistPortrait";
 import ProtagonistGrid from "./ProtagonistGrid.vue";
 
 const PEOPLE = [
     { name: "Adolfo Suárez", role: "Presidente del Gobierno", image: "/f/1.jpg" },
     { name: "Julia Otero", role: "Periodista", image: "/f/2.jpg", to: "/entrevista/julia-otero/" },
     { name: "Iñaki Gabilondo", role: "Periodista", image: "/f/3.jpg" },
-] satisfies Protagonist[];
+] satisfies ProtagonistPortrait[];
 
 const mountGrid = () =>
     mountSuspended(ProtagonistGrid, {

@@ -48,5 +48,8 @@
     },
     "books": {
         "number": "Nº"
+    },
+    "testimonio": {
+        "pdf": "Leer el testimonio (PDF)"
     }
 }
