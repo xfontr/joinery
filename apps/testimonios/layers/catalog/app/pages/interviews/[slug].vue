@@ -3,6 +3,13 @@
         <p>{{ volumes }}</p>
         <h1>{{ testimonio.name }}</h1>
         <p v-if="testimonio.role">{{ testimonio.role }}</p>
+        <CatalogPicture
+            v-if="testimonio.portrait"
+            :picture="testimonio.portrait"
+            sizes="240px"
+            decorative
+            priority
+        />
         <!-- eslint-disable-next-line vue/no-v-html -- sanitised on the server by toSafeHtml -->
         <div v-if="testimonio.body.format === 'html'" v-html="testimonio.body.html" />
         <a v-else :href="testimonio.body.url">{{ $t("testimonio.pdf") }}</a>

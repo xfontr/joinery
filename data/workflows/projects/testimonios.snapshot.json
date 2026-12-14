@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-12-14T18:54:09.940Z",
+    "syncedAt": "2026-12-14T19:13:14.384Z",
     "milestone": "Testimonios para la Historia",
     "issues": [
         {
@@ -328,14 +328,19 @@
             "number": 706,
             "title": "Images",
             "url": "https://github.com/xfontr/joinery/issues/706",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "images"
             ],
             "createdAt": "2026-12-11T20:51:02Z",
-            "closedAt": null,
-            "activity": [],
+            "closedAt": "2026-12-14T19:13:14.384Z",
+            "activity": [
+                "2026-12-14",
+                "2026-12-14",
+                "2026-12-14",
+                "2026-12-14"
+            ],
             "blockedBy": [
                 {
                     "number": 701,
@@ -344,7 +349,7 @@
                 }
             ],
             "branch": false,
-            "pr": true,
+            "pr": false,
             "owner": false,
             "complexity": 5
         },
@@ -592,8 +597,8 @@
                 },
                 {
                     "number": 706,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-14T19:13:14.384Z"
                 },
                 {
                     "number": 708,
