@@ -16,7 +16,8 @@ Testimonios para la Historia, a website rebuild (Nuxt 4).
 
 `pnpm dev` preloads [`mocks/server.ts`](./mocks/server.ts), an MSW fake of WordPress serving
 [`mocks/content.json`](./mocks/content.json). An unknown slug is a `404`, and any request to
-testimoniosparalahistoria.com fails as a network error, so dev never reaches the live site. E2E
+testimoniosparalahistoria.com fails as a network error, so dev never reaches the live site. The one
+exception is a `GET` under `/wp-content/uploads/`, which the image module reads to resize. E2E
 preloads its own fake from [`e2e/server.ts`](./e2e/server.ts), seeded from
 [`e2e/fakes.ts`](./e2e/fakes.ts).
 
@@ -41,6 +42,26 @@ would be the HTML scrape [0051](../../docs/decisions/0051-testimonios-discovery.
 A build with `NUXT_CONTENT_VENDOR_BASE_URL` set prerenders `/entrevista/antoni-daura-i-jorba/`, the
 proof that a deploy renders from the content source until `testimonio-page` lists every interview.
 CI's e2e build sets none, and serves the page at runtime instead.
+
+## Images
+
+Portraits and covers stay on the WordPress host and reach the page through
+[`CatalogPicture`](./layers/catalog/app/components/CatalogPicture.vue), on `@nuxt/image`'s
+`ipxStatic` provider as in marina-roustan: the prerender writes each rendition a page asks for under
+`_ipx/`, so Cloudflare Pages serves it as a file and no image service is paid for or provisioned.
+The [`catalog`](./layers/catalog/nuxt.config.ts) layer sets it, since the `cloudflare_pages` preset
+would otherwise resolve to `none` and ship WordPress's originals; `pnpm dev` uses `ipx`.
+
+- Every rendition is a file, and the free plan caps a deploy at 20,000. About 6,100 pages and their
+  payloads take some 12,200, so a picture gets **one** rendition per frame size, at twice that size
+  (`densities="x2"`): 5,800 interview portraits at one size each still fit, at two they wouldn't.
+- Every picture sets its stored `width` and `height`; one WordPress keeps no size for is dropped.
+- Quality 70 and WebP. The files keep the source's extension, so Cloudflare labels them
+  `image/jpeg` or `image/png`, which browsers sniff past for images.
+- The picture at the top of a page takes `priority` (`fetchpriority="high"`); every other is
+  `loading="lazy"`.
+- `/_ipx/*` is cached a day: a rendition's name carries no hash, so a replaced upload shows within
+  a day of the next deploy.
 
 ## Baseline
 
