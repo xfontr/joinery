@@ -96,6 +96,15 @@ project with `wrangler pages deploy`
 
 - The preset writes a `_routes.json` that sends only `/api/*` to the Function; every other request
   is a file, outside the free plan's 100,000 Function requests a day.
+- The preset also writes the route-rule headers, `@joinery/nuxt`'s `security` set included, to
+  `dist/_headers`. [`e2e/security.spec.ts`](./e2e/security.spec.ts) pins them. The CSP limits
+  framing, plugins, `<base>` and form targets only, so Turnstile and the WordPress uploads host load
+  without an allowlist.
+- A Pages Function can't bind Cloudflare's rate limiter, so `/api/*` has no limit in code. At
+  cutover the free plan's one rate-limiting rule (per IP, 10-second window) goes on `/api/contact`
+  in the testimoniosparalahistoria.com zone's dashboard; a `pages.dev` host has no zone to hold it.
+- No telemetry is wired, as on [marina-roustan](../marina-roustan/README.md), so no reader data is
+  sent anywhere.
 - Cloudflare answers a missing path with `dist/404.html` at status 404.
 - `NUXT_SITE_ENV` is set by the workflow at build time, since a prerendered page bakes it in.
 - The free plan caps a deploy at 20,000 files; [0051](../../docs/decisions/0051-testimonios-discovery.md)
