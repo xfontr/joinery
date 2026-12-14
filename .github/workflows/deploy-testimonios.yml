@@ -4,6 +4,9 @@ on:
     push:
         branches: [master]
     pull_request:
+    # WordPress sends no webhook, so a scheduled build is how an edit there reaches readers.
+    schedule:
+        - cron: "0 5 */3 * *"
     workflow_dispatch:
 
 permissions:
@@ -34,7 +37,7 @@ jobs:
                   PR_NUMBER: ${{ github.event.pull_request.number }}
               run: |
                   case "$GITHUB_EVENT_NAME" in
-                      workflow_dispatch)
+                      workflow_dispatch | schedule)
                           changed=true ;;
                       pull_request)
                           # Fork and Dependabot PRs get no repo secrets.

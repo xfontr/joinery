@@ -38,9 +38,40 @@ prerender them from. Until then, every deploy build preloads the dev mock (`NODE
 read the live site, with nothing to change in the app. No snapshot of the site is committed: it
 would be the HTML scrape [0051](../../docs/decisions/0051-testimonios-discovery.md) turned down.
 
-A build with `NUXT_CONTENT_VENDOR_BASE_URL` set prerenders `/entrevista/antoni-daura-i-jorba/`, the
-proof that a deploy renders from the content source until `testimonio-page` lists every interview.
-CI's e2e build sets none, and serves the page at runtime instead.
+## Rendering
+
+Every page is a file. Cloudflare Pages has no `isr`, so nothing in between: a page is prerendered at
+build time or it is a `404`.
+
+| Route | Mode |
+| --- | --- |
+| `/`, `/404.html`, `/robots.txt`, `/sitemap.xml` | Prerendered, from `nitro.prerender.routes` |
+| `/entrevista/:slug/`, `/prologo/:slug/` | Prerendered. [`modules/rendering.ts`](./modules/rendering.ts) lists every slug from WordPress, about 116 list requests |
+| Every other page | Prerendered when `crawlLinks` reaches it from one above |
+| `/api/testimonios/**`, `/api/obras/**`, `/api/cartas`, `/api/volumenes`, `/api/pages/**` | Build time only, excluded from the Function. A page's data ships in its `_payload.json` |
+| Any other `/api/*`, the contact `POST` and Nuxt UI's icons among them | Live, on the Function |
+
+- `"/**": { prerender: true }` tells the client every page has a `_payload.json`, and keeps the
+  ~6,000 routes out of the app manifest every visitor downloads.
+- A build only lists slugs with `NUXT_CONTENT_VENDOR_BASE_URL` set. CI's e2e build sets none and
+  serves the pages at runtime from its fakes.
+- Each page is two files, `index.html` and `_payload.json`: about 12,200 at
+  [0051](../../docs/decisions/0051-testimonios-discovery.md)'s 6,100 pages, under the free plan's
+  20,000 a deploy. `wrangler pages deploy` refuses a deploy past it, and the live one stays.
+
+### How a WordPress edit reaches readers
+
+WordPress sends no webhook, so an edit waits for the next production build:
+
+| Trigger | When |
+| --- | --- |
+| Schedule | Every third day at 05:00 UTC, the cron in [`deploy-testimonios.yml`](../../.github/workflows/deploy-testimonios.yml) |
+| By hand | *Run workflow* on `Deploy / Testimonios`, for an urgent correction |
+| A merge to `master` | Whenever the app changes |
+
+Cloudflare Pages swaps every file at once on deploy, so no stale page outlives it. A WordPress
+plugin calling GitHub's `workflow_dispatch` on publish would make it immediate; it needs a GitHub
+token stored in WordPress, which is the owner's call.
 
 ## Baseline
 
@@ -92,11 +123,9 @@ project with `wrangler pages deploy`
 | --- | --- |
 | Push to `master` | Production, when [`deploy-ignore.sh`](./deploy-ignore.sh) finds a relevant change |
 | Pull request | A preview on the `pr-<number>` branch, listed in the PR's previews comment ([`pr-previews.yml`](../../.github/workflows/pr-previews.yml)) |
-| By hand | Production, the way a WordPress edit reaches the site |
+| Every third day, or by hand | Production, the way a WordPress edit reaches the site ([how](#how-a-wordpress-edit-reaches-readers)) |
 
-- The preset writes a `_routes.json` that sends only `/api/*` to the Function; every other request
-  is a file, outside the free plan's 100,000 Function requests a day.
+- The preset writes a `_routes.json` that sends only the live `/api/*` routes to the Function;
+  every other request is a file, outside the free plan's 100,000 Function requests a day.
 - Cloudflare answers a missing path with `dist/404.html` at status 404.
 - `NUXT_SITE_ENV` is set by the workflow at build time, since a prerendered page bakes it in.
-- The free plan caps a deploy at 20,000 files; [0051](../../docs/decisions/0051-testimonios-discovery.md)
-  measured the site at about 6,100 pages.
