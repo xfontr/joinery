@@ -25,3 +25,5 @@ What in the workflow worked and what went wrong. The format and when to write ar
 - 2026-12-11 · friction · #701 · `@joinery/content` held only WordPress's four built-in types, so a site with custom post types needed the package opened first (the 2026-10 audit's Q1 and Q2)
 - 2026-12-11 · friction · #701 · built before its ticket existed, on a `prebuild/` branch the commit-msg hook refuses, so the staged work had to be carried onto the ticket branch by hand
 - 2026-12-11 · estimate · #701 · 21 SP, about 2 h 30 min from start to PR; most of it the custom-type support in the package and the dev sample read from the live site's HTML
+- 2026-12-14 · friction · #702 · the fake WordPress matched slugs byte for byte, so a prologue whose slug WordPress stores percent-encoded (`il%c2%b7lustre`) 404'd once the prerender listed every slug; it now decodes both sides as WordPress does
+- 2026-12-14 · estimate · #702 · 13 SP, about 1 h of work from pick to PR (split over a usage-limit pause); #701 had already put every page on files and `/api/*` on the Function, so the points ran high and the work was the slug listing, the content routes' exclusion and the rebuild cron
