@@ -46,10 +46,16 @@ export default defineNuxtConfig({
         typeCheck: "build",
     },
 
+    // Every page is a folder's `index.html`, so a link without the slash costs a redirect
+    experimental: {
+        defaults: { nuxtLink: { trailingSlash: "append" } },
+    },
+
     // `NUXT_SITE_ENV` overrides `env`, and anything but `production` is served `noindex`
     site: {
         url: "https://www.testimoniosparalahistoria.com",
         name: "Testimonios para la Historia",
+        trailingSlash: true,
         env: "preview",
     },
 

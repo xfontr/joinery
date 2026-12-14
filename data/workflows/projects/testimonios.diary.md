@@ -29,3 +29,4 @@ What in the workflow worked and what went wrong. The format and when to write ar
 - 2026-12-14 · estimate · #707 · 2 SP, about 20 min of work from pick to PR, spread over a usage-limit pause
 - 2026-12-14 · friction · #702 · the fake WordPress matched slugs byte for byte, so a prologue whose slug WordPress stores percent-encoded (`il%c2%b7lustre`) 404'd once the prerender listed every slug; it now decodes both sides as WordPress does
 - 2026-12-14 · estimate · #702 · 13 SP, about 1 h of work from pick to PR (split over a usage-limit pause); #701 had already put every page on files and `/api/*` on the Function, so the points ran high and the work was the slug listing, the content routes' exclusion and the rebuild cron
+- 2026-12-14 · estimate · #703 · 21 SP with #704 and #705, about 3 h of work from pick to PR plus a wait on #701; the kit was prebuilt before sign-off, and the review pass found four fixes (zoom label, Escape focus, a repeated cover alt, an unused prop)

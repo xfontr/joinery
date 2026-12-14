@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-12-14T18:54:09.940Z",
+    "syncedAt": "2026-12-14T19:16:34.213Z",
     "milestone": "Testimonios para la Historia",
     "issues": [
         {
@@ -256,14 +256,17 @@
             "number": 703,
             "title": "Build the content components on Nuxt UI",
             "url": "https://github.com/xfontr/joinery/issues/703",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "component-kit"
             ],
             "createdAt": "2026-12-11T20:50:46Z",
-            "closedAt": null,
-            "activity": [],
+            "closedAt": "2026-12-14T19:16:34.213Z",
+            "activity": [
+                "2026-12-11",
+                "2026-12-14"
+            ],
             "blockedBy": [
                 {
                     "number": 701,
@@ -272,7 +275,7 @@
                 }
             ],
             "branch": false,
-            "pr": true,
+            "pr": false,
             "owner": false,
             "complexity": null
         },
@@ -396,8 +399,8 @@
                 },
                 {
                     "number": 703,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-14T19:16:34.213Z"
                 },
                 {
                     "number": 704,
@@ -433,8 +436,8 @@
             "blockedBy": [
                 {
                     "number": 703,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-14T19:16:34.213Z"
                 },
                 {
                     "number": 704,
@@ -467,8 +470,8 @@
             "blockedBy": [
                 {
                     "number": 703,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-14T19:16:34.213Z"
                 },
                 {
                     "number": 704,
@@ -509,8 +512,8 @@
                 },
                 {
                     "number": 703,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-14T19:16:34.213Z"
                 },
                 {
                     "number": 704,
@@ -577,8 +580,8 @@
                 },
                 {
                     "number": 703,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-14T19:16:34.213Z"
                 },
                 {
                     "number": 704,

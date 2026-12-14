@@ -69,6 +69,7 @@
     }
   },
   "dependencies": {
+    "@iconify-json/lucide": "^1.2.160",
     "@joinery/content": "workspace:*",
     "@joinery/nuxt": "workspace:*",
     "@nuxt/fonts": "catalog:",
