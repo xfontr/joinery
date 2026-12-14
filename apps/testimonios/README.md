@@ -87,6 +87,9 @@ would otherwise resolve to `none` and ship WordPress's originals; `pnpm dev` use
   payloads take some 12,200, so a picture gets **one** rendition per frame size, at twice that size
   (`densities="x2"`): 5,800 interview portraits at one size each still fit, at two they wouldn't.
 - Every picture sets its stored `width` and `height`; one WordPress keeps no size for is dropped.
+- An upload IPX can't read, such as one WordPress links but no longer holds, is logged as
+  `[images] no rendition` and skipped, so the page shows a broken picture and the deploy goes on.
+  The sample's ROMERO I TOMÀS portrait is one.
 - Quality 70 and WebP. The files keep the source's extension, so Cloudflare labels them
   `image/jpeg` or `image/png`, which browsers sniff past for images.
 - The picture at the top of a page takes `priority` (`fetchpriority="high"`); every other is

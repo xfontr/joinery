@@ -9,6 +9,20 @@ export default defineNuxtConfig({
         domains: ["www.testimoniosparalahistoria.com"],
     },
 
+    nitro: {
+        hooks: {
+            // An upload IPX can't read, such as one WordPress links but no longer holds, leaves one
+            // broken picture, as on the live site, instead of failing the whole deploy
+            "prerender:generate": (route, nitro) => {
+                if (!route.route.startsWith("/_ipx/") || !route.error) return;
+
+                nitro.logger.warn(`[images] no rendition, the upload failed: ${route.route}`);
+                route.error = undefined;
+                route.skip = true;
+            },
+        },
+    },
+
     routeRules: {
         "/_ipx/**": { headers: { "cache-control": "public, max-age=86400" } },
     },
