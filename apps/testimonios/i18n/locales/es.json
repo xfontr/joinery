@@ -51,5 +51,28 @@
     },
     "testimonio": {
         "pdf": "Leer el testimonio (PDF)"
+    },
+    "contactForm": {
+        "name": "Nombre",
+        "email": "Correo electrónico",
+        "message": "Mensaje",
+        "consent": "Acepto que Testimonios para la Historia use estos datos solo para responderme.",
+        "submit": "Enviar mensaje",
+        "errors": {
+            "required": "Falta este dato.",
+            "invalid": "Revise este dato, no parece válido.",
+            "long": "Es demasiado largo."
+        },
+        "success": {
+            "title": "Mensaje enviado",
+            "description": "Gracias. Le responderemos en breve."
+        },
+        "error": {
+            "title": "No hemos podido recibir su mensaje",
+            "description": "El fallo no es suyo y lo que ha escrito sigue aquí. Vuelva a intentarlo en unos minutos o llámenos al 931 599 477."
+        }
+    },
+    "formHoneypot": {
+        "label": "Deje este campo vacío"
     }
 }
