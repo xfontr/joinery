@@ -49,10 +49,16 @@ export const projectsWithCoverage = async (): Promise<ProjectTarget[]> => {
         await nx(["show", "projects", "--with-target", TARGET, "--json"]),
     ) as string[];
 
-    return Promise.all(
-        names.map(async (name) => {
-            const project = JSON.parse(await nx(["show", "project", name, "--json"])) as NxProject;
-            return { name, root: project.root, outputs: project.targets[TARGET]?.outputs ?? [] };
-        }),
-    );
+    // One Nx boot at a time: a dozen at once is the load the one-heavy-command rule forbids
+    const projects: ProjectTarget[] = [];
+    for (const name of names) {
+        // eslint-disable-next-line no-await-in-loop -- sequential on purpose, see above
+        const project = JSON.parse(await nx(["show", "project", name, "--json"])) as NxProject;
+        projects.push({
+            name,
+            root: project.root,
+            outputs: project.targets[TARGET]?.outputs ?? [],
+        });
+    }
+    return projects;
 };

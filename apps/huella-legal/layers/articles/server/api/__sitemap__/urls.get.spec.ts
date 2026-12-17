@@ -1,8 +1,7 @@
 import { fakeAuthor, fakeEntry, fakeTerm } from "@joinery/content/testing";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { ArticleSummary } from "#layers/articles/shared/types/ArticleSummary";
-import type { Category } from "#layers/articles/shared/types/Category";
-import { toArticleSummary, toCategory } from "#layers/articles/server/mappers/articleSummary";
+import { toArticleSummary } from "#layers/articles/server/mappers/articleSummary";
 
 interface SitemapUrl {
     loc: string;
@@ -13,7 +12,6 @@ const AUTHOR = fakeAuthor({ slug: "ana-ruiz" });
 
 const nitro = vi.hoisted(() => ({
     index: [] as ArticleSummary[],
-    categories: [] as Category[],
     getEntry: vi.fn(),
 }));
 
@@ -28,10 +26,6 @@ vi.mock("#layers/articles/server/services/articleIndex", () => ({
     getArticleIndex: () => Promise.resolve(nitro.index),
 }));
 
-vi.mock("#layers/articles/server/services/categories", () => ({
-    getCategories: () => Promise.resolve(nitro.categories),
-}));
-
 const handler = (await import("./urls.get")).default as unknown as (
     event: unknown,
 ) => Promise<SitemapUrl[]>;
@@ -42,11 +36,15 @@ beforeEach(() => {
     vi.clearAllMocks();
     nitro.index = [
         toArticleSummary(
-            fakeEntry({ slug: "la-culpa", updatedAt: "2025-05-02T08:00:00Z", authors: [AUTHOR] }),
+            fakeEntry({
+                slug: "la-culpa",
+                updatedAt: "2025-05-02T08:00:00Z",
+                authors: [AUTHOR],
+                terms: [fakeTerm({ slug: "penal" })],
+            }),
         ),
         toArticleSummary(fakeEntry({ slug: "borrador", seo: { noindex: true } })),
     ];
-    nitro.categories = [toCategory(fakeTerm({ slug: "penal", seo: { noindex: true } }))];
     nitro.getEntry.mockImplementation((_resource: string, slug: string) =>
         Promise.resolve(fakeEntry({ slug, seo: { noindex: slug === "oculta" } })),
     );
@@ -64,10 +62,10 @@ describe("GET /api/__sitemap__/urls", () => {
         );
     });
 
-    it("leaves out a hidden category's área", async () => {
-        nitro.categories = [toCategory(fakeTerm({ slug: "consultas" }))];
+    it("leaves out an área no listed article is filed under, which /areas/ never links", async () => {
+        nitro.index = [toArticleSummary(fakeEntry({ slug: "suelta", terms: [] }))];
 
-        expect(await locs()).not.toContain("/areas/consultas/");
+        expect((await locs()).filter((loc) => loc.startsWith("/areas/"))).toEqual([]);
     });
 
     it("leaves out a post or a page the CMS marks noindex", async () => {

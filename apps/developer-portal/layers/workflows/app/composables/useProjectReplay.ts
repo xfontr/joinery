@@ -22,12 +22,16 @@ export const useProjectReplay = (base: ComputedRef<ProjectView | undefined>) => 
         get: () => Math.min(picked.value ?? Number.MAX_SAFE_INTEGER, days.value.length - 1),
         set: (index: number) => (picked.value = index >= days.value.length - 1 ? null : index),
     });
+    const { $i18n } = useNuxtApp();
     const isLatest = computed(() => dayIndex.value >= days.value.length - 1);
     const dayLabel = computed(() => {
         const day = days.value[dayIndex.value];
         if (!day) return "";
 
-        return isLatest.value ? `${calendarDay(day)} · today` : calendarDay(day);
+        // The last day is the sync's, which on the deployed site can be weeks before today
+        return isLatest.value
+            ? $i18n.t("workflowReplay.synced", { day: calendarDay(day) })
+            : calendarDay(day);
     });
 
     const view = computed(() => {

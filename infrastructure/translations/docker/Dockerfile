@@ -1,4 +1,5 @@
-ARG NODE_IMAGE=node:22.22.3-alpine3.24
+# Major matches .nvmrc, so the image runs the Node the specs run on.
+ARG NODE_IMAGE=node:26-alpine
 
 FROM ${NODE_IMAGE} AS deps
 

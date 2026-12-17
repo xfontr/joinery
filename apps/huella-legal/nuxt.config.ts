@@ -195,7 +195,7 @@ export default defineNuxtConfig({
                 app: {
                     name: "@joinery/huella-legal",
                     version: COMMIT ?? "0.0.0",
-                    environment: "development",
+                    environment: "",
                 },
             },
 

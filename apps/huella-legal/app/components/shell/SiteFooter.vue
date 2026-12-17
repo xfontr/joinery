@@ -82,7 +82,8 @@ const linked = computed<FooterColumn[]>(() =>
     })),
 );
 
-const year = new Date().getFullYear();
+// The server's year travels with the payload, so a page cached across New Year hydrates without a mismatch
+const year = useState("footer-year", () => new Date().getFullYear());
 
 const ICON_LINK = "rounded-full hover:bg-elevated focus-visible:outline-ivory-50";
 </script>

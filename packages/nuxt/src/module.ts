@@ -1,4 +1,4 @@
-import { defineNuxtModule } from "@nuxt/kit";
+import { defineNuxtModule, hasNuxtModule } from "@nuxt/kit";
 import type { ModuleDependencies, Nuxt } from "@nuxt/schema";
 import type { Feature } from "./feature";
 import cachedFetch from "#features/cachedFetch/module";
@@ -47,6 +47,8 @@ const enabled = (options: ModuleOptions): [Feature<unknown>, unknown][] =>
         return [[FEATURES[key] as Feature<unknown>, value === true ? {} : value]];
     });
 
+const I18N_FEATURES: FeatureKey[] = ["seo", "head", "errorHead"];
+
 // `moduleDependencies` runs before Nuxt resolves this module's options, so it reads the raw key
 const configured = (nuxt: Nuxt): ModuleOptions =>
     (nuxt.options as unknown as { joinery?: ModuleOptions }).joinery ?? {};
@@ -61,6 +63,15 @@ export default defineNuxtModule<ModuleOptions>({
         ) as ModuleDependencies,
 
     setup: (options, nuxt) => {
+        const needI18n = I18N_FEATURES.filter(
+            (key) => options[key] !== undefined && options[key] !== false,
+        );
+        if (needI18n.length > 0 && !hasNuxtModule("@nuxtjs/i18n", nuxt)) {
+            throw new Error(
+                `joinery: ${needI18n.join(", ")} read \`$i18n\`, so list "@nuxtjs/i18n" before "@joinery/nuxt" in modules.`,
+            );
+        }
+
         favicon.setup({}, nuxt);
         for (const [feature, value] of enabled(options)) feature.setup?.(value, nuxt);
     },

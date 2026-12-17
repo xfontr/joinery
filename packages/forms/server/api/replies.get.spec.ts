@@ -37,7 +37,7 @@ describe("GET /api/replies", () => {
         expect(handler({})).toEqual({});
     });
 
-    it.each(["21/11/2026", "2026-13-40", "tomorrow"])(
+    it.each(["21/11/2026", "2026-13-40", "2026-02-30", "tomorrow"])(
         "fails loudly on a date it can't read rather than hiding the notice (%s)",
         (until) => {
             nitro.until = until;

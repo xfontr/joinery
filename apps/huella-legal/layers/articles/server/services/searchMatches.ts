@@ -16,4 +16,9 @@ const readSearchMatches = defineCachedFunction(
 
 /** The ids of the posts WordPress matches on their body, which the index doesn't hold. */
 export const getSearchMatches = async (event: H3Event, query?: string): Promise<Set<string>> =>
-    query ? new Set(await readSearchMatches(event, query)) : new Set();
+    // WordPress's search ignores case and runs of spaces, so the cache key does too
+    query
+        ? new Set(
+              await readSearchMatches(event, query.toLocaleLowerCase("es").replace(/\s+/g, " ")),
+          )
+        : new Set();

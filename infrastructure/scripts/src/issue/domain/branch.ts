@@ -45,15 +45,7 @@ export const branchName = (
     return prefix + fitSlug(slugify(title), MAX_BRANCH_LENGTH - prefix.length);
 };
 
-interface BranchIssue {
-    area: string;
-    number: number;
-}
-
-export const issueFromBranch = (branch: string): BranchIssue | undefined => {
-    const match = /^[^/]+\/([^/]+)\/(\d+)-/.exec(branch);
-    return match?.[1] && match[2] ? { area: match[1], number: Number(match[2]) } : undefined;
-};
+export { issueFromBranch } from "../../shared/domain/branch.ts";
 
 const LABEL_TYPES: Record<string, BranchType> = { enhancement: "feature", bug: "fix" };
 

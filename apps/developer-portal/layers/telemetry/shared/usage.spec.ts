@@ -65,6 +65,13 @@ describe("summarize", () => {
         expect(summarize([run], [], NOW).scripts.issue?.failures).toBe(0);
     });
 
+    it("leaves a failure from before the window out of the failures, outcomes and crash kinds", () => {
+        const old = { at: "2026-01-01", exit: "1", outcome: "crash", error: "gh:exit" };
+        const { scripts } = summarize([record(), record(old)], [], NOW);
+
+        expect(scripts.issue).toMatchObject({ failures: 0, outcomes: { ok: 1 }, errors: {} });
+    });
+
     it("counts a run a day before the window in the total only, and the window's first day in both", () => {
         const { scripts } = summarize(
             [

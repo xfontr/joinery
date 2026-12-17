@@ -45,7 +45,7 @@ runtime/server/translations.get.ts the cached route
 
 ```
 $t("meta.title")
-  → loader.ts → GET /api/translations/:locale   (cached 1 h, stale up to 24 h, bypassed in dev)
+  → loader.ts → GET /api/translations/:locale   (cached 1 h, then served stale while it refreshes, bypassed in dev)
     → :locale must be declared, or 404
     → provider.getTranslations(locale)
         internal  GET :baseURL/:locale/:project

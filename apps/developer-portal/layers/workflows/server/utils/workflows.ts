@@ -5,6 +5,7 @@ import { isMap, parseDocument, type Document } from "yaml";
 import {
     assembleWorkflows,
     diaryHeader,
+    dropPlan,
     PROJECT_ID,
     projectYaml,
     SETTLED_STATES,
@@ -248,6 +249,12 @@ export const applyEdit = async (body: unknown): Promise<string | null> => {
     if (!existsSync(path)) return `${id} doesn't exist`;
 
     if (edit.action === "delete") {
+        const synced = workflows.projects.find(({ project }) => project.id === id)?.snapshot;
+        const open = dropPlan(synced?.issues ?? []).close.length;
+
+        if (open > 0)
+            return `${id} has ${open} open tickets; run \`pnpm workflow:drop ${id}\` first`;
+
         await rm(path);
         await rm(resolve(workflowsDir(), "projects", `${id}.snapshot.json`), { force: true });
         return null;

@@ -22,4 +22,5 @@
 **/.DS_Store
 
 **/*.md
+**/*.spec.ts
 **/compose*.yaml

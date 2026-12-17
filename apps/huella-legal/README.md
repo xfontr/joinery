@@ -108,7 +108,7 @@ must expose them to builds too.
 | `NUXT_FORMS_SLOW_REPLIES_UNTIL` | Optional `YYYY-MM-DD`. Shows a "replies will be slow" notice on the forms until that day |
 | `NUXT_COMMENTS_USERNAME`, `_APPLICATION_PASSWORD` | WordPress user that files comments. Needs Editor (`moderate_comments`) |
 | `NUXT_TURNSTILE_SECRET_KEY`, `NUXT_PUBLIC_TURNSTILE_SITE_KEY` | Turnstile keys |
-| `NUXT_PUBLIC_OBSERVABILITY_URL`, `_APP_ENVIRONMENT` | Faro collector. Unset, browser telemetry is off |
+| `NUXT_PUBLIC_OBSERVABILITY_URL`, `_APP_ENVIRONMENT` | Faro collector and the environment its telemetry is labelled with; set both. Unset, browser telemetry is off |
 | `NUXT_OBSERVABILITY_URL`, `_INSTANCE_ID`, `_TOKEN` | Grafana OTLP gateway and credentials. Unset, server telemetry is off |
 | `NUXT_PUBLIC_TRACKERS_GOOGLE_ANALYTICS_ID` | GA4 ID. Unset, no GA and no cookie banner |
 | `NUXT_PUBLIC_SOCIAL_INSTAGRAM`, `_LINKEDIN`, `_X` | Footer profile links. Each unset one is hidden |

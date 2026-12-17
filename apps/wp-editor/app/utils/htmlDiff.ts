@@ -1,7 +1,9 @@
 import { diffArrays } from "diff";
 
 const RAW_TEXT = /<(style|script)\b/iy;
-const TEXT = /\s+|[^\s<]+/y;
+const TEXT = /\s+|[^\s<]+|</y;
+// As in HTML's tokeniser, `<` opens a tag only before a letter, `/`, `!` or `?`; otherwise it is text
+const TAG_OPEN = /<[a-z/!?]/iy;
 
 /** `indexOf` that remembers each needle's last hit, so a scan whose `from` only grows stays linear. */
 const finderIn = (haystack: string) => {
@@ -36,7 +38,8 @@ const tokenEnd = (
         if (index !== -1) return index + 3;
     }
 
-    if (html[at] === "<") {
+    TAG_OPEN.lastIndex = at;
+    if (TAG_OPEN.test(html)) {
         const index = find(">", at + 1);
         return index > at + 1 ? index + 1 : undefined;
     }
@@ -45,7 +48,7 @@ const tokenEnd = (
     return TEXT.exec(html) ? TEXT.lastIndex : undefined;
 };
 
-/** Markup, raw-text elements, comments, whitespace runs and words; a stray `<` is dropped. */
+/** Markup, raw-text elements, comments, whitespace runs and words; a `<` that opens no tag is text. */
 export const htmlTokens = (html: string): string[] => {
     const find = finderIn(html);
     // ASCII only: a full toLowerCase can change the length and shift every index after it
@@ -66,7 +69,7 @@ export const htmlTokens = (html: string): string[] => {
     return tokens;
 };
 
-const isMarkup = (token: string): boolean => token.startsWith("<");
+const isMarkup = (token: string): boolean => /^<[a-z/!?]/i.test(token);
 
 const wrap = (tokens: string[], tag: "ins" | "del"): string => {
     let out = "";

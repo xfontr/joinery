@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -7,6 +8,7 @@ const root = vi.hoisted(() => ({ value: "" }));
 vi.mock("../../shared/adapters/git.ts", () => ({
     at: (...parts: string[]) => join(root.value, ...parts),
     repoRoot: () => root.value,
+    git: (...args: string[]) => execFileSync("git", args, { encoding: "utf8" }).trim(),
 }));
 
 import {
@@ -96,7 +98,9 @@ describe("map filesystem adapter", () => {
         ]);
     });
 
-    it("finds named skills and walks markdown while excluding ignored docs, changelogs and translations", () => {
+    it("finds named skills and lists git's markdown, leaving out ignored files, changelogs and translations", () => {
+        execFileSync("git", ["init", "--quiet", directory]);
+        writeFileSync(join(directory, ".gitignore"), "worktrees/\n");
         mkdirSync(join(directory, ".claude", "skills", "demo"), { recursive: true });
         mkdirSync(join(directory, "docs"), { recursive: true });
         mkdirSync(join(directory, "worktrees", "old"), { recursive: true });

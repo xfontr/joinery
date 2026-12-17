@@ -1,7 +1,9 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, rm } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { isMainThread } from "node:worker_threads";
+import * as v from "valibot";
+import writeFileAtomic from "write-file-atomic";
 import type { BaseMeta } from "../../shared/types/BaseMeta.ts";
 import type { Changeset } from "../../shared/types/Changeset.ts";
 import type { Item } from "../../shared/types/Item.ts";
@@ -42,13 +44,26 @@ const readText = async (path: string): Promise<string | null> => {
 const readJson = async <T>(path: string): Promise<T | null> => {
     const text = await readText(path);
 
-    return text === null ? null : (JSON.parse(text) as T);
+    if (text === null) return null;
+
+    try {
+        return JSON.parse(text) as T;
+    } catch {
+        throw new Refusal(`${path} is not valid JSON; fix or delete it.`);
+    }
 };
 
 const write = async (path: string, text: string): Promise<void> => {
     await mkdir(dirname(path), { recursive: true });
-    await writeFile(path, text, "utf8");
+    await writeFileAtomic(path, text, "utf8");
 };
+
+// Claude writes these by hand, and `object` drops a stray `content` that would replace the HTML
+const PROPOSAL_META = v.object({
+    title: v.optional(v.string()),
+    excerpt: v.optional(v.string()),
+    reviewRequested: v.optional(v.string()),
+});
 
 // Ids and keys arrive as route params, so anything else could walk out of the store.
 const CHANGESET_ID = /^[\w-]+$/;
@@ -72,10 +87,12 @@ export const createStore = (root: string) => {
 
         if (content === null) return null;
 
-        return {
-            content,
-            ...(await readJson<Omit<Proposal, "content">>(file(id, "proposed", key, "json"))),
-        };
+        const path = file(id, "proposed", key, "json");
+        const meta = v.safeParse(PROPOSAL_META, (await readJson<unknown>(path)) ?? {});
+
+        if (!meta.success) throw new Refusal(`${path}: ${v.summarize(meta.issues)}`);
+
+        return { ...meta.output, content };
     };
 
     const readItem = async (id: string, key: ItemKey): Promise<Item | undefined> => {

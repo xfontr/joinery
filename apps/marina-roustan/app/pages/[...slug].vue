@@ -55,19 +55,17 @@ useSeoMeta({
     ogType: "article",
 });
 
-if (post.value) {
-    const { title, description, image, date, updated, lang } = post.value;
-    useSchemaOrg([
-        defineArticle({
-            "@type": "BlogPosting",
-            headline: title,
-            description,
-            image,
-            datePublished: toInstant(date).toISOString(),
-            dateModified: toInstant(updated).toISOString(),
-            inLanguage: lang,
-            author: { "@id": "#identity" },
-        }),
-    ]);
-}
+const { title, description, image, date, updated, lang } = entry.value.post;
+useSchemaOrg([
+    defineArticle({
+        "@type": "BlogPosting",
+        headline: title,
+        description,
+        image,
+        datePublished: toInstant(date).toISOString(),
+        dateModified: toInstant(updated).toISOString(),
+        inLanguage: lang,
+        author: { "@id": "#identity" },
+    }),
+]);
 </script>

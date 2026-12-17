@@ -25,6 +25,7 @@
                     :style="coverStyle"
                     :photo="item.photo"
                     :sizes="PHOTO_SIZES.grid"
+                    :loading="order > 8 ? 'lazy' : 'eager'"
                     decorative
                     class="w-full object-cover"
                 />

@@ -15,7 +15,8 @@ export const parseWorktrees = (porcelain: string): Worktree[] =>
 
 export const isEnvFile = (path: string): boolean => {
     const name = path.split("/").at(-1) ?? "";
-    return !path.includes("node_modules/") && (name === ".env" || name.startsWith(".env."));
+    // `.env` or `.env.<word>`, never the `.env.backup-*` and `.env.sync-*` copies `env:sync` leaves
+    return !path.includes("node_modules/") && /^\.env(?:\.[a-z]+)?$/.test(name);
 };
 
 export const preparedLine = (path: string, copied: string[]): string => {

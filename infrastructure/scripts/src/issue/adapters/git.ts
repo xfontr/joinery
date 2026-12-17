@@ -10,4 +10,4 @@ export const checkout = (branch: string): void => {
     git("checkout", branch);
 };
 
-export const currentBranch = (): string => git("rev-parse", "--abbrev-ref", "HEAD");
+export { currentBranch } from "../../shared/adapters/git.ts";

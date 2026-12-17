@@ -17,8 +17,11 @@ export const main = ({ flags, positionals }: Args): void => {
 
     if (appExists(spec.name)) throw new ExpectedError(`apps/${spec.name} already exists.`);
 
+    // Before any write, so a missing scope anchor leaves no half-made app behind
+    const boundaries = withScope(readBoundaries(), scopeOf(spec));
+
     writeApp(spec.name, appFiles(spec));
-    writeBoundaries(withScope(readBoundaries(), scopeOf(spec)));
+    writeBoundaries(boundaries);
     out.success(`Wrote apps/${spec.name} as a ${spec.kind} app, tagged ${scopeOf(spec)}.`);
 
     if (!pnpm("install") || !pnpm("docs:map")) {

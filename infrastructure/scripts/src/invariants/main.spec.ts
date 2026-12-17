@@ -25,7 +25,10 @@ const args = (...flags: string[]) => ({ flags: new Set(flags), positionals: [] }
 beforeEach(() => {
     vi.clearAllMocks();
     files.readManifests.mockReturnValue([
-        { path: "packages/demo/package.json", manifest: { version: "0.0.2" } },
+        {
+            path: "packages/demo/package.json",
+            manifest: { version: "0.0.2", nx: { tags: ["type:lib", "scope:shared"] } },
+        },
     ]);
     files.readBaselineFiles.mockReturnValue([]);
     files.readPackages.mockReturnValue([]);

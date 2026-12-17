@@ -6,12 +6,14 @@
 # Exit 2 puts the message on stderr and back into the model's context. Every other path exits 0 —
 # a reminder that blocks unrelated edits gets turned off within a day.
 
-command -v jq >/dev/null 2>&1 || exit 0
+# Exit 1 is Claude Code's non-blocking error: the run goes on, and the user sees the warning
+command -v jq >/dev/null 2>&1 || { echo "check-invariants.sh: jq is not installed, so this hook checked nothing" >&2; exit 1; }
 
 file=$(jq -r '.tool_input.file_path // empty' 2>/dev/null)
 [ -n "$file" ] || exit 0
 
-root="${CLAUDE_PROJECT_DIR:-$(pwd)}"
+# The file's own checkout, since in a worktree session CLAUDE_PROJECT_DIR is the main one
+root=$(git -C "$(dirname "$file")" rev-parse --show-toplevel 2>/dev/null) || root="${CLAUDE_PROJECT_DIR:-$(pwd)}"
 rel=${file#"$root"/}
 
 # The readable tag table is rendered from this file, and an unrendered change only fails in CI

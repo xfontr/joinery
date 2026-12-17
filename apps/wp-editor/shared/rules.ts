@@ -1,3 +1,4 @@
+import { decodeHTML } from "entities";
 import { Refusal } from "./refusal.ts";
 import type { Changeset } from "./types/Changeset.ts";
 import type { Item } from "./types/Item.ts";
@@ -32,6 +33,22 @@ export const nextChangesetId = (existing: Changeset[], title: string): string =>
 /** Returns the open changeset that blocks a new one, or null when a new one may open. */
 export const openBlocker = (existing: Changeset[], override: boolean): Changeset | null =>
     override ? null : (existing.find(({ status }) => status === "open") ?? null);
+
+/** Why undoing a rejection can't go ahead: it would reopen `id` while another changeset is open. */
+export const unrejectBlocker = (
+    changesets: Pick<Changeset, "id" | "status">[],
+    id: string,
+    state: Pick<ItemState, "applied">,
+): string | null => {
+    const other = changesets.find(
+        (changeset) => changeset.status === "open" && changeset.id !== id,
+    );
+    const reopens = !state.applied && changesets.find((c) => c.id === id)?.status === "closed";
+
+    return other && reopens
+        ? `Undoing this reopens ${id}, but ${other.id} is open; finish it first.`
+        : null;
+};
 
 /** Has a proposal that is neither rejected nor live; a restored article is pending again. */
 export const isPending = ({ proposal, state }: Pick<Item, "proposal" | "state">): boolean =>
@@ -165,9 +182,19 @@ export const appliedText = ({
     excerpt: proposal.excerpt ?? base.excerpt,
 });
 
+// WordPress re-encodes entities and line endings on save, so a landed write rarely matches byte for byte
+const settled = (value: string): string =>
+    decodeHTML(value)
+        .split(/\r?\n/)
+        .map((line) => line.trimEnd())
+        .join("\n")
+        .trim();
+
 /** Whether WordPress already holds `text`, as when a write landed but its response never came back. */
 export const holdsText = (live: Text, text: Text): boolean =>
-    live.content === text.content && live.title === text.title && live.excerpt === text.excerpt;
+    (["content", "title", "excerpt"] as const).every(
+        (field) => settled(live[field]) === settled(text[field]),
+    );
 
 /** Merges a settings patch over `current`, refusing any field with an unknown value. */
 export const parseSettings = (patch: unknown, current: Settings = DEFAULT_SETTINGS): Settings => {

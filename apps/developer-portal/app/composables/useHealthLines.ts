@@ -1,5 +1,5 @@
 import { countAll } from "#layers/audits/shared/auditReports.ts";
-import { countByStatus } from "#layers/decisions/shared/decisionReports.ts";
+import { countByStatus, toImplement } from "#layers/decisions/shared/decisionReports.ts";
 import { worstSeverity } from "#layers/snapshot/shared/deps.ts";
 import { isFailing, scriptRows, sumDays } from "#layers/telemetry/app/utils/usageView.ts";
 import type { HealthLine } from "~/types/HealthLine";
@@ -90,7 +90,7 @@ export const useHealthLines = () => {
                     },
                     {
                         label: t("healthLines.parts.toImplement"),
-                        value: decided["to-implement"],
+                        value: toImplement(decisions.value).length,
                         tone: "soft",
                     },
                 ],

@@ -1,17 +1,17 @@
 import { describe, expect, it } from "vitest";
-import assertSegment from "./assertSegment";
+import isSegmentSafe from "./isSegmentSafe";
 
-describe("assertSegment", () => {
+describe("isSegmentSafe", () => {
     it.each(["en-GB", "es_ES", "A-B_c-9"])("accepts the safe segment %j", (segment) => {
-        expect(assertSegment(segment)).toBe(true);
+        expect(isSegmentSafe(segment)).toBe(true);
     });
 
     it.each(["../etc", "a/b", "a.b", "café", "%2F"])("rejects the unsafe segment %j", (segment) => {
-        expect(assertSegment(segment)).toBe(false);
+        expect(isSegmentSafe(segment)).toBe(false);
     });
 
     it("rejects empty and missing segments", () => {
-        expect(assertSegment("")).toBe(false);
-        expect(assertSegment(undefined)).toBe(false);
+        expect(isSegmentSafe("")).toBe(false);
+        expect(isSegmentSafe(undefined)).toBe(false);
     });
 });

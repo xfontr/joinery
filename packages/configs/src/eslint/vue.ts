@@ -4,6 +4,7 @@ import tseslint from "typescript-eslint";
 import vue from "eslint-plugin-vue";
 import vueParser from "vue-eslint-parser";
 
+import { configRoot } from "./lib/configRoot.ts";
 import { shared, vueOnly, vitestConfig, baseIgnores } from "./lib/index.ts";
 import joinery from "./rules/index.ts";
 
@@ -19,6 +20,7 @@ const typeCheckedTs = tseslint.configs.recommendedTypeChecked.map((config) => ({
 }));
 
 const createBaseVueConfig = (typeChecked: boolean): object[] => {
+    const root = configRoot();
     const vueBaseRaw = vue.configs["flat/strongly-recommended"];
 
     const vueBase = Array.isArray(vueBaseRaw) ? vueBaseRaw : [vueBaseRaw];
@@ -42,7 +44,7 @@ const createBaseVueConfig = (typeChecked: boolean): object[] => {
 
                 parserOptions: {
                     projectService: true,
-                    tsconfigRootDir: process.cwd(),
+                    tsconfigRootDir: root,
                 },
             },
         },
@@ -62,7 +64,7 @@ const createBaseVueConfig = (typeChecked: boolean): object[] => {
                     parser: tseslint.parser,
                     extraFileExtensions: [".vue"],
                     projectService: typeChecked,
-                    tsconfigRootDir: process.cwd(),
+                    tsconfigRootDir: root,
                 },
             },
 

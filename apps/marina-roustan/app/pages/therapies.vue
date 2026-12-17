@@ -20,6 +20,8 @@ const { data: therapies } = await useAsyncData(`therapies-${locale.value}`, () =
     queryCollection("therapies").where("stem", "=", `${locale.value}/therapies`).first(),
 );
 
+if (!therapies.value) throw createError({ status: 404, fatal: import.meta.client });
+
 useSeoMeta({
     title: `${t("therapies.title")} - ${t("site.name")}`,
     description: t("therapies.lead"),

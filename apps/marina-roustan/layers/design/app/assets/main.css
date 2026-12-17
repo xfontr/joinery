@@ -28,9 +28,9 @@
     --color-ink-800: #152934;
     --color-ink-900: #0c1920;
     --color-ink-950: #050b0f;
-    /* The lab's ink-500 muted text, darkened until it passes AA on every surface role */
+    /* ink-500 darkened until muted text passes AA on every surface role */
     --color-ink-muted: #496b7e;
-    /* The lab footer's body text */
+    /* The footer's body text */
     --color-mist: #e4e9f0;
 
     --color-tide-50: #eefdff;
@@ -71,23 +71,13 @@
 
     --font-sans: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
 
-    /* The live site's steps at 1280 px, sizes in rem of 16 px */
+    /* Fixed steps at 1280 px, sizes in rem of 16 px */
     --text-h1: 3.44rem;
     --text-h1--line-height: 0.9;
-    --text-h2: 3.28125rem;
-    --text-h2--line-height: 1.1;
-    --text-h2-sm: 3rem;
-    --text-h2-sm--line-height: 1.1;
-    --text-h3-lg: 2.49375rem;
-    --text-h3-lg--line-height: 1.2;
-    --text-h3: 1.44375rem;
-    --text-h3--line-height: 1.2;
     --text-card: 1.3125rem;
     --text-card--line-height: 1.2;
-    --text-body: 1.3125rem;
-    --text-body--line-height: 1.6;
 
-    /* The approved lab's steps */
+    /* Fluid steps */
     --text-display: clamp(2.375rem, 5.2vw, 3.875rem);
     --text-display--line-height: 1.08;
     --text-page: clamp(2.375rem, 5vw, 3.5rem);

@@ -20,8 +20,8 @@ import {
     toSnapshot,
 } from "./domain/snapshot.ts";
 import { unplaced } from "./domain/placement.ts";
-import { issueFromBranch } from "../issue/domain/branch.ts";
-import { currentBranch } from "../shared/adapters/usage.ts";
+import { currentBranch } from "../shared/adapters/git.ts";
+import { issueFromBranch } from "../shared/domain/branch.ts";
 
 /**
  * The tickets the map can't place, or null when the milestone isn't there yet, so one missing

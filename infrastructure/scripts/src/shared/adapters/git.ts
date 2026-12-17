@@ -3,6 +3,9 @@ import { run } from "./exec.ts";
 
 export const git = (...args: string[]): string => run("git", args);
 
+/** The checked-out branch, or `HEAD` when detached. */
+export const currentBranch = (): string => git("rev-parse", "--abbrev-ref", "HEAD");
+
 let root: string | undefined;
 
 export const repoRoot = (): string => (root ??= git("rev-parse", "--show-toplevel"));

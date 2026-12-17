@@ -32,9 +32,22 @@ const rethrowPastLastPage =
         throw isPastLastPage(cause) ? new PageNotFoundError(resource, page) : cause;
     };
 
-// WordPress has no single-document endpoint, so one is a one-item list filtered by slug
-const onlyItem = <T>({ items: [item] }: Page<T>, resource: string, slug: string): T => {
-    if (!item) throw new NotFoundError(resource, slug);
+const decoded = (slug: string): string => {
+    try {
+        return decodeURIComponent(slug);
+    } catch {
+        return slug;
+    }
+};
+
+// WordPress has no single-document endpoint, so one is a one-item list filtered by slug. It also
+// splits that filter on commas and lowercases it, so "FOO" or "foo,x" would match post "foo".
+const onlyItem = <T extends { slug: string }>(
+    { items: [item] }: Page<T>,
+    resource: string,
+    slug: string,
+): T => {
+    if (!item || decoded(item.slug) !== decoded(slug)) throw new NotFoundError(resource, slug);
     return item;
 };
 

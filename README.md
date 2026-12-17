@@ -46,7 +46,7 @@ packages/
 apps/
     alba-tomico/      @joinery/alba-tomico — Alba Tomico, a photographer's portfolio port (Nuxt 4)
     developer-portal/ @joinery/developer-portal — the repository's developer portal over its docs, projects, architecture, workflows and engineering health
-    huella-legal/     @joinery/huella-legal — Huella Legal, a WIP law blog redesign (Nuxt 4)
+    huella-legal/     @joinery/huella-legal — Huella Legal, an open law magazine written by its community (Nuxt 4)
     marina-roustan/   @joinery/marina-roustan — Marina Roustan, a website rebuild (Nuxt 4)
     portfolio/        @joinery/portfolio — Xifré Font's personal site: the method, the work and the project maps
     testimonios/      @joinery/testimonios — Testimonios para la Historia, a website rebuild (Nuxt 4)

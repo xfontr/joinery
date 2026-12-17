@@ -49,7 +49,7 @@ export const relativeTime = (iso: string | null | undefined, t: Translate): stri
 
     const step = scale.findLast((entry) => Math.abs(seconds) >= entry.size) ?? smallest;
 
-    return new Intl.RelativeTimeFormat(undefined, { numeric: "auto" }).format(
+    return new Intl.RelativeTimeFormat("en", { numeric: "auto" }).format(
         -Math.round(seconds / step.size),
         step.unit,
     );

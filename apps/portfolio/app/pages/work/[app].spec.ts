@@ -1,9 +1,6 @@
 import { mockNuxtImport, mountSuspended } from "@nuxt/test-utils/runtime";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import Page from "./[app].vue";
-
-const setStatus = vi.hoisted(() => vi.fn());
-mockNuxtImport("setResponseStatus", () => setStatus);
 
 const HUELLA = {
     path: "/work/huella-legal",
@@ -50,10 +47,6 @@ mockNuxtImport("queryCollection", () => () => ({
     }),
 }));
 
-beforeEach(() => {
-    setStatus.mockClear();
-});
-
 describe("/work/<app>", () => {
     it("renders a case's screenshot, live link and decisions from its entry", async () => {
         const wrapper = await mountSuspended(Page, { route: "/work/huella-legal" });
@@ -67,7 +60,6 @@ describe("/work/<app>", () => {
                 wrapper.find(`a[href="${portalUrl(`/decisions/${decision.id}`)}"]`).exists(),
             ).toBe(true);
         }
-        expect(setStatus).not.toHaveBeenCalled();
     });
 
     it("says a study still under way is in progress, so its screenshot isn't read as the new site", async () => {
@@ -83,16 +75,22 @@ describe("/work/<app>", () => {
     });
 
     it("answers an unknown app with a 404 instead of an empty case page", async () => {
-        const wrapper = await mountSuspended(Page, { route: "/work/not-an-app" });
+        const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
 
-        expect(setStatus).toHaveBeenCalledWith(404);
-        expect(wrapper.find("img").exists()).toBe(false);
+        await mountSuspended(Page, { route: "/work/not-an-app" }).catch(() => {});
+
+        expect(useError().value).toMatchObject({ statusCode: 404 });
+        warn.mockRestore();
+        await clearError();
     });
 
     it("answers a tool with a 404, since it has no study to show", async () => {
-        const wrapper = await mountSuspended(Page, { route: "/work/wp-editor" });
+        const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
 
-        expect(setStatus).toHaveBeenCalledWith(404);
-        expect(wrapper.find("img").exists()).toBe(false);
+        await mountSuspended(Page, { route: "/work/wp-editor" }).catch(() => {});
+
+        expect(useError().value).toMatchObject({ statusCode: 404 });
+        warn.mockRestore();
+        await clearError();
     });
 });

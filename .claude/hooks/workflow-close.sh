@@ -2,7 +2,8 @@
 # The PR that closes a workflow ticket carries the block's close; nothing records it after merge.
 # Exit 2 blocks the call and hands the message to the model.
 
-command -v jq >/dev/null 2>&1 || exit 0
+# Exit 1 is Claude Code's non-blocking error: the run goes on, and the user sees the warning
+command -v jq >/dev/null 2>&1 || { echo "workflow-close.sh: jq is not installed, so this hook checked nothing" >&2; exit 1; }
 
 input=$(cat)
 cmd=$(printf '%s' "$input" | jq -r '.tool_input.command // empty' 2>/dev/null)

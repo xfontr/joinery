@@ -91,7 +91,7 @@ const MESSAGES = {
     workflowReplay: {
         label: "Day to replay",
         title: "Replay",
-        today: "Today",
+        latest: "Latest",
     },
     workflowSkyline: {
         label: "{title}, {state}",

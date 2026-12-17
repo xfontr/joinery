@@ -31,7 +31,7 @@
                 :viewBox="`0 0 ${map.width} ${map.height}`"
                 role="img"
                 :aria-label="label"
-                class="font-mono text-xs"
+                class="font-mono text-meta"
             >
                 <text v-for="stage in map.stages" :key="stage.id" :x="stage.x" y="14" data-column>
                     {{ stage.title }}

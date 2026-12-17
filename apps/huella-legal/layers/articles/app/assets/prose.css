@@ -166,10 +166,9 @@
 
 .hl-prose figure img {
     width: 100%;
-    aspect-ratio: 3 / 2;
+    height: auto;
     border-radius: var(--radius-xs);
     background: var(--ui-bg-accented);
-    object-fit: cover;
 }
 
 .hl-prose figcaption {

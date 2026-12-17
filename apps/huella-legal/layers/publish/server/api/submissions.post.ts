@@ -14,23 +14,14 @@ const KINDS = {
 } as const satisfies Record<Submission["kind"], string>;
 
 export default defineEventHandler(async (event): Promise<void> => {
-    const form = await readFormData(event).catch(() => new FormData());
-    const upload = form.get("file");
-    const file = upload instanceof File ? upload : undefined;
+    const fields = await readForm(event, schema);
+    if (!fields) return;
 
-    if (form.get("honeypot")) return;
-
-    const token = form.get("token");
-
-    await assertChallenge(event, typeof token === "string" ? token : undefined);
-
-    const { name, email, kind, title, summary } = assertForm(schema, {
-        ...Object.fromEntries(form),
-        file,
-        consent: form.get("consent") === "true",
-    });
-
-    const manuscript = file && { name: file.name, bytes: Buffer.from(await file.arrayBuffer()) };
+    const { name, email, kind, title, summary, file } = fields;
+    const manuscript =
+        file instanceof File
+            ? { name: file.name, bytes: Buffer.from(await file.arrayBuffer()) }
+            : undefined;
 
     if (manuscript && !isManuscript(manuscript.name, manuscript.bytes))
         throw createError({

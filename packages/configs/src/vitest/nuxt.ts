@@ -31,12 +31,29 @@ const NODE_SPECS = inAppAndLayers(
 const NUXT_SPECS = inAppAndLayers("app/**/*.spec.ts");
 const LAYER_SOURCES = ["layers/*/{app,server,shared,modules}/**/*.ts", "layers/*/app/**/*.vue"];
 
-const MOCKS_A_MODULE = /\b(?:vi\.mock|mockNuxtImport|mockComponent)\(/;
+const MOCKS_A_MODULE =
+    /\bvi\.(?:mock|doMock|unmock|doUnmock|importMock)(?:<[^>(]*>)?\(|\b(?:mockNuxtImport|mockComponent)\(/;
 
 const findMockingSpecs = (root: string) =>
     globSync(NUXT_SPECS, { cwd: root }).filter((path) =>
         MOCKS_A_MODULE.test(readFileSync(join(root, path), "utf8")),
     );
+
+const UNRUN_IGNORE = ["node_modules/**", "e2e/**", ".nuxt/**", ".output/**"];
+
+/** Throws on a spec no project includes, which would otherwise never run and say nothing. */
+const assertEverySpecRuns = (root: string, included: string[]): void => {
+    const runs = new Set(globSync(included, { cwd: root }));
+    const stray = globSync("**/*.spec.ts", { cwd: root, exclude: UNRUN_IGNORE }).filter(
+        (path) => !runs.has(path),
+    );
+
+    if (stray.length > 0) {
+        throw new Error(
+            `No vitest project includes ${stray.join(", ")}; move it under app/, server/, shared/, modules/ or tools/, or list it in nodeSpecs.`,
+        );
+    }
+};
 
 const withEnv = async <T>(vars: Record<string, string>, run: () => Promise<T>): Promise<T> => {
     const previous = Object.fromEntries(Object.keys(vars).map((key) => [key, process.env[key]]));
@@ -78,6 +95,7 @@ const createNuxtConfig = async ({
     const nodeConfig = createNodeConfig();
     const { coverage, ...nodeTest } = nodeConfig.test ?? {};
     const mockingSpecs = findMockingSpecs(root);
+    assertEverySpecRuns(root, [...NODE_SPECS, ...NUXT_SPECS, ...nodeSpecs]);
 
     const nuxtBase = await defineNuxtProject(root, {
         fileParallelism: false,

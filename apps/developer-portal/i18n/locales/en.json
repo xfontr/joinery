@@ -939,7 +939,8 @@
                 "label": "Workspace"
             }
         },
-        "title": "Wiki"
+        "title": "Wiki",
+        "toggleGroup": "Show or hide {name}"
     },
     "wikiPage": {
         "after": "Next in {group}",
@@ -1217,8 +1218,9 @@
     },
     "workflowReplay": {
         "label": "Day to replay",
-        "title": "Replay",
-        "today": "Today"
+        "latest": "Latest",
+        "synced": "{day} · synced",
+        "title": "Replay"
     },
     "workflowSettings": {
         "back": "Back to the project",

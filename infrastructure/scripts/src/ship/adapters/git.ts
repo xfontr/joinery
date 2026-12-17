@@ -2,7 +2,7 @@ import { assertNotFlagLike } from "../../shared/adapters/exec.ts";
 import { git } from "../../shared/adapters/git.ts";
 import { ExpectedError } from "../../shared/errors.ts";
 
-export const currentBranch = (): string => git("rev-parse", "--abbrev-ref", "HEAD");
+export { currentBranch } from "../../shared/adapters/git.ts";
 
 /** Validate the environment-provided branch before passing it as a Git argument. */
 export const push = (branch: string): void => {

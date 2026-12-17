@@ -121,16 +121,16 @@ const tallyDay = (usage: ScriptUsage, record: UsageRecord, at: string): void => 
 
 const tally = (usage: ScriptUsage, record: UsageRecord, at: string, since: string): void => {
     usage.runs += 1;
+    usage.outcomes = { ...usage.outcomes };
+    usage.errors = { ...usage.errors };
     if (at >= since) {
         usage.recent += 1;
         tallyDay(usage, record, at);
+        if (isFailure(record)) usage.failures += 1;
+        bump(usage.outcomes, outcomeOf(record));
+        bump(usage.errors, record.error);
     }
-    if (isFailure(record)) usage.failures += 1;
     if (isAgent(record)) usage.headless += 1;
-    usage.outcomes = { ...usage.outcomes };
-    usage.errors = { ...usage.errors };
-    bump(usage.outcomes, outcomeOf(record));
-    bump(usage.errors, record.error);
     usage.totalMs += Number(record.ms) || 0;
     if (at < usage.first) usage.first = at;
     if (at > usage.last) usage.last = at;

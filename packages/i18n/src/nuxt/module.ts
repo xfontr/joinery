@@ -41,7 +41,7 @@ const warnAboutLocales = (locales: string[], { options }: Nuxt): void => {
     }
 };
 
-export default defineNuxtModule<TranslationsConfig>({
+export default defineNuxtModule<Omit<TranslationsConfig, "locales">>({
     meta: { name: "@joinery/i18n/nuxt", configKey: "translations" },
 
     setup: async (resolvedOptions, nuxt) => {

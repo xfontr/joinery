@@ -349,6 +349,23 @@ describe("applyEdit settings and delete", () => {
         await expect(readFile(join(dir, "templates", "site.yaml"), "utf8")).resolves.toBe(TEMPLATE);
     });
 
+    it("refuses to delete while a ticket nobody started is still open, which would orphan it", async () => {
+        const issue = { number: 7, title: "Stray", url: "", state: "open", reason: null, caps: [] };
+        await writeFile(
+            join(dir, "projects", "blog.snapshot.json"),
+            JSON.stringify({
+                syncedAt: "2026-11-09T00:00:00Z",
+                milestone: "Blog",
+                issues: [issue],
+            }),
+        );
+
+        await expect(applyEdit({ action: "delete", project: "blog" })).resolves.toBe(
+            "blog has 1 open tickets; run `pnpm workflow:drop blog` first",
+        );
+        await expect(readFile(join(dir, "projects", "blog.yaml"))).resolves.toBeDefined();
+    });
+
     it("deletes a project whose template is gone, so a broken file can still be cleared", async () => {
         await writeFile(join(dir, "projects", "blog.yaml"), PROJECT.replace("site", "missing"));
 

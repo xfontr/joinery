@@ -20,6 +20,7 @@ import {
     restoreBlocker,
     unconfirm,
     unreject,
+    unrejectBlocker,
 } from "../../shared/rules.ts";
 import type { Changeset } from "../../shared/types/Changeset.ts";
 import type { Item } from "../../shared/types/Item.ts";
@@ -33,10 +34,27 @@ import { Refusal } from "../../shared/refusal.ts";
 import type { Store } from "../adapters/store.ts";
 import type { WordPress } from "../adapters/wordpress.ts";
 import { toSnapshot } from "../adapters/wordpress.ts";
+import { Mutex } from "async-mutex";
+import { FetchError } from "ofetch";
+import pLimit from "p-limit";
+
+// A shared host rate-limits a burst, so a pull reads a few articles at a time
+const pull = pLimit(5);
+
+// Writes to one changeset run one at a time, so two tabs or a bulk run can't interleave
+const locks = new Map<string, Mutex>();
+
+const exclusive = <T>(id: string, work: () => Promise<T>): Promise<T> => {
+    const lock = locks.get(id) ?? new Mutex();
+
+    locks.set(id, lock);
+
+    return lock.runExclusive(work);
+};
 
 const MAX_FAILURES_IN_A_ROW = 3;
 
-const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+export const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 const keyOf = (key: string) => {
     const parsed = parseKey(key);
@@ -93,7 +111,7 @@ export const openChangeset = async (
         ? await Promise.all(
               [...new Set(options.ids)]
                   .map((key) => keyOf(key))
-                  .map(({ type, id }) => wp.get(type, id)),
+                  .map(({ type, id }) => pull(() => wp.get(type, id))),
           )
         : (await Promise.all(POST_TYPES.map((type) => wp.list(type)))).flat();
 
@@ -222,18 +240,8 @@ export const review = {
 
         if (!state.rejected || !proposal) throw new Refusal(`${key} is not rejected.`);
 
-        const changesets = await store.listChangesets();
-        const other = changesets.find(
-            (changeset) => changeset.status === "open" && changeset.id !== id,
-        );
-
-        const reopens = !state.applied && changesets.find((c) => c.id === id)?.status === "closed";
-
-        if (other && reopens) {
-            throw new Refusal(
-                `Undoing this reopens ${id}, but ${other.id} is open; finish it first.`,
-            );
-        }
+        const blocker = unrejectBlocker(await store.listChangesets(), id, state);
+        if (blocker) throw new Refusal(blocker);
 
         const next = await updateState(store, id, key, unreject);
 
@@ -351,8 +359,38 @@ const apply = async (store: Store, wp: WordPress, id: string, key: ItemKey) => {
     return { state, warning: landed ? LANDED : markerWarning(item) };
 };
 
-export const applyItem = async (store: Store, wp: WordPress, id: string, key: ItemKey) =>
-    (await apply(store, wp, id, key)).state;
+export const applyItem = (store: Store, wp: WordPress, id: string, key: ItemKey) =>
+    exclusive(id, async () => (await apply(store, wp, id, key)).state);
+
+// A Node file error, such as an unwritable store, is not WordPress's, so it stops the run as itself
+const isLocalFailure = (error: unknown): boolean =>
+    !(error instanceof FetchError) && /^E[A-Z]+$/.test(String((error as { code?: unknown }).code));
+
+const attempt = async (
+    step: (item: Item) => Promise<string | null>,
+    item: Item,
+): Promise<{ kind: "ok" | "refused" | "failed"; reason: string | null }> => {
+    try {
+        return { kind: "ok", reason: await step(item) };
+    } catch (error) {
+        if (isLocalFailure(error)) throw error;
+
+        const reason = (error as Error).message;
+
+        return error instanceof Refusal ? { kind: "refused", reason } : { kind: "failed", reason };
+    }
+};
+
+type Outcome = Awaited<ReturnType<typeof attempt>>;
+
+const record = (report: RunReport, key: ItemKey, { kind, reason }: Outcome): void => {
+    const entry = { key, reason: reason ?? "" };
+
+    if (kind === "ok") report.ok.push(key);
+    if (kind === "ok" && reason) report.warnings.push(entry);
+    if (kind === "refused") report.refused.push(entry);
+    if (kind === "failed") report.failed.push(entry);
+};
 
 /** One article at a time, recording each outcome instead of stopping at the first failure. */
 const runEach = async (
@@ -375,23 +413,10 @@ const runEach = async (
 
         await progress(item.key);
 
-        try {
-            const warning = await step(item);
+        const outcome = await attempt(step, item);
 
-            report.ok.push(item.key);
-            if (warning) report.warnings.push({ key: item.key, reason: warning });
-            failuresInARow = 0;
-        } catch (error) {
-            const entry = { key: item.key, reason: (error as Error).message };
-
-            if (error instanceof Refusal) {
-                report.refused.push(entry);
-                failuresInARow = 0;
-            } else {
-                report.failed.push(entry);
-                failuresInARow++;
-            }
-        }
+        record(report, item.key, outcome);
+        failuresInARow = outcome.kind === "failed" ? failuresInARow + 1 : 0;
 
         if (failuresInARow === MAX_FAILURES_IN_A_ROW && index < items.length - 1) {
             report.stopped =
@@ -447,7 +472,7 @@ export const bulkDryRun = async (
 };
 
 /** One write at a time with state saved after each, so a stopped run picks up where it left off. */
-export const bulkApply = async (
+const runBulkApply = async (
     store: Store,
     wp: WordPress,
     id: string,
@@ -475,7 +500,7 @@ export const bulkApply = async (
 };
 
 /** Writes this changeset's base back, which is the article as the previous changeset left it. */
-export const restoreItem = async (store: Store, wp: WordPress, id: string, key: ItemKey) => {
+const restore = async (store: Store, wp: WordPress, id: string, key: ItemKey) => {
     const { type, id: postId } = keyOf(key);
 
     await requireChangeset(store, id);
@@ -508,7 +533,7 @@ export const restoreItem = async (store: Store, wp: WordPress, id: string, key: 
 };
 
 /** Restores every applied article, so a stopped run resumes with only the ones still live. */
-export const bulkRestore = async (
+const runBulkRestore = async (
     store: Store,
     wp: WordPress,
     id: string,
@@ -526,7 +551,7 @@ export const bulkRestore = async (
         "restore",
         items.filter(isApplied),
         async ({ key }) => {
-            await restoreItem(store, wp, id, key);
+            await restore(store, wp, id, key);
 
             return null;
         },
@@ -538,3 +563,12 @@ export const bulkRestore = async (
 
     return report;
 };
+
+export const bulkApply = (store: Store, wp: WordPress, id: string, pauseMs?: number) =>
+    exclusive(id, () => runBulkApply(store, wp, id, pauseMs));
+
+export const restoreItem = (store: Store, wp: WordPress, id: string, key: ItemKey) =>
+    exclusive(id, () => restore(store, wp, id, key));
+
+export const bulkRestore = (store: Store, wp: WordPress, id: string, pauseMs?: number) =>
+    exclusive(id, () => runBulkRestore(store, wp, id, pauseMs));

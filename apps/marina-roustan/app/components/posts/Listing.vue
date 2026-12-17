@@ -48,8 +48,8 @@ if (!data.value?.posts.length) {
     throw createError({ status: 404, fatal: import.meta.client });
 }
 
-const { total } = data.value;
-const { posts } = data.value;
+const total = computed(() => data.value?.total ?? 0);
+const posts = computed(() => data.value?.posts ?? []);
 
 const pageLink = (target: number) =>
     target === 1

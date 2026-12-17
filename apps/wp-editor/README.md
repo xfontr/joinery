@@ -2,7 +2,7 @@
 
 Local tool to review and apply bulk edits to WordPress posts, with backups.
 
-Runs on `127.0.0.1` only and **never deploys**.
+`pnpm dev` binds to `127.0.0.1`, the server refuses any non-loopback `Host`, and it **never deploys**.
 
 ## Structure
 
@@ -103,10 +103,10 @@ All of them live in [`shared/rules.ts`](./shared/rules.ts) and are pinned by its
 | Bulk reports | Saved as the run goes; a WordPress error marks that article `failed` and continues |
 | Repeated failures | Three in a row stop the run |
 | Pause | `pauseMs` (0–2000, default 500) between articles in a bulk run |
-| Drift | Every write compares live `modified_gmt` with `base`; a mismatch refuses the item and flags it for re-pull |
+| Drift | Every write compares live `modified_gmt` with `base`; a mismatch refuses the item and flags it for re-pull. `modified_gmt` counts whole seconds and WordPress has no conditional `PUT`, so an admin edit in the same second as the read is overwritten |
 | Restore | Writes N's `base` back; blocked while a later changeset still has the article applied. Refused if WordPress moved since the tool's last write. The article goes back to `seen` |
 | Restore all | Restores every applied article, like a bulk apply in reverse |
-| Lost response | If WordPress saved a write but the connection dropped, the next apply or restore records it instead of calling it drift |
+| Lost response | If WordPress saved a write but the connection dropped, the next apply or restore records it instead of calling it drift; entities, line endings and edge whitespace are compared as WordPress saves them |
 | One server | The first server locks the store (`.server.lock`); a second shows only an error. A dead pid's lock is taken over. The CLI takes no lock |
 
 ## Step 0

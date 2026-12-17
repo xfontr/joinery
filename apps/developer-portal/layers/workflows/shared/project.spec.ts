@@ -111,6 +111,12 @@ describe("on-demand blocks", () => {
         ).toBe(true);
     });
 
+    it("joins the map when a page needs its whole stage, as workflow:file files it", () => {
+        const page = { id: "news", type: "blog", title: "News", dependsOn: ["stage:build"] };
+
+        expect(isEnabled(comments, project([page]), template)).toBe(true);
+    });
+
     it("refuses a switch on it, since the pages decide", () => {
         expect(projectProblems(project([], { comments: true }), template)).toEqual([
             "switch `comments` is on a block that comes in with the pages that need it",

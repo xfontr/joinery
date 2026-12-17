@@ -51,6 +51,9 @@ const SECTION_ORDER = ["workspace", "docs", ...PROJECT_AREAS, "agents"] as const
 
 type SectionId = (typeof SECTION_ORDER)[number];
 
+const isSection = (value: string): value is SectionId =>
+    (SECTION_ORDER as readonly string[]).includes(value);
+
 const SECTION_ICONS = {
     workspace: "i-lucide-home",
     docs: "i-lucide-library",
@@ -140,7 +143,19 @@ const place = (page: WikiPage, t: Translate): Placed => {
         };
     }
 
-    const area = segments[0] as SectionId;
+    const top = segments[0] ?? "";
+
+    // A folder with no section of its own, such as data/ or .github/, still lists under the workspace
+    if (!isSection(top)) {
+        return {
+            section: "workspace",
+            group: top,
+            groupLabel: toTitleCase(top.replace(/^\./, "")),
+            entry: { path, label: stripLeadingEmoji(title), kind },
+        };
+    }
+
+    const area = top;
     const group = segments[1] ?? area;
     const root = `/${segments.slice(0, 2).join("/")}`;
 

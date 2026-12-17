@@ -1,6 +1,12 @@
+import * as v from "valibot";
 import type { ReplyPace } from "../../shared/types/ReplyPace";
 
-const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+// isoDate checks the shape only; the round trip rejects a day the month doesn't have.
+const CalendarDate = v.pipe(
+    v.string(),
+    v.isoDate(),
+    v.check((date) => new Date(`${date}T00:00:00Z`).toISOString().startsWith(date)),
+);
 
 const today = (): string =>
     new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid" }).format(new Date());
@@ -10,7 +16,7 @@ export default defineEventHandler((event): ReplyPace => {
 
     if (!until) return {};
 
-    if (!ISO_DATE.test(until) || Number.isNaN(Date.parse(until)))
+    if (!v.is(CalendarDate, until))
         throw createError({
             statusCode: 500,
             statusMessage: "NUXT_FORMS_SLOW_REPLIES_UNTIL is not a YYYY-MM-DD date",

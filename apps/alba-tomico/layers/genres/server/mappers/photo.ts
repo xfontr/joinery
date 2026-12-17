@@ -11,3 +11,7 @@ export const toPhoto = ({ url, alt, width, height, featured }: ContentPhoto): Ph
     height,
     featured,
 });
+
+/** Leaves out a photo ImageKit has no size for, since the layouts divide by its aspect ratio. */
+export const toPhotos = (photos: ContentPhoto[]): Photo[] =>
+    photos.filter(({ width, height }) => width > 0 && height > 0).map(toPhoto);

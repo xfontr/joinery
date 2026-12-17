@@ -65,7 +65,18 @@ describe("the server errors plugin", () => {
         expect((consoleError.mock.calls[0]?.[1] as Error).cause).toBe(cause);
     });
 
-    it.each([400, 404, 422])("lets a %i be cached and stays quiet about it", (statusCode) => {
+    it("keeps a 404 out of the cache without logging it, so a post published later isn't hidden", () => {
+        start()(httpError({ statusCode: 404 }), REQUEST);
+
+        expect(setResponseHeader).toHaveBeenCalledWith(
+            expect.anything(),
+            "netlify-cdn-cache-control",
+            "no-store",
+        );
+        expect(consoleError).not.toHaveBeenCalled();
+    });
+
+    it.each([400, 422])("lets a %i be cached and stays quiet about it", (statusCode) => {
         start()(httpError({ statusCode }), REQUEST);
 
         expect(setResponseHeader).not.toHaveBeenCalled();

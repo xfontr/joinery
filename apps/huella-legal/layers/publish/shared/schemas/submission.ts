@@ -67,7 +67,15 @@ export const submissionSchema = (message: (issue: SubmissionIssue) => string) =>
             summary: requiredText(message, MAX_SUMMARY_LENGTH),
             file: v.nullish(
                 v.pipe(
-                    v.object({ name: v.string(), size: v.number() }, () => message("fileType")),
+                    // `custom` hands the upload back as it came, so the server still holds the `File`
+                    v.custom<{ name: string; size: number }>(
+                        (value) =>
+                            typeof value === "object" &&
+                            value !== null &&
+                            typeof (value as { name?: unknown }).name === "string" &&
+                            typeof (value as { size?: unknown }).size === "number",
+                        () => message("fileType"),
+                    ),
                     v.check(
                         ({ name }) => typeOf(name) !== undefined,
                         () => message("fileType"),

@@ -2,7 +2,7 @@
     <div data-identity class="flex min-h-screen flex-col">
         <a
             href="#content"
-            class="sr-only z-50 bg-primary text-sm font-semibold text-inverted focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:px-4 focus:py-3"
+            class="sr-only z-50 bg-primary text-meta font-semibold text-inverted focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:px-4 focus:py-3"
             >{{ $t("app.skipLink") }}</a
         >
 
@@ -61,7 +61,7 @@
 
                         <div class="flex items-center justify-between gap-4 pt-10">
                             <PortalLink />
-                            <small class="text-sm text-muted">
+                            <small class="text-meta text-muted">
                                 {{ $t("app.visitor.footer.noTracking") }}
                             </small>
                         </div>

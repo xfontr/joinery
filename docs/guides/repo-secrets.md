@@ -28,7 +28,7 @@ Then re-run the failed workflow run.
 | Secret | Note |
 | --- | --- |
 | `PROJECTS_TOKEN` | `GITHUB_TOKEN` never has the `project` scope Projects v2 needs. [Classic token](https://github.com/settings/tokens) |
-| `RELEASE_TOKEN` | Must belong to an account on the `master` ruleset's bypass list (an admin today) |
+| `RELEASE_TOKEN` | Must belong to an account on the `master` ruleset's bypass list |
 | `NETLIFY_AUTH_TOKEN` | Netlify → User settings → Applications → Personal access tokens. Set an expiry and rotate before it. `NETLIFY_SITE_ID` and `ALBA_TOMICO_NETLIFY_SITE_ID` are repo *variables* |
 | `ALBA_TOMICO_IMAGEKIT_PRIVATE_KEY` | ImageKit → Developer options → API keys. The same value as the app's `NUXT_CONTENT_VENDOR_OPTIONS_PRIVATE_KEY` in `.env` |
 | `CLOUDFLARE_API_TOKEN` | Cloudflare → My Profile → API Tokens → Create Token, custom, scoped to the one account. The account ID is a literal in each workflow, not a secret |

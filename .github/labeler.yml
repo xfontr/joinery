@@ -13,6 +13,12 @@ app:marina-roustan:
 app:portfolio:
     - changed-files:
           - any-glob-to-any-file: apps/portfolio/**
+app:testimonios:
+    - changed-files:
+          - any-glob-to-any-file: apps/testimonios/**
+app:wp-editor:
+    - changed-files:
+          - any-glob-to-any-file: apps/wp-editor/**
 package:configs:
     - changed-files:
           - any-glob-to-any-file: packages/configs/**
@@ -25,6 +31,18 @@ package:i18n:
 package:observability:
     - changed-files:
           - any-glob-to-any-file: packages/observability/**
+package:forms:
+    - changed-files:
+          - any-glob-to-any-file: packages/forms/**
+package:nuxt:
+    - changed-files:
+          - any-glob-to-any-file: packages/nuxt/**
+infra:scripts:
+    - changed-files:
+          - any-glob-to-any-file: infrastructure/scripts/**
+infra:translations:
+    - changed-files:
+          - any-glob-to-any-file: infrastructure/translations/**
 infrastructure:
     - changed-files:
           - any-glob-to-any-file: infrastructure/**

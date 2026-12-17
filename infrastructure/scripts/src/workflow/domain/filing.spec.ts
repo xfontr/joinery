@@ -135,6 +135,33 @@ describe("planFiling", () => {
         );
     });
 
+    it("files only the drafts a filing cut short left out, and refuses once every one exists", () => {
+        const template = {
+            capabilities: [
+                {
+                    id: "deploys",
+                    title: "Deploys",
+                    tickets: [
+                        { title: "Wire previews", criteria: ["A PR gets a preview."] },
+                        { title: "Wire production", criteria: ["Master deploys."] },
+                    ],
+                },
+            ],
+        };
+        const map = readMap(template, PROJECT);
+        const first = ticket(5, "deploys", { title: "Wire previews" });
+        const filing = planFiling(map, [first], ["deploys"]);
+
+        expect(filing.ok && filing.tickets.map(({ title }) => title)).toEqual(["Wire production"]);
+        expect(
+            planFiling(
+                map,
+                [first, ticket(6, "deploys", { title: "Wire production" })],
+                ["deploys"],
+            ),
+        ).toEqual({ ok: false, reason: "`deploys` already has #5 #6" });
+    });
+
     it("labels an owner block's ticket so it lands under Waiting on you", () => {
         const filing = planFiling(readMap(TEMPLATE, PROJECT), [], ["design-approval"]);
 

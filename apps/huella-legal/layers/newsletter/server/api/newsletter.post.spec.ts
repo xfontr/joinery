@@ -17,6 +17,7 @@ vi.stubGlobal("assertForm", assertForm);
 vi.stubGlobal("assertChallenge", nitro.assertChallenge);
 stubNitro();
 vi.stubGlobal("readBody", nitro.body);
+vi.stubGlobal("getRequestHeader", () => "application/json");
 
 const handler = (await import("./newsletter.post")).default as unknown as (
     event: unknown,

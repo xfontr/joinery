@@ -1,5 +1,5 @@
 <template>
-    <nav :aria-label="$t('method.head')" class="hidden md:col-span-3 md:block">
+    <nav :aria-label="$t('method.indexLabel')" class="hidden md:col-span-3 md:block">
         <ol class="sticky top-8 flex flex-col gap-2.5 pt-8">
             <li v-for="(id, index) in RULES" :key="id">
                 <a

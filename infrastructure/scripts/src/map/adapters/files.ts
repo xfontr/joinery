@@ -1,6 +1,12 @@
-import { readdirSync, readFileSync, statSync, writeFileSync, type Dirent } from "node:fs";
-import { join, relative } from "node:path";
-import { at, repoRoot } from "../../shared/adapters/git.ts";
+import {
+    existsSync,
+    readdirSync,
+    readFileSync,
+    statSync,
+    writeFileSync,
+    type Dirent,
+} from "node:fs";
+import { at, git, repoRoot } from "../../shared/adapters/git.ts";
 import { PROJECT_ROOTS } from "../../shared/domain/layout.ts";
 import type { Doc, ProjectScripts } from "../domain/capabilities.ts";
 import { BOUNDARIES_PATH, type ProjectManifest } from "../domain/readme.ts";
@@ -84,29 +90,11 @@ const skillsUnder = (dir: string): { source: string; name: string }[] =>
 
 export const skillFiles = (): { source: string; name: string }[] => skillsUnder(".claude/skills");
 
-/** Ignore linked worktrees or duplicate docs would make the map branch-dependent. */
-const IGNORED_DIRS = new Set([
-    "node_modules",
-    ".git",
-    ".nx",
-    "dist",
-    ".output",
-    ".nuxt",
-    "worktrees",
-]);
-
-const walkMarkdown = (dir: string, found: string[] = []): string[] => {
-    for (const entry of readdirSync(dir, { withFileTypes: true })) {
-        const child = join(dir, entry.name);
-
-        if (entry.isDirectory() && !IGNORED_DIRS.has(entry.name)) {
-            walkMarkdown(child, found);
-        } else if (entry.isFile() && entry.name.endsWith(".md")) {
-            found.push(relative(repoRoot(), child));
-        }
-    }
-    return found;
-};
+// What git tracks or would add, so an ignored scratch file can't make the local map differ from CI's
+const markdownFiles = (): string[] =>
+    git("-C", repoRoot(), "ls-files", "-co", "--exclude-standard", "*.md")
+        .split("\n")
+        .filter((path) => path && existsSync(at(path)));
 
 export const MAP_PATH = "docs/FEATURES.md";
 
@@ -114,7 +102,7 @@ const TRANSLATION = /(?:^|\/)README\.[a-z]{2}(?:-[A-Z]{2})?\.md$/;
 
 /** Three deliberate exclusions from the markdown scan — see ./README.md#picking-the-doc. */
 export const docs = (): Doc[] =>
-    walkMarkdown(repoRoot())
+    markdownFiles()
         .filter(
             (path) =>
                 !path.endsWith("CHANGELOG.md") && path !== MAP_PATH && !TRANSLATION.test(path),

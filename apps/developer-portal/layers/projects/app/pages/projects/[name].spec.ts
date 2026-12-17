@@ -253,7 +253,7 @@ describe("project page", () => {
             { to: "/projects/UI", current: "page", count: null },
             { to: "/projects/UI?tab=coverage", current: null, count: null },
             { to: "/projects/UI?tab=deps", current: null, count: "1" },
-            { to: "/projects/UI?tab=issues", current: null, count: "0" },
+            { to: "/projects/UI?tab=issues", current: null, count: null },
             { to: "/projects/UI?tab=workflows", current: null, count: "0" },
         ]);
         expect(wrapper.find("[data-readme]").exists()).toBe(true);
