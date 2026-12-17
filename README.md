@@ -89,7 +89,9 @@ lifecycle scripts are banned here, so Husky can't install itself.
 
 `lint`, `typecheck`, `test` and `build` run on **affected** projects only (changed since `master`),
 like CI. For everything, `pnpm exec nx run-many -t <target>`.
-[`docs/FEATURES.md`](./docs/FEATURES.md) lists every other command.
+[`docs/FEATURES.md`](./docs/FEATURES.md) lists every other command. They size themselves to your
+machine and run one at a time across worktrees; `JOINERY_CHECKS_GB` in the root `.env`
+[gives them more or less memory](./packages/configs/README.md#how-much-of-the-machine-a-check-takes).
 
 | Command | What it does |
 | --- | --- |
