@@ -70,6 +70,14 @@ describe("useScholarlyMeta", () => {
         );
     });
 
+    it("identifies each author by their profile's full address", async () => {
+        await setUp({ ...ARTICLE, authors: [fakeAuthor({ slug: "ana-gil" })] });
+
+        expect(JSON.stringify(nuxt.schema.value)).toContain(
+            "https://revista.test/colaboradores/ana-gil/",
+        );
+    });
+
     it("emits no scholarly metadata without an article", async () => {
         await setUp(undefined);
 

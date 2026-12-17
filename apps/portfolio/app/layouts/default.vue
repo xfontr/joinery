@@ -106,7 +106,7 @@
                     <mark>{{ $t("app.visitor.footer.titleMark") }}</mark>
                 </span>
                 <span class="font-mono text-meta text-muted">
-                    {{ $t("app.visitor.footer.line") }} ↗
+                    {{ $t("app.visitor.footer.line") }} <LinkArrow />
                 </span>
             </ULink>
             <p class="mt-16 flex justify-between gap-4 font-mono text-meta text-muted">

@@ -8,7 +8,7 @@
             />
 
             <ul class="border-b border-default">
-                <li v-for="post in rows" :key="post.path" :lang="post.lang ?? 'es'">
+                <li v-for="post in rows" :key="post.path" :lang="post.lang">
                     <ULink
                         raw
                         :to="post.path"
@@ -26,15 +26,10 @@
 </template>
 
 <script setup lang="ts">
-interface PostRow {
-    path: string;
-    title: string;
-    date: string;
-    lang?: string;
-}
+import type { PostSummary } from "~/utils/postSummary";
 
 interface Props {
-    posts: PostRow[];
+    posts: PostSummary[];
 }
 
 const props = defineProps<Props>();

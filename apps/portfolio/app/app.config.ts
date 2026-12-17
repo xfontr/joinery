@@ -1,5 +1,7 @@
+import { SITE_URL } from "./utils/links";
+
 export default defineAppConfig({
-    portalUrl: "https://xifre.dev/portal",
+    portalUrl: `${SITE_URL}/portal`,
 
     ui: {
         container: {

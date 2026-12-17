@@ -23,7 +23,7 @@
                         <code class="font-mono">{{ FOLDER }}</code>
                     </template>
                     <template #command>
-                        <code class="font-mono">{{ COLLECT }}</code>
+                        <code class="font-mono">{{ COLLECT_COMMAND }}</code>
                     </template>
                 </I18nT>
             </WidgetPanel>
@@ -48,7 +48,6 @@
 <script setup lang="ts">
 const GIT = ".git";
 const FOLDER = "data/telemetry/scripts";
-const COLLECT = "pnpm exec nx collect @joinery/developer-portal";
 
 const { usage, hasRuns, provenance, facts } = useTelemetryPage();
 const series = ref("runs");

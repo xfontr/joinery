@@ -32,7 +32,7 @@
             <ArticleShareBar
                 :title="article.title"
                 :url="article.permalink"
-                :cite-to="{ hash: '#citar' }"
+                :cite-to="{ hash: `#${PAGE_ANCHORS.cite}` }"
                 class="-ml-3 sm:-mr-3 sm:ml-0"
             />
         </div>
@@ -67,14 +67,19 @@ const breadcrumb = computed<BreadcrumbItem[]>(() => {
 });
 
 const formatLabel = computed<string>(() =>
-    t(`article.formats.${FORMAT_KEYS[props.article.format]}`),
+    t(`common.formats.one.${FORMAT_KEYS[props.article.format]}`),
 );
 
 const comments = computed(() =>
-    props.commentCount ? { count: props.commentCount, to: { hash: "#comentarios" } } : undefined,
+    props.commentCount
+        ? { count: props.commentCount, to: { hash: `#${PAGE_ANCHORS.comments}` } }
+        : undefined,
 );
 
 const bylineAuthors = computed(() =>
-    props.article.authors.map((author) => ({ ...author, to: { hash: "#autor" } })),
+    props.article.authors.map((author) => ({
+        ...author,
+        to: { hash: `#${PAGE_ANCHORS.authors}` },
+    })),
 );
 </script>

@@ -27,12 +27,9 @@
 
 <script setup lang="ts">
 import { DECISION_SORTS, type DecisionSort } from "#layers/decisions/shared/decisionReports.ts";
-import {
-    DECISION_OUTCOMES,
-    DECISION_STATUSES,
-    type DecisionOutcome,
-    type DecisionStatus,
-} from "#layers/snapshot/shared/decisions.ts";
+import { DECISION_OUTCOMES, DECISION_STATUSES } from "#layers/snapshot/shared/decisions.ts";
+import type { DecisionOutcome } from "#layers/snapshot/shared/types/DecisionOutcome.ts";
+import type { DecisionStatus } from "#layers/snapshot/shared/types/DecisionStatus.ts";
 
 const search = defineModel<string>("search", { required: true });
 const status = defineModel<DecisionStatus | "all">("status", { required: true });

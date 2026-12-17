@@ -1,19 +1,10 @@
+import type { AuditFinding } from "./types/AuditFinding.ts";
+import type { AuditState } from "./types/AuditState.ts";
+import type { FindingStatus } from "./types/FindingStatus.ts";
+
 /** The vocabulary `docs/audits/README.md` documents, as the one copy every other spelling of it derives from. */
 export const FINDING_STATUSES = ["open", "fixed", "wont-fix"] as const;
 export const AUDIT_STATES = ["open", "in-progress", "closed"] as const;
-
-export type FindingStatus = (typeof FINDING_STATUSES)[number];
-export type AuditState = (typeof AUDIT_STATES)[number];
-
-export interface AuditFinding {
-    id: string;
-    /** The `##` heading the finding's table sits under, emoji stripped — `Bugs`, `Duplication`. */
-    category: string;
-    /** Null when the cell's first word isn't in the vocabulary, which `auditProblems` reports. */
-    status: FindingStatus | null;
-    /** Whatever follows the status word — `fixed #152` carries `#152`. */
-    ref: string | null;
-}
 
 const FENCE = /^(?:```|~~~)/;
 const HEADING = /^##[^\S\n]+(\S.*)$/;

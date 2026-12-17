@@ -1,7 +1,8 @@
 import { access, readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import type { AuditMeta } from "#layers/snapshot/shared/types/AuditMeta.ts";
-import type { DecisionOutcome, DecisionStatus } from "#layers/snapshot/shared/decisions.ts";
+import type { DecisionOutcome } from "#layers/snapshot/shared/types/DecisionOutcome.ts";
+import type { DecisionStatus } from "#layers/snapshot/shared/types/DecisionStatus.ts";
 import type { DocKind } from "#layers/snapshot/shared/types/DocKind.ts";
 import type { DocPage } from "#layers/snapshot/shared/types/DocPage.ts";
 import type { DocsArtifact } from "#layers/snapshot/shared/types/DocsArtifact.ts";

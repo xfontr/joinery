@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { AuditFinding } from "#layers/snapshot/shared/audits.ts";
+import type { AuditFinding } from "#layers/snapshot/shared/types/AuditFinding.ts";
 import type { DocPage } from "#layers/snapshot/shared/types/DocPage.ts";
 import {
     countAll,

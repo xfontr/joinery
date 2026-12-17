@@ -10,7 +10,7 @@
                 <div v-for="figure in totals.figures" :key="figure.label">
                     <dt class="text-xs text-muted">{{ figure.label }}</dt>
                     <dd data-figure class="text-2xl leading-none" :class="figure.class">
-                        {{ figure.value }}{{ figure.unit }}
+                        {{ figure.value }}
                     </dd>
                 </div>
             </dl>
@@ -54,19 +54,16 @@ const totals = computed(() => {
             {
                 label: t("telemetryUsagePanel.figures.runs"),
                 value: sum.runs,
-                unit: "",
                 class: "text-highlighted",
             },
             {
                 label: t("telemetryUsagePanel.figures.agent"),
-                value: percentOf(sum.agent, sum.runs),
-                unit: "%",
+                value: shareOf(sum.agent, sum.runs),
                 class: "text-highlighted",
             },
             {
                 label: t("telemetryUsagePanel.figures.failed"),
-                value: percentOf(sum.failures, sum.known),
-                unit: "%",
+                value: shareOf(sum.failures, sum.known),
                 class: isFailing(sum) ? toneClass("bad") : "text-highlighted",
             },
         ],

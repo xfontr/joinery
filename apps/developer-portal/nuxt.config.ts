@@ -95,6 +95,10 @@ export default defineNuxtConfig({
         detectBrowserLanguage: false,
     },
 
+    appConfig: {
+        personalSite: SITE_URL,
+    },
+
     runtimeConfig: {
         public: {
             repoUrl: "",

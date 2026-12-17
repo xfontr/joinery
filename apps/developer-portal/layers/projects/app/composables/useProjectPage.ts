@@ -1,4 +1,4 @@
-import { areaLabel } from "#layers/github/app/utils/issues.ts";
+import { areaLabel, folderOf } from "#layers/snapshot/shared/projectAreas.ts";
 import type { PageTab } from "~/types/PageTab";
 import type { ProjectTab } from "~/types/ProjectTab";
 import type { ProjectTabRow } from "~/types/ProjectTabRow";

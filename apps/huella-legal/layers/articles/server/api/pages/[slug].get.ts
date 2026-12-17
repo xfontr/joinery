@@ -1,21 +1,15 @@
 import type { Page } from "#layers/articles/shared/types/Page";
 import { toPage } from "#layers/articles/server/mappers/page";
+import { readOrigins } from "#layers/articles/server/services/origins";
+import { routeSlug } from "#layers/articles/server/services/routePost";
 
 export default defineEventHandler(async (event): Promise<Page> => {
-    const {
-        content: { vendor },
-        public: { site, pageSlugs },
-    } = useRuntimeConfig(event);
+    const slug = routeSlug(event).toLowerCase();
 
-    const slug = (getRouterParam(event, "slug", { decode: true }) ?? "").toLowerCase();
-
-    if (!pageSlugs.includes(slug))
+    if (!useRuntimeConfig(event).public.pageSlugs.includes(slug))
         throw createError({ statusCode: 404, statusMessage: "Page not found" });
 
-    return toPage(await useContent(event).getEntry("pages", slug), {
-        siteUrl: site.url,
-        wordpressUrl: vendor.baseURL,
-    });
+    return toPage(await useContent(event).getEntry("pages", slug), readOrigins(event));
 });
 
 defineRouteMeta({

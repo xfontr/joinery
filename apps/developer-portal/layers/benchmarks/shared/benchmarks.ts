@@ -1,7 +1,8 @@
-import type { Benchmark } from "#layers/benchmarks/app/types/Benchmark.ts";
-import type { BenchmarkVerdict } from "#layers/benchmarks/app/types/BenchmarkVerdict.ts";
+import type { Benchmark } from "#layers/benchmarks/shared/types/Benchmark.ts";
+import type { BenchmarkVerdict } from "#layers/benchmarks/shared/types/BenchmarkVerdict.ts";
 import { DOC_ASSETS } from "#layers/docs/shared/docLinks.ts";
 import { stripLeadingEmoji } from "#layers/docs/shared/docPages.ts";
+import { countBy } from "#layers/docs/shared/records.ts";
 
 /** Ordered from most to least worth studying, which is also how the gallery sorts. */
 export const BENCHMARK_VERDICTS = ["strong", "partial", "avoid"] as const;
@@ -95,19 +96,11 @@ export const sortBenchmarks = (benchmarks: Benchmark[]): Benchmark[] =>
                 verdictRank(a.verdict) - verdictRank(b.verdict) || a.title.localeCompare(b.title),
         );
 
-/** Seeded from the vocabulary, so a verdict nothing carries yet still shows its zero. */
-export const countByVerdict = (benchmarks: Benchmark[]): Record<BenchmarkVerdict, number> => {
-    const counts = Object.fromEntries(BENCHMARK_VERDICTS.map((verdict) => [verdict, 0])) as Record<
-        BenchmarkVerdict,
-        number
-    >;
-
-    for (const benchmark of benchmarks) {
-        if (benchmark.verdict !== null) counts[benchmark.verdict] += 1;
-    }
-
-    return counts;
-};
+export const countByVerdict = (benchmarks: Benchmark[]): Record<BenchmarkVerdict, number> =>
+    countBy(
+        BENCHMARK_VERDICTS,
+        benchmarks.map((benchmark) => benchmark.verdict),
+    );
 
 /** Every kind some entry carries, for the filter, in a stable order. */
 export const kindsOf = (benchmarks: Benchmark[]): string[] =>

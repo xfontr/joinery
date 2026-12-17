@@ -1,4 +1,4 @@
-import type { Submission } from "#layers/publish/shared/schemas/submission";
+import { publishForm } from "~~/i18n/locales/es-ES.json";
 import {
     isManuscript,
     MANUSCRIPT_TYPES,
@@ -7,11 +7,7 @@ import {
 
 const schema = submissionSchema((issue) => issue);
 
-const KINDS = {
-    article: "Artículo",
-    tfg: "TFG",
-    tfm: "TFM",
-} as const satisfies Record<Submission["kind"], string>;
+const KINDS = publishForm.kind.items;
 
 export default defineEventHandler(async (event): Promise<void> => {
     const fields = await readForm(event, schema);

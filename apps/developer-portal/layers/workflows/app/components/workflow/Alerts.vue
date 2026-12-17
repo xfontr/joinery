@@ -12,7 +12,7 @@
                     <code class="font-mono">{{ EXTRAS }}</code>
                 </template>
                 <template #file>
-                    <code class="font-mono">{{ `data/workflows/projects/${project}.yaml` }}</code>
+                    <code class="font-mono">{{ `${PROJECTS_FOLDER}${project}.yaml` }}</code>
                 </template>
             </I18nT>
         </template>
@@ -20,6 +20,8 @@
 </template>
 
 <script setup lang="ts">
+import { PROJECTS_FOLDER } from "#layers/workflows/shared/workflows.ts";
+
 interface Props {
     project: string;
     blank: boolean;

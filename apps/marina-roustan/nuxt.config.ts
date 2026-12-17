@@ -1,3 +1,5 @@
+import { PORTRAIT, SITE_NAME } from "./shared/constants";
+
 // `@nuxtjs/i18n` imports this too, and loading both at once trips a Node ESM-loader assert
 await import("vue-router/unplugin");
 
@@ -30,6 +32,8 @@ export default defineNuxtConfig({
             { code: "fr", language: "fr-FR", name: "Français", file: "fr.json" },
         ],
         defaultLocale: "es",
+        // Unset, the module warns in the browser console on every page
+        baseUrl: SITE_URL,
         strategy: "prefix_except_default",
         customRoutes: "meta",
         // Runs on the first load only, so a visitor who then picks Spanish stays there
@@ -54,7 +58,7 @@ export default defineNuxtConfig({
 
     app: {
         head: {
-            title: "Marina Roustan",
+            title: SITE_NAME,
             titleTemplate: "%s",
             link: [
                 { rel: "icon", href: "/favicon.ico", sizes: "32x32" },
@@ -73,7 +77,7 @@ export default defineNuxtConfig({
     // `NUXT_SITE_ENV` overrides `env`, and anything but `production` is served `noindex`
     site: {
         url: SITE_URL,
-        name: "Marina Roustan",
+        name: SITE_NAME,
         trailingSlash: true,
         env: "preview",
     },
@@ -92,15 +96,15 @@ export default defineNuxtConfig({
     schemaOrg: {
         identity: {
             type: "Person",
-            name: "Marina Roustan",
+            name: SITE_NAME,
             description: "Psicóloga clínica en Barcelona. Colegiada 7538 COPC.",
-            image: "/media/2022/04/marina-roustan-psicologa-barcelona.png",
+            image: PORTRAIT,
         },
     },
 
     llms: {
         domain: SITE_URL,
-        title: "Marina Roustan",
+        title: SITE_NAME,
         description:
             "Psicóloga clínica en Barcelona: terapia individual, de pareja y de grupo, psicología forense y ayuda a quien vive un cáncer.",
         sections: [

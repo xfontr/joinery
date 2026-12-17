@@ -176,11 +176,6 @@
             "home": "Huella Legal",
             "publications": "Publicaciones"
         },
-        "formats": {
-            "article": "Artículo",
-            "comment": "Comentario",
-            "thesis": "TFG o TFM"
-        },
         "number": "Publicación n.º {number}",
         "related": {
             "all": "Ver el área completa",
@@ -197,10 +192,7 @@
     },
     "articleListing": {
         "formats": {
-            "all": "Todo",
-            "article": "Artículos",
-            "comment": "Comentarios",
-            "thesis": "TFG y TFM"
+            "all": "Todo"
         }
     },
     "articleNotes": {
@@ -297,6 +289,18 @@
         "title": "Comentarios | {count} comentario | {count} comentarios"
     },
     "common": {
+        "formats": {
+            "many": {
+                "article": "Artículos",
+                "comment": "Comentarios",
+                "thesis": "TFG y TFM"
+            },
+            "one": {
+                "article": "Artículo",
+                "comment": "Comentario",
+                "thesis": "TFG o TFM"
+            }
+        },
         "loading": "Cargando…"
     },
     "contact": {
@@ -456,11 +460,6 @@
         "title": "Ahora respondemos más despacio"
     },
     "homeFeatured": {
-        "formats": {
-            "article": "Artículo",
-            "comment": "Comentario",
-            "thesis": "TFG o TFM"
-        },
         "label": "Destacado y últimas publicaciones",
         "latest": {
             "all": "Todas las publicaciones",
@@ -485,11 +484,8 @@
         "all": "Todas las áreas",
         "count": "{count} publicación | {count} publicaciones",
         "formats": {
-            "article": "Artículos",
-            "comment": "Comentarios",
             "label": "Formatos",
-            "prompt": "Por formato:",
-            "thesis": "TFG y TFM"
+            "prompt": "Por formato:"
         },
         "kicker": "Índice",
         "lead": "{count} área del Derecho. Cada texto pertenece a una y tiene un formato. | {count} áreas del Derecho. Cada texto pertenece a una y tiene un formato.",
@@ -598,11 +594,6 @@
     "navPublicationsPanel": {
         "all": "Todas las publicaciones",
         "browse": "Explorar",
-        "formats": {
-            "article": "Artículos",
-            "comment": "Comentarios",
-            "thesis": "TFG y TFM"
-        },
         "latest": "Destacado y lo último",
         "search": "Buscar en la revista"
     },
@@ -879,16 +870,13 @@
         "format": "Formato · {count}",
         "formats": {
             "article": {
-                "description": "Análisis doctrinal completo, con notas y bibliografía.",
-                "title": "Artículos"
+                "description": "Análisis doctrinal completo, con notas y bibliografía."
             },
             "comment": {
-                "description": "Lectura crítica de una sentencia o de una reforma concreta.",
-                "title": "Comentarios"
+                "description": "Lectura crítica de una sentencia o de una reforma concreta."
             },
             "thesis": {
-                "description": "Trabajos de fin de grado y de máster, publicados íntegramente.",
-                "title": "TFG y TFM"
+                "description": "Trabajos de fin de grado y de máster, publicados íntegramente."
             }
         },
         "publish": {

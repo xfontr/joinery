@@ -1,6 +1,6 @@
 import type { BreadcrumbItem } from "@nuxt/ui";
 import { toCollectionPath } from "#layers/docs/shared/docPages.ts";
-import { locate } from "#layers/wiki/app/utils/wiki.ts";
+import { locateWikiEntry } from "#layers/wiki/app/utils/wiki.ts";
 
 const slugOf = (param: string | string[] | undefined): string[] =>
     Array.isArray(param) ? param : [];
@@ -19,7 +19,7 @@ export const useWikiPage = () => {
         { watch: [path] },
     );
 
-    const here = computed(() => locate(sections.value, path.value));
+    const here = computed(() => locateWikiEntry(sections.value, path.value));
 
     const crumbs = computed<BreadcrumbItem[]>(() => [
         { label: t("wiki.title"), to: "/wiki", icon: "i-lucide-library" },

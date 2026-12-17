@@ -1,5 +1,5 @@
 <template>
-    <article :lang="post.lang ?? 'es'">
+    <article :lang="post.lang">
         <header class="bg-muted pt-8 pb-14 min-[56.25rem]:pt-12 min-[56.25rem]:pb-20">
             <div class="site-wrap grid items-end gap-12 md:grid-cols-[minmax(0,1fr)_auto]">
                 <div>
@@ -18,7 +18,7 @@
                                 <time :datetime="post.date">{{ date }}</time>
                             </template>
                         </I18nT>
-                        <PostsLanguageFlag :lang="post.lang ?? 'es'" />
+                        <PostsLanguageFlag :lang="post.lang" />
                     </p>
                 </div>
                 <NuxtImg

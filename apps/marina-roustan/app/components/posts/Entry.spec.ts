@@ -9,6 +9,8 @@ const post = {
     path: "/estetica-corporal/",
     title: "Estética corporal",
     date: "2022-03-01T10:00:00",
+    description: "",
+    lang: "es" as const,
 };
 
 describe("post entry", () => {

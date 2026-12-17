@@ -31,11 +31,29 @@ beforeEach(() => {
 describe("ChangelogList", () => {
     it("names each changelog by project with its version and unreleased commits", async () => {
         const wrapper = await mountSuspended(List, {
-            props: { changelogs: CHANGELOGS, projects: [UI], modelValue: null },
+            props: {
+                changelogs: CHANGELOGS,
+                projects: [UI],
+                selected: "/packages/content/changelog",
+            },
         });
 
-        const entries = wrapper.findAll("button").map((entry) => entry.text());
+        const entries = wrapper.findAll("a").map((entry) => entry.text());
         expect(entries[0]).toMatch(/v1\.4\.0\s*\+3 unreleased/);
         expect(entries[1]).toBe("Content");
+    });
+
+    it("links each changelog by project and marks the one on show for a screen reader", async () => {
+        const wrapper = await mountSuspended(List, {
+            props: {
+                changelogs: CHANGELOGS,
+                projects: [],
+                selected: "/packages/content/changelog",
+            },
+        });
+
+        const links = wrapper.findAll("a");
+        expect(links.map((link) => link.attributes("aria-current"))).toEqual([undefined, "true"]);
+        expect(links[0]!.attributes("href")).toContain("?project=ui");
     });
 });

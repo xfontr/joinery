@@ -1,7 +1,8 @@
+import { folderOf } from "#layers/snapshot/shared/projectAreas.ts";
 import { openAudits } from "#layers/audits/shared/auditReports.ts";
 import { toImplement } from "#layers/decisions/shared/decisionReports.ts";
 import { sortIssues } from "#layers/github/app/utils/issues.ts";
-import { unreleased } from "#layers/snapshot/app/utils/metrics.ts";
+import { unreleased } from "#layers/snapshot/shared/metrics.ts";
 import type { QueueKind } from "~/types/QueueKind";
 import type { QueueRow } from "~/types/QueueRow";
 

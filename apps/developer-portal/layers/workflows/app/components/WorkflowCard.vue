@@ -8,7 +8,9 @@
             <p class="truncate text-xs text-muted">{{ card.templateTitle }}</p>
         </div>
         <WorkflowProgressMeter :percent="card.percent" />
-        <p class="text-xs text-muted tabular-nums">{{ card.done }}</p>
+        <p class="text-xs text-muted tabular-nums">
+            {{ $t("workflowCard.done", { done: card.done, total: card.total }) }}
+        </p>
     </NuxtLink>
 </template>
 

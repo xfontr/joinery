@@ -5,14 +5,6 @@ import HealthOutdated from "./HealthOutdated.vue";
 
 const MESSAGES = {
     healthOutdated: {
-        columns: {
-            current: "Current",
-            latest: "Latest",
-            package: "Package",
-            projects: "Projects",
-            usedBy: "Used by",
-            wanted: "Wanted",
-        },
         meta: "pnpm outdated -r · wanted is what the range in package.json already allows",
         notCollected: "Not collected.",
         title: "Outdated",

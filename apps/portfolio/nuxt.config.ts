@@ -2,11 +2,10 @@ import { readdirSync, readFileSync } from "node:fs";
 import { basename, resolve } from "node:path";
 import { imagetools } from "vite-imagetools";
 import { parse } from "yaml";
+import { GITHUB, LINKEDIN, SITE_URL } from "./app/utils/links";
 
 // `@nuxtjs/i18n` imports this too, and loading both at once trips a Node ESM-loader assert
 await import("vue-router/unplugin");
-
-const SITE_URL = "https://xifre.dev";
 
 const SITE_REVEAL = readFileSync(resolve(import.meta.dirname, "app/assets/siteReveal.js"), "utf8");
 
@@ -105,7 +104,7 @@ export default defineNuxtConfig({
             type: "Person",
             name: "Xifré Font",
             jobTitle: "Senior frontend developer",
-            sameAs: ["https://www.linkedin.com/in/xifre/", "https://github.com/xfontr"],
+            sameAs: [LINKEDIN, GITHUB],
         },
     },
 

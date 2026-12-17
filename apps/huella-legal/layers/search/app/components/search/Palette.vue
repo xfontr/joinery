@@ -88,9 +88,7 @@ const toArticle = (article: ArticleSummary): CommandPaletteItem => ({
 
 const byline = (article: ArticleSummary): string =>
     [
-        new Intl.ListFormat(locale.value, { type: "conjunction" }).format(
-            article.authors.map(({ name }) => name),
-        ),
+        authorNames(article.authors, locale.value),
         article.publishedAt && d(article.publishedAt, "long"),
     ]
         .filter(Boolean)

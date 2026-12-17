@@ -50,7 +50,7 @@ import { isStudy } from "~/utils/work";
 const LINKS = {
     benchmarks: portalUrl("/benchmarks"),
     decisions: portalUrl("/decisions"),
-    agents: portalUrl("/wiki/docs/concepts/agent-setup"),
+    agents: portalUrl(AGENT_SETUP),
 };
 
 const DECISIONS = {

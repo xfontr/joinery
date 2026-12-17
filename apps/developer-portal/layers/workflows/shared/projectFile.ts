@@ -1,24 +1,5 @@
+import type { NewProject } from "./types/NewProject.ts";
 import type { PageProblem } from "./types/PageProblem.ts";
-import type { TicketSize } from "./types/TicketSize.ts";
-
-/** A page the project adds once, as an extra naming one of its template's page types. */
-export interface NewPage {
-    id: string;
-    type: string;
-    title: string;
-}
-
-export interface NewProject {
-    id: string;
-    title: string;
-    template: string;
-    area: string;
-    milestone: string;
-    summary: string;
-    switches: Record<string, boolean>;
-    ticketSize: TicketSize;
-    extras: NewPage[];
-}
 
 /** Also the file name, so nothing that could climb out of `projects/` gets through. */
 export const PROJECT_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;

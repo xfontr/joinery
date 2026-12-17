@@ -4,6 +4,7 @@ import { t } from "./copy.ts";
 import type { Page } from "@playwright/test";
 import { MAX_SEARCH_LENGTH } from "@joinery/content";
 import { SOUGHT } from "./fakes.ts";
+import { settled } from "./settled.ts";
 
 const MISSING = "kardashov";
 
@@ -54,11 +55,6 @@ test("submitting the form puts the query in the URL, so a search can be shared",
     }).toPass();
     await expect(page.getByRole("main").getByRole("article")).toHaveCount(2);
 });
-
-// The e2e tsconfig has no DOM lib
-interface Animatable {
-    getAnimations: (options: { subtree: boolean }) => { finished: Promise<unknown> }[];
-}
 
 const openSearch = async (page: Page) => {
     await page.goto("/");
@@ -111,14 +107,7 @@ test("the open search dialog has no WCAG AA violations", async ({ page }) => {
     }).toPass();
     await dialog.getByRole("textbox").fill(SOUGHT);
     await expect(dialog.getByRole("option").nth(1)).toBeVisible();
-    // Mid fade-in, axe measures text against the page showing through the dialog
-    await dialog.evaluate((element) =>
-        Promise.allSettled(
-            (element as unknown as Animatable)
-                .getAnimations({ subtree: true })
-                .map(({ finished }) => finished),
-        ),
-    );
+    await settled(dialog);
 
     expect(await axeViolations(page)).toEqual([]);
 });

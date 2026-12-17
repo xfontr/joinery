@@ -2,7 +2,7 @@ import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { AuditFinding } from "#layers/snapshot/shared/audits.ts";
+import type { AuditFinding } from "#layers/snapshot/shared/types/AuditFinding.ts";
 import type { DocPage } from "#layers/snapshot/shared/types/DocPage.ts";
 
 vi.mock("h3", () => ({ defineEventHandler: (handler: unknown) => handler }));

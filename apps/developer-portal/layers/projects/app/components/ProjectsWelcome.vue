@@ -1,9 +1,9 @@
 <template>
     <section class="flex flex-col gap-3">
         <div class="max-w-3xl">
-            <h1 class="text-2xl font-semibold">
+            <h2 class="text-2xl font-semibold">
                 {{ readme?.title ?? $t("projectsWelcome.title") }}
-            </h1>
+            </h2>
             <p class="mt-1 text-sm text-muted">
                 {{ readme?.description ?? $t("projectsWelcome.noSummary") }}
             </p>
@@ -17,9 +17,9 @@
                 class="border border-default bg-default p-4 hover:bg-elevated"
             >
                 <UIcon :name="route.icon" class="size-5 text-muted" />
-                <h2 class="mt-3 font-semibold">
+                <h3 class="mt-3 font-semibold">
                     {{ $t(`projectsWelcome.routes.${route.id}.title`) }}
-                </h2>
+                </h3>
                 <p class="mt-1 text-sm text-muted">
                     {{ $t(`projectsWelcome.routes.${route.id}.line`) }}
                 </p>

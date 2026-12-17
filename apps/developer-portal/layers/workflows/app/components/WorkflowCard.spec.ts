@@ -1,7 +1,9 @@
 import { mountSuspended } from "@nuxt/test-utils/runtime";
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
 import { assembleWorkflows } from "#layers/workflows/shared/workflows.ts";
 import WorkflowCard from "./WorkflowCard.vue";
+
+const MESSAGES = { workflowCard: { done: "{done} of {total} done" } };
 
 const TEMPLATE = {
     id: "site",
@@ -24,6 +26,10 @@ const VIEW = assembleWorkflows(
     ],
     {},
 ).projects[0];
+
+beforeEach(() => {
+    useNuxtApp().$i18n.mergeLocaleMessage("en", MESSAGES);
+});
 
 describe("WorkflowCard", () => {
     it("links to the project and counts what is done out of its blocks", async () => {

@@ -1,7 +1,8 @@
 import { mockNuxtImport, mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import type { DecisionOutcome, DecisionStatus } from "#layers/snapshot/shared/decisions.ts";
+import type { DecisionOutcome } from "#layers/snapshot/shared/types/DecisionOutcome.ts";
+import type { DecisionStatus } from "#layers/snapshot/shared/types/DecisionStatus.ts";
 import type { DocPage } from "#layers/snapshot/shared/types/DocPage.ts";
 import type { DocsArtifact } from "#layers/snapshot/shared/types/DocsArtifact.ts";
 import Page from "./[id].vue";

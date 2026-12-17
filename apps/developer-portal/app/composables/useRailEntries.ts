@@ -1,17 +1,14 @@
 import type { NavigationMenuItem } from "@nuxt/ui";
 import type { ComputedRef } from "vue";
-import { appEntries, locate } from "~/utils/apps";
 import { menuLabel } from "~/utils/menuLabel";
 import type { MenuRow } from "~/types/MenuRow";
-import type { NavLink } from "~/types/NavLink";
 
 /** The rail's nav tree: each app, its entries with their badges, and the rows each `menu` route answers. */
 export const useRailEntries = (
     figures: ComputedRef<Record<string, { badge?: { label: string; class: string } }>>,
 ) => {
-    const { nav }: { nav: Record<string, NavLink | undefined> } = useAppConfig();
+    const { nav, apps, here } = useHere();
     const { t } = useI18n();
-    const apps = appEntries(nav, t);
     const route = useRoute();
 
     const menus: Record<string, Ref<MenuRow[]>> = {};
@@ -23,8 +20,6 @@ export const useRailEntries = (
             }).data;
         }
     }
-
-    const here = computed(() => locate(apps, route.path));
 
     const holds = (row: MenuRow): boolean => row.to === route.fullPath || row.to === route.path;
 

@@ -3,7 +3,7 @@
         <EmptyState v-if="rows.length === 0">
             <I18nT keypath="healthCoverageTable.empty" scope="global">
                 <template #command>
-                    <code class="font-mono">{{ TEST }}</code>
+                    <code class="font-mono">{{ COVERAGE_COMMAND }}</code>
                 </template>
             </I18nT>
         </EmptyState>
@@ -80,6 +80,7 @@
 </template>
 
 <script setup lang="ts">
+import { folderOf } from "#layers/snapshot/shared/projectAreas.ts";
 import type { CoverageArtifact } from "#layers/snapshot/shared/types/CoverageArtifact.ts";
 import type { ProjectCoverage } from "#layers/snapshot/shared/types/ProjectCoverage.ts";
 
@@ -89,8 +90,6 @@ interface Props {
 }
 
 const { projects, totals } = defineProps<Props>();
-
-const TEST = "pnpm test:coverage";
 
 const rows = computed(() =>
     projects

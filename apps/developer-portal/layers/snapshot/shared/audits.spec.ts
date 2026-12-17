@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { AuditFinding } from "./audits.ts";
+import type { AuditFinding } from "./types/AuditFinding.ts";
 import { auditStateOf, parseFindings } from "./audits.ts";
 
 const AUDIT = `---

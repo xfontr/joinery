@@ -23,7 +23,7 @@
                         </BaseKicker>
                         <span
                             class="font-serif text-h3 text-highlighted underline-title decoration-1 group-hover:underline"
-                            >{{ $t(`subjectsFormats.formats.${key}.title`) }}</span
+                            >{{ $t(`common.formats.many.${key}`) }}</span
                         >
                         <span class="font-serif text-base/relaxed text-toned">{{
                             $t(`subjectsFormats.formats.${key}.description`)

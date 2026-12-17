@@ -1,7 +1,9 @@
+import { EMAIL } from "../../shared/constants";
+
 export default defineNuxtConfig({
     runtimeConfig: {
         mail: {
-            to: "marinaroustan@marinaroustan.com",
+            to: EMAIL,
         },
     },
 });

@@ -22,7 +22,7 @@
                     target="_blank"
                     class="flex justify-between py-2.5 text-base text-highlighted hover:text-primary"
                 >
-                    {{ link.label }} <span aria-hidden="true">↗</span>
+                    {{ link.label }} <LinkArrow />
                 </ULink>
             </li>
         </ul>
@@ -35,8 +35,6 @@
 </template>
 
 <script setup lang="ts">
-const LINKEDIN = "https://www.linkedin.com/in/xifre/";
-const GITHUB = "https://github.com/xfontr";
 const SPOTIFY_POST =
     "https://portal.spotify.com/blog/portal-by-spotify-cut-my-claude-code-token-usage-by-90";
 const STORY = ["playground", "tooling", "workflows", "apps"] as const;

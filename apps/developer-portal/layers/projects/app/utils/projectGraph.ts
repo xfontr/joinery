@@ -1,6 +1,6 @@
 import type { ElementDefinition, LayoutOptions, StylesheetJson } from "cytoscape";
 import type { ProjectNode } from "#layers/snapshot/shared/types/ProjectNode.ts";
-import { folderOf } from "~~/app/utils/format.ts";
+import { areaOf, folderOf } from "#layers/snapshot/shared/projectAreas.ts";
 
 export type RankDir = "TB" | "LR";
 
@@ -15,7 +15,7 @@ export interface ProjectGraphColors {
     highlightLabel: string;
 }
 
-const folderId = (root: string) => `folder:${root.split("/")[0]}`;
+const folderId = (root: string) => `folder:${areaOf(root)}`;
 
 /** The project with everything it depends on and everything depending on it, transitively. */
 export const focusedProjects = (projects: ProjectNode[], name: string): Set<string> => {

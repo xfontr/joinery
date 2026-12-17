@@ -1,4 +1,6 @@
 import type { H3Event } from "h3";
+import escapeHtml from "escape-html";
+import { COMMENTS_PATH, unavailable } from "#layers/articles/server/adapters/wordpress";
 import type { NewComment } from "#layers/comments/shared/schemas/comment";
 
 const REFUSALS: Record<string, { statusCode: number; statusMessage: string }> = {
@@ -7,16 +9,10 @@ const REFUSALS: Record<string, { statusCode: number; statusMessage: string }> = 
     rest_comment_closed: { statusCode: 410, statusMessage: "Comments are closed" },
 };
 
-const escapeHtml = (text: string): string =>
-    text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
-
 const toRefusal = (cause: unknown) => {
-    const code = (cause as { data?: { code?: string } }).data?.code;
+    const refusal = REFUSALS[(cause as { data?: { code?: string } }).data?.code ?? ""];
 
-    return createError({
-        ...(REFUSALS[code ?? ""] ?? { statusCode: 502, statusMessage: "WordPress is unavailable" }),
-        cause,
-    });
+    return refusal ? createError({ ...refusal, cause }) : unavailable(cause);
 };
 
 // The only client-address header Netlify guarantees; `X-Forwarded-For` covers `nuxi preview`
@@ -34,7 +30,7 @@ export const createComment = async (
     const credentials = btoa(`${username}:${applicationPassword}`);
 
     // https://developer.wordpress.org/rest-api/reference/comments/#create-a-comment
-    await $fetch("/wp-json/wp/v2/comments", {
+    await $fetch(COMMENTS_PATH, {
         baseURL: cms.vendor.baseURL,
         method: "POST",
         headers: { Authorization: `Basic ${credentials}` },

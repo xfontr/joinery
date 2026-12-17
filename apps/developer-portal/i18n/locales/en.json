@@ -14,8 +14,7 @@
             "source": "Source",
             "sourceLabel": "View source on GitHub",
             "visitorSwitch": "Go to the personal site",
-            "visitorSwitchTitle": "Personal site",
-            "wordmark": "joinery"
+            "visitorSwitchTitle": "Personal site"
         },
         "menu": {
             "allProjects": "All projects",
@@ -292,8 +291,8 @@
     "graphGroups": {
         "groups": {
             "apps": "Applications",
-            "packages": "Shared building blocks",
-            "tooling": "Repository tooling"
+            "infrastructure": "Repository tooling",
+            "packages": "Shared building blocks"
         },
         "lead": "The repository groups applications, shared building blocks, and the tooling that supports them.",
         "noRelations": "No project relationships recorded.",
@@ -391,15 +390,6 @@
         "title": "Health"
     },
     "healthOutdated": {
-        "columns": {
-            "current": "Current",
-            "latest": "Latest",
-            "package": "Package",
-            "projects": "Projects",
-            "usedBy": "Used by",
-            "wanted": "Wanted"
-        },
-        "deprecated": "deprecated",
         "meta": "pnpm outdated -r · wanted is what the range in package.json already allows",
         "notCollected": "Not collected.",
         "title": "Outdated",
@@ -485,6 +475,17 @@
             }
         }
     },
+    "outdatedTable": {
+        "columns": {
+            "current": "Current",
+            "latest": "Latest",
+            "package": "Package",
+            "projects": "Projects",
+            "usedBy": "Used by",
+            "wanted": "Wanted"
+        },
+        "deprecated": "deprecated"
+    },
     "overview": {
         "description": "The front door to one developer's monorepo: its docs, projects, architecture, decisions and engineering health.",
         "customize": "Customize",
@@ -549,14 +550,7 @@
         "title": "Coverage"
     },
     "projectDepsTab": {
-        "columns": {
-            "current": "Current",
-            "latest": "Latest",
-            "package": "Package",
-            "wanted": "Wanted"
-        },
         "current": "Everything is current.",
-        "deprecated": "deprecated",
         "meta": "pnpm outdated · advisories are workspace-wide",
         "title": "Outdated dependencies"
     },
@@ -1104,7 +1098,6 @@
             "tickets": "Tickets",
             "unblocks": "Unblocks"
         },
-        "offWith": "Off with {group}",
         "optional": "Optional",
         "settle": {
             "done": "Mark done",
@@ -1113,10 +1106,6 @@
             "settled": "Settled in the project file, with no ticket.",
             "skip": "Skip",
             "undo": "Undo"
-        },
-        "switch": {
-            "off": "Off for this project",
-            "on": "On for this project"
         },
         "why": {
             "blocked": "Blocked: it waits on {waiting}.",
@@ -1129,8 +1118,37 @@
             "yoursUnfiled": "Only you can approve this: file its ticket and close it, or settle it in the project file. Everything after it waits."
         }
     },
+    "workflowCard": {
+        "done": "{done} of {total} done"
+    },
     "workflowEdit": {
-        "failed": "The edit failed"
+        "failed": "The edit failed",
+        "problems": {
+            "badAction": "`{action}` isn't an edit",
+            "badPageId": "`{id}` isn't a kebab-case page id",
+            "badPageType": "`{type}` isn't a page type of {template}",
+            "badPages": "The pages are a list",
+            "badProjectId": "`{id}` isn't a kebab-case project id",
+            "badSettledState": "`{status}` isn't one of {states}",
+            "badSwitch": "A switch is on or off",
+            "badTicketSize": "`{size}` isn't a ticket size",
+            "blockHasTickets": "{title} has tickets, so it is finished by closing them on GitHub",
+            "blockOff": "`{block}` isn't a block this project has on",
+            "exists": "{id} already exists",
+            "milestoneTaken": "`{milestone}` is already {owner}'s milestone",
+            "missing": "{id} doesn't exist",
+            "noMilestone": "A project needs a milestone",
+            "noNote": "A settled block needs a note saying why",
+            "noPageTitle": "A page needs a title",
+            "noTemplate": "`{template}` names no template",
+            "noTitle": "A project needs a title",
+            "openTickets": "{id} has {open} open tickets; run `pnpm workflow:drop {id}` first",
+            "orphaned": "{id}.yaml names no template, so it can't be edited here",
+            "pageIdTaken": "`{id}` is already taken in {template}",
+            "sizeFixed": "The ticket size is fixed once a ticket is filed",
+            "unparsable": "{id}.yaml doesn't parse",
+            "unswitchable": "`{key}` isn't an optional block or group of {template}"
+        }
     },
     "workflowEstimateReceipt": {
         "core": "Core build",
@@ -1144,7 +1162,8 @@
     "workflowFeaturePicker": {
         "block": "{title} · {points} SP",
         "needs": "Needs {feature}",
-        "points": "{points} SP"
+        "points": "{points} SP",
+        "toggle": "{feature} in this project"
     },
     "workflowGraph": {
         "exitFull": "Exit full screen",
@@ -1211,6 +1230,9 @@
     },
     "workflowPane": {
         "show": "Show the block's details"
+    },
+    "workflowProgressMeter": {
+        "label": "{percent}% done"
     },
     "workflowProjects": {
         "empty": "No project under {folder} yet.",

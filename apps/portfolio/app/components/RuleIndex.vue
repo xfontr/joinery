@@ -14,7 +14,7 @@
                         class="pt-0.5 font-mono text-meta"
                         :class="active === id && 'text-primary'"
                     >
-                        0{{ index + 1 }}
+                        {{ stepNumber(index) }}
                     </span>
                     <span>{{ $t(`rules.${id}.title`) }}</span>
                 </a>

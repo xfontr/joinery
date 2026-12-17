@@ -32,8 +32,6 @@ const STAGE_COLORS = 7;
 
 export const stageColor = (index: number): string => `var(--stage-${(index % STAGE_COLORS) + 1})`;
 
-export const capabilityColor = (state: CapabilityState): string => stateColor(state);
-
 export const progressTone = (percent: number): Tone => {
     if (percent >= 100) return "good";
     if (percent >= 50) return "warn";

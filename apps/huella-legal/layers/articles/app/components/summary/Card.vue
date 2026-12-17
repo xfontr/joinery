@@ -115,7 +115,7 @@ const comments = computed(() =>
               to: {
                   name: "article" as const,
                   params: { slug: props.article.slug },
-                  hash: "#comentarios",
+                  hash: `#${PAGE_ANCHORS.comments}`,
               },
           }
         : undefined,

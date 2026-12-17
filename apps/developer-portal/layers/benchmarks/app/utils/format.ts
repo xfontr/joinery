@@ -1,4 +1,4 @@
-import type { BenchmarkVerdict } from "#layers/benchmarks/app/types/BenchmarkVerdict.ts";
+import type { BenchmarkVerdict } from "#layers/benchmarks/shared/types/BenchmarkVerdict.ts";
 import type { Tone } from "~/types/Tone";
 
 const VERDICT_TONES = {

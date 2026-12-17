@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildWiki as build, locate } from "./wiki.ts";
+import { buildWiki as build, locateWikiEntry } from "./wiki.ts";
 
 const t = (key: string): string => key;
 const buildWiki = (pages: { path: string; title: string }[]) => build(pages, t);
@@ -137,14 +137,14 @@ describe("buildWiki docs groups", () => {
     });
 });
 
-describe("locate", () => {
+describe("locateWikiEntry", () => {
     it("finds the section and group a page sits in, which is the breadcrumb above it", () => {
-        const found = locate(buildWiki(PAGES), "/docs/concepts/boundaries");
+        const found = locateWikiEntry(buildWiki(PAGES), "/docs/concepts/boundaries");
 
         expect([found?.section.id, found?.group.key]).toEqual(["docs", "concepts"]);
     });
 
     it("returns null for a path no section claims, so a stale link renders a not-found instead of throwing", () => {
-        expect(locate(buildWiki(PAGES), "/nope")).toBeNull();
+        expect(locateWikiEntry(buildWiki(PAGES), "/nope")).toBeNull();
     });
 });

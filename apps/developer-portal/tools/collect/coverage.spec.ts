@@ -11,7 +11,7 @@ const fs = vi.hoisted(() => ({
 
 vi.mock("node:fs/promises", () => fs);
 
-import { collectCoverage, readSummary } from "./coverage.ts";
+import { collectCoverage } from "./coverage.ts";
 
 const projects: ProjectNode[] = [
     { name: "alpha", root: "packages/alpha", tags: [], dependsOn: [], dependedOnBy: [] },
@@ -31,16 +31,28 @@ const summary = (lines: { total: number; covered: number; pct: number }) => ({
 
 const missing = () => Object.assign(new Error("missing"), { code: "ENOENT" });
 
+/** Answers each root's summary file, and no coverage at all for a root that isn't listed. */
+const serveSummaries = (summaries: Record<string, unknown>) =>
+    fs.readFile.mockImplementation(async (path: string) => {
+        const root = Object.keys(summaries).find((candidate) =>
+            path.endsWith(`${candidate}/coverage/coverage-summary.json`),
+        );
+        if (!root) throw missing();
+
+        return JSON.stringify(summaries[root]);
+    });
+
 beforeEach(() => {
     vi.clearAllMocks();
     fs.access.mockRejectedValue(new Error("missing"));
+    serveSummaries({});
 });
 
 describe("collectCoverage", () => {
     it("marks a missing project uncollected without inventing metrics", async () => {
-        const result = await collectCoverage(projects, "now", async (root) =>
-            root === projects[0]?.root ? summary({ total: 4, covered: 2, pct: 50 }) : null,
-        );
+        serveSummaries({ "packages/alpha": summary({ total: 4, covered: 2, pct: 50 }) });
+
+        const result = await collectCoverage(projects, "now");
 
         expect(result.projects[1]).toEqual({
             name: "beta",
@@ -77,7 +89,7 @@ describe("collectCoverage", () => {
             return JSON.stringify(final);
         });
 
-        const result = await collectCoverage([projects[0]!], "now", readSummary);
+        const result = await collectCoverage([projects[0]!], "now");
 
         expect(result.projects[0]).toMatchObject({
             collected: true,
@@ -88,31 +100,32 @@ describe("collectCoverage", () => {
     });
 
     it("counts source entries without counting the total entry", async () => {
-        const result = await collectCoverage([projects[0]!], "now", async () =>
-            summary({ total: 4, covered: 2, pct: 50 }),
-        );
+        serveSummaries({ "packages/alpha": summary({ total: 4, covered: 2, pct: 50 }) });
+
+        const result = await collectCoverage([projects[0]!], "now");
 
         expect(result.projects[0]?.files).toBe(2);
     });
 
     it("weights workspace percentages by covered and total counts", async () => {
-        const result = await collectCoverage(projects, "now", async (root) =>
-            root === projects[0]?.root
-                ? summary({ total: 10, covered: 9, pct: 90 })
-                : summary({ total: 90, covered: 45, pct: 50 }),
-        );
+        serveSummaries({
+            "packages/alpha": summary({ total: 10, covered: 9, pct: 90 }),
+            "packages/beta": summary({ total: 90, covered: 45, pct: 50 }),
+        });
+
+        const result = await collectCoverage(projects, "now");
 
         expect(result.totals).toEqual({ lines: 54, statements: 54, functions: 54, branches: 54 });
     });
 
     it("leaves totals null when no project has a summary", async () => {
-        const result = await collectCoverage(projects, "now", async () => null);
+        const result = await collectCoverage(projects, "now");
 
         expect(result.totals).toBeNull();
     });
 
     it("reports no merged report when coverage index is missing", async () => {
-        const result = await collectCoverage([], "now", async () => null);
+        const result = await collectCoverage([], "now");
 
         expect(result.report).toBe(false);
         expect(fs.rm).not.toHaveBeenCalled();
@@ -121,7 +134,7 @@ describe("collectCoverage", () => {
     it("replaces the embedded report when a merged index is available", async () => {
         fs.access.mockResolvedValue(undefined);
 
-        const result = await collectCoverage([], "now", async () => null);
+        const result = await collectCoverage([], "now");
 
         expect(result.report).toBe(true);
         expect(fs.rm).toHaveBeenCalledWith(expect.any(String), { recursive: true, force: true });
@@ -130,18 +143,10 @@ describe("collectCoverage", () => {
             recursive: true,
         });
     });
-});
-
-describe("readSummary", () => {
-    it("reads a project with no coverage files as never collected, as on a fresh clone", async () => {
-        fs.readFile.mockRejectedValue(missing());
-
-        await expect(readSummary("packages/alpha")).resolves.toBeNull();
-    });
 
     it("fails on a corrupt summary instead of passing it off as never collected", async () => {
         fs.readFile.mockResolvedValue("{ not json");
 
-        await expect(readSummary("packages/alpha")).rejects.toThrow(SyntaxError);
+        await expect(collectCoverage(projects, "now")).rejects.toThrow(SyntaxError);
     });
 });

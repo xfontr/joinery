@@ -3,12 +3,15 @@ import { JOURNAL } from "#layers/articles/shared/constants";
 
 /** The `citation_*` tags and the `ScholarlyArticle` graph, from an article that has loaded. */
 export const useScholarlyMeta = (article: Ref<Article | undefined>) => {
+    const router = useRouter();
+
     useHead({
         meta: () =>
             article.value
                 ? toCitationMeta(article.value, JOURNAL).map((tag, index) => ({
                       ...tag,
                       key: `citation-${index}`,
+                      // Without it, hydration keeps the server's tags and adds a second set beside them
                       "data-hid": `citation-${index}`,
                   }))
                 : [],
@@ -35,7 +38,10 @@ export const useScholarlyMeta = (article: Ref<Article | undefined>) => {
                     author: authors.map(({ name, slug }) =>
                         definePerson({
                             name,
-                            url: new URL(`/colaboradores/${slug}/`, permalink).href,
+                            url: new URL(
+                                router.resolve({ name: "author", params: { slug } }).href,
+                                permalink,
+                            ).href,
                         }),
                     ),
                 }),

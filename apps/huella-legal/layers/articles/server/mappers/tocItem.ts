@@ -1,10 +1,11 @@
 import type { Root } from "hast";
 import type { TocItem } from "#layers/articles/shared/types/TocItem";
+import { PAGE_ANCHORS } from "#layers/articles/shared/utils/pageAnchors";
 import { eachElement, slugify, textContent } from "#layers/articles/server/utils/hast";
 
 export const annotateHeadings = (tree: Root): TocItem[] => {
     const toc: TocItem[] = [];
-    const used = new Set<string>();
+    const used = new Set<string>(Object.values(PAGE_ANCHORS));
 
     eachElement(tree, (element) => {
         if (element.tagName !== "h2" && element.tagName !== "h3") return;

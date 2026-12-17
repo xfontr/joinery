@@ -20,6 +20,7 @@
     --color-ivory-900: #261f18;
     --color-ivory-950: #17120d;
 
+    /* `nuxt.config.ts`, `site.webmanifest` and `.storybook/manager.ts` hold hex copies of these */
     --color-huella-slate-50: #f3f6f8;
     --color-huella-slate-100: #dce6eb;
     --color-huella-slate-200: #b9cdd6;

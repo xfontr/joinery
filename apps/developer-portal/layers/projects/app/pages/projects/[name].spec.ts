@@ -96,12 +96,6 @@ const MESSAGES = {
         title: "Coverage",
     },
     projectDepsTab: {
-        columns: {
-            current: "Current",
-            latest: "Latest",
-            package: "Package",
-            wanted: "Wanted",
-        },
         meta: "pnpm outdated · collected {age} · advisories are workspace-wide",
         title: "Outdated dependencies",
     },

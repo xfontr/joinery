@@ -24,8 +24,6 @@ interface CoverageFile {
 
 type RawCoverage = Record<string, CoverageFile>;
 
-type SummaryReader = (root: string) => Promise<RawSummary | null>;
-
 type Metric = "lines" | "statements" | "functions" | "branches";
 
 const metric = (total: number, covered: number): CoverageMetric => ({
@@ -92,7 +90,7 @@ const readJson = async <T>(path: string): Promise<T | null> => {
 };
 
 /** Reads one project's summary, or derives one from its final coverage map. */
-export const readSummary: SummaryReader = async (root) => {
+const readSummary = async (root: string): Promise<RawSummary | null> => {
     const coverage = resolve(WORKSPACE_ROOT, root, "coverage");
     const summary = await readJson<RawSummary>(resolve(coverage, "coverage-summary.json"));
     if (summary) return summary;
@@ -129,11 +127,10 @@ const weighted = (projects: ProjectCoverage[], metric: Metric): number => {
 export const collectCoverage = async (
     projects: ProjectNode[],
     generatedAt: string,
-    read: SummaryReader = readSummary,
 ): Promise<CoverageArtifact> => {
     const measured = await Promise.all(
         projects.map(async (project): Promise<ProjectCoverage> => {
-            const summary = await read(project.root);
+            const summary = await readSummary(project.root);
 
             if (!summary)
                 return { name: project.name, root: project.root, collected: false, files: 0 };

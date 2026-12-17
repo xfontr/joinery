@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { durationsOf, parseLog, summarize, summarizeTasks, type UsageRecord } from "./usage.ts";
+import { durationsOf, summarize, summarizeTasks, type UsageRecord } from "./usage.ts";
 
 const NOW = "2026-11-09T00:00:00.000Z";
 
@@ -16,18 +16,6 @@ const record = (overrides: Partial<UsageRecord> = {}): UsageRecord => ({
     error: "",
     ms: "100",
     ...overrides,
-});
-
-describe("parseLog", () => {
-    it("reads cells by the header's names, so a reordered or added column still parses", () => {
-        const text = "script,extra,at\nmap,x,2026-11-08\n";
-
-        expect(parseLog(text)).toEqual([{ script: "map", extra: "x", at: "2026-11-08" }]);
-    });
-
-    it("skips a line whose cell count doesn't match the header", () => {
-        expect(parseLog("at,script\n2026-11-08\n2026-11-08,map\n")).toHaveLength(1);
-    });
 });
 
 describe("summarize", () => {

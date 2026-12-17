@@ -52,9 +52,7 @@
     --text-heading--font-weight: 300;
 }
 
-/* Tailwind v4 preflight leaves native <button> at the browser default (`cursor: default`) rather
-   than resetting it to a pointer, and Nuxt UI's clickable components — UButton included — render
-   as <button> underneath. Without this every button in the app looks unclickable on hover. */
+/* Tailwind v4 preflight leaves native <button> at the browser default, `cursor: default`. */
 button:not(:disabled) {
     cursor: pointer;
 }

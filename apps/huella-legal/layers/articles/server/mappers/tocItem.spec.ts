@@ -33,6 +33,12 @@ describe("annotateHeadings", () => {
         ]);
     });
 
+    it("never takes the id of a section the article page already has", () => {
+        const { toc } = annotate('<h2>Autor</h2><h2 id="comentarios">Comentarios</h2>');
+
+        expect(toc.map(({ id }) => id)).toEqual(["autor-2", "comentarios-2"]);
+    });
+
     it("leaves out h4 and deeper, and headings with no text", () => {
         expect(annotate("<h2> </h2><h4>Detalle</h4>").toc).toEqual([]);
     });

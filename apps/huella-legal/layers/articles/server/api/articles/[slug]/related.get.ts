@@ -1,11 +1,12 @@
 import type { ArticleSummary } from "#layers/articles/shared/types/ArticleSummary";
 import { getArticleIndex } from "#layers/articles/server/services/articleIndex";
 import { withCommentCounts } from "#layers/articles/server/services/commentCounts";
+import { routeSlug } from "#layers/articles/server/services/routePost";
 
 const RELATED = 3;
 
 export default defineEventHandler(async (event): Promise<ArticleSummary[]> => {
-    const slug = getRouterParam(event, "slug", { decode: true }) ?? "";
+    const slug = routeSlug(event);
     const index = await getArticleIndex(event);
     const category = index.find((article) => article.slug === slug)?.category;
 

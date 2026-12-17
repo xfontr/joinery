@@ -61,7 +61,7 @@
                     raw
                     :to="{ name: 'publications', query: { format: value } }"
                     class="inline-flex min-h-11 items-center px-2 font-semibold text-primary underline-offset-4 hover:underline focus-visible:rounded-xs"
-                    >{{ $t(`homeSubjects.formats.${FORMAT_KEYS[value]}`) }}</ULink
+                    >{{ $t(`common.formats.many.${FORMAT_KEYS[value]}`) }}</ULink
                 >
             </nav>
         </div>

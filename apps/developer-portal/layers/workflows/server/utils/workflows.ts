@@ -16,6 +16,7 @@ import {
     type TicketSize,
     type Workflows,
 } from "#layers/workflows/shared/workflows.ts";
+import type { EditProblem } from "#layers/workflows/shared/types/EditProblem.ts";
 import { readWorkflowFiles } from "./workflowFiles.ts";
 
 const workflowsDir = (): string => String(useRuntimeConfig().workflowsDir);
@@ -34,16 +35,24 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
 
 const textOf = (value: unknown): string => (typeof value === "string" ? value.trim() : "");
 
-const switchProblem = (template: Template, switches: Record<string, unknown>): string | null => {
+const refuse = (code: EditProblem["code"], params: EditProblem["params"] = {}): EditProblem => ({
+    code,
+    params,
+});
+
+const switchProblem = (
+    template: Template,
+    switches: Record<string, unknown>,
+): EditProblem | null => {
     for (const [key, on] of Object.entries(switches)) {
         const switchable = [...template.capabilities, ...template.groups].find(
             (candidate) => candidate.id === key,
         );
 
         if (!switchable?.optional) {
-            return `\`${key}\` isn't an optional capability or group of ${template.id}`;
+            return refuse("unswitchable", { key, template: template.id });
         }
-        if (typeof on !== "boolean") return "a switch is on or off";
+        if (typeof on !== "boolean") return refuse("badSwitch");
     }
 
     return null;
@@ -53,11 +62,11 @@ const switchProblem = (template: Template, switches: Record<string, unknown>): s
 const readPages = (
     template: Template,
     raw: unknown,
-): { pages: NewPage[] } | { problem: string } => {
-    const failed = (problem: string) => ({ problem });
+): { pages: NewPage[] } | { problem: EditProblem } => {
+    const failed = (...reason: Parameters<typeof refuse>) => ({ problem: refuse(...reason) });
 
     if (raw === undefined) return { pages: [] };
-    if (!Array.isArray(raw)) return failed("the pages are a list");
+    if (!Array.isArray(raw)) return failed("badPages");
 
     const taken = new Set(template.capabilities.map(({ id }) => id));
     const pages: NewPage[] = [];
@@ -68,11 +77,11 @@ const readPages = (
             textOf(page[key]),
         );
 
-        if (!title) return failed("a page needs a title");
-        if (!PROJECT_ID.test(id)) return failed(`\`${id}\` isn't a kebab-case page id`);
-        if (taken.has(id)) return failed(`\`${id}\` is already taken in ${template.id}`);
+        if (!title) return failed("noPageTitle");
+        if (!PROJECT_ID.test(id)) return failed("badPageId", { id });
+        if (taken.has(id)) return failed("pageIdTaken", { id, template: template.id });
         if (!template.types.some((candidate) => candidate.id === type)) {
-            return failed(`\`${type || "(none)"}\` isn't a page type of ${template.id}`);
+            return failed("badPageType", { type: type || "(none)", template: template.id });
         }
 
         taken.add(id);
@@ -82,12 +91,16 @@ const readPages = (
     return { pages };
 };
 
-const milestoneProblem = (workflows: Workflows, id: string, milestone: string): string | null => {
+const milestoneProblem = (
+    workflows: Workflows,
+    id: string,
+    milestone: string,
+): EditProblem | null => {
     const owner = workflows.projects.find(
         ({ project }) => project.id !== id && project.milestone === milestone,
     );
 
-    return owner ? `\`${milestone}\` is already ${owner.project.id}'s milestone` : null;
+    return owner ? refuse("milestoneTaken", { milestone, owner: owner.project.id }) : null;
 };
 
 /** Opens the project's diary, keeping the one a dropped project of the same id left. */
@@ -102,8 +115,8 @@ const createProject = async (
     id: string,
     path: string,
     workflows: Workflows,
-): Promise<string | null> => {
-    if (existsSync(path)) return `${id} already exists`;
+): Promise<EditProblem | null> => {
+    if (existsSync(path)) return refuse("exists", { id });
 
     const [title, templateId, area, milestone, summary] = [
         "title",
@@ -115,11 +128,11 @@ const createProject = async (
     const ticketSize = textOf(edit.ticketSize) || "block";
     const template = workflows.templates.find((candidate) => candidate.id === templateId);
 
-    if (!title) return "a project needs a title";
-    if (!milestone) return "a project needs a milestone";
-    if (!template) return `\`${templateId || "(none)"}\` names no template`;
+    if (!title) return refuse("noTitle");
+    if (!milestone) return refuse("noMilestone");
+    if (!template) return refuse("noTemplate", { template: templateId || "(none)" });
     if (!(TICKET_SIZES as readonly string[]).includes(ticketSize)) {
-        return `\`${ticketSize}\` isn't a ticket size`;
+        return refuse("badTicketSize", { size: ticketSize });
     }
 
     const switches = isRecord(edit.switches) ? edit.switches : {};
@@ -150,7 +163,7 @@ const createProject = async (
             flag: "wx",
         });
     } catch (error) {
-        if ((error as NodeJS.ErrnoException).code === "EEXIST") return `${id} already exists`;
+        if ((error as NodeJS.ErrnoException).code === "EEXIST") return refuse("exists", { id });
         throw error;
     }
 
@@ -164,12 +177,12 @@ const editSettings = (
     document: Document,
     view: ProjectView,
     workflows: Workflows,
-): string | null => {
+): EditProblem | null => {
     const { id } = view.project;
     const details = Object.fromEntries(DETAILS.map((key) => [key, textOf(edit[key])] as const));
 
-    if (!details.title) return "a project needs a title";
-    if (!details.milestone) return "a project needs a milestone";
+    if (!details.title) return refuse("noTitle");
+    if (!details.milestone) return refuse("noMilestone");
 
     const switches = isRecord(edit.switches) ? edit.switches : {};
     const problem =
@@ -181,9 +194,9 @@ const editSettings = (
     const size = textOf(edit.ticketSize);
 
     if (!(TICKET_SIZES as readonly string[]).includes(size))
-        return `\`${size}\` isn't a ticket size`;
+        return refuse("badTicketSize", { size });
     if (size !== view.project.ticketSize && view.tickets.filed > 0) {
-        return "the ticket size is fixed once a ticket is filed";
+        return refuse("sizeFixed");
     }
 
     for (const [key, value] of Object.entries(details)) document.set(key, value);
@@ -201,13 +214,13 @@ const editSettle = (
     edit: Record<string, unknown>,
     document: Document,
     view: ProjectView,
-): string | null => {
+): EditProblem | null => {
     const block = textOf(edit.block);
     const capability = view.capabilities.find(({ id }) => id === block);
 
-    if (!capability?.enabled) return `\`${block}\` isn't a block this project has on`;
+    if (!capability?.enabled) return refuse("blockOff", { block });
     if (capability.issues.some(({ reason }) => reason !== "not_planned")) {
-        return `${capability.title} has tickets, so it is finished by closing them on GitHub`;
+        return refuse("blockHasTickets", { title: capability.title });
     }
 
     if (edit.status === null) {
@@ -221,9 +234,9 @@ const editSettle = (
     const note = textOf(edit.note);
 
     if (!(SETTLED_STATES as readonly string[]).includes(status)) {
-        return `\`${status}\` isn't one of ${SETTLED_STATES.join(", ")}`;
+        return refuse("badSettledState", { status, states: SETTLED_STATES.join(", ") });
     }
-    if (!note) return "a settled block needs a note saying why";
+    if (!note) return refuse("noNote");
 
     if (!isMap(document.get("settled"))) document.set("settled", document.createNode({}));
     const on = new Date().toISOString().slice(0, 10);
@@ -236,24 +249,23 @@ const editSettle = (
  * One edit to a project file through the YAML document model, so the comments and layout a person
  * wrote survive the round trip. Returns a problem, or null once the file is written.
  */
-export const applyEdit = async (body: unknown): Promise<string | null> => {
+export const applyEdit = async (body: unknown): Promise<EditProblem | null> => {
     const edit = body !== null && typeof body === "object" ? (body as Record<string, unknown>) : {};
     const id = textOf(edit.project);
 
-    if (!PROJECT_ID.test(id)) return `\`${id}\` isn't a kebab-case project id`;
+    if (!PROJECT_ID.test(id)) return refuse("badProjectId", { id });
 
     const path = resolve(workflowsDir(), "projects", `${id}.yaml`);
     const workflows = await loadWorkflows();
 
     if (edit.action === "create") return createProject(edit, id, path, workflows);
-    if (!existsSync(path)) return `${id} doesn't exist`;
+    if (!existsSync(path)) return refuse("missing", { id });
 
     if (edit.action === "delete") {
         const synced = workflows.projects.find(({ project }) => project.id === id)?.snapshot;
         const open = dropPlan(synced?.issues ?? []).close.length;
 
-        if (open > 0)
-            return `${id} has ${open} open tickets; run \`pnpm workflow:drop ${id}\` first`;
+        if (open > 0) return refuse("openTickets", { id, open });
 
         await rm(path);
         await rm(resolve(workflowsDir(), "projects", `${id}.snapshot.json`), { force: true });
@@ -262,17 +274,17 @@ export const applyEdit = async (body: unknown): Promise<string | null> => {
 
     const view = workflows.projects.find(({ project }) => project.id === id);
 
-    if (!view) return `${id}.yaml names no template, so it can't be edited here`;
+    if (!view) return refuse("orphaned", { id });
 
     const document = parseDocument(await readFile(path, "utf8"));
 
-    if (document.errors.length > 0) return `${id}.yaml doesn't parse`;
+    if (document.errors.length > 0) return refuse("unparsable", { id });
 
-    let problem: string | null;
+    let problem: EditProblem | null;
 
     if (edit.action === "settings") problem = editSettings(edit, document, view, workflows);
     else if (edit.action === "settle") problem = editSettle(edit, document, view);
-    else return `\`${String(edit.action)}\` isn't an edit`;
+    else return refuse("badAction", { action: String(edit.action) });
 
     if (problem) return problem;
 

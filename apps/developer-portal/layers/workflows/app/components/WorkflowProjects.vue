@@ -10,7 +10,7 @@
             class="text-sm text-muted"
         >
             <template #folder>
-                <code class="font-mono">{{ FOLDER }}</code>
+                <code class="font-mono">{{ PROJECTS_FOLDER }}</code>
             </template>
         </I18nT>
 
@@ -22,13 +22,11 @@
 </template>
 
 <script setup lang="ts">
-import type { ProjectView } from "#layers/workflows/shared/workflows.ts";
+import { PROJECTS_FOLDER, type ProjectView } from "#layers/workflows/shared/workflows.ts";
 
 interface Props {
     projects: ProjectView[];
 }
 
 const { projects } = defineProps<Props>();
-
-const FOLDER = "data/workflows/projects/";
 </script>

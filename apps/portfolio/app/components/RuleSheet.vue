@@ -22,7 +22,7 @@
                 @pointerleave="hovered = null"
             >
                 <ULink :to="item.to" class="group flex h-full flex-col gap-4 pt-5 pb-8">
-                    <span class="font-mono text-meta text-muted">0{{ index + 1 }}</span>
+                    <span class="font-mono text-meta text-muted">{{ stepNumber(index) }}</span>
                     <span
                         class="text-heading text-highlighted group-hover:text-primary"
                         :style="item.carry"
@@ -53,7 +53,7 @@ const PROOFS = {
     look: portalUrl("/benchmarks"),
     decide: portalUrl(`/decisions/${DECISION}`),
     plan: "#workflows",
-    agents: portalUrl("/wiki/docs/concepts/agent-setup"),
+    agents: portalUrl(AGENT_SETUP),
     prove: "/method#prove",
 } as const satisfies Record<RuleId, string>;
 

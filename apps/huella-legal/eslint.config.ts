@@ -29,10 +29,7 @@ export default [
     {
         files: ["**/*.vue", "**/*.ts"],
         rules: {
-            "better-tailwindcss/no-unknown-classes": [
-                "error",
-                { ignore: ["^hl-", "^error__debug$"] },
-            ],
+            "better-tailwindcss/no-unknown-classes": ["error", { ignore: ["^hl-"] }],
         },
     },
 ];

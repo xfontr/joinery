@@ -37,7 +37,7 @@ export const writeSnapshot = (id: string, snapshot: Snapshot): void =>
 const TEMPLATES_DIR = "data/workflows/templates";
 
 /** The parsed template file, null when it doesn't exist. */
-export const readTemplate = (id: string): unknown => {
+const readTemplate = (id: string): unknown => {
     const path = at(TEMPLATES_DIR, `${id}.yaml`);
     return existsSync(path) ? (parse(readFileSync(path, "utf8")) as unknown) : null;
 };

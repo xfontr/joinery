@@ -29,7 +29,7 @@
                     to="/"
                     class="min-w-0 flex-1 ps-2 font-display text-xl text-highlighted italic"
                 >
-                    {{ $t("app.dev.wordmark") }}
+                    {{ $t("pageHeader.wordmark") }}
                 </NuxtLink>
                 <!-- The mobile menu renders this header too, where collapsing the hidden rail does nothing -->
                 <UDashboardSidebarCollapse

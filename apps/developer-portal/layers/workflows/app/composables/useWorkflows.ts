@@ -1,3 +1,4 @@
+import type { EditProblem } from "#layers/workflows/shared/types/EditProblem.ts";
 import type { Workflows } from "#layers/workflows/shared/workflows.ts";
 
 const NONE: Workflows = { templates: [], projects: [], problems: [] };
@@ -19,9 +20,10 @@ export const useWorkflowEdit = () => {
             await refreshNuxtData("workflows");
             return true;
         } catch (cause) {
-            const message =
-                (cause as { statusMessage?: string } | null)?.statusMessage ??
-                t("workflowEdit.failed");
+            const problem = (cause as { data?: { data?: EditProblem } } | null)?.data?.data;
+            const message = problem
+                ? t(`workflowEdit.problems.${problem.code}`, problem.params)
+                : t("workflowEdit.failed");
             toast.add({ title: message, color: "error", icon: "i-lucide-triangle-alert" });
             return false;
         }

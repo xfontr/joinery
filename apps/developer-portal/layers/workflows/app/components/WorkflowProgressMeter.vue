@@ -6,7 +6,7 @@
             class="min-w-16 flex-1"
             :class="colorClass"
             :ui="{ base: 'bg-accented', indicator: 'bg-current' }"
-            :aria-label="`${percent}% done`"
+            :aria-label="$t('workflowProgressMeter.label', { percent })"
         />
         <span data-figure class="shrink-0 text-highlighted" :class="figureClass">
             {{ percent }}<span class="text-sm text-muted">%</span>

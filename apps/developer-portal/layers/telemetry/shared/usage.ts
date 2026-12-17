@@ -18,18 +18,6 @@ const CUT_SHORT: ReadonlySet<string> = new Set(["interrupted", "cancelled"]);
 /** One CSV row keyed by the header line of its file, which `@joinery/scripts` writes. */
 export type UsageRecord = Record<string, string>;
 
-/** Cells never hold a comma or a quote, so a plain split is the whole CSV grammar needed. */
-export const parseLog = (text: string): UsageRecord[] => {
-    const [header, ...lines] = text.split("\n");
-    const columns = header?.split(",") ?? [];
-
-    return lines
-        .map((line) => line.split(","))
-        .filter((cells) => cells.length === columns.length)
-        .map((cells) => Object.fromEntries(columns.map((column, i) => [column, cells[i] ?? ""])))
-        .filter((record) => record.at);
-};
-
 const bump = (counts: Record<string, number>, key: string | undefined): void => {
     if (key) counts[key] = (counts[key] ?? 0) + 1;
 };
@@ -37,8 +25,7 @@ const bump = (counts: Record<string, number>, key: string | undefined): void => 
 const sorted = (counts: Record<string, number>): Record<string, number> =>
     Object.fromEntries(Object.entries(counts).sort(([, a], [, b]) => b - a));
 
-/** The first day inside the window, as `YYYY-MM-DD` like every recorded row. */
-/** The window counts the snapshot's own day, so it starts `WINDOW_DAYS - 1` days before it. */
+/** The window's first day, as `YYYY-MM-DD`; it counts the snapshot's own day as the last. */
 export const windowStart = (generatedAt: string): string =>
     new Date(Date.parse(generatedAt) - (WINDOW_DAYS - 1) * DAY_MS).toISOString().slice(0, 10);
 
@@ -78,7 +65,10 @@ export const durationsOf = (values: number[]): Durations | null => {
 };
 
 const push = (lists: Record<string, number[]>, key: string, value: number): void => {
-    lists[key] = [...(lists[key] ?? []), value];
+    const list = lists[key];
+
+    if (list) list.push(value);
+    else lists[key] = [value];
 };
 
 /** `push` into the lists kept under `outer`, e.g. one target's times by caller. */
@@ -121,8 +111,8 @@ const tallyDay = (usage: ScriptUsage, record: UsageRecord, at: string): void => 
 
 const tally = (usage: ScriptUsage, record: UsageRecord, at: string, since: string): void => {
     usage.runs += 1;
-    usage.outcomes = { ...usage.outcomes };
-    usage.errors = { ...usage.errors };
+    usage.outcomes ??= {};
+    usage.errors ??= {};
     if (at >= since) {
         usage.recent += 1;
         tallyDay(usage, record, at);

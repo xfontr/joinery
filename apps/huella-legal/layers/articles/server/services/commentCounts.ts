@@ -1,10 +1,10 @@
 import type { H3Event } from "h3";
 import type { ArticleSummary } from "#layers/articles/shared/types/ArticleSummary";
 import { listCommentedPosts } from "#layers/articles/server/adapters/wordpress";
+import { defineArticlesCache } from "#layers/articles/server/utils/defineArticlesCache";
 
-const { cache } = useRuntimeConfig().articles;
-
-const getCommentCounts = defineCachedFunction(
+const getCommentCounts = defineArticlesCache(
+    "comment-counts",
     async (event: H3Event): Promise<Record<string, number>> => {
         const counts: Record<string, number> = {};
 
@@ -12,12 +12,7 @@ const getCommentCounts = defineCachedFunction(
 
         return counts;
     },
-    {
-        name: "comment-counts",
-        group: "articles",
-        ...cache,
-        getKey: () => "comments",
-    },
+    () => "comments",
 );
 
 /** Puts each post's comment count on its summary; a failed count leaves the cards without one. */

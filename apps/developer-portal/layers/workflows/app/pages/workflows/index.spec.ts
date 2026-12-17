@@ -34,6 +34,9 @@ const MESSAGES = {
     pageHeader: {
         wordmark: "joinery",
     },
+    workflowCard: {
+        done: "{done} of {total} done",
+    },
     workflowNewProjectCard: {
         label: "New project",
     },

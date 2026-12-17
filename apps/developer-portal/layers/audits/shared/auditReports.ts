@@ -1,7 +1,10 @@
-import type { AuditFinding, AuditState, FindingStatus } from "#layers/snapshot/shared/audits.ts";
+import type { AuditFinding } from "#layers/snapshot/shared/types/AuditFinding.ts";
+import type { AuditState } from "#layers/snapshot/shared/types/AuditState.ts";
+import type { FindingStatus } from "#layers/snapshot/shared/types/FindingStatus.ts";
 import type { DocPage } from "#layers/snapshot/shared/types/DocPage.ts";
 import { AUDIT_STATES, FINDING_STATUSES, auditStateOf } from "#layers/snapshot/shared/audits.ts";
 import { stripLeadingEmoji } from "#layers/docs/shared/docPages.ts";
+import { countBy, recordId } from "#layers/docs/shared/records.ts";
 
 export interface AuditReport {
     /** The repo path, `docs/audits/2026-09-25-developer-portal.md`. */
@@ -19,22 +22,18 @@ export interface AuditReport {
     updatedAt: string | null;
 }
 
-const countFindings = (findings: AuditFinding[]): Record<FindingStatus, number> => {
-    const counts = Object.fromEntries(FINDING_STATUSES.map((status) => [status, 0])) as Record<
-        FindingStatus,
-        number
-    >;
-
-    for (const finding of findings) counts[finding.status ?? "open"] += 1;
-
-    return counts;
-};
+/** A finding with no status counts as open. */
+const countFindings = (findings: AuditFinding[]): Record<FindingStatus, number> =>
+    countBy(
+        FINDING_STATUSES,
+        findings.map((finding) => finding.status ?? "open"),
+    );
 
 export const toAuditReports = (pages: DocPage[]): AuditReport[] =>
     pages
         .filter((page) => page.kind === "audit" && page.audit !== null)
         .map((page) => {
-            const id = (page.path.split("/").at(-1) ?? page.path).replace(/\.md$/i, "");
+            const id = recordId(page.path);
             const findings = page.audit?.findings ?? [];
 
             return {
@@ -100,12 +99,10 @@ export const countAll = (
     states: Record<AuditState, number>;
 } => {
     const findings = countFindings(reports.flatMap((report) => report.findings));
-    const states = Object.fromEntries(AUDIT_STATES.map((state) => [state, 0])) as Record<
-        AuditState,
-        number
-    >;
-
-    for (const report of reports) states[report.state] += 1;
+    const states = countBy(
+        AUDIT_STATES,
+        reports.map((report) => report.state),
+    );
 
     return { findings, states };
 };

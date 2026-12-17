@@ -1,5 +1,6 @@
 import type { Root, RootContent } from "hast";
 import rehypeSanitize, { defaultSchema, type Options as Schema } from "rehype-sanitize";
+import { withTrailingSlash } from "ufo";
 import { unified } from "unified";
 import type { ArticleBody } from "#layers/articles/shared/types/ArticleBody";
 import {
@@ -102,27 +103,46 @@ export interface Origins {
 
 const bareHost = (url: URL): string => url.hostname.replace(/^www\./, "");
 
-const rehostImages = (tree: Root, { siteUrl, wordpressUrl }: Origins): void => {
+const isUpload = ({ pathname }: URL): boolean => pathname.startsWith("/wp-content/");
+
+/** What WordPress keeps serving itself, such as uploads and its admin. */
+const WORDPRESS_PATH = /^wp-/;
+
+const rehostUrls = (tree: Root, { siteUrl, wordpressUrl }: Origins): void => {
     const site = bareHost(new URL(siteUrl));
-    const wordpress = wordpressUrl.endsWith("/") ? wordpressUrl : `${wordpressUrl}/`;
+    const wordpress = withTrailingSlash(wordpressUrl);
+    const base = new URL(wordpress).pathname;
 
     const rehost = (value: string): string => {
         const url = URL.parse(value, siteUrl);
 
-        if (!url || bareHost(url) !== site || !url.pathname.startsWith("/wp-content/"))
-            return value;
+        if (!url || bareHost(url) !== site || !isUpload(url)) return value;
 
         return new URL(`${url.pathname.slice(1)}${url.search}`, wordpress).href;
     };
 
-    eachElement(tree, (element) => {
-        if (element.tagName !== "img") return;
+    const relink = (href: string): string => {
+        const url = URL.parse(href);
 
-        const { src, srcSet } = element.properties;
+        if (!url) return rehost(href);
+        if (href.startsWith(wordpress) && !WORDPRESS_PATH.test(url.pathname.slice(base.length)))
+            return `/${href.slice(wordpress.length)}`;
+        if (bareHost(url) !== site || isUpload(url)) return rehost(href);
 
-        if (typeof src === "string") element.properties.src = rehost(src);
+        return `${url.pathname}${url.search}${url.hash}`;
+    };
+
+    eachElement(tree, ({ tagName, properties }) => {
+        if (tagName === "a" && typeof properties.href === "string")
+            properties.href = relink(properties.href);
+
+        if (tagName !== "img") return;
+
+        const { src, srcSet } = properties;
+
+        if (typeof src === "string") properties.src = rehost(src);
         if (srcSet)
-            element.properties.srcSet = (Array.isArray(srcSet) ? srcSet : String(srcSet).split(","))
+            properties.srcSet = (Array.isArray(srcSet) ? srcSet : String(srcSet).split(","))
                 .map((candidate) => String(candidate).trim().replace(/^\S+/, rehost))
                 .join(", ");
     });
@@ -136,13 +156,15 @@ const splitLead = (nodes: RootContent[]): [RootContent[], RootContent[]] => {
 
 export const toArticleBody = (html: string, origins: Origins): ArticleBody => {
     const tree = sanitize(parseFragment(html));
+    // Before the notes and references leave the tree, since they carry links too
+    rehostUrls(tree, origins);
+
     // Notes close the post, after the bibliography, so they must leave before it is split off
     const notes = extractNotes(tree);
     const bibliography = splitBibliography(tree);
     const toc = annotateHeadings(tree);
 
     lazyLoadImages(tree);
-    rehostImages(tree, origins);
 
     const [lead, rest] = splitLead(tree.children);
 
