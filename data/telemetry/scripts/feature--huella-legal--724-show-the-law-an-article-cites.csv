@@ -1,0 +1,3 @@
+at,script,command,target,flags,area,caller,exit,outcome,error,ms
+2026-12-17,worktree,,,,testimonios,claude-code,0,ok,,37432
+2026-12-17,issue,pick,,type=feature,huella-legal,claude-code,0,ok,,13681
