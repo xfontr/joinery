@@ -1,3 +1,5 @@
+import { useEventListener } from "@vueuse/core";
+
 const OPEN_DELAY = 150;
 const CLOSE_DELAY = 200;
 
@@ -5,7 +7,7 @@ const toCitation = ({ target }: Event): HTMLAnchorElement | null =>
     target instanceof Element ? target.closest<HTMLAnchorElement>("a[data-law]") : null;
 
 /** Opens the law a citation names on hover, focus or tap; a mouse click follows the link. */
-export const useLawCard = () => {
+export const useLawCard = (prose: Readonly<Ref<HTMLElement | null>>) => {
     const citation = shallowRef<HTMLAnchorElement>();
     const open = ref(false);
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -58,17 +60,14 @@ export const useLawCard = () => {
         show(target);
     };
 
+    useEventListener(prose, "pointerdown", onPointerDown);
+    useEventListener(prose, "pointerover", onPointerOver);
+    useEventListener(prose, "pointerout", onPointerOut);
+    useEventListener(prose, "focusin", onFocusIn);
+    useEventListener(prose, "focusout", close);
+    useEventListener(prose, "click", onClick);
+
     onBeforeUnmount(() => clearTimeout(timer));
 
-    return {
-        citation,
-        open,
-        keepOpen,
-        close,
-        onPointerDown,
-        onPointerOver,
-        onPointerOut,
-        onFocusIn,
-        onClick,
-    };
+    return { citation, open, keepOpen, close };
 };

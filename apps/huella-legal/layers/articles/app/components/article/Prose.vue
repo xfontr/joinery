@@ -1,12 +1,5 @@
 <template>
-    <div
-        @pointerdown="onPointerDown"
-        @pointerover="onPointerOver"
-        @pointerout="onPointerOut"
-        @focusin="onFocusIn"
-        @focusout="close"
-        @click="onClick"
-    >
+    <div ref="prose">
         <!-- eslint-disable vue/no-v-html -- sanitised by the articles layer's body mapper -->
         <div class="hl-prose max-w-measure" v-html="lead" />
         <figure v-if="image" class="my-10 max-w-measure md:my-11">
@@ -43,17 +36,7 @@ interface Props {
 
 const props = defineProps<Props>();
 
-const {
-    citation,
-    open,
-    keepOpen,
-    close,
-    onPointerDown,
-    onPointerOver,
-    onPointerOut,
-    onFocusIn,
-    onClick,
-} = useLawCard();
+const { citation, open, keepOpen, close } = useLawCard(useTemplateRef("prose"));
 
 const imageHeight = computed(() => coverHeight(props.image?.width, 16 / 9));
 </script>

@@ -24,11 +24,11 @@
                     </div>
                 </div>
                 <p v-else-if="error" class="text-sm text-toned">{{ $t("lawCard.error") }}</p>
-                <div v-else role="status" :aria-label="$t('common.loading')" class="grid gap-2">
+                <output v-else :aria-label="$t('common.loading')" class="grid gap-2">
                     <USkeleton class="h-4 w-1/3" />
                     <USkeleton class="h-4 w-full" />
                     <USkeleton class="h-4 w-4/5" />
-                </div>
+                </output>
 
                 <div
                     class="flex flex-wrap items-center justify-between gap-x-4 border-t border-default pt-3 text-xs text-muted"
