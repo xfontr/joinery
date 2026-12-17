@@ -98,7 +98,7 @@ Root `pnpm lint | typecheck | test | build` run on **affected** projects only, a
 | What targets a project has | `pnpm exec nx show project @joinery/<name>` |
 
 Reach for `pnpm check` over a bare `nx` call: Nx prints only a log path per failed task when it
-detects an agent, and `check` gets the errors inline. A cold cache can outrun the shell's two-minute
-default, so give it a longer timeout. Run it once, before handing work over; while iterating, run
+detects an agent, and `check` gets the errors inline. Root checks queue across worktrees, so one may
+wait for another session's before it starts: give it the ten-minute timeout, and let it wait. Run it once, before handing work over; while iterating, run
 only the spec you touched with `pnpm exec vitest run <path>` from its project, since parallel
 sessions share one machine.
