@@ -10,10 +10,7 @@
             {{ $t("menu.contactLanding") }}
         </NuxtLink>
 
-        <h1
-            class="text-center text-xl font-black uppercase wide:text-xxl"
-            :class="rises && 'motion-safe:animate-rise'"
-        >
+        <h1 class="text-center text-xl font-black uppercase wide:text-xxl">
             {{ $t("meta.title") }}
         </h1>
 
@@ -25,7 +22,4 @@
 
 <script setup lang="ts">
 const open = useMenu();
-
-// Only where the visit starts: coming back here mid-visit, it would replay under the page's pan
-const rises = import.meta.server || useNuxtApp().isHydrating;
 </script>

@@ -10,6 +10,9 @@ export const TAXONOMIES: Record<string, TermResource | undefined> = {
     post_tag: "tags",
 };
 
+// WordPress's own, beside every `wp_`-prefixed one: never content a site shows
+export const INTERNAL_TAXONOMIES = new Set(["post_format", "nav_menu", "link_category"]);
+
 interface WordpressRendered {
     rendered: string;
 }

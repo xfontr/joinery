@@ -26,6 +26,9 @@
           "^production",
           {
             "env": "NUXT_SITE_ENV"
+          },
+          {
+            "env": "NITRO_PRESET"
           }
         ]
       },
@@ -40,6 +43,9 @@
           },
           {
             "env": "NUXT_SITE_ENV"
+          },
+          {
+            "env": "NITRO_PRESET"
           }
         ]
       },
@@ -63,10 +69,19 @@
     }
   },
   "dependencies": {
+    "@iconify-json/lucide": "^1.2.160",
     "@joinery/content": "workspace:*",
     "@joinery/nuxt": "workspace:*",
+    "@nuxt/fonts": "catalog:",
+    "@nuxt/ui": "^4.13.1",
     "@nuxtjs/i18n": "catalog:",
-    "nuxt": "catalog:"
+    "nuxt": "catalog:",
+    "ofetch": "^1.5.1",
+    "rehype-parse": "^9.0.1",
+    "rehype-sanitize": "^6.0.0",
+    "rehype-stringify": "^10.0.1",
+    "tailwindcss": "^4.3.5",
+    "unified": "^11.0.5"
   },
   "devDependencies": {
     "@faker-js/faker": "^10.6.0",
@@ -83,6 +98,7 @@
     "vitest": "catalog:",
     "vue": "catalog:",
     "vue-router": "catalog:",
-    "vue-tsc": "catalog:"
+    "vue-tsc": "catalog:",
+    "wrangler": "^4.168.0"
   }
 }

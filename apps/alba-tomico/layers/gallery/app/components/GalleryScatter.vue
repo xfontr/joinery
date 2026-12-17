@@ -1,19 +1,19 @@
 <template>
     <section ref="scatter" data-scatter class="relative" :style="styles.container">
         <slot />
-        <template v-for="{ item, style, coverStyle } in boxes" :key="item.photo.src">
+        <template v-for="{ item, order, style, lifted } in boxes" :key="item.photo.src">
             <NuxtLink
                 v-if="item.to"
                 :to="item.to"
                 data-scatter-box
+                :data-order="order"
                 :style
-                class="group absolute transform-[translateY(var(--drift,0))]"
-                @click="carried = item.to"
+                class="group absolute transition-all duration-300 ease-[ease]"
+                :class="lifted && '-translate-y-25'"
             >
                 <GenresPhoto
                     :photo="item.photo"
                     :sizes="PHOTO_SIZES.scatter"
-                    :style="coverStyle"
                     decorative
                     class="relative block size-full object-cover backface-hidden"
                 />
@@ -27,16 +27,13 @@
                     <span class="max-w-1/2 text-center uppercase">{{ item.title }}</span>
                 </span>
             </NuxtLink>
-            <div
-                v-else
-                data-scatter-box
-                :style
-                class="pointer-events-none absolute transform-[translateY(var(--drift,0))]"
-            >
+            <div v-else data-scatter-box :style class="pointer-events-none absolute">
                 <GenresPhoto
                     :photo="item.photo"
                     :sizes="PHOTO_SIZES.scatter"
-                    class="absolute size-full object-cover backface-hidden"
+                    :data-order="order"
+                    class="absolute size-full object-cover transition-transform duration-350 ease-[cubic-bezier(0.075,0.82,0.165,1)] backface-hidden"
+                    :class="lifted && '-translate-y-25'"
                 />
             </div>
         </template>
@@ -53,18 +50,16 @@ interface Props {
     styles: ScatterStyles;
 }
 
-const scatter = useTemplateRef("scatter");
-const carried = useCarriedCover();
+const seen = useSeen(useTemplateRef("scatter"));
 
 const boxes = computed(() =>
     items.map((item, order) => ({
         item,
+        order,
         style: styles.boxes[order],
-        coverStyle: item.to ? carriedStyle(item.to, carried.value) : undefined,
+        lifted: seen.value.has(order),
     })),
 );
-
-useScatterDrift(scatter);
 </script>
 
 <style scoped>

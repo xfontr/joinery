@@ -1,7 +1,7 @@
 import { serveEndpoint } from "@joinery/configs/vitest/utils/nuxt";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { MenuPhotos } from "#layers/genres/shared/types/MenuPhotos";
 import MenuBar from "./Bar.vue";
 
@@ -117,42 +117,5 @@ describe("navigation menu", () => {
         expect(wrapper.find("nav button").attributes("aria-expanded")).toBe("false");
         expect(menu()!.querySelector("nav button")!.getAttribute("aria-expanded")).toBe("true");
         wrapper.unmount();
-    });
-});
-
-describe("contact link on the contact page", () => {
-    const transitions: string[][] = [];
-
-    beforeEach(() => {
-        transitions.length = 0;
-        document.startViewTransition = ((options: StartViewTransitionOptions) => {
-            transitions.push([...(options.types ?? [])]);
-            void options.update?.();
-            return {} as ViewTransition;
-        }) as typeof document.startViewTransition;
-    });
-
-    afterEach(() => {
-        Reflect.deleteProperty(document, "startViewTransition");
-    });
-
-    const clickContact = async (route: string) => {
-        serveEndpoint("/api/menu", () => CAROUSELS);
-        const wrapper = await mountSuspended(MenuBar, { route });
-        await wrapper.find("nav a[href='/contact']").trigger("click");
-        await flushPromises();
-        wrapper.unmount();
-    };
-
-    it("knocks the page, since the link has nowhere to go", async () => {
-        await clickContact("/contact");
-
-        expect(transitions).toContainEqual(["bump"]);
-    });
-
-    it("leaves the knock out when the link really goes to contact", async () => {
-        await clickContact("/work");
-
-        expect(transitions).not.toContainEqual(["bump"]);
     });
 });

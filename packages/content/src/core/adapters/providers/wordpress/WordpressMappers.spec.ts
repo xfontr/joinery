@@ -219,15 +219,31 @@ describe("toEntry", () => {
         });
     });
 
-    it("drops a taxonomy the domain cannot name, rather than guessing one", () => {
+    it.each(["wp_pattern_category", "post_format", "nav_menu"])(
+        "drops WordPress's own %s taxonomy, which no site shows as content",
+        (taxonomy) => {
+            const result = toEntry({
+                ...entry,
+                _embedded: { "wp:term": [[{ id: 5, name: "Q1", slug: "q1", taxonomy }]] },
+            });
+
+            expect(result.terms).toEqual([]);
+        },
+    );
+
+    it("keeps a site's own taxonomy under its own name, so a custom term isn't lost silently", () => {
         const result = toEntry({
             ...entry,
             _embedded: {
-                "wp:term": [[{ id: 5, name: "Q1", slug: "q1", taxonomy: "wp_pattern_category" }]],
+                "wp:term": [
+                    [{ id: 5, name: "Fundacions", slug: "fundacions", taxonomy: "volumen" }],
+                ],
             },
         });
 
-        expect(result.terms).toEqual([]);
+        expect(result.terms).toEqual([
+            expect.objectContaining({ id: "5", resource: "volumen", slug: "fundacions" }),
+        ]);
     });
 
     it("survives an entry that embeds nothing", () => {

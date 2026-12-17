@@ -3,7 +3,7 @@ name: PR / Lighthouse
 # Reads only the deploys' `preview` artifacts and checks out master, never the PR's code
 on:
     workflow_run: # zizmor: ignore[dangerous-triggers]
-        workflows: ["Deploy / Alba Tomico", "Deploy / Huella Legal", "Deploy / Marina Roustan"]
+        workflows: ["Deploy / Alba Tomico", "Deploy / Huella Legal", "Deploy / Marina Roustan", "Deploy / Testimonios"]
         types: [completed]
 
 permissions:
