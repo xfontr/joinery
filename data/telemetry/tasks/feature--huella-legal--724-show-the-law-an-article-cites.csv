@@ -76,3 +76,7 @@ at,run,trigger,hook,caller,area,project,target,cache,exit,ms,load
 2026-12-17,650fea00,unused:check,pre-push,claude-code,huella-legal,alba-tomico,nuxt-prepare,hit,0,262,0.78
 2026-12-17,650fea00,unused:check,pre-push,claude-code,huella-legal,testimonios,nuxt-prepare,hit,0,262,0.78
 2026-12-17,650fea00,unused:check,pre-push,claude-code,huella-legal,wp-editor,nuxt-prepare,hit,0,262,0.78
+2026-12-17,30af4c55,lint,,claude-code,scripts,configs,eslint:lint,miss,0,4352,0.29
+2026-12-17,5d899dac,lint,,claude-code,scripts,configs,eslint:lint,hit,0,0,0.33
+2026-12-17,677d1d54,lint,,claude-code,scripts,configs,eslint:lint,hit,0,0,0.32
+2026-12-17,eea8a7ce,lint,,claude-code,scripts,configs,eslint:lint,hit,0,0,0.34
