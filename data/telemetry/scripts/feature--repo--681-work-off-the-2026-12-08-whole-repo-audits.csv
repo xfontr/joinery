@@ -72,3 +72,4 @@ at,script,command,target,flags,area,caller,exit,outcome,error,ms
 2026-12-19,worktree,,,,repo,claude-code,0,ok,,11464
 2026-12-19,issue,pick,,,testimonios,claude-code,0,ok,,13432
 2026-12-19,map,,,,repo,claude-code,0,ok,,296
+2026-12-19,worktree,,,,repo,claude-code,0,ok,,36741
