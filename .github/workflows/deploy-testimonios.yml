@@ -80,6 +80,7 @@ jobs:
                   NUXT_SITE_ENV: ${{ steps.changes.outputs.site-env }}
                   NITRO_PRESET: cloudflare_pages
                   NUXT_CONTENT_VENDOR_BASE_URL: https://www.testimoniosparalahistoria.com
+                  NUXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.TESTIMONIOS_TURNSTILE_SITE_KEY }}
 
             - id: cloudflare
               if: steps.changes.outputs.build == 'true'
@@ -121,6 +122,7 @@ jobs:
                   NUXT_SITE_ENV: preview
                   NITRO_PRESET: cloudflare_pages
                   NUXT_CONTENT_VENDOR_BASE_URL: https://www.testimoniosparalahistoria.com
+                  NUXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.TESTIMONIOS_TURNSTILE_SITE_KEY }}
 
             - if: steps.changes.outputs.build == 'true' && github.event_name != 'pull_request'
               uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3

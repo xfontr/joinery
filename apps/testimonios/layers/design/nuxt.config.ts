@@ -8,7 +8,7 @@ export default defineNuxtConfig({
     ui: {
         colorMode: false,
         theme: {
-            colors: ["primary", "neutral", "error"],
+            colors: ["primary", "secondary", "neutral", "error"],
         },
     },
 

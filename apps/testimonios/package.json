@@ -31,6 +31,9 @@
           },
           {
             "env": "NITRO_PRESET"
+          },
+          {
+            "env": "NUXT_PUBLIC_TURNSTILE_SITE_KEY"
           }
         ]
       },
@@ -48,6 +51,9 @@
           },
           {
             "env": "NITRO_PRESET"
+          },
+          {
+            "env": "NUXT_PUBLIC_TURNSTILE_SITE_KEY"
           }
         ]
       },
@@ -73,6 +79,7 @@
   "dependencies": {
     "@iconify-json/lucide": "^1.2.160",
     "@joinery/content": "workspace:*",
+    "@joinery/forms": "workspace:*",
     "@joinery/nuxt": "workspace:*",
     "@nuxt/fonts": "catalog:",
     "@nuxt/image": "~2.2.1",
@@ -85,7 +92,8 @@
     "rehype-sanitize": "^6.0.0",
     "rehype-stringify": "^10.0.1",
     "tailwindcss": "^4.3.5",
-    "unified": "^11.0.5"
+    "unified": "^11.0.5",
+    "valibot": "^1.5.0"
   },
   "devDependencies": {
     "@faker-js/faker": "^10.6.0",

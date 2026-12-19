@@ -162,12 +162,40 @@ portraits, covers, quotes and letters copied from the live site. Roles the live 
 filled in by hand. The reference sites are in [`docs/benchmarks/`](../../docs/benchmarks/), under
 `used-for: [testimonios]`.
 
+## Contact form
+
+[`layers/contact`](./layers/contact) is marina-roustan's contact form on
+[`@joinery/forms`](../../packages/forms/README.md), through [`layers/forms`](./layers/forms): name,
+email, message and a consent box, behind Turnstile and a honeypot. `POST /api/contact` emails
+`direccio@testimoniosparalahistoria.com` through Resend, from `web@testimoniosparalahistoria.com`,
+with the time the sender consented. Every field is capped, on the server too.
+
+`ContactBand` is lab A's night band: phone, email and address beside the form, and the slow-reply
+notice while `NUXT_FORMS_SLOW_REPLIES_UNTIL` names a day. The details are in the layer's
+[`app.config.ts`](./layers/contact/app/app.config.ts).
+
+## Error pages
+
+[`app/error.vue`](./app/error.vue) renders inside the layout, as huella-legal's does: a 404 links
+home, any other status offers a retry and a way home. A missing path on Cloudflare Pages gets the
+prerendered `404.html` at status 404.
+
 ## Environment
+
+The contact form needs three. The Turnstile site key is baked into the pages at build, so the
+deploy workflow passes it from the `TESTIMONIOS_TURNSTILE_SITE_KEY` repository variable and a
+production build fails without it. The two secrets are variables of the `testimonios` Cloudflare
+Pages project, which the Function reads per request; the build never sees them.
 
 | Variable | What it is |
 | --- | --- |
 | `NUXT_CONTENT_VENDOR_BASE_URL` | The WordPress site root, without `/wp-json`. Required: a production build fails without it |
 | `NUXT_SITE_ENV` | `production` on the production deploy and `preview` on every other deploy, unset in dev and CI |
+| `NUXT_PUBLIC_TURNSTILE_SITE_KEY` | Turnstile site key, at build time |
+| `NUXT_TURNSTILE_SECRET_KEY` | Turnstile secret, a Cloudflare Pages variable |
+| `NUXT_MAIL_API_KEY` | Resend API key, a Cloudflare Pages variable. Mail goes out from `web@testimoniosparalahistoria.com`, a domain Resend must have verified |
+| `NUXT_FORMS_SLOW_REPLIES_UNTIL` | Optional, `YYYY-MM-DD`. Replies are announced as slower through that day |
+| `NUXT_MAIL_TO` | Optional. Overrides the inbox the contact form writes to |
 
 ## Deployment
 
