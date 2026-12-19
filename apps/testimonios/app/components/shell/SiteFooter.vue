@@ -1,7 +1,17 @@
 <template>
     <footer data-dark class="py-8 font-sans text-caption text-muted">
         <div class="site-wrap flex flex-wrap items-center justify-between gap-3">
-            <p>{{ $t("site.copyright", { year }) }}</p>
+            <p class="flex flex-wrap items-center">
+                {{ $t("site.copyright", { year }) }}
+                <span aria-hidden="true" class="px-1.5">·</span>
+                <ULink
+                    raw
+                    to="/aviso-legal/"
+                    class="inline-flex min-h-11 items-center hover:text-highlighted hover:underline"
+                >
+                    {{ $t("site.legal") }}
+                </ULink>
+            </p>
             <ul :aria-label="$t('nav.social')" class="flex flex-wrap items-center">
                 <li v-for="(item, index) in site.social" :key="item.to" class="flex items-center">
                     <span v-if="index > 0" aria-hidden="true" class="px-1.5">·</span>
