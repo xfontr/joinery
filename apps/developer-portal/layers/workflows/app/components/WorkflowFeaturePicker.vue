@@ -6,7 +6,7 @@
             type="button"
             role="switch"
             :aria-checked="card.enabled"
-            :aria-label="`${card.title} in this project`"
+            :aria-label="$t('workflowFeaturePicker.toggle', { feature: card.title })"
             :disabled="!editable || card.needs !== null"
             class="group flex flex-col gap-3 rounded-xl border p-4 text-left transition-colors enabled:cursor-pointer enabled:hover:bg-elevated/50 disabled:cursor-default"
             :class="[

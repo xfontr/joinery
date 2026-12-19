@@ -24,16 +24,16 @@ joinery: {
 | `head` | `ogImage?` | Sets `<html lang>` from the i18n locale, on error pages too, and a 1200×630 default card image, which `seo` makes absolute |
 | `errorHead` | — | Auto-imports `useErrorHead(() => error.status)` for `error.vue`: the `error.head` title and `noindex`, above the layout's head |
 | `cachedFetch` | — | Auto-imports `useCachedFetch`: `useFetch` that keeps each response for the whole visit and fetches again only on `refresh()`. Nuxt's default reuses data only while hydrating, so a lazy section or a second visit to a page fetches it again. `cached: false` opts a call out. `createNuxtConfig` then bans `useFetch` and `useLazyFetch` |
-| `performance` | — | Inlines styles, prefetches links on interaction only, and drops prefetch and script preload from production builds |
+| `performance` | — | Inlines styles, prefetches links on interaction only (it owns `prefetchOn`, since Nuxt fills its own default first), and drops prefetch and script preload from production builds |
 | `hydration` | — | Holds the entry script until `load` or the first interaction, and replays a click made before hydration |
 | `security` | — | HSTS, `nosniff`, `DENY` framing, referrer, permissions and `frame-ancestors` CSP on every route. A header the app sets wins |
-| `serverErrors` | — | Keeps a `5xx` out of Netlify's CDN cache and logs every handled `5xx` with its cause |
+| `serverErrors` | — | Keeps a `5xx` or `404` out of Netlify's CDN cache and logs every handled `5xx` with its cause |
 
 Always on: a production build (`NUXT_SITE_ENV=production`) fails with no `favicon.ico` or
 `favicon.svg` in `public/`, its layers' included. `invariants:check` fails an app with a
 `deploy-<app>.yml` that doesn't load this module.
 
-`seo` and `head` need `@nuxtjs/i18n` listed before this module. The third-party SEO modules are this
+`seo`, `head` and `errorHead` need `@nuxtjs/i18n` listed before this module, or the build fails; `errorHead` also needs an `error.head` key. The third-party SEO modules are this
 package's dependencies, so an app lists none of them.
 
 ## Rules

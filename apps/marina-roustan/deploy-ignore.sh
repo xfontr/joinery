@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Exits 0 when nothing Marina Roustan's build reads changed between two commits, 1 otherwise.
-# Usage: netlify-ignore.sh <from> <to>, run from anywhere in the repo.
+# Usage: deploy-ignore.sh <from> <to>, run from anywhere in the repo; the deploy workflow sets CONTEXT.
 
 set -uo pipefail
 
@@ -24,15 +24,27 @@ if [[ -z "$from" || -z "$to" || "$from" == "$to" ]] || ! git cat-file -e "$from^
     exit 1
 fi
 
+# The same workspace packages shared-deploy-nuxt-site.yml diffs, read off the app's dependencies.
+packages=()
+while IFS= read -r path; do
+    packages+=("$path")
+done < <(node -e '
+    const { dependencies = {} } = require("./apps/marina-roustan/package.json");
+    for (const [name, range] of Object.entries(dependencies)) {
+        if (range.startsWith("workspace:")) console.log(`packages/${name.split("/")[1]}`);
+    }')
+
 # The posts and pages are Markdown under content/, so only the app's own docs are left out.
 git diff --quiet "$from" "$to" -- \
     apps/marina-roustan \
+    "${packages[@]}" \
     package.json \
     pnpm-lock.yaml \
     pnpm-workspace.yaml \
     .nvmrc \
     .github/workflows/deploy-marina-roustan.yml \
     ":(exclude,glob)apps/marina-roustan/*.md" \
+    ":(exclude,glob)packages/*/*.md" \
     ":(exclude,glob)**/*.spec.ts" \
     ":(exclude,glob)**/*.test.ts" \
     ":(exclude,glob)**/*.stories.ts" \

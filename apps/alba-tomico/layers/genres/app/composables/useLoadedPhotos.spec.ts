@@ -2,6 +2,7 @@ import { withSetup } from "@joinery/configs/vitest/utils/nuxt";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { describe, expect, it, vi } from "vitest";
+import { ref } from "vue";
 import type { Photo } from "#layers/genres/shared/types/Photo";
 import GenresPhoto from "#layers/genres/app/components/GenresPhoto.vue";
 
@@ -41,5 +42,17 @@ describe("useLoadedPhotos", () => {
         await flushPromises();
 
         expect(loaded.value.has(PHOTO.src)).toBe(true);
+    });
+
+    it("decodes a loaded photo once, however often the list is rebuilt around it", async () => {
+        const decode = vi.spyOn(HTMLImageElement.prototype, "decode").mockResolvedValue();
+        const photos = ref<Photo[]>([PHOTO]);
+
+        await withSetup(() => useLoadedPhotos(photos, SIZES));
+        await flushPromises();
+        photos.value = [{ ...PHOTO }];
+        await flushPromises();
+
+        expect(decode).toHaveBeenCalledOnce();
     });
 });

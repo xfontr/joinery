@@ -97,9 +97,8 @@ files; `/api/*`, the contact form's endpoints, runs as a Pages Function.
   request is a file, outside the Functions quota of 100,000 requests a day on the free plan.
   `nx build` without the preset, which e2e serves, stays a Node server.
 - `/api/contact` has no rate limit in code, since a Pages Function can't bind Cloudflare's rate
-  limiter. Every send needs a fresh single-use Turnstile token until go-live, when the free plan's
-  one rate-limiting rule (per IP, 10-second window) goes on `/api/contact` in the dashboard of the
-  marinaroustan.com zone.
+  limiter. Every send needs a fresh single-use Turnstile token, and per-IP throttling is the free
+  plan's one zone rate-limiting rule (10-second window) on `/api/contact`, set in the dashboard.
 - Cloudflare answers a missing path with `dist/404.html` at status 404. That file is a
   client-rendered shell, so the not-found page shows once the app has loaded.
 - `NUXT_SITE_ENV` is set by the workflow at build time, since a prerendered page bakes it in.
@@ -154,6 +153,6 @@ runs Chromium at 390, 768 and 1280 px (`pnpm exec nx test:e2e @joinery/marina-ro
 
 ### e2e
 
-Runs the built server on port 4350 with [`e2e/server.ts`](./e2e/server.ts) preloaded, which only
-records server console output for now. Any console output fails a test, and every page spec runs an
+Runs the built server on port 4350 with [`e2e/server.ts`](./e2e/server.ts) preloaded, which
+records server console output. Any console output fails a test, and every page spec runs an
 axe scan. Conventions are in the [configs README](../../packages/configs/README.md#playwright).

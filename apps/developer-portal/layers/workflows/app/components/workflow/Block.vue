@@ -37,7 +37,7 @@ import type {
     SettledState,
     StageView,
 } from "#layers/workflows/shared/workflows.ts";
-import type { CapabilityActivity } from "#layers/workflows/app/utils/workflowActivity.ts";
+import type { CapabilityActivity } from "#layers/workflows/app/types/CapabilityActivity.ts";
 
 interface Props {
     capability: CapabilityView;

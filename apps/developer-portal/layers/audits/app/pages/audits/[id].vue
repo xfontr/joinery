@@ -36,12 +36,7 @@
                     </template>
                 </div>
 
-                <aside
-                    v-if="page?.body?.toc?.links?.length"
-                    class="sticky top-0 hidden w-56 shrink-0 xl:block"
-                >
-                    <UContentToc :links="page.body.toc.links" highlight class="bg-transparent" />
-                </aside>
+                <DocToc :links="page?.body?.toc?.links ?? []" />
             </div>
         </template>
     </UDashboardPanel>

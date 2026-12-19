@@ -12,7 +12,9 @@
                 class="flex items-start gap-4 px-4 py-3"
             >
                 <div class="w-56 shrink-0">
-                    <div class="text-sm font-medium">{{ project.name }}</div>
+                    <NuxtLink :to="project.to" class="block text-sm font-medium hover:underline">
+                        {{ project.name }}
+                    </NuxtLink>
                     <div class="font-mono text-xs text-dimmed">{{ project.root }}</div>
                 </div>
 
@@ -45,6 +47,7 @@
 </template>
 
 <script setup lang="ts">
+import { folderOf } from "#layers/snapshot/shared/projectAreas.ts";
 import type { ProjectNode } from "#layers/snapshot/shared/types/ProjectNode.ts";
 
 interface Props {
@@ -60,6 +63,7 @@ const rows = computed(() =>
     projects.map((project) => ({
         name: project.name,
         root: project.root,
+        to: `/projects/${folderOf(project.root)}`,
         tags: project.tags.map((label) => ({ label, color: tagColor(label) })),
         uses: project.dependsOn.join(", "),
         usedBy: project.dependedOnBy.join(", "),

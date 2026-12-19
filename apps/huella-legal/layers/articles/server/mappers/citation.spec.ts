@@ -47,6 +47,16 @@ describe("toCitations", () => {
         );
     });
 
+    it.each([
+        ["Ana María García López", "García López, A. M."],
+        ["Ana de la Torre", "de la Torre, A."],
+        ["Redacción", "Redacción"],
+    ])("inverts %s with both surnames and every given initial", (name, inverted) => {
+        expect(cite({ authors: [fakeAuthor({ name })] })["APA 7"]).toMatch(
+            new RegExp(`^${inverted.replaceAll(".", "\\.")} \\(`),
+        );
+    });
+
     it("lists several authors the way each style joins them", () => {
         const citations = cite({
             authors: [

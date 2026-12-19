@@ -78,7 +78,8 @@ skill runs the pass.
   escaping, validation, dates — add the package to the project that needs it, without asking.
 - Internal: `"@joinery/x": "workspace:*"`. Every project also has `@joinery/configs` in
   `devDependencies`.
-- Shared third-party (nuxt, vue, typescript, vitest, playwright, eslint, node types, hono):
+- Shared third-party (nuxt, vue, typescript, vitest, the test utils, playwright, eslint, node
+  types, hono):
   `"catalog:"`, pinned once in `pnpm-workspace.yaml`. A catalog change invalidates every project's
   Nx cache.
 - Everything else: a version range in the package that needs it.

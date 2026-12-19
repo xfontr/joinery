@@ -190,7 +190,9 @@ const workflows = (issues?: SnapshotIssue[]): Workflows =>
 const Routed = defineComponent({ render: () => h(NuxtPage) });
 
 const open = async (data = workflows()) => {
-    serveEndpoint("/api/workflows", () => data);
+    for (const view of data.projects) {
+        serveEndpoint(`/api/workflows/${view.project.id}`, () => view);
+    }
     const wrapper = await mountSuspended(Routed, { route: "/workflows/blog/settings" });
     await flushPromises();
     return wrapper;

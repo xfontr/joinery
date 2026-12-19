@@ -1,9 +1,10 @@
 <template>
     <div class="flex h-full min-h-0 flex-col">
         <div class="grid grid-cols-2 divide-x divide-default border-b border-default">
-            <p class="px-3 py-1.5 text-xs font-medium text-muted">Original</p>
+            <p class="px-3 py-1.5 text-xs font-medium text-muted">{{ $t("diff.original") }}</p>
             <p class="px-3 py-1.5 text-xs font-medium text-muted">
-                Proposed <span v-if="editable" class="text-dimmed">· editable</span>
+                {{ $t("diff.proposed") }}
+                <span v-if="editable" class="text-dimmed">{{ $t("diff.editable") }}</span>
             </p>
         </div>
         <div ref="host" class="min-h-0 flex-1 overflow-auto" />

@@ -6,23 +6,40 @@ import {
     type Template,
     type WorkflowProblem,
 } from "#layers/workflows/shared/workflows.ts";
+import type { Capability } from "#layers/workflows/shared/types/Capability.ts";
+import type { ProjectView } from "#layers/workflows/shared/types/ProjectView.ts";
+
+const missingFrom = (file: string, capabilities: Capability[], workspaceRoot: string) =>
+    capabilities.flatMap((capability) => {
+        const from = capability.reuse?.from;
+
+        if (!from || existsSync(resolve(workspaceRoot, from))) return [];
+
+        return [
+            {
+                file,
+                message: `capability \`${capability.id}\` reuses \`${from}\`, which doesn't exist`,
+            },
+        ];
+    });
 
 /** Paths a capability's `reuse.from` points at that don't exist, relative to the workspace root. */
-const missingReusePaths = (templates: Template[], workspaceRoot: string): WorkflowProblem[] =>
-    templates.flatMap((template) =>
-        [...template.capabilities, ...template.types].flatMap((capability) => {
-            const from = capability.reuse?.from;
-
-            if (!from || existsSync(resolve(workspaceRoot, from))) return [];
-
-            return [
-                {
-                    file: `templates/${template.id}.yaml`,
-                    message: `capability \`${capability.id}\` reuses \`${from}\`, which doesn't exist`,
-                },
-            ];
-        }),
-    );
+const missingReusePaths = (
+    templates: Template[],
+    projects: ProjectView[],
+    workspaceRoot: string,
+): WorkflowProblem[] => [
+    ...templates.flatMap((template) =>
+        missingFrom(
+            `templates/${template.id}.yaml`,
+            [...template.capabilities, ...template.types],
+            workspaceRoot,
+        ),
+    ),
+    ...projects.flatMap(({ project }) =>
+        missingFrom(`projects/${project.id}.yaml`, project.extras, workspaceRoot),
+    ),
+];
 
 /** Every project file with no `<id>.diary.md` beside it. */
 export const missingDiaries = (projectFiles: string[], dir: string): WorkflowProblem[] =>
@@ -40,7 +57,7 @@ export const workflowProblems = async (
     workspaceRoot: string,
 ): Promise<WorkflowProblem[]> => {
     const files = await readWorkflowFiles(dir);
-    const { templates, problems } = assembleWorkflows(
+    const { templates, projects, problems } = assembleWorkflows(
         files.templates,
         files.projects,
         files.snapshots,
@@ -48,7 +65,7 @@ export const workflowProblems = async (
 
     return [
         ...problems,
-        ...missingReusePaths(templates, workspaceRoot),
+        ...missingReusePaths(templates, projects, workspaceRoot),
         ...missingDiaries(
             files.projects.map(({ file }) => file),
             dir,

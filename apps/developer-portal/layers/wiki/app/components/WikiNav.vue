@@ -29,7 +29,9 @@
                 >
                     <button
                         type="button"
-                        class="flex shrink-0 items-center"
+                        class="flex shrink-0 cursor-pointer items-center"
+                        :aria-label="$t('wiki.toggleGroup', { name: group.label })"
+                        :aria-expanded="open"
                         @click="toggle(section, group)"
                     >
                         <UIcon

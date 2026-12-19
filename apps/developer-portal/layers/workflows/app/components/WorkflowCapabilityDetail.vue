@@ -13,22 +13,7 @@
                 variant="subtle"
                 size="sm"
             />
-            <span v-if="groupOff" class="ml-auto text-xs text-dimmed">
-                {{ $t("workflowCapabilityDetail.offWith", { group: groupOff }) }}
-            </span>
-            <USwitch
-                v-else-if="editable && capability.optional"
-                :model-value="capability.enabled"
-                size="sm"
-                :label="
-                    capability.enabled
-                        ? $t('workflowCapabilityDetail.switch.on')
-                        : $t('workflowCapabilityDetail.switch.off')
-                "
-                class="ml-auto"
-                @update:model-value="(on) => emit('toggle', on)"
-            />
-            <span v-else-if="capability.optional" class="ml-auto text-xs text-dimmed">
+            <span v-if="capability.optional" class="ml-auto text-xs text-dimmed">
                 {{ $t("workflowCapabilityDetail.optional") }}
             </span>
         </div>
@@ -177,7 +162,7 @@
 </template>
 
 <script setup lang="ts">
-import type { CapabilityActivity } from "#layers/workflows/app/utils/workflowActivity.ts";
+import type { CapabilityActivity } from "#layers/workflows/app/types/CapabilityActivity.ts";
 import {
     ticketStatus,
     type CapabilityView,
@@ -191,25 +176,19 @@ interface Props {
     project?: string | null;
     /** Capability id to its title, for the blocks it needs and unblocks. */
     titles?: Record<string, string>;
-    editable?: boolean;
     /** Whether a block with no ticket can be marked done or skipped from here. */
     canSettle?: boolean;
     activity?: CapabilityActivity | null;
-    /** The title of the group holding this capability when that group is switched off. */
-    groupOff?: string | null;
 }
 
 const {
     capability,
     project = null,
     titles = {},
-    editable = false,
     canSettle = false,
     activity = null,
-    groupOff = null,
 } = defineProps<Props>();
 const emit = defineEmits<{
-    toggle: [on: boolean];
     select: [capability: string];
     settle: [settlement: { status: SettledState; note: string } | null];
 }>();

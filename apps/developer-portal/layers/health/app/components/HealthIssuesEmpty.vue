@@ -1,21 +1,14 @@
 <template>
-    <div class="p-12 text-center">
-        <UIcon name="i-lucide-circle-dot" class="mx-auto mb-2 size-8 text-dimmed" />
-        <p class="text-sm text-muted">
-            {{ none ? $t("issues.empty") : $t("issues.noMatch") }}
-        </p>
-        <I18nT
-            v-if="none && !failed"
-            keypath="issues.file"
-            tag="p"
-            scope="global"
-            class="mt-1 text-xs text-dimmed"
-        >
-            <template #command>
-                <code class="font-mono">{{ ADD }}</code>
-            </template>
-        </I18nT>
-    </div>
+    <EmptyState icon="i-lucide-circle-dot">
+        {{ none ? $t("issues.empty") : $t("issues.noMatch") }}
+        <template v-if="none && !failed" #hint>
+            <I18nT keypath="issues.file" scope="global">
+                <template #command>
+                    <code class="font-mono">{{ ADD }}</code>
+                </template>
+            </I18nT>
+        </template>
+    </EmptyState>
 </template>
 
 <script setup lang="ts">

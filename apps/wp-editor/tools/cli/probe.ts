@@ -1,9 +1,8 @@
 import type { WordPress } from "../../server/adapters/wordpress.ts";
+import { sleep } from "../../server/services/operations.ts";
 
 const PROBE_HTML =
     '<div class="wp-editor-probe"><style>.wp-editor-probe{color:red}</style><p>probe</p></div>';
-
-const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 const kind = (raw: string) => {
     if (raw.includes("<!-- wp:")) return "block";

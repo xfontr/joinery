@@ -24,7 +24,7 @@
                         class="self-start link"
                         :class="item.wide ? 'md:ml-auto' : 'mt-2'"
                     >
-                        {{ $t("agenticWorkflows.projects.open") }} ↗
+                        {{ $t("agenticWorkflows.projects.open") }} <LinkArrow />
                     </ULink>
                 </div>
                 <WorkflowProjectMap

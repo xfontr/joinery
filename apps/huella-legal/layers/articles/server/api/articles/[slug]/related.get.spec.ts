@@ -1,23 +1,26 @@
-import type { Entry } from "@joinery/content";
-import { fakeEntry, fakeTerm } from "@joinery/content/testing";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { stubNitro } from "@joinery/configs/vitest/utils/nitro";
 import type { ArticleSummary } from "#layers/articles/shared/types/ArticleSummary";
 
-const CATEGORY = fakeTerm();
-const ENTRY = fakeEntry({ slug: "la-culpa", terms: [CATEGORY] });
-const SIBLINGS = Array.from({ length: 4 }, () => fakeEntry({ terms: [CATEGORY] }));
+const article = (slug: string, category?: string): ArticleSummary => ({
+    id: slug,
+    slug,
+    title: slug,
+    authors: [],
+    tags: [],
+    format: "articulo",
+    readingMinutes: 1,
+    category: category ? { id: category, slug: category, name: category } : undefined,
+});
 
-const nitro = vi.hoisted(() => ({
-    getEntry: vi.fn(),
-    listEntries: vi.fn(),
-}));
+const index = vi.hoisted(() => ({ articles: [] as ArticleSummary[] }));
 
 stubNitro();
 vi.stubGlobal("getRouterParam", () => "la-culpa");
-vi.stubGlobal("useRuntimeConfig", () => ({ articles: { hiddenTerms: ["oculta"] } }));
-vi.stubGlobal("useContent", () => ({ getEntry: nitro.getEntry, listEntries: nitro.listEntries }));
 
+vi.mock("#layers/articles/server/services/articleIndex", () => ({
+    getArticleIndex: () => Promise.resolve(index.articles),
+}));
 vi.mock("#layers/articles/server/services/commentCounts", () => ({
     withCommentCounts: (_event: unknown, summaries: unknown) => Promise.resolve(summaries),
 }));
@@ -26,47 +29,39 @@ const handler = (await import("./related.get")).default as unknown as (
     event: unknown,
 ) => Promise<ArticleSummary[]>;
 
+const slugs = async () => (await handler({})).map(({ slug }) => slug);
+
 beforeEach(() => {
-    vi.clearAllMocks();
-    nitro.getEntry.mockResolvedValue(ENTRY);
-    nitro.listEntries.mockResolvedValue({
-        items: [...SIBLINGS.slice(0, 1), ENTRY, ...SIBLINGS.slice(1)] satisfies Entry[],
-    });
+    index.articles = [
+        article("a", "penal"),
+        article("la-culpa", "penal"),
+        article("b", "civil"),
+        article("c", "penal"),
+        article("d", "penal"),
+        article("e", "penal"),
+    ];
 });
 
 describe("GET /api/articles/:slug/related", () => {
-    it("never relates a post carrying a hidden tag", async () => {
-        const hidden = fakeEntry({
-            terms: [CATEGORY, fakeTerm({ resource: "tags", slug: "oculta" })],
-        });
-        nitro.listEntries.mockResolvedValue({ items: [hidden, ...SIBLINGS] });
-
-        const related = await handler({});
-
-        expect(related.map(({ id }) => id)).toEqual(SIBLINGS.slice(0, 3).map(({ id }) => id));
+    it("relates the three newest listed articles in its subject, never the article itself", async () => {
+        expect(await slugs()).toEqual(["a", "c", "d"]);
     });
 
-    it("relates the three newest posts in its category, never the article itself", async () => {
-        const related = await handler({});
+    it("still fills all three when the article sits among the newest", async () => {
+        index.articles = [article("la-culpa", "penal"), ...index.articles.slice(2)];
 
-        expect(nitro.getEntry).toHaveBeenCalledWith("posts", "la-culpa");
-        expect(nitro.listEntries).toHaveBeenCalledWith("posts", {
-            term: { resource: "categories", id: CATEGORY.id },
-            perPage: 4,
-        });
-        expect(related.map(({ id }) => id)).toEqual(SIBLINGS.slice(0, 3).map(({ id }) => id));
+        expect(await slugs()).toEqual(["c", "d", "e"]);
     });
 
-    it("relates nothing to a post with no category, rather than the whole archive", async () => {
-        nitro.getEntry.mockResolvedValue({ ...ENTRY, terms: [] });
+    it("relates nothing to an article with no subject, rather than the whole archive", async () => {
+        index.articles = [article("la-culpa"), article("a", "penal")];
 
-        expect(await handler({})).toEqual([]);
-        expect(nitro.listEntries).not.toHaveBeenCalled();
+        expect(await slugs()).toEqual([]);
     });
 
-    it("fails with the list's status rather than answering an empty list", async () => {
-        nitro.listEntries.mockRejectedValue(Object.assign(new Error("http"), { statusCode: 502 }));
+    it("relates nothing to a slug the index doesn't list, such as a hidden post", async () => {
+        index.articles = [article("a", "penal")];
 
-        await expect(handler({})).rejects.toMatchObject({ statusCode: 502 });
+        expect(await slugs()).toEqual([]);
     });
 });

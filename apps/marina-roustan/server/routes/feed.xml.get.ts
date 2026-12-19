@@ -1,5 +1,7 @@
 import { queryCollection } from "@nuxt/content/server";
 import { Feed } from "feed";
+import es from "../../i18n/locales/es.json";
+import { SITE_NAME } from "../../shared/constants";
 
 export default defineEventHandler(async (event): Promise<string> => {
     const {
@@ -7,12 +9,12 @@ export default defineEventHandler(async (event): Promise<string> => {
     } = useRuntimeConfig(event);
 
     const feed = new Feed({
-        title: "Marina Roustan",
-        description: "Artículos de Marina Roustan, psicóloga clínica en Barcelona.",
+        title: SITE_NAME,
+        description: es.feed.description,
         id: new URL("/", site.url).href,
         link: new URL("/publicaciones/", site.url).href,
         language: "es",
-        copyright: "© Marina Roustan",
+        copyright: `© ${SITE_NAME}`,
         feedLinks: { rss: new URL("/feed.xml", site.url).href },
         generator: false,
     });

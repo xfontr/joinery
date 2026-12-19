@@ -53,7 +53,7 @@ export const sampleStyles = async (urls: string[]): Promise<PageSamples[]> => {
     const browser = await chromium.launch();
 
     try {
-        return await Promise.all(
+        const reads = await Promise.allSettled(
             urls.map(async (url) => {
                 const page = await browser.newPage({ viewport: VIEWPORT });
                 const response = await page.goto(url, { waitUntil: "networkidle" });
@@ -61,6 +61,13 @@ export const sampleStyles = async (urls: string[]): Promise<PageSamples[]> => {
                 const ok = status >= 200 && status < 300;
                 return { url, status, samples: ok ? await page.evaluate(readPage) : [] };
             }),
+        );
+
+        // A page that never loads counts as one that didn't answer, so the others still sample
+        return reads.map((read, index) =>
+            read.status === "fulfilled"
+                ? read.value
+                : { url: urls[index]!, status: 0, samples: [] },
         );
     } finally {
         await browser.close();

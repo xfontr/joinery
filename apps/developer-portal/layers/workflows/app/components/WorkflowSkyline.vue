@@ -1,5 +1,8 @@
 <template>
-    <ol class="skyline grid grid-cols-7 items-end">
+    <ol
+        class="skyline grid items-end"
+        :style="{ gridTemplateColumns: `repeat(${stages.length}, minmax(0, 1fr))` }"
+    >
         <li
             v-for="({ stage, hue, cells }, index) in columns"
             :key="stage.id"
@@ -80,7 +83,7 @@ const columns = computed(() =>
         hue: stageColor(index),
         cells: stage.capabilities.map((capability) => ({
             capability,
-            stateColor: capabilityColor(capability.state),
+            stateColor: stateColor(capability.state),
         })),
     })),
 );

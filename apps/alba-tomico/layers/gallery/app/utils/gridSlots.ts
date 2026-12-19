@@ -8,14 +8,13 @@ const PATTERN = [
     "01011101101011011101100111011010111001101101100111",
 ].join("");
 
-/** Spreads items over the pattern's filled cells, ending at the cell after the last item. */
+/** Spreads items over the pattern's filled cells, repeating it past its end, ending at the cell after the last item. */
 export const gridSlots = <T>(items: T[]): (T | null)[] => {
     const slots: (T | null)[] = [];
     let next = 0;
 
-    for (const cell of PATTERN) {
-        if (next >= items.length) break;
-        slots.push(cell === "1" ? items[next++]! : null);
+    while (next < items.length) {
+        slots.push(PATTERN[slots.length % PATTERN.length] === "1" ? items[next++]! : null);
     }
 
     return slots;

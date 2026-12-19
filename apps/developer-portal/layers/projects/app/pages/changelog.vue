@@ -14,24 +14,20 @@
             <div class="flex flex-col gap-4">
                 <p class="max-w-3xl text-sm text-muted">{{ $t("changelog.intro") }}</p>
 
-                <div v-if="changelogs.length === 0" class="p-12 text-center">
-                    <UIcon name="i-lucide-tag" class="mx-auto mb-2 size-8 text-dimmed" />
-                    <p class="text-sm text-muted">{{ $t("changelog.empty.title") }}</p>
-                    <I18nT
-                        keypath="changelog.empty.hint"
-                        tag="p"
-                        scope="global"
-                        class="mt-1 text-xs text-dimmed"
-                    >
-                        <template #command>
-                            <code class="font-mono">{{ RELEASE }}</code>
-                        </template>
-                    </I18nT>
-                </div>
+                <EmptyState v-if="changelogs.length === 0" icon="i-lucide-tag">
+                    {{ $t("changelog.empty.title") }}
+                    <template #hint>
+                        <I18nT keypath="changelog.empty.hint" scope="global">
+                            <template #command>
+                                <code class="font-mono">{{ RELEASE }}</code>
+                            </template>
+                        </I18nT>
+                    </template>
+                </EmptyState>
 
                 <div v-else class="grid gap-4 lg:grid-cols-4">
                     <div class="flex flex-col gap-3">
-                        <ChangelogList v-model="selected" :changelogs :projects />
+                        <ChangelogList :selected :changelogs :projects />
                         <ChangelogNotes :projects :conventional />
                     </div>
 

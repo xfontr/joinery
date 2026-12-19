@@ -66,7 +66,7 @@ const groups = computed(() => {
     return [...byState].map(([state, members]) => ({
         state,
         blocks: members,
-        color: capabilityColor(state),
+        color: stateColor(state),
         label: t(`workflows.capabilityState.${state}`).toLocaleLowerCase(),
     }));
 });

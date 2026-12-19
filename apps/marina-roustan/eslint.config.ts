@@ -12,5 +12,4 @@ export default [
         ...eslint.i18nKeys("i18n/locales/*.json"),
         ignores: ["**/*.spec.ts", "**/e2e/**"],
     },
-    { ignores: [".bench-shots.mjs"] },
 ];

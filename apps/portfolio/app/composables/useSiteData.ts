@@ -27,16 +27,22 @@ const useSiteData = async <T>(key: string, pick: (data: SiteData) => T) => {
     return result;
 };
 
-export const useBenchmarks = () => {
-    // Read before the fetch: `useAppConfig()` inside the handler runs after an await, without Nuxt
-    const portal = useAppConfig().portalUrl;
-
-    return useSiteData("benchmarks", ({ benchmarks }) =>
-        benchmarks.map((item) => ({ ...item, screenshot: `${portal}${item.screenshot}` })),
+export const useBenchmarks = () =>
+    useSiteData("benchmarks", ({ benchmarks }) =>
+        benchmarks.map((item) => ({ ...item, screenshot: portalUrl(item.screenshot) })),
     );
-};
 
-export const useDecisionReports = () => useSiteData("decisions", ({ decisions }) => decisions);
+/** The named reports; a payload that lists decisions but lacks one of them fails the page. */
+export const useDecisionReports = (ids: readonly string[]) =>
+    useSiteData(`decisions-${ids.join("-")}`, ({ decisions }) => {
+        const missing = decisions.length
+            ? ids.filter((id) => !decisions.some((report) => report.id === id))
+            : [];
+
+        if (missing.length) throw new Error(`the portal has no decision ${missing.join(", ")}`);
+
+        return decisions.filter(({ id }) => ids.includes(id));
+    });
 
 export const useWorkflowMaps = () =>
     useSiteData("workflow-maps", ({ workflows }) =>

@@ -6,6 +6,7 @@ import { UndefinedVendorError } from "#core/domain/errors";
 import type { VendorConfig } from "#core/registry";
 
 const kit = vi.hoisted(() => ({
+    addPlugin: vi.fn(),
     addServerHandler: vi.fn(),
     installModule: vi.fn(),
     resolve: vi.fn((path: string) => `resolved(${path})`),
@@ -15,6 +16,7 @@ const kit = vi.hoisted(() => ({
 vi.mock("@nuxt/kit", () => ({
     defineNuxtModule: (definition: unknown) => definition,
     createResolver: () => ({ resolve: kit.resolve }),
+    addPlugin: kit.addPlugin,
     addServerHandler: kit.addServerHandler,
     installModule: kit.installModule,
     useLogger: () => ({ warn: kit.warn }),
@@ -92,6 +94,16 @@ describe("i18n nuxt module", () => {
             route: `${TRANSLATIONS_API_PATH}/:locale`,
             method: "get",
             handler: "resolved(./runtime/server/translations.get)",
+        });
+    });
+
+    // Without it a failed locale load renders raw keys with a 200, which caches keep
+    it("fails a server render whose messages did not load", async () => {
+        await setup({ vendor }, createNuxt(["en-GB"]) as unknown as Nuxt);
+
+        expect(kit.addPlugin).toHaveBeenCalledWith({
+            src: "resolved(./runtime/plugins/failOnMissingMessages.server)",
+            mode: "server",
         });
     });
 

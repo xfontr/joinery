@@ -10,15 +10,18 @@ const schema = z.object({
     image: z.string().optional(),
     imageWidth: z.number().optional(),
     imageHeight: z.number().optional(),
-    /** Set on an entry written in another language than the site's Spanish. */
-    lang: z.string().optional(),
+});
+
+const postSchema = schema.extend({
+    /** Named only on a post written in another language than the site's Spanish. */
+    lang: z.enum(["es", "en"]).default("es"),
 });
 
 const yearRows = z.array(z.object({ year: z.string(), text: z.string() }));
 
 export default defineContentConfig({
     collections: {
-        posts: defineCollection({ type: "page", source: "posts/*.md", schema }),
+        posts: defineCollection({ type: "page", source: "posts/*.md", schema: postSchema }),
         pages: defineCollection({ type: "page", source: "pages/*/*.md", schema }),
         home: defineCollection({
             type: "data",
@@ -42,7 +45,10 @@ export default defineContentConfig({
             type: "data",
             source: "*/therapies.yml",
             schema: z.object({
-                concerns: z.array(z.object({ title: z.string(), detail: z.string() })),
+                concerns: z.array(
+                    // `anchor` is the id old links and `_redirects` point at, so a retitle keeps it
+                    z.object({ title: z.string(), anchor: z.string(), detail: z.string() }),
+                ),
                 book: z.object({ title: z.string(), image: z.string() }),
             }),
         }),

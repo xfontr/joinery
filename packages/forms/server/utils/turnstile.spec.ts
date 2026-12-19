@@ -36,7 +36,7 @@ describe("assertChallenge", () => {
         expect(nitro.verify).toHaveBeenCalledWith("", {});
     });
 
-    it.each(["invalid-input-response", "invalid-input-secret", "internal-error", "a-new-code"])(
+    it.each(["invalid-input-response", "internal-error", "a-new-code"])(
         "refuses %s with a 403 carrying Cloudflare's answer, never parsing the code",
         async (code) => {
             nitro.verify.mockResolvedValue(refused(code));
@@ -49,13 +49,24 @@ describe("assertChallenge", () => {
     );
 
     it("refuses a token rejected with a 400 as a 403, not an outage", async () => {
-        nitro.verify.mockRejectedValue(rejected(400, refused("invalid-input-secret")));
+        nitro.verify.mockRejectedValue(rejected(400, refused("invalid-input-response")));
 
         await expect(assertChallenge({} as never, "tok")).rejects.toMatchObject({
             statusCode: 403,
-            cause: refused("invalid-input-secret"),
+            cause: refused("invalid-input-response"),
         });
     });
+
+    it.each(["missing-input-secret", "invalid-input-secret"])(
+        "fails %s as a 500, so a wrong secret is logged instead of blamed on the reader",
+        async (code) => {
+            nitro.verify.mockRejectedValue(rejected(400, refused(code)));
+
+            await expect(assertChallenge({} as never, "tok")).rejects.toMatchObject({
+                statusCode: 500,
+            });
+        },
+    );
 
     it.each([
         ["a network failure", new Error("ECONNRESET")],

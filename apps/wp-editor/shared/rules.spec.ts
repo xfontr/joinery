@@ -21,6 +21,7 @@ import {
     openBlocker,
     parseSettings,
     restoreBlocker,
+    unrejectBlocker,
 } from "./rules.ts";
 
 const KEY: ItemKey = "posts-1";
@@ -295,6 +296,16 @@ describe("a write whose response was lost", () => {
         ).toBe(true);
     });
 
+    it("still reads a write as landed once WordPress re-encoded its entities and line endings", () => {
+        const saved = { content: "<p>b</p>\r\n", title: "T", excerpt: "" };
+        const sent = { content: "<p>b</p>", title: "T", excerpt: "" };
+
+        expect(holdsText(saved, { ...sent, title: "T &amp; co" })).toBe(false);
+        expect(holdsText({ ...saved, title: "T &amp; co" }, { ...sent, title: "T & co" })).toBe(
+            true,
+        );
+    });
+
     it("does not mistake an article still holding base, or edited elsewhere, for applied", () => {
         const expected = appliedText(pending);
 
@@ -302,5 +313,28 @@ describe("a write whose response was lost", () => {
         expect(holdsText({ content: "<p>b</p>", title: "Other", excerpt: "" }, expected)).toBe(
             false,
         );
+    });
+});
+
+describe("unrejectBlocker", () => {
+    const closed = { id: "0001-a", status: "closed" } as const;
+    const open = { id: "0002-b", status: "open" } as const;
+
+    it("refuses undoing a rejection that would reopen a closed changeset while another is open", () => {
+        expect(unrejectBlocker([closed, open], "0001-a", {})).toBe(
+            "Undoing this reopens 0001-a, but 0002-b is open; finish it first.",
+        );
+    });
+
+    it("lets it through when the item is applied, so the changeset stays closed", () => {
+        expect(
+            unrejectBlocker([closed, open], "0001-a", {
+                applied: { at: "", modifiedGmt: "" } as never,
+            }),
+        ).toBeNull();
+    });
+
+    it("lets it through when no other changeset is open", () => {
+        expect(unrejectBlocker([closed], "0001-a", {})).toBeNull();
     });
 });

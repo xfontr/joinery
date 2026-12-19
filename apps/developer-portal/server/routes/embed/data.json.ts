@@ -5,9 +5,9 @@ import {
     screenshotOf,
     sortBenchmarks,
     toBenchmarks,
-} from "#layers/benchmarks/app/utils/benchmarks.ts";
+} from "#layers/benchmarks/shared/benchmarks.ts";
 import { toDecisionReports } from "#layers/decisions/shared/decisionReports.ts";
-import { specTotal } from "#layers/snapshot/app/utils/metrics.ts";
+import { specTotal } from "#layers/snapshot/shared/metrics.ts";
 import { readArtifact } from "#layers/snapshot/server/utils/store.ts";
 import type { DocsArtifact } from "#layers/snapshot/shared/types/DocsArtifact.ts";
 import type { MetricsArtifact } from "#layers/snapshot/shared/types/MetricsArtifact.ts";

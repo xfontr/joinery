@@ -1,8 +1,6 @@
-import type { TrackerKey } from "#layers/tracking/app/trackers";
-
 export default defineNuxtPlugin(({ $i18n }) => {
     const { trackers } = useRuntimeConfig().public;
-    const active = (Object.keys(trackers) as TrackerKey[]).filter((key) => trackers[key].id);
+    const active = activeTrackers(trackers);
 
     if (!active.length) return;
 

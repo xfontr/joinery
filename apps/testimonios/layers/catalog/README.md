@@ -12,6 +12,7 @@ browser.
 | `/api/testimonios/:kind` | `TestimonioSummary[]`, A to Z by name | Every `entrevista` or `prologo`, one cached index per kind |
 | `/api/testimonios/:kind/:slug` | `Testimonio`: text or PDF, and its neighbours A to Z | One `entrevista` or `prologo`, and its kind's index |
 | `/api/obras`, `/api/obras/:slug` | `Libro` | `obra` |
+| `/api/libros` | `Libro[]` without protagonists: the volumes in `VOLUME_PAGES` order, then the `obra`s that copy none | Every WordPress page and `obra` |
 | `/api/volumenes/:slug` | `Libro` with its protagonists | A volume's WordPress page, and both indexes filtered by its terms |
 | `/api/cartas` | `Carta[]`, newest first | Every `agradecimiento` |
 | `/api/volumenes` | `Volumen[]` | The `volumen` taxonomy |

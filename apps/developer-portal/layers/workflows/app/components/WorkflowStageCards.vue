@@ -106,7 +106,7 @@
 </template>
 
 <script setup lang="ts">
-import type { CapabilityActivity } from "#layers/workflows/app/utils/workflowActivity.ts";
+import type { CapabilityActivity } from "#layers/workflows/app/types/CapabilityActivity.ts";
 import {
     formatPoints,
     ticketStatus,
@@ -161,7 +161,7 @@ const shown = computed(() => stage.capabilities.filter(({ state }) => state !== 
 const cards = computed(() =>
     shown.value.map((capability) => ({
         capability,
-        tint: capabilityColor(capability.state),
+        tint: stateColor(capability.state),
         points: formatPoints(capability.points.total),
         summary: ticketSummary(capability.issues),
         dots: capability.issues.map((issue) => {

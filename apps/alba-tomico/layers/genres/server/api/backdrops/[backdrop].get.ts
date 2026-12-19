@@ -1,5 +1,5 @@
 import type { Photo } from "#layers/genres/shared/types/Photo";
-import { toPhoto } from "#layers/genres/server/mappers/photo";
+import { toPhotos } from "#layers/genres/server/mappers/photo";
 
 export default defineEventHandler(async (event): Promise<Photo[]> => {
     const name = getRouterParam(event, "backdrop") ?? "";
@@ -8,5 +8,5 @@ export default defineEventHandler(async (event): Promise<Photo[]> => {
 
     const { photos } = await useContent(event).getGallery(name);
 
-    return photos.map(toPhoto);
+    return toPhotos(photos);
 });

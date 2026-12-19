@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { capabilityColor, stageColor } from "./format.ts";
+import { stateColor, stageColor } from "./format.ts";
 
 describe("capability marks", () => {
     it.each([
@@ -13,7 +13,7 @@ describe("capability marks", () => {
         ["off", "var(--state-off)"],
         ["skipped", "var(--state-skipped)"],
     ] as const)("draws %s as %s", (state, colour) => {
-        expect(capabilityColor(state)).toBe(colour);
+        expect(stateColor(state)).toBe(colour);
     });
 
     it("wraps the stage palette instead of running off its end", () => {

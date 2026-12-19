@@ -3,7 +3,13 @@ import { describe, expect, it } from "vitest";
 import Latest from "./Latest.vue";
 
 const posts = [
-    { path: "/ayuda-contra-cancer/", title: "Ayuda contra el cáncer", date: "2020-05-24T10:40:35" },
+    {
+        path: "/ayuda-contra-cancer/",
+        title: "Ayuda contra el cáncer",
+        date: "2020-05-24T10:40:35",
+        description: "",
+        lang: "es" as const,
+    },
 ];
 
 describe("latest posts", () => {

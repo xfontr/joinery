@@ -11,7 +11,7 @@ describe("initials", () => {
         expect(initials(name)).toBe(expected);
     });
 
-    it("returns nothing for an all lower-case name, leaving the avatar its own fallback", () => {
-        expect(initials("colectivo anónimo")).toBe("");
+    it("capitalises a name typed all in lower case rather than leaving the avatar blank", () => {
+        expect(initials("juan pérez")).toBe("JP");
     });
 });

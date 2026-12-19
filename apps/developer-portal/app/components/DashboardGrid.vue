@@ -218,7 +218,7 @@ const swallowAfterPress = (event: Event) => {
 
     event.preventDefault();
     event.stopPropagation();
-    if (event.type === "click") pressed = false;
+    if (event.type !== "pointerdown") pressed = false;
 };
 
 onLongPress(
@@ -234,6 +234,8 @@ onLongPress(
     { delay: LONG_PRESS_MS, distanceThreshold: PRESS_SLOP_PX },
 );
 useEventListener(grid, "click", swallowAfterPress, { capture: true });
+// A touch long-press ends in a contextmenu, not a click.
+useEventListener(grid, "contextmenu", swallowAfterPress, { capture: true });
 
 const addItems = computed<DropdownMenuItem[]>(() =>
     layout.value.hidden.flatMap((id) => {

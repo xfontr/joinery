@@ -1,9 +1,10 @@
 import type { Entry } from "@joinery/content";
+import { withTrailingSlash } from "ufo";
 import type { Page } from "#layers/articles/shared/types/Page";
 import { type Origins, toArticleBody } from "./articleBody";
 
 export const toPermalink = (slug: string, siteUrl: string): string =>
-    new URL(`${slug}/`, siteUrl.endsWith("/") ? siteUrl : `${siteUrl}/`).href;
+    new URL(`${slug}/`, withTrailingSlash(siteUrl)).href;
 
 export const toPage = (entry: Entry, origins: Origins): Page => ({
     id: entry.id,

@@ -1,10 +1,6 @@
 <template>
     <section class="flex flex-col items-start lg:w-7/12">
-        <span
-            class="flex size-11 items-center justify-center rounded-full bg-secondary-600 text-inverted"
-        >
-            <UIcon name="i-lucide-check" class="size-5" />
-        </span>
+        <FormSuccessBadge />
         <BaseKicker class="mt-6">{{ $t("newsletterConfirmed.kicker") }}</BaseKicker>
         <h1 class="mt-2 font-serif text-h1 text-balance text-highlighted md:text-display">
             {{ $t("newsletterConfirmed.title") }}

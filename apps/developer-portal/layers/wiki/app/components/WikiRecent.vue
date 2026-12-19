@@ -8,7 +8,7 @@
         <EmptyState v-if="recent.length === 0">
             <I18nT keypath="wikiRecent.empty" scope="global">
                 <template #command>
-                    <code class="font-mono">{{ COLLECT }}</code>
+                    <code class="font-mono">{{ COLLECT_COMMAND }}</code>
                 </template>
             </I18nT>
         </EmptyState>
@@ -39,8 +39,6 @@ interface Props {
 }
 
 const { pages, known } = defineProps<Props>();
-
-const COLLECT = "pnpm exec nx collect @joinery/developer-portal";
 
 const recent = computed(() =>
     pages

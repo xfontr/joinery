@@ -19,6 +19,7 @@ import pageFeature from "./theme/pageFeature";
 import pageSection from "./theme/pageSection";
 import pagination from "./theme/pagination";
 import popover from "./theme/popover";
+import radioGroup from "./theme/radioGroup";
 import select from "./theme/select";
 import skeleton from "./theme/skeleton";
 import tabs from "./theme/tabs";
@@ -45,6 +46,7 @@ export default defineAppConfig({
         avatar,
         input,
         checkbox,
+        radioGroup,
         fileUpload,
         breadcrumb,
         pagination,

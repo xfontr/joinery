@@ -172,7 +172,13 @@ const resumeBranch = async (project: Project, issue: Issue): Promise<boolean> =>
     if (!or(await confirm({ message: `Branch ${existing} already exists — check it out?` })))
         return false;
 
-    checkout(existing);
+    try {
+        checkout(existing);
+    } catch {
+        throw new ExpectedError(
+            `Couldn't check out ${existing}: another worktree may hold it (\`git worktree list\`), or this tree has changes.`,
+        );
+    }
     claim(existing, issue, project);
 
     return true;

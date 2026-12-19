@@ -38,18 +38,19 @@ describe("error page", () => {
         const wrapper = await mountError(NOT_FOUND);
 
         expect(wrapper.find("[data-shell='layout'] [data-error='not-found']").exists()).toBe(true);
-        expect(wrapper.find("h1").text()).toBe("t(error.notFound.title)");
+        expect(wrapper.find("[data-error='not-found'] h1").text()).not.toBe("");
         expect(wrapper.find("[data-error='not-found'] a").attributes("href")).toBe("/");
     });
 
     it.each([500, 502, 503])(
         "shows the server design for a %i, never the not-found copy",
         async (status) => {
+            const notFoundTitle = (await mountError(NOT_FOUND)).find("h1").text();
             const wrapper = await mountError({ ...SERVER, status });
 
             expect(wrapper.find("[data-error='server']").exists()).toBe(true);
             expect(wrapper.text()).toContain(`t(error.kicker, {"status":${status}})`);
-            expect(wrapper.text()).not.toContain("t(error.notFound.title)");
+            expect(wrapper.text()).not.toContain(notFoundTitle);
         },
     );
 

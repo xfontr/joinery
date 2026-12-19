@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { dirname, join } from "node:path";
 import type { Rule } from "eslint";
 import tseslint from "typescript-eslint";
@@ -61,16 +61,22 @@ const packageRoot = (file: string): string | undefined => {
     return undefined;
 };
 
-// A layer's own `nuxt.config.ts` has no `joinery:` key, so the app root's config decides
-const ENABLED = new Map<string, boolean>();
+// A layer's own `nuxt.config.ts` has no `joinery:` key, so the app root's config decides.
+// ESLint's language server outlives a config edit, so the answer is reread when the file changes.
+const ENABLED = new Map<string, { mtimeMs: number | undefined; on: boolean }>();
 
 const isEnabledFor = (file: string): boolean => {
     const root = packageRoot(file);
     if (root === undefined) return false;
 
-    if (!ENABLED.has(root)) ENABLED.set(root, turnsOnCachedFetch(join(root, "nuxt.config.ts")));
+    const config = join(root, "nuxt.config.ts");
+    const mtimeMs = statSync(config, { throwIfNoEntry: false })?.mtimeMs;
+    const cached = ENABLED.get(root);
+    if (cached && cached.mtimeMs === mtimeMs) return cached.on;
 
-    return ENABLED.get(root) ?? false;
+    const on = turnsOnCachedFetch(config);
+    ENABLED.set(root, { mtimeMs, on });
+    return on;
 };
 
 const noPlainFetch: Rule.RuleModule = {

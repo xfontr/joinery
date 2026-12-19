@@ -27,9 +27,7 @@ const [subjectIndex, authors] = await Promise.all([
     useRequiredFetch<Facet<Author>[]>("/api/authors", () => []),
 ]);
 
-const articleCount = computed<number>(
-    () => subjectIndex.value?.formats.reduce((total, { count }) => total + count, 0) ?? 0,
-);
+const articleCount = computed<number>(() => articleTotal(subjectIndex.value?.formats));
 </script>
 
 <style>

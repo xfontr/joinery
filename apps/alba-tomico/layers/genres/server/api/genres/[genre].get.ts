@@ -7,6 +7,9 @@ const SEEDS = { editorial: 1, "still-life": 2 } as const satisfies Record<
     number
 >;
 
+// Five 600-step simulations a call, so a genre's styles are kept until its photos change
+const settled = new Map<ScatteredGenreName, { key: string; styles: Genre["scatter"] }>();
+
 export default defineEventHandler(async (event): Promise<Genre> => {
     const name = getRouterParam(event, "genre") ?? "";
 
@@ -17,6 +20,13 @@ export default defineEventHandler(async (event): Promise<Genre> => {
     if (!isScattered(genre.name)) return genre;
 
     const photos = scatterItems(genre).map(({ photo }) => photo);
+    const key = photos.map(({ src, width, height }) => `${src}@${width}x${height}`).join(",");
+    const kept = settled.get(genre.name);
 
-    return { ...genre, scatter: scatterStyles(photos, SEEDS[genre.name]) };
+    if (kept?.key === key) return { ...genre, scatter: kept.styles };
+
+    const styles = scatterStyles(photos, SEEDS[genre.name]);
+    settled.set(genre.name, { key, styles });
+
+    return { ...genre, scatter: styles };
 });

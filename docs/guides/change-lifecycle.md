@@ -10,7 +10,8 @@ pnpm issue:pick
 ```
 
 Creates and checks out `<type>/<area>/<issue number>-<slug>` and assigns you. Later steps read the
-issue number from that name; a hand-made branch without it silently skips steps 2 and 5.
+issue number from that name: on a hand-made branch without it, commits go untagged at step 2 and
+`pre-push` refuses the push at step 3.
 
 [`post-checkout`](../../.husky/post-checkout) and [`post-merge`](../../.husky/post-merge) warn when
 `pnpm-lock.yaml` changed, run [`pnpm env:sync`](../../infrastructure/scripts/src/env-sync/README.md)
@@ -78,6 +79,8 @@ The secrets these workflows need and nothing provisions are in
 | Dependency review | The PR's diff | `pnpm audit`, roughly |
 
 So coverage thresholds and builds fail only in CI — and huella-legal typechecks during its build.
+
+On a push to `master`, a second job, `master-health`, opens or updates an issue when the run fails.
 
 Every push also lints the workflows ([`security.yml`](../../.github/workflows/security.yml)), and
 [`security-scorecard.yml`](../../.github/workflows/security-scorecard.yml) grades the repo's

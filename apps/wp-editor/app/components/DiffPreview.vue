@@ -2,23 +2,23 @@
     <div class="grid h-full min-h-0 grid-cols-2 divide-x divide-default">
         <div class="flex min-h-0 flex-col">
             <p class="border-b border-default px-3 py-1.5 text-xs font-medium text-muted">
-                Original
+                {{ $t("diff.original") }}
             </p>
             <iframe
                 :srcdoc="beforeDoc"
                 sandbox=""
-                title="Original"
+                :title="$t('diff.original')"
                 class="min-h-0 w-full flex-1 bg-white"
             />
         </div>
         <div class="flex min-h-0 flex-col">
             <p class="border-b border-default px-3 py-1.5 text-xs font-medium text-muted">
-                Proposed
+                {{ $t("diff.proposed") }}
             </p>
             <iframe
                 :srcdoc="afterDoc"
                 sandbox=""
-                title="Proposed"
+                :title="$t('diff.proposed')"
                 class="min-h-0 w-full flex-1 bg-white"
             />
         </div>

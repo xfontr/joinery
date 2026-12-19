@@ -8,7 +8,7 @@ const blackOrWhite = {
 
 export default [
     ...eslint.createNuxtConfig(),
-    { ignores: [".report", "public/embed"] },
+    { ignores: [".report"] },
     eslint.tailwind("layers/design/app/assets/main.css", {
         roles: "a role such as bg-default, text-muted or border-accented",
         brackets: true,

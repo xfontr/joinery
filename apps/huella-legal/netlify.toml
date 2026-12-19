@@ -1,0 +1,20 @@
+# Each new query misses the CDN and pages through WordPress's search, whose host blocks a machine that reads too often
+[[redirects]]
+  from = "/api/search"
+  to = "/api/search"
+  status = 200
+  force = true
+    [redirects.rate_limit]
+    window_limit = 60
+    window_size = 60
+    aggregate_by = ["ip", "domain"]
+
+[[redirects]]
+  from = "/api/articles"
+  to = "/api/articles"
+  status = 200
+  force = true
+    [redirects.rate_limit]
+    window_limit = 60
+    window_size = 60
+    aggregate_by = ["ip", "domain"]

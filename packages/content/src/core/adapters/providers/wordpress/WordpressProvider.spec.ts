@@ -132,6 +132,17 @@ describe("WordpressProvider", () => {
             },
         );
 
+        it.each(["NEWS", "news,other"])(
+            "404s %s rather than serving the item WordPress loosely matched",
+            async (slug) => {
+                respond([{ id: 3, name: "News", slug: "news", taxonomy: "category" }]);
+
+                await expect(build().getTerm("categories", slug)).rejects.toBeInstanceOf(
+                    NotFoundError,
+                );
+            },
+        );
+
         it("lets the vendor's own failure through, rather than reporting it as a miss", async () => {
             const cause = new UpstreamError(502);
             get.mockRejectedValue(cause);

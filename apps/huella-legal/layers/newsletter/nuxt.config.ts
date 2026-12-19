@@ -5,6 +5,10 @@ export default defineNuxtConfig({
         "/suscripcion-confirmada/": { robots: "noindex, follow" },
     },
 
+    rendering: {
+        prerender: ["/suscripcion-confirmada/"],
+    },
+
     runtimeConfig: {
         newsletter: {
             baseURL: "https://api.kit.com",

@@ -32,5 +32,8 @@ export const TICKET_STATUSES = [
 /** A `dependsOn` entry with this prefix needs every other block in the named stage. */
 export const STAGE_NEED_PREFIX = "stage:";
 
+/** Where each project's `<id>.yaml` lives, from the workspace root. */
+export const PROJECTS_FOLDER = "data/workflows/projects/";
+
 /** The Fibonacci values a complexity estimate may take; anything bigger is a block to split. */
 export const COMPLEXITY_SCALE = [1, 2, 3, 5, 8, 13, 21] as const;

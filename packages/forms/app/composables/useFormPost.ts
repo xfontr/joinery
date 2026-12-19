@@ -51,7 +51,8 @@ export const useFormPost = <
     const fail = (error: unknown) => {
         const { statusCode, data } = (error ?? {}) as Rejection<Issue>;
 
-        errors.value = statusCode === 422 ? (data?.data ?? []) : [];
+        // An issue on no field, such as a cross-field check, has nowhere to show, so it fails the form
+        errors.value = statusCode === 422 ? (data?.data ?? []).filter(({ name }) => name) : [];
 
         if (errors.value.length) {
             status.value = "invalid";

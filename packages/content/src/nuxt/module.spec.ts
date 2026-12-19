@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Nuxt } from "@nuxt/schema";
 import { CACHE_DEFAULTS, type ContentConfig } from "./config";
 import { UndefinedVendorError } from "#core/domain/errors";
@@ -6,6 +6,7 @@ import type { VendorConfig } from "#core/registry";
 
 const kit = vi.hoisted(() => ({
     addServerImports: vi.fn(),
+    warn: vi.fn(),
     resolve: vi.fn((path: string) => `resolved(${path})`),
 }));
 
@@ -13,16 +14,21 @@ vi.mock("@nuxt/kit", () => ({
     defineNuxtModule: (definition: unknown) => definition,
     createResolver: () => ({ resolve: kit.resolve }),
     addServerImports: kit.addServerImports,
+    useLogger: () => ({ warn: kit.warn }),
 }));
 
-const { setup, defaults } = (await import("./module")).default as unknown as {
+const module = await import("./module");
+const { vendorEnv } = module;
+const { setup, defaults } = module.default as unknown as {
     setup: (options: ContentConfig, nuxt: Nuxt) => void;
     defaults: Partial<ContentConfig>;
 };
 
 const vendor: VendorConfig = { name: "wordpress", baseURL: "https://wp.test/" };
 
-const createNuxt = () => ({ options: { runtimeConfig: {} as Record<string, unknown> } });
+const createNuxt = (options: { dev?: boolean } = {}) => ({
+    options: { runtimeConfig: {} as Record<string, unknown>, ...options },
+});
 
 // Nuxt merges the module's defaults under whatever the app configures before setup runs
 const install = (options: Partial<ContentConfig>, nuxt = createNuxt()) => {
@@ -33,6 +39,10 @@ const install = (options: Partial<ContentConfig>, nuxt = createNuxt()) => {
 
 beforeEach(() => {
     vi.clearAllMocks();
+});
+
+afterEach(() => {
+    vi.unstubAllEnvs();
 });
 
 describe("content nuxt module", () => {
@@ -90,5 +100,46 @@ describe("content nuxt module", () => {
             vendor: unset,
         });
         expect(kit.addServerImports).toHaveBeenCalledOnce();
+    });
+
+    describe("the env vars a vendor leaves to the environment", () => {
+        const imagekit = {
+            name: "imagekit",
+            baseURL: "https://api.imagekit.io/v1",
+            options: { privateKey: "" },
+        } as VendorConfig;
+
+        it("names one for each field the config sets to empty, as Nuxt maps them", () => {
+            expect(vendorEnv({ name: "wordpress", baseURL: "" })).toEqual([
+                "NUXT_CONTENT_VENDOR_BASE_URL",
+            ]);
+            expect(vendorEnv(imagekit)).toEqual(["NUXT_CONTENT_VENDOR_OPTIONS_PRIVATE_KEY"]);
+        });
+
+        it("fails a production build that leaves one unset", () => {
+            vi.stubEnv("NUXT_SITE_ENV", "production");
+            vi.stubEnv("NUXT_CONTENT_VENDOR_OPTIONS_PRIVATE_KEY", "");
+
+            expect(() => install({ vendor: imagekit })).toThrow(
+                /NUXT_CONTENT_VENDOR_OPTIONS_PRIVATE_KEY/,
+            );
+        });
+
+        it("only warns nuxt dev, so the app still starts", () => {
+            vi.stubEnv("NUXT_CONTENT_VENDOR_BASE_URL", "");
+
+            install({ vendor: { name: "wordpress", baseURL: "" } }, createNuxt({ dev: true }));
+
+            expect(kit.warn).toHaveBeenCalledWith(
+                expect.stringContaining("NUXT_CONTENT_VENDOR_BASE_URL"),
+            );
+        });
+
+        it("passes once the environment sets it", () => {
+            vi.stubEnv("NUXT_SITE_ENV", "production");
+            vi.stubEnv("NUXT_CONTENT_VENDOR_OPTIONS_PRIVATE_KEY", "key");
+
+            expect(() => install({ vendor: imagekit })).not.toThrow();
+        });
     });
 });

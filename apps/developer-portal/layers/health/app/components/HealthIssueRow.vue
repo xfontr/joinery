@@ -88,11 +88,6 @@ const { issue, compact = false } = defineProps<Props>();
 
 const expanded = ref(false);
 
-/**
- * The row shows a clamped line; opening it shows the whole body as plain text. Rendering the
- * markdown here would mean a second renderer to keep in step with the docs one, for a body that is
- * one click from the place it was written for.
- */
 const summary = computed(() => summarize(issue.body, compact ? 100 : 160));
 const { t } = useI18n();
 

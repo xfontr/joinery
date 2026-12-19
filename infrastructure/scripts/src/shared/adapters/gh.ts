@@ -20,3 +20,9 @@ export const createIssue = ({ title, body, label, project }: NewIssue): string =
         ...(label ? ["--label", assertNotFlagLike(label, "label")] : []),
         ...(project ? ["--project", assertNotFlagLike(project, "project")] : []),
     );
+
+let owner: string | undefined;
+
+/** The repo's owner login, asked for once per run. */
+export const repoOwner = (): string =>
+    (owner ??= gh("repo", "view", "--json", "owner", "--jq", ".owner.login").trim());

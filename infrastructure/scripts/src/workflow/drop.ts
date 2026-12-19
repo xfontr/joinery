@@ -1,11 +1,11 @@
 import { out } from "../shared/adapters/io.ts";
 import { flag, type Args } from "../shared/cli.ts";
 import { ExpectedError } from "../shared/errors.ts";
-import { closeAsNotPlanned, closeMilestone, milestoneIssues } from "./adapters/gh.ts";
-import { commitLog } from "./adapters/git.ts";
+import { closeAsNotPlanned, closeMilestone } from "./adapters/gh.ts";
 import { oneProject, readProject } from "./adapters/files.ts";
 import { dropPlan, ticketStatus } from "./domain/queue.ts";
-import { activityByIssue, syncTargetOf, toSnapshot } from "./domain/snapshot.ts";
+import { syncTargetOf } from "./domain/snapshot.ts";
+import { liveIssues } from "./liveIssues.ts";
 
 /**
  * Closes the milestone tickets nobody started as not planned, and the milestone once none is left;
@@ -17,13 +17,7 @@ export const drop = ({ positionals }: Args): void => {
 
     if ("problem" in read) throw new ExpectedError(`${id}.yaml can't be read: ${read.problem}.`);
 
-    const { issues } = toSnapshot(
-        read.milestone,
-        milestoneIssues(read.milestone),
-        [],
-        activityByIssue(commitLog()),
-        "",
-    );
+    const issues = liveIssues(read.milestone);
     const { close, keep } = dropPlan(issues);
     const write = flag("yes");
 

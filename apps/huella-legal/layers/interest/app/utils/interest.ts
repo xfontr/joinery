@@ -20,8 +20,8 @@ const toUtc = (iso: string): number => {
     return time;
 };
 
-const EARLIEST_YEAR = 1900;
-const LATEST_YEAR = 2100;
+export const EARLIEST_YEAR = 1900;
+export const LATEST_YEAR = 2100;
 
 /** The ISO date for a day, month and year typed apart, or `undefined` when that day doesn't exist. */
 export const calendarDate = (day: number, month: number, year: number): string | undefined => {

@@ -9,7 +9,7 @@ const MESSAGES = {
         groups: {
             apps: "Applications",
             packages: "Shared building blocks",
-            tooling: "Repository tooling",
+            infrastructure: "Repository tooling",
         },
         lead: "The repository groups applications, shared building blocks, and the tooling that supports them.",
         noRelations: "No project relationships recorded.",
@@ -56,6 +56,14 @@ describe("GraphGroups", () => {
             "Shared building blocks": ["packages/ui"],
             "Repository tooling": ["infrastructure/scripts"],
         });
+    });
+
+    it("links each project to its page", async () => {
+        const wrapper = await mountSuspended(Groups, {
+            props: { projects: [node("infrastructure/scripts")] },
+        });
+
+        expect(wrapper.find("a").attributes("href")).toBe("/projects/scripts");
     });
 
     it("lists what a project uses and what uses it", async () => {

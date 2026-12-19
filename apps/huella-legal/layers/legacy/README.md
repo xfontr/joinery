@@ -41,6 +41,5 @@ curl -so /dev/null -w '%{http_code} %{redirect_url}\n' https://<host>/Categoria/
 
 | Gap | Note |
 | --- | --- |
-| Old post bodies link to `www` by absolute URL | They resolve through one 301 |
 | `/?p=<id>` renders the home page | Would need a map of every post ID |
 | Deleting the layer | Once Search Console shows no traffic to old URLs — but move the `/wp-admin/` forward first; the footer relies on it |

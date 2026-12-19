@@ -8,7 +8,7 @@
                 :key="section.label"
                 :color="section.color"
                 variant="subtle"
-                :label="`${section.label} ${section.entries.length}`"
+                :label="$t('run.count', { label: section.label, count: section.entries.length })"
             />
         </div>
 
@@ -17,8 +17,13 @@
             color="error"
             variant="subtle"
             icon="i-lucide-octagon-x"
-            title="Stopped early"
-            :description="`${report.stopped} Run it again once WordPress answers; only ${RUN_LABELS[report.kind].retried} articles are retried.`"
+            :title="$t('run.stopped.title')"
+            :description="
+                $t('run.stopped.description', {
+                    reason: report.stopped,
+                    retried,
+                })
+            "
         />
 
         <UAlert
@@ -26,8 +31,8 @@
             color="warning"
             variant="subtle"
             icon="i-lucide-circle-pause"
-            title="This run didn't finish"
-            description="It stopped partway, or is still going, so it lists only the articles it reached."
+            :title="$t('run.unfinished.title')"
+            :description="$t('run.unfinished.description')"
         />
 
         <UAlert
@@ -35,7 +40,7 @@
             color="neutral"
             variant="subtle"
             icon="i-lucide-lock"
-            title="Bulk apply would still be blocked"
+            :title="$t('run.blocked')"
             :description="report.blocker"
         />
 
@@ -75,18 +80,25 @@ interface Props {
 const props = defineProps<Props>();
 const emit = defineEmits<{ select: [key: ItemKey] }>();
 
-const heading = computed(
-    () => `${runLabel(props.report)} · ${new Date(props.report.at).toLocaleString()}`,
+const { t } = useI18n();
+
+const retried = computed(() => runText(t, props.report.kind, "retried"));
+
+const heading = computed(() =>
+    t("run.at", {
+        name: runLabel(t, props.report),
+        at: new Date(props.report.at).toLocaleString(),
+    }),
 );
 
 const sections = computed(() => {
     const { kind, ok, refused, failed, warnings } = props.report;
-    const okLabel = RUN_LABELS[kind].ok;
+    const okLabel = runText(t, kind, "ok");
 
     return [
-        { label: "Failed", color: "error", entries: failed },
-        { label: "Refused", color: "warning", entries: refused },
-        { label: "Warnings", color: "info", entries: warnings },
+        { label: t("run.failed"), color: "error", entries: failed },
+        { label: t("run.refused"), color: "warning", entries: refused },
+        { label: t("run.warnings"), color: "info", entries: warnings },
         { label: okLabel, color: "success", entries: ok.map((key) => ({ key, reason: "" })) },
     ] satisfies { label: string; color: BadgeProps["color"]; entries: unknown[] }[];
 });

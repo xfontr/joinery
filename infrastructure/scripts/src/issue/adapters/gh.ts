@@ -1,5 +1,5 @@
 import { cached, readCache, writeCache } from "../../shared/adapters/cache.ts";
-import { gh } from "../../shared/adapters/gh.ts";
+import { gh, repoOwner } from "../../shared/adapters/gh.ts";
 import { slugify } from "../domain/branch.ts";
 import type { IssueStatus, IssueThread } from "../domain/brief.ts";
 
@@ -20,8 +20,6 @@ export interface Issue {
     url: string;
     labels: string[];
 }
-
-const repoOwner = (): string => gh("repo", "view", "--json", "owner", "--jq", ".owner.login");
 
 /** Whether `gh` is reachable, distinct from `listProjects` swallowing a missing `project` scope the same way. */
 export const isOnline = (): boolean => {

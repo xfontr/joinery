@@ -1,4 +1,4 @@
-import type { DecisionStatus } from "#layers/snapshot/shared/decisions.ts";
+import type { DecisionStatus } from "#layers/snapshot/shared/types/DecisionStatus.ts";
 import type { Tone } from "~/types/Tone";
 
 /** Reuses the same validated three-tone palette everything else on this page uses for a verdict. */

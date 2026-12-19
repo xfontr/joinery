@@ -128,16 +128,16 @@ const packageJson = (spec: AppSpec): string => {
             },
             devDependencies: {
                 "@joinery/configs": "workspace:*",
-                "@nuxt/test-utils": "^4.3.2",
+                "@nuxt/test-utils": "catalog:",
                 "@types/node": "catalog:",
                 "@vitest/coverage-v8": "catalog:",
-                "@vue/test-utils": "^2.4.11",
+                "@vue/test-utils": "catalog:",
                 eslint: "catalog:",
-                "happy-dom": "^21.0.1",
+                "happy-dom": "catalog:",
                 typescript: "catalog:",
                 vitest: "catalog:",
                 vue: "catalog:",
-                "vue-router": "^5.5.3",
+                "vue-router": "catalog:",
                 "vue-tsc": "catalog:",
             },
         },
@@ -391,7 +391,8 @@ export const appFiles = (spec: AppSpec): Record<string, string> => {
         return {
             ...shared,
             "nuxt.config.ts": toolConfig(spec),
-            "app/pages/index.vue": `<template>\n    <h1>${spec.description}</h1>\n</template>\n`,
+            // A literal in script, so no `<` or `{{` in the description is ever read as template
+            "app/pages/index.vue": `<template>\n    <h1>{{ title }}</h1>\n</template>\n\n<script setup lang="ts">\nconst title = ${JSON.stringify(spec.description).replaceAll("<", "\\u003c")};\n</script>\n`,
         };
     }
 

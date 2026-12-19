@@ -1,15 +1,13 @@
 import { out } from "../shared/adapters/io.ts";
 import { flag, type Args } from "../shared/cli.ts";
 import { ExpectedError } from "../shared/errors.ts";
-import { createTicket, labelNames, milestoneIssues } from "./adapters/gh.ts";
+import { createTicket, labelNames } from "./adapters/gh.ts";
 import { oneProject, projectMap } from "./adapters/files.ts";
 import { bundleFor, fileableNow, planFiling, type WorkflowMap } from "./domain/filing.ts";
 import { setupPlan } from "./domain/setup.ts";
-import { toSnapshot, type SnapshotIssue } from "./domain/snapshot.ts";
+import type { SnapshotIssue } from "./domain/snapshot.ts";
+import { liveIssues } from "./liveIssues.ts";
 import { sync } from "./sync.ts";
-
-const liveIssues = (map: WorkflowMap): SnapshotIssue[] =>
-    toSnapshot(map.milestone, milestoneIssues(map.milestone), [], new Map(), "").issues;
 
 const fileGroup = (map: WorkflowMap, issues: SnapshotIssue[], ids: string[], write: boolean) => {
     const filing = planFiling(map, issues, ids);
@@ -33,7 +31,7 @@ const fileGroup = (map: WorkflowMap, issues: SnapshotIssue[], ids: string[], wri
 
 /** False when nothing could be filed; a dry run stops after the first round. */
 const fileEverything = (map: WorkflowMap, write: boolean): boolean => {
-    let issues = liveIssues(map);
+    let issues = liveIssues(map.milestone);
     let groups = fileableNow(map, issues);
     if (groups.length === 0) return false;
 
@@ -51,7 +49,7 @@ const fileEverything = (map: WorkflowMap, write: boolean): boolean => {
         for (const ids of groups) fileGroup(map, issues, ids, write);
         if (!write) break;
         for (const id of groups.flat()) filed.add(id);
-        issues = liveIssues(map);
+        issues = liveIssues(map.milestone);
         groups = fileableNow(map, issues);
     }
 
@@ -78,7 +76,7 @@ export const file = ({ positionals }: Args): void => {
     }
 
     if (capability) {
-        const issues = liveIssues(map);
+        const issues = liveIssues(map.milestone);
         const ids = rest.length > 0 ? [capability, ...rest] : bundleFor(map, issues, capability);
         fileGroup(map, issues, ids, write);
     } else if (!fileEverything(map, write)) {

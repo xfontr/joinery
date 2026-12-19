@@ -28,4 +28,4 @@ domain/projects.ts   rows, their order, and matching a typed name
   [`layout.ts`](../shared/domain/layout.ts) fixes words like `UI`.
 - [`index.ts`](./index.ts) is the one entry that doesn't import `run` statically: on a clone with no
   `node_modules`, a static import of the prompt library would crash before it could install.
-- Ctrl+C stops the dev server and exits 0.
+- Ctrl+C stops the dev server and exits 130, once the usage row is written.

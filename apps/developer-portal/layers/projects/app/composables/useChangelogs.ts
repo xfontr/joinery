@@ -1,4 +1,7 @@
-/** Every changelog, the one picked and the release metrics beside them; `ready` settles on load. */
+import { changelogRoot } from "#layers/projects/app/utils/changelogs.ts";
+import { folderOf } from "#layers/snapshot/shared/projectAreas.ts";
+
+/** Every changelog, the one the `project` query names and the release metrics beside them; `ready` settles on load. */
 export const useChangelogs = () => {
     const list = useAsyncData(
         "changelogs",
@@ -11,9 +14,13 @@ export const useChangelogs = () => {
     );
     const changelogs = list.data;
 
-    const selected = ref<string | null>(null);
-    watchEffect(() => {
-        if (selected.value === null) selected.value = changelogs.value[0]?.path ?? null;
+    const route = useRoute();
+    const selected = computed(() => {
+        const asked = changelogs.value.find(
+            ({ path }) => folderOf(changelogRoot(path)) === route.query.project,
+        );
+
+        return (asked ?? changelogs.value[0])?.path ?? null;
     });
 
     const content = useAsyncData(

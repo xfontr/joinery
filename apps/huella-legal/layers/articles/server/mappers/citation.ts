@@ -34,9 +34,16 @@ const journalStyle = ({ authors, title, number, date, journal, permalink }: Sour
 };
 
 const invertName = (name: string): string => {
-    const [given = "", ...surnames] = name.trim().split(/\s+/);
+    const words = name.trim().split(/\s+/);
 
-    return `${surnames.join(" ")}, ${given.charAt(0)}.`;
+    if (words.length < 2) return name.trim();
+
+    const particle = words.findIndex((word, index) => index > 0 && !/^\p{Lu}/u.test(word));
+    const surnames = words.length > 2 ? 2 : 1;
+    const split = particle > 0 ? particle : words.length - surnames;
+    const given = words.slice(0, split).map((word) => `${word.charAt(0)}.`);
+
+    return `${words.slice(split).join(" ")}, ${given.join(" ")}`;
 };
 
 export const toCitations = (

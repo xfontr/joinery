@@ -95,7 +95,7 @@
 </template>
 
 <script setup lang="ts">
-import type { FormErrorEvent, FormSubmitEvent } from "@nuxt/ui";
+import type { FormSubmitEvent } from "@nuxt/ui";
 import { useErrorSummary } from "@joinery/forms/composables/useErrorSummary";
 import {
     type InterestAdvancedForm,
@@ -123,7 +123,7 @@ const emit = defineEmits<{ submit: [input: InterestInput & { concept: string }];
 const PARTS = [
     { key: "Day", label: "day", min: 1, max: 31 },
     { key: "Month", label: "month", min: 1, max: 12 },
-    { key: "Year", label: "year", min: 1900, max: 2100 },
+    { key: "Year", label: "year", min: EARLIEST_YEAR, max: LATEST_YEAR },
 ] as const;
 
 const DATES = (["from", "to"] as const).map((date) => ({
@@ -165,18 +165,10 @@ const { errors, list } = useErrorSummary((field) =>
 
 const rates = useInterestRateOptions(["legal", "judicial", "custom"]);
 
-// Nothing validates before the first submit, since an error rendered on blur moves the button
-// under the pointer; once one has failed, every edit revalidates the whole form
-const failed = ref(false);
-
-const onError = (event: FormErrorEvent): void => {
-    failed.value = true;
-    list(event.errors);
-};
+const { onError, reset } = useInterestFormValidation(form, state, list, () => emit("edit"));
 
 const onSubmit = ({ data }: FormSubmitEvent<InterestAdvancedForm>) => {
-    failed.value = false;
-    list([]);
+    reset();
     emit("submit", {
         concept: data.concept,
         principal: data.principal,
@@ -185,20 +177,4 @@ const onSubmit = ({ data }: FormSubmitEvent<InterestAdvancedForm>) => {
         to: data.to,
     });
 };
-
-watch(
-    state,
-    () => {
-        emit("edit");
-        if (failed.value) form.value?.validate({ silent: true });
-    },
-    { deep: true },
-);
-
-watch(
-    () => form.value?.errors,
-    (current) => {
-        if (failed.value) list(current ?? []);
-    },
-);
 </script>

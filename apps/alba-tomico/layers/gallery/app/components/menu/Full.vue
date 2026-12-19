@@ -6,7 +6,6 @@
                 v-if="open"
                 ref="dialog"
                 open
-                aria-modal="true"
                 :aria-label="$t('menu.menu')"
                 class="fixed inset-0 z-l flex h-screen w-screen flex-col items-center justify-center bg-default text-default"
             >

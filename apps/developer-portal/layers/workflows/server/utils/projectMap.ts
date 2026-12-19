@@ -1,18 +1,14 @@
 import type { CapabilityState } from "#layers/workflows/shared/types/CapabilityState.ts";
 import type { ProjectView } from "#layers/workflows/shared/types/ProjectView.ts";
 
-/** A map's grid in SVG units; `header` is the band its stage titles sit in. */
-interface MapScale {
-    column: number;
-    nodeWidth: number;
-    nodeHeight: number;
-    row: number;
-    header: number;
-}
-
 type MapTone = "done" | "moving" | "waiting";
 
-const FULL_MAP: MapScale = { column: 184, nodeWidth: 164, nodeHeight: 30, row: 40, header: 36 };
+// SVG units; `HEADER` is the band the stage titles sit in
+const COLUMN = 184;
+const NODE_WIDTH = 164;
+const NODE_HEIGHT = 30;
+const ROW = 40;
+const HEADER = 36;
 
 const MAX_CHARS = 21;
 
@@ -27,13 +23,6 @@ const clip = (text: string): string =>
 
 /** A project as a static map: stages become columns, blocks rows, and each need one curve. */
 export const projectMap = (view: ProjectView) => {
-    const {
-        column: COLUMN,
-        nodeWidth: NODE_WIDTH,
-        nodeHeight: NODE_HEIGHT,
-        row: ROW,
-        header: HEADER,
-    } = FULL_MAP;
     const stages = view.stages
         .map((stage) => ({ ...stage, blocks: stage.capabilities.filter((block) => block.enabled) }))
         .filter((stage) => stage.blocks.length > 0);

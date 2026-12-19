@@ -103,7 +103,7 @@ while read -r LOCAL_REF LOCAL_SHA REMOTE_REF REMOTE_SHA; do
 
   HITS=$(git diff "$BASE".."$LOCAL_SHA" | awk '
     /^\+\+\+ b\// { file = substr($0, 7); next }
-    /^\+/ && /\/\/[ ]{1,2}(TODO|FIXME)/ { print "  " file ":  " substr($0, 2) }
+    /^\+/ && file !~ /\.md$/ && /(\/\/|#|\/\*|<!--)[ ]{0,2}(TODO|FIXME)/ { print "  " file ":  " substr($0, 2) }
   ')
 
   FLAGGED="$FLAGGED$HITS"
@@ -143,9 +143,7 @@ fi
 # Whole-repo, not affected: a link breaks when its target moves, in a commit that touches no markdown.
 echo ""
 info "Checking links, audits, decisions and workflow files..."
-pnpm docs:verify
-
-if [ $? -ne 0 ]; then
+if ! pnpm docs:verify; then
   error "Broken links or malformed docs"
   exit 1
 fi
@@ -155,9 +153,7 @@ success "Docs hold"
 
 echo ""
 info "Running lint..."
-pnpm lint
-
-if [ $? -ne 0 ]; then
+if ! pnpm lint; then
   error "Lint failed"
   exit 1
 fi
@@ -167,9 +163,7 @@ success "Lint passed"
 
 echo ""
 info "Running tests..."
-pnpm test
-
-if [ $? -ne 0 ]; then
+if ! pnpm test; then
   error "Tests failed"
   exit 1
 fi
@@ -179,9 +173,7 @@ success "Tests passed"
 
 echo ""
 info "Running typecheck..."
-pnpm typecheck
-
-if [ $? -ne 0 ]; then
+if ! pnpm typecheck; then
   error "Typecheck failed"
   exit 1
 fi
@@ -192,9 +184,7 @@ success "Typecheck passed"
 # Whole-workspace, not affected: an export goes unused when its last importer changes, not itself.
 echo ""
 info "Checking for unused exports, files and dependencies..."
-pnpm unused:check
-
-if [ $? -ne 0 ]; then
+if ! pnpm unused:check; then
   error "Unused code found"
   exit 1
 fi

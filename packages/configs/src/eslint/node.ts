@@ -1,6 +1,7 @@
 import js from "@eslint/js";
 import globals from "globals";
 import tseslint from "typescript-eslint";
+import { configRoot } from "./lib/configRoot.ts";
 import { shared, vitestConfig, baseIgnores } from "./lib/index.ts";
 
 const ignores = {
@@ -23,7 +24,7 @@ const createNodeConfig = (): object[] => {
             globals: { ...globals.node },
             parserOptions: {
                 projectService: true,
-                tsconfigRootDir: process.cwd(),
+                tsconfigRootDir: configRoot(),
             },
         },
     };

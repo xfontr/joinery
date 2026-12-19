@@ -7,7 +7,7 @@ let reads = 0;
 const server = (edit: () => unknown) => {
     serveEndpoint("/api/workflows", () => {
         reads += 1;
-        return { templates: [], projects: [], problems: [] };
+        return { templates: [], projects: [] };
     });
     serveEndpoint("/api/workflows/edit", edit);
 };
@@ -25,21 +25,23 @@ const edit = async (body: Record<string, unknown>) =>
 beforeEach(() => {
     reads = 0;
     useState("toasts").value = [];
+    useNuxtApp().$i18n.mergeLocaleMessage("en", {
+        workflowEdit: { problems: { openTickets: "{id} still has {open} open" } },
+    });
 });
 
 describe("useWorkflowEdit", () => {
     it("shows the server's reason when it refuses an edit, so a refusal is never silent", async () => {
-        server(
-            () =>
-                new Response(null, {
-                    status: 422,
-                    statusText: "the ticket size is fixed once a ticket is filed",
-                }),
+        server(() =>
+            Response.json(
+                { data: { code: "openTickets", params: { id: "blog", open: 2 } } },
+                { status: 422 },
+            ),
         );
 
         await expect(edit({ action: "settings" })).resolves.toBe(false);
         expect(useState<{ title: string }[]>("toasts").value).toEqual([
-            expect.objectContaining({ title: "the ticket size is fixed once a ticket is filed" }),
+            expect.objectContaining({ title: "blog still has 2 open" }),
         ]);
         expect(reads).toBe(1);
     });

@@ -72,6 +72,12 @@ describe("TelemetryUsagePanel", () => {
         expect(wrapper.findAll("dd").map((figure) => figure.text())).toEqual(["20", "50%", "25%"]);
     });
 
+    it("shows a dash for a share nothing was measured for, not a clean 0%", async () => {
+        const wrapper = await open({ ...USAGE, scripts: {} });
+
+        expect(wrapper.findAll("dd").map((figure) => figure.text())).toEqual(["0", "—", "—"]);
+    });
+
     it("names each failing script and counts the scripts never run", async () => {
         const wrapper = await open(USAGE);
 

@@ -81,6 +81,44 @@ describe("store", () => {
         expect((await store.readItem("0001-test", "posts-1"))?.proposal).toEqual({ content: "b" });
     });
 
+    it("keeps the html when a hand-written proposal json also sets content", async () => {
+        const store = createStore(root);
+
+        await store.writeBase("0001-test", "posts-1", BASE);
+        await store.writeProposal("0001-test", "posts-1", { content: "<p>dos</p>", title: "T" });
+        await writeFile(
+            join(root, "changesets/0001-test/proposed/posts-1.json"),
+            stableJson({ content: "stray", title: "T" }),
+        );
+
+        expect((await store.readItem("0001-test", "posts-1"))?.proposal).toEqual({
+            content: "<p>dos</p>",
+            title: "T",
+        });
+    });
+
+    it("refuses a proposal json whose fields aren't text, naming the file", async () => {
+        const store = createStore(root);
+
+        await store.writeBase("0001-test", "posts-1", BASE);
+        await store.writeProposal("0001-test", "posts-1", { content: "<p>dos</p>", title: "T" });
+        await writeFile(
+            join(root, "changesets/0001-test/proposed/posts-1.json"),
+            stableJson({ title: 5 }),
+        );
+
+        await expect(store.readItem("0001-test", "posts-1")).rejects.toThrow(/posts-1\.json/);
+    });
+
+    it("refuses a store file left half-written, naming it, instead of a bare SyntaxError", async () => {
+        const store = createStore(root);
+
+        await store.writeChangeset(CHANGESET);
+        await writeFile(join(root, "changesets/0001-test/changeset.json"), '{"id": ');
+
+        await expect(store.listChangesets()).rejects.toThrow(Refusal);
+    });
+
     it("refuses an id or key that would resolve outside the store", async () => {
         const store = createStore(root);
 

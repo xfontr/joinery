@@ -1,5 +1,6 @@
 import { mockNuxtImport, mountSuspended } from "@nuxt/test-utils/runtime";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import ErrorDebug from "./components/ErrorDebug.vue";
 import ErrorPage from "./error.vue";
 
 const head = vi.hoisted(() => ({ useErrorHead: vi.fn(), reloadNuxtApp: vi.fn() }));
@@ -82,7 +83,7 @@ describe("error page", () => {
                 data: { message: "WordPress answered 404" },
             });
 
-            expect(wrapper.find(".error__debug").exists()).toBe(false);
+            expect(wrapper.findComponent(ErrorDebug).exists()).toBe(false);
             expect(wrapper.text()).not.toContain("WordPress answered 404");
             expect(wrapper.text()).not.toContain(error.message);
             expect(wrapper.text()).not.toContain("at ");

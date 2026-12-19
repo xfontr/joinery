@@ -4,12 +4,12 @@
         <div class="absolute inset-0 top-1.5 left-1.5 border border-default bg-default" />
         <div class="relative flex flex-col gap-3 border border-default bg-elevated p-4">
             <div class="flex items-center justify-between gap-2">
-                <span class="font-mono text-xs text-muted">
+                <span class="font-mono text-meta text-muted">
                     {{ $t("decisionsPreview.number", { number: report.number }) }}
                 </span>
                 <span
                     v-if="report.status"
-                    class="shrink-0 rounded-sm border border-current px-1.5 py-0.5 text-xs font-medium"
+                    class="shrink-0 rounded-sm border border-current px-1.5 py-0.5 text-meta font-medium"
                     :class="TONES[report.status]"
                 >
                     {{ $t(`decisions.status.${report.status}`) }}

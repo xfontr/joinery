@@ -1,3 +1,5 @@
+import { EMAIL } from "../shared/constants";
+
 const ADDRESS = "C/ Comte d'Urgell, 237, 7º 3ª";
 const POSTAL_CODE = "08036";
 const LOCALITY = "Barcelona";
@@ -21,7 +23,7 @@ export default defineAppConfig({
             phone: "+34 696 444 088",
             phoneHref: `tel:${PHONE}`,
             whatsapp: `https://wa.me/${PHONE.slice(1)}`,
-            email: "marinaroustan@marinaroustan.com",
+            email: EMAIL,
             address: ADDRESS,
             city: `${POSTAL_CODE} ${LOCALITY}`,
             postalCode: POSTAL_CODE,

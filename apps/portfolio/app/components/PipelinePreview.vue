@@ -4,7 +4,7 @@
             v-for="(step, index) in PIPELINE"
             :key="step"
             data-pipeline-step
-            class="border border-default px-2 py-1 font-mono text-xs text-muted"
+            class="border border-default px-2 py-1 font-mono text-meta text-muted"
             :style="{ '--step': index }"
         >
             {{ $t(`method.agents.pipeline.${step}.step`) }}

@@ -12,7 +12,11 @@ vi.mock("./git.ts", async () => {
         if (repo.fail) throw new Error("not a git repository");
         return args[0] === "branch" ? repo.branch : joinPath(repo.root, ".git");
     };
-    return { git, at: (...parts: string[]) => joinPath(repo.root, ...parts) };
+    const currentBranch = () => {
+        if (repo.fail) throw new Error("not a git repository");
+        return repo.branch;
+    };
+    return { git, currentBranch, at: (...parts: string[]) => joinPath(repo.root, ...parts) };
 });
 
 import { appendTasks, appendUsage, currentBranch, projectNames, usageBufferPath } from "./usage.ts";

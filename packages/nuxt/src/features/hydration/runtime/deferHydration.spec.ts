@@ -74,6 +74,12 @@ describe("the deferred hydration plugin", () => {
         expect(head).toContain(JSON.stringify(ENTRY));
     });
 
+    it("keeps the entry's nonce on the inline script, which a nonce CSP would otherwise block", () => {
+        const head = render(`<script nonce="n0" type="module" src="${ENTRY}"></script>`);
+
+        expect(head).toContain('<script nonce="n0">');
+    });
+
     it("leaves the import map, the stylesheet and the font preload alone", () => {
         const head = render();
 

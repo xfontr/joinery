@@ -49,7 +49,7 @@ export const relativeTime = (iso: string | null | undefined, t: Translate): stri
 
     const step = scale.findLast((entry) => Math.abs(seconds) >= entry.size) ?? smallest;
 
-    return new Intl.RelativeTimeFormat(undefined, { numeric: "auto" }).format(
+    return new Intl.RelativeTimeFormat("en", { numeric: "auto" }).format(
         -Math.round(seconds / step.size),
         step.unit,
     );
@@ -91,9 +91,6 @@ export const shortAge = (iso: string | null | undefined, t: Translate): string =
         ? t(`common.shortAge.${step.unit}`, { count: Math.floor(seconds / step.size) })
         : t("common.now");
 };
-
-/** The last path segment, which names a project's page under `/projects/`. */
-export const folderOf = (root: string): string => root.split("/").at(-1) ?? root;
 
 /** A metric with its unit, or a dash for a project nothing collected it for. */
 export const dash = (value: number | null | undefined, unit = ""): string =>

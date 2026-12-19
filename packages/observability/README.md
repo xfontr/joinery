@@ -32,7 +32,7 @@ two entries must never import each other — one needs `window`, the other Node 
 
 **Browser.** `getWebInstrumentations()` covers errors, unhandled rejections, web vitals, console and
 session tracking. `TracingInstrumentation` adds fetch/XHR spans and registers a global OpenTelemetry
-tracer provider, so a caller that wants manual spans can install `@opentelemetry/api` and use
+tracer provider, so a caller that wants manual spans uses `@opentelemetry/api`, a peer dependency so app and SDK share one copy, and calls
 `trace.getTracer()` without this package being involved.
 
 **Server.** Outbound `fetch` spans (via undici) and `traceparent` propagation in both directions —

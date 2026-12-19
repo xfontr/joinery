@@ -5,7 +5,7 @@ const cache = vi.hoisted(() => ({
     readCache: vi.fn(),
     writeCache: vi.fn(),
 }));
-const ghApi = vi.hoisted(() => ({ gh: vi.fn() }));
+const ghApi = vi.hoisted(() => ({ gh: vi.fn(), repoOwner: () => "owner" }));
 
 vi.mock("../../shared/adapters/cache.ts", () => cache);
 vi.mock("../../shared/adapters/gh.ts", () => ghApi);
@@ -20,7 +20,6 @@ beforeEach(() => {
 describe("project and label lookup", () => {
     it("filters closed projects and parses labels from gh JSON", () => {
         ghApi.gh
-            .mockReturnValueOnce("owner")
             .mockReturnValueOnce(
                 JSON.stringify({
                     projects: [

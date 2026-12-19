@@ -44,26 +44,25 @@ const collectAudit = async (): Promise<Pick<
     const result = await tryRun(async () => {
         const stdout = await runAllowFailure("pnpm", ["audit", "--json"], WORKSPACE_ROOT);
 
-        return JSON.parse(stdout) as RawAuditReport;
+        const { advisories, metadata } = JSON.parse(stdout) as RawAuditReport;
+
+        // Inside tryRun, so an error object with no metadata loses only the audit, not outdated
+        return {
+            vulnerabilities: metadata.vulnerabilities,
+            totalDependencies: metadata.totalDependencies,
+            advisories: Object.values(advisories).map((advisory) => ({
+                id: advisory.id,
+                title: advisory.title,
+                moduleName: advisory.module_name,
+                severity: advisory.severity,
+                patchedVersions: advisory.patched_versions,
+                url: advisory.url,
+                paths: advisory.findings.flatMap((finding) => finding.paths),
+            })),
+        };
     });
 
-    if (!result.ok) return null;
-
-    const { advisories, metadata } = result.value;
-
-    return {
-        vulnerabilities: metadata.vulnerabilities,
-        totalDependencies: metadata.totalDependencies,
-        advisories: Object.values(advisories).map((advisory) => ({
-            id: advisory.id,
-            title: advisory.title,
-            moduleName: advisory.module_name,
-            severity: advisory.severity,
-            patchedVersions: advisory.patched_versions,
-            url: advisory.url,
-            paths: advisory.findings.flatMap((finding) => finding.paths),
-        })),
-    };
+    return result.ok ? result.value : null;
 };
 
 const collectOutdated = async (): Promise<OutdatedPackage[] | null> => {

@@ -6,6 +6,7 @@ import {
     assembleWorkflows,
     type ParsedFile,
     type Workflows,
+    workflowIndex,
 } from "#layers/workflows/shared/workflows.ts";
 import WorkflowHomePanel from "./WorkflowHomePanel.vue";
 
@@ -23,7 +24,7 @@ const project = (id: string, settled: Record<string, object> = {}): ParsedFile =
 });
 
 const open = async (data: Workflows) => {
-    serveEndpoint("/api/workflows", () => data);
+    serveEndpoint("/api/workflows", () => workflowIndex(data));
     const wrapper = await mountSuspended(WorkflowHomePanel);
     await flushPromises();
     return wrapper;

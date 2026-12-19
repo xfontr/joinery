@@ -10,7 +10,7 @@
             </span>
             <span class="text-base text-muted">{{ item.claim }}</span>
             <ULink raw :to="item.to" class="mt-auto self-start pt-2 font-mono text-meta link">
-                {{ $t(`method.prove.checks.${item.id}.cta`) }} ↗
+                {{ $t(`method.prove.checks.${item.id}.cta`) }} <LinkArrow />
             </ULink>
         </li>
     </ul>

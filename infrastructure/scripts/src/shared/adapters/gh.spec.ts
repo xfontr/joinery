@@ -10,7 +10,7 @@ vi.mock("./exec.ts", () => ({
     run: exec.run,
 }));
 
-import { createIssue, gh } from "./gh.ts";
+import { createIssue, gh, repoOwner } from "./gh.ts";
 
 beforeEach(() => vi.clearAllMocks());
 
@@ -20,6 +20,15 @@ describe("gh", () => {
 
         expect(gh("issue", "list")).toBe("output");
         expect(exec.run).toHaveBeenCalledWith("gh", ["issue", "list"]);
+    });
+});
+
+describe("repoOwner", () => {
+    it("asks GitHub once, since filing a round of tickets needs it for each", () => {
+        exec.run.mockReturnValue("acme\n");
+
+        expect([repoOwner(), repoOwner()]).toEqual(["acme", "acme"]);
+        expect(exec.run).toHaveBeenCalledTimes(1);
     });
 });
 

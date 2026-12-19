@@ -48,7 +48,7 @@ const MESSAGES = {
         groups: {
             apps: "Applications",
             packages: "Shared building blocks",
-            tooling: "Repository tooling",
+            infrastructure: "Repository tooling",
         },
         lead: "The repository groups applications, shared building blocks, and the tooling that supports them.",
         noRelations: "No project relationships recorded.",
@@ -89,7 +89,7 @@ const group = (wrapper: VueWrapper, heading: string) =>
         .element.closest("[data-slot=root]")!;
 
 const listed = (wrapper: VueWrapper, heading: string) =>
-    [...group(wrapper, heading).querySelectorAll("p.font-medium")].map((p) =>
+    [...group(wrapper, heading).querySelectorAll("a.font-medium")].map((p) =>
         p.textContent?.trim(),
     );
 

@@ -98,18 +98,18 @@
   "devDependencies": {
     "@faker-js/faker": "^10.6.0",
     "@joinery/configs": "workspace:*",
-    "@nuxt/test-utils": "^4.3.2",
+    "@nuxt/test-utils": "catalog:",
     "@playwright/test": "catalog:",
     "@types/node": "catalog:",
     "@vitest/coverage-v8": "catalog:",
-    "@vue/test-utils": "^2.4.11",
+    "@vue/test-utils": "catalog:",
     "eslint": "catalog:",
-    "happy-dom": "^21.0.1",
+    "happy-dom": "catalog:",
     "msw": "^3.0.1",
     "typescript": "catalog:",
     "vitest": "catalog:",
     "vue": "catalog:",
-    "vue-router": "^5.5.3",
+    "vue-router": "catalog:",
     "vue-tsc": "catalog:",
     "wrangler": "^4.168.0"
   }

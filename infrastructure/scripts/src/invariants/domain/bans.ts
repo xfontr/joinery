@@ -43,6 +43,26 @@ const buildFinding = (path: string, fields: string[]): Finding => ({
     evidence: [path],
 });
 
+const tagsOf = (manifest: JsonObject): string[] =>
+    isObject(manifest.nx) && Array.isArray(manifest.nx.tags)
+        ? manifest.nx.tags.filter((tag): tag is string => typeof tag === "string")
+        : [];
+
+/** The axes a project doesn't carry exactly one tag on; module boundaries can't bind those. */
+const unevenAxes = (manifest: JsonObject): string[] => {
+    const tags = tagsOf(manifest);
+    return ["type", "scope"].filter(
+        (axis) => tags.filter((tag) => tag.startsWith(`${axis}:`)).length !== 1,
+    );
+};
+
+const tagFinding = (path: string, axes: string[]): Finding => ({
+    id: "project-tags",
+    title: "A project lacks a boundary tag",
+    detail: `${path} needs exactly one ${axes.map((axis) => axis + ":*").join(" and one ")} tag in nx.tags, or the module boundaries don't constrain it.`,
+    evidence: [path],
+});
+
 const versionFinding = (path: string, from: string, to: string): Finding => ({
     id: "version-hand-edit",
     title: "A version was edited by hand",
@@ -66,6 +86,9 @@ export const manifestBans = ({ path, manifest, baseVersion }: ManifestSource): F
         ];
         if (buildFields.length > 0) findings.push(buildFinding(path, buildFields));
     }
+
+    const axes = path === "package.json" ? [] : unevenAxes(manifest);
+    if (axes.length > 0) findings.push(tagFinding(path, axes));
 
     const { version } = manifest;
     if (baseVersion !== undefined && typeof version === "string" && version !== baseVersion) {

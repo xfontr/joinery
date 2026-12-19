@@ -72,8 +72,8 @@ const toPascal = (tag: string): string =>
         .join("");
 
 const scriptKind = (path: string): keyof typeof MAPS => {
-    if (path.includes("server/")) return "server";
-    if (path.includes("shared/")) return "shared";
+    if (/(?:^|\/)server\//.test(path)) return "server";
+    if (/(?:^|\/)shared\//.test(path)) return "shared";
     return "app";
 };
 

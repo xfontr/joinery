@@ -4,3 +4,9 @@ export interface Comment {
     author: string;
     body: string;
 }
+
+const BOT = "github-actions[bot]";
+
+/** The comments a workflow left under `marker`, never a person's that quotes it. */
+export const ownComments = (comments: Comment[], marker: string): Comment[] =>
+    comments.filter((comment) => comment.author === BOT && comment.body.startsWith(marker));

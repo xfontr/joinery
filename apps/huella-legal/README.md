@@ -46,6 +46,9 @@ stay off.
   install.
 - Never split the deploy into `netlify build` + `deploy --no-build`: the upload drops the image CDN
   config and every WordPress image breaks.
+- [`netlify.toml`](./netlify.toml) caps `/api/search` and `/api/articles` at 60 requests a minute per
+  IP, answering `429` past it. Netlify lists the rules it applied in the deploy log's
+  post-processing stage.
 - `NETLIFY_SITE_ID` is a repo variable and `NETLIFY_AUTH_TOKEN` a secret. Fork and Dependabot PRs
   get neither and pass without a preview.
 
@@ -88,7 +91,8 @@ domains. Abusive IPs are blocked by hand in Netlify's firewall, never in the rep
 
 ## Environment
 
-A variable a feature can't work without goes under `joinery.env` in its layer's `nuxt.config.ts`.
+A variable a feature can't work without goes under `joinery.env` in its layer's `nuxt.config.ts`;
+`@joinery/content` checks the content vendor's own the same way.
 A production build fails naming each unset one; `nuxt dev` warns; other builds ignore them. Every
 variable is read at startup, except that prerendered pages bake in what the build had — so Netlify
 must expose them to builds too.
@@ -108,7 +112,7 @@ must expose them to builds too.
 | `NUXT_FORMS_SLOW_REPLIES_UNTIL` | Optional `YYYY-MM-DD`. Shows a "replies will be slow" notice on the forms until that day |
 | `NUXT_COMMENTS_USERNAME`, `_APPLICATION_PASSWORD` | WordPress user that files comments. Needs Editor (`moderate_comments`) |
 | `NUXT_TURNSTILE_SECRET_KEY`, `NUXT_PUBLIC_TURNSTILE_SITE_KEY` | Turnstile keys |
-| `NUXT_PUBLIC_OBSERVABILITY_URL`, `_APP_ENVIRONMENT` | Faro collector. Unset, browser telemetry is off |
+| `NUXT_PUBLIC_OBSERVABILITY_URL`, `_APP_ENVIRONMENT` | Faro collector and the environment its telemetry is labelled with; set both. Unset, browser telemetry is off |
 | `NUXT_OBSERVABILITY_URL`, `_INSTANCE_ID`, `_TOKEN` | Grafana OTLP gateway and credentials. Unset, server telemetry is off |
 | `NUXT_PUBLIC_TRACKERS_GOOGLE_ANALYTICS_ID` | GA4 ID. Unset, no GA and no cookie banner |
 | `NUXT_PUBLIC_SOCIAL_INSTAGRAM`, `_LINKEDIN`, `_X` | Footer profile links. Each unset one is hidden |

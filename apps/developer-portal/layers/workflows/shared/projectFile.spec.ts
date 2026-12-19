@@ -1,13 +1,7 @@
 import { parse } from "yaml";
 import { describe, expect, it } from "vitest";
-import {
-    pageId,
-    pageProblems,
-    PROJECT_ID,
-    projectSlug,
-    projectYaml,
-    type NewProject,
-} from "./projectFile.ts";
+import { pageId, pageProblems, PROJECT_ID, projectSlug, projectYaml } from "./projectFile.ts";
+import type { NewProject } from "./types/NewProject.ts";
 
 const PROJECT: NewProject = {
     id: "harbour-notes",

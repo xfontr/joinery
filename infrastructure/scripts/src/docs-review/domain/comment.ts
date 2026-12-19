@@ -1,10 +1,9 @@
-import type { Comment } from "../../shared/domain/comments.ts";
+import { ownComments, type Comment } from "../../shared/domain/comments.ts";
 
 export const MARKER = "<!-- focused-doc-review -->";
 
 const NO_DRIFT = "NO_DOCUMENTATION_DRIFT";
 const FINDINGS_HEADING = "### Possible documentation drift";
-const BOT = "github-actions[bot]";
 
 export type Plan =
     | { kind: "clear"; ids: number[] }
@@ -13,9 +12,7 @@ export type Plan =
 
 /** What one review answer does to the PR: one marked comment at most, gone when nothing drifts. */
 export const planComment = (response: string, comments: Comment[]): Plan => {
-    const ids = comments
-        .filter((comment) => comment.author === BOT && comment.body.includes(MARKER))
-        .map((comment) => comment.id);
+    const ids = ownComments(comments, MARKER).map((comment) => comment.id);
     const answer = response.trim();
 
     if (answer === NO_DRIFT) return { kind: "clear", ids };

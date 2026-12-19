@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { durationsOf, parseLog, summarize, summarizeTasks, type UsageRecord } from "./usage.ts";
+import { durationsOf, summarize, summarizeTasks, type UsageRecord } from "./usage.ts";
 
 const NOW = "2026-11-09T00:00:00.000Z";
 
@@ -16,18 +16,6 @@ const record = (overrides: Partial<UsageRecord> = {}): UsageRecord => ({
     error: "",
     ms: "100",
     ...overrides,
-});
-
-describe("parseLog", () => {
-    it("reads cells by the header's names, so a reordered or added column still parses", () => {
-        const text = "script,extra,at\nmap,x,2026-11-08\n";
-
-        expect(parseLog(text)).toEqual([{ script: "map", extra: "x", at: "2026-11-08" }]);
-    });
-
-    it("skips a line whose cell count doesn't match the header", () => {
-        expect(parseLog("at,script\n2026-11-08\n2026-11-08,map\n")).toHaveLength(1);
-    });
 });
 
 describe("summarize", () => {
@@ -63,6 +51,13 @@ describe("summarize", () => {
         const run = record({ exit: "130", outcome: "interrupted" });
 
         expect(summarize([run], [], NOW).scripts.issue?.failures).toBe(0);
+    });
+
+    it("leaves a failure from before the window out of the failures, outcomes and crash kinds", () => {
+        const old = { at: "2026-01-01", exit: "1", outcome: "crash", error: "gh:exit" };
+        const { scripts } = summarize([record(), record(old)], [], NOW);
+
+        expect(scripts.issue).toMatchObject({ failures: 0, outcomes: { ok: 1 }, errors: {} });
     });
 
     it("counts a run a day before the window in the total only, and the window's first day in both", () => {

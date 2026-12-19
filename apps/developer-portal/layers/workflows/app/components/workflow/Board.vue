@@ -107,7 +107,7 @@
 <script setup lang="ts">
 import { useLocalStorage } from "@vueuse/core";
 import type { CapabilityView, StageView } from "#layers/workflows/shared/workflows.ts";
-import type { ProjectActivity } from "#layers/workflows/app/utils/workflowActivity.ts";
+import type { ProjectActivity } from "#layers/workflows/app/types/ProjectActivity.ts";
 
 interface Props {
     stages: StageView[];

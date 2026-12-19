@@ -1,4 +1,7 @@
+import es from "~~/i18n/locales/es.json";
 import { contactSchema } from "#layers/contact/shared/schemas/contact";
+
+const { contactMail } = es;
 
 const schema = contactSchema((issue) => issue);
 
@@ -12,12 +15,12 @@ export default defineEventHandler(async (event): Promise<void> => {
     await sendMail(event, {
         to: useRuntimeConfig(event).mail.to,
         replyTo: email || undefined,
-        subject: `Contacto web: ${name}`,
+        subject: contactMail.subject.replace("{name}", name),
         text: [
-            message || "(Sin mensaje)",
+            message || contactMail.noMessage,
             "",
             `— ${[name, email, phone].filter(Boolean).join(", ")}`,
-            `Aceptó el uso de sus datos para responderle el ${new Date().toISOString()}.`,
+            contactMail.consent.replace("{at}", new Date().toISOString()),
         ].join("\n"),
     });
 });

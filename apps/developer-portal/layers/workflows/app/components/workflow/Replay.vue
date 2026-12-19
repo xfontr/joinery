@@ -15,7 +15,7 @@
                 :aria-label="$t('workflowReplay.label')"
             />
             <UButton
-                :label="$t('workflowReplay.today')"
+                :label="$t('workflowReplay.latest')"
                 color="neutral"
                 variant="ghost"
                 size="xs"

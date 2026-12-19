@@ -1,6 +1,5 @@
 import { getArticleIndex } from "#layers/articles/server/services/articleIndex";
-import { getCategories } from "#layers/articles/server/services/categories";
-import { isHiddenTerm } from "#layers/articles/server/services/hiddenTerms";
+import { toSubjects } from "#layers/articles/server/mappers/articleListing";
 
 export default defineSitemapEventHandler(async (event) => {
     const {
@@ -8,9 +7,8 @@ export default defineSitemapEventHandler(async (event) => {
     } = useRuntimeConfig(event);
 
     const content = useContent(event);
-    const [articles, categories, pageReads] = await Promise.all([
+    const [articles, pageReads] = await Promise.all([
         getArticleIndex(event),
-        getCategories(event),
         Promise.allSettled(pageSlugs.map((slug) => content.getEntry("pages", slug))),
     ]);
 
@@ -28,9 +26,8 @@ export default defineSitemapEventHandler(async (event) => {
         ...pages
             .filter(({ seo }) => !seo?.noindex)
             .map(({ slug, updatedAt }) => ({ loc: `/${slug}/`, lastmod: updatedAt })),
-        ...categories
-            .filter((category) => !isHiddenTerm(category))
-            .map(({ slug }) => ({ loc: `/areas/${slug}/` })),
+        // Only subjects with a listed article, as /areas/ itself links
+        ...toSubjects(articles).map(({ value }) => ({ loc: `/areas/${value.slug}/` })),
         ...[...authorSlugs].map((slug) => ({ loc: `/colaboradores/${slug}/` })),
     ];
 });

@@ -24,6 +24,7 @@ const post = {
     image: "/media/2020/05/Imagen-3-2.jpeg",
     imageWidth: 480,
     imageHeight: 640,
+    lang: "es",
 } satisfies PostsCollectionItem;
 
 describe("post body", () => {

@@ -47,7 +47,7 @@ describe("home featured", () => {
     it("names the lead's format and links its subject", async () => {
         const wrapper = await mount({ lead: LEAD, latest: LATEST });
 
-        expect(wrapper.find("article").text()).toContain("t(homeFeatured.formats.article)");
+        expect(wrapper.find("article").text()).toContain("t(common.formats.one.article)");
         expect(wrapper.find('article a[href="/areas/derecho-penal/"]').text()).toBe(
             "Derecho penal",
         );
@@ -62,8 +62,8 @@ describe("home featured", () => {
             "/el-tribunal-del-jurado/",
             "/un-tfg/",
         ]);
-        expect(items[0]!.text()).toContain("t(homeFeatured.formats.comment)");
-        expect(items[0]!.text()).toContain("Luis Martín, Eva Ruiz");
-        expect(items[1]!.text()).toContain("t(homeFeatured.formats.thesis)");
+        expect(items[0]!.text()).toContain("t(common.formats.one.comment)");
+        expect(items[0]!.text()).toContain("Luis Martín y Eva Ruiz");
+        expect(items[1]!.text()).toContain("t(common.formats.one.thesis)");
     });
 });

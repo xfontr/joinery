@@ -16,3 +16,7 @@ export const heatColor = (token: string, count: number, busiest: number): string
 /** A whole percentage, 0 when there is nothing to divide. */
 export const percentOf = (part: number, whole: number): number =>
     whole === 0 ? 0 : Math.round((part / whole) * 100);
+
+/** `"—"` when `whole` is zero, where a percentage would claim a measured 0%. */
+export const shareOf = (part: number, whole: number): string =>
+    whole ? `${percentOf(part, whole)}%` : "—";

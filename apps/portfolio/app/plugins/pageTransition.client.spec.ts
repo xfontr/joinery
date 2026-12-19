@@ -12,9 +12,6 @@ const start = async () => {
     return { finished, finish };
 };
 
-const show = (persisted: boolean) =>
-    window.dispatchEvent(Object.assign(new Event("pageshow"), { persisted }));
-
 afterEach(() => {
     delete document.documentElement.dataset.pageTransition;
 });
@@ -32,17 +29,19 @@ describe("the page transition plugin", () => {
         expect(document.documentElement.dataset.pageTransition).toBeUndefined();
     });
 
-    it.each([
-        { persisted: true, reloads: 1 },
-        { persisted: false, reloads: 0 },
-    ])(
-        "reloads a page shown from the back-forward cache, and no other: $persisted",
-        ({ persisted, reloads }) => {
-            const reload = vi.spyOn(window.location, "reload").mockImplementation(() => {});
+    it("skips a transition still running when the page is hidden, so the cache never freezes one", async () => {
+        const skipTransition = vi.fn();
+        const finished = new Promise<void>(() => {});
+        const done = Promise.resolve();
 
-            show(persisted);
+        await useNuxtApp().callHook("page:view-transition:start", {
+            finished,
+            ready: done,
+            updateCallbackDone: done,
+            skipTransition,
+        } as unknown as ViewTransition);
+        window.dispatchEvent(new Event("pagehide"));
 
-            expect(reload).toHaveBeenCalledTimes(reloads);
-        },
-    );
+        expect(skipTransition).toHaveBeenCalledOnce();
+    });
 });

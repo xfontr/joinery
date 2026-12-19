@@ -33,7 +33,9 @@ export const useLoadedPhotos = (
     onMounted(() => {
         watch(
             () => toValue(photos),
-            (next) => next.forEach(preload),
+            (next) => {
+                for (const photo of next) if (!loaded.value.has(photo.src)) preload(photo);
+            },
             { immediate: true },
         );
     });

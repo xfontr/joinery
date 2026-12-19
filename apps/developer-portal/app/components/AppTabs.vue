@@ -27,9 +27,8 @@
 </template>
 
 <script setup lang="ts">
+import { useHere } from "~/utils/useHere";
 import type { PageTab } from "~/types/PageTab";
-import { appEntries, locate } from "~/utils/apps";
-import type { NavLink } from "~/types/NavLink";
 
 interface Props {
     /** A page's own sections; without them the tabs are the app's sibling pages. */
@@ -39,22 +38,18 @@ interface Props {
 
 const { tabs, title } = defineProps<Props>();
 
-const { nav }: { nav: Record<string, NavLink | undefined> } = useAppConfig();
-const route = useRoute();
-const { t } = useI18n();
+const { here } = useHere();
 
-const found = computed(() => locate(appEntries(nav, t), route.path));
-
-const label = computed(() => title ?? found.value?.app.label ?? "");
+const label = computed(() => title ?? here.value?.app.label ?? "");
 
 const shown = computed((): PageTab[] => {
     if (tabs) return tabs;
 
-    return found.value?.app.tabs
-        ? found.value.app.entries.map((entry) => ({
+    return here.value?.app.tabs
+        ? here.value.app.entries.map((entry) => ({
               label: entry.label,
               to: entry.to,
-              active: entry.key === found.value?.entry.key,
+              active: entry.key === here.value?.entry.key,
           }))
         : [];
 });

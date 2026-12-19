@@ -45,17 +45,11 @@
 
         <WorkflowProjectMaps :project="work.slug" class="mt-32" />
     </template>
-
-    <UContainer v-else as="section" class="flex flex-col gap-6 pt-10 pb-16">
-        <h1 class="text-section text-highlighted">{{ $t("workApp.missing.title") }}</h1>
-        <ULink raw to="/" class="self-start link">{{ $t("workApp.missing.back") }}</ULink>
-    </UContainer>
 </template>
 
 <script setup lang="ts">
 import { toWorkCase } from "~/utils/work";
 
-const { t } = useI18n();
 const route = useRoute();
 
 const { data: entry } = await useWorkEntry(() => String(route.params.app ?? ""));
@@ -63,10 +57,10 @@ const { data: entry } = await useWorkEntry(() => String(route.params.app ?? ""))
 const work = computed(() => toWorkCase(entry.value));
 const live = computed(() => (work.value ? portalUrl(work.value.live.href) : ""));
 
-if (!work.value) setResponseStatus(404);
+if (!work.value) throw createError({ status: 404, fatal: import.meta.client });
 
 useSeoMeta({
-    title: () => work.value?.name ?? t("workApp.missing.title"),
+    title: () => work.value?.name,
     description: () => work.value?.line,
     ogImage: () => work.value && workShareImage(work.value),
     ogImageAlt: () => work.value?.screenshot.alt,

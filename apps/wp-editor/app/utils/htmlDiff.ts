@@ -1,72 +1,51 @@
 import { diffArrays } from "diff";
+import { Parser } from "htmlparser2";
 
-const RAW_TEXT = /<(style|script)\b/iy;
-const TEXT = /\s+|[^\s<]+/y;
+const RAW_TEXT = new Set(["style", "script"]);
 
-/** `indexOf` that remembers each needle's last hit, so a scan whose `from` only grows stays linear. */
-const finderIn = (haystack: string) => {
-    const found = new Map<string, number>();
+/** Where each tag, comment and doctype sits in `html`; a raw-text element is one span, contents included. */
+const markupSpans = (html: string): [number, number][] => {
+    const spans: [number, number][] = [];
+    let rawStart: number | undefined;
 
-    return (needle: string, from: number): number => {
-        const cached = found.get(needle);
-        if (cached !== undefined && (cached === -1 || cached >= from)) return cached;
+    const parser = new Parser({
+        onopentag: (name) => {
+            if (RAW_TEXT.has(name)) rawStart = parser.startIndex;
+            else spans.push([parser.startIndex, parser.endIndex + 1]);
+        },
+        onclosetag: (name, isImplied) => {
+            if (RAW_TEXT.has(name) && rawStart !== undefined) {
+                spans.push([rawStart, isImplied ? html.length : parser.endIndex + 1]);
+                rawStart = undefined;
+            } else if (!isImplied) {
+                spans.push([parser.startIndex, parser.endIndex + 1]);
+            }
+        },
+        oncommentend: () => spans.push([parser.startIndex, parser.endIndex + 1]),
+        onprocessinginstruction: () => spans.push([parser.startIndex, parser.endIndex + 1]),
+    });
 
-        const index = haystack.indexOf(needle, from);
-        found.set(needle, index);
-        return index;
-    };
+    parser.end(html);
+
+    return spans;
 };
 
-const tokenEnd = (
-    html: string,
-    at: number,
-    find: ReturnType<typeof finderIn>,
-    findFolded: ReturnType<typeof finderIn>,
-): number | undefined => {
-    RAW_TEXT.lastIndex = at;
-    const raw = RAW_TEXT.exec(html);
-    if (raw?.[1]) {
-        const close = `</${raw[1].toLowerCase()}>`;
-        const index = findFolded(close, at + raw[0].length);
-        if (index !== -1) return index + close.length;
-    }
+const words = (text: string): string[] => text.match(/\s+|\S+/g) ?? [];
 
-    if (html.startsWith("<!--", at)) {
-        const index = find("-->", at + 4);
-        if (index !== -1) return index + 3;
-    }
-
-    if (html[at] === "<") {
-        const index = find(">", at + 1);
-        return index > at + 1 ? index + 1 : undefined;
-    }
-
-    TEXT.lastIndex = at;
-    return TEXT.exec(html) ? TEXT.lastIndex : undefined;
-};
-
-/** Markup, raw-text elements, comments, whitespace runs and words; a stray `<` is dropped. */
+/** Markup, raw-text elements, comments, whitespace runs and words, each sliced from `html` itself. */
 export const htmlTokens = (html: string): string[] => {
-    const find = finderIn(html);
-    // ASCII only: a full toLowerCase can change the length and shift every index after it
-    const findFolded = finderIn(html.replaceAll(/[A-Z]+/g, (letters) => letters.toLowerCase()));
     const tokens: string[] = [];
+    let at = 0;
 
-    for (let at = 0; at < html.length;) {
-        const end = tokenEnd(html, at, find, findFolded);
-
-        if (end === undefined) {
-            at++;
-        } else {
-            tokens.push(html.slice(at, end));
-            at = end;
-        }
+    for (const [start, end] of markupSpans(html)) {
+        tokens.push(...words(html.slice(at, start)), html.slice(start, end));
+        at = end;
     }
 
-    return tokens;
+    return [...tokens, ...words(html.slice(at))];
 };
 
-const isMarkup = (token: string): boolean => token.startsWith("<");
+const isMarkup = (token: string): boolean => /^<[a-z/!?]/i.test(token);
 
 const wrap = (tokens: string[], tag: "ins" | "del"): string => {
     let out = "";

@@ -39,7 +39,7 @@
                     </template>
                 </div>
 
-                <WikiToc :links="page?.body?.toc?.links ?? []" />
+                <DocToc :links="page?.body?.toc?.links ?? []" />
             </div>
         </template>
     </UDashboardPanel>

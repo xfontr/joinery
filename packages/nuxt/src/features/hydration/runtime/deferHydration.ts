@@ -55,12 +55,20 @@ const loadEntryOnLoadOrIntent = (src: string, pendingClick: string): void => {
     );
 };
 
-const toInlineScript = (fn: (...args: string[]) => void, ...args: string[]): string =>
-    `<script>(${fn.toString()})(${args.map((arg) => JSON.stringify(arg)).join(",")})</script>`;
+const NONCE = /\snonce="([^"]*)"/;
+
+const toInlineScript = (
+    nonce: string | undefined,
+    fn: (...args: string[]) => void,
+    ...args: string[]
+): string => {
+    const attributes = nonce === undefined ? "" : ` nonce="${nonce}"`;
+    return `<script${attributes}>(${fn.toString()})(${args.map((arg) => JSON.stringify(arg)).join(",")})</script>`;
+};
 
 const deferHydration = (headChunk: string): string =>
-    headChunk.replace(ENTRY_SCRIPT, (_tag, src: string) =>
-        toInlineScript(loadEntryOnLoadOrIntent, src, PENDING_CLICK),
+    headChunk.replace(ENTRY_SCRIPT, (tag, src: string) =>
+        toInlineScript(NONCE.exec(tag)?.[1], loadEntryOnLoadOrIntent, src, PENDING_CLICK),
     );
 
 // Nuxt's renderer adds this hook to Nitro's types, in a package this one doesn't depend on

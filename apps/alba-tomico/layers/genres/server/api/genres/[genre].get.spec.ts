@@ -26,7 +26,8 @@ vi.stubGlobal("useContent", () => ({ getGallery: read }));
 vi.stubGlobal("isGenre", isGenre);
 vi.stubGlobal("isScattered", isScattered);
 vi.stubGlobal("scatterItems", scatterItems);
-vi.stubGlobal("scatterStyles", scatterStyles);
+const simulate = vi.fn(scatterStyles);
+vi.stubGlobal("scatterStyles", simulate);
 
 const handler = (await import("./[genre].get")).default as unknown as (
     event: unknown,
@@ -55,5 +56,19 @@ describe("GET /api/genres/:genre", () => {
 
         expect(genre.projects).toHaveLength(2);
         expect(genre.scatter).toBeUndefined();
+    });
+
+    it("runs the physics once per set of photos, not on every request", async () => {
+        GALLERIES.editorial = fakeGallery({
+            slug: "editorial",
+            photos: [],
+            albums: [fakeAlbum(), fakeAlbum(), fakeAlbum()],
+        });
+        simulate.mockClear();
+
+        await get("editorial");
+        await get("editorial");
+
+        expect(simulate).toHaveBeenCalledOnce();
     });
 });

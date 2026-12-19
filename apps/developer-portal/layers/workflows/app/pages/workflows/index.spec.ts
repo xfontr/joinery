@@ -3,7 +3,11 @@ import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { beforeEach, describe, expect, it } from "vitest";
 import type { SnapshotIssue } from "#layers/workflows/shared/types/SnapshotIssue.ts";
-import { assembleWorkflows, type Workflows } from "#layers/workflows/shared/workflows.ts";
+import {
+    assembleWorkflows,
+    type Workflows,
+    workflowIndex,
+} from "#layers/workflows/shared/workflows.ts";
 import Page from "./index.vue";
 
 const MESSAGES = {
@@ -33,6 +37,9 @@ const MESSAGES = {
     },
     pageHeader: {
         wordmark: "joinery",
+    },
+    workflowCard: {
+        done: "{done} of {total} done",
     },
     workflowNewProjectCard: {
         label: "New project",
@@ -90,7 +97,7 @@ const ticket = (number: number, overrides: Partial<SnapshotIssue> = {}): Snapsho
 });
 
 const open = async (data: Workflows) => {
-    serveEndpoint("/api/workflows", () => data);
+    serveEndpoint("/api/workflows", () => workflowIndex(data));
     const wrapper = await mountSuspended(Page);
     await flushPromises();
     return wrapper;

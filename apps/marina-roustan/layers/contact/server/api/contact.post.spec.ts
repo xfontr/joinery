@@ -15,6 +15,7 @@ vi.stubGlobal("assertForm", assertForm);
 vi.stubGlobal("assertChallenge", nitro.assertChallenge);
 stubNitro();
 vi.stubGlobal("readBody", nitro.body);
+vi.stubGlobal("getRequestHeader", () => "application/json");
 vi.stubGlobal("useRuntimeConfig", () => ({ mail: { to: "consulta@marina.test" } }));
 vi.stubGlobal("sendMail", nitro.sendMail);
 

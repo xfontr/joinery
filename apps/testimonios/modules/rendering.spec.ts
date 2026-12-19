@@ -98,7 +98,7 @@ describe("the rendering module", () => {
         expect(install().has("prerender:routes")).toBe(false);
     });
 
-    it("prerenders only the listed routes without a WordPress, so no page bakes in a failed read", () => {
+    it("prerenders only the listed routes but the home without a WordPress, so no page bakes in a failed read", () => {
         vi.stubEnv("NUXT_CONTENT_VENDOR_BASE_URL", "");
         const config: { prerender: { routes: string[]; ignore?: Ignore[] } } = {
             prerender: { routes: ["/", "/robots.txt"] },
@@ -118,7 +118,7 @@ describe("the rendering module", () => {
                 "/prologos/_payload.json",
                 "/aviso-legal/",
             ].map(ignored),
-        ).toEqual([false, false, false, true, true, true]);
+        ).toEqual([true, true, false, true, true, true]);
     });
 
     it.each([{ _prepare: true }, { dev: true }])(

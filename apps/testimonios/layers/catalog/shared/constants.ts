@@ -7,7 +7,8 @@ export const STANDARD_PAGES = ["aviso-legal"] as const;
 
 /**
  * Every volume page and the `volumen` terms whose interviews it lists, read off the live site's
- * breadcrumbs on 19 Dec 2026, since WordPress spells a term differently from its page.
+ * breadcrumbs on 19 Dec 2026, since WordPress spells a term differently from its page. The keys'
+ * order is the collection's, which the home's shelves and its wall of faces follow.
  */
 export const VOLUME_PAGES: Record<string, readonly string[]> = {
     "la-transicion-politica-espanola": ["la-transicion-politica-espanola"],
@@ -58,3 +59,6 @@ export const VOLUME_PAGES: Record<string, readonly string[]> = {
     "empenta-i-coratge": ["empenta-i-coratge"],
     "estetica-corporal-i-equilibri-emocional": ["estetica-corporal-i-equilibri-emocional"],
 };
+
+/** The volume the home features as the newest; its title carries no number, so none is shown. */
+export const LATEST_VOLUME = "biografias-relevantes-empresarios-de-cosmetica-y-belleza";

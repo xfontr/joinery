@@ -21,7 +21,8 @@
 
 <script setup lang="ts">
 import { AUDIT_SORTS, type AuditSort } from "#layers/audits/shared/auditReports.ts";
-import { AUDIT_STATES, type AuditState } from "#layers/snapshot/shared/audits.ts";
+import { AUDIT_STATES } from "#layers/snapshot/shared/audits.ts";
+import type { AuditState } from "#layers/snapshot/shared/types/AuditState.ts";
 
 interface Props {
     /** Every scope an audit covers, to filter by. */

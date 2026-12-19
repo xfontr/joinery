@@ -1,8 +1,9 @@
+import { PROJECT_AREAS, areaOf, folderOf } from "#layers/snapshot/shared/projectAreas.ts";
 import type { ProjectRow } from "#layers/projects/app/types/ProjectRow.ts";
 
-type KindId = "all" | "apps" | "packages" | "infrastructure";
+type KindId = "all" | (typeof PROJECT_AREAS)[number]["id"];
 
-const KINDS = ["all", "apps", "packages", "infrastructure"] as const satisfies KindId[];
+const KINDS: KindId[] = ["all", ...PROJECT_AREAS.map(({ id }) => id)];
 
 /** The catalog as table rows, narrowed by the `kind` query and a search; `ready` settles on load. */
 export const useProjectList = () => {
@@ -35,7 +36,7 @@ export const useProjectList = () => {
                     name: project.name,
                     root: project.root,
                     to: `/projects/${folderOf(project.root)}`,
-                    kind: project.root.split("/")[0] ?? "",
+                    kind: areaOf(project.root),
                     description: readmeFor(project)?.description ?? "",
                     version,
                     unreleased,
@@ -66,13 +67,11 @@ export const useProjectList = () => {
     );
 
     const groups = computed(() =>
-        KINDS.filter((kind) => kind !== "all")
-            .map((kind) => ({
-                id: kind,
-                label: t(`projects.kinds.${kind}`),
-                rows: shown.value.filter((row) => row.kind === kind),
-            }))
-            .filter((group) => group.rows.length > 0),
+        PROJECT_AREAS.map(({ id }) => ({
+            id,
+            label: t(`projects.kinds.${id}`),
+            rows: shown.value.filter((row) => row.kind === id),
+        })).filter((group) => group.rows.length > 0),
     );
 
     return { filter, current, crumbs, search, shown, groups, ready };

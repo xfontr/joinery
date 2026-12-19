@@ -126,7 +126,7 @@ const groups = computed(() => {
                       progress: `${stage.progress.done}/${stage.progress.total}`,
                       blocks: blocks.map((block) => ({
                           ...block,
-                          tint: capabilityColor(block.state),
+                          tint: stateColor(block.state),
                           kindIcon: blockKindIcon(block.kind) ?? undefined,
                           pointsText:
                               block.points.total > 0 ? formatPoints(block.points.total) : "—",

@@ -74,6 +74,36 @@ describe("sanitising", () => {
         expect(html(`<p><img src="${src}" alt=""></p>`)).toContain(`src="${src}"`);
     });
 
+    it.each([
+        ["https://www.revista.test/la-culpa/?a=1#dolo", "/la-culpa/?a=1#dolo"],
+        ["http://revista.test/la-culpa/", "/la-culpa/"],
+        ["https://wp.revista.test/blog/la-culpa/", "/la-culpa/"],
+        [
+            "https://www.revista.test/wp-content/uploads/a.pdf",
+            "https://wp.revista.test/blog/wp-content/uploads/a.pdf",
+        ],
+    ])("links %s without the redirect it would otherwise cost", (href, expected) => {
+        expect(html(`<p><a href="${href}">enlace</a></p>`)).toContain(`href="${expected}"`);
+    });
+
+    it.each([
+        "https://elsewhere.test/la-culpa/",
+        "https://wp.revista.test/blog/wp-content/uploads/a.pdf",
+        "mailto:info@revista.test",
+        "#dolo",
+        "/la-culpa/",
+    ])("leaves the link %s as written", (href) => {
+        expect(html(`<p><a href="${href}">enlace</a></p>`)).toContain(`href="${href}"`);
+    });
+
+    it("relinks a reference too, not only the body", () => {
+        const { bibliography } = toArticleBody(
+            '<p>Texto</p><h2>Bibliografía</h2><p><a href="https://www.revista.test/la-culpa/">Culpa</a></p>',
+        );
+
+        expect(bibliography[0]).toContain('href="/la-culpa/"');
+    });
+
     it("lazy-loads every body image", () => {
         expect(html('<p><img src="/a.jpg" alt=""></p>')).toBe(
             '<p><img src="/a.jpg" alt="" loading="lazy" decoding="async"></p>',

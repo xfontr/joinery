@@ -4,7 +4,7 @@ import type { ProjectNode } from "#layers/snapshot/shared/types/ProjectNode.ts";
 import { collectMetrics } from "./metrics.ts";
 
 const state = vi.hoisted(() => ({
-    subjects: ["feat: add feature", "fix: [42] repair bug", "bad subject", "docs: Update docs"],
+    subjects: ["feat: add feature", "fix: [#42] repair bug", "bad subject", "docs: Update docs"],
     failHistoryFor: null as string | null,
     emptySubjects: false,
 }));

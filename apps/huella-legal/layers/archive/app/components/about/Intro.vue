@@ -97,7 +97,7 @@ const figures = computed(() => [
         content: "";
         position: absolute;
         inset: 0;
-        border: 1px solid var(--color-huella-teal-400);
+        border: 1px solid var(--ui-color-secondary-400);
         border-radius: inherit;
         opacity: 0;
         animation: hl-about-ripple 1.6s ease-out 1.8s 2;

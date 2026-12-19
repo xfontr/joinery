@@ -1,0 +1,2 @@
+# The home page is prerendered and served before any function, so WordPress search links redirect here
+/ s=:s /buscar/?query=:s 301!

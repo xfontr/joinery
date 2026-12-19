@@ -11,9 +11,10 @@ import { getArticleIndex } from "#layers/articles/server/services/articleIndex";
 import { withCommentCounts } from "#layers/articles/server/services/commentCounts";
 import { isHiddenTerm } from "#layers/articles/server/services/hiddenTerms";
 import { getSearchMatches } from "#layers/articles/server/services/searchMatches";
+import { notFound, pageSchema, readQuery } from "#layers/articles/server/utils/readQuery";
 
 const listingQuerySchema = v.object({
-    page: v.optional(v.pipe(v.string(), v.toNumber(), v.integer(), v.minValue(1)), "1"),
+    page: pageSchema,
     sort: v.optional(v.picklist(["newest", "oldest"]), "newest"),
     format: v.optional(v.picklist(FORMATS)),
     category: v.optional(v.string()),
@@ -22,16 +23,7 @@ const listingQuerySchema = v.object({
     query: v.optional(v.pipe(v.string(), v.trim(), v.maxLength(MAX_SEARCH_LENGTH))),
 });
 
-const notFound = (message: string) =>
-    createError({ statusCode: 404, statusMessage: "Listing not found", message });
-
-const parseListingQuery = (event: H3Event): ListingQuery => {
-    const result = v.safeParse(listingQuerySchema, getQuery(event));
-
-    if (!result.success) throw notFound(v.summarize(result.issues));
-
-    return result.output;
-};
+const NOT_FOUND = "Listing not found";
 
 const fetchTerm = async (event: H3Event, resource: TermResource, slug: string) =>
     toCategory(await useContent(event).getTerm(resource, slug));
@@ -40,7 +32,7 @@ const toAuthorScope = (slug: string, index: ArticleSummary[]): ListingScope => {
     const articles = index.filter(({ authors }) => authors.some((author) => author.slug === slug));
     const author = articles[0]?.authors.find((candidate) => candidate.slug === slug);
 
-    if (!author) throw notFound(`No author "${slug}"`);
+    if (!author) throw notFound(NOT_FOUND, `No author "${slug}"`);
 
     return { kind: "author", author, since: articles.at(-1)?.publishedAt };
 };
@@ -50,9 +42,10 @@ const toScope = async (
     { category, tag, author }: ListingQuery,
     index: ArticleSummary[],
 ): Promise<ListingScope | undefined> => {
-    if (category && isHiddenTerm({ slug: category })) throw notFound(`No category "${category}"`);
+    if (category && isHiddenTerm({ slug: category }))
+        throw notFound(NOT_FOUND, `No category "${category}"`);
     if (category) return { kind: "category", term: await fetchTerm(event, "categories", category) };
-    if (tag && isHiddenTerm({ slug: tag })) throw notFound(`No tag "${tag}"`);
+    if (tag && isHiddenTerm({ slug: tag })) throw notFound(NOT_FOUND, `No tag "${tag}"`);
     if (tag) return { kind: "tag", term: await fetchTerm(event, "tags", tag) };
     if (author) return toAuthorScope(author, index);
 
@@ -60,7 +53,7 @@ const toScope = async (
 };
 
 export default defineEventHandler(async (event): Promise<ArticleListing> => {
-    const query = parseListingQuery(event);
+    const query: ListingQuery = readQuery(event, listingQuerySchema, NOT_FOUND);
     const [summaries, matches] = await Promise.all([
         getArticleIndex(event),
         getSearchMatches(event, query.query),
@@ -69,7 +62,7 @@ export default defineEventHandler(async (event): Promise<ArticleListing> => {
     const listing = toArticleListing(index, query, await toScope(event, query, index), matches);
 
     if (query.page > listing.totalPages)
-        throw notFound(`"page" must be between 1 and ${listing.totalPages}`);
+        throw notFound(NOT_FOUND, `"page" must be between 1 and ${listing.totalPages}`);
 
     return listing;
 });
