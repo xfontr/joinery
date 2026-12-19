@@ -8,8 +8,9 @@ vi.stubGlobal("defineCachedFunction", (fn: unknown) => fn);
 vi.stubGlobal("useRuntimeConfig", () => ({ catalog: { cache: { maxAge: 300, swr: false } } }));
 vi.stubGlobal("useContent", () => ({ listEntries: nitro.listEntries }));
 
-const { getTestimonioIndex } = (await import("./catalogIndex")) as unknown as {
+const { getTestimonioIndex, readNewestEntries } = (await import("./catalogIndex")) as unknown as {
     getTestimonioIndex: (event: unknown, kind: string) => Promise<TestimonioSummary[]>;
+    readNewestEntries: (event: unknown, kind: string, count: number) => Promise<unknown[]>;
 };
 
 const ZAPATA = fakeEntry({ title: "Sr. Ramón Zapata" });
@@ -42,5 +43,16 @@ describe("getTestimonioIndex", () => {
             "Bárbara Bosch",
             "Ramón Zapata",
         ]);
+    });
+});
+
+describe("readNewestEntries", () => {
+    it("reads only the first page of a kind, not the whole index the A–Z list needs", async () => {
+        nitro.listEntries.mockResolvedValueOnce({ items: [ZAPATA], totalPages: 116 });
+
+        const entries = await readNewestEntries({}, "entrevista", 20);
+
+        expect(nitro.listEntries.mock.calls).toEqual([["entrevista", { perPage: 20 }]]);
+        expect(entries).toEqual([ZAPATA]);
     });
 });

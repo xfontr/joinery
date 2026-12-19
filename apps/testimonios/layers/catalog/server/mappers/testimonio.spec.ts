@@ -84,4 +84,10 @@ describe("toTestimonio", () => {
 
         expect(toTestimonio(entry, "entrevista").portrait).toBeUndefined();
     });
+
+    it("carries WordPress's publication date, which the structured data dates the text by", () => {
+        const entry = fakeEntry({ publishedAt: "2014-01-08T10:00:00Z" });
+
+        expect(toTestimonio(entry, "entrevista").publishedAt).toBe("2014-01-08T10:00:00Z");
+    });
 });

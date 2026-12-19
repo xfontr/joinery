@@ -47,5 +47,6 @@ export const toTestimonio = (entry: Entry, kind: TestimonioKind): Testimonio => 
     ...toTestimonioSummary(entry, kind),
     body: toTestimonioBody(entry.body.value),
     writtenOn: toWrittenOn(entry.body.value),
+    publishedAt: entry.publishedAt,
     seo: entry.seo,
 });

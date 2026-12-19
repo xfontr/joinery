@@ -17,4 +17,18 @@ const testimonio = await useCatalogRead<Testimonio>(
     },
     ({ name }) => name,
 );
+
+if (testimonio.value) {
+    const { name, seo, portrait, publishedAt } = testimonio.value;
+
+    useSchemaOrg([
+        defineArticle({
+            headline: name,
+            description: seo?.description,
+            image: portrait?.src,
+            datePublished: publishedAt,
+            author: { "@id": "#identity" },
+        }),
+    ]);
+}
 </script>
