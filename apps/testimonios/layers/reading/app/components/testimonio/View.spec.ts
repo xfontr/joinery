@@ -18,7 +18,12 @@ const TESTIMONIO: Testimonio = {
         },
         { slug: "proleg", name: "Pròleg" },
     ],
-    portrait: { src: "https://wp.test/daura.jpg", alt: "Antoni Daura i Jorba" },
+    portrait: {
+        src: "https://wp.test/daura.jpg",
+        alt: "Antoni Daura i Jorba",
+        width: 400,
+        height: 500,
+    },
     body: { format: "html", html: "<h2>Llibreria</h2><p>Llibres Parcir.</p>" },
     writtenOn: "2014-01-08",
     next: { name: "Bárbara Bosch", path: "/entrevista/barbara-bosch/" },

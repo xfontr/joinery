@@ -20,12 +20,12 @@
 
         <div class="grid gap-12 lg:grid-cols-[4fr_8fr] lg:gap-16">
             <figure v-if="testimonio.portrait" class="lg:sticky lg:top-24 lg:self-start">
-                <img
-                    :src="testimonio.portrait.src"
-                    :alt="testimonio.portrait.alt"
-                    :width="testimonio.portrait.width"
-                    :height="testimonio.portrait.height"
-                    class="h-auto w-full max-w-90 grayscale sepia-[0.15]"
+                <!-- One frame size, so each of the ~5,800 portraits stays one file in the deploy -->
+                <CatalogPicture
+                    :picture="testimonio.portrait"
+                    sizes="240px"
+                    priority
+                    class="h-auto w-60 grayscale sepia-[0.15]"
                 />
             </figure>
 

@@ -43,13 +43,17 @@ const findAll = (node: HastNode, match: (node: HastNode) => boolean): HastNode[]
 const isWidget = (name: string) => (node: HastNode) =>
     classes(node).includes(`elementor-widget-${name}`);
 
-const imageSource = (img: HastNode): string | undefined => {
-    const { src, dataSrc } = img.properties ?? {};
-
+// An image with no stored size can't reserve its box, so it is left out as `toPicture` does
+const toBodyPicture = (img: HastNode, alt: string): Picture | undefined => {
+    const { src, dataSrc, width, height } = img.properties ?? {};
     // LiteSpeed swaps the real source into `data-src` and leaves a GIF placeholder in `src`
-    return [src, dataSrc].find(
+    const url = [src, dataSrc].find(
         (value): value is string => typeof value === "string" && /^https?:/.test(value),
     );
+
+    return url && Number(width) && Number(height)
+        ? { src: url, alt, width: Number(width), height: Number(height) }
+        : undefined;
 };
 
 /**
@@ -65,11 +69,9 @@ const readVolumePage = (html: string, title: string): { html: string; cover?: Pi
     const [img] = findAll(tree, isWidget("image")).flatMap((widget) =>
         findAll(widget, (node) => node.tagName === "img"),
     );
-    const src = img && imageSource(img);
-
     return {
         html: toSafeHtml(stringifyHtml(texts)),
-        cover: src ? { src, alt: title } : undefined,
+        cover: img && toBodyPicture(img, title),
     };
 };
 

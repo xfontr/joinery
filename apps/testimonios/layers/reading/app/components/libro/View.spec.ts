@@ -10,7 +10,7 @@ const PROTAGONIST: TestimonioSummary = {
     path: "/entrevista/antoni-daura-i-jorba/",
     name: "Antoni Daura i Jorba",
     volumes: [],
-    portrait: { src: "https://wp.test/daura.jpg", alt: "" },
+    portrait: { src: "https://wp.test/daura.jpg", alt: "", width: 400, height: 500 },
 };
 
 const VOLUME: Libro = {
@@ -19,7 +19,12 @@ const VOLUME: Libro = {
     title: "Crisi i Perspectiva",
     series: "TH",
     number: "6",
-    cover: { src: "https://wp.test/crisi.png", alt: "Crisi i Perspectiva" },
+    cover: {
+        src: "https://wp.test/crisi.png",
+        alt: "Crisi i Perspectiva",
+        width: 300,
+        height: 300,
+    },
     html: "<p>Una obra necessària.</p>",
     protagonists: [
         PROTAGONIST,
@@ -41,7 +46,7 @@ describe("libro view", () => {
         const wrapper = await mount();
 
         expect(wrapper.findAll("h1").map((h1) => h1.text())).toEqual(["Crisi i Perspectiva"]);
-        expect(wrapper.find('img[src="https://wp.test/crisi.png"]').exists()).toBe(true);
+        expect(wrapper.find('img[alt="Crisi i Perspectiva"]').exists()).toBe(true);
         expect(wrapper.text()).toContain("Una obra necessària.");
     });
 

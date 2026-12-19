@@ -8,7 +8,7 @@ const COVER = "https://www.testimoniosparalahistoria.com/wp-content/uploads/2019
 // The shape of a live volume page: a lazy-loaded cover, the copy, a heading and the posts widget
 const VOLUME_PAGE = `<div data-elementor-type="wp-page" class="elementor">
 <div class="elementor-element elementor-widget elementor-widget-image"><div class="elementor-widget-container">
-<img src="data:image/gif;base64,R0lGODdhAQABAPAAAMPDwwAAACwAAAAAAQAB" data-src="${COVER}" alt=""></div></div>
+<img src="data:image/gif;base64,R0lGODdhAQABAPAAAMPDwwAAACwAAAAAAQAB" data-src="${COVER}" alt="" width="300" height="300"></div></div>
 <div class="elementor-element elementor-widget elementor-widget-text-editor"><div class="elementor-widget-container">
 <p style="text-align: justify;">Una obra <strong>necessària</strong>.</p></div></div>
 <div class="elementor-element elementor-widget elementor-widget-heading"><h2>Personatges que han fet possible Crisi</h2></div>
@@ -88,11 +88,19 @@ describe("toVolumeLibro", () => {
         expect(toVolumeLibro(page(VOLUME_PAGE), []).cover).toEqual({
             src: COVER,
             alt: "Crisi i Perspectiva",
+            width: 300,
+            height: 300,
         });
     });
 
+    it("leaves out a cover with no stored size rather than shift the page", () => {
+        const unsized = VOLUME_PAGE.replace(' width="300" height="300"', "");
+
+        expect(toVolumeLibro(page(unsized), []).cover).toBeUndefined();
+    });
+
     it("prefers the page's featured image to the first image in its body", () => {
-        const image = fakeAsset({ url: "https://wp.test/cover.jpg" });
+        const image = fakeAsset({ url: "https://wp.test/cover.jpg", width: 300, height: 400 });
 
         expect(toVolumeLibro(page(VOLUME_PAGE, image), []).cover?.src).toBe(
             "https://wp.test/cover.jpg",

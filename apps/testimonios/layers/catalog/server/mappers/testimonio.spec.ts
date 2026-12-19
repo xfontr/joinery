@@ -78,4 +78,10 @@ describe("toTestimonio", () => {
 
         expect(toTestimonio(entry, "entrevista").portrait?.alt).toBe("Felipe Merino");
     });
+
+    it("drops a portrait WordPress stored no size for, since it couldn't reserve its box", () => {
+        const entry = fakeEntry({ image: fakeAsset({ width: undefined, height: undefined }) });
+
+        expect(toTestimonio(entry, "entrevista").portrait).toBeUndefined();
+    });
 });

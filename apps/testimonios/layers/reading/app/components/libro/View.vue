@@ -6,12 +6,11 @@
                     v-if="libro.cover"
                     class="bg-[radial-gradient(60%_55%_at_50%_45%,var(--ui-bg-elevated)_0%,transparent_70%)] p-6"
                 >
-                    <img
-                        :src="libro.cover.src"
-                        :alt="libro.cover.alt"
-                        :width="libro.cover.width"
-                        :height="libro.cover.height"
-                        class="mx-auto size-auto max-h-140 drop-shadow-[0_36px_46px_rgb(0_0_0/60%)]"
+                    <CatalogPicture
+                        :picture="libro.cover"
+                        sizes="360px"
+                        priority
+                        class="mx-auto size-auto max-h-140 max-w-90 drop-shadow-[0_36px_46px_rgb(0_0_0/60%)]"
                     />
                 </div>
                 <div :class="!libro.cover && 'lg:col-span-2'">

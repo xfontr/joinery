@@ -34,5 +34,7 @@ exposes the taxonomy, so its page lists no protagonists until then.
 | `html` of a book or page | Sanitised as an interview's. An `obra` loses its `[maxbutton]` shortcodes; a volume page keeps only its Elementor text-editor widgets, since the posts widget under them is what `protagonists` replaces, and takes its cover from the first image widget |
 
 Letter bodies are WordPress's HTML, unsanitised, for their page block to clear.
+[`CatalogPicture`](./app/components/CatalogPicture.vue) renders any `Picture`, sized as the
+[app README](../../README.md#images) sets out.
 Lists page through WordPress at `MAX_PER_PAGE` (50), so the interview index is about 116 requests;
 the index is cached an hour in production, five minutes in dev.

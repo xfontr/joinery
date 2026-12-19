@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-12-19T14:17:46.125Z",
+    "syncedAt": "2026-12-19T14:24:11.265Z",
     "milestone": "Testimonios para la Historia",
     "issues": [
         {
@@ -331,14 +331,20 @@
             "number": 706,
             "title": "Images",
             "url": "https://github.com/xfontr/joinery/issues/706",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "images"
             ],
             "createdAt": "2026-12-11T20:51:02Z",
-            "closedAt": null,
-            "activity": [],
+            "closedAt": "2026-12-19T13:59:53.881Z",
+            "activity": [
+                "2026-12-14",
+                "2026-12-14",
+                "2026-12-14",
+                "2026-12-14",
+                "2026-12-14"
+            ],
             "blockedBy": [
                 {
                     "number": 701,
@@ -347,7 +353,7 @@
                 }
             ],
             "branch": false,
-            "pr": true,
+            "pr": false,
             "owner": false,
             "complexity": 5
         },
@@ -389,8 +395,11 @@
                 "testimonio-page"
             ],
             "createdAt": "2026-12-11T20:51:27Z",
-            "closedAt": "2026-12-19T14:17:46.125Z",
-            "activity": [],
+            "closedAt": "2026-12-19T14:24:11.265Z",
+            "activity": [
+                "2026-12-19",
+                "2026-12-19"
+            ],
             "blockedBy": [
                 {
                     "number": 701,
@@ -547,7 +556,7 @@
                 {
                     "number": 708,
                     "open": false,
-                    "closedAt": "2026-12-19T14:17:46.125Z"
+                    "closedAt": "2026-12-19T14:24:11.265Z"
                 },
                 {
                     "number": 709,
@@ -595,13 +604,13 @@
                 },
                 {
                     "number": 706,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-19T13:59:53.881Z"
                 },
                 {
                     "number": 708,
                     "open": false,
-                    "closedAt": "2026-12-19T14:17:46.125Z"
+                    "closedAt": "2026-12-19T14:24:11.265Z"
                 },
                 {
                     "number": 709,
