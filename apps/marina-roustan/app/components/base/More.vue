@@ -9,8 +9,10 @@
 </template>
 
 <script setup lang="ts">
+import type { RouteLocationRaw } from "vue-router";
+
 interface Props {
-    to: string;
+    to: RouteLocationRaw;
 }
 
 defineProps<Props>();

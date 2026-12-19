@@ -120,6 +120,15 @@
 
     --tracking-brand: -0.02em;
     --tracking-label: 0.08em;
+
+    /* Where the site's layouts go multi-column and the gutter widens */
+    --breakpoint-wide: 56.25rem;
+
+    --container-headline: 16ch;
+
+    /* The mobile menu panel; the keyframes are Nuxt UI's */
+    --animate-panel-in: slide-in-from-right 320ms cubic-bezier(0.16, 1, 0.3, 1);
+    --animate-panel-out: slide-out-to-right 240ms cubic-bezier(0.7, 0, 0.84, 0);
 }
 
 /* Every section's content box; `UContainer` is 5rem wider and switches gutters at 768px instead */
@@ -131,12 +140,67 @@
 
 :root {
     --site-gutter: 1.25rem;
-}
 
-@media (width >= 900px) {
-    :root {
+    @variant wide {
         --site-gutter: 2.5rem;
     }
+}
+
+@utility grid-cols-hero {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+}
+
+@utility grid-cols-media-text {
+    grid-template-columns: minmax(0, 19rem) minmax(0, 1fr);
+}
+
+@utility grid-cols-text-media {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 19rem);
+}
+
+@utility grid-cols-narrow-wide {
+    grid-template-columns: 2fr 3fr;
+}
+
+@utility grid-cols-wide-narrow {
+    grid-template-columns: 3fr 2fr;
+}
+
+@utility grid-cols-contact {
+    grid-template-columns: 1fr 1.3fr;
+}
+
+@utility grid-cols-title-fit {
+    grid-template-columns: minmax(0, 1fr) auto;
+}
+
+@utility grid-cols-article {
+    grid-template-columns: minmax(0, 42rem) 16rem;
+}
+
+@utility grid-cols-cv {
+    grid-template-columns: 16rem minmax(0, 46rem);
+}
+
+@utility grid-cols-post-entry {
+    grid-template-columns: 11rem minmax(0, 1fr);
+}
+
+@utility grid-cols-post-row {
+    grid-template-columns: 6rem 1fr;
+}
+
+@utility grid-cols-year-row {
+    grid-template-columns: 4rem 1fr;
+}
+
+@utility grid-cols-footer {
+    grid-template-columns: 1.6fr repeat(3, 1fr);
+}
+
+/* The mobile menu's bottom padding, kept clear of the home indicator */
+@utility pb-safe {
+    padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
 }
 
 /* Nuxt UI's semantic roles, pointed at the Marina palette. Light only: colour mode is off. */

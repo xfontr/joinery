@@ -1,12 +1,9 @@
 import type { Entry } from "@joinery/content";
-import rehypeParse from "rehype-parse";
-import rehypeSanitize from "rehype-sanitize";
-import rehypeStringify from "rehype-stringify";
-import { unified } from "unified";
 import type { Testimonio } from "#layers/catalog/shared/types/Testimonio";
 import type { TestimonioBody } from "#layers/catalog/shared/types/TestimonioBody";
 import type { TestimonioKind } from "#layers/catalog/shared/types/TestimonioKind";
 import type { TestimonioSummary } from "#layers/catalog/shared/types/TestimonioSummary";
+import { toSafeHtml } from "#layers/catalog/server/utils/safeHtml";
 import { toPicture } from "./picture";
 import { toProtagonist } from "./protagonist";
 import { toVolumes } from "./volumen";
@@ -16,30 +13,6 @@ const PDF_ONLY =
     /^\s*(?:<p>\s*)?<a\s(?:[^>]*\s)?href="([^"]*\/wp-content\/uploads\/[^"]*\.pdf)"[^>]*>[^<]*<\/a>\s*(?:<\/p>\s*)?$/i;
 
 const WRITTEN_ON = /\bTexto? del?\s+(\d{1,2})[-/.](\d{1,2})[-/.](\d{4}|\d{2})\b/i;
-
-interface HastNode {
-    type: string;
-    tagName?: string;
-    children?: HastNode[];
-}
-
-// The page's title is the only <h1>, and 0051 found one used as a subheading in 9% of the bodies
-const demoteHeadings = (node: HastNode): void => {
-    const level = /^h([1-5])$/.exec(node.tagName ?? "")?.[1];
-
-    if (level) node.tagName = `h${Number(level) + 1}`;
-
-    node.children?.forEach(demoteHeadings);
-};
-
-const sanitiser = unified()
-    .use(rehypeParse, { fragment: true })
-    .use(rehypeSanitize)
-    .use(() => demoteHeadings)
-    .use(rehypeStringify);
-
-/** The body as markup safe for `v-html`: GitHub's schema, which also drops every inline `style`. */
-const toSafeHtml = (html: string): string => String(sanitiser.processSync(html));
 
 export const toTestimonioBody = (html: string): TestimonioBody => {
     const pdf = PDF_ONLY.exec(html)?.[1];

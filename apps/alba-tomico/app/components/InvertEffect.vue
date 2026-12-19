@@ -9,7 +9,7 @@
                 type="button"
                 :aria-label="$t('invert.label')"
                 :aria-pressed="inverted"
-                class="pointer-events-auto absolute right-toggle bottom-m flex size-11 items-center justify-center text-l filter-[grayscale(1)_brightness(100)]"
+                class="pointer-events-auto absolute right-toggle bottom-m flex size-11 items-center justify-center text-l brightness-10000 grayscale"
                 @click="inverted = !inverted"
             >
                 {{ $t("invert.toggle") }}

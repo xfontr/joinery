@@ -22,7 +22,9 @@ preloads its own fake from [`e2e/server.ts`](./e2e/server.ts), seeded from
 [`e2e/fakes.ts`](./e2e/fakes.ts).
 
 `content.json` is a sample read from the live site's public HTML on 11 Dec 2026: 26 interviews (two
-of them PDF-only), 4 prologues, 4 `obra`s, 9 letters, `aviso-legal` and the 14 volumes they name.
+of them PDF-only), 4 prologues, 4 `obra`s, 9 letters, `aviso-legal` and the 14 volumes they name,
+with those volumes' pages (cover and copy only) added on 19 Dec; five truncated page titles were
+written out by hand.
 Bodies, titles, dates, Yoast descriptions and featured images are the live ones; the volume term ids
 are made up, since only REST shows them. Images point at the live uploads, where they stay.
 
@@ -39,6 +41,20 @@ prerender them from. Until then, every deploy build preloads the dev mock (`NODE
 read the live site, with nothing to change in the app. No snapshot of the site is committed: it
 would be the HTML scrape [0051](../../docs/decisions/0051-testimonios-discovery.md) turned down.
 
+## Pages
+
+The [`reading`](./layers/reading) layer holds every page read from the catalog, on `/lab/a`'s tokens.
+
+| Route | Template |
+| --- | --- |
+| `/entrevista/:slug/`, `/prologo/:slug/` | Testimonio: the text, or a button to its PDF, then the previous and next A to Z |
+| `/obra/:slug/` | Libro, one of the other titles |
+| `/:slug/` | The page shell: a volume's page on Libro, with its protagonists, or a `STANDARD_PAGES` page such as `aviso-legal` on the standard prose layout. Any other slug is a 404 |
+
+A new legal page is a WordPress page plus its slug in
+[`STANDARD_PAGES`](./layers/catalog/shared/constants.ts); a new volume is its page and terms in
+`VOLUME_PAGES`.
+
 ## Rendering
 
 Every page is a file. Cloudflare Pages has no `isr`, so nothing in between: a page is prerendered at
@@ -47,15 +63,15 @@ build time or it is a `404`.
 | Route | Mode |
 | --- | --- |
 | `/`, `/404.html`, `/robots.txt`, `/sitemap.xml` | Prerendered, from `nitro.prerender.routes` |
-| `/entrevista/:slug/`, `/prologo/:slug/` | Prerendered. [`modules/rendering.ts`](./modules/rendering.ts) lists every slug from WordPress, about 116 list requests |
-| Every other page | Prerendered when `crawlLinks` reaches it from one above |
-| `/api/testimonios/**`, `/api/obras/**`, `/api/cartas`, `/api/volumenes`, `/api/pages/**` | Build time only, excluded from the Function. A page's data ships in its `_payload.json` |
+| `/entrevista/:slug/`, `/prologo/:slug/`, `/obra/:slug/`, the shell's pages | Prerendered. [`modules/rendering.ts`](./modules/rendering.ts) lists every slug from WordPress, about 118 list requests |
+| `/nuestros-protagonistas/`, `/prologos/`, `/reconocimientos/`, `/contacto/` and every other page | Prerendered, as Nuxt lists every static page and `crawlLinks` follows the rest. A build with no WordPress prerenders only the first row |
+| `/api/testimonios/**`, `/api/obras/**`, `/api/cartas`, `/api/volumenes/**`, `/api/pages/**` | Build time only, excluded from the Function. A page's data ships in its `_payload.json` |
 | Any other `/api/*`, the contact `POST` and Nuxt UI's icons among them | Live, on the Function |
 
 - `"/**": { prerender: true }` tells the client every page has a `_payload.json`, and keeps the
   ~6,000 routes out of the app manifest every visitor downloads.
-- A build only lists slugs with `NUXT_CONTENT_VENDOR_BASE_URL` set. CI's e2e build sets none and
-  serves the pages at runtime from its fakes.
+- A build only lists slugs with `NUXT_CONTENT_VENDOR_BASE_URL` set. CI's e2e build sets none,
+  prerenders only the listed routes, and serves the rest at runtime from its fakes.
 - Each page is two files, `index.html` and `_payload.json`: about 12,200 at
   [0051](../../docs/decisions/0051-testimonios-discovery.md)'s 6,100 pages, under the free plan's
   20,000 a deploy. `wrangler pages deploy` refuses a deploy past it, and the live one stays.

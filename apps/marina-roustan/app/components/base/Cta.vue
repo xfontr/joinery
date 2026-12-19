@@ -12,10 +12,12 @@
 </template>
 
 <script setup lang="ts">
+import type { RouteLocationRaw } from "vue-router";
+
 type Variant = "solid" | "outline" | "light";
 
 interface Props {
-    to: string;
+    to: RouteLocationRaw;
     variant?: Variant;
     /** Opens in a new tab, and says so to screen readers. */
     external?: boolean;
@@ -24,9 +26,9 @@ interface Props {
 const { variant = "solid", external = false } = defineProps<Props>();
 
 const VARIANTS = {
-    solid: "bg-secondary py-[0.7rem] text-button text-inverted hover:bg-secondary/90",
+    solid: "bg-secondary py-2.75 text-button text-inverted hover:bg-secondary/90",
     outline:
-        "py-[0.7rem] text-button text-highlighted ring-[1.5px] ring-inverted ring-inset hover:bg-inverted/5",
-    light: "bg-elevated py-[0.65rem] text-base/loose text-inverted hover:bg-elevated/90",
+        "py-2.75 text-button text-highlighted ring-2 ring-inverted ring-inset hover:bg-inverted/5",
+    light: "bg-elevated py-2.5 text-base/loose text-inverted hover:bg-elevated/90",
 } as const satisfies Record<Variant, string>;
 </script>

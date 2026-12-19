@@ -4,7 +4,6 @@
     },
     "error": {
         "head": "{status} · Testimonios para la Historia",
-        "kicker": "Error {status}",
         "notFound": {
             "title": "Esta página no existe o ha cambiado de dirección",
             "lead": "Puede que el enlace esté mal escrito o que el testimonio se haya movido. Desde la portada encontrará a todos nuestros protagonistas.",
@@ -15,12 +14,15 @@
             "lead": "No es culpa suya. Vuelva a intentarlo en unos segundos; si sigue igual, llámenos al {phone}.",
             "retry": "Volver a intentarlo",
             "home": "Ir a la portada"
-        }
+        },
+        "home": "Ir a la portada",
+        "kicker": "Error {status}"
     },
     "site": {
         "name": "Testimonios para la Historia",
         "tagline": "Editora · Barcelona",
-        "copyright": "© {year} Testimonios para la Historia, S.L. Editora"
+        "copyright": "© {year} Testimonios para la Historia, S.L. Editora",
+        "legal": "Aviso legal"
     },
     "a11y": {
         "skip": "Saltar al contenido",
@@ -59,7 +61,59 @@
         "number": "Nº"
     },
     "testimonio": {
-        "pdf": "Leer el testimonio (PDF)"
+        "kind": {
+            "entrevista": "Entrevista",
+            "prologo": "Prólogo"
+        },
+        "writtenOn": "Texto del {date}",
+        "pdf": "Leer el testimonio (PDF)",
+        "pdfLead": "Este testimonio se conserva en PDF, tal como se publicó en el libro.",
+        "neighbours": "Otros testimonios",
+        "previous": "Anterior",
+        "next": "Siguiente"
+    },
+    "libro": {
+        "series": {
+            "TH": "Testimonios para la Historia",
+            "PC": "Personatges de Catalunya",
+            "none": "Obra de Àngel Font"
+        },
+        "order": "Solicitar un ejemplar",
+        "protagonists": {
+            "eyebrow": "Protagonistas",
+            "title": "{count} protagonistas en este volumen | {count} protagonista en este volumen | {count} protagonistas en este volumen"
+        }
+    },
+    "protagonists": {
+        "eyebrow": "Nuestros protagonistas",
+        "title": "Todos nuestros protagonistas, de la A a la Z.",
+        "intro": "Presidentes, empresarios, científicos, artistas y deportistas que han dejado su testimonio en nuestros libros. Busque el suyo, o el de alguien a quien conozca.",
+        "index": "Cada nombre lleva a su testimonio, tal como se publicó en la colección."
+    },
+    "founder": {
+        "eyebrow": "El fundador",
+        "lead": "Formado en la disciplina conventual de la Orden de Predicadores, fundó una multinacional del sector fotográfico antes de dedicar casi tres décadas a editar libros de historia.",
+        "text": "En 2003 inició Testimonios para la Historia con {book}, que reunió a sesenta personalidades de toda España. Hoy la editorial está dirigida por su hijo, {director}.",
+        "alt": "Àngel Font con Xavier Trias",
+        "caption": "Àngel Font, a la derecha, con Xavier Trias, exalcalde de Barcelona."
+    },
+    "prologues": {
+        "eyebrow": "Prólogos",
+        "title": "Quién abre cada volumen.",
+        "intro": "Cada libro de la colección se abre con el prólogo de una figura de su ámbito. Aquí están todos, ordenados por volumen.",
+        "noVolume": "Otros prólogos"
+    },
+    "recognitions": {
+        "eyebrow": "Reconocimientos",
+        "title": "Lo que nos han escrito.",
+        "intro": "Cada volumen llega a las instituciones del país. Estas son sus respuestas, en sus propias palabras.",
+        "letters": "Cartas recibidas",
+        "count": "{count} cartas | {count} carta | {count} cartas"
+    },
+    "contact": {
+        "eyebrow": "Contacto",
+        "title": "Hablemos.",
+        "lead": "Si nuestro equipo se ha puesto en contacto con usted, o desea formar parte de una próxima edición, estaremos encantados de atenderle."
     },
     "contactForm": {
         "name": "Nombre",
@@ -83,11 +137,6 @@
     },
     "formHoneypot": {
         "label": "Deje este campo vacío"
-    },
-    "contact": {
-        "eyebrow": "Contacto",
-        "title": "Hablemos.",
-        "lead": "Si nuestro equipo se ha puesto en contacto con usted, o desea formar parte de una próxima edición, estaremos encantados de atenderle."
     },
     "formReplyNotice": {
         "title": "Estos días respondemos más despacio",

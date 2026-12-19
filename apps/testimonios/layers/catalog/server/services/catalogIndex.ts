@@ -7,7 +7,7 @@ import { readAllPages } from "#layers/catalog/server/utils/readAllPages";
 
 const { cache } = useRuntimeConfig().catalog;
 
-const byName = (a: TestimonioSummary, b: TestimonioSummary): number =>
+export const byName = (a: TestimonioSummary, b: TestimonioSummary): number =>
     a.name.localeCompare(b.name, "es", { sensitivity: "base" });
 
 /** Every entry of a type, read a page at a time at the content module's ceiling. */

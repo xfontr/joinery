@@ -32,6 +32,22 @@ const PDF_INTERVIEW = fakeEntry({
     authors: [],
 });
 
+// A live volume page's shape: the copy widget, then the old listing the app replaces
+const VOLUME_PAGE = fakeEntry({
+    slug: "crisi-i-perspectiva",
+    title: "TH, VOL. 6. Crisi i Perspectiva",
+    image: fakeAsset({ alt: "" }),
+    body: {
+        format: "html",
+        value: `<div data-elementor-type="wp-page" class="elementor">
+<div class="elementor-widget elementor-widget-text-editor"><p>Una obra no només útil, sinó necessària.</p></div>
+<div class="elementor-widget elementor-widget-posts"><a href="/entrevista/antoni-daura-i-jorba/">Llistat antic</a></div>
+</div>`,
+    },
+    terms: [],
+    authors: [],
+});
+
 export const CONTENT: WordpressContent = {
     entrevista: [INTERVIEW, PDF_INTERVIEW],
     prologo: [
@@ -42,15 +58,37 @@ export const CONTENT: WordpressContent = {
             authors: [],
         }),
     ],
-    obra: [fakeEntry({ slug: "la-web-de-dios", title: "La web de Dios", terms: [], authors: [] })],
-    agradecimiento: [
+    obra: [
         fakeEntry({
-            slug: "mariano-rajoy-brey",
-            title: "Mariano Rajoy Brey. Presidente del Gobierno",
+            slug: "la-web-de-dios",
+            title: "La web de Dios",
+            body: { format: "html", value: '<p>Una novela de Àngel Font.</p>[maxbutton id="3"]' },
             terms: [],
             authors: [],
         }),
     ],
-    pages: [fakeEntry({ slug: "aviso-legal", title: "Aviso legal", terms: [], authors: [] })],
+    agradecimiento: [
+        fakeEntry({
+            slug: "mariano-rajoy-brey",
+            title: "Mariano Rajoy Brey. Presidente del Gobierno",
+            body: { format: "html", value: "<p>» Con mi felicitación más sincera.»</p>" },
+            publishedAt: "2013-03-04T10:00:00Z",
+            terms: [],
+            authors: [],
+        }),
+    ],
+    pages: [
+        fakeEntry({
+            slug: "aviso-legal",
+            title: "Aviso legal",
+            body: {
+                format: "html",
+                value: "<h2>Datos identificativos</h2><p>Testimonios para la Historia, S.L.</p>",
+            },
+            terms: [],
+            authors: [],
+        }),
+        VOLUME_PAGE,
+    ],
     volumen: [VOLUME],
 };

@@ -1,4 +1,4 @@
-import type { Carta } from "#layers/catalog/server/types/Carta";
+import type { Carta } from "#layers/catalog/shared/types/Carta";
 import { toCarta } from "#layers/catalog/server/mappers/carta";
 import { readAllEntries } from "#layers/catalog/server/services/catalogIndex";
 

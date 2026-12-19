@@ -1,7 +1,7 @@
 <template>
     <div class="mb-12 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
         <h2 class="text-section">{{ title }}</h2>
-        <BaseMore :to class="mt-0.5 mb-[-0.475rem]">{{ more }}</BaseMore>
+        <BaseMore :to class="mt-0.5 -mb-2">{{ more }}</BaseMore>
     </div>
 </template>
 

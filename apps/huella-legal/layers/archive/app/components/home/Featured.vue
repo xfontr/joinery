@@ -67,7 +67,7 @@
                 <li
                     v-for="({ article, to, names }, index) in latestRows"
                     :key="article.id"
-                    class="relative grid grid-cols-[2rem_1fr] py-4"
+                    class="relative grid grid-cols-numbered py-4"
                 >
                     <span
                         class="font-serif text-xl/snug text-secondary tabular-nums"

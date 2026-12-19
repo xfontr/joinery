@@ -39,31 +39,13 @@
 
         <p role="status" class="sr-only">{{ $t("people.count", found.length) }}</p>
 
-        <div
+        <PeopleIndexGroups
             v-if="groups.length"
-            class="gap-12 pt-4 sm:columns-2 lg:columns-3"
+            :groups="shown"
+            :anchor
+            class="pt-4"
             :class="clipped && 'mask-b-from-80%'"
-        >
-            <section
-                v-for="[letter, list] in shown"
-                :id="anchor(letter)"
-                :key="letter"
-                tabindex="-1"
-                class="mb-6 scroll-mt-20 break-inside-avoid-column outline-none"
-            >
-                <h3 class="mb-2 text-letter font-medium text-primary">{{ letter }}</h3>
-                <ul>
-                    <li
-                        v-for="person in list"
-                        :key="person.image"
-                        class="flex break-inside-avoid flex-col border-b border-default py-1.75"
-                    >
-                        <b class="text-entry font-semibold text-highlighted">{{ person.name }}</b>
-                        <span class="font-sans text-caption text-muted">{{ person.role }}</span>
-                    </li>
-                </ul>
-            </section>
-        </div>
+        />
         <p v-else class="pt-4 text-standfirst">{{ $t("people.none", { query }) }}</p>
 
         <UButton v-if="clipped" color="neutral" size="lg" class="mt-6" @click="expand">
@@ -73,10 +55,10 @@
 </template>
 
 <script setup lang="ts">
-import type { ProtagonistPortrait } from "~/types/ProtagonistPortrait";
+import type { IndexEntry } from "~/types/IndexEntry";
 
 interface Props {
-    people: ProtagonistPortrait[];
+    people: IndexEntry[];
 }
 
 const props = defineProps<Props>();
