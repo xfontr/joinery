@@ -67,6 +67,8 @@ export default defineNuxtConfig({
         },
     },
 
+    router: { options: { scrollBehaviorType: "smooth" } },
+
     typescript: {
         typeCheck: "build",
     },
