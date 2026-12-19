@@ -25,7 +25,7 @@
                 :description="$t('contactForm.error.description', { phone: site.contact.phone })"
             />
             <UFormField name="name" :label="$t('contactForm.name')" required eager-validation>
-                <UInput v-model="state.name" autocomplete="name" class="w-full" />
+                <UInput v-model="state.name" type="text" autocomplete="name" class="w-full" />
             </UFormField>
             <UFormField name="email" :label="$t('contactForm.email')" required eager-validation>
                 <UInput v-model="state.email" type="email" autocomplete="email" class="w-full" />
