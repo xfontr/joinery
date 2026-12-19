@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-12-19T20:34:38.842Z",
+    "syncedAt": "2026-12-19T21:05:49.032Z",
     "milestone": "Testimonios para la Historia",
     "issues": [
         {
@@ -431,8 +431,8 @@
             "number": 709,
             "title": "404 and error pages, Header, footer and navigation, Contact form, Captcha and honeypot",
             "url": "https://github.com/xfontr/joinery/issues/709",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "contact-form",
                 "error-pages",
@@ -440,8 +440,14 @@
                 "spam-protection"
             ],
             "createdAt": "2026-12-11T20:51:39Z",
-            "closedAt": null,
-            "activity": [],
+            "closedAt": "2026-12-19T20:46:06Z",
+            "activity": [
+                "2026-12-15",
+                "2026-12-19",
+                "2026-12-19",
+                "2026-12-19",
+                "2026-12-19"
+            ],
             "blockedBy": [
                 {
                     "number": 703,
@@ -493,7 +499,7 @@
                     "closedAt": "2026-12-14T19:29:20Z"
                 }
             ],
-            "branch": false,
+            "branch": true,
             "pr": false,
             "owner": false,
             "complexity": 5
@@ -544,14 +550,16 @@
             "number": 712,
             "title": "Home page",
             "url": "https://github.com/xfontr/joinery/issues/712",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "home-page"
             ],
             "createdAt": "2026-12-11T20:52:15Z",
-            "closedAt": null,
-            "activity": [],
+            "closedAt": "2026-12-19T21:05:49.032Z",
+            "activity": [
+                "2026-12-19"
+            ],
             "blockedBy": [
                 {
                     "number": 708,
@@ -560,11 +568,11 @@
                 },
                 {
                     "number": 709,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-19T20:46:06Z"
                 }
             ],
-            "branch": false,
+            "branch": true,
             "pr": false,
             "owner": false,
             "complexity": 3
@@ -614,8 +622,8 @@
                 },
                 {
                     "number": 709,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-19T20:46:06Z"
                 },
                 {
                     "number": 711,
@@ -624,8 +632,8 @@
                 },
                 {
                     "number": 712,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-19T21:05:49.032Z"
                 },
                 {
                     "number": 736,
@@ -658,8 +666,8 @@
                 },
                 {
                     "number": 712,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-19T21:05:49.032Z"
                 }
             ],
             "branch": false,
@@ -683,8 +691,8 @@
             "blockedBy": [
                 {
                     "number": 712,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-19T21:05:49.032Z"
                 }
             ],
             "branch": false,
