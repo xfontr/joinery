@@ -4,14 +4,7 @@ import { FORMAT_KEYS } from "./formatKeys";
 
 // Every place that labels a format builds its key from FORMAT_KEYS, which the missing-keys lint
 // cannot follow through a template literal
-const LABELLED_AT = [
-    "article.formats",
-    "articleListing.formats",
-    "homeFeatured.formats",
-    "homeSubjects.formats",
-    "navPublicationsPanel.formats",
-    "subjectsFormats.formats",
-];
+const LABELLED_AT = ["common.formats.one", "common.formats.many", "subjectsFormats.formats"];
 
 const lookup = (path: string) =>
     path

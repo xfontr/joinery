@@ -7,7 +7,7 @@ import {
     fakeTerm,
     type WordpressContent,
 } from "@joinery/content/testing";
-import type { WordpressComment } from "./vendors.ts";
+import type { FakeComment } from "./vendors.ts";
 
 export const SUBJECT = fakeTerm({ description: faker.lorem.sentence() });
 
@@ -190,7 +190,7 @@ export const COMMENTER = faker.person.fullName();
 
 export const REPLIER = faker.person.fullName();
 
-export const COMMENTS: WordpressComment[] = [
+export const COMMENTS: FakeComment[] = [
     {
         id: 1,
         post: Number(ARTICLE.id),

@@ -44,6 +44,7 @@
 </template>
 
 <script setup lang="ts">
+import { folderOf } from "#layers/snapshot/shared/projectAreas.ts";
 import type { ProjectMetrics } from "#layers/snapshot/shared/types/ProjectMetrics.ts";
 import type { ProjectNode } from "#layers/snapshot/shared/types/ProjectNode.ts";
 

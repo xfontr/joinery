@@ -2,8 +2,7 @@ import { out } from "../shared/adapters/io.ts";
 import { flag, type Args } from "../shared/cli.ts";
 import { ExpectedError } from "../shared/errors.ts";
 import { createLabel, createMilestone, labelNames, milestoneExists } from "./adapters/gh.ts";
-import { oneProject, readProject, readTemplate } from "./adapters/files.ts";
-import { readMap } from "./domain/filing.ts";
+import { oneProject, projectMap } from "./adapters/files.ts";
 import { setupPlan } from "./domain/setup.ts";
 
 const apply = (plan: ReturnType<typeof setupPlan>, write: boolean): void => {
@@ -22,13 +21,7 @@ const apply = (plan: ReturnType<typeof setupPlan>, write: boolean): void => {
 /** Creates a project's milestone and the labels its tickets will carry; a dry run unless `--yes`. */
 export const setup = ({ positionals }: Args): void => {
     const id = oneProject(positionals);
-    const project = readProject(id);
-    const templateId = (project as { template?: unknown } | null)?.template;
-    const template = typeof templateId === "string" ? readTemplate(templateId) : null;
-
-    if (!template) throw new ExpectedError(`${id}.yaml names no template that exists.`);
-
-    const map = readMap(template, project);
+    const map = projectMap(id);
 
     if (!map.milestone) throw new ExpectedError(`${id}.yaml has no milestone.`);
 

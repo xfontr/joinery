@@ -3,12 +3,40 @@ import type { BaseMeta } from "../../shared/types/BaseMeta.ts";
 import type { PostType } from "../../shared/types/PostType.ts";
 import type { Proposal } from "../../shared/types/Proposal.ts";
 import type { Snapshot } from "../../shared/types/Snapshot.ts";
+import pLimit from "p-limit";
+import { Refusal, requireEnv } from "../../shared/refusal.ts";
 
 export interface WordPressCredentials {
     baseURL: string;
     username: string;
     applicationPassword: string;
 }
+
+/** The three `NUXT_WORDPRESS_*` values, refused when any is empty; the app and the CLI both read them. */
+export const credentialsFrom = (env: Partial<WordPressCredentials>): WordPressCredentials => ({
+    baseURL: requireEnv("NUXT_WORDPRESS_BASE_URL", env.baseURL),
+    username: requireEnv("NUXT_WORDPRESS_USERNAME", env.username),
+    applicationPassword: requireEnv("NUXT_WORDPRESS_APPLICATION_PASSWORD", env.applicationPassword),
+});
+
+const LOOPBACK = new Set(["localhost", "127.0.0.1", "[::1]"]);
+
+/** The site root without a trailing slash or `/wp-json`, refused over plain `http` off this machine. */
+const siteRoot = (baseURL: string): string => {
+    const url = new URL(baseURL);
+
+    if (url.protocol !== "https:" && !LOOPBACK.has(url.hostname)) {
+        throw new Refusal(
+            `${url.origin} isn't https, so the Application Password would go out in clear text`,
+        );
+    }
+
+    let path = url.pathname;
+    while (path.endsWith("/")) path = path.slice(0, -1);
+    if (path.endsWith("/wp-json")) path = path.slice(0, -"/wp-json".length);
+
+    return `${url.origin}${path}`;
+};
 
 /** The `?context=edit` shape, trimmed to what the editor reads. */
 export interface WpPost {
@@ -47,6 +75,10 @@ export const toSnapshot = (post: WpPost): Snapshot & BaseMeta => {
 };
 
 const PAGE_SIZE = 100;
+const TIMEOUT_MS = 30_000;
+
+// A shared host rate-limits a burst, so pages are read a few at a time
+const pageSlot = pLimit(5);
 
 export type WordPress = ReturnType<typeof createWordPress>;
 
@@ -55,10 +87,11 @@ export const createWordPress = ({
     username,
     applicationPassword,
 }: WordPressCredentials) => {
-    const credentials = btoa(`${username}:${applicationPassword}`);
+    const credentials = Buffer.from(`${username}:${applicationPassword}`).toString("base64");
     const api = ofetch.create({
-        baseURL: `${baseURL}/wp-json/wp/v2`,
+        baseURL: `${siteRoot(baseURL)}/wp-json/wp/v2`,
         headers: { Authorization: `Basic ${credentials}` },
+        timeout: TIMEOUT_MS,
     });
     const edit = { context: "edit", _embed: "author,wp:featuredmedia" };
 
@@ -73,7 +106,9 @@ export const createWordPress = ({
             const first = await fetchPage(1);
             const pages = Number(first.headers.get("x-wp-totalpages") ?? 1);
             const rest = await Promise.all(
-                Array.from({ length: Math.max(pages - 1, 0) }, (_, index) => fetchPage(index + 2)),
+                Array.from({ length: Math.max(pages - 1, 0) }, (_, index) =>
+                    pageSlot(() => fetchPage(index + 2)),
+                ),
             );
 
             return [first, ...rest].flatMap((response) => response._data ?? []);

@@ -2,9 +2,10 @@
     <WidgetPanel
         :title="$t('projectIssuesTab.title')"
         :meta="read ? $t('projectIssuesTab.meta', { area }) : $t('projectIssuesTab.reading')"
-        :count="read ? issues.length : '—'"
+        :count="read && !error ? issues.length : '—'"
     >
-        <EmptyState v-if="issues.length === 0">
+        <EmptyState v-if="error">{{ error }}</EmptyState>
+        <EmptyState v-else-if="issues.length === 0">
             {{
                 read ? $t("projectIssuesTab.none", { area }) : $t("projectIssuesTab.readingIssues")
             }}
@@ -36,9 +37,11 @@ interface Props {
     issues: (Issue & { age: string })[];
     /** Whether GitHub has answered yet, so "none" isn't said before it has. */
     read: boolean;
+    /** Why GitHub couldn't be read, so a failed read isn't shown as "none". */
+    error: string | null;
     /** The label the project's issues are filed under. */
     area: string;
 }
 
-const { issues, read, area } = defineProps<Props>();
+const { issues, read, error, area } = defineProps<Props>();
 </script>

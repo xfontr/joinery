@@ -48,4 +48,29 @@ describe("useSiteData", () => {
 
         await expect(read(useSpecTotal)).rejects.toMatchObject({ status: 502 });
     });
+
+    describe("useDecisionReports", () => {
+        const REPORT = { id: "0009-comments", number: "0009", title: "Comments", status: null };
+
+        // A renamed report would leave its link a 404 and its preview empty, with no other check
+        it("fails when the portal lists decisions but not one the page names", async () => {
+            useRuntimeConfig().public.dataUrl = DATA_URL;
+            serveEndpoint(DATA_URL, () => ({ ...DATA, decisions: [REPORT] }));
+
+            await expect(
+                read(() => useDecisionReports(["0009-comments", "0028-renamed"])),
+            ).rejects.toMatchObject({ status: 502 });
+        });
+
+        it("returns the named reports when the portal has them", async () => {
+            useRuntimeConfig().public.dataUrl = DATA_URL;
+            serveEndpoint(DATA_URL, () => ({ ...DATA, decisions: [REPORT] }));
+
+            expect(await read(() => useDecisionReports(["0009-comments"]))).toEqual([REPORT]);
+        });
+
+        it("checks nothing when no payload is set, as a local build has none", async () => {
+            expect(await read(() => useDecisionReports(["0028-renamed"]))).toEqual([]);
+        });
+    });
 });

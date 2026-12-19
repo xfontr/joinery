@@ -33,9 +33,7 @@ export const useArticleListing = async (
 
     const pageLink = (page: number): RouteLocationRaw => link({ page: String(page) });
 
-    const archiveTotal = computed<number>(
-        () => listing.value?.formats.reduce((sum, { count }) => sum + count, 0) ?? 0,
-    );
+    const archiveTotal = computed<number>(() => articleTotal(listing.value?.formats));
 
     const formatPills = computed<FilterPill[]>(() => {
         const formats = listing.value?.formats ?? [];
@@ -50,7 +48,7 @@ export const useArticleListing = async (
                 active: !route.query.format,
             },
             ...formats.map(({ value, count }) => ({
-                label: t(`articleListing.formats.${FORMAT_KEYS[value]}`),
+                label: t(`common.formats.many.${FORMAT_KEYS[value]}`),
                 count,
                 to: link({ format: value }),
                 active: route.query.format === value,

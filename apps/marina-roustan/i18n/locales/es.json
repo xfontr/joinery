@@ -170,5 +170,24 @@
             "lead": "El fallo es de la web, no tuyo. Vuelve a intentarlo en unos minutos; si sigue igual, llámame.",
             "retry": "Reintentar"
         }
+    },
+    "llms": {
+        "description": "Psicóloga clínica en Barcelona: terapia individual, de pareja y de grupo, psicología forense y ayuda a quien vive un cáncer.",
+        "sections": "Secciones",
+        "therapies": "En qué puede ayudar la terapia y cómo trabaja la consulta",
+        "about": "Formación, trayectoria y publicaciones",
+        "posts": "Artículos sobre terapia, cáncer, familia y ética",
+        "contact": "Pedir cita o escribir a la consulta"
+    },
+    "schemaOrg": {
+        "description": "Psicóloga clínica en Barcelona. Colegiada 7538 COPC."
+    },
+    "feed": {
+        "description": "Artículos de Marina Roustan, psicóloga clínica en Barcelona."
+    },
+    "contactMail": {
+        "subject": "Contacto web: {name}",
+        "noMessage": "(Sin mensaje)",
+        "consent": "Aceptó el uso de sus datos para responderle el {at}."
     }
 }

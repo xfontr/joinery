@@ -9,8 +9,8 @@ describe("carouselOffset", () => {
 
     it.each([
         ["a", "-95%"],
-        ["a-very-long-view-name", "-45%"],
-    ])("clamps %s to the range the old menu used", (view, offset) => {
-        expect(carouselOffset(view)).toBe(offset);
+        ["a-very-long-item-name", "-45%"],
+    ])("clamps %s to the range the old menu used", (item, offset) => {
+        expect(carouselOffset(item)).toBe(offset);
     });
 });

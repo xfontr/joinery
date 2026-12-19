@@ -6,10 +6,10 @@
             class="flex items-center gap-3 border-t border-default py-2 first:border-t-0"
         >
             <UIcon name="i-lucide-check" class="tone-good size-4 shrink-0" />
-            <span class="flex-1 font-mono text-xs text-muted uppercase">
+            <span class="flex-1 font-mono text-meta text-muted uppercase">
                 {{ $t(`method.prove.checks.${row.id}.area`) }}
             </span>
-            <span class="text-sm text-highlighted">{{ row.figure }}</span>
+            <span class="text-meta text-highlighted">{{ row.figure }}</span>
         </li>
     </ul>
 </template>

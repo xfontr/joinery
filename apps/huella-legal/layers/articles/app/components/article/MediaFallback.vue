@@ -32,8 +32,8 @@ const props = withDefaults(defineProps<Props>(), {
 });
 
 const TONES = {
-    paper: { root: "bg-accented text-ivory-400", label: "text-ivory-700" },
-    slate: { root: "bg-huella-slate-800 text-huella-slate-600", label: "text-huella-slate-300" },
+    paper: { root: "bg-accented text-mark", label: "text-mark-strong" },
+    slate: { root: "bg-elevated text-primary-600 surface-inverted", label: "text-muted" },
 } as const satisfies Record<Tone, Recipe>;
 
 const ui = computed<Recipe>(() => TONES[props.tone]);

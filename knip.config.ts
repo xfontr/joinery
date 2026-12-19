@@ -70,5 +70,9 @@ export default {
                 "nuxt-seo-utils",
             ],
         },
+        "infrastructure/scripts": {
+            // Run by path from the root package.json's `--dir` scripts, which knip doesn't follow
+            entry: ["src/tasks/index.ts"],
+        },
     },
 } satisfies KnipConfig;

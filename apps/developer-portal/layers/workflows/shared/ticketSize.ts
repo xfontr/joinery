@@ -1,7 +1,7 @@
 import { routedNeeds, withStageNeeds } from "./capability.ts";
 import { complexityOf } from "./complexity.ts";
 import { featuresOf, isEnabled } from "./project.ts";
-import type { NewPage } from "./projectFile.ts";
+import type { NewPage } from "./types/NewPage.ts";
 import { TICKET_SIZES } from "./constants.ts";
 import type { Capability } from "./types/Capability.ts";
 import type { Project } from "./types/Project.ts";

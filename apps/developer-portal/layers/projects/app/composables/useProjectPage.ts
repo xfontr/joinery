@@ -1,4 +1,4 @@
-import { areaLabel } from "#layers/github/app/utils/issues.ts";
+import { areaLabel, folderOf } from "#layers/snapshot/shared/projectAreas.ts";
 import type { PageTab } from "~/types/PageTab";
 import type { ProjectTab } from "~/types/ProjectTab";
 import type { ProjectTabRow } from "~/types/ProjectTabRow";
@@ -70,6 +70,7 @@ export const useProjectPage = () => {
     const area = computed(() => areaLabel(project.value?.root ?? `infrastructure/${name.value}`));
     const issues = computed(() => ({
         read: Boolean(read.value.fetchedAt),
+        error: read.value.error,
         area: area.value,
         list: read.value.issues
             .filter((issue) => issue.labels.includes(area.value))
@@ -79,7 +80,7 @@ export const useProjectPage = () => {
     const counts = computed((): Partial<Record<string, number | string>> => ({
         coverage: coverage.value?.lines ? `${coverage.value.lines.pct}%` : undefined,
         deps: outdated.value.length,
-        issues: issues.value.read ? issues.value.list.length : undefined,
+        issues: issues.value.read && !issues.value.error ? issues.value.list.length : undefined,
         ...Object.fromEntries(
             registered.map((entry, index) => [
                 entry.id,

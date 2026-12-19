@@ -17,7 +17,7 @@
 
                 <div class="flex min-w-0 flex-1 flex-col gap-6 overflow-y-auto *:shrink-0">
                     <div>
-                        <h1 class="text-xl font-semibold">{{ $t("wiki.heading") }}</h1>
+                        <h2 class="text-xl font-semibold">{{ $t("wiki.heading") }}</h2>
                         <I18nT
                             keypath="wiki.lead"
                             tag="p"

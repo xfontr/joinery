@@ -7,11 +7,9 @@ export const useWorkflowProject = () => {
     const route = useRoute();
     const id = computed(() => String(route.params.id));
 
-    const read = useWorkflows();
-    const { data } = read;
+    const read = useWorkflowView(id);
+    const { data: base } = read;
     const { editable, edit } = useWorkflowEdit();
-
-    const base = computed(() => data.value.projects.find(({ project }) => project.id === id.value));
 
     const replay = useProjectReplay(base);
     const { view, isLatest } = replay;

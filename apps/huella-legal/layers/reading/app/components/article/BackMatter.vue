@@ -3,14 +3,14 @@
         <ArticleNotes :notes="article.body.notes" />
         <ArticleBibliography :entries="article.body.bibliography" />
 
-        <ArticleCiteBox id="citar" :citations="article.citations" />
+        <ArticleCiteBox :id="PAGE_ANCHORS.cite" :citations="article.citations" />
 
         <p v-if="article.tags.length" class="font-sans text-sm text-muted print:hidden">
             <span class="mr-1 font-semibold text-highlighted">{{ $t("article.tags") }}</span>
             {{ tagNames }}
         </p>
 
-        <div id="autor" class="flex flex-col gap-12">
+        <div :id="PAGE_ANCHORS.authors" class="flex flex-col gap-12">
             <ArticleAuthorCard
                 v-for="author in article.authors"
                 :key="author.id"

@@ -59,7 +59,7 @@ import type { LinkAction } from "~/types/LinkAction";
 
 const FEATURED = 3;
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
 const browseId = useId();
 const latestId = useId();
 
@@ -68,7 +68,7 @@ const { data: home, status } = useCachedFetch<Home>("/api/home");
 const browse = computed<LinkAction[]>(() => [
     { label: t("navPublicationsPanel.all"), to: { name: "publications" } },
     ...(Object.keys(FORMAT_KEYS) as ArticleSummary["format"][]).map((format) => ({
-        label: t(`navPublicationsPanel.formats.${FORMAT_KEYS[format]}`),
+        label: t(`common.formats.many.${FORMAT_KEYS[format]}`),
         to: { name: "publications", query: { format } } satisfies RouteLocationRaw,
     })),
     { label: t("navPublicationsPanel.search"), to: { name: "search" } },
@@ -83,7 +83,7 @@ const featured = computed<ArticleSummary[]>(() =>
 const featuredRows = computed(() =>
     featured.value.map((article) => ({
         article,
-        names: article.authors.map(({ name }) => name).join(", "),
+        names: authorNames(article.authors, locale.value),
     })),
 );
 

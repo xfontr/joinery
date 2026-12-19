@@ -6,7 +6,8 @@
 # Errors --fix can't settle go back to the model on stderr with exit 2, which doesn't undo the edit.
 # Every other path exits 0: a formatter must never block an edit that was otherwise fine.
 
-command -v jq >/dev/null 2>&1 || exit 0
+# Exit 1 is Claude Code's non-blocking error: the run goes on, and the user sees the warning
+command -v jq >/dev/null 2>&1 || { echo "eslint-fix.sh: jq is not installed, so this hook checked nothing" >&2; exit 1; }
 
 file=$(jq -r '.tool_input.file_path // empty' 2>/dev/null)
 [ -n "$file" ] || exit 0

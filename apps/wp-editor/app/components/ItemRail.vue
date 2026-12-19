@@ -33,7 +33,7 @@
                             {{ item.base.author }} · {{ formatDate(item.base.date) }}
                         </p>
                         <div class="flex items-center gap-1.5">
-                            <UBadge v-bind="itemBadge(item)" variant="subtle" size="sm" />
+                            <UBadge v-bind="item.badge" variant="subtle" size="sm" />
                             <UTooltip
                                 v-if="item.proposal?.reviewRequested"
                                 :text="item.proposal.reviewRequested"
@@ -41,7 +41,7 @@
                                 <UIcon
                                     name="i-lucide-flag"
                                     class="size-3.5 text-warning"
-                                    aria-label="Review requested"
+                                    :aria-label="$t('rail.reviewRequested')"
                                 />
                             </UTooltip>
                             <span class="text-xs text-dimmed">{{ item.key }}</span>
@@ -54,32 +54,40 @@
         <UEmpty
             v-if="visible.length === 0"
             icon="i-lucide-filter-x"
-            title="Nothing in this filter"
+            :title="$t('rail.empty')"
             class="flex-1"
         />
     </div>
 </template>
 
 <script setup lang="ts">
-import type { Item } from "#shared/types/Item.ts";
+import type { ItemSummary } from "#shared/types/ItemSummary.ts";
 import type { ItemKey } from "#shared/types/ItemKey.ts";
 
 interface Props {
-    items: Item[];
+    items: ItemSummary[];
     selected: ItemKey | undefined;
 }
 
 const props = defineProps<Props>();
 const emit = defineEmits<{ select: [key: ItemKey] }>();
 const filter = defineModel<ItemFilter>("filter", { required: true });
+const { t } = useI18n();
 const filterItems = computed(() =>
     ITEM_FILTERS.map((value) => ({
-        label: `${value} (${props.items.filter((item) => matchesFilter(item, value)).length})`,
+        label: t("rail.filter", {
+            filter: t(`rail.filters.${value}`),
+            count: props.items.filter((item) => matchesFilter(item, value)).length,
+        }),
         value,
     })),
 );
 
-const visible = computed(() => props.items.filter((item) => matchesFilter(item, filter.value)));
+const visible = computed(() =>
+    props.items
+        .filter((item) => matchesFilter(item, filter.value))
+        .map((item) => ({ ...item, badge: itemBadge(item, t) })),
+);
 
 const list = useTemplateRef<HTMLElement>("list");
 

@@ -1,5 +1,5 @@
 import { filterAudits, sortAudits, type AuditSort } from "#layers/audits/shared/auditReports.ts";
-import type { AuditState } from "#layers/snapshot/shared/audits.ts";
+import type { AuditState } from "#layers/snapshot/shared/types/AuditState.ts";
 
 /** Every collected audit and the filtered, sorted slice the list shows. */
 export const useAuditList = () => {

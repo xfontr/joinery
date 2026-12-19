@@ -4,7 +4,8 @@
 # Discarding uncommitted work asks the owner instead: sessions share one checkout, so a stash or a
 # reset takes other sessions' edits with it.
 
-command -v jq >/dev/null 2>&1 || exit 0
+# Exit 1 is Claude Code's non-blocking error: the run goes on, and the user sees the warning
+command -v jq >/dev/null 2>&1 || { echo "guard-live.sh: jq is not installed, so this hook checked nothing" >&2; exit 1; }
 
 input=$(cat)
 cmd=$(printf '%s' "$input" | jq -r '.tool_input.command // empty' 2>/dev/null)
@@ -32,8 +33,12 @@ ask() {
     exit 0
 }
 
-# Anchored to where a command starts, so a heredoc or a message that only mentions one passes
-at='(^|[;&|(])[[:space:]]*'
+# Anchored to where a command starts, so a heredoc or a message that only mentions one passes; a
+# shell, xargs or env wrapper starts a command too
+at='(^|[;&|(]|(sh|bash|zsh)[[:space:]]+-c[[:space:]]+["'"'"']?|(xargs|env)[[:space:]]+)[[:space:]]*'
+
+# Options before the subcommand, as in `git -C ../x push`
+git='git([[:space:]]+-[Cc][[:space:]]+[^[:space:];&|]+|[[:space:]]+-[^[:space:];&|]+)*[[:space:]]+'
 
 matches() {
     pattern=$1
@@ -47,9 +52,10 @@ if matches 'pnpm[^;&|]*[[:space:]](run[[:space:]]+)?start([[:space:];&|)]|$)' ||
     block "a production server reads real credentials and talks to real vendors; use dev mode."
 fi
 
-push='git[[:space:]]+push[^;&|]*'
+push="${git}push[^;&|]*"
 
-if matches "$push[[:space:]](-f|--force|--force-with-lease)([=[:space:]]|\$)"; then
+if matches "$push[[:space:]](-[a-zA-Z]*f[a-zA-Z]*|--force|--force-with-lease)([=[:space:]]|\$)" ||
+    matches "$push[[:space:]][+][^[:space:];&|]"; then
     block "force-pushing rewrites history other runs may have built on."
 fi
 
@@ -69,12 +75,13 @@ fi
 
 discard="discarding uncommitted work, other sessions' edits included; commit a WIP or use a worktree."
 
-if matches 'git[[:space:]]+reset[^;&|]*[[:space:]]--hard' ||
-    matches 'git[[:space:]]+stash([[:space:]]+-[^;&|)]*)?[[:space:]]*([;&|)]|$)' ||
-    matches 'git[[:space:]]+stash[[:space:]]+(push|save|pop|apply|drop|clear)' ||
-    matches 'git[[:space:]]+checkout[^;&|]*[[:space:]](--|\.)([[:space:];&|)]|$)' ||
-    matches 'git[[:space:]]+clean[^;&|]*[[:space:]]-[a-zA-Z]*f' ||
-    { matches 'git[[:space:]]+restore' && ! matches 'git[[:space:]]+restore[[:space:]]+(--staged|-S)[[:space:]][^;&|]*$'; }; then
+if matches "${git}reset[^;&|]*[[:space:]]--hard" ||
+    matches "${git}stash([[:space:]]+-[^;&|)]*)?[[:space:]]*([;&|)]|\$)" ||
+    matches "${git}stash[[:space:]]+(push|save|pop|apply|drop|clear)" ||
+    matches "${git}checkout[^;&|]*[[:space:]](--|\.|-f|--force)([[:space:];&|)]|\$)" ||
+    matches "${git}switch[^;&|]*[[:space:]](-f|--force|--discard-changes)([[:space:];&|)]|\$)" ||
+    matches "${git}clean[^;&|]*[[:space:]]-[a-zA-Z]*f" ||
+    { matches "${git}restore" && ! matches "${git}restore[[:space:]]+(--staged|-S)[[:space:]][^;&|]*\$"; }; then
     ask "Discards uncommitted work, possibly another session's: only the owner can approve it." "$discard"
 fi
 

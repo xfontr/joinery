@@ -108,6 +108,7 @@
             "line": "A law magazine rebuilt with these five rules."
         },
         "head": "Method",
+        "indexLabel": "The method, rule by rule",
         "lead": "Every project here follows them. Each one is backed by a check that fails the build, a skill the agents load, or a public record.",
         "prove": {
             "checks": {
@@ -223,10 +224,6 @@
         "decisions": {
             "title": "Key",
             "titleMark": "decisions"
-        },
-        "missing": {
-            "back": "Back to the front page",
-            "title": "No such work"
         },
         "roadmap": {
             "title": "The",

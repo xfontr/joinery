@@ -111,7 +111,7 @@ go green. Row 10 last, describing what landed.
 **Tripwires an implementer will hit.**
 
 - **Never reinstall the recorder.** In the `nuxt` project, setup files run before the Nuxt boot, and
-  [`devWarnings.client.ts`](../../apps/huella-legal/app/plugins/devWarnings.client.ts) then wraps
+  `devWarnings.client.ts` (removed in #681) then wrapped
   `console.info` to filter Vue's `<Suspense>` message. Reassigning `console.info` in `beforeEach`
   throws that filter away, and every page spec fails on the message.
 - Two phases, two answers: the `@nuxt/test-utils` environment is set up before any setup file, so

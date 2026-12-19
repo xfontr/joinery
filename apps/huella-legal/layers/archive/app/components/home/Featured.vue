@@ -21,9 +21,7 @@
                 <ArticleMediaFallback v-else tone="slate" />
             </div>
             <p class="flex flex-wrap items-center gap-x-2 gap-y-1 font-sans text-xs">
-                <BaseKicker>{{
-                    $t(`homeFeatured.formats.${FORMAT_KEYS[lead.format]}`)
-                }}</BaseKicker>
+                <BaseKicker>{{ $t(`common.formats.one.${FORMAT_KEYS[lead.format]}`) }}</BaseKicker>
                 <template v-if="lead.category">
                     <span class="text-dimmed" aria-hidden="true">·</span>
                     <ULink
@@ -76,7 +74,7 @@
                     >
                     <span class="flex flex-col gap-1">
                         <BaseKicker>{{
-                            $t(`homeFeatured.formats.${FORMAT_KEYS[article.format]}`)
+                            $t(`common.formats.one.${FORMAT_KEYS[article.format]}`)
                         }}</BaseKicker>
                         <ULink
                             raw
@@ -109,6 +107,7 @@ interface Props {
 
 const props = defineProps<Props>();
 
+const { locale } = useI18n();
 const latestId = useId();
 
 const articleLink = (slug: string): RouteLocationRaw => ({ name: "article", params: { slug } });
@@ -117,7 +116,7 @@ const latestRows = computed(() =>
     props.latest.map((article) => ({
         article,
         to: articleLink(article.slug),
-        names: article.authors.map(({ name }) => name).join(", "),
+        names: authorNames(article.authors, locale.value),
     })),
 );
 

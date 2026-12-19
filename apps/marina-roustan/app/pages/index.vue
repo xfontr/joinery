@@ -37,6 +37,8 @@ const { data } = await useAsyncData(`home-${locale.value}`, async () => {
     return { home, about, therapies, latest: latest.map(toPostSummary) };
 });
 
+if (!data.value) throw createError({ status: 404, fatal: import.meta.client });
+
 useSeoMeta({
     title: `${t("site.name")} - ${t("site.role")}`,
     description: t("hero.lead"),

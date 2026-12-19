@@ -89,7 +89,7 @@ describe("applyEdit", () => {
         async (action) => {
             await expect(
                 applyEdit(settings({ action, project: "../templates/site", template: "site" })),
-            ).resolves.toMatch(/kebab-case/);
+            ).resolves.toMatchObject({ code: "badProjectId" });
             expect(await readFile(join(dir, "templates", "site.yaml"), "utf8")).toBe(TEMPLATE);
         },
     );
@@ -122,7 +122,7 @@ describe("applyEdit", () => {
                 area: "",
                 milestone: "Blog",
             }),
-        ).resolves.toBe("blog already exists");
+        ).resolves.toEqual({ code: "exists", params: { id: "blog" } });
         expect(await projectFile()).toBe(PROJECT);
     });
 
@@ -152,25 +152,31 @@ describe("applyEdit", () => {
                 area: "",
                 milestone: "Shop",
             }),
-        ).resolves.toBe("`(none)` names no template");
+        ).resolves.toEqual({ code: "noTemplate", params: { template: "(none)" } });
     });
 
     it.each([
-        [{ action: "create" }, "`` isn't a kebab-case project id"],
-        [null, "`` isn't a kebab-case project id"],
+        [{ action: "create" }, { code: "badProjectId", params: { id: "" } }],
+        [null, { code: "badProjectId", params: { id: "" } }],
         [
             settings({ switches: { nope: true } }),
-            "`nope` isn't an optional capability or group of site",
+            { code: "unswitchable", params: { key: "nope", template: "site" } },
         ],
         [
             { action: "gate", project: "blog", stage: "build", approvedOn: "2026-11-09" },
-            "`gate` isn't an edit",
+            { code: "badAction", params: { action: "gate" } },
         ],
-        [{ action: "rename", project: "blog" }, "`rename` isn't an edit"],
-        [settings({ title: "" }), "a project needs a title"],
-        [settings({ milestone: "" }), "a project needs a milestone"],
-        [settings({ project: "gone" }), "gone doesn't exist"],
-        [{ action: "delete", project: "gone" }, "gone doesn't exist"],
+        [
+            { action: "rename", project: "blog" },
+            { code: "badAction", params: { action: "rename" } },
+        ],
+        [settings({ title: "" }), { code: "noTitle", params: {} }],
+        [settings({ milestone: "" }), { code: "noMilestone", params: {} }],
+        [settings({ project: "gone" }), { code: "missing", params: { id: "gone" } }],
+        [
+            { action: "delete", project: "gone" },
+            { code: "missing", params: { id: "gone" } },
+        ],
         [
             {
                 action: "create",
@@ -179,7 +185,7 @@ describe("applyEdit", () => {
                 template: "site",
                 milestone: "",
             },
-            "a project needs a milestone",
+            { code: "noMilestone", params: {} },
         ],
         [
             {
@@ -189,11 +195,11 @@ describe("applyEdit", () => {
                 template: "site",
                 milestone: "Blog",
             },
-            "`Blog` is already blog's milestone",
+            { code: "milestoneTaken", params: { milestone: "Blog", owner: "blog" } },
         ],
-        [settings({ ticketSize: "huge" }), "`huge` isn't a ticket size"],
+        [settings({ ticketSize: "huge" }), { code: "badTicketSize", params: { size: "huge" } }],
     ])("refuses %j before writing anything", async (body, problem) => {
-        await expect(applyEdit(body)).resolves.toBe(problem);
+        await expect(applyEdit(body)).resolves.toEqual(problem);
         expect(await projectFile()).toBe(PROJECT);
     });
 });
@@ -274,20 +280,20 @@ describe("applyEdit create", () => {
     it.each([
         [
             [{ id: "services-page", type: "nope", title: "Services" }],
-            "`nope` isn't a page type of site",
+            { code: "badPageType", params: { type: "nope", template: "site" } },
         ],
         [
             [{ id: "comments", type: "custom-page", title: "Comments" }],
-            "`comments` is already taken in site",
+            { code: "pageIdTaken", params: { id: "comments", template: "site" } },
         ],
         [
             [
                 { id: "a-page", type: "custom-page", title: "A" },
                 { id: "a-page", type: "custom-page", title: "A" },
             ],
-            "`a-page` is already taken in site",
+            { code: "pageIdTaken", params: { id: "a-page", template: "site" } },
         ],
-        [[{ id: "a-page", type: "custom-page", title: "" }], "a page needs a title"],
+        [[{ id: "a-page", type: "custom-page", title: "" }], { code: "noPageTitle", params: {} }],
     ])(
         "refuses pages %j instead of writing a file the loader would flag",
         async (extras, problem) => {
@@ -300,7 +306,7 @@ describe("applyEdit create", () => {
                     milestone: "Shop",
                     extras,
                 }),
-            ).resolves.toBe(problem);
+            ).resolves.toEqual(problem);
         },
     );
 
@@ -314,7 +320,7 @@ describe("applyEdit create", () => {
                 milestone: "Shop",
                 switches: { nope: true },
             }),
-        ).resolves.toBe("`nope` isn't an optional capability or group of site");
+        ).resolves.toEqual({ code: "unswitchable", params: { key: "nope", template: "site" } });
     });
 });
 
@@ -347,6 +353,24 @@ describe("applyEdit settings and delete", () => {
         await expect(readFile(join(dir, "projects", "blog.yaml"))).rejects.toThrow();
         await expect(readFile(snapshot)).rejects.toThrow();
         await expect(readFile(join(dir, "templates", "site.yaml"), "utf8")).resolves.toBe(TEMPLATE);
+    });
+
+    it("refuses to delete while a ticket nobody started is still open, which would orphan it", async () => {
+        const issue = { number: 7, title: "Stray", url: "", state: "open", reason: null, caps: [] };
+        await writeFile(
+            join(dir, "projects", "blog.snapshot.json"),
+            JSON.stringify({
+                syncedAt: "2026-11-09T00:00:00Z",
+                milestone: "Blog",
+                issues: [issue],
+            }),
+        );
+
+        await expect(applyEdit({ action: "delete", project: "blog" })).resolves.toEqual({
+            code: "openTickets",
+            params: { id: "blog", open: 1 },
+        });
+        await expect(readFile(join(dir, "projects", "blog.yaml"))).resolves.toBeDefined();
     });
 
     it("deletes a project whose template is gone, so a broken file can still be cleared", async () => {
@@ -409,7 +433,7 @@ describe("applyEdit ticket size", () => {
             "a labelled ticket locks the size",
             ["comments"],
             "supervised",
-            "the ticket size is fixed once a ticket is filed",
+            { code: "sizeFixed", params: {} },
         ],
         ["a locked size still lets the rest be saved", ["comments"], "block", null],
     ])("%s", async (_case, caps, ticketSize, problem) => {
@@ -430,7 +454,9 @@ describe("applyEdit ticket size", () => {
             }),
         );
 
-        await expect(applyEdit(settings({ title: "Renamed", ticketSize }))).resolves.toBe(problem);
+        await expect(applyEdit(settings({ title: "Renamed", ticketSize }))).resolves.toEqual(
+            problem,
+        );
     });
 
     it("leaves the size out of the file while it stays the default", async () => {
@@ -478,13 +504,16 @@ describe("applyEdit settle", () => {
     });
 
     it.each([
-        [{ note: " " }, "a settled block needs a note saying why"],
-        [{ status: "approved" }, "`approved` isn't one of done, skipped"],
-        [{ block: "search" }, "`search` isn't a block this project has on"],
+        [{ note: " " }, { code: "noNote", params: {} }],
+        [
+            { status: "approved" },
+            { code: "badSettledState", params: { status: "approved", states: "done, skipped" } },
+        ],
+        [{ block: "search" }, { code: "blockOff", params: { block: "search" } }],
     ])(
         "refuses %j instead of writing a settlement the page can't explain",
         async (body, problem) => {
-            await expect(applyEdit(settle(body))).resolves.toBe(problem);
+            await expect(applyEdit(settle(body))).resolves.toEqual(problem);
         },
     );
 
@@ -508,8 +537,9 @@ describe("applyEdit settle", () => {
             }),
         );
 
-        await expect(applyEdit(settle())).resolves.toBe(
-            "Comments has tickets, so it is finished by closing them on GitHub",
-        );
+        await expect(applyEdit(settle())).resolves.toEqual({
+            code: "blockHasTickets",
+            params: { title: "Comments" },
+        });
     });
 });

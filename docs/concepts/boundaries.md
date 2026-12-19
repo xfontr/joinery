@@ -2,8 +2,8 @@
 
 Every project has one `type:*` and one `scope:*` tag in its `package.json`, and
 [`boundaries.ts`](../../packages/configs/src/eslint/lib/boundaries.ts) turns them into lint rules
-that `@nx/enforce-module-boundaries` checks. Apps compose, everything else stays a leaf, and nothing
-reaches into another product's scope.
+that `@nx/enforce-module-boundaries` checks. Apps compose, every dependency points towards
+`type:config`, and nothing reaches into another product's scope.
 
 ## The tag tables
 

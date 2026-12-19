@@ -18,10 +18,10 @@
         <EmptyState v-else>
             <I18nT keypath="healthCoverageReport.empty" scope="global">
                 <template #test>
-                    <code class="font-mono">{{ TEST }}</code>
+                    <code class="font-mono">{{ COVERAGE_COMMAND }}</code>
                 </template>
                 <template #collect>
-                    <code class="font-mono">{{ COLLECT }}</code>
+                    <code class="font-mono">{{ COLLECT_COMMAND }}</code>
                 </template>
             </I18nT>
         </EmptyState>
@@ -35,9 +35,6 @@ interface Props {
 }
 
 const { copied } = defineProps<Props>();
-
-const TEST = "pnpm test:coverage";
-const COLLECT = "pnpm exec nx collect @joinery/developer-portal";
 
 const src = embedUrl("/embed/coverage/index.html");
 </script>

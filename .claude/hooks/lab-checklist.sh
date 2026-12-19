@@ -3,7 +3,8 @@
 # three pages unlike their lab because nobody listed what the lab had.
 # Exit 2 blocks the call and hands the message to the model.
 
-command -v jq >/dev/null 2>&1 || exit 0
+# Exit 1 is Claude Code's non-blocking error: the run goes on, and the user sees the warning
+command -v jq >/dev/null 2>&1 || { echo "lab-checklist.sh: jq is not installed, so this hook checked nothing" >&2; exit 1; }
 command -v gh >/dev/null 2>&1 || exit 0
 
 input=$(cat)

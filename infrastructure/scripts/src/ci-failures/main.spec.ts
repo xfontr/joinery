@@ -98,6 +98,19 @@ describe("ci-failures main", () => {
         expect(process.exitCode).toBe(1);
     });
 
+    it("still reports the other failures when one job's log won't load", async () => {
+        gh.prChecks.mockReturnValue([SONAR_FAILURE, ACTIONS_FAILURE]);
+        gh.failedLog.mockImplementation(() => {
+            throw new Error("log not found");
+        });
+
+        await main(NO_ARGS);
+
+        expect(printed()).toContain("✖ CI / checks\n  Its log didn't load: log not found");
+        expect(printed()).toContain("https://github.com/owner/repo/runs/3");
+        expect(io.out.error).toHaveBeenCalledWith("2 failing checks.");
+    });
+
     it("links an external app's check instead of fetching a log gh can't reach", async () => {
         gh.prChecks.mockReturnValue([SONAR_FAILURE, ACTIONS_FAILURE]);
 

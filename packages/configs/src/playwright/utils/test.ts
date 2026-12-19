@@ -1,4 +1,4 @@
-import { test as base, expect } from "@playwright/test";
+import { test as base, expect, type Page } from "@playwright/test";
 
 // Chrome logs every document that answers 404, so a test that asks for one allows it
 export const NOT_FOUND_DOCUMENT =
@@ -14,19 +14,25 @@ const NUXT_HYDRATED = `(() => {
 export const test = base.extend<{ allowedConsole: RegExp[] }>({
     allowedConsole: [[], { option: true }],
 
-    page: async ({ page, allowedConsole }, use) => {
+    page: async ({ page, context, allowedConsole }, use) => {
         const output: string[] = [];
         const isAllowed = (text: string) => allowedConsole.some((pattern) => pattern.test(text));
 
-        page.on("console", (message) => {
-            if (isAllowed(message.text())) return;
+        const observe = (observed: Page) => {
+            observed.on("console", (message) => {
+                if (isAllowed(message.text())) return;
 
-            const { url, lineNumber } = message.location();
-            output.push(`console.${message.type()}: ${message.text()} (${url}:${lineNumber})`);
-        });
-        page.on("pageerror", (error) => {
-            if (!isAllowed(error.message)) output.push(`pageerror: ${error.message}`);
-        });
+                const { url, lineNumber } = message.location();
+                output.push(`console.${message.type()}: ${message.text()} (${url}:${lineNumber})`);
+            });
+            observed.on("pageerror", (error) => {
+                if (!isAllowed(error.message)) output.push(`pageerror: ${error.message}`);
+            });
+        };
+
+        // A popup or `context.newPage()` logs too, so every page the context opens is watched
+        observe(page);
+        context.on("page", observe);
 
         const goto = page.goto.bind(page);
         const reload = page.reload.bind(page);

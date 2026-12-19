@@ -1,5 +1,5 @@
 import { mountSuspended } from "@nuxt/test-utils/runtime";
-import type { VueWrapper } from "@vue/test-utils";
+import { flushPromises, type VueWrapper } from "@vue/test-utils";
 import { nextTick } from "vue";
 import { beforeEach, describe, expect, it } from "vitest";
 import { projectView, readProject, readTemplate } from "#layers/workflows/shared/workflows.ts";
@@ -7,6 +7,7 @@ import WorkflowGraph from "./WorkflowGraph.vue";
 
 const MESSAGES = {
     workflowGraph: {
+        exitFull: "Exit",
         fit: "Fit the selected path",
         full: "Full screen",
         node: "{title}, {state}",
@@ -68,7 +69,7 @@ describe("WorkflowGraph", () => {
         expect(wrapper.emitted("clear")).toBeUndefined();
 
         await wrapper.find("svg").trigger("click");
-        await wrapper.find("div").trigger("keydown", { key: "Escape" });
+        await wrapper.find(".touch-none").trigger("keydown", { key: "Escape" });
         expect(wrapper.emitted("clear")).toHaveLength(2);
     });
 
@@ -81,7 +82,7 @@ describe("WorkflowGraph", () => {
     it("selects a block on a plain click but not at the end of a drag across it", async () => {
         const wrapper = await mount(null);
         const search = node(wrapper, "Search");
-        const viewport = wrapper.find("div");
+        const viewport = wrapper.find(".touch-none");
 
         await search.trigger("click");
         expect(wrapper.emitted("select")).toEqual([["search"]]);
@@ -113,9 +114,37 @@ describe("WorkflowGraph", () => {
         wrapper.unmount();
     });
 
+    it("keeps the keyboard inside the full-screen map and hands it back on the way out", async () => {
+        const outside = document.createElement("button");
+        document.body.append(outside);
+        const wrapper = await mountSuspended(WorkflowGraph, {
+            props: { capabilities: view.capabilities, stages: view.stages, selected: null },
+            global: { stubs: { UIcon: true } },
+            attachTo: document.body,
+        });
+
+        await wrapper.find("button[aria-label='Full screen']").trigger("click");
+        await flushPromises();
+        const dialog = document.body.querySelector("[role='dialog']")!;
+        expect(dialog.contains(document.activeElement)).toBe(true);
+
+        outside.focus();
+        expect(dialog.contains(document.activeElement)).toBe(true);
+
+        document.body.querySelector<HTMLElement>("button[aria-label='Exit']")!.click();
+        await flushPromises();
+        expect(document.activeElement?.getAttribute("aria-label")).toBe("Full screen");
+
+        outside.focus();
+        expect(document.activeElement).toBe(outside);
+
+        wrapper.unmount();
+        outside.remove();
+    });
+
     it("zooms on a pinch or ctrl-wheel and lets a plain wheel scroll the page", async () => {
         const wrapper = await mount(null);
-        const viewport = wrapper.find("div");
+        const viewport = wrapper.find(".touch-none");
         const layer = () =>
             wrapper.find("button[aria-pressed]").element.parentElement?.parentElement?.style
                 .transform;

@@ -3,8 +3,8 @@
 </template>
 
 <script setup lang="ts">
-import { BENCHMARK_VERDICTS, countByVerdict } from "#layers/benchmarks/app/utils/benchmarks.ts";
-import type { Benchmark } from "#layers/benchmarks/app/types/Benchmark.ts";
+import { BENCHMARK_VERDICTS, countByVerdict } from "#layers/benchmarks/shared/benchmarks.ts";
+import type { Benchmark } from "#layers/benchmarks/shared/types/Benchmark.ts";
 import type { PageFact } from "~/types/PageFact";
 
 interface Props {

@@ -36,10 +36,15 @@ const report = async (check: Check): Promise<string[]> => {
     const job = jobOf(check);
     if (!job) return externalCheck(check);
 
-    const log = stripLogPrefix(failedLog(job.run, job.job));
+    const name = check.workflow ? `${check.workflow} / ${check.name}` : check.name;
+    let log: string;
+    try {
+        log = stripLogPrefix(failedLog(job.run, job.job));
+    } catch (error) {
+        return [`✖ ${name}`, `  Its log didn't load: ${(error as Error).message}`];
+    }
     const path = saveLog(job.job, log);
     const { lines, omitted } = excerpt(log);
-    const name = check.workflow ? `${check.workflow} / ${check.name}` : check.name;
 
     return [
         `✖ ${name}`,

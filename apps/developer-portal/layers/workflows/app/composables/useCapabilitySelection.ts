@@ -2,7 +2,7 @@ import type { ComputedRef } from "vue";
 import type { ProjectView } from "#layers/workflows/shared/workflows.ts";
 
 /** One block, picked anywhere and kept in `?block=`, drives every view and the block pane. */
-export const useCapabilitySelection = (view: ComputedRef<ProjectView | undefined>) => {
+export const useCapabilitySelection = (view: ComputedRef<ProjectView | null>) => {
     const route = useRoute();
     const router = useRouter();
 

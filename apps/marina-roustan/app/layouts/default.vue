@@ -17,27 +17,33 @@
 </template>
 
 <script setup lang="ts">
+import { PORTRAIT } from "#shared/constants";
+
 const { t } = useI18n();
 const localeHead = useLocaleHead();
 const route = useRoute();
 const { contact } = useAppConfig().site;
 const { url } = useSiteConfig();
 
-// `nuxt-seo-utils` already writes an absolute canonical and `og:url`; the module's are relative
+// i18n's `baseUrl` is the production origin, so a preview's alternates would point off it
+const onThisOrigin = (href: unknown): string =>
+    new URL(new URL(String(href), url).pathname, url).href;
+
+// `nuxt-seo-utils` already writes an absolute canonical and `og:url`
 useHead(() =>
     route.meta.i18n === false
         ? {}
         : {
               link: localeHead.value.link
                   .filter((link) => link.rel === "alternate")
-                  .map((link) => ({ ...link, href: new URL(String(link.href), url).href })),
+                  .map((link) => ({ ...link, href: onThisOrigin(link.href) })),
               meta: localeHead.value.meta.filter((meta) => meta.property !== "og:url"),
           },
 );
 
 useSeoMeta({
     description: t("site.description"),
-    ogImage: "/media/2022/04/marina-roustan-psicologa-barcelona.png",
+    ogImage: PORTRAIT,
 });
 
 useSchemaOrg([

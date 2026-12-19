@@ -17,6 +17,8 @@ stubNitro();
 Object.entries({ readForm, assertForm, readBody, assertChallenge, sendMail }).forEach(
     ([name, value]) => vi.stubGlobal(name, value),
 );
+// Every request here is JSON, so `readForm` never takes its multipart branch
+vi.stubGlobal("getRequestHeader", () => "application/json");
 vi.stubGlobal("useRuntimeConfig", () => ({ mail: { to: INBOX } }));
 
 const { default: handle } = (await import("./contact.post")) as unknown as {

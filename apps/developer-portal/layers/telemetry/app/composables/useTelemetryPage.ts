@@ -15,15 +15,12 @@ export const useTelemetryPage = () => {
     const sum = sumDays(rows);
     const check = usage ? checkDurations(usage) : null;
 
-    const share = (part: number, whole = sum.runs): string =>
-        whole ? `${percentOf(part, whole)}%` : "—";
-
     const facts: PageFact[] = [
         { label: t("telemetry.facts.runs"), value: String(sum.runs), series: "runs" },
-        { label: t("telemetry.facts.agent"), value: share(sum.agent), series: "agent" },
+        { label: t("telemetry.facts.agent"), value: shareOf(sum.agent, sum.runs), series: "agent" },
         {
             label: t("telemetry.facts.failed"),
-            value: share(sum.failures, sum.known),
+            value: shareOf(sum.failures, sum.known),
             class: isFailing(sum) ? "tone-bad" : "",
             series: "failures",
         },

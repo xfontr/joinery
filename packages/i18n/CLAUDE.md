@@ -28,6 +28,8 @@ The invariants worth losing a build over:
 - No service layer over the port. Locale fallback or merging local overrides would be the day that
   changes.
 
-[`runtime/locales/loader.ts`](./src/nuxt/runtime/locales/loader.ts) is one line on purpose. It hands
-the failure to the BFF route, which already maps every `TranslationsError` to a status — a
-`try`/`catch` or a `showError` branch here would only bury that.
+[`runtime/locales/loader.ts`](./src/nuxt/runtime/locales/loader.ts) is one line. `@nuxtjs/i18n`
+catches its rejection and renders raw keys, so the route's status never reaches the page;
+[`failOnMissingMessages.server.ts`](./src/nuxt/runtime/plugins/failOnMissingMessages.server.ts)
+fails a server render whose locale came back empty with a `502`. Keep it, or a TMS outage is cached
+as a page of keys.

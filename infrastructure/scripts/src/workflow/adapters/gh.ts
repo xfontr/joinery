@@ -1,4 +1,4 @@
-import { gh } from "../../shared/adapters/gh.ts";
+import { gh, repoOwner } from "../../shared/adapters/gh.ts";
 import { assertNotFlagLike } from "../../shared/adapters/exec.ts";
 import { ExpectedError } from "../../shared/errors.ts";
 import { BOARD, COMPLEXITY_FIELD, type GhIssue } from "../domain/snapshot.ts";
@@ -150,31 +150,34 @@ interface NewTicket {
     complexity: number | null;
 }
 
-const boardNumber = (owner: string): string => {
+let board: string | undefined;
+
+const boardNumber = (): string => {
+    if (board) return board;
+
     const found = gh(
         "project",
         "list",
         "--owner",
-        owner,
+        repoOwner(),
         "--format",
         "json",
         "--jq",
         `.projects[] | select(.title == ${JSON.stringify(BOARD)}) | .number`,
     ).trim();
 
-    if (!found) throw new ExpectedError(`No project board called "${BOARD}" for ${owner}.`);
+    if (!found) throw new ExpectedError(`No project board called "${BOARD}" for ${repoOwner()}.`);
+    board = found;
     return found;
 };
 
 const setComplexity = (url: string, complexity: number): void => {
-    const owner = gh("repo", "view", "--json", "owner", "--jq", ".owner.login").trim();
-
     gh(
         "project",
         "item-edit",
-        boardNumber(owner),
+        boardNumber(),
         "--owner",
-        owner,
+        repoOwner(),
         "--url",
         url,
         "--field",

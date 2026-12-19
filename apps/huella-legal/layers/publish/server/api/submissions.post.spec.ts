@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { httpError, stubNitro } from "@joinery/configs/vitest/utils/nitro";
 import { assertForm } from "@joinery/forms/server/assertForm";
+import { readForm } from "@joinery/forms/server/readForm";
 import { MANUSCRIPT_MAX_BYTES } from "#layers/publish/shared/schemas/submission";
 
 const nitro = vi.hoisted(() => ({
@@ -14,6 +15,8 @@ vi.stubGlobal("assertForm", assertForm);
 vi.stubGlobal("assertChallenge", nitro.assertChallenge);
 stubNitro();
 vi.stubGlobal("readFormData", nitro.form);
+vi.stubGlobal("getRequestHeader", () => "multipart/form-data; boundary=x");
+vi.stubGlobal("readForm", readForm);
 vi.stubGlobal("useRuntimeConfig", () => ({
     public: { submissionEmail: "propuestas@revista.test" },
 }));

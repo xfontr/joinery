@@ -5,7 +5,7 @@ const mocks = onMocks();
 
 const handler = (await import("./[id].get.ts")).default as unknown as (
     event: RouteEvent,
-) => Promise<{ bulkBlocker: string | null; restoreBlocker: string | null }>;
+) => Promise<{ bulkBlocker: string | null; restoreBlocker: string | null; items: unknown[] }>;
 
 const get = (id: string) => handler({ params: { id } });
 
@@ -23,6 +23,14 @@ describe("GET /api/changesets/:id", () => {
         await store.writeSettings({ ...(await store.readSettings()), reviewGate: "none" });
 
         expect((await get("0002-limpiar-encabezados")).bulkBlocker).toBeNull();
+    });
+
+    // Every action refreshes this view, so a body here is re-sent for every article each time
+    it("lists the articles without either body", async () => {
+        const { items } = await get("0002-limpiar-encabezados");
+
+        expect(items.length).toBeGreaterThan(0);
+        expect(JSON.stringify(items)).not.toContain('"content"');
     });
 
     it("answers 404 for a changeset the store doesn't hold", async () => {

@@ -34,7 +34,7 @@
 </template>
 
 <script setup lang="ts">
-import type { ProjectActivity } from "#layers/workflows/app/utils/workflowActivity.ts";
+import type { ProjectActivity } from "#layers/workflows/app/types/ProjectActivity.ts";
 import type { StageView } from "#layers/workflows/shared/workflows.ts";
 
 interface Props {

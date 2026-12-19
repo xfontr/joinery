@@ -123,8 +123,8 @@ would otherwise resolve to `none` and ship WordPress's originals; `pnpm dev` use
 
 [`nuxt.config.ts`](./nuxt.config.ts) turns on the
 [`@joinery/nuxt`](../../packages/nuxt/README.md) features every site app
-starts with: `env`, `seo`, `errorHead`, `performance`, `security`, `serverErrors`. A variable a feature can't work without goes under
-`joinery.env`, which fails a production build naming it.
+starts with: `seo`, `errorHead`, `performance`, `security`, `serverErrors`. A variable a feature can't work without goes under
+`joinery.env`, which fails a production build naming it; `@joinery/content` checks the vendor's own the same way.
 
 ## Design
 

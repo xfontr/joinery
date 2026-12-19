@@ -10,6 +10,12 @@ describe("gridSlots", () => {
         expect(gridSlots(["a", "b"])).toEqual(["a", "b"]);
     });
 
+    it("places every item of a folder longer than the pattern, repeating its gaps", () => {
+        const items = Array.from({ length: 250 }, (_, index) => index);
+
+        expect(gridSlots(items).filter((slot) => slot !== null)).toEqual(items);
+    });
+
     it("renders nothing for an empty view", () => {
         expect(gridSlots([])).toEqual([]);
     });

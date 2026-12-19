@@ -23,7 +23,7 @@ export default defineNuxtConfig({
 | Composable | `useErrorSummary` | Turns a form's errors into rows an error summary links to |
 | Composable | `useReplyPace` | The last slow-reply day from `/api/replies`. [`__mocks__`](./app/composables/__mocks__) holds a slow one for Storybook's `sb.mock` |
 | Schema | `requiredText`, `email`, `consent` | The Valibot fields every form repeats, worded through the form's own `message(issue)` |
-| Server util | `readForm` | A JSON form's fields: `undefined` for a filled honeypot, else the challenge and then `assertForm` |
+| Server util | `readForm` | A JSON or multipart form's fields (a file stays a `File`, `"true"`/`"false"` turn back into booleans): `undefined` for a filled honeypot, else the challenge and then `assertForm` |
 | Server util | `assertForm` | Parses a body with a Valibot schema or throws `422` with one issue per field |
 | Server util | `assertChallenge` | Throws `403` unless Cloudflare accepts the token, `502` when it can't answer |
 | Server util | `sendMail` | One plain-text email through Resend, from the site's sender; `502` when Resend fails |

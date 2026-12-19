@@ -3,20 +3,12 @@ import { isRecord } from "./reader.ts";
 import { projectView } from "./projectView.ts";
 import { readSnapshot } from "./snapshot.ts";
 import { readTemplate } from "./template.ts";
+import type { ParsedFile } from "./types/ParsedFile.ts";
 import type { ProjectView } from "./types/ProjectView.ts";
 import type { Snapshot } from "./types/Snapshot.ts";
 import type { Template } from "./types/Template.ts";
 import type { WorkflowProblem } from "./types/WorkflowProblem.ts";
-
-export type ParsedFile = { file: string } & (
-    { ok: true; value: unknown } | { ok: false; error: string }
-);
-
-export interface Workflows {
-    templates: Template[];
-    projects: ProjectView[];
-    problems: WorkflowProblem[];
-}
+import type { Workflows } from "./types/Workflows.ts";
 
 const report = (problems: WorkflowProblem[], file: string, messages: string[]): void => {
     problems.push(...messages.map((message) => ({ file, message })));

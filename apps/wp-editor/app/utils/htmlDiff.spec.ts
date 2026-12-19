@@ -40,8 +40,17 @@ describe("htmlTokens", () => {
         ]);
     });
 
-    it("falls back to a plain tag for an unclosed style or comment, and drops a stray <", () => {
-        expect(htmlTokens("<style>p <!-- a> <")).toEqual(["<style>", "p", " ", "<!-- a>", " "]);
+    // As a browser reads it: an unclosed style or comment runs to the end of the document
+    it("keeps an unclosed style or comment whole to the end, and a stray < as text", () => {
+        expect(htmlTokens("<style>p <!-- a> <")).toEqual(["<style>p <!-- a> <"]);
+        expect(htmlTokens("a <!-- b")).toEqual(["a", " ", "<!-- b"]);
+        expect(htmlTokens("x <")).toEqual(["x", " ", "<"]);
+    });
+
+    it("highlights a change in text that follows a literal <, rather than reading it as a tag", () => {
+        const { after } = htmlDiff("<p>x < y and <b>z</b></p>", "<p>x < w and <b>z</b></p>");
+
+        expect(after).toContain("<ins>w</ins>");
     });
 
     it("tokenizes a run of unclosed openers in linear time", () => {

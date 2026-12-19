@@ -1,15 +1,21 @@
 concerns:
   - title: Ansiedad y estrés
+    anchor: tema-ansiedad-y-estres
     detail: La exigencia de cada día puede llevarnos a adaptarnos tanto que enfermamos. Trabajamos qué la sostiene y cómo bajar el ritmo sin que todo se caiga.
   - title: Pareja
+    anchor: tema-pareja
     detail: Un espacio para que los dos podáis escucharos de verdad, entender qué os está pasando y decidir cómo seguir.
   - title: Cáncer
+    anchor: tema-cancer
     detail: Terapia individual y en grupo para afrontar lo que la enfermedad deja en la vida y en el cuerpo.
   - title: Después de un trauma
+    anchor: tema-despues-de-un-trauma
     detail: El estrés postraumático aparece tras vivir algo que nos supera. Tratarlo a tiempo evita que los síntomas se cronifiquen.
   - title: Familia y separación
+    anchor: tema-familia-y-separacion
     detail: Como coordinadora de parentalidad, ayudo a gestionar el conflicto entre padres para que los hijos no queden en medio.
   - title: Cuerpo y emociones
+    anchor: tema-cuerpo-y-emociones
     detail: Lo que sentimos y nuestra salud física se influyen. Desde la psiconeuroinmunología, miramos los dos a la vez.
 book:
   title: "Cáncer: cuando habla el cuerpo"

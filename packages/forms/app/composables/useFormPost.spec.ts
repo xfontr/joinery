@@ -2,8 +2,9 @@ import type { FormRequest } from "../../shared/types/FormRequest";
 import type { Challenge } from "../types/Challenge";
 import { serveEndpoint, withSetup } from "@joinery/configs/vitest/utils/nuxt";
 import type { FormError } from "@nuxt/ui";
-import { createError, readBody, readMultipartFormData } from "h3";
+import { createError, readMultipartFormData } from "h3";
 import { describe, expect, it, vi } from "vitest";
+import { rejectWith, serveForm } from "../../testing";
 import { useFormPost } from "./useFormPost";
 
 type Failure = "duplicate" | "unavailable";
@@ -20,21 +21,7 @@ const FAILURES = { 409: "duplicate" } as const satisfies Partial<Record<number, 
 
 const challenge = vi.fn((send: (token: string) => Promise<unknown>) => send("tok")) as Challenge;
 
-const serve = (respond: (call: number) => unknown = () => ({})) => {
-    const received: unknown[] = [];
-
-    serveEndpoint(ENDPOINT, async (event) => {
-        received.push(await readBody(event));
-
-        return respond(received.length);
-    });
-
-    return received;
-};
-
-const rejectWith = (statusCode: number, data?: unknown) => () => {
-    throw createError({ statusCode, data });
-};
+const serve = (respond?: (call: number) => unknown) => serveForm(ENDPOINT, respond);
 
 const setUp = async (multipart = false) =>
     (
@@ -128,6 +115,16 @@ describe("useFormPost", () => {
         expect(post.status.value).toBe("error");
         expect(post.errors.value).toEqual([]);
         expect(post.failure.value).toBe(failure);
+    });
+
+    it("turns a 422 whose only issue names no field into error, so the reader sees a message", async () => {
+        serve(rejectWith(422, [{ name: "", message: "Dates are out of order" }]));
+        const post = await setUp();
+
+        await post.send(FIELDS, challenge);
+
+        expect(post.status.value).toBe("error");
+        expect(post.failure.value).toBe("unavailable");
     });
 
     it("turns a challenge that never yields a token into error without posting", async () => {

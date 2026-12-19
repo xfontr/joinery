@@ -1,12 +1,11 @@
 import { out } from "../shared/adapters/io.ts";
 import type { Args } from "../shared/cli.ts";
 import { ExpectedError } from "../shared/errors.ts";
-import { milestoneIssues } from "./adapters/gh.ts";
-import { commitLog } from "./adapters/git.ts";
 import { oneProject, projectMap, readProject } from "./adapters/files.ts";
 import { fileableNow } from "./domain/filing.ts";
 import { describeQueue } from "./domain/queue.ts";
-import { activityByIssue, syncTargetOf, toSnapshot } from "./domain/snapshot.ts";
+import { syncTargetOf } from "./domain/snapshot.ts";
+import { liveIssues } from "./liveIssues.ts";
 
 /** What can be taken or filed now, read live from GitHub rather than from the last snapshot. */
 export const next = ({ positionals }: Args): void => {
@@ -15,13 +14,7 @@ export const next = ({ positionals }: Args): void => {
 
     if ("problem" in read) throw new ExpectedError(`${id}.yaml can't be read: ${read.problem}.`);
 
-    const { issues } = toSnapshot(
-        read.milestone,
-        milestoneIssues(read.milestone),
-        [],
-        activityByIssue(commitLog()),
-        "",
-    );
+    const issues = liveIssues(read.milestone);
     const fileable = fileableNow(projectMap(id), issues).map((ids) => `  ${ids.join(" + ")}`);
     const lines = [
         ...(fileable.length > 0

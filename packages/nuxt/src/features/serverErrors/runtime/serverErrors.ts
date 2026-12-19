@@ -7,9 +7,12 @@ export default defineNitroPlugin((nitroApp) => {
 
         // Nitro's cache reports its own failures here too, sometimes after a stale response was sent
         if (!event || !(tags as string[] | undefined)?.includes("request")) return;
-        if (statusCode < 500) return;
+        // A 404 is cached too, so a slug requested before its post goes live would stay missing
+        if (statusCode < 500 && statusCode !== 404) return;
 
         setResponseHeader(event, "netlify-cdn-cache-control", "no-store");
+
+        if (statusCode < 500) return;
 
         // Nitro already prints an unhandled or fatal error
         if (unhandled || fatal) return;

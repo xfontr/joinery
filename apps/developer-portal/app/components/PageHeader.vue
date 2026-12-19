@@ -54,10 +54,9 @@
 </template>
 
 <script setup lang="ts">
+import { useHere } from "~/utils/useHere";
 import type { Crumb } from "~/types/Crumb";
 import type { PageTab } from "~/types/PageTab";
-import { appEntries, locate } from "~/utils/apps";
-import type { NavLink } from "~/types/NavLink";
 
 interface Props {
     title: string;
@@ -72,11 +71,8 @@ const { title, lead = "", crumbs = [], tabs } = defineProps<Props>();
 
 useHead({ title: () => title });
 
-const { nav }: { nav: Record<string, NavLink | undefined> } = useAppConfig();
-const route = useRoute();
+const { here } = useHere();
 const { t } = useI18n();
-
-const here = computed(() => locate(appEntries(nav, t), route.path));
 
 const appLabel = computed(() => here.value?.app.label.toLowerCase() ?? "");
 

@@ -262,6 +262,23 @@ const needsOf = (map: WorkflowMap, block: Block, seen: Set<string>): Block[] => 
     ),
 ];
 
+/** The drafts of a several-ticket block with no live ticket of the same title, left by a filing cut short. */
+const unfiledDrafts = (block: Block, issues: SnapshotIssue[]) => {
+    const filed = new Set(liveTickets(issues, block.id).map(({ title }) => title));
+    return block.tickets.filter(({ title }) => !filed.has(title));
+};
+
+/** A refusal when the block already has its tickets, unless it is filed alone and a draft is still missing. */
+const alreadyFiled = (block: Block, issues: SnapshotIssue[], inside: Set<string>): Check | null => {
+    const own = liveTickets(issues, block.id);
+    const resumable =
+        inside.size === 1 && block.tickets.length > 1 && unfiledDrafts(block, issues).length > 0;
+
+    return own.length > 0 && !resumable
+        ? { ok: false, reason: `\`${block.id}\` already has ${numbers(own)}` }
+        : null;
+};
+
 /** Whether one block can be filed alongside `inside`, whose members it needs nothing from GitHub for. */
 const checkBlock = (
     map: WorkflowMap,
@@ -276,8 +293,8 @@ const checkBlock = (
     if (map.settled.has(id))
         return { ok: false, reason: `\`${id}\` is settled in the project file` };
 
-    const own = liveTickets(issues, id);
-    if (own.length > 0) return { ok: false, reason: `\`${id}\` already has ${numbers(own)}` };
+    const filed = alreadyFiled(block, issues, inside);
+    if (filed) return filed;
 
     const blockedBy: number[] = [];
     const waits: string[] = [];
@@ -337,7 +354,7 @@ export const planFiling = (map: WorkflowMap, issues: SnapshotIssue[], ids: strin
     if (blocks.length === 1 && only) {
         const drafts =
             only.tickets.length > 0
-                ? only.tickets
+                ? unfiledDrafts(only, issues)
                 : [{ title: only.title, criteria: only.doneWhen }];
 
         return {
@@ -347,7 +364,7 @@ export const planFiling = (map: WorkflowMap, issues: SnapshotIssue[], ids: strin
                 body: bodyOf(only, draft.criteria),
                 labels: labels(blocks),
                 blockedBy: links,
-                complexity: drafts.length === 1 ? only.complexity : null,
+                complexity: only.tickets.length <= 1 ? only.complexity : null,
             })),
         };
     }

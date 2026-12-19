@@ -1,8 +1,7 @@
 import type { DocKind } from "#layers/snapshot/shared/types/DocKind.ts";
+import { PROJECT_AREAS } from "#layers/snapshot/shared/projectAreas.ts";
 import { stripLeadingEmoji, toTitleCase } from "#layers/docs/shared/docPages.ts";
 import type { Translate } from "~/types/Translate";
-
-/** Nothing below may compare against a capitalised path — `@nuxt/content` lower-cases every path it finds. */
 
 interface WikiPage {
     path: string;
@@ -10,7 +9,7 @@ interface WikiPage {
 }
 
 export interface WikiEntry {
-    /** The collection path, e.g. `/packages/ui/readme`. The route prefixes it with `/wiki`. */
+    /** The collection path, which `@nuxt/content` lower-cases, e.g. `/packages/ui/readme`. The route prefixes it with `/wiki`. */
     path: string;
     label: string;
     kind: DocKind;
@@ -44,21 +43,25 @@ const EXCLUDED = [
     /\/template$/,
 ];
 
+type SectionId = "workspace" | "docs" | (typeof PROJECT_AREAS)[number]["id"] | "agents";
+
 /** Each project area is its own wiki section. */
-const PROJECT_AREAS = ["apps", "packages", "infrastructure"] as const;
+const SECTION_ORDER: SectionId[] = [
+    "workspace",
+    "docs",
+    ...PROJECT_AREAS.map(({ id }) => id),
+    "agents",
+];
 
-const SECTION_ORDER = ["workspace", "docs", ...PROJECT_AREAS, "agents"] as const;
+const isSection = (value: string): value is SectionId =>
+    (SECTION_ORDER as readonly string[]).includes(value);
 
-type SectionId = (typeof SECTION_ORDER)[number];
-
-const SECTION_ICONS = {
-    workspace: "i-lucide-home",
-    docs: "i-lucide-library",
-    apps: "i-lucide-app-window",
-    packages: "i-lucide-package",
-    infrastructure: "i-lucide-server",
-    agents: "i-lucide-bot",
-} as const satisfies Record<SectionId, string>;
+const SECTION_ICONS = new Map<SectionId, string>([
+    ["workspace", "i-lucide-home"],
+    ["docs", "i-lucide-library"],
+    ...PROJECT_AREAS.map(({ id, icon }) => [id, icon] as const),
+    ["agents", "i-lucide-bot"],
+]);
 
 /** Ordered where the order carries meaning; anything new falls through to alphabetical. */
 const DOCS_GROUPS = ["concepts", "guides", "decisions", "audits", "workflows", "benchmarks"];
@@ -140,7 +143,19 @@ const place = (page: WikiPage, t: Translate): Placed => {
         };
     }
 
-    const area = segments[0] as SectionId;
+    const top = segments[0] ?? "";
+
+    // A folder with no section of its own, such as data/ or .github/, still lists under the workspace
+    if (!isSection(top)) {
+        return {
+            section: "workspace",
+            group: top,
+            groupLabel: toTitleCase(top.replace(/^\./, "")),
+            entry: { path, label: stripLeadingEmoji(title), kind },
+        };
+    }
+
+    const area = top;
     const group = segments[1] ?? area;
     const root = `/${segments.slice(0, 2).join("/")}`;
 
@@ -192,7 +207,7 @@ export const buildWiki = (pages: WikiPage[], t: Translate): WikiSection[] => {
         return {
             id,
             label: t(`wiki.sections.${id}.label`),
-            icon: SECTION_ICONS[id],
+            icon: SECTION_ICONS.get(id) ?? "",
             blurb: t(`wiki.sections.${id}.blurb`),
             groups,
         };
@@ -200,7 +215,7 @@ export const buildWiki = (pages: WikiPage[], t: Translate): WikiSection[] => {
 };
 
 /** The section and group a path sits in, for the breadcrumb above a page. */
-export const locate = (
+export const locateWikiEntry = (
     sections: WikiSection[],
     path: string,
 ): { section: WikiSection; group: WikiGroup; entry: WikiEntry } | null => {

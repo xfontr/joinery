@@ -1,18 +1,3 @@
-# Requests review by path, matching the workspace layout in the root README.
-# Last match wins, so the default up top is overridden by anything more specific below.
+# One owner for the whole workspace; add a path line only when a project gets a different reviewer.
 
 *                           @xfontr
-
-/apps/alba-tomico/         @xfontr
-/apps/huella-legal/        @xfontr
-/apps/marina-roustan/      @xfontr
-/apps/developer-portal/    @xfontr
-/apps/portfolio/               @xfontr
-
-/packages/configs/         @xfontr
-/packages/content/         @xfontr
-/packages/i18n/            @xfontr
-/packages/observability/   @xfontr
-
-/infrastructure/translations/  @xfontr
-/infrastructure/scripts/       @xfontr

@@ -3,6 +3,7 @@ import type { FormErrorWithId } from "@nuxt/ui";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ref, shallowRef } from "vue";
 import { useFormSubmission } from "./useFormSubmission";
+import type { FormPostStatus } from "./useFormPost";
 
 type Issue = "invalid" | "required";
 
@@ -18,7 +19,7 @@ const LEFT_ON_FORM: FormErrorWithId[] = [{ id: "v-1", name: "email", message: "i
 const challenge = vi.fn() as unknown as Challenge;
 
 const setUp = () => {
-    const status = ref<string>("idle");
+    const status = ref<FormPostStatus>("idle");
     const errors = ref<{ name?: string; message: Issue }[]>([]);
     const send = vi.fn(async () => {});
     const form = { setErrors: vi.fn(), getErrors: vi.fn(() => LEFT_ON_FORM) };

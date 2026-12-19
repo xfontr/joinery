@@ -8,6 +8,11 @@ on:
 permissions:
     contents: read
 
+# A newer push to a PR supersedes its run; master runs each finish, since red ones open an issue
+concurrency:
+    group: security-${{ github.ref }}
+    cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
     workflows:
         runs-on: ubuntu-latest

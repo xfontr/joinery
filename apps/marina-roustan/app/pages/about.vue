@@ -25,6 +25,8 @@ const { data: about } = await useAsyncData(`about-${locale.value}`, () =>
     queryCollection("about").where("stem", "=", `${locale.value}/about`).first(),
 );
 
+if (!about.value) throw createError({ status: 404, fatal: import.meta.client });
+
 useSeoMeta({
     title: `${t("intro.pageTitle")} - ${t("site.name")}`,
     description: about.value?.body[0],

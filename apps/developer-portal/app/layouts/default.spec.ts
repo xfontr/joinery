@@ -173,6 +173,30 @@ describe("default layout", () => {
         expect(wrapper.find("nav a[href='/audits']").exists()).toBe(true);
     });
 
+    it("keeps the rail mounted between two pages it unfolds the same way, so a keyboard user keeps focus", async () => {
+        serve({ decisions: [DECISION, { label: "0041 Split", to: "/decisions/0041-split" }] });
+        const wrapper = await open(DECISION.to);
+        const before = wrapper.find("[data-rail]").element;
+
+        await useRouter().push("/decisions/0041-split");
+        await flushPromises();
+
+        expect(wrapper.find("[data-rail]").element).toBe(before);
+    });
+
+    it("hands focus to the current page's link when a link in the rail moves to another app", async () => {
+        serve();
+        const wrapper = await mountSuspended(Layout, { route: "/", attachTo: document.body });
+        await flushPromises();
+        wrapper.find<HTMLElement>("nav a[href='/']").element.focus();
+
+        await useRouter().push("/coverage");
+        await flushPromises();
+
+        expect(document.activeElement?.getAttribute("href")).toBe("/coverage");
+        wrapper.unmount();
+    });
+
     it("leaves a page folded on its own landing, and unfolds it on a page below", async () => {
         serve({ projects: KINDS });
         const landing = await open("/projects");

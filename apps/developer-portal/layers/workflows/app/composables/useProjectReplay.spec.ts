@@ -14,7 +14,7 @@ const synced = {
 
 describe("useProjectReplay", () => {
     it("lands on the last day when the snapshot arrives after setup", () => {
-        const base = ref<ProjectView | undefined>(undefined);
+        const base = ref<ProjectView | null>(null);
         const replay = useProjectReplay(computed(() => base.value));
 
         base.value = synced;

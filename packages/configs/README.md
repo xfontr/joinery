@@ -111,7 +111,9 @@ export default playwright.createConfig({ port, command, env });
 - The server preload calls `recordServerConsole()` from `@joinery/configs/playwright/setup/server`,
   and teardown fails the run on anything the server logged. An app with vendors calls
   `fakeVendors(...handlers)` from [`setup/vendors`](./src/playwright/setup/vendors.ts) instead,
-  which also fails any request no MSW handler answers.
+  which also fails any request no MSW handler answers. A prerendered site calls
+  `serveStatic({ dir, base, trailingSlash })` from [`setup/static`](./src/playwright/setup/static.ts),
+  which serves the build as Cloudflare Pages does.
 - Helpers: [`utils/a11y`](./src/playwright/utils/a11y.ts) (`axeViolations`, asserted with `toEqual([])`) and
   [`utils/i18n`](./src/playwright/utils/i18n.ts) (`readMessages`, `createT`, `rawKeysIn`).
 - `@playwright/test` must stay a `catalog:` entry; a second resolved copy fails every spec.

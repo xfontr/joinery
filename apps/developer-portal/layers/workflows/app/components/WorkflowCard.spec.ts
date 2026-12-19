@@ -1,7 +1,9 @@
 import { mountSuspended } from "@nuxt/test-utils/runtime";
-import { describe, expect, it } from "vitest";
-import { assembleWorkflows } from "#layers/workflows/shared/workflows.ts";
+import { beforeEach, describe, expect, it } from "vitest";
+import { assembleWorkflows, projectCard } from "#layers/workflows/shared/workflows.ts";
 import WorkflowCard from "./WorkflowCard.vue";
+
+const MESSAGES = { workflowCard: { done: "{done} of {total} done" } };
 
 const TEMPLATE = {
     id: "site",
@@ -25,10 +27,14 @@ const VIEW = assembleWorkflows(
     {},
 ).projects[0];
 
+beforeEach(() => {
+    useNuxtApp().$i18n.mergeLocaleMessage("en", MESSAGES);
+});
+
 describe("WorkflowCard", () => {
     it("links to the project and counts what is done out of its blocks", async () => {
         if (!VIEW) throw new Error("the fixture project did not assemble");
-        const wrapper = await mountSuspended(WorkflowCard, { props: { project: VIEW } });
+        const wrapper = await mountSuspended(WorkflowCard, { props: { card: projectCard(VIEW) } });
 
         expect(wrapper.find("a").attributes("href")).toBe("/workflows/blog");
         expect(wrapper.text()).toContain("Website");

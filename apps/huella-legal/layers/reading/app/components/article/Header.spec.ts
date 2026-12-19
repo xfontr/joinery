@@ -56,7 +56,7 @@ describe("article header", () => {
 
         const kicker = wrapper.find("h1").element.previousElementSibling!;
 
-        expect(kicker.textContent).toContain("article.formats.comment");
+        expect(kicker.textContent).toContain("common.formats.one.comment");
         expect(kicker.textContent).not.toContain("Derecho penal");
     });
 });

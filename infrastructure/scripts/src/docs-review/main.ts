@@ -1,5 +1,3 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { at } from "../shared/adapters/git.ts";
 import { annotate, requireEnv, setOutput, summarise } from "../shared/adapters/actions.ts";
 import {
     createComment,
@@ -7,12 +5,11 @@ import {
     listComments,
     updateComment,
 } from "../shared/adapters/comments.ts";
+import { readFile, readRepoFile, repoFileExists, writeContext } from "./adapters/files.ts";
 import { changedFiles, diffOf, isText } from "./adapters/git.ts";
 import { planComment, RESOLVED_BODY } from "./domain/comment.ts";
 import { boundDocumentation, documentationPaths, isPublicSurface } from "./domain/context.ts";
 
-/** The prompt file in `.github/prompts/docs-review.prompt.yml` reads its inputs from here. */
-const CONTEXT_DIR = ".github/docs-review-context";
 const MAX_DIFF_CHARACTERS = 60_000;
 const MAX_DOCUMENTATION_CHARACTERS = 30_000;
 const HEADING = "### Focused documentation review\n";
@@ -26,13 +23,8 @@ const skip = (reason: string, summary: string): void => {
 export const prepare = (): void => {
     const base = requireEnv("BASE_SHA");
     const head = requireEnv("HEAD_SHA");
-    const write = (name: string, content: string): void =>
-        writeFileSync(at(CONTEXT_DIR, name), content);
-
-    mkdirSync(at(CONTEXT_DIR), { recursive: true });
-
     const changed = changedFiles(base, head);
-    write("changed-files.txt", `${changed.join("\n")}\n`);
+    writeContext("changed-files.txt", `${changed.join("\n")}\n`);
 
     const relevant = changed.filter(isPublicSurface);
     if (relevant.length === 0) {
@@ -48,19 +40,19 @@ export const prepare = (): void => {
         head,
         relevant.filter((file) => isText(base, head, file)),
     );
-    write("diff.patch", diff);
+    writeContext("diff.patch", diff);
     if (diff.length > MAX_DIFF_CHARACTERS) {
         const size = `${diff.length} characters, above the ${MAX_DIFF_CHARACTERS}-character review bound.`;
         skip(`The relevant diff is ${size}`, `the relevant diff is ${size}`);
         return;
     }
 
-    const documents = documentationPaths(changed, (path) => existsSync(at(path))).map((path) => ({
+    const documents = documentationPaths(changed, repoFileExists).map((path) => ({
         path,
-        content: readFileSync(at(path), "utf8"),
+        content: readRepoFile(path),
     }));
     const { text, truncated } = boundDocumentation(documents, MAX_DOCUMENTATION_CHARACTERS);
-    write("documentation.txt", text);
+    writeContext("documentation.txt", text);
 
     setOutput("eligible", "true");
     setOutput("skip_reason", "");
@@ -82,7 +74,7 @@ const removeOrResolve = (repo: string, id: number): void => {
 export const comment = (): void => {
     const repo = requireEnv("GITHUB_REPOSITORY");
     const pr = requireEnv("PR_NUMBER");
-    const response = readFileSync(requireEnv("RESPONSE_FILE"), "utf8");
+    const response = readFile(requireEnv("RESPONSE_FILE"));
     const plan = planComment(response, listComments(repo, pr));
 
     switch (plan.kind) {

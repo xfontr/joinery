@@ -3,7 +3,8 @@ import {
     sortDecisions,
     type DecisionSort,
 } from "#layers/decisions/shared/decisionReports.ts";
-import type { DecisionOutcome, DecisionStatus } from "#layers/snapshot/shared/decisions.ts";
+import type { DecisionOutcome } from "#layers/snapshot/shared/types/DecisionOutcome.ts";
+import type { DecisionStatus } from "#layers/snapshot/shared/types/DecisionStatus.ts";
 
 /** Every collected decision and the filtered, sorted slice the list shows. */
 export const useDecisionList = () => {

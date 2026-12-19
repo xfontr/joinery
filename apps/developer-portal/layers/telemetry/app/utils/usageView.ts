@@ -371,7 +371,7 @@ export const failureCauseRows = ({ scripts }: Pick<UsageArtifact, "scripts">): F
                 crashes: Object.entries(usage.errors ?? {})
                     .map(([kind, count]) => `${kind} ×${count}`)
                     .join(" · "),
-                unknown: usage.runs - classified,
+                unknown: usage.recent - classified,
             };
         })
         .filter((row) => row.refused + row.usage + row.crash > 0)

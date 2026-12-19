@@ -1,13 +1,8 @@
 import { defineEventHandler } from "h3";
 import type { MetricsArtifact } from "#layers/snapshot/shared/types/MetricsArtifact.ts";
 import type { ProjectsArtifact } from "#layers/snapshot/shared/types/ProjectsArtifact.ts";
+import { PROJECT_AREAS, areaOf, folderOf } from "#layers/snapshot/shared/projectAreas.ts";
 import { readArtifact } from "#layers/snapshot/server/utils/store.ts";
-
-const KINDS = [
-    { id: "apps", labelKey: "app.menu.kinds.apps", icon: "i-lucide-app-window" },
-    { id: "packages", labelKey: "app.menu.kinds.packages", icon: "i-lucide-package" },
-    { id: "infrastructure", labelKey: "app.menu.kinds.infrastructure", icon: "i-lucide-server" },
-] as const;
 
 /** The sidebar's submenu: each kind with its count, holding its projects with their line coverage. */
 export default defineEventHandler(async () => {
@@ -20,21 +15,21 @@ export default defineEventHandler(async () => {
         (metrics?.projects ?? []).map((project) => [project.root, project.coverageLinesPct]),
     );
 
-    const kinds = KINDS.map((kind) => {
-        const members = nodes.filter((node) => node.root.startsWith(`${kind.id}/`));
+    const kinds = PROJECT_AREAS.map((area) => {
+        const members = nodes.filter((node) => areaOf(node.root) === area.id);
 
         return {
-            labelKey: kind.labelKey,
-            icon: kind.icon,
-            to: `/projects?kind=${kind.id}`,
+            labelKey: `app.menu.kinds.${area.id}`,
+            icon: area.icon,
+            to: `/projects?kind=${area.id}`,
             badge: String(members.length),
             children: members.map((node) => {
-                const folder = node.root.split("/").at(-1) ?? node.root;
+                const folder = folderOf(node.root);
                 const pct = coverage.get(node.root) ?? null;
 
                 return {
                     label: folder,
-                    icon: kind.icon,
+                    icon: area.icon,
                     to: `/projects/${folder}`,
                     badge: pct === null ? "—" : `${Math.round(pct)}%`,
                     coverage: pct,

@@ -32,6 +32,7 @@ whole.
 
 ```
 index.ts            dispatches setup | sync | next | file | drop
+liveIssues.ts       the milestone's issues, read from GitHub now
 adapters/gh.ts      the milestone GraphQL query, labels, issue creation and closing
 adapters/git.ts     commit dates and subjects
 adapters/files.ts   project and template YAML, the snapshot

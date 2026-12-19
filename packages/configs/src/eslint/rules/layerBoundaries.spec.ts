@@ -119,6 +119,17 @@ ruleTester.run("layer-boundaries", layerBoundaries, {
         },
         {
             code: "useWorkflows();",
+            filename: "/repo/app/layers/audits/app/webserver/format.ts",
+            options: OPTIONS,
+            errors: [
+                {
+                    messageId: "featureToFeature",
+                    data: { target: "workflows", cores: "design, snapshot", kit: KIT_PATHS },
+                },
+            ],
+        },
+        {
+            code: "useWorkflows();",
             filename: "/unprepared/layers/audits/app/utils/format.ts",
             options: OPTIONS,
             errors: [{ messageId: "unprepared" }],

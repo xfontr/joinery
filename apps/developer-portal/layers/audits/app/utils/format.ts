@@ -1,4 +1,5 @@
-import type { AuditState, FindingStatus } from "#layers/snapshot/shared/audits.ts";
+import type { AuditState } from "#layers/snapshot/shared/types/AuditState.ts";
+import type { FindingStatus } from "#layers/snapshot/shared/types/FindingStatus.ts";
 import type { Tone } from "~/types/Tone";
 
 const FINDING_STATUS_TONES = {

@@ -10,7 +10,7 @@ import type { ProjectMetrics } from "#layers/snapshot/shared/types/ProjectMetric
 import type { ProjectNode } from "#layers/snapshot/shared/types/ProjectNode.ts";
 import type { ProjectsArtifact } from "#layers/snapshot/shared/types/ProjectsArtifact.ts";
 import type { UsageArtifact } from "#layers/snapshot/shared/types/UsageArtifact.ts";
-import { assembleWorkflows } from "#layers/workflows/shared/workflows.ts";
+import { assembleWorkflows, workflowIndex } from "#layers/workflows/shared/workflows.ts";
 import type { DashboardLayout } from "~/utils/dashboardLayout";
 import Page from "./index.vue";
 import en from "../../i18n/locales/en.json";
@@ -60,7 +60,7 @@ const app = (name: string): ProjectNode => ({
 
 const serve = (artifacts: Artifacts, workflows = assembleWorkflows([], [], {})) => {
     snapshot.artifacts = artifacts;
-    serveEndpoint("/api/workflows", () => workflows);
+    serveEndpoint("/api/workflows", () => workflowIndex(workflows));
 };
 
 const open = async () => {

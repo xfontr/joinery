@@ -142,10 +142,12 @@ export const isGroupEnabled = (
     return group ? switchedOn(group, project) : true;
 };
 
+/** Kept in step with `readMap` in the scripts' `workflow/domain/filing.ts`, which files what this shows. */
 const isDemanded = (capability: Capability, project: Project, template: Template): boolean =>
     project.extras.some(
         (extra) =>
-            extra.dependsOn.includes(capability.id) &&
+            (extra.dependsOn.includes(capability.id) ||
+                extra.dependsOn.includes(`${STAGE_NEED_PREFIX}${capability.stage}`)) &&
             isGroupEnabled(extra.group, project, template),
     );
 
@@ -235,7 +237,9 @@ export const featuresOf = (project: Project, template: Template): Feature[] => {
                 id: capability.id,
                 title: capability.title,
                 summary: capability.summary,
-                enabled: switchedOn(capability, project),
+                enabled:
+                    isGroupEnabled(capability.group, project, template) &&
+                    switchedOn(capability, project),
                 ...priced([capability]),
                 within: template.groups.some((g) => g.id === capability.group && g.optional)
                     ? capability.group

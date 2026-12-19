@@ -73,7 +73,6 @@ export const main = async ({ positionals }: Args): Promise<void> => {
 
     out.end(`pnpm --filter ${project.name} run dev`);
 
-    // `null` means Ctrl+C, not a failure — avoids pnpm's ELIFECYCLE noise on top of a normal stop.
     const status = dev(project.name);
     if (status) process.exitCode = status;
 };

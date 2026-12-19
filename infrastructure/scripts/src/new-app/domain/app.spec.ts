@@ -75,6 +75,16 @@ describe("appFiles", () => {
         expect(manifestOf(SPECS.tool).dependencies).not.toHaveProperty("@joinery/nuxt");
     });
 
+    it("keeps a tool's description out of its page template, where `<` or `{{` would be read as markup", () => {
+        const page = appFiles({ ...SPECS.tool, description: "a {{ x }} </script> tool" })[
+            "app/pages/index.vue"
+        ];
+
+        expect(page).toContain("<h1>{{ title }}</h1>");
+        expect(page).not.toContain("</script> tool");
+        expect(page).not.toContain("<h1>a {{ x }}");
+    });
+
     it.each(["site", "static"] as const)(
         "gives a %s app the baseline and the i18n it reads, listed before it",
         (kind) => {

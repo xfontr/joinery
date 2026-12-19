@@ -32,6 +32,12 @@ describe("GraphEdges", () => {
         expect(wrapper.text()).toContain("@joinery/configs");
     });
 
+    it("links a project to its page, which the map offers only to a pointer", async () => {
+        const wrapper = await mountSuspended(Edges, { props: { projects: [UI] } });
+
+        expect(wrapper.find("a").attributes("href")).toBe("/projects/ui");
+    });
+
     it("calls a project with no edges a leaf", async () => {
         const wrapper = await mountSuspended(Edges, {
             props: { projects: [{ ...UI, dependsOn: [] }] },

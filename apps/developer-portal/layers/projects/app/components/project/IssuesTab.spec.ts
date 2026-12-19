@@ -29,9 +29,23 @@ beforeEach(() => {
 });
 
 describe("ProjectIssuesTab", () => {
+    it("shows why GitHub couldn't be read, instead of saying there are no issues", async () => {
+        const wrapper = await mountSuspended(IssuesTab, {
+            props: { issues: [], read: true, error: "API rate limit exceeded", area: "package:ui" },
+        });
+
+        expect(wrapper.text()).toContain("API rate limit exceeded");
+        expect(wrapper.text()).not.toContain("No open issue");
+    });
+
     it("links each issue to GitHub with its number and age", async () => {
         const wrapper = await mountSuspended(IssuesTab, {
-            props: { issues: [{ ...ISSUE, age: "3d" }], read: true, area: "package:ui" },
+            props: {
+                issues: [{ ...ISSUE, age: "3d" }],
+                read: true,
+                error: null,
+                area: "package:ui",
+            },
         });
 
         const link = wrapper.find("a");
@@ -41,7 +55,7 @@ describe("ProjectIssuesTab", () => {
 
     it("says nothing is filed only once GitHub has answered", async () => {
         const reading = await mountSuspended(IssuesTab, {
-            props: { issues: [], read: false, area: "package:ui" },
+            props: { issues: [], read: false, error: null, area: "package:ui" },
         });
 
         expect(reading.text()).not.toContain("No open issue is labelled package:ui");
@@ -49,7 +63,7 @@ describe("ProjectIssuesTab", () => {
 
     it("names the label it looked under when GitHub answers with none", async () => {
         const wrapper = await mountSuspended(IssuesTab, {
-            props: { issues: [], read: true, area: "package:ui" },
+            props: { issues: [], read: true, error: null, area: "package:ui" },
         });
 
         expect(wrapper.text()).toContain("package:ui");

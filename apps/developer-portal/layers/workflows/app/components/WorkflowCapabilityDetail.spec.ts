@@ -26,9 +26,6 @@ const MESSAGES = {
             notePlaceholder: "Why, in one line",
             skip: "Skip",
         },
-        switch: {
-            on: "On for this project",
-        },
         why: {
             blocked: "Blocked: it waits on {waiting}.",
             canFile: "Nothing it needs is undecided, so its tickets can be filed now.",
@@ -130,21 +127,16 @@ describe("WorkflowCapabilityDetail", () => {
         expect(wrapper.text()).toContain("Moderate in the CMS");
     });
 
-    it("offers the switch only for an optional capability, and only when editable, beside its state", async () => {
+    it("marks an optional block and leaves a required one unmarked", async () => {
         const optional = await mountSuspended(WorkflowCapabilityDetail, {
-            props: { capability: capabilityWith([]), editable: true },
-        });
-        const required = await mountSuspended(WorkflowCapabilityDetail, {
-            props: { capability: capabilityWith([], false), editable: true },
-        });
-        const readOnly = await mountSuspended(WorkflowCapabilityDetail, {
             props: { capability: capabilityWith([]) },
         });
+        const required = await mountSuspended(WorkflowCapabilityDetail, {
+            props: { capability: capabilityWith([], false) },
+        });
 
-        expect(optional.find("[role='switch']").exists()).toBe(true);
-        expect(optional.text()).toContain("Waits");
-        expect(required.find("[role='switch']").exists()).toBe(false);
-        expect(readOnly.find("[role='switch']").exists()).toBe(false);
+        expect(optional.text()).toContain("Optional");
+        expect(required.text()).not.toContain("Optional");
     });
 
     it("shows where to start and when it is done without a click", async () => {

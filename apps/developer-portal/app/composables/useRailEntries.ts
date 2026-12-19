@@ -1,17 +1,14 @@
 import type { NavigationMenuItem } from "@nuxt/ui";
 import type { ComputedRef } from "vue";
-import { appEntries, locate } from "~/utils/apps";
 import { menuLabel } from "~/utils/menuLabel";
 import type { MenuRow } from "~/types/MenuRow";
-import type { NavLink } from "~/types/NavLink";
 
 /** The rail's nav tree: each app, its entries with their badges, and the rows each `menu` route answers. */
 export const useRailEntries = (
     figures: ComputedRef<Record<string, { badge?: { label: string; class: string } }>>,
 ) => {
-    const { nav }: { nav: Record<string, NavLink | undefined> } = useAppConfig();
+    const { nav, apps, here } = useHere();
     const { t } = useI18n();
-    const apps = appEntries(nav, t);
     const route = useRoute();
 
     const menus: Record<string, Ref<MenuRow[]>> = {};
@@ -24,8 +21,6 @@ export const useRailEntries = (
         }
     }
 
-    const here = computed(() => locate(apps, route.path));
-
     const holds = (row: MenuRow): boolean => row.to === route.fullPath || row.to === route.path;
 
     const toItem = (row: MenuRow): NavigationMenuItem => ({
@@ -37,6 +32,15 @@ export const useRailEntries = (
             row.badge === undefined
                 ? undefined
                 : { label: row.badge, class: toneClass(coverageTone(row.coverage)) },
+    });
+
+    const unfoldsBelow = (entry: { key: string; to: string }): boolean =>
+        here.value?.entry.key === entry.key && route.path !== entry.to;
+
+    /** Which app and page the rail unfolds for the current route; it changes only when they do. */
+    const unfolded = computed(() => {
+        const entry = here.value?.app.entries.find(unfoldsBelow);
+        return `${here.value?.app.id ?? ""}/${entry?.key ?? ""}`;
     });
 
     const menuSections = (rows: MenuRow[]): NavigationMenuItem[] =>
@@ -65,8 +69,7 @@ export const useRailEntries = (
                               to: entry.to,
                               value: entry.key,
                               active: here.value?.entry.key === entry.key,
-                              defaultOpen:
-                                  here.value?.entry.key === entry.key && route.path !== entry.to,
+                              defaultOpen: unfoldsBelow(entry),
                               badge: figures.value[entry.key]?.badge,
                               children: children.length === 0 ? undefined : children,
                           };
@@ -75,5 +78,5 @@ export const useRailEntries = (
         }),
     );
 
-    return { apps, menus, items };
+    return { apps, menus, items, unfolded };
 };

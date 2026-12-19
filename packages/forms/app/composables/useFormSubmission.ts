@@ -2,6 +2,7 @@ import type { FormRequest } from "../../shared/types/FormRequest";
 import type { Challenge } from "../types/Challenge";
 import type { FormError, FormErrorWithId, FormInputEvents } from "@nuxt/ui";
 import { useErrorSummary } from "./useErrorSummary";
+import type { FormPostStatus } from "./useFormPost";
 
 interface ErrorTarget {
     setErrors(errors: FormError[]): void;
@@ -9,7 +10,7 @@ interface ErrorTarget {
 }
 
 interface Options<Request extends Pick<FormRequest, "honeypot">, Issue extends string> {
-    status: Readonly<Ref<string>>;
+    status: Readonly<Ref<FormPostStatus>>;
     errors: Readonly<Ref<readonly { name?: string; message: Issue }[]>>;
     send: (request: Request, challenge: Challenge) => Promise<void>;
     message: (issue: Issue) => string;

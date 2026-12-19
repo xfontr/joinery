@@ -372,11 +372,12 @@ describe("failureCauseRows", () => {
         const rows = failureCauseRows({
             scripts: {
                 workflow: usage({
-                    runs: 10,
+                    runs: 30,
+                    recent: 10,
                     outcomes: { ok: 4, refused: 3, crash: 1 },
                     errors: { "gh:exit": 1 },
                 }),
-                map: usage({ runs: 5, outcomes: { ok: 3, finding: 2 } }),
+                map: usage({ runs: 5, recent: 5, outcomes: { ok: 3, finding: 2 } }),
             },
         });
 

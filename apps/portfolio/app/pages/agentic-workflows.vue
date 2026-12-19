@@ -14,7 +14,7 @@
                     :key="step"
                     class="flex flex-col gap-4 border-t border-default pt-5 pb-8 md:border-t-0 md:px-5 md:first:pl-0"
                 >
-                    <span class="font-mono text-meta text-muted">0{{ index + 1 }}</span>
+                    <span class="font-mono text-meta text-muted">{{ stepNumber(index) }}</span>
                     <span class="text-heading text-highlighted">
                         {{ $t(`agenticWorkflows.steps.${step}.title`) }}
                     </span>
@@ -38,7 +38,7 @@
         </div>
         <TermList :items="templates" grid class="border-t border-accented" />
         <ULink raw :to="WORKFLOWS" class="mt-8 inline-block link">
-            {{ $t("agenticWorkflows.templates.all") }} ↗
+            {{ $t("agenticWorkflows.templates.all") }} <LinkArrow />
         </ULink>
     </UContainer>
 </template>

@@ -1,6 +1,6 @@
 import type { BadgeProps } from "@nuxt/ui";
 import { isApplied, isPending, isReviewRequested } from "../../shared/rules.ts";
-import type { Item } from "#shared/types/Item.ts";
+import type { ItemSummary } from "#shared/types/ItemSummary.ts";
 
 export const ITEM_FILTERS = [
     "all",
@@ -15,24 +15,26 @@ export const ITEM_FILTERS = [
 ] as const;
 export type ItemFilter = (typeof ITEM_FILTERS)[number];
 
-type Reviewable = Pick<Item, "proposal" | "state">;
+type Reviewable = Pick<ItemSummary, "proposal" | "state">;
+
+type Translate = (key: string, params?: Record<string, unknown>) => string;
 
 /** The one badge that best says where an item stands, most decisive state first. */
-export const itemBadge = ({
-    state,
-    proposal,
-}: Reviewable): { label: string; color: BadgeProps["color"] } => {
-    if (state.drift) return { label: "drift", color: "warning" };
-    if (state.applied && !state.restored) return { label: "applied", color: "primary" };
-    if (state.rejected) return { label: "rejected", color: "error" };
-    if (!proposal) return { label: "no change", color: "neutral" };
+export const itemBadge = (
+    { state, proposal }: Reviewable,
+    t: Translate,
+): { label: string; color: BadgeProps["color"] } => {
+    if (state.drift) return { label: t("badge.drift"), color: "warning" };
+    if (state.applied && !state.restored) return { label: t("badge.applied"), color: "primary" };
+    if (state.rejected) return { label: t("badge.rejected"), color: "error" };
+    if (!proposal) return { label: t("badge.noChange"), color: "neutral" };
 
-    const suffix = state.restored ? " · restored" : "";
+    const level =
+        state.level === "confirmed" || state.level === "seen" ? state.level : "unreviewed";
+    const label = t(`badge.${level}`);
+    const color = ({ confirmed: "success", seen: "info", unreviewed: "neutral" } as const)[level];
 
-    if (state.level === "confirmed") return { label: `confirmed${suffix}`, color: "success" };
-    if (state.level === "seen") return { label: `seen${suffix}`, color: "info" };
-
-    return { label: `unreviewed${suffix}`, color: "neutral" };
+    return { label: state.restored ? t("badge.restored", { state: label }) : label, color };
 };
 
 export const matchesFilter = (item: Reviewable, filter: ItemFilter): boolean => {

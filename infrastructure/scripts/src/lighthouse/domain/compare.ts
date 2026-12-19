@@ -1,4 +1,4 @@
-import type { Comment } from "../../shared/domain/comments.ts";
+import { ownComments, type Comment } from "../../shared/domain/comments.ts";
 
 interface ResourceItem {
     resourceType: string;
@@ -104,7 +104,4 @@ export const commentBody = ({ app, baseline, preview, before, after }: Compariso
 
 /** The comment an earlier run of this workflow left for the same app, if any. */
 export const ownComment = (comments: Comment[], app: string): Comment | undefined =>
-    comments.find(
-        (comment) =>
-            comment.author === "github-actions[bot]" && comment.body.startsWith(markerOf(app)),
-    );
+    ownComments(comments, markerOf(app))[0];

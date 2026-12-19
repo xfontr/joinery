@@ -1,7 +1,18 @@
+import es from "./i18n/locales/es.json";
+import { PORTRAIT, SITE_NAME } from "./shared/constants";
+
 // `@nuxtjs/i18n` imports this too, and loading both at once trips a Node ESM-loader assert
 await import("vue-router/unplugin");
 
 const SITE_URL = "https://marinaroustan.com";
+
+// The Spanish paths of the pages `nav` names; `e2e/seo.spec.ts` fails once one stops answering
+const LLMS_PAGES = {
+    therapies: "/terapias/",
+    about: "/sobre-mi/",
+    posts: "/publicaciones/",
+    contact: "/contacto/",
+} as const;
 
 export default defineNuxtConfig({
     compatibilityDate: "2025-01-15",
@@ -30,6 +41,7 @@ export default defineNuxtConfig({
             { code: "fr", language: "fr-FR", name: "Français", file: "fr.json" },
         ],
         defaultLocale: "es",
+        // Unset, the module warns in the browser console on every page
         baseUrl: SITE_URL,
         strategy: "prefix_except_default",
         customRoutes: "meta",
@@ -55,7 +67,7 @@ export default defineNuxtConfig({
 
     app: {
         head: {
-            title: "Marina Roustan",
+            title: SITE_NAME,
             titleTemplate: "%s",
             link: [
                 { rel: "icon", href: "/favicon.ico", sizes: "32x32" },
@@ -76,7 +88,7 @@ export default defineNuxtConfig({
     // `NUXT_SITE_ENV` overrides `env`, and anything but `production` is served `noindex`
     site: {
         url: SITE_URL,
-        name: "Marina Roustan",
+        name: SITE_NAME,
         trailingSlash: true,
         env: "preview",
     },
@@ -95,42 +107,24 @@ export default defineNuxtConfig({
     schemaOrg: {
         identity: {
             type: "Person",
-            name: "Marina Roustan",
-            description: "Psicóloga clínica en Barcelona. Colegiada 7538 COPC.",
-            image: "/media/2022/04/marina-roustan-psicologa-barcelona.png",
+            name: SITE_NAME,
+            description: es.schemaOrg.description,
+            image: PORTRAIT,
         },
     },
 
     llms: {
         domain: SITE_URL,
-        title: "Marina Roustan",
-        description:
-            "Psicóloga clínica en Barcelona: terapia individual, de pareja y de grupo, psicología forense y ayuda a quien vive un cáncer.",
+        title: SITE_NAME,
+        description: es.llms.description,
         sections: [
             {
-                title: "Secciones",
-                links: [
-                    {
-                        title: "Terapias",
-                        description: "En qué puede ayudar la terapia y cómo trabaja la consulta",
-                        href: `${SITE_URL}/terapias/`,
-                    },
-                    {
-                        title: "Sobre mí",
-                        description: "Formación, trayectoria y publicaciones",
-                        href: `${SITE_URL}/sobre-mi/`,
-                    },
-                    {
-                        title: "Publicaciones",
-                        description: "Artículos sobre terapia, cáncer, familia y ética",
-                        href: `${SITE_URL}/publicaciones/`,
-                    },
-                    {
-                        title: "Contacto",
-                        description: "Pedir cita o escribir a la consulta",
-                        href: `${SITE_URL}/contacto/`,
-                    },
-                ],
+                title: es.llms.sections,
+                links: Object.entries(LLMS_PAGES).map(([key, path]) => ({
+                    title: es.nav[key as keyof typeof LLMS_PAGES],
+                    description: es.llms[key as keyof typeof LLMS_PAGES],
+                    href: `${SITE_URL}${path}`,
+                })),
             },
         ],
     },

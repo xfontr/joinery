@@ -1,11 +1,11 @@
 <template>
     <section
-        id="comentarios"
-        aria-labelledby="comentarios-titulo"
+        :id="PAGE_ANCHORS.comments"
+        :aria-labelledby="titleId"
         class="flex max-w-measure flex-col gap-8 border-t-2 border-inverted pt-6 print:hidden"
     >
         <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-            <h2 id="comentarios-titulo" class="font-serif text-h3 text-highlighted">
+            <h2 :id="titleId" class="font-serif text-h3 text-highlighted">
                 {{ $t("commentsSection.title", { count: comments?.count }, comments?.count ?? 0) }}
             </h2>
             <ListingSortSelect v-if="sortable" v-model="sort" :copy="sortCopy" />
@@ -45,6 +45,7 @@ const props = defineProps<Props>();
 const SORTABLE_FROM = 5;
 
 const { t } = useI18n();
+const titleId = useId();
 
 const replyTo = ref<ReaderComment>();
 const sort = ref<"newest" | "oldest">("oldest");

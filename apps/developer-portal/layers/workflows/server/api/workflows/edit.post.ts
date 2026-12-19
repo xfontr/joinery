@@ -14,7 +14,7 @@ export default defineEventHandler(async (event) => {
 
     const problem = await applyEdit(await readBody<unknown>(event));
 
-    if (problem !== null) throw createError({ statusCode: 422, statusMessage: problem });
+    if (problem !== null) throw createError({ statusCode: 422, data: problem });
 
     return { ok: true };
 });

@@ -3,6 +3,7 @@ import { axeViolations } from "@joinery/configs/playwright/utils/a11y";
 import { expect, NOT_FOUND_DOCUMENT, test } from "@joinery/configs/playwright/utils/test";
 import { t } from "./copy.ts";
 import { SUBJECT } from "./fakes.ts";
+import { settled } from "./settled.ts";
 
 // The header switches to the slideover below Tailwind's `lg`
 const DESKTOP = 1024;
@@ -119,7 +120,9 @@ test(
 test("an open header dropdown has no WCAG AA violations", { tag: "@desktop" }, async ({ page }) => {
     await page.goto("/");
     await openDropdown(page, "Publicaciones");
-    await expect(page.getByRole("list", { name: t("navPublicationsPanel.latest") })).toBeVisible();
+    const latest = page.getByRole("list", { name: t("navPublicationsPanel.latest") });
+    await expect(latest).toBeVisible();
+    await settled(page.locator("[data-slot=viewport]", { has: latest }));
 
     expect(await axeViolations(page)).toEqual([]);
 });

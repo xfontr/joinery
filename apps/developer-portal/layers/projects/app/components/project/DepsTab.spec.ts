@@ -4,15 +4,11 @@ import type { OutdatedPackage } from "#layers/snapshot/shared/types/OutdatedPack
 import DepsTab from "./DepsTab.vue";
 
 const MESSAGES = {
-    projectDepsTab: {
-        columns: {
-            current: "Current",
-            latest: "Latest",
-            package: "Package",
-            wanted: "Wanted",
-        },
-        current: "Everything is current.",
+    outdatedTable: {
         deprecated: "deprecated",
+    },
+    projectDepsTab: {
+        current: "Everything is current.",
         meta: "pnpm outdated · collected {age} · advisories are workspace-wide",
         title: "Outdated dependencies",
     },

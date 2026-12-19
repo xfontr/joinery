@@ -8,8 +8,11 @@ const features = vi.hoisted(() => ({
     security: { setup: vi.fn() },
 }));
 
+const kit = vi.hoisted(() => ({ hasNuxtModule: vi.fn(() => true) }));
+
 vi.mock("@nuxt/kit", () => ({
     defineNuxtModule: (definition: unknown) => definition,
+    hasNuxtModule: kit.hasNuxtModule,
     createResolver: () => ({ resolve: (path: string) => path }),
 }));
 vi.mock("#features/env/module", () => ({ default: features.env }));
@@ -50,6 +53,13 @@ describe("the baseline module", () => {
             "/robots": {},
         });
         expect(features.seo.dependencies).toHaveBeenCalledWith({ sitemap: true });
+    });
+
+    it("fails the build when a feature that reads `$i18n` is on without @nuxtjs/i18n", () => {
+        kit.hasNuxtModule.mockReturnValueOnce(false);
+
+        expect(() => setup({ errorHead: true, security: true }, NUXT)).toThrow(/errorHead/);
+        expect(features.security.setup).not.toHaveBeenCalled();
     });
 
     it("installs nothing for an app with no `joinery` key", () => {

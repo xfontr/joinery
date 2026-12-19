@@ -1,6 +1,4 @@
 export default defineAppConfig({
-    portalUrl: "https://xifre.dev/portal",
-
     ui: {
         container: {
             // The stock `sm:px-6 lg:px-8` outlive a `md:`-only override, so both steps are restated

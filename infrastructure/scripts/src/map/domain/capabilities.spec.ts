@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
 import type { Capability, Doc } from "./capabilities.ts";
-import { documentedBy, mentions, projectCommands, rootCommands, skills } from "./capabilities.ts";
+import {
+    documentedBy,
+    helperScripts,
+    mentions,
+    projectCommands,
+    rootCommands,
+    skills,
+} from "./capabilities.ts";
 
 const command = (invocation: string, source: string, token: string): Capability => ({
     kind: "command",
@@ -50,7 +57,14 @@ describe("rootCommands", () => {
 describe("projectCommands", () => {
     it("drops the targets every project declares, leaving only what is specific to one", () => {
         const rows = projectCommands(
-            [{ root: "packages/ui", name: "@joinery/ui", scripts: ["lint", "test", "storybook"] }],
+            [
+                {
+                    root: "packages/ui",
+                    name: "@joinery/ui",
+                    scripts: ["lint", "test", "storybook"],
+                    helpers: [],
+                },
+            ],
             [],
         );
 
@@ -61,11 +75,50 @@ describe("projectCommands", () => {
 
     it("drops a script the root already exposes, so one capability never gets two invocations", () => {
         const rows = projectCommands(
-            [{ root: "infrastructure/scripts", name: "@joinery/scripts", scripts: ["issue:add"] }],
+            [
+                {
+                    root: "infrastructure/scripts",
+                    name: "@joinery/scripts",
+                    scripts: ["issue:add"],
+                    helpers: [],
+                },
+            ],
             ["issue:add"],
         );
 
         expect(rows).toEqual([]);
+    });
+
+    it("drops a helper script, which runs nothing on its own", () => {
+        const rows = projectCommands(
+            [
+                {
+                    root: "infrastructure/scripts",
+                    name: "@joinery/scripts",
+                    scripts: ["cli"],
+                    helpers: ["cli"],
+                },
+            ],
+            [],
+        );
+
+        expect(rows).toEqual([]);
+    });
+});
+
+describe("helperScripts", () => {
+    it("names the runner the package's other scripts call, so it never reads as a capability", () => {
+        expect(
+            helperScripts({
+                cli: "node --disable-warning=ExperimentalWarning",
+                coverage: "pnpm --silent cli src/coverage-report/index.ts",
+                "cli:extra": "node other.ts",
+            }),
+        ).toEqual(["cli"]);
+    });
+
+    it("keeps a script that only a longer-named sibling's text happens to contain", () => {
+        expect(helperScripts({ test: "vitest", "test:dev": "pnpm test:watch" })).toEqual([]);
     });
 });
 

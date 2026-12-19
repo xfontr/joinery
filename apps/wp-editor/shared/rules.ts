@@ -1,6 +1,8 @@
+import { decodeHTML } from "entities";
 import { Refusal } from "./refusal.ts";
 import type { Changeset } from "./types/Changeset.ts";
 import type { Item } from "./types/Item.ts";
+import type { ItemSummary } from "./types/ItemSummary.ts";
 import type { ItemState } from "./types/ItemState.ts";
 import type { Proposal } from "./types/Proposal.ts";
 import type { ReviewLevel } from "./types/ReviewLevel.ts";
@@ -33,11 +35,27 @@ export const nextChangesetId = (existing: Changeset[], title: string): string =>
 export const openBlocker = (existing: Changeset[], override: boolean): Changeset | null =>
     override ? null : (existing.find(({ status }) => status === "open") ?? null);
 
+/** Why undoing a rejection can't go ahead: it would reopen `id` while another changeset is open. */
+export const unrejectBlocker = (
+    changesets: Pick<Changeset, "id" | "status">[],
+    id: string,
+    state: Pick<ItemState, "applied">,
+): string | null => {
+    const other = changesets.find(
+        (changeset) => changeset.status === "open" && changeset.id !== id,
+    );
+    const reopens = !state.applied && changesets.find((c) => c.id === id)?.status === "closed";
+
+    return other && reopens
+        ? `Undoing this reopens ${id}, but ${other.id} is open; finish it first.`
+        : null;
+};
+
 /** Has a proposal that is neither rejected nor live; a restored article is pending again. */
-export const isPending = ({ proposal, state }: Pick<Item, "proposal" | "state">): boolean =>
+export const isPending = ({ proposal, state }: Pick<ItemSummary, "proposal" | "state">): boolean =>
     proposal !== null && !state.rejected && !(state.applied && !state.restored);
 
-export const isApplied = ({ state }: Pick<Item, "state">): boolean =>
+export const isApplied = ({ state }: Pick<ItemSummary, "state">): boolean =>
     !!state.applied && !state.restored;
 
 /** The live `modified_gmt` if nothing but this tool wrote the article since the pull. */
@@ -69,7 +87,7 @@ export const reject = (state: ItemState): ItemState => ({ ...state, rejected: tr
 
 export const unreject = (state: ItemState): ItemState => ({ ...state, rejected: undefined });
 
-export const isReviewRequested = ({ proposal }: Pick<Item, "proposal">): boolean =>
+export const isReviewRequested = ({ proposal }: Pick<ItemSummary, "proposal">): boolean =>
     !!proposal?.reviewRequested;
 
 /** Why an empty queue, the review gate or drift keeps bulk apply shut, or null when none do. */
@@ -165,9 +183,19 @@ export const appliedText = ({
     excerpt: proposal.excerpt ?? base.excerpt,
 });
 
+// WordPress re-encodes entities and line endings on save, so a landed write rarely matches byte for byte
+const settled = (value: string): string =>
+    decodeHTML(value)
+        .split(/\r?\n/)
+        .map((line) => line.trimEnd())
+        .join("\n")
+        .trim();
+
 /** Whether WordPress already holds `text`, as when a write landed but its response never came back. */
 export const holdsText = (live: Text, text: Text): boolean =>
-    live.content === text.content && live.title === text.title && live.excerpt === text.excerpt;
+    (["content", "title", "excerpt"] as const).every(
+        (field) => settled(live[field]) === settled(text[field]),
+    );
 
 /** Merges a settings patch over `current`, refusing any field with an unknown value. */
 export const parseSettings = (patch: unknown, current: Settings = DEFAULT_SETTINGS): Settings => {

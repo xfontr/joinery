@@ -1,7 +1,9 @@
-import type { DecisionOutcome, DecisionStatus } from "#layers/snapshot/shared/decisions.ts";
+import type { DecisionOutcome } from "#layers/snapshot/shared/types/DecisionOutcome.ts";
+import type { DecisionStatus } from "#layers/snapshot/shared/types/DecisionStatus.ts";
 import type { DocPage } from "#layers/snapshot/shared/types/DocPage.ts";
 import { DECISION_STATUSES } from "#layers/snapshot/shared/decisions.ts";
 import { stripLeadingEmoji } from "#layers/docs/shared/docPages.ts";
+import { countBy, recordId } from "#layers/docs/shared/records.ts";
 
 export interface DecisionReport {
     /** The repo path, `docs/decisions/0009-comment-discipline.md`. */
@@ -22,7 +24,7 @@ export const toDecisionReports = (pages: DocPage[]): DecisionReport[] =>
     pages
         .filter((page) => page.kind === "decision")
         .map((page) => {
-            const id = (page.path.split("/").at(-1) ?? page.path).replace(/\.md$/i, "");
+            const id = recordId(page.path);
 
             return {
                 path: page.path,
@@ -82,19 +84,11 @@ export const sortDecisions = (reports: DecisionReport[], sort: DecisionSort): De
         return byNumberDescending(a, b);
     });
 
-/** Seeded from the vocabulary, so a status nothing carries yet still shows its zero. */
-export const countByStatus = (reports: DecisionReport[]): Record<DecisionStatus, number> => {
-    const counts = Object.fromEntries(DECISION_STATUSES.map((status) => [status, 0])) as Record<
-        DecisionStatus,
-        number
-    >;
-
-    for (const report of reports) {
-        if (report.status !== null) counts[report.status] += 1;
-    }
-
-    return counts;
-};
+export const countByStatus = (reports: DecisionReport[]): Record<DecisionStatus, number> =>
+    countBy(
+        DECISION_STATUSES,
+        reports.map((report) => report.status),
+    );
 
 /** Accepted decisions still waiting to land, newest first; a superseded one never lands. */
 export const toImplement = (reports: DecisionReport[]): DecisionReport[] =>

@@ -1,4 +1,5 @@
 import { http, HttpResponse, type HttpHandler } from "msw";
+import type { WordpressComment } from "../layers/articles/server/adapters/WordpressComment.ts";
 
 /** MSW handlers that accept every address the way Kit does a new one on a double opt-in form. */
 export const kitHandlers = (baseURL: string): HttpHandler[] => [
@@ -15,19 +16,12 @@ export const kitHandlers = (baseURL: string): HttpHandler[] => [
     ),
 ];
 
-export interface WordpressComment {
-    id: number;
-    post: number;
-    parent: number;
-    author_name: string;
-    date_gmt: string;
-    content: { rendered: string };
-}
+export type FakeComment = WordpressComment & { post: number };
 
 /** MSW handlers for the comment routes `@joinery/content` doesn't serve, holding every new one. */
 export const wordpressCommentHandlers = (
     baseURL: string,
-    comments: WordpressComment[],
+    comments: FakeComment[],
 ): HttpHandler[] => [
     http.get(`${baseURL}/wp-json/wp/v2/comments`, ({ request }) => {
         const post = new URL(request.url).searchParams.get("post");

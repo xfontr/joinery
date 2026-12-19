@@ -46,6 +46,14 @@ describe("WorkflowSkyline", () => {
         expect(wrapper.emitted("select")).toEqual([["cutover"]]);
     });
 
+    it("gives every stage a column, so a short template fills the width", async () => {
+        const wrapper = await mountSuspended(WorkflowSkyline, {
+            props: { stages, selected: null, highlight: null },
+        });
+
+        expect(wrapper.find("ol").attributes("style")).toContain("repeat(2,");
+    });
+
     it("rings the selected block's square so it can be found among the rest", async () => {
         const wrapper = await mountSuspended(WorkflowSkyline, {
             props: { stages, selected: "build", highlight: "kit" },

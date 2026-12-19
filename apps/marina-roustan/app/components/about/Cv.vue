@@ -28,15 +28,9 @@
                 <h2 :class="heading">{{ $t("cv.full") }}</h2>
                 <div>
                     <p class="mb-5 max-w-136">{{ $t("cv.fullLead") }}</p>
-                    <a
-                        :href="cvUrl"
-                        target="_blank"
-                        rel="noopener"
-                        class="inline-flex min-h-11 items-center rounded-full px-6 py-2.5 leading-6 font-semibold text-highlighted ring-2 ring-inverted ring-inset hover:bg-inverted/5"
-                    >
+                    <BaseCta :to="cvUrl" variant="outline" external>
                         {{ $t("cv.download") }}
-                        <span class="sr-only">{{ $t("a11y.newTab") }}</span>
-                    </a>
+                    </BaseCta>
                 </div>
             </div>
         </section>

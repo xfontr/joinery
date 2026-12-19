@@ -4,6 +4,7 @@ import type { ArticleSummary } from "#layers/articles/shared/types/ArticleSummar
 import { readSaved, save } from "#layers/articles/server/adapters/netlify";
 import { toArticleSummary } from "#layers/articles/server/mappers/articleSummary";
 import { isListed } from "./hiddenTerms";
+import { defineArticlesCache } from "#layers/articles/server/utils/defineArticlesCache";
 import { readAllPages } from "#layers/articles/server/utils/readAllPages";
 
 const { cache } = useRuntimeConfig().articles;
@@ -16,7 +17,8 @@ const newestFirst = (a: ArticleSummary, b: ArticleSummary): number =>
 
 // Nitro's cache lives in one function instance's memory, so a cold instance reads the deploy's
 // saved copy before it pages through every post in WordPress
-const readArticleIndex = defineCachedFunction(
+const readArticleIndex = defineArticlesCache(
+    "article-index",
     async (event: H3Event): Promise<ArticleSummary[]> => {
         const saved = await readSaved<ArticleSummary[]>(STORE, KEY, cache.maxAge);
 
@@ -33,12 +35,7 @@ const readArticleIndex = defineCachedFunction(
 
         return index;
     },
-    {
-        name: "article-index",
-        group: "articles",
-        ...cache,
-        getKey: () => KEY,
-    },
+    () => KEY,
 );
 
 export const getArticleIndex = async (event: H3Event): Promise<ArticleSummary[]> =>

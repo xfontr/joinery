@@ -2,11 +2,7 @@
     <div
         class="flex flex-col items-start gap-4 rounded-sm border border-secondary-200 bg-secondary-50 p-6 md:p-8"
     >
-        <span
-            class="flex size-11 items-center justify-center rounded-full bg-secondary-600 text-inverted"
-        >
-            <UIcon name="i-lucide-check" class="size-5" />
-        </span>
+        <FormSuccessBadge />
         <component
             :is="`h${level}`"
             ref="heading"

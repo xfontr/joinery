@@ -1,7 +1,10 @@
+// `@nuxtjs/i18n` imports this too, and loading both at once trips a Node ESM-loader assert
+await import("vue-router/unplugin");
+
 export default defineNuxtConfig({
     compatibilityDate: "2025-01-15",
 
-    modules: ["@nuxt/ui"],
+    modules: ["@nuxtjs/i18n", "@nuxt/ui"],
 
     ssr: false,
     devtools: false,
@@ -36,5 +39,12 @@ export default defineNuxtConfig({
         head: {
             title: "WP Editor",
         },
+    },
+
+    i18n: {
+        locales: [{ code: "en", language: "en", file: "en.json" }],
+        defaultLocale: "en",
+        strategy: "no_prefix",
+        detectBrowserLanguage: false,
     },
 });

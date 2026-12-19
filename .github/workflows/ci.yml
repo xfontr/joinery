@@ -8,6 +8,11 @@ on:
 permissions:
     contents: read
 
+# A newer push to a PR supersedes its run; master runs each finish, since red ones open an issue
+concurrency:
+    group: ci-${{ github.ref }}
+    cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
     checks:
         runs-on: ubuntu-latest
@@ -61,7 +66,7 @@ jobs:
         runs-on: ubuntu-latest
         # Ships the browsers, and its tag must equal @playwright/test's exact version in the catalog
         container:
-            image: mcr.microsoft.com/playwright:v1.64.0-noble
+            image: mcr.microsoft.com/playwright:v1.64.1-noble
             options: --user 1001
         steps:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -94,12 +99,7 @@ jobs:
                   # Off by default, and it would drop .playwright/ with each failure's error-context.md
                   include-hidden-files: true
                   path: |
-                      apps/alba-tomico/.playwright
-                      apps/huella-legal/.playwright
-                      apps/marina-roustan/.playwright
-                      apps/portfolio/.playwright
-                      apps/testimonios/.playwright
-                      apps/wp-editor/.playwright
+                      apps/*/.playwright
                       packages/nuxt/.playwright
 
     # PRs run only affected projects, so a red master push run reaches nobody unless it opens an issue.

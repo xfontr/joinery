@@ -58,7 +58,7 @@
                     :label="$t('settingsRemove.delete')"
                     icon="i-lucide-trash-2"
                     color="error"
-                    :disabled="confirmation !== project"
+                    :disabled="confirmation !== project || dropping.close > 0"
                     @click="emit('remove')"
                 />
             </div>

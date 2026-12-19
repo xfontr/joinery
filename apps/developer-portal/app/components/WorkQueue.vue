@@ -3,7 +3,7 @@
         v-model:filter="kind"
         :title="$t('workQueue.title')"
         :meta="$t('workQueue.meta')"
-        :count="shown.length"
+        :count="unknownIssues && kind === 'issues' ? '—' : shown.length"
         :filters
         :all
     >
@@ -68,8 +68,11 @@ const isKind = (value: string): value is QueueKind => Object.hasOwn(rows, value)
 const shown = computed(() => (isKind(kind.value) ? rows[kind.value] : []));
 const page = computed(() => shown.value.slice(0, PAGE_SIZE));
 
+// Unread or failed, GitHub's issues have no count to show, never a zero
+const unknownIssues = computed(() => !issuesRead || issuesError);
+
 const badgeFor = (value: QueueKind): number | undefined => {
-    if (value === "issues" && !issuesRead) return undefined;
+    if (value === "issues" && unknownIssues.value) return undefined;
     return rows[value].length;
 };
 

@@ -21,7 +21,19 @@ export interface ProjectScripts {
     root: string;
     name: string;
     scripts: string[];
+    /** Scripts the package's other scripts call, such as a shared runner; none is a capability. */
+    helpers: string[];
 }
+
+const escaped = (text: string): string => text.replaceAll(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`);
+
+/** The scripts another script of the same package runs through `pnpm`, flags allowed between. */
+export const helperScripts = (scripts: Record<string, string>): string[] =>
+    Object.keys(scripts).filter((name) => {
+        const call = new RegExp(String.raw`\bpnpm(?:\s+--?\S+)*\s+${escaped(name)}(?=\s|$)`);
+
+        return Object.entries(scripts).some(([other, body]) => other !== name && call.test(body));
+    });
 
 export const rootCommands = (scripts: string[]): Capability[] =>
     scripts.map((script) => ({
@@ -32,9 +44,14 @@ export const rootCommands = (scripts: string[]): Capability[] =>
     }));
 
 export const projectCommands = (projects: ProjectScripts[], rootScripts: string[]): Capability[] =>
-    projects.flatMap(({ root, name, scripts }) =>
+    projects.flatMap(({ root, name, scripts, helpers }) =>
         scripts
-            .filter((script) => !STANDARD_TARGETS.has(script) && !rootScripts.includes(script))
+            .filter(
+                (script) =>
+                    !STANDARD_TARGETS.has(script) &&
+                    !rootScripts.includes(script) &&
+                    !helpers.includes(script),
+            )
             .map((script) => ({
                 kind: "command" as const,
                 invocation: `pnpm exec nx ${script} ${name}`,

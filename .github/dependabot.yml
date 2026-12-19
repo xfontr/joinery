@@ -20,6 +20,16 @@ updates:
               patterns:
                   - "*"
 
+    - package-ecosystem: docker
+      # The translations image's Node base, which no other entry watches
+      directory: /infrastructure/translations/docker
+      schedule:
+          interval: weekly
+      cooldown:
+          default-days: 7
+      commit-message:
+          prefix: chore
+
     - package-ecosystem: npm
       # Root only: it covers every workspace package, and a subdirectory entry has no lockfile to update.
       directory: /

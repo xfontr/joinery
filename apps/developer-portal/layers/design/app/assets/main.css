@@ -52,9 +52,7 @@
     --text-heading--font-weight: 300;
 }
 
-/* Tailwind v4 preflight leaves native <button> at the browser default (`cursor: default`) rather
-   than resetting it to a pointer, and Nuxt UI's clickable components — UButton included — render
-   as <button> underneath. Without this every button in the app looks unclickable on hover. */
+/* Tailwind v4 preflight leaves native <button> at the browser default, `cursor: default`. */
 button:not(:disabled) {
     cursor: pointer;
 }
@@ -201,6 +199,35 @@ button:not(:disabled) {
     --tone-good: #006641;
     --tone-warn: #7a4100;
     --tone-bad: #b30942;
+
+    /* One hue per workflow block and ticket state; each reads on both themes */
+    --state-waiting-on-you: #8b5cf6;
+    --state-ready: #0ea5e9;
+    --state-in-flight: #f59e0b;
+    --state-blocked: #64748b;
+    --state-can-file: #14b8a6;
+    --state-waits: #94a3b8;
+    --state-done: var(--tone-good);
+    --state-dropped: var(--ui-text-dimmed);
+    --state-skipped: var(--ui-text-dimmed);
+    --state-off: var(--ui-text-dimmed);
+
+    /* One hue per workflow stage; decoration only, so a stage is never told apart by its hue alone */
+    --stage-1: oklch(0.72 0.18 5);
+    --stage-2: oklch(0.72 0.18 50);
+    --stage-3: oklch(0.72 0.18 95);
+    --stage-4: oklch(0.72 0.18 160);
+    --stage-5: oklch(0.72 0.18 235);
+    --stage-6: oklch(0.72 0.18 275);
+    --stage-7: oklch(0.72 0.18 315);
+
+    /* Tooling-usage callers keep one hue each; runs shade in slate and lint hits in the rules' violet */
+    --usage-agent: #2a78d6;
+    --usage-person: #eb6834;
+    --usage-both: #1baf7a;
+    --usage-rule: #6250d6;
+    --usage-runs: #475569;
+    --usage-hits: #6250d6;
 }
 
 body {
@@ -242,6 +269,13 @@ body {
     --tone-good: #36a184;
     --tone-warn: #ad8c1f;
     --tone-bad: #e4676b;
+
+    --usage-agent: #3987e5;
+    --usage-person: #d95926;
+    --usage-both: #199e70;
+    --usage-rule: #9085e9;
+    --usage-runs: #94a3b8;
+    --usage-hits: #9085e9;
 }
 
 /* A marked word in a headline takes the accent instead of a highlight */

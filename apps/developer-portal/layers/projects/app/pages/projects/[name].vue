@@ -50,6 +50,7 @@
                         v-else-if="tab === 'issues'"
                         :issues="issues.list"
                         :read="issues.read"
+                        :error="issues.error"
                         :area="issues.area"
                     />
                     <ProjectExtraTab v-else-if="extra" :tab="extra" :name />

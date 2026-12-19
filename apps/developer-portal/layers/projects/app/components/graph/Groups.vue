@@ -22,7 +22,12 @@
                         class="flex flex-col gap-2"
                     >
                         <div>
-                            <p class="text-sm font-medium">{{ project.name }}</p>
+                            <NuxtLink
+                                :to="project.to"
+                                class="block text-sm font-medium hover:underline"
+                            >
+                                {{ project.name }}
+                            </NuxtLink>
                             <p class="font-mono text-xs text-dimmed">{{ project.root }}</p>
                         </div>
 
@@ -57,6 +62,7 @@
 </template>
 
 <script setup lang="ts">
+import { PROJECT_AREAS, areaOf, folderOf } from "#layers/snapshot/shared/projectAreas.ts";
 import type { ProjectNode } from "#layers/snapshot/shared/types/ProjectNode.ts";
 
 interface Props {
@@ -68,6 +74,7 @@ const { projects } = defineProps<Props>();
 const withEdges = computed(() =>
     projects.map((project) => ({
         ...project,
+        to: `/projects/${folderOf(project.root)}`,
         uses: project.dependsOn.join(", "),
         usedBy: project.dependedOnBy.join(", "),
     })),
@@ -75,18 +82,10 @@ const withEdges = computed(() =>
 
 const { t } = useI18n();
 
-const groups = computed(() => {
-    const under = (prefix: string) =>
-        withEdges.value.filter((project) => project.root.startsWith(prefix));
-    return [
-        { label: t("graphGroups.groups.apps"), projects: under("apps/") },
-        { label: t("graphGroups.groups.packages"), projects: under("packages/") },
-        {
-            label: t("graphGroups.groups.tooling"),
-            projects: withEdges.value.filter(
-                ({ root }) => !root.startsWith("apps/") && !root.startsWith("packages/"),
-            ),
-        },
-    ];
-});
+const groups = computed(() =>
+    PROJECT_AREAS.map(({ id }) => ({
+        label: t(`graphGroups.groups.${id}`),
+        projects: withEdges.value.filter(({ root }) => areaOf(root) === id),
+    })),
+);
 </script>

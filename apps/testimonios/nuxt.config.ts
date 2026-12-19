@@ -7,7 +7,6 @@ export default defineNuxtConfig({
     modules: ["@nuxtjs/i18n", "@joinery/content/nuxt", "@joinery/nuxt"],
 
     joinery: {
-        env: ["NUXT_CONTENT_VENDOR_BASE_URL"],
         seo: { aiCrawlers: "block", sitemap: true },
         errorHead: true,
         performance: true,

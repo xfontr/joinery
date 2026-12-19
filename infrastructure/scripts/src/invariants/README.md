@@ -28,6 +28,7 @@ domain/        the bans, the package contracts, the shared/ sides, workflow name
 | --- | --- | --- |
 | `preinstall`, `install`, `postinstall`, `prepare`, `prepublish`, `prepublishOnly` | the root and every project manifest | CI installs with `--ignore-scripts`, so one would work locally and do nothing there |
 | A `build` script, or `main`, `types`, `typings` or `module` | `packages/*` | Packages export raw source through `exports` |
+| Not exactly one `type:*` and one `scope:*` in `nx.tags` | every project manifest | Module boundaries bind on a source tag, so a missing axis goes unconstrained |
 | `version` differs from `--base` | every project manifest | Only with `--base`, since a release commit moves every version |
 | Name, version, `type`, export targets, peer metadata | `packages/*` | The export contract consumers compile against |
 | A `shared/` file reached from only `app/`, or only from `server/`, `tools/`, `modules/` or a `nuxt.config.ts` | every app with a `nuxt.config.ts` | `shared/` is for code both sides use; specs and stories don't count, and a file nothing uses yet passes |

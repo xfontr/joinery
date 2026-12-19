@@ -45,7 +45,7 @@
 </template>
 
 <script setup lang="ts">
-import type { FormErrorEvent, FormSubmitEvent } from "@nuxt/ui";
+import type { FormSubmitEvent } from "@nuxt/ui";
 import { useErrorSummary } from "@joinery/forms/composables/useErrorSummary";
 import { type InterestForm, interestFormSchema } from "#layers/interest/app/schemas/interestForm";
 import type { InterestInput } from "#layers/interest/app/types/InterestInput";
@@ -76,18 +76,10 @@ const { errors, list } = useErrorSummary((field) => t(`interestCalculator.${fiel
 
 const rates = useInterestRateOptions(["legal", "judicial"]);
 
-// Nothing validates before the first submit, since an error rendered on blur moves the button
-// under the pointer; once one has failed, every edit revalidates the whole form
-const failed = ref(false);
-
-const onError = (event: FormErrorEvent): void => {
-    failed.value = true;
-    list(event.errors);
-};
+const { onError, reset } = useInterestFormValidation(form, state, list, () => emit("edit"));
 
 const onSubmit = ({ data }: FormSubmitEvent<InterestForm>) => {
-    failed.value = false;
-    list([]);
+    reset();
     emit("submit", {
         principal: data.principal,
         ratePercent: INTEREST_RATES[data.rate],
@@ -95,20 +87,4 @@ const onSubmit = ({ data }: FormSubmitEvent<InterestForm>) => {
         to: data.to,
     });
 };
-
-watch(
-    state,
-    () => {
-        emit("edit");
-        if (failed.value) form.value?.validate({ silent: true });
-    },
-    { deep: true },
-);
-
-watch(
-    () => form.value?.errors,
-    (current) => {
-        if (failed.value) list(current ?? []);
-    },
-);
 </script>

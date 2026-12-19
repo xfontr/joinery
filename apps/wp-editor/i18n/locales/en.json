@@ -1,0 +1,174 @@
+{
+    "app": {
+        "name": "WP Editor",
+        "theme": "Theme",
+        "nav": { "changesets": "Changesets", "settings": "Settings" },
+        "unreadable": "The store can't be read"
+    },
+    "diff": { "original": "Original", "proposed": "Proposed", "editable": "· editable" },
+    "rail": {
+        "reviewRequested": "Review requested",
+        "empty": "Nothing in this filter",
+        "filter": "{filter} ({count})",
+        "filters": {
+            "all": "all",
+            "pending": "pending",
+            "requested": "requested",
+            "unreviewed": "unreviewed",
+            "seen": "seen",
+            "confirmed": "confirmed",
+            "applied": "applied",
+            "rejected": "rejected",
+            "drift": "drift"
+        }
+    },
+    "badge": {
+        "drift": "drift",
+        "applied": "applied",
+        "rejected": "rejected",
+        "noChange": "no change",
+        "confirmed": "confirmed",
+        "seen": "seen",
+        "unreviewed": "unreviewed",
+        "restored": "{state} · restored"
+    },
+    "toolbar": {
+        "save": "Save edit",
+        "discard": "Discard",
+        "repull": "Re-pull",
+        "backToSeen": "Back to seen",
+        "confirm": "Confirm",
+        "confirmed": "Confirmed",
+        "undoReject": "Undo reject",
+        "reject": "Reject",
+        "dryRun": "Dry run",
+        "apply": "Apply",
+        "restore": "Restore"
+    },
+    "run": {
+        "apply": {
+            "name": "Bulk apply",
+            "ok": "Applied",
+            "doing": "Writing",
+            "retried": "pending"
+        },
+        "dryRun": {
+            "name": "Dry run",
+            "ok": "Would apply",
+            "doing": "Checking",
+            "retried": "pending"
+        },
+        "restore": {
+            "name": "Bulk restore",
+            "ok": "Restored",
+            "doing": "Restoring",
+            "retried": "applied"
+        },
+        "incomplete": "{name} (incomplete)",
+        "at": "{name} · {at}",
+        "count": "{label} {count}",
+        "starting": "Starting…",
+        "pausing": "Pausing before the next article",
+        "refused": "Refused",
+        "failed": "Failed",
+        "warnings": "Warnings",
+        "stopped": {
+            "title": "Stopped early",
+            "description": "{reason} Run it again once WordPress answers; only {retried} articles are retried."
+        },
+        "unfinished": {
+            "title": "This run didn't finish",
+            "description": "It stopped partway, or is still going, so it lists only the articles it reached."
+        },
+        "blocked": "Bulk apply would still be blocked"
+    },
+    "changeset": {
+        "nothingSelected": "Nothing selected",
+        "reports": "Reports",
+        "dryRun": "Dry run",
+        "dryRunHint": "Check every pending article against WordPress, writing nothing",
+        "restoreAll": "Restore all",
+        "restoreAllHint": "Restore every applied article",
+        "bulkApply": "Bulk apply",
+        "bulkApplyHint": "Apply every pending article",
+        "openInWordPress": "Open in WordPress",
+        "unreadable": "Changeset can't be read",
+        "dryRunOn": {
+            "title": "Dry-run mode is on",
+            "description": "Apply, Bulk apply and Restore only check against WordPress; nothing is written. Turn it off in Settings."
+        },
+        "bulkDisabled": {
+            "title": "Bulk apply is disabled",
+            "description": "{blocker} The workflow is set in Settings."
+        },
+        "empty": "No articles to review",
+        "reviewRequested": "Review requested",
+        "proposedTitle": "Title:",
+        "restoreConfirm": {
+            "title": "Restore every applied article?",
+            "description": "{count} articles go back to how they were before this changeset. Articles that were never applied get no request.",
+            "cancel": "Cancel"
+        },
+        "modes": { "preview": "Preview", "html": "HTML" },
+        "toast": {
+            "seen": "Seen {key}",
+            "confirm": "Confirm {key}",
+            "unconfirm": "Unconfirm {key}",
+            "reject": "Reject {key}",
+            "unreject": "Unreject {key}",
+            "apply": "Apply {key}",
+            "dryRun": "Dry-run {key}",
+            "restore": "Restore {key}",
+            "repull": "Repull {key}",
+            "saved": "Saved {key}",
+            "refused": "{action} refused"
+        }
+    },
+    "changesets": {
+        "empty": {
+            "title": "No changesets yet",
+            "description": "Claude opens one with `{command}`; it shows up here to review."
+        },
+        "status": { "open": "open", "closed": "closed", "abandoned": "abandoned" },
+        "counts": {
+            "articles": "articles",
+            "scanned": "scanned",
+            "proposals": "proposals",
+            "pending": "pending",
+            "applied": "applied",
+            "rejected": "rejected"
+        }
+    },
+    "settings": {
+        "save": "Save",
+        "saved": "Saved",
+        "notSaved": "Not saved",
+        "wordpress": "WordPress",
+        "dryRun": {
+            "label": "Dry-run mode",
+            "description": "Check every write against WordPress without saving it."
+        },
+        "pause": {
+            "label": "Pause between articles",
+            "description": "Milliseconds a bulk run waits before the next article, so the host doesn't block us. {pause} is the recommended value; raise it after a block."
+        },
+        "bulkApply": "Bulk apply",
+        "gate": {
+            "label": "Require review",
+            "description": "Which pending articles must be reviewed first.",
+            "all": "All articles",
+            "requested": "Flagged for review",
+            "none": "None"
+        },
+        "level": {
+            "label": "Reviewed means",
+            "description": "Opened at least once, or explicitly confirmed.",
+            "seen": "Seen",
+            "confirmed": "Confirmed"
+        },
+        "requireDryRun": {
+            "label": "Require a dry run",
+            "description": "A dry run must clear the current proposals first."
+        }
+    }
+}

@@ -1,5 +1,5 @@
 <template>
-    <section class="error__debug">
+    <section>
         <details v-if="error.data?.message" open>
             <summary>{{ $t("errorDebug.message") }}</summary>
             <p>{{ error.data.message }}</p>

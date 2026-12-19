@@ -88,11 +88,9 @@ export const useNewProject = () => {
     });
     const milestoneError = computed(() => {
         const owner = data.value.projects.find(
-            ({ project }) => project.milestone === milestone.value.trim(),
+            (project) => project.milestone === milestone.value.trim(),
         );
-        return owner
-            ? t("newProject.errors.milestone", { project: owner.project.title })
-            : undefined;
+        return owner ? t("newProject.errors.milestone", { project: owner.title }) : undefined;
     });
 
     const shown = computed(() =>

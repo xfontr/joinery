@@ -50,7 +50,7 @@ import { isStudy } from "~/utils/work";
 const LINKS = {
     benchmarks: portalUrl("/benchmarks"),
     decisions: portalUrl("/decisions"),
-    agents: portalUrl("/wiki/docs/concepts/agent-setup"),
+    agents: portalUrl(AGENT_SETUP),
 };
 
 const DECISIONS = {
@@ -86,6 +86,7 @@ const [
     useWorkList(),
     useRuleCounts(),
     useSpecTotal(),
+    useDecisionReports(Object.values(DECISIONS)),
 ]);
 const example = computed(() =>
     work.value.filter(isStudy).find((entry) => entry.slug === "huella-legal"),

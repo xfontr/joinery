@@ -17,7 +17,8 @@
 </template>
 
 <script setup lang="ts">
-import { JOURNAL } from "../../layers/articles/shared/constants";
+import { JOURNAL } from "#layers/articles/shared/constants";
+
 const { t, localeProperties } = useI18n();
 const { sections, columns, social } = useSiteNav(useCookiePreferences());
 const { issn } = JOURNAL;

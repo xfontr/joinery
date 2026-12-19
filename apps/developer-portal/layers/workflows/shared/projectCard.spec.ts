@@ -33,6 +33,6 @@ describe("projectCard", () => {
             settled: { scaffold: { status: "done", note: "Shipped." } },
         });
 
-        expect(projectCard(projectView(project, template, null)).done).toBe("1 of 2 done");
+        expect(projectCard(projectView(project, template, null)).done).toBe(1);
     });
 });

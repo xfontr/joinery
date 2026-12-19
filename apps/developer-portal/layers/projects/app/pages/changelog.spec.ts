@@ -98,8 +98,7 @@ const serve = (metrics: Partial<MetricsArtifact> = {}) => {
     artifacts.metrics = { ...METRICS, ...metrics };
 };
 
-const entries = (wrapper: VueWrapper) =>
-    wrapper.findAll("button").filter((button) => button.find(".font-mono").exists());
+const entries = (wrapper: VueWrapper) => wrapper.findAll("a[href*='?project=']");
 
 const alert = (wrapper: VueWrapper, title: string) =>
     wrapper.findAllComponents({ name: "UAlert" }).find((found) => found.props("title") === title);
@@ -122,7 +121,7 @@ describe("changelog page", () => {
         expect(entries(wrapper)).toHaveLength(0);
     });
 
-    it("opens the first changelog and switches to the one picked", async () => {
+    it("opens the first changelog and switches to the one the link names", async () => {
         docs.changelogs = [
             { path: "/packages/ui/CHANGELOG", title: "UI" },
             { path: "/packages/i18n/CHANGELOG", title: "i18n" },
@@ -136,7 +135,7 @@ describe("changelog page", () => {
 
         expect(wrapper.text()).toContain("UI history");
 
-        await entries(wrapper)[1]!.trigger("click");
+        await navigateTo(entries(wrapper)[1]!.attributes("href"));
         await flushPromises();
 
         expect(wrapper.text()).toContain("i18n history");

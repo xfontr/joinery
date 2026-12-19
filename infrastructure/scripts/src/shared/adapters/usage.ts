@@ -2,7 +2,7 @@ import { appendFileSync, mkdirSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { PROJECT_ROOTS } from "../domain/layout.ts";
 import { lineOf, TASK_COLUMNS, toLine, type TaskRow, type UsageRow } from "../domain/usage.ts";
-import { at, git } from "./git.ts";
+import { at, currentBranch as gitBranch, git } from "./git.ts";
 
 /** Inside the common `.git`, so every worktree shares one buffer and the working tree stays clean. */
 export const usageBufferPath = (log = "scripts"): string =>
@@ -29,9 +29,10 @@ export const appendTasks = (rows: TaskRow[]): void =>
         rows.map((row) => lineOf(TASK_COLUMNS, row)),
     );
 
+/** The branch for a telemetry row, or `""` outside a checkout so logging never fails a command. */
 export const currentBranch = (): string => {
     try {
-        return git("branch", "--show-current");
+        return gitBranch();
     } catch {
         return "";
     }

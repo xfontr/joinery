@@ -32,6 +32,8 @@ describe("isEnvFile", () => {
     it.each([
         ["apps/huella-legal/.env", true],
         [".env.local", true],
+        [".env.backup-20261208", false],
+        [".env.sync-tmp", false],
         ["node_modules/some-dep/.env", false],
         [".claude/worktrees/agent-a1/", false],
         ["apps/huella-legal/env.ts", false],

@@ -37,7 +37,7 @@
                             >{{ value.name }}</span
                         >
                         <span
-                            class="flex-1 -translate-y-0.75 border-b border-dotted border-ivory-400"
+                            class="flex-1 -translate-y-0.75 border-b border-dotted border-mark"
                             aria-hidden="true"
                         />
                         <span class="font-sans text-meta text-muted tabular-nums">
@@ -61,7 +61,7 @@
                     raw
                     :to="{ name: 'publications', query: { format: value } }"
                     class="inline-flex min-h-11 items-center px-2 font-semibold text-primary underline-offset-4 hover:underline focus-visible:rounded-xs"
-                    >{{ $t(`homeSubjects.formats.${FORMAT_KEYS[value]}`) }}</ULink
+                    >{{ $t(`common.formats.many.${FORMAT_KEYS[value]}`) }}</ULink
                 >
             </nav>
         </div>
