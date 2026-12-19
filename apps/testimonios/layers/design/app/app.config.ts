@@ -26,5 +26,8 @@ export default defineAppConfig({
         input: {
             slots: { base: "min-h-11 font-sans" },
         },
+        checkbox: {
+            slots: { root: "items-center", label: "flex min-h-11 items-center" },
+        },
     },
 });
