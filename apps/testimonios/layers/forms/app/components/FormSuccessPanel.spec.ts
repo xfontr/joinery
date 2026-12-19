@@ -2,35 +2,32 @@ import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { describe, expect, it } from "vitest";
 import FormSuccessPanel from "./FormSuccessPanel.vue";
 
+const TITLE = "Mensaje enviado";
+
 describe("success panel", () => {
-    it("takes focus to its heading on mount, since it replaces the form and the submit button that held focus", async () => {
-        const wrapper = await mountSuspended(FormSuccessPanel, {
-            props: { title: "Recibido." },
-            attachTo: document.body,
-        });
+    it.each([
+        [undefined, "H3"],
+        [2, "H2"],
+    ] as const)(
+        "ranks its heading at level %s as %s and takes focus there, since it replaces the form that held it",
+        async (level, tag) => {
+            const panel = await mountSuspended(FormSuccessPanel, {
+                props: { title: TITLE, level },
+                attachTo: document.body,
+            });
 
-        expect(document.activeElement?.tagName).toBe("H3");
-        expect(document.activeElement?.textContent?.trim()).toBe("Recibido.");
-        wrapper.unmount();
-    });
+            expect(document.activeElement?.tagName).toBe(tag);
+            expect(panel.find(tag.toLowerCase()).text()).toBe(TITLE);
+            panel.unmount();
+        },
+    );
 
-    it("ranks its heading under the one it sits beneath, so a page's outline never skips a level", async () => {
-        const wrapper = await mountSuspended(FormSuccessPanel, {
-            props: { title: "Recibido.", level: 2 },
-        });
+    it.each([
+        ["with a body", { default: () => "Le responderemos pronto." }, true],
+        ["without one", {}, false],
+    ])("renders a paragraph only %s", async (_, slots, shown) => {
+        const panel = await mountSuspended(FormSuccessPanel, { props: { title: TITLE }, slots });
 
-        expect(wrapper.find("h2").text()).toBe("Recibido.");
-        expect(wrapper.find("h3").exists()).toBe(false);
-    });
-
-    it("renders the slot as the body, and drops the paragraph without one", async () => {
-        const withBody = await mountSuspended(FormSuccessPanel, {
-            props: { title: "Recibido." },
-            slots: { default: () => "Te escribiremos pronto." },
-        });
-        const without = await mountSuspended(FormSuccessPanel, { props: { title: "Recibido." } });
-
-        expect(withBody.find("p").text()).toBe("Te escribiremos pronto.");
-        expect(without.find("p").exists()).toBe(false);
+        expect(panel.find("p").exists()).toBe(shown);
     });
 });

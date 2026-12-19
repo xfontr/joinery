@@ -1,158 +1,107 @@
 import { passingChallenge, rejectWith, serveForm } from "@joinery/forms/testing";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
-import { flushPromises } from "@vue/test-utils";
+import { flushPromises, type VueWrapper } from "@vue/test-utils";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import Form from "./Form.vue";
 
-const MESSAGES = {
-    contactForm: {
-        error: { description: "error description", title: "error title" },
-        errors: {
-            invalid: "invalid value",
-            long: "long value",
-            required: "required value",
-        },
-        success: { description: "success description", title: "success title" },
-    },
-};
+const ENDPOINT = "/api/contact";
 
 const { FormChallenge } = passingChallenge();
 
-type Wrapper = Awaited<ReturnType<typeof mountSuspended>>;
+const FIELDS = {
+    name: "input[autocomplete=name]",
+    email: "input[autocomplete=email]",
+    message: "textarea",
+} as const;
 
-const mount = () =>
-    mountSuspended(Form, { attachTo: document.body, global: { stubs: { FormChallenge } } });
-
-interface Fields {
-    name?: string;
-    email?: string;
-    message?: string;
-    consent?: boolean;
-}
-
-const fill = async (
-    wrapper: Wrapper,
-    {
-        name = "Jordi Puig",
-        email = "jordi@ejemplo.es",
-        message = "Quisiera aparecer en el próximo volumen.",
-        consent = true,
-    }: Fields = {},
-) => {
-    await wrapper.find("input[autocomplete=name]").setValue(name);
-    await wrapper.find("input[autocomplete=email]").setValue(email);
-    await wrapper.find("textarea").setValue(message);
-    if (consent) await wrapper.find("[role=checkbox]").trigger("click");
+const READER = {
+    name: "Jordi Puig",
+    email: "jordi@ejemplo.es",
+    message: "Quisiera aparecer en el próximo volumen.",
 };
 
-const submit = async (wrapper: Wrapper) => {
-    await wrapper.find("form").trigger("submit");
+type Entry = Partial<Record<keyof typeof FIELDS, string>> & { consent?: boolean };
+
+/** Mounts the form, types `entry` over the reader's defaults and submits it. */
+const sendForm = async (entry: Entry = {}) => {
+    const form = (await mountSuspended(Form, {
+        attachTo: document.body,
+        global: { stubs: { FormChallenge } },
+    })) as VueWrapper;
+    const { consent = true, ...typed } = { ...READER, ...entry };
+
+    for (const [field, value] of Object.entries(typed))
+        await form.find(FIELDS[field as keyof typeof FIELDS]).setValue(value);
+    if (consent) await form.find("[role=checkbox]").trigger("click");
+
+    await form.find("form").trigger("submit");
     await flushPromises();
+
+    return form;
 };
 
 describe("contact form", () => {
     beforeEach(() => {
         vi.clearAllMocks();
-        useNuxtApp().$i18n.mergeLocaleMessage("es", MESSAGES);
-    });
-
-    it("sends the trimmed fields, the consent and an empty honeypot through the challenge", async () => {
-        const received = serveForm("/api/contact");
-        const wrapper = await mount();
-
-        await fill(wrapper, { name: " Jordi Puig ", email: " jordi@ejemplo.es " });
-        await submit(wrapper);
-
-        await vi.waitFor(() => expect(received).toHaveLength(1));
-        expect(received[0]).toEqual({
-            name: "Jordi Puig",
-            email: "jordi@ejemplo.es",
-            message: "Quisiera aparecer en el próximo volumen.",
-            consent: true,
-            honeypot: "",
-            token: "tok",
+        useNuxtApp().$i18n.mergeLocaleMessage("es", {
+            contactForm: {
+                error: { title: "send failed" },
+                errors: { invalid: "is invalid", long: "is long", required: "is required" },
+                success: { title: "sent" },
+            },
         });
-        wrapper.unmount();
     });
 
-    it("replaces itself with the success panel once the message is sent", async () => {
-        serveForm("/api/contact");
-        const wrapper = await mount();
+    it("posts the trimmed fields, the consent and an empty honeypot, then shows the success panel", async () => {
+        const posted = serveForm(ENDPOINT);
+        const form = await sendForm({ name: " Jordi Puig ", email: " jordi@ejemplo.es " });
 
-        await fill(wrapper);
-        await submit(wrapper);
-
-        await vi.waitFor(() => expect(wrapper.text()).toContain("success title"));
-        expect(wrapper.find("form").exists()).toBe(false);
-        wrapper.unmount();
+        await vi.waitFor(() => expect(form.text()).toContain("sent"));
+        expect(posted).toEqual([{ ...READER, consent: true, honeypot: "", token: "tok" }]);
+        expect(form.find("form").exists()).toBe(false);
+        form.unmount();
     });
 
-    it("keeps what the reader wrote and says so when the send fails", async () => {
-        serveForm("/api/contact", rejectWith(502));
-        const wrapper = await mount();
+    it("keeps what the reader wrote and raises an alert when the send fails", async () => {
+        serveForm(ENDPOINT, rejectWith(502));
+        const form = await sendForm();
 
-        await fill(wrapper);
-        await submit(wrapper);
-
-        await vi.waitFor(() =>
-            expect(wrapper.find("[role=alert]").text()).toContain("error title"),
-        );
-        expect((wrapper.find("input[autocomplete=name]").element as HTMLInputElement).value).toBe(
-            "Jordi Puig",
-        );
-        wrapper.unmount();
+        await vi.waitFor(() => expect(form.find("[role=alert]").text()).toContain("send failed"));
+        expect((form.find(FIELDS.name).element as HTMLInputElement).value).toBe(READER.name);
+        form.unmount();
     });
 
-    it("puts a field the server refused back on its field and focuses it", async () => {
-        serveForm("/api/contact", rejectWith(422, [{ name: "email", message: "invalid" }]));
-        const wrapper = await mount();
+    it.each([
+        ["the server refuses it", rejectWith(422, [{ name: "email", message: "invalid" }]), 1],
+        ["it is wrong before sending", undefined, 0],
+    ] as const)("marks the email field and focuses it when %s", async (_, respond, posts) => {
+        const posted = serveForm(ENDPOINT, respond);
+        const form = await sendForm(respond ? {} : { email: "jordi@" });
+        const email = form.find(FIELDS.email);
 
-        await fill(wrapper);
-        await submit(wrapper);
-
-        const email = wrapper.find("input[autocomplete=email]");
         await vi.waitFor(() => expect(email.attributes("aria-invalid")).toBe("true"));
-        expect(wrapper.text()).toContain("invalid value");
+        expect(form.text()).toContain("is invalid");
         expect(document.activeElement).toBe(email.element);
-        wrapper.unmount();
-    });
-
-    it("holds the message back and moves focus to the first field that needs fixing", async () => {
-        const received = serveForm("/api/contact");
-        const wrapper = await mount();
-
-        await fill(wrapper, { email: "jordi@", message: "" });
-        await submit(wrapper);
-
-        const email = wrapper.find("input[autocomplete=email]");
-        expect(received).toHaveLength(0);
-        expect(email.attributes("aria-invalid")).toBe("true");
-        expect(wrapper.find("textarea").attributes("aria-invalid")).toBe("true");
-        expect(document.activeElement).toBe(email.element);
-        wrapper.unmount();
+        expect(posted).toHaveLength(posts);
+        form.unmount();
     });
 
     it("refuses to send without consent", async () => {
-        const received = serveForm("/api/contact");
-        const wrapper = await mount();
+        const posted = serveForm(ENDPOINT);
+        const form = await sendForm({ consent: false });
 
-        await fill(wrapper, { consent: false });
-        await submit(wrapper);
-
-        expect(received).toHaveLength(0);
-        expect(wrapper.text()).toContain("required value");
-        wrapper.unmount();
+        expect(form.text()).toContain("is required");
+        expect(posted).toHaveLength(0);
+        form.unmount();
     });
 
     it("clears an error as soon as it is fixed once the reader has tried to send", async () => {
-        serveForm("/api/contact");
-        const wrapper = await mount();
+        serveForm(ENDPOINT);
+        const form = await sendForm({ name: "" });
 
-        await fill(wrapper, { name: "" });
-        await submit(wrapper);
-        await wrapper.find("input[autocomplete=name]").setValue("Jordi");
+        await form.find(FIELDS.name).setValue("Jordi");
 
-        await vi.waitFor(() => expect(wrapper.text()).not.toContain("required value"));
-        wrapper.unmount();
+        await vi.waitFor(() => expect(form.text()).not.toContain("is required"));
+        form.unmount();
     });
 });

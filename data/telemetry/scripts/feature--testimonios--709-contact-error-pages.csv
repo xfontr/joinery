@@ -19,3 +19,8 @@ at,script,command,target,flags,area,caller,exit,outcome,error,ms
 2026-12-19,map,,,check,testimonios,claude-code,0,ok,,175
 2026-12-19,invariants,,,,testimonios,claude-code,0,ok,,375
 2026-12-19,tasks,check,,,testimonios,claude-code,0,ok,,238856
+2026-12-19,ship,,,,testimonios,claude-code,0,ok,,482732
+2026-12-19,ship,,,,testimonios,claude-code,0,ok,,959210
+2026-12-19,map,,,check,testimonios,claude-code,0,ok,,161
+2026-12-19,invariants,,,,testimonios,claude-code,0,ok,,240
+2026-12-19,tasks,check,,,testimonios,claude-code,0,ok,,237707

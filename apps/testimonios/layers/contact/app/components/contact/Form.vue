@@ -54,11 +54,7 @@ import type { Form, FormErrorWithId } from "@nuxt/ui";
 import { useFormSubmission } from "@joinery/forms/composables/useFormSubmission";
 import type { Challenge } from "@joinery/forms/types/Challenge";
 import { useContact } from "#layers/contact/app/composables/useContact";
-import {
-    type Contact,
-    type ContactIssue,
-    contactSchema,
-} from "#layers/contact/shared/schemas/contact";
+import * as contact from "#layers/contact/shared/schemas/contact";
 
 interface Props {
     /** The success panel's heading level, one under the heading the form sits beneath. */
@@ -69,46 +65,35 @@ const { level = 3 } = defineProps<Props>();
 
 const { site } = useAppConfig();
 const { t } = useI18n();
-const { status, errors, send: post } = useContact();
+const request = useContact();
+const { status } = request;
 
-const issueMessage = (issue: ContactIssue): string => t(`contactForm.errors.${issue}`);
-const schema = contactSchema(issueMessage);
+const wordIssue = (issue: contact.ContactIssue): string => t(`contactForm.errors.${issue}`);
+const schema = contact.contactSchema(wordIssue);
 
-const state = reactive<Contact>({
-    name: "",
-    email: "",
-    message: "",
-    consent: false,
-});
+const state = reactive<contact.Contact>({ name: "", email: "", message: "", consent: false });
 
 const form = useTemplateRef<Form<typeof schema>>("form");
 
 const { honeypot, submitting, validateOn, submit, onError } = useFormSubmission(form, {
-    status,
-    errors,
-    send: post,
-    message: issueMessage,
+    ...request,
+    message: wordIssue,
 });
 
-const focusFirst = async (formErrors: readonly FormErrorWithId[]): Promise<void> => {
-    // UForm reports errors while its own loading state still has every input disabled
-    await nextTick();
-    const [first] = formErrors;
-    if (first?.id) document.getElementById(first.id)?.focus();
-};
+// UForm reports errors while its own loading state still has every input disabled
+const focusError = (list: readonly FormErrorWithId[]): Promise<void> =>
+    nextTick(() => {
+        const id = list[0]?.id;
+        if (id) document.getElementById(id)?.focus();
+    });
 
-const fail = async (formErrors: FormErrorWithId[]): Promise<void> => {
-    onError(formErrors);
-    await focusFirst(formErrors);
-};
-
-const sendAndFocus = async (contact: Contact, challenge: Challenge): Promise<void> => {
-    await submit(contact, challenge);
-    await focusFirst(form.value?.getErrors() ?? []);
+const fail = (list: FormErrorWithId[]): Promise<void> => {
+    onError(list);
+    return focusError(list);
 };
 
 // UForm disables every input until its submit handler settles, which would block that focus
-const send = (contact: Contact, challenge: Challenge): void => {
-    void sendAndFocus(contact, challenge);
+const send = (fields: contact.Contact, challenge: Challenge): void => {
+    void submit(fields, challenge).then(() => focusError(form.value?.getErrors() ?? []));
 };
 </script>

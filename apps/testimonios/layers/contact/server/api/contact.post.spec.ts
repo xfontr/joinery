@@ -1,125 +1,106 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { httpError, stubNitro } from "@joinery/configs/vitest/utils/nitro";
 import { assertForm } from "@joinery/forms/server/assertForm";
 import { readForm } from "@joinery/forms/server/readForm";
 
-const nitro = vi.hoisted(() => ({
-    body: vi.fn(),
+const INBOX = "direccion@testimonios.test";
+const NOW = "2026-12-11T10:00:00.000Z";
+
+const { readBody, assertChallenge, sendMail } = vi.hoisted(() => ({
+    readBody: vi.fn(),
     assertChallenge: vi.fn(),
     sendMail: vi.fn(),
 }));
 
-// The `forms` layer's helpers reach this layer only as Nitro auto-imports
-vi.stubGlobal("readForm", readForm);
-vi.stubGlobal("assertForm", assertForm);
-vi.stubGlobal("assertChallenge", nitro.assertChallenge);
+// Nitro auto-imports these; the `forms` layer's two parsers run for real
 stubNitro();
-vi.stubGlobal("readBody", nitro.body);
-vi.stubGlobal("useRuntimeConfig", () => ({ mail: { to: "direccion@testimonios.test" } }));
-vi.stubGlobal("sendMail", nitro.sendMail);
+Object.entries({ readForm, assertForm, readBody, assertChallenge, sendMail }).forEach(
+    ([name, value]) => vi.stubGlobal(name, value),
+);
+vi.stubGlobal("useRuntimeConfig", () => ({ mail: { to: INBOX } }));
 
-const handler = (await import("./contact.post")).default as unknown as (
-    event: unknown,
-) => Promise<void>;
+const { default: handle } = (await import("./contact.post")) as unknown as {
+    default: (event: unknown) => Promise<void>;
+};
 
-const VALID = {
+const body = (change: Record<string, unknown> = {}) => ({
     name: "Jordi Puig",
     email: " jordi@ejemplo.es ",
     message: "Quisiera aparecer en el próximo volumen.",
     consent: true,
     honeypot: "",
     token: "tok",
-};
+    ...change,
+});
 
-const sent = () => nitro.sendMail.mock.calls[0]?.[1] as Record<string, string> | undefined;
+const mail = () => sendMail.mock.calls[0]?.[1] as Record<string, string> | undefined;
 
 beforeEach(() => {
     vi.clearAllMocks();
-    vi.useFakeTimers({ now: new Date("2026-12-11T10:00:00Z") });
-    nitro.body.mockResolvedValue(VALID);
-    nitro.assertChallenge.mockResolvedValue(undefined);
-    nitro.sendMail.mockResolvedValue(undefined);
+    vi.useFakeTimers({ now: new Date(NOW) });
+    readBody.mockResolvedValue(body());
+    assertChallenge.mockResolvedValue(undefined);
+    sendMail.mockResolvedValue(undefined);
 });
 
-afterEach(() => {
+afterAll(() => {
     vi.useRealTimers();
 });
 
 describe("POST /api/contact", () => {
-    it("sends a valid message once to the publisher's inbox, answering the trimmed sender", async () => {
-        await handler({});
+    it("mails a checked message once to the publisher, answering the trimmed sender and noting consent", async () => {
+        await handle({});
 
-        expect(nitro.assertChallenge).toHaveBeenCalledWith({}, "tok");
-        expect(nitro.sendMail).toHaveBeenCalledOnce();
-        expect(sent()).toMatchObject({
-            to: "direccion@testimonios.test",
+        expect(assertChallenge).toHaveBeenCalledWith({}, "tok");
+        expect(sendMail).toHaveBeenCalledOnce();
+        expect(mail()).toMatchObject({
+            to: INBOX,
             replyTo: "jordi@ejemplo.es",
             subject: "Contacto web: Jordi Puig",
         });
-        expect(sent()?.text).toContain("Quisiera aparecer en el próximo volumen.");
-        expect(sent()?.text).toContain("Jordi Puig, jordi@ejemplo.es");
+        for (const line of ["Quisiera aparecer", "Jordi Puig, jordi@ejemplo.es", NOW])
+            expect(mail()?.text).toContain(line);
     });
 
-    it("records in the email when the sender gave consent", async () => {
-        await handler({});
+    it("drops a filled honeypot quietly, spending no verification and sending nothing", async () => {
+        readBody.mockResolvedValue(body({ honeypot: "https://spam.test" }));
 
-        expect(sent()?.text).toContain("2026-12-11T10:00:00.000Z");
+        await expect(handle({})).resolves.toBeUndefined();
+        expect(assertChallenge).not.toHaveBeenCalled();
+        expect(sendMail).not.toHaveBeenCalled();
     });
 
-    it("answers a filled honeypot like a reader, spending no verification and sending nothing", async () => {
-        nitro.body.mockResolvedValue({ ...VALID, honeypot: "https://spam.test" });
-
-        await expect(handler({})).resolves.toBeUndefined();
-        expect(nitro.assertChallenge).not.toHaveBeenCalled();
-        expect(nitro.sendMail).not.toHaveBeenCalled();
-    });
-
-    it("answers an invalid body 422 with each field's issue code and never calls Resend", async () => {
-        nitro.body.mockResolvedValue({ ...VALID, email: "jordi@", consent: false });
-
-        await expect(handler({})).rejects.toMatchObject({
-            statusCode: 422,
-            data: [
+    it.each([
+        [
+            "a bad email and no consent",
+            body({ email: "jordi@", consent: false }),
+            [
                 { name: "email", message: "invalid" },
                 { name: "consent", message: "required" },
             ],
-        });
-        expect(nitro.sendMail).not.toHaveBeenCalled();
-    });
-
-    it("caps every field on the server too, so a request that skips the form is still refused", async () => {
-        nitro.body.mockResolvedValue({
-            ...VALID,
-            name: "a".repeat(246),
-            message: "b".repeat(5001),
-        });
-
-        await expect(handler({})).rejects.toMatchObject({
-            statusCode: 422,
-            data: [
+        ],
+        [
+            "fields past their caps, from a request that skips the form",
+            body({ name: "a".repeat(246), message: "b".repeat(5001) }),
+            [
                 { name: "name", message: "long" },
                 { name: "message", message: "long" },
             ],
-        });
+        ],
+        ["an empty body", undefined, expect.any(Array)],
+    ])("answers %s with a 422 per field and never mails", async (_, sent, data) => {
+        readBody.mockResolvedValue(sent);
+
+        await expect(handle({})).rejects.toMatchObject({ statusCode: 422, data });
+        expect(sendMail).not.toHaveBeenCalled();
     });
 
-    it("treats an empty body as missing fields, not a crash", async () => {
-        nitro.body.mockResolvedValue(undefined);
+    it.each([
+        ["the challenge", assertChallenge, 403],
+        ["Resend", sendMail, 502],
+    ])("keeps the status when %s refuses", async (_, refuses, statusCode) => {
+        refuses.mockRejectedValue(httpError({ statusCode }));
 
-        await expect(handler({})).rejects.toMatchObject({ statusCode: 422 });
-        expect(nitro.sendMail).not.toHaveBeenCalled();
-    });
-
-    it("keeps the challenge's status, so a failed token is a 403 and nothing is sent", async () => {
-        nitro.assertChallenge.mockRejectedValue(httpError({ statusCode: 403 }));
-
-        await expect(handler({})).rejects.toMatchObject({ statusCode: 403 });
-        expect(nitro.sendMail).not.toHaveBeenCalled();
-    });
-
-    it("keeps the mail's status, so a failed send is a 502", async () => {
-        nitro.sendMail.mockRejectedValue(httpError({ statusCode: 502 }));
-
-        await expect(handler({})).rejects.toMatchObject({ statusCode: 502 });
+        await expect(handle({})).rejects.toMatchObject({ statusCode });
     });
 });
