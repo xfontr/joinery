@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-12-19T21:05:49.032Z",
+    "syncedAt": "2026-12-19T21:16:50.059Z",
     "milestone": "Testimonios para la Historia",
     "issues": [
         {
@@ -474,14 +474,17 @@
             "number": 710,
             "title": "Accessibility",
             "url": "https://github.com/xfontr/joinery/issues/710",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "accessibility"
             ],
             "createdAt": "2026-12-11T20:51:51Z",
-            "closedAt": null,
-            "activity": [],
+            "closedAt": "2026-12-19T21:16:50.059Z",
+            "activity": [
+                "2026-12-19",
+                "2026-12-19"
+            ],
             "blockedBy": [
                 {
                     "number": 703,
@@ -670,7 +673,7 @@
                     "closedAt": "2026-12-19T21:05:49.032Z"
                 }
             ],
-            "branch": false,
+            "branch": true,
             "pr": false,
             "owner": false,
             "complexity": 13
@@ -695,7 +698,7 @@
                     "closedAt": "2026-12-19T21:05:49.032Z"
                 }
             ],
-            "branch": false,
+            "branch": true,
             "pr": false,
             "owner": false,
             "complexity": 18
