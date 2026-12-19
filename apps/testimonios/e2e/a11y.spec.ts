@@ -19,6 +19,12 @@ const PAGES = [
 
 const TOUCH_TARGET = 44;
 
+const TURNSTILE_SCRIPT = `window.turnstile = {
+    render: (_, options) => { setTimeout(() => options.callback("e2e")); return "e2e"; },
+    reset: () => {},
+    remove: () => {},
+};`;
+
 const TARGETS =
     "a[href], button, input:not([type=hidden]), textarea, select, summary, [role=button]";
 
@@ -129,4 +135,36 @@ test.describe("the mobile menu", () => {
             }
         },
     );
+});
+
+test("the contact form is refused, filled and reached by keyboard alone", async ({ page }) => {
+    await page.route("**/turnstile/v0/api.js", (route) =>
+        route.fulfill({ contentType: "text/javascript", body: TURNSTILE_SCRIPT }),
+    );
+    await page.goto("/");
+
+    const form = page.locator("#contacto form");
+    const name = form.getByRole("textbox", { name: t("contactForm.name") });
+    const submit = form.getByRole("button", { name: t("contactForm.submit") });
+
+    await expect(async () => {
+        await submit.focus();
+        await page.keyboard.press("Enter");
+
+        await expect(name).toBeFocused({ timeout: 500 });
+    }).toPass();
+    await expect(form.getByText(t("contactForm.errors.required")).first()).toBeVisible();
+    expect(await axeViolations(page)).toEqual([]);
+
+    await page.keyboard.type("Lucía Pérez");
+    await page.keyboard.press("Tab");
+    await expect(form.getByRole("textbox", { name: t("contactForm.email") })).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(form.getByRole("textbox", { name: t("contactForm.message") })).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(form.getByRole("checkbox")).toBeFocused();
+    await page.keyboard.press("Space");
+    await expect(form.getByRole("checkbox")).toBeChecked();
+    await page.keyboard.press("Tab");
+    await expect(submit).toBeFocused();
 });
