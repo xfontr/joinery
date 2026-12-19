@@ -116,7 +116,7 @@ GitHub Actions, named as the Actions tab shows them rather than by filename.
 | `PR / Previews` | [`.github/workflows/pr-previews.yml`](../.github/workflows/pr-previews.yml) | [`apps/alba-tomico/README.md`](../apps/alba-tomico/README.md) |
 | `Release` | [`.github/workflows/release.yml`](../.github/workflows/release.yml) | [`README.md`](../README.md) |
 | `Security / Scorecard` | [`.github/workflows/security-scorecard.yml`](../.github/workflows/security-scorecard.yml) | [`docs/guides/change-lifecycle.md`](../docs/guides/change-lifecycle.md) |
-| `Security` | [`.github/workflows/security.yml`](../.github/workflows/security.yml) | [`docs/guides/change-lifecycle.md`](../docs/guides/change-lifecycle.md) |
+| `Security` | [`.github/workflows/security.yml`](../.github/workflows/security.yml) | [`docs/audits/2026-12-08-monorepo.md`](../docs/audits/2026-12-08-monorepo.md) |
 | `Shared / Deploy Nuxt site` | [`.github/workflows/shared-deploy-nuxt-site.yml`](../.github/workflows/shared-deploy-nuxt-site.yml) | [`apps/huella-legal/README.md`](../apps/huella-legal/README.md) |
 
 ## Agent skills

@@ -1,0 +1,3 @@
+at,script,command,target,flags,area,caller,exit,outcome,error,ms
+2026-12-19,ci-failures,,,,repo,claude-code,1,finding,,8896
+2026-12-19,map,,,,testimonios,human,0,ok,,426
