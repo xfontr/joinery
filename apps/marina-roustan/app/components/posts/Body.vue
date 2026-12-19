@@ -1,7 +1,7 @@
 <template>
     <article :lang="post.lang ?? 'es'">
-        <header class="bg-muted pt-8 pb-14 min-[56.25rem]:pt-12 min-[56.25rem]:pb-20">
-            <div class="site-wrap grid items-end gap-12 md:grid-cols-[minmax(0,1fr)_auto]">
+        <header class="bg-muted pt-8 pb-14 wide:pt-12 wide:pb-20">
+            <div class="site-wrap grid items-end gap-12 md:grid-cols-title-fit">
                 <div>
                     <ULink
                         :to="$localePath('posts')"
@@ -36,9 +36,7 @@
             </div>
         </header>
 
-        <div
-            class="site-wrap grid gap-14 py-14 md:py-20 lg:grid-cols-[minmax(0,42rem)_16rem] lg:justify-between"
-        >
+        <div class="site-wrap grid gap-14 py-14 md:py-20 lg:grid-cols-article lg:justify-between">
             <PageProse :value="post" />
             <aside
                 class="border-t border-default pt-8 lg:sticky lg:top-10 lg:self-start lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8"

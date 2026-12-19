@@ -37,7 +37,7 @@
                             >{{ value.name }}</span
                         >
                         <span
-                            class="flex-1 translate-y-[-0.2em] border-b border-dotted border-ivory-400"
+                            class="flex-1 -translate-y-0.75 border-b border-dotted border-ivory-400"
                             aria-hidden="true"
                         />
                         <span class="font-sans text-meta text-muted tabular-nums">

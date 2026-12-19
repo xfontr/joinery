@@ -20,7 +20,7 @@
                         leading: 'mt-1 p-0 md:mt-0',
                         leadingIcon: 'size-7 md:size-8',
                         wrapper:
-                            'md:grid md:flex-1 md:grid-cols-[minmax(0,18rem)_1fr] md:items-center md:gap-x-10',
+                            'md:grid md:flex-1 md:grid-cols-topics md:items-center md:gap-x-10',
                         description: 'md:mt-0',
                     }"
                 >

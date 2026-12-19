@@ -37,7 +37,7 @@
                 <legend class="mb-2 font-sans text-sm font-medium text-highlighted">
                     {{ $t(`interestCalculator.advanced.${date}.legend`) }}
                 </legend>
-                <div class="grid grid-cols-[1fr_1fr_1.5fr] gap-3">
+                <div class="grid grid-cols-interest-row gap-3">
                     <!-- Each part carries its date's issue for screen readers; it shows once below -->
                     <UFormField
                         v-for="part in parts"

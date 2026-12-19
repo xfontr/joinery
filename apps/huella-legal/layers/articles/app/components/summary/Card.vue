@@ -95,7 +95,7 @@ const VARIANTS = {
     },
     row: {
         gap: "gap-2",
-        layout: "sm:grid sm:grid-cols-[1fr_9rem] sm:items-start sm:gap-x-6 md:grid-cols-[1fr_11rem] md:gap-x-8",
+        layout: "sm:grid sm:grid-cols-summary-sm sm:items-start sm:gap-x-6 md:grid-cols-summary md:gap-x-8",
         media: true,
         frame: "hidden aspect-4/3 sm:order-last sm:block",
         ratio: 4 / 3,
