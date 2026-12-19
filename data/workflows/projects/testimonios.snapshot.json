@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-12-19T13:59:53.881Z",
+    "syncedAt": "2026-12-19T14:24:11.265Z",
     "milestone": "Testimonios para la Historia",
     "issues": [
         {
@@ -386,8 +386,8 @@
             "number": 708,
             "title": "Page shell, Standard, Testimonio, Libro",
             "url": "https://github.com/xfontr/joinery/issues/708",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "libro-page",
                 "standard-page",
@@ -395,8 +395,11 @@
                 "testimonio-page"
             ],
             "createdAt": "2026-12-11T20:51:27Z",
-            "closedAt": null,
-            "activity": [],
+            "closedAt": "2026-12-19T14:24:11.265Z",
+            "activity": [
+                "2026-12-19",
+                "2026-12-19"
+            ],
             "blockedBy": [
                 {
                     "number": 701,
@@ -457,7 +460,7 @@
                 }
             ],
             "branch": false,
-            "pr": false,
+            "pr": true,
             "owner": false,
             "complexity": 17
         },
@@ -552,8 +555,8 @@
             "blockedBy": [
                 {
                     "number": 708,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-19T14:24:11.265Z"
                 },
                 {
                     "number": 709,
@@ -606,8 +609,8 @@
                 },
                 {
                     "number": 708,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-19T14:24:11.265Z"
                 },
                 {
                     "number": 709,

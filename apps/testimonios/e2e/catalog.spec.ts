@@ -43,6 +43,10 @@ test("lists the volumes of the custom taxonomy", async ({ request }) => {
     const response = await request.get("/api/volumenes");
 
     expect(await response.json()).toEqual([
-        { slug: "crisi-i-perspectiva", name: "TH, 6è VOLUM. Crisi i Perspectiva" },
+        {
+            slug: "crisi-i-perspectiva",
+            name: "TH, 6è VOLUM. Crisi i Perspectiva",
+            path: "/crisi-i-perspectiva/",
+        },
     ]);
 });

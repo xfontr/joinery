@@ -44,3 +44,16 @@ at,script,command,target,flags,area,caller,exit,outcome,error,ms
 2026-12-17,map,,,check,repo,claude-code,0,ok,,206
 2026-12-17,invariants,,,,repo,claude-code,0,ok,,309
 2026-12-17,tasks,check,,,repo,claude-code,0,ok,,252746
+2026-12-19,ci-failures,,,,repo,claude-code,1,finding,,4722
+2026-12-19,ci-failures,,,,repo,claude-code,1,finding,,3063
+2026-12-19,ci-failures,,,,repo,claude-code,1,finding,,2964
+2026-12-19,workflow,next,testimonios,,repo,claude-code,0,ok,,1554
+2026-12-19,issue,add,,help,repo,claude-code,1,refused,,14
+2026-12-19,workflow,next,testimonios,,repo,claude-code,0,ok,,1680
+2026-12-19,worktree,,,,repo,claude-code,0,ok,,43436
+2026-12-19,issue,pick,,,testimonios,claude-code,0,ok,,15070
+2026-12-19,map,,,check,testimonios,claude-code,1,refused,,158
+2026-12-19,invariants,,,,testimonios,claude-code,0,ok,,260
+2026-12-19,tasks,check,,,testimonios,claude-code,1,finding,,29754
+2026-12-19,worktree,,,,repo,claude-code,0,ok,,52991
+2026-12-19,map,,,,repo,claude-code,0,ok,,200

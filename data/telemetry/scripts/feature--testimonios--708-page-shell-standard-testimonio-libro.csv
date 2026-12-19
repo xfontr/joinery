@@ -1,0 +1,12 @@
+at,script,command,target,flags,area,caller,exit,outcome,error,ms
+2026-12-19,ci-failures,,,,testimonios,claude-code,1,finding,,2867
+2026-12-19,ci-failures,,,,testimonios,claude-code,1,finding,,6124
+2026-12-19,ci-failures,,,,testimonios,claude-code,1,finding,,4730
+2026-12-19,workflow,sync,testimonios,close,testimonios,claude-code,0,ok,,2587
+2026-12-19,map,,,check,testimonios,claude-code,0,ok,,190
+2026-12-19,invariants,,,,testimonios,claude-code,0,ok,,248
+2026-12-19,tasks,check,,,testimonios,claude-code,0,ok,,26643
+2026-12-19,workflow,sync,testimonios,close,testimonios,claude-code,0,ok,,2409
+2026-12-19,workflow,sync,testimonios,close,testimonios,claude-code,0,ok,,2624
+2026-12-19,workflow,sync,testimonios,close,testimonios,claude-code,0,ok,,2535
+2026-12-19,ship,,,,testimonios,claude-code,0,ok,,406159

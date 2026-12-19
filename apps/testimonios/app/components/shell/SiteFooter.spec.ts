@@ -12,7 +12,7 @@ describe("site footer", () => {
     it("links each network it names, in a new tab that each link announces", async () => {
         const wrapper = await mountSuspended(SiteFooter);
 
-        const links = wrapper.findAll("a").map((link) => ({
+        const links = wrapper.findAll("ul a").map((link) => ({
             external: link.attributes("href")?.startsWith("https://"),
             target: link.attributes("target"),
             named: Boolean(link.attributes("aria-label")),
@@ -22,5 +22,11 @@ describe("site footer", () => {
         expect(links.every((link) => link.external && link.target === "_blank" && link.named)).toBe(
             true,
         );
+    });
+
+    it("links the legal notice, the standard page every footer must reach", async () => {
+        const wrapper = await mountSuspended(SiteFooter);
+
+        expect(wrapper.find('a[href="/aviso-legal/"]').text()).toBe("Aviso legal");
     });
 });
