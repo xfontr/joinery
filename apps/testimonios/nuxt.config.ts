@@ -46,10 +46,16 @@ export default defineNuxtConfig({
         typeCheck: "build",
     },
 
+    // Every page is a folder's `index.html`, so a link without the slash costs a redirect
+    experimental: {
+        defaults: { nuxtLink: { trailingSlash: "append" } },
+    },
+
     // `NUXT_SITE_ENV` overrides `env`, and anything but `production` is served `noindex`
     site: {
         url: "https://www.testimoniosparalahistoria.com",
         name: "Testimonios para la Historia",
+        trailingSlash: true,
         env: "preview",
     },
 
@@ -66,11 +72,26 @@ export default defineNuxtConfig({
             failOnError: true,
             crawlLinks: true,
             // Cloudflare Pages answers a missing file with this one, at status 404
-            routes: ["/", "/404.html", "/robots.txt"],
+            routes: ["/", "/404.html", "/robots.txt", "/sitemap.xml"],
         },
         // Every other path is a file, served free and outside the Functions request quota
         cloudflare: {
-            pages: { defaultRoutes: false, routes: { include: ["/api/*"], exclude: [] } },
+            pages: {
+                defaultRoutes: false,
+                // The prerender alone reads content; a reader's navigation reads `_payload.json`
+                routes: {
+                    include: ["/api/*"],
+                    exclude: [
+                        "/api/testimonios/*",
+                        "/api/obras",
+                        "/api/obras/*",
+                        "/api/cartas",
+                        "/api/volumenes",
+                        "/api/volumenes/*",
+                        "/api/pages/*",
+                    ],
+                },
+            },
         },
     },
 

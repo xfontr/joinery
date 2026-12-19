@@ -97,6 +97,24 @@ describe("eslint config", () => {
         },
     );
 
+    it.each(["border-[2px]", "transition-[clip-path]", "h-[calc(70vh-3rem)]"])(
+        "rejects any other arbitrary value, so sizes and effects come from main.css tokens (%s)",
+        async (classes) => {
+            expect(await restrictedClasses(classes)).toEqual([
+                expect.stringContaining("hard-codes a value"),
+            ]);
+        },
+    );
+
+    it.each(["min-[900px]:block", "max-[30rem]:hidden"])(
+        "rejects an ad-hoc breakpoint, so layouts switch only at the old site's steps (%s)",
+        async (classes) => {
+            expect(await restrictedClasses(classes)).toEqual([
+                expect.stringContaining("hard-codes a breakpoint"),
+            ]);
+        },
+    );
+
     it.each([
         "bg-default",
         "text-inverted",
@@ -107,7 +125,6 @@ describe("eslint config", () => {
         "md:mb-l",
         "inset-0",
         "z-m",
-        "border-[2px]",
         "wide:h-full",
         "min-h-screen",
         "max-w-68",

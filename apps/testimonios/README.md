@@ -16,9 +16,102 @@ Testimonios para la Historia, a website rebuild (Nuxt 4).
 
 `pnpm dev` preloads [`mocks/server.ts`](./mocks/server.ts), an MSW fake of WordPress serving
 [`mocks/content.json`](./mocks/content.json). An unknown slug is a `404`, and any request to
-testimoniosparalahistoria.com fails as a network error, so dev never reaches the live site. E2E
+testimoniosparalahistoria.com fails as a network error, so dev never reaches the live site. The one
+exception is a `GET` under `/wp-content/uploads/`, which the image module reads to resize. E2E
 preloads its own fake from [`e2e/server.ts`](./e2e/server.ts), seeded from
 [`e2e/fakes.ts`](./e2e/fakes.ts).
+
+`content.json` is a sample read from the live site's public HTML on 11 Dec 2026: 26 interviews (two
+of them PDF-only), 4 prologues, 4 `obra`s, 9 letters, `aviso-legal` and the 14 volumes they name,
+with those volumes' pages (cover and copy only) added on 19 Dec; five truncated page titles were
+written out by hand.
+Bodies, titles, dates, Yoast descriptions and featured images are the live ones; the volume term ids
+are made up, since only REST shows them. Images point at the live uploads, where they stay.
+
+## Content
+
+Every read goes through the [`catalog`](./layers/catalog/README.md) layer, on `@joinery/content`'s
+WordPress provider.
+
+`entrevista`, `prologo`, `obra`, `agradecimiento` and `volumen` are hidden from REST until the owner
+adds [#680](https://github.com/xfontr/joinery/issues/680)'s snippet, so the deploy has nothing to
+prerender them from. Until then, every deploy build preloads the dev mock (`NODE_OPTIONS` in
+[`deploy-testimonios.yml`](../../.github/workflows/deploy-testimonios.yml)), so previews and the
+`pages.dev` production show the sample. Once #680 lands, deleting those two lines makes the build
+read the live site, with nothing to change in the app. No snapshot of the site is committed: it
+would be the HTML scrape [0051](../../docs/decisions/0051-testimonios-discovery.md) turned down.
+
+## Pages
+
+The [`reading`](./layers/reading) layer holds every page read from the catalog, on `/lab/a`'s tokens.
+
+| Route | Template |
+| --- | --- |
+| `/entrevista/:slug/`, `/prologo/:slug/` | Testimonio: the text, or a button to its PDF, then the previous and next A to Z |
+| `/obra/:slug/` | Libro, one of the other titles |
+| `/:slug/` | The page shell: a volume's page on Libro, with its protagonists, or a `STANDARD_PAGES` page such as `aviso-legal` on the standard prose layout. Any other slug is a 404 |
+
+A new legal page is a WordPress page plus its slug in
+[`STANDARD_PAGES`](./layers/catalog/shared/constants.ts); a new volume is its page and terms in
+`VOLUME_PAGES`.
+
+## Rendering
+
+Every page is a file. Cloudflare Pages has no `isr`, so nothing in between: a page is prerendered at
+build time or it is a `404`.
+
+| Route | Mode |
+| --- | --- |
+| `/`, `/404.html`, `/robots.txt`, `/sitemap.xml` | Prerendered, from `nitro.prerender.routes` |
+| `/entrevista/:slug/`, `/prologo/:slug/`, `/obra/:slug/`, the shell's pages | Prerendered. [`modules/rendering.ts`](./modules/rendering.ts) lists every slug from WordPress, about 118 list requests |
+| Every other page | Prerendered when `crawlLinks` reaches it from one above |
+| `/api/testimonios/**`, `/api/obras/**`, `/api/cartas`, `/api/volumenes/**`, `/api/pages/**` | Build time only, excluded from the Function. A page's data ships in its `_payload.json` |
+| Any other `/api/*`, the contact `POST` and Nuxt UI's icons among them | Live, on the Function |
+
+- `"/**": { prerender: true }` tells the client every page has a `_payload.json`, and keeps the
+  ~6,000 routes out of the app manifest every visitor downloads.
+- A build only lists slugs with `NUXT_CONTENT_VENDOR_BASE_URL` set. CI's e2e build sets none, stops
+  crawling links, and serves the pages at runtime from its fakes.
+- Each page is two files, `index.html` and `_payload.json`: about 12,200 at
+  [0051](../../docs/decisions/0051-testimonios-discovery.md)'s 6,100 pages, under the free plan's
+  20,000 a deploy. `wrangler pages deploy` refuses a deploy past it, and the live one stays.
+
+### How a WordPress edit reaches readers
+
+WordPress sends no webhook, so an edit waits for the next production build:
+
+| Trigger | When |
+| --- | --- |
+| Schedule | Every third day at 05:00 UTC, the cron in [`deploy-testimonios.yml`](../../.github/workflows/deploy-testimonios.yml) |
+| By hand | *Run workflow* on `Deploy / Testimonios`, for an urgent correction |
+| A merge to `master` | Whenever the app changes |
+
+Cloudflare Pages swaps every file at once on deploy, so no stale page outlives it. A WordPress
+plugin calling GitHub's `workflow_dispatch` on publish would make it immediate; it needs a GitHub
+token stored in WordPress, which is the owner's call.
+
+## Images
+
+Portraits and covers stay on the WordPress host and reach the page through
+[`CatalogPicture`](./layers/catalog/app/components/CatalogPicture.vue), on `@nuxt/image`'s
+`ipxStatic` provider as in marina-roustan: the prerender writes each rendition a page asks for under
+`_ipx/`, so Cloudflare Pages serves it as a file and no image service is paid for or provisioned.
+The [`catalog`](./layers/catalog/nuxt.config.ts) layer sets it, since the `cloudflare_pages` preset
+would otherwise resolve to `none` and ship WordPress's originals; `pnpm dev` uses `ipx`.
+
+- Every rendition is a file, and the free plan caps a deploy at 20,000. About 6,100 pages and their
+  payloads take some 12,200, so a picture gets **one** rendition per frame size, at twice that size
+  (`densities="x2"`): 5,800 interview portraits at one size each still fit, at two they wouldn't.
+- Every picture sets its stored `width` and `height`; one WordPress keeps no size for is dropped.
+- An upload IPX can't read, such as one WordPress links but no longer holds, is logged as
+  `[images] no rendition` and skipped, so the page shows a broken picture and the deploy goes on.
+  The sample's ROMERO I TOMÀS portrait is one.
+- Quality 70 and WebP. The files keep the source's extension, so Cloudflare labels them
+  `image/jpeg` or `image/png`, which browsers sniff past for images.
+- The picture at the top of a page takes `priority` (`fetchpriority="high"`); every other is
+  `loading="lazy"`.
+- `/_ipx/*` is cached a day: a rendition's name carries no hash, so a replaced upload shows within
+  a day of the next deploy.
 
 ## Baseline
 
@@ -36,6 +129,18 @@ carries `data-dark`, which re-points the roles at light text, and the portada `d
 
 `pnpm brand:contrast apps/testimonios/layers/design/app/assets/main.css` prints the contrast table
 and fails on any pair below 4.5:1. A token change re-runs it.
+
+## Components
+
+[`app/components/`](./app/components/) is the kit lab A is built from, on Nuxt UI over the design
+layer, one folder per thing shown: `shell`, `base`, `portada`, `home`, `quotes`, `books`, `people`
+and `letters`. The contact band is not here.
+
+| Rule | Why |
+| --- | --- |
+| `site.nav` in [`app.config.ts`](./app/app.config.ts) holds route names, and the header links one only once a page has it | A section not built yet never prerenders as a 404 |
+| Links end in `/` (`nuxtLink.trailingSlash: "append"`) | Every page is a folder's `index.html`, so a bare path costs a redirect |
+| The portada's faces take no focus and name themselves in `alt` | 160 silent tab stops stood between a keyboard and the content |
 
 ## Design lab
 
@@ -70,11 +175,18 @@ project with `wrangler pages deploy`
 | --- | --- |
 | Push to `master` | Production, when [`deploy-ignore.sh`](./deploy-ignore.sh) finds a relevant change |
 | Pull request | A preview on the `pr-<number>` branch, listed in the PR's previews comment ([`pr-previews.yml`](../../.github/workflows/pr-previews.yml)) |
-| By hand | Production, the way a WordPress edit reaches the site |
+| Every third day, or by hand | Production, the way a WordPress edit reaches the site ([how](#how-a-wordpress-edit-reaches-readers)) |
 
-- The preset writes a `_routes.json` that sends only `/api/*` to the Function; every other request
-  is a file, outside the free plan's 100,000 Function requests a day.
+- The preset writes a `_routes.json` that sends only the live `/api/*` routes to the Function;
+  every other request is a file, outside the free plan's 100,000 Function requests a day.
+- The preset also writes the route-rule headers, `@joinery/nuxt`'s `security` set included, to
+  `dist/_headers`. [`e2e/security.spec.ts`](./e2e/security.spec.ts) pins them. The CSP limits
+  framing, plugins, `<base>` and form targets only, so Turnstile and the WordPress uploads host load
+  without an allowlist.
+- A Pages Function can't bind Cloudflare's rate limiter, so `/api/*` has no limit in code. At
+  cutover the free plan's one rate-limiting rule (per IP, 10-second window) goes on `/api/contact`
+  in the testimoniosparalahistoria.com zone's dashboard; a `pages.dev` host has no zone to hold it.
+- No telemetry is wired, as on [marina-roustan](../marina-roustan/README.md), so no reader data is
+  sent anywhere.
 - Cloudflare answers a missing path with `dist/404.html` at status 404.
 - `NUXT_SITE_ENV` is set by the workflow at build time, since a prerendered page bakes it in.
-- The free plan caps a deploy at 20,000 files; [0051](../../docs/decisions/0051-testimonios-discovery.md)
-  measured the site at about 6,100 pages.

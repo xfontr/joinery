@@ -7,7 +7,7 @@ describe("court-referral card", () => {
         const wrapper = await mountSuspended(CourtReferral);
 
         expect(wrapper.findAll("a").map((link) => link.attributes("href"))).toEqual([
-            "#contacto",
+            "/#contacto",
             "/sobre-mi/",
         ]);
     });

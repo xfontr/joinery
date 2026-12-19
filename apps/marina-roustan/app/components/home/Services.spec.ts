@@ -18,7 +18,7 @@ describe("service rows", () => {
 
         const after = wrapper
             .findAll("article img")
-            .map((image) => image.classes().includes("min-[56.25rem]:order-last"));
+            .map((image) => image.classes().includes("wide:order-last"));
 
         expect(after).toEqual([false, true, false]);
     });

@@ -96,12 +96,22 @@ const toWordpressEntry = (entry: Entry): WordpressEntry => ({
 const toWordpress = (
     resource: keyof WordpressContent,
     content: WordpressContent,
-): (WordpressEntry | WordpressTerm)[] | undefined => {
-    if (resource === "posts" || resource === "pages")
-        return content[resource]?.map(toWordpressEntry);
+): (WordpressEntry | WordpressTerm)[] | undefined =>
+    (content[resource] as (Entry | Term)[] | undefined)?.map((item) =>
+        "body" in item ? toWordpressEntry(item) : toWordpressTerm(item),
+    );
 
-    return content[resource]?.map(toWordpressTerm);
+const decodeSlug = (slug: string): string => {
+    try {
+        return decodeURIComponent(slug).toLowerCase();
+    } catch {
+        return slug.toLowerCase();
+    }
 };
+
+// WordPress stores a non-ASCII slug percent-encoded and encodes the `slug` it's asked for to match
+const sameSlug = (stored: string, asked: string): boolean =>
+    decodeSlug(stored) === decodeSlug(asked);
 
 /** MSW handlers that serve domain entries and terms the way WordPress's REST API would. */
 export const wordpressHandlers = (baseURL: string, content: WordpressContent): HttpHandler[] => [
@@ -117,7 +127,9 @@ export const wordpressHandlers = (baseURL: string, content: WordpressContent): H
 
         const matches = items.filter(
             (item) =>
-                (!slug || item.slug === slug) && inTerms(item, query) && inSearch(item, query),
+                (!slug || sameSlug(item.slug, slug)) &&
+                inTerms(item, query) &&
+                inSearch(item, query),
         );
         const totalPages = Math.max(1, Math.ceil(matches.length / perPage));
 

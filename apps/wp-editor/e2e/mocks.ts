@@ -1,4 +1,4 @@
-import { cpSync, readFileSync, rmSync } from "node:fs";
+import { cpSync, existsSync, readFileSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";
 import type { Locator, Page } from "@playwright/test";
 import type { WpPost } from "../server/adapters/wordpress.ts";
@@ -46,6 +46,10 @@ export const proposedContent = (key: string): string =>
 
 export const itemState = (key: string): ItemState =>
     readJson<ItemState>(changesetFile("state", `${key}.json`));
+
+/** An article's review level, or nothing while the server hasn't written its state yet. */
+export const itemLevel = (key: string): ItemState["level"] | undefined =>
+    existsSync(changesetFile("state", `${key}.json`)) ? itemState(key).level : undefined;
 
 export const openItem = (page: Page, key: string) =>
     page.goto(`/changesets/${CHANGESET}?item=${key}`);

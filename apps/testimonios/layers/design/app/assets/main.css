@@ -64,6 +64,8 @@
     --text-index--line-height: 1.04;
     --text-numeral: clamp(5.5rem, 10vw, 9.375rem);
     --text-numeral--line-height: 0.85;
+    /* The "Nº" before a numeral, relative to it */
+    --text-numeral-mark: 0.3em;
     --text-drop-cap: 5.25rem;
     --text-drop-cap--line-height: 0.78;
     --text-title: clamp(3rem, 5vw, 5rem);
@@ -80,6 +82,8 @@
     --text-feature--line-height: 1.04;
     --text-pull-quote: clamp(1.75rem, 3vw, 2.75rem);
     --text-pull-quote--line-height: 1.18;
+    --text-quote-mark: 3.25rem;
+    --text-quote-mark--line-height: 0.7;
     --text-letter: 2.5rem;
     --text-letter--line-height: 1;
     --text-shelf: 1.625rem;
@@ -214,6 +218,12 @@ body {
         font-weight: var(--font-weight-heading);
         letter-spacing: var(--tracking-display);
         text-wrap: balance;
+    }
+
+    p,
+    blockquote,
+    q {
+        text-wrap: pretty;
     }
 
     /* Any utility outranks this layer, so a component only spells out how its ring differs */

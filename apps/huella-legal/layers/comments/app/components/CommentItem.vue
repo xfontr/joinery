@@ -1,5 +1,5 @@
 <template>
-    <article :id :aria-labelledby="`${id}-autor`" class="grid grid-cols-[2.25rem_1fr] gap-x-3">
+    <article :id :aria-labelledby="`${id}-autor`" class="grid grid-cols-comment gap-x-3">
         <UAvatar :text="authorInitials" size="md" aria-hidden="true" class="mt-0.5" />
         <div class="flex min-w-0 flex-col gap-2">
             <p class="flex flex-wrap items-baseline gap-x-2 font-sans text-meta">
