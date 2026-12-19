@@ -47,7 +47,7 @@ build time or it is a `404`.
 | --- | --- |
 | `/`, `/404.html`, `/robots.txt`, `/sitemap.xml` | Prerendered, from `nitro.prerender.routes` |
 | `/entrevista/:slug/`, `/prologo/:slug/` | Prerendered. [`modules/rendering.ts`](./modules/rendering.ts) lists every slug from WordPress, about 116 list requests |
-| Every other page | Prerendered when `crawlLinks` reaches it from one above |
+| `/nuestros-protagonistas/`, `/prologos/`, `/reconocimientos/`, `/contacto/` and every other page | Prerendered, as Nuxt lists every static page and `crawlLinks` follows the rest. A build with no WordPress prerenders only the first row |
 | `/api/testimonios/**`, `/api/obras/**`, `/api/cartas`, `/api/volumenes`, `/api/pages/**` | Build time only, excluded from the Function. A page's data ships in its `_payload.json` |
 | Any other `/api/*`, the contact `POST` and Nuxt UI's icons among them | Live, on the Function |
 

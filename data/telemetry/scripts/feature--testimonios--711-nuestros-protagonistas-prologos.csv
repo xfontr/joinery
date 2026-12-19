@@ -1,0 +1,4 @@
+at,script,command,target,flags,area,caller,exit,outcome,error,ms
+2026-12-19,map,,,check,testimonios,claude-code,0,ok,,212
+2026-12-19,invariants,,,,testimonios,claude-code,0,ok,,306
+2026-12-19,tasks,check,,,testimonios,claude-code,0,ok,,38315

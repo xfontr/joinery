@@ -42,7 +42,24 @@ export default defineNuxtModule({
         // CI's e2e build has no WordPress and serves every page at runtime from its fakes
         const baseURL = process.env.NUXT_CONTENT_VENDOR_BASE_URL;
 
-        if (!baseURL || options._prepare || options.dev) return;
+        if (options._prepare || options.dev) return;
+
+        // Nuxt and the sitemap add every static page, and one reading content would bake in a failed
+        // read, since the fakes only answer the built server
+        if (!baseURL) {
+            hook("nitro:config", (config) => {
+                const listed = new Set(config.prerender?.routes);
+                // A listed page's data is a file too, which the client asks for
+                const unlisted = (route: string): boolean =>
+                    !listed.has(route.replace(/_payload\.json$/, ""));
+
+                config.prerender = {
+                    ...config.prerender,
+                    ignore: [...(config.prerender?.ignore ?? []), unlisted],
+                };
+            });
+            return;
+        }
 
         const { vendor } = options.runtimeConfig.content;
 

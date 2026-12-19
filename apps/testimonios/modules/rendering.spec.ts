@@ -15,6 +15,7 @@ const { setup } = (await import("./rendering")).default as unknown as {
     setup: (options: unknown, nuxt: Nuxt) => void;
 };
 
+type Ignore = (route: string) => boolean;
 type RoutesHook = (context: { routes: Set<string> }) => Promise<void>;
 
 const BASE_URL = "http://wordpress.test";
@@ -33,6 +34,7 @@ const install = (options: Record<string, unknown> = {}) => {
     const nuxt = {
         options: {
             dev: false,
+            nitro: { prerender: { routes: [] } },
             runtimeConfig: { content: { vendor: { name: "wordpress", baseURL: "" } } },
             ...options,
         },
@@ -83,7 +85,25 @@ describe("the rendering module", () => {
     it("lists nothing without a WordPress, as in CI's e2e build", () => {
         vi.stubEnv("NUXT_CONTENT_VENDOR_BASE_URL", "");
 
-        expect(install().size).toBe(0);
+        expect(install().has("prerender:routes")).toBe(false);
+    });
+
+    it("prerenders only the listed routes without a WordPress, so no page bakes in a failed read", () => {
+        vi.stubEnv("NUXT_CONTENT_VENDOR_BASE_URL", "");
+        const config: { prerender: { routes: string[]; ignore?: Ignore[] } } = {
+            prerender: { routes: ["/", "/robots.txt"] },
+        };
+
+        (install().get("nitro:config") as unknown as (nitro: typeof config) => void)(config);
+
+        const ignored = (route: string) =>
+            (config.prerender.ignore ?? []).some((pattern) => pattern(route));
+
+        expect(
+            ["/", "/_payload.json", "/robots.txt", "/prologos/", "/prologos/_payload.json"].map(
+                ignored,
+            ),
+        ).toEqual([false, false, false, true, true]);
     });
 
     it.each([{ _prepare: true }, { dev: true }])(
