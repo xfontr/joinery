@@ -760,6 +760,9 @@ importers:
 
   apps/testimonios:
     dependencies:
+      '@iconify-json/lucide':
+        specifier: ^1.2.160
+        version: 1.2.160
       '@joinery/content':
         specifier: workspace:*
         version: link:../../packages/content

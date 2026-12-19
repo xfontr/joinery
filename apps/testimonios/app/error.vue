@@ -1,10 +1,10 @@
 <template>
     <NuxtLayout>
-        <main :data-error="isNotFound ? 'not-found' : 'server'">
+        <div :data-error="isNotFound ? 'not-found' : 'server'">
             <h1>{{ error.status }}</h1>
             <p>{{ $t(isNotFound ? "error.notFound" : "error.server") }}</p>
             <NuxtLink to="/">{{ $t("error.home") }}</NuxtLink>
-        </main>
+        </div>
     </NuxtLayout>
 </template>
 

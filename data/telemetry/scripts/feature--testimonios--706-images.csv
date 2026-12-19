@@ -14,3 +14,11 @@ at,script,command,target,flags,area,caller,exit,outcome,error,ms
 2026-12-14,map,,,check,testimonios,claude-code,0,ok,,164
 2026-12-14,invariants,,,,testimonios,claude-code,0,ok,,288
 2026-12-14,tasks,check,,,testimonios,claude-code,0,ok,,18154
+2026-12-15,workflow,sync,testimonios,close,testimonios,claude-code,0,ok,,5310
+2026-12-15,workflow,sync,testimonios,close,testimonios,claude-code,0,ok,,2461
+2026-12-15,worktree,,,,repo,claude-code,0,ok,,110881
+2026-12-15,worktree,,,,repo,claude-code,0,ok,,113818
+2026-12-15,issue,pick,,,testimonios,claude-code,0,ok,,9976
+2026-12-15,issue,pick,,,testimonios,claude-code,0,ok,,32402836
+2026-12-19,workflow,next,testimonios,,repo,claude-code,0,ok,,1507
+2026-12-19,workflow,sync,testimonios,close,testimonios,claude-code,0,ok,,2345
