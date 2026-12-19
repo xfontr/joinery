@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-12-14T19:16:34.213Z",
+    "syncedAt": "2026-12-19T13:59:53.881Z",
     "milestone": "Testimonios para la Historia",
     "issues": [
         {
@@ -283,13 +283,13 @@
             "number": 704,
             "title": "Build the interactive components on Nuxt UI",
             "url": "https://github.com/xfontr/joinery/issues/704",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "component-kit"
             ],
             "createdAt": "2026-12-11T20:50:51Z",
-            "closedAt": null,
+            "closedAt": "2026-12-14T19:29:22Z",
             "activity": [],
             "blockedBy": [
                 {
@@ -307,13 +307,13 @@
             "number": 705,
             "title": "Review the component kit",
             "url": "https://github.com/xfontr/joinery/issues/705",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "component-kit"
             ],
             "createdAt": "2026-12-11T20:50:57Z",
-            "closedAt": null,
+            "closedAt": "2026-12-14T19:29:20Z",
             "activity": [],
             "blockedBy": [
                 {
@@ -331,14 +331,20 @@
             "number": 706,
             "title": "Images",
             "url": "https://github.com/xfontr/joinery/issues/706",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "images"
             ],
             "createdAt": "2026-12-11T20:51:02Z",
-            "closedAt": null,
-            "activity": [],
+            "closedAt": "2026-12-19T13:59:53.881Z",
+            "activity": [
+                "2026-12-14",
+                "2026-12-14",
+                "2026-12-14",
+                "2026-12-14",
+                "2026-12-14"
+            ],
             "blockedBy": [
                 {
                     "number": 701,
@@ -347,7 +353,7 @@
                 }
             ],
             "branch": false,
-            "pr": true,
+            "pr": false,
             "owner": false,
             "complexity": 5
         },
@@ -404,13 +410,13 @@
                 },
                 {
                     "number": 704,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-14T19:29:22Z"
                 },
                 {
                     "number": 705,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-14T19:29:20Z"
                 }
             ],
             "branch": false,
@@ -441,13 +447,13 @@
                 },
                 {
                     "number": 704,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-14T19:29:22Z"
                 },
                 {
                     "number": 705,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-14T19:29:20Z"
                 }
             ],
             "branch": false,
@@ -475,13 +481,13 @@
                 },
                 {
                     "number": 704,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-14T19:29:22Z"
                 },
                 {
                     "number": 705,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-14T19:29:20Z"
                 }
             ],
             "branch": false,
@@ -517,16 +523,16 @@
                 },
                 {
                     "number": 704,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-14T19:29:22Z"
                 },
                 {
                     "number": 705,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-14T19:29:20Z"
                 }
             ],
-            "branch": false,
+            "branch": true,
             "pr": false,
             "owner": false,
             "complexity": 20
@@ -585,18 +591,18 @@
                 },
                 {
                     "number": 704,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-14T19:29:22Z"
                 },
                 {
                     "number": 705,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-14T19:29:20Z"
                 },
                 {
                     "number": 706,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-19T13:59:53.881Z"
                 },
                 {
                     "number": 708,

@@ -12,10 +12,10 @@
                     <ULink
                         raw
                         :to="post.path"
-                        class="group grid gap-x-8 gap-y-1 border-t border-default py-5 text-highlighted md:grid-cols-[6rem_1fr] md:items-baseline"
+                        class="group grid gap-x-8 gap-y-1 border-t border-default py-5 text-highlighted md:grid-cols-post-row md:items-baseline"
                     >
                         <span class="text-base/copy text-muted">{{ post.year }}</span>
-                        <span class="text-row underline-offset-[0.2em] group-hover:underline">
+                        <span class="text-row underline-offset-4 group-hover:underline">
                             {{ post.title }}
                         </span>
                     </ULink>

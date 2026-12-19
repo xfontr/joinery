@@ -2,12 +2,8 @@
     <div class="text-lg/7.25">
         <section :class="sheet">
             <h2 :class="heading">{{ $t("cv.work") }}</h2>
-            <ul class="grid gap-7 min-[700px]:grid-cols-2 min-[700px]:gap-x-10 min-[700px]:gap-y-8">
-                <li
-                    v-for="item in work"
-                    :key="item.title"
-                    class="border-t-[1.5px] border-inverted pt-4"
-                >
+            <ul class="grid gap-7 md:grid-cols-2 md:gap-x-10 md:gap-y-8">
+                <li v-for="item in work" :key="item.title" class="border-t-2 border-inverted pt-4">
                     <h3 class="mb-1.5 text-card/6.5">{{ item.title }}</h3>
                     <p class="text-muted">{{ item.text }}</p>
                 </li>
@@ -24,7 +20,7 @@
         <section :class="sheet">
             <h2 :class="heading">{{ $t("cv.publications") }}</h2>
             <AboutYearRows :rows="publications" />
-            <p class="mt-4 text-base text-muted min-[900px]:col-start-2">{{ memberships }}</p>
+            <p class="mt-4 text-base text-muted wide:col-start-2">{{ memberships }}</p>
         </section>
 
         <section class="bg-muted">
@@ -62,7 +58,6 @@ interface Props {
 
 defineProps<Props>();
 
-const sheet =
-    "site-wrap grid gap-6 py-18 min-[900px]:grid-cols-[16rem_minmax(0,46rem)] min-[900px]:gap-16 min-[900px]:py-24";
+const sheet = "site-wrap grid gap-6 py-18 wide:grid-cols-cv wide:gap-16 wide:py-24";
 const heading = "mb-4 text-section-sm";
 </script>

@@ -3,7 +3,7 @@ import { createRequire } from "node:module";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { defineConfig } from "vitest/config";
-import createNodeConfig, { gated } from "./node.ts";
+import createNodeConfig, { gated, maxWorkers } from "./node.ts";
 
 const stubs = fileURLToPath(new URL("./setup/stubs.ts", import.meta.url));
 const autoUnmount = fileURLToPath(new URL("./setup/autoUnmount.ts", import.meta.url));
@@ -98,6 +98,7 @@ const createNuxtConfig = async ({
     assertEverySpecRuns(root, [...NODE_SPECS, ...NUXT_SPECS, ...nodeSpecs]);
 
     const nuxtBase = await defineNuxtProject(root, {
+        maxWorkers,
         fileParallelism: false,
         // Four Nuxt suites booting side by side on a 4-core CI runner have run past the 10 s default
         hookTimeout: 20_000,

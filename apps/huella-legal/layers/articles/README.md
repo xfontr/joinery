@@ -33,5 +33,12 @@ WordPress's own matching rules.
 | Notes | `#_ftnN` / `#_ftnrefN` links become `notes`; any other shape renders as written |
 | Bibliography | Split off at the last *Bibliografía*, *Fuentes* or *Referencias* heading |
 | TOC | Every `h2`/`h3` gets a unique id: WordPress's own, or an ASCII one |
+| Law articles | "artículo 1902 del Código Civil" links to that article in the BOE. A law it doesn't know, an old wording or a post about another country's law stays plain text. [`laws.ts`](./server/utils/laws.ts) lists the laws |
 | Images | Lazy, and `/wp-content/` URLs repointed at `content.vendor.baseURL` |
 | Lead | Up to the first paragraph; the featured image goes after it |
+
+## Law cards
+
+Hovering a law citation shows the article as it reads today, from `/api/laws/:law/:article`, which
+asks the BOE's open data API the first time and caches the answer for a day. A click opens the BOE in
+a new tab. A tap on a touch screen opens the card instead, since a finger can't hover.

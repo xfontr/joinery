@@ -8,7 +8,7 @@
                 v-for="note in notes"
                 :id="noteAnchor(note.id)"
                 :key="note.id"
-                class="grid grid-cols-[1.75rem_1fr] font-serif text-citation text-toned"
+                class="grid grid-cols-note font-serif text-citation text-toned"
             >
                 <ULink
                     :to="`#${noteReferenceAnchor(note.id)}`"

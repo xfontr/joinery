@@ -87,7 +87,7 @@ Every push also lints the workflows ([`security.yml`](../../.github/workflows/se
 supply-chain practices on `master` into the Security tab.
 
 The `master` ruleset requires a PR with no review. Required checks: `checks` and
-`dependency-review` from CI, `huella-legal` from the Netlify workflow, plus SonarCloud.
+`dependency-review` from CI, `huella-legal / deploy` from the Netlify workflow, plus SonarCloud.
 
 ## 7. Production
 

@@ -16,6 +16,7 @@
     "./playwright/utils/a11y": "./src/playwright/utils/a11y.ts",
     "./playwright/utils/i18n": "./src/playwright/utils/i18n.ts",
     "./playwright/utils/test": "./src/playwright/utils/test.ts",
+    "./vitest/utils/budget": "./src/vitest/utils/budget.ts",
     "./vitest/utils/nitro": "./src/vitest/utils/nitro.ts",
     "./vitest/utils/nuxt": "./src/vitest/utils/nuxt.ts",
     "./tsconfig/*": "./src/tsconfig/*"

@@ -44,19 +44,19 @@ export default defineAppConfig({
             compoundVariants: [
                 {
                     variant: "cta",
-                    class: "bg-secondary px-6 py-[0.7rem] font-semibold text-button text-inverted hover:bg-secondary/90",
+                    class: "bg-secondary px-6 py-2.75 font-semibold text-button text-inverted hover:bg-secondary/90",
                 },
                 {
                     variant: "ctaOutline",
-                    class: "px-6 py-[0.7rem] font-semibold text-button text-highlighted ring-[1.5px] ring-inverted ring-inset hover:bg-inverted/5",
+                    class: "px-6 py-2.75 font-semibold text-button text-highlighted ring-2 ring-inverted ring-inset hover:bg-inverted/5",
                 },
                 {
                     variant: "ctaLight",
-                    class: "bg-elevated px-6 py-[0.65rem] font-semibold text-base/loose text-inverted hover:bg-elevated/90",
+                    class: "bg-elevated px-6 py-2.5 font-semibold text-base/loose text-inverted hover:bg-elevated/90",
                 },
                 {
                     variant: "toggle",
-                    class: "shrink-0 rounded-none px-1 py-[0.7rem] font-semibold text-highlighted [font-size:inherit] [line-height:inherit]",
+                    class: "shrink-0 rounded-none px-1 py-2.75 font-semibold text-highlighted [font-size:inherit] [line-height:inherit]",
                 },
             ],
         },

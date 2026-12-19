@@ -12,7 +12,8 @@
     @variant md { font-size: var(--text-reading); }
 }
 
-.hl-prose > * + * { margin-top: 1.25em; }
+.hl-prose > * + *,
+.hl-prose + .hl-prose { margin-top: 1.25em; }
 
 .hl-prose h2 {
     margin-top: 2.4em;
@@ -58,6 +59,12 @@
 
 .hl-prose a:hover,
 .hl-links a:hover { text-decoration-color: currentColor; }
+
+.hl-prose a[data-law] {
+    text-decoration-style: dotted;
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 0.1em;
+}
 
 .hl-prose a:focus-visible,
 .hl-links a:focus-visible { border-radius: var(--radius-xs); }

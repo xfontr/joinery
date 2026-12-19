@@ -1,7 +1,7 @@
 <template>
     <div
         class="grid gap-6 p-5"
-        :class="hasFeatured ? 'w-152 grid-cols-[11rem_1fr]' : 'w-56 grid-cols-1'"
+        :class="hasFeatured ? 'w-152 grid-cols-publications' : 'w-56 grid-cols-1'"
     >
         <div>
             <p :id="browseId" class="text-kicker">

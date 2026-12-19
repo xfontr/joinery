@@ -18,6 +18,7 @@ import pageCard from "./theme/pageCard";
 import pageFeature from "./theme/pageFeature";
 import pageSection from "./theme/pageSection";
 import pagination from "./theme/pagination";
+import popover from "./theme/popover";
 import radioGroup from "./theme/radioGroup";
 import select from "./theme/select";
 import skeleton from "./theme/skeleton";
@@ -53,6 +54,7 @@ export default defineAppConfig({
         pageCard,
         pageFeature,
         pageSection,
+        popover,
         skeleton,
         select,
         textarea,

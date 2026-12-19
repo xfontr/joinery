@@ -2,7 +2,7 @@
     <div v-if="therapies">
         <BasePageIntro :title="$t('therapies.title')" :lead="$t('therapies.lead')" />
         <TherapyConcerns :items="therapies.concerns">
-            <TherapyCourtReferral class="mt-12 min-[62.5rem]:max-w-xl" />
+            <TherapyCourtReferral class="mt-12 lg:max-w-xl" />
         </TherapyConcerns>
         <TherapyCancerBand :book="therapies.book" />
         <ContactSection>
