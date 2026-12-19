@@ -7,8 +7,10 @@ Testimonios para la Historia, a website rebuild (Nuxt 4).
 | Command | What it does |
 | --- | --- |
 | `pnpm dev` | Dev server against the [fake WordPress](#dev-mocks), never testimoniosparalahistoria.com |
+| `pnpm dev:api` | Dev server against the live WordPress. Only when the fakes can't show it |
 | `pnpm build` | Production build into `.output/`. Also typechecks |
 | `pnpm preview` | Preview the production build |
+| `pnpm cache:clear` | Empty the local `catalog` and `content` caches so the next request rereads WordPress. Both `dev` commands run it first |
 | `pnpm test` | Vitest. `pnpm test:coverage` adds coverage |
 | `pnpm test:e2e` | Playwright at 390, 768 and 1280 px against `.output/` and a fake WordPress. Build first, or run `nx test:e2e` |
 
@@ -33,13 +35,17 @@ are made up, since only REST shows them. Images point at the live uploads, where
 Every read goes through the [`catalog`](./layers/catalog/README.md) layer, on `@joinery/content`'s
 WordPress provider.
 
-`entrevista`, `prologo`, `obra`, `agradecimiento` and `volumen` are hidden from REST until the owner
-adds [#680](https://github.com/xfontr/joinery/issues/680)'s snippet, so the deploy has nothing to
-prerender them from. Until then, every deploy build preloads the dev mock (`NODE_OPTIONS` in
-[`deploy-testimonios.yml`](../../.github/workflows/deploy-testimonios.yml)), so previews and the
-`pages.dev` production show the sample. Once #680 lands, deleting those two lines makes the build
-read the live site, with nothing to change in the app. No snapshot of the site is committed: it
-would be the HTML scrape [0051](../../docs/decisions/0051-testimonios-discovery.md) turned down.
+Previews and production build from the live WordPress, which serves `entrevista`, `prologo`,
+`obra`, `agradecimiento` and `volumen` over REST since
+[#680](https://github.com/xfontr/joinery/issues/680)'s snippet. Dev and e2e keep their fakes. No
+snapshot of the site is committed: it would be the HTML scrape
+[0051](../../docs/decisions/0051-testimonios-discovery.md) turned down.
+
+Reproduce a deploy build locally (it reads the live WordPress):
+
+```sh
+NUXT_SITE_ENV=preview NITRO_PRESET=cloudflare_pages pnpm exec nuxt build
+```
 
 ## Pages
 

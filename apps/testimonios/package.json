@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "build": "nx nuxt:build",
-    "dev": "nx serve",
+    "dev": "pnpm cache:clear && nx serve",
+    "dev:api": "pnpm cache:clear && nuxt dev",
+    "cache:clear": "node -e \"for (const group of ['catalog', 'content']) require('node:fs').rmSync('.nuxt/cache/' + group, { recursive: true, force: true })\"",
     "preview": "nuxt preview",
     "lint": "nx eslint:lint",
     "typecheck": "nuxt typecheck",
