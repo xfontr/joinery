@@ -2,7 +2,7 @@
     <NuxtLayout>
         <section
             :data-error="isNotFound ? 'not-found' : 'server'"
-            class="flex h-[calc(70vh-2*var(--spacing-m))] flex-col items-center justify-center gap-m"
+            class="flex h-status flex-col items-center justify-center gap-m"
         >
             <h1 class="text-status font-black">{{ error.status }}</h1>
             <p class="text-center text-l">

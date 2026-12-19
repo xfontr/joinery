@@ -8,7 +8,7 @@
                 data-scatter-box
                 :data-order="order"
                 :style
-                class="group absolute transition-all duration-300 ease-[ease]"
+                class="group absolute transition-all duration-300 ease-lift"
                 :class="lifted && '-translate-y-25'"
             >
                 <GenresPhoto
@@ -18,11 +18,11 @@
                     class="relative block size-full object-cover backface-hidden"
                 />
                 <span
-                    class="absolute inset-0 transition-all duration-300 ease-[ease] group-hover:backdrop-blur-sm group-focus-visible:backdrop-blur-sm"
+                    class="absolute inset-0 transition-all duration-300 group-hover:backdrop-blur-sm group-focus-visible:backdrop-blur-sm"
                 />
                 <span
                     data-theme="default"
-                    class="absolute inset-0 z-s flex items-center justify-center text-default opacity-0 transition-all duration-300 ease-[ease] group-hover:opacity-100 group-focus-visible:opacity-100"
+                    class="absolute inset-0 z-s flex items-center justify-center text-default opacity-0 transition-all duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
                 >
                     <span class="max-w-1/2 text-center uppercase">{{ item.title }}</span>
                 </span>
@@ -32,7 +32,7 @@
                     :photo="item.photo"
                     :sizes="PHOTO_SIZES.scatter"
                     :data-order="order"
-                    class="absolute size-full object-cover transition-transform duration-350 ease-[cubic-bezier(0.075,0.82,0.165,1)] backface-hidden"
+                    class="absolute size-full object-cover transition-transform duration-350 ease-scatter backface-hidden"
                     :class="lifted && '-translate-y-25'"
                 />
             </div>

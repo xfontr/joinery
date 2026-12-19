@@ -1,6 +1,6 @@
 <template>
     <section id="contacto" class="bg-elevated">
-        <div class="site-wrap grid gap-16 py-24 md:py-32 lg:grid-cols-[1fr_1.3fr]">
+        <div class="site-wrap grid gap-16 py-24 md:py-32 lg:grid-cols-contact">
             <div class="flex flex-col gap-8">
                 <component :is="`h${level}`" class="text-5xl leading-none md:text-7xl">
                     {{ $t("contact.title") }}

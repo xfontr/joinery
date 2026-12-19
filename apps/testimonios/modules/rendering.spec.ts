@@ -24,9 +24,19 @@ const INTERVIEWS = Array.from({ length: 51 }, (_, index) =>
     fakeEntry({ slug: `entrevistado-${index}` }),
 );
 const PROLOGUES = [fakeEntry({ slug: "prologuista" })];
+const OBRAS = [fakeEntry({ slug: "la-web-de-dios" })];
+// A volume page, the legal notice, and a draft the page shell assigns no template
+const PAGES = ["crisi-i-perspectiva", "aviso-legal", "elementor-pagina-30883"].map((slug) =>
+    fakeEntry({ slug }),
+);
 
 const server = setupServer(
-    ...wordpressHandlers(BASE_URL, { entrevista: INTERVIEWS, prologo: PROLOGUES }),
+    ...wordpressHandlers(BASE_URL, {
+        entrevista: INTERVIEWS,
+        prologo: PROLOGUES,
+        obra: OBRAS,
+        pages: PAGES,
+    }),
 );
 
 const install = (options: Record<string, unknown> = {}) => {
@@ -100,10 +110,15 @@ describe("the rendering module", () => {
             (config.prerender.ignore ?? []).some((pattern) => pattern(route));
 
         expect(
-            ["/", "/_payload.json", "/robots.txt", "/prologos/", "/prologos/_payload.json"].map(
-                ignored,
-            ),
-        ).toEqual([false, false, false, true, true]);
+            [
+                "/",
+                "/_payload.json",
+                "/robots.txt",
+                "/prologos/",
+                "/prologos/_payload.json",
+                "/aviso-legal/",
+            ].map(ignored),
+        ).toEqual([false, false, false, true, true, true]);
     });
 
     it.each([{ _prepare: true }, { dev: true }])(
@@ -113,15 +128,26 @@ describe("the rendering module", () => {
         },
     );
 
-    it("prerenders every interview across pages and every prologue at its old permalink", async () => {
+    it("prerenders every interview across pages, every prologue and every obra at its old permalink", async () => {
         const routes = await collectRoutes(install().get("prerender:routes"));
 
-        expect([...routes].sort()).toEqual(
+        expect(
+            [...routes].filter((route) => /^\/(?:entrevista|prologo|obra)\//.test(route)).sort(),
+        ).toEqual(
             [
                 ...INTERVIEWS.map(({ slug }) => `/entrevista/${slug}/`),
                 "/prologo/prologuista/",
+                "/obra/la-web-de-dios/",
             ].sort(),
         );
+    });
+
+    it("prerenders only the WordPress pages the page shell has a template for", async () => {
+        const routes = await collectRoutes(install().get("prerender:routes"));
+
+        expect(
+            [...routes].filter((route) => !/^\/(?:entrevista|prologo|obra)\//.test(route)).sort(),
+        ).toEqual(["/aviso-legal/", "/crisi-i-perspectiva/"]);
     });
 
     it("fails the build when WordPress can't list them", async () => {

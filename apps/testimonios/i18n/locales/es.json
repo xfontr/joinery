@@ -11,7 +11,8 @@
     "site": {
         "name": "Testimonios para la Historia",
         "tagline": "Editora · Barcelona",
-        "copyright": "© {year} Testimonios para la Historia, S.L. Editora"
+        "copyright": "© {year} Testimonios para la Historia, S.L. Editora",
+        "legal": "Aviso legal"
     },
     "a11y": {
         "skip": "Saltar al contenido",
@@ -50,7 +51,28 @@
         "number": "Nº"
     },
     "testimonio": {
-        "pdf": "Leer el testimonio (PDF)"
+        "kind": {
+            "entrevista": "Entrevista",
+            "prologo": "Prólogo"
+        },
+        "writtenOn": "Texto del {date}",
+        "pdf": "Leer el testimonio (PDF)",
+        "pdfLead": "Este testimonio se conserva en PDF, tal como se publicó en el libro.",
+        "neighbours": "Otros testimonios",
+        "previous": "Anterior",
+        "next": "Siguiente"
+    },
+    "libro": {
+        "series": {
+            "TH": "Testimonios para la Historia",
+            "PC": "Personatges de Catalunya",
+            "none": "Obra de Àngel Font"
+        },
+        "order": "Solicitar un ejemplar",
+        "protagonists": {
+            "eyebrow": "Protagonistas",
+            "title": "{count} protagonistas en este volumen | {count} protagonista en este volumen | {count} protagonistas en este volumen"
+        }
     },
     "protagonists": {
         "eyebrow": "Nuestros protagonistas",

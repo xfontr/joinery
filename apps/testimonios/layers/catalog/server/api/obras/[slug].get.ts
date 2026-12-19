@@ -1,4 +1,4 @@
-import type { Libro } from "#layers/catalog/server/types/Libro";
+import type { Libro } from "#layers/catalog/shared/types/Libro";
 import { toLibro } from "#layers/catalog/server/mappers/libro";
 
 export default defineEventHandler(async (event): Promise<Libro> => {

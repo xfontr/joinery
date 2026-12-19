@@ -6,7 +6,7 @@ export default {
             class: {
                 list: "gap-1",
                 // The underline's offset puts it on the header's bottom edge, so it follows `header.container`'s height
-                link: "min-h-11 px-3 font-sans text-sm font-semibold text-toned aria-[current]:text-highlighted focus-visible:rounded-xs focus-visible:outline-2 focus-visible:outline-primary after:inset-x-3 after:-bottom-[1.1875rem] after:h-0.5",
+                link: "min-h-11 px-3 font-sans text-sm font-semibold text-toned aria-[current]:text-highlighted focus-visible:rounded-xs focus-visible:outline-2 focus-visible:outline-primary after:inset-x-3 after:-bottom-4.75 after:h-0.5",
                 linkTrailingIcon: "size-4 text-dimmed",
                 // `top-full` is the nav's own bottom edge, which sits 11px above the header's
                 viewport: "mt-3 shrink-0 rounded-xs bg-default shadow-lg ring-default",
