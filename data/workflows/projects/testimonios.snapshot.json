@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-12-14T19:16:34.213Z",
+    "syncedAt": "2026-12-19T14:04:23.614Z",
     "milestone": "Testimonios para la Historia",
     "issues": [
         {
@@ -283,13 +283,13 @@
             "number": 704,
             "title": "Build the interactive components on Nuxt UI",
             "url": "https://github.com/xfontr/joinery/issues/704",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "component-kit"
             ],
             "createdAt": "2026-12-11T20:50:51Z",
-            "closedAt": null,
+            "closedAt": "2026-12-14T19:29:22Z",
             "activity": [],
             "blockedBy": [
                 {
@@ -307,13 +307,13 @@
             "number": 705,
             "title": "Review the component kit",
             "url": "https://github.com/xfontr/joinery/issues/705",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "component-kit"
             ],
             "createdAt": "2026-12-11T20:50:57Z",
-            "closedAt": null,
+            "closedAt": "2026-12-14T19:29:20Z",
             "activity": [],
             "blockedBy": [
                 {
@@ -404,13 +404,13 @@
                 },
                 {
                     "number": 704,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-14T19:29:22Z"
                 },
                 {
                     "number": 705,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-14T19:29:20Z"
                 }
             ],
             "branch": false,
@@ -422,8 +422,8 @@
             "number": 709,
             "title": "404 and error pages, Header, footer and navigation, Contact form, Captcha and honeypot",
             "url": "https://github.com/xfontr/joinery/issues/709",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "contact-form",
                 "error-pages",
@@ -431,8 +431,10 @@
                 "spam-protection"
             ],
             "createdAt": "2026-12-11T20:51:39Z",
-            "closedAt": null,
-            "activity": [],
+            "closedAt": "2026-12-19T14:04:23.614Z",
+            "activity": [
+                "2026-12-15"
+            ],
             "blockedBy": [
                 {
                     "number": 703,
@@ -441,13 +443,13 @@
                 },
                 {
                     "number": 704,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-14T19:29:22Z"
                 },
                 {
                     "number": 705,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-14T19:29:20Z"
                 }
             ],
             "branch": false,
@@ -475,13 +477,13 @@
                 },
                 {
                     "number": 704,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-14T19:29:22Z"
                 },
                 {
                     "number": 705,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-14T19:29:20Z"
                 }
             ],
             "branch": false,
@@ -517,16 +519,16 @@
                 },
                 {
                     "number": 704,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-14T19:29:22Z"
                 },
                 {
                     "number": 705,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-14T19:29:20Z"
                 }
             ],
-            "branch": false,
+            "branch": true,
             "pr": false,
             "owner": false,
             "complexity": 20
@@ -551,8 +553,8 @@
                 },
                 {
                     "number": 709,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-19T14:04:23.614Z"
                 }
             ],
             "branch": false,
@@ -585,13 +587,13 @@
                 },
                 {
                     "number": 704,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-14T19:29:22Z"
                 },
                 {
                     "number": 705,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-14T19:29:20Z"
                 },
                 {
                     "number": 706,
@@ -605,8 +607,8 @@
                 },
                 {
                     "number": 709,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-19T14:04:23.614Z"
                 },
                 {
                     "number": 711,
