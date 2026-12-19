@@ -46,7 +46,8 @@
     --color-night-hero: #14110f;
     --color-night-tile: #2a2725;
     --color-night-rule: #38322f;
-    --color-night-field: #57504b;
+    /* A field's edge on night, 3:1 or more against both night surfaces (WCAG 1.4.11) */
+    --color-night-field: #7a716a;
     --color-night-ink: #f3eee6;
     --color-night-copy: #e9e2d8;
     --color-night-muted: #b4ab9e;
@@ -151,6 +152,7 @@
     --ui-border-inverted: var(--color-ink-900);
 
     --ui-primary: var(--color-crimson-600);
+    --ui-secondary: var(--color-ink-900);
     --ui-error: var(--color-crimson-600);
 
     /* The lab is square-cornered throughout; only the index count is a pill */
@@ -186,6 +188,8 @@ body {
     --ui-border: var(--color-night-rule);
     --ui-border-accented: var(--color-night-field);
     --ui-primary: var(--color-crimson-glow);
+    --ui-secondary: var(--color-night-ink);
+    --ui-error: var(--color-crimson-glow);
     background-color: var(--ui-bg);
     color: var(--ui-text);
 }

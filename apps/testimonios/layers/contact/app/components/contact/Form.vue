@@ -22,7 +22,7 @@
                 variant="subtle"
                 icon="i-lucide-circle-alert"
                 :title="$t('contactForm.error.title')"
-                :description="$t('contactForm.error.description')"
+                :description="$t('contactForm.error.description', { phone: site.contact.phone })"
             />
             <UFormField name="name" :label="$t('contactForm.name')" required eager-validation>
                 <UInput v-model="state.name" autocomplete="name" class="w-full" />
@@ -67,6 +67,7 @@ interface Props {
 
 const { level = 3 } = defineProps<Props>();
 
+const { site } = useAppConfig();
 const { t } = useI18n();
 const { status, errors, send: post } = useContact();
 

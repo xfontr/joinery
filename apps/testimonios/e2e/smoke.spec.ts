@@ -15,4 +15,12 @@ test.describe("an unknown path", () => {
 
         expect(response?.status()).toBe(404);
     });
+
+    test("shows the not-found page inside the shell, with a way home", async ({ page }) => {
+        await page.goto("/no-existe/");
+
+        await expect(page.getByRole("banner")).toBeVisible();
+        await expect(page.getByRole("contentinfo")).toBeVisible();
+        await expect(page.locator("[data-error='not-found'] a[href='/']")).toBeVisible();
+    });
 });

@@ -1,9 +1,6 @@
 export default defineNuxtConfig({
     extends: ["@joinery/forms"],
 
-    // `layers/design` registers it too once it lands; Nuxt installs a module once
-    modules: ["@nuxt/ui"],
-
     runtimeConfig: {
         mail: {
             from: "web@testimoniosparalahistoria.com",

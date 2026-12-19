@@ -2,6 +2,8 @@ export default defineAppConfig({
     ui: {
         colors: {
             primary: "crimson",
+            // `@joinery/forms` words its slow-reply notice in it
+            secondary: "ink",
             neutral: "ink",
             error: "crimson",
         },
