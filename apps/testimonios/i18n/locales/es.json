@@ -4,9 +4,19 @@
     },
     "error": {
         "head": "{status} · Testimonios para la Historia",
-        "notFound": "Esta página no existe.",
-        "server": "Algo ha fallado.",
-        "home": "Ir a la portada"
+        "notFound": {
+            "title": "Esta página no existe o ha cambiado de dirección",
+            "lead": "Puede que el enlace esté mal escrito o que el testimonio se haya movido. Desde la portada encontrará a todos nuestros protagonistas.",
+            "home": "Ir a la portada"
+        },
+        "server": {
+            "title": "Algo ha fallado",
+            "lead": "No es culpa suya. Vuelva a intentarlo en unos segundos; si sigue igual, llámenos al {phone}.",
+            "retry": "Volver a intentarlo",
+            "home": "Ir a la portada"
+        },
+        "home": "Ir a la portada",
+        "kicker": "Error {status}"
     },
     "site": {
         "name": "Testimonios para la Historia",
@@ -104,5 +114,32 @@
         "eyebrow": "Contacto",
         "title": "Hablemos.",
         "lead": "Si nuestro equipo se ha puesto en contacto con usted, o desea formar parte de una próxima edición, estaremos encantados de atenderle."
+    },
+    "contactForm": {
+        "name": "Nombre",
+        "email": "Correo electrónico",
+        "message": "Mensaje",
+        "consent": "Acepto que Testimonios para la Historia use estos datos solo para responderme.",
+        "submit": "Enviar mensaje",
+        "errors": {
+            "required": "Falta este dato.",
+            "invalid": "Revise este dato, no parece válido.",
+            "long": "Es demasiado largo."
+        },
+        "success": {
+            "title": "Mensaje enviado",
+            "description": "Gracias. Le responderemos en breve."
+        },
+        "error": {
+            "title": "No hemos podido recibir su mensaje",
+            "description": "El fallo no es suyo y lo que ha escrito sigue aquí. Vuelva a intentarlo en unos minutos o llámenos al {phone}."
+        }
+    },
+    "formHoneypot": {
+        "label": "Deje este campo vacío"
+    },
+    "formReplyNotice": {
+        "title": "Estos días respondemos más despacio",
+        "description": "Leemos todos los mensajes, pero tardaremos algo más de lo habitual en contestar."
     }
 }

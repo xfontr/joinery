@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-12-19T14:24:11.265Z",
+    "syncedAt": "2026-12-19T20:34:38.842Z",
     "milestone": "Testimonios para la Historia",
     "issues": [
         {
@@ -93,13 +93,13 @@
             "number": 680,
             "title": "Expose the hidden content types and log wrangler in",
             "url": "https://github.com/xfontr/joinery/issues/680",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "content-audit"
             ],
             "createdAt": "2026-12-08T21:21:56Z",
-            "closedAt": null,
+            "closedAt": "2026-12-19T20:14:39Z",
             "activity": [],
             "blockedBy": [],
             "branch": false,
@@ -502,8 +502,8 @@
             "number": 711,
             "title": "Nuestros protagonistas, Prólogos, Reconocimientos, Contacto",
             "url": "https://github.com/xfontr/joinery/issues/711",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "contacto-page",
                 "prologos-page",
@@ -511,7 +511,7 @@
                 "reconocimientos-page"
             ],
             "createdAt": "2026-12-11T20:52:02Z",
-            "closedAt": null,
+            "closedAt": "2026-12-19T20:25:07Z",
             "activity": [],
             "blockedBy": [
                 {
@@ -535,8 +535,8 @@
                     "closedAt": "2026-12-14T19:29:20Z"
                 }
             ],
-            "branch": true,
-            "pr": false,
+            "branch": false,
+            "pr": true,
             "owner": false,
             "complexity": 20
         },
@@ -619,13 +619,18 @@
                 },
                 {
                     "number": 711,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-19T20:25:07Z"
                 },
                 {
                     "number": 712,
                     "open": true,
                     "closedAt": null
+                },
+                {
+                    "number": 736,
+                    "open": false,
+                    "closedAt": "2026-12-19T20:21:59.737Z"
                 }
             ],
             "branch": false,
@@ -710,6 +715,26 @@
             "pr": false,
             "owner": false,
             "complexity": 3
+        },
+        {
+            "number": 736,
+            "title": "Build from the live WordPress instead of the sample",
+            "url": "https://github.com/xfontr/joinery/issues/736",
+            "state": "closed",
+            "reason": "completed",
+            "caps": [
+                "content-source"
+            ],
+            "createdAt": "2026-12-19T20:16:13Z",
+            "closedAt": "2026-12-19T20:21:59.737Z",
+            "activity": [
+                "2026-12-19"
+            ],
+            "blockedBy": [],
+            "branch": false,
+            "pr": false,
+            "owner": false,
+            "complexity": null
         }
     ],
     "noMilestone": []

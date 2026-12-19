@@ -24,10 +24,11 @@ if [[ -z "$from" || -z "$to" || "$from" == "$to" ]] || ! git cat-file -e "$from^
     exit 1
 fi
 
-# The content lives in WordPress, so the two packages that read it and render the site count too.
+# The content lives in WordPress, so the packages that read it, render the site and run its form count too.
 git diff --quiet "$from" "$to" -- \
     apps/testimonios \
     packages/content \
+    packages/forms \
     packages/nuxt \
     package.json \
     pnpm-lock.yaml \

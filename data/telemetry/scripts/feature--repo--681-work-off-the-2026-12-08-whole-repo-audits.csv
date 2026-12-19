@@ -63,3 +63,12 @@ at,script,command,target,flags,area,caller,exit,outcome,error,ms
 2026-12-19,workflow,next,testimonios,,testimonios,claude-code,0,ok,,1786
 2026-12-19,map,,,,repo,claude-code,0,ok,,235
 2026-12-19,invariants,,,,repo,claude-code,0,ok,,235
+2026-12-19,workflow,next,testimonios,,testimonios,claude-code,0,ok,,1622
+2026-12-19,workflow,next,testimonios,,repo,claude-code,0,ok,,1804
+2026-12-19,issue,brief,,,repo,claude-code,0,ok,,1656
+2026-12-19,issue,pick,,,testimonios,claude-code,0,ok,,13197
+2026-12-19,issue,brief,,,testimonios,claude-code,0,ok,,1637
+2026-12-19,ci-failures,,,,repo,claude-code,1,finding,,4278
+2026-12-19,worktree,,,,repo,claude-code,0,ok,,11464
+2026-12-19,issue,pick,,,testimonios,claude-code,0,ok,,13432
+2026-12-19,map,,,,repo,claude-code,0,ok,,296

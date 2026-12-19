@@ -2,9 +2,13 @@ import { mockNuxtImport, mountSuspended } from "@nuxt/test-utils/runtime";
 import { describe, expect, it, vi } from "vitest";
 import ErrorPage from "./error.vue";
 
-const { useErrorHead } = vi.hoisted(() => ({ useErrorHead: vi.fn() }));
+const { useErrorHead, reloadNuxtApp } = vi.hoisted(() => ({
+    useErrorHead: vi.fn(),
+    reloadNuxtApp: vi.fn(),
+}));
 
 mockNuxtImport("useErrorHead", () => useErrorHead);
+mockNuxtImport("reloadNuxtApp", () => reloadNuxtApp);
 
 const global = {
     stubs: { NuxtLayout: { template: "<div data-shell='layout'><slot /></div>" } },
@@ -43,5 +47,19 @@ describe("error page", () => {
 
         expect(wrapper.text()).not.toContain("Upstream unreachable");
         expect(wrapper.text()).not.toContain("at fetch");
+    });
+
+    it("gives a missing page a way back to the home page", async () => {
+        const wrapper = await mountError(404);
+
+        expect(wrapper.find("[data-error='not-found'] a[href='/']").exists()).toBe(true);
+    });
+
+    it("offers a server error a retry that reloads the app, not only a way home", async () => {
+        const wrapper = await mountError(500);
+
+        await wrapper.find("[data-error='server'] button").trigger("click");
+
+        expect(reloadNuxtApp).toHaveBeenCalledWith({ force: true });
     });
 });
