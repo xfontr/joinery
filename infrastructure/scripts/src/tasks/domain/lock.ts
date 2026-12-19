@@ -14,7 +14,7 @@ export const parseHolder = (text: string): Holder | undefined => {
     }
 };
 
-export const elapsed = (ms: number): string => {
+const elapsed = (ms: number): string => {
     const seconds = Math.max(0, Math.round(ms / 1000));
     const minutes = Math.floor(seconds / 60);
     return minutes > 0 ? `${minutes}m ${seconds % 60}s` : `${seconds}s`;
