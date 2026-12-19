@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-12-14T19:16:34.213Z",
+    "syncedAt": "2026-12-19T14:20:23.199Z",
     "milestone": "Testimonios para la Historia",
     "issues": [
         {
@@ -283,13 +283,13 @@
             "number": 704,
             "title": "Build the interactive components on Nuxt UI",
             "url": "https://github.com/xfontr/joinery/issues/704",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "component-kit"
             ],
             "createdAt": "2026-12-11T20:50:51Z",
-            "closedAt": null,
+            "closedAt": "2026-12-14T19:29:22Z",
             "activity": [],
             "blockedBy": [
                 {
@@ -307,13 +307,13 @@
             "number": 705,
             "title": "Review the component kit",
             "url": "https://github.com/xfontr/joinery/issues/705",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "component-kit"
             ],
             "createdAt": "2026-12-11T20:50:57Z",
-            "closedAt": null,
+            "closedAt": "2026-12-14T19:29:20Z",
             "activity": [],
             "blockedBy": [
                 {
@@ -404,13 +404,13 @@
                 },
                 {
                     "number": 704,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-14T19:29:22Z"
                 },
                 {
                     "number": 705,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-14T19:29:20Z"
                 }
             ],
             "branch": false,
@@ -441,17 +441,17 @@
                 },
                 {
                     "number": 704,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-14T19:29:22Z"
                 },
                 {
                     "number": 705,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-14T19:29:20Z"
                 }
             ],
             "branch": false,
-            "pr": false,
+            "pr": true,
             "owner": false,
             "complexity": 17
         },
@@ -475,13 +475,13 @@
                 },
                 {
                     "number": 704,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-14T19:29:22Z"
                 },
                 {
                     "number": 705,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-14T19:29:20Z"
                 }
             ],
             "branch": false,
@@ -493,8 +493,8 @@
             "number": 711,
             "title": "Nuestros protagonistas, Prólogos, Reconocimientos, Contacto",
             "url": "https://github.com/xfontr/joinery/issues/711",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "contacto-page",
                 "prologos-page",
@@ -502,7 +502,7 @@
                 "reconocimientos-page"
             ],
             "createdAt": "2026-12-11T20:52:02Z",
-            "closedAt": null,
+            "closedAt": "2026-12-19T14:20:23.199Z",
             "activity": [],
             "blockedBy": [
                 {
@@ -517,16 +517,16 @@
                 },
                 {
                     "number": 704,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-14T19:29:22Z"
                 },
                 {
                     "number": 705,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-14T19:29:20Z"
                 }
             ],
-            "branch": false,
+            "branch": true,
             "pr": false,
             "owner": false,
             "complexity": 20
@@ -585,13 +585,13 @@
                 },
                 {
                     "number": 704,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-14T19:29:22Z"
                 },
                 {
                     "number": 705,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-14T19:29:20Z"
                 },
                 {
                     "number": 706,
@@ -610,8 +610,8 @@
                 },
                 {
                     "number": 711,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-19T14:20:23.199Z"
                 },
                 {
                     "number": 712,
