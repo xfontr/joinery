@@ -5,7 +5,7 @@
             <span v-if="note" class="font-sans text-meta text-muted">{{ note }}</span>
         </div>
         <ul class="grid gap-x-4.5 gap-y-8" :class="COLUMNS[shape]">
-            <li v-for="book in books" :key="book.cover" class="min-w-0">
+            <li v-for="book in books" :key="book.cover.src" class="min-w-0">
                 <component
                     :is="book.to ? ULink : 'div'"
                     v-bind="book.to ? { to: book.to, raw: true } : {}"
@@ -15,10 +15,10 @@
                         class="flex items-end justify-center"
                         :class="shape === 'square' ? 'aspect-square' : 'aspect-3/4'"
                     >
-                        <img
-                            :src="book.cover"
-                            alt=""
-                            loading="lazy"
+                        <CatalogPicture
+                            :picture="book.cover"
+                            :sizes="COVER_FRAME"
+                            decorative
                             class="max-h-full w-auto drop-shadow-[0_14px_16px_rgb(0_0_0/55%)]"
                         />
                     </div>
@@ -36,6 +36,7 @@
 </template>
 
 <script setup lang="ts">
+import { COVER_FRAME } from "#layers/catalog/shared/constants";
 import { ULink } from "#components";
 import type { Book } from "~/types/Book";
 

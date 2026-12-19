@@ -5,19 +5,17 @@
         @mouseenter="emit('show', $event.currentTarget as HTMLElement)"
         @mouseleave="emit('hide')"
     >
-        <img
-            :src="person.image"
-            :srcset="person.srcset"
-            :alt="person.role ? `${person.name} · ${person.role}` : person.name"
-            :loading="lazy ? 'lazy' : undefined"
-            width="200"
-            height="250"
+        <CatalogPicture
+            :picture="{ ...person.portrait, alt }"
+            :sizes="PORTRAIT_FRAME"
+            :eager="!lazy"
             class="size-full object-cover object-[50%_18%] saturate-[0.92] sepia-[0.08]"
         />
     </li>
 </template>
 
 <script setup lang="ts">
+import { PORTRAIT_FRAME } from "#layers/catalog/shared/constants";
 import type { ProtagonistPortrait } from "~/types/ProtagonistPortrait";
 
 interface Props {
@@ -28,9 +26,11 @@ interface Props {
     lazy?: boolean;
 }
 
-defineProps<Props>();
+const { person } = defineProps<Props>();
 
 const emit = defineEmits<{ show: [tile: HTMLElement]; hide: [] }>();
+
+const alt = computed(() => (person.role ? `${person.name} · ${person.role}` : person.name));
 
 const GROW =
     "hover:z-5 hover:shadow-[0_8px_24px_rgb(0_0_0/60%)] motion-safe:transition-transform motion-safe:duration-180 motion-safe:hover:scale-220";

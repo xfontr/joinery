@@ -8,7 +8,7 @@
                 >
                     <CatalogPicture
                         :picture="libro.cover"
-                        sizes="360px"
+                        :sizes="COVER_FRAME"
                         priority
                         class="mx-auto size-auto max-h-140 max-w-90 drop-shadow-[0_36px_46px_rgb(0_0_0/60%)]"
                     />
@@ -47,6 +47,7 @@
 </template>
 
 <script setup lang="ts">
+import { COVER_FRAME } from "#layers/catalog/shared/constants";
 import type { Libro } from "#layers/catalog/shared/types/Libro";
 import type { ProtagonistPortrait } from "~/types/ProtagonistPortrait";
 
@@ -61,7 +62,7 @@ const hasContact = useRouter().hasRoute("contacto");
 // 0051 found a featured image on every interview; one without has nothing to show in the grid
 const people = computed<ProtagonistPortrait[]>(() =>
     props.libro.protagonists.flatMap(({ name, honorific, role, path, portrait }) =>
-        portrait ? [{ name, honorific, role, image: portrait.src, to: path }] : [],
+        portrait ? [{ name, honorific, role, portrait, to: path }] : [],
     ),
 );
 </script>

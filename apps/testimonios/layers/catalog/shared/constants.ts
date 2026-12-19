@@ -60,5 +60,12 @@ export const VOLUME_PAGES: Record<string, readonly string[]> = {
     "estetica-corporal-i-equilibri-emocional": ["estetica-corporal-i-equilibri-emocional"],
 };
 
+/**
+ * The frame width every portrait and every cover is cut for, wherever it shows, so each picture is
+ * one rendition in the deploy and its 20,000-file cap.
+ */
+export const PORTRAIT_FRAME = "240px";
+export const COVER_FRAME = "360px";
+
 /** The volume the home features as the newest; its title carries no number, so none is shown. */
 export const LATEST_VOLUME = "biografias-relevantes-empresarios-de-cosmetica-y-belleza";

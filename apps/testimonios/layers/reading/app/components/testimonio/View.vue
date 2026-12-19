@@ -20,10 +20,9 @@
 
         <div class="grid gap-12 lg:grid-cols-[4fr_8fr] lg:gap-16">
             <figure v-if="testimonio.portrait" class="lg:sticky lg:top-24 lg:self-start">
-                <!-- One frame size, so each of the ~5,800 portraits stays one file in the deploy -->
                 <CatalogPicture
                     :picture="testimonio.portrait"
-                    sizes="240px"
+                    :sizes="PORTRAIT_FRAME"
                     priority
                     class="h-auto w-60 grayscale sepia-[0.15]"
                 />
@@ -83,6 +82,7 @@
 </template>
 
 <script setup lang="ts">
+import { PORTRAIT_FRAME } from "#layers/catalog/shared/constants";
 import type { Testimonio } from "#layers/catalog/shared/types/Testimonio";
 
 interface Props {
