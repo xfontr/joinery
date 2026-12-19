@@ -1,0 +1,10 @@
+at,run,trigger,hook,caller,area,project,target,cache,exit,ms,load
+2026-12-19,7c5447a0,check,,claude-code,testimonios,forms,nuxt-prepare,hit,0,9,1.14
+2026-12-19,7c5447a0,check,,claude-code,testimonios,testimonios,nuxt-prepare,miss,0,2441,1.14
+2026-12-19,7c5447a0,check,,claude-code,testimonios,configs,typecheck,miss,0,4557,1.14
+2026-12-19,7c5447a0,check,,claude-code,testimonios,nuxt,typecheck,miss,0,3971,1.14
+2026-12-19,7c5447a0,check,,claude-code,testimonios,forms,typecheck,miss,0,7955,1.14
+2026-12-19,7c5447a0,check,,claude-code,testimonios,content,typecheck,miss,0,2767,1.14
+2026-12-19,7c5447a0,check,,claude-code,testimonios,testimonios,eslint:lint,miss,0,23899,1.14
+2026-12-19,7c5447a0,check,,claude-code,testimonios,testimonios,test,miss,0,16715,1.14
+2026-12-19,7c5447a0,check,,claude-code,testimonios,testimonios,typecheck,miss,0,11215,1.14

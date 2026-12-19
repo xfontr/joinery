@@ -17,19 +17,21 @@
                 <li
                     v-for="person in list"
                     :key="person.to ?? person.name"
-                    class="flex break-inside-avoid flex-col border-b border-default py-1.75"
+                    class="flex break-inside-avoid flex-col border-b border-default py-0.5"
                 >
                     <ULink
                         v-if="person.to"
                         :to="person.to"
                         raw
-                        class="text-entry font-semibold text-highlighted hover:underline"
+                        class="flex min-h-11 items-center text-entry font-semibold text-highlighted hover:underline"
                     >
                         {{ person.name }}
                     </ULink>
-                    <b v-else class="text-entry font-semibold text-highlighted">{{
-                        person.name
-                    }}</b>
+                    <b
+                        v-else
+                        class="flex min-h-11 items-center text-entry font-semibold text-highlighted"
+                        >{{ person.name }}</b
+                    >
                     <span v-if="person.role" class="font-sans text-caption text-muted">
                         {{ person.role }}
                     </span>
