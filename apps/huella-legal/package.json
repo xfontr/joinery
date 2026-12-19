@@ -83,6 +83,7 @@
     "@opentelemetry/semantic-conventions": "^1.43.0",
     "@vueuse/core": "^15.0.0",
     "feed": "^6.0.0",
+    "hast-util-find-and-replace": "^5.0.4",
     "hast-util-to-text": "^4.0.2",
     "nuxt": "catalog:",
     "nuxt-llms": "^0.3.1",

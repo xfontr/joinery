@@ -46,6 +46,23 @@ export default vitest.createNodeConfig(); // or createVueConfig(viteConfig) / cr
 - This package's own `test:e2e` runs its `browser` Vitest project, the specs that launch
   Playwright; `test` and `test:coverage` leave them out.
 
+### How much of the machine a check takes
+
+Outside CI, [`budget.ts`](./src/vitest/utils/budget.ts) sets Vitest's workers and the tasks the root
+commands give Nx, from the machine's total memory and cores:
+
+| Machine | Nx tasks × Vitest workers |
+| --- | --- |
+| 8 GB, 8 cores | 1 × 3 |
+| 16 GB, 10 cores | 2 × 3 |
+| 32 GB, 10 cores | 3 × 3 |
+| 64 GB, 16 cores | 3 × 5 |
+
+Checks aim for a third of the memory. To give them more or less, set `JOINERY_CHECKS_GB` in the root
+`.env`; `--parallel`, `NX_PARALLEL` and `--maxWorkers` still win for one run. It's a target, not a
+hard limit: ESLint and typecheck processes aren't counted. Don't use `VITEST_MAX_WORKERS`, which also
+splits the shared `nuxt` project below across workers.
+
 ### Nuxt apps
 
 `createNuxtConfig({ root, nodeSpecs?, setupFiles?, blankMessages?, coverageExclude? })`

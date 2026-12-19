@@ -9,6 +9,7 @@ import {
     stringifyNodes,
     textContent,
 } from "#layers/articles/server/utils/hast";
+import { linkLawArticles } from "./lawLinks";
 import { extractNotes } from "./note";
 import { annotateHeadings } from "./tocItem";
 
@@ -141,6 +142,7 @@ export const toArticleBody = (html: string, origins: Origins): ArticleBody => {
     const bibliography = splitBibliography(tree);
     const toc = annotateHeadings(tree);
 
+    linkLawArticles(tree);
     lazyLoadImages(tree);
     rehostImages(tree, origins);
 
