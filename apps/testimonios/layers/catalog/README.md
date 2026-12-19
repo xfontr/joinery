@@ -33,7 +33,7 @@ exposes the taxonomy, so its page lists no protagonists until then.
 | `title`, `series`, `number` | A book's `TH, VOL. 3. …` or `PC, VOL. 8. …` split; a volume page without one is a Testimonios tome |
 | `html` of a book or page | Sanitised as an interview's. An `obra` loses its `[maxbutton]` shortcodes; a volume page keeps only its Elementor text-editor widgets, since the posts widget under them is what `protagonists` replaces, and takes its cover from the first image widget |
 
-Letter bodies are WordPress's HTML, unsanitised, for their page block to clear.
+A letter is plain text, its quotation marks stripped since the page quotes it.
 [`CatalogPicture`](./app/components/CatalogPicture.vue) renders any `Picture`, sized as the
 [app README](../../README.md#images) sets out.
 Lists page through WordPress at `MAX_PER_PAGE` (50), so the interview index is about 116 requests;

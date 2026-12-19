@@ -6,8 +6,9 @@
         <ol class="border-t border-accented">
             <li
                 v-for="letter in letters"
-                :key="letter.date + letter.name"
-                class="grid gap-x-6 gap-y-1 border-b border-default py-5.5 sm:grid-cols-[6.875rem_1fr]"
+                :id="letter.id"
+                :key="letter.id ?? letter.date + letter.name"
+                class="grid scroll-mt-20 gap-x-6 gap-y-1 border-b border-default py-5.5 sm:grid-cols-[6.875rem_1fr]"
             >
                 <time
                     :datetime="letter.date"

@@ -114,7 +114,7 @@
     "fontless": "^1.3.2",
     "happy-dom": "catalog:",
     "msw": "^3.0.1",
-    "storybook": "^10.6.0",
+    "storybook": "^11.0.5",
     "typescript": "catalog:",
     "vitest": "catalog:",
     "vue": "catalog:",

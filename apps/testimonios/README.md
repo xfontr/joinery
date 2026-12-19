@@ -64,14 +64,14 @@ build time or it is a `404`.
 | --- | --- |
 | `/`, `/404.html`, `/robots.txt`, `/sitemap.xml` | Prerendered, from `nitro.prerender.routes` |
 | `/entrevista/:slug/`, `/prologo/:slug/`, `/obra/:slug/`, the shell's pages | Prerendered. [`modules/rendering.ts`](./modules/rendering.ts) lists every slug from WordPress, about 118 list requests |
-| Every other page | Prerendered when `crawlLinks` reaches it from one above |
+| `/nuestros-protagonistas/`, `/prologos/`, `/reconocimientos/`, `/contacto/` and every other page | Prerendered, as Nuxt lists every static page and `crawlLinks` follows the rest. A build with no WordPress prerenders only the first row |
 | `/api/testimonios/**`, `/api/obras/**`, `/api/cartas`, `/api/volumenes/**`, `/api/pages/**` | Build time only, excluded from the Function. A page's data ships in its `_payload.json` |
 | Any other `/api/*`, the contact `POST` and Nuxt UI's icons among them | Live, on the Function |
 
 - `"/**": { prerender: true }` tells the client every page has a `_payload.json`, and keeps the
   ~6,000 routes out of the app manifest every visitor downloads.
-- A build only lists slugs with `NUXT_CONTENT_VENDOR_BASE_URL` set. CI's e2e build sets none, stops
-  crawling links, and serves the pages at runtime from its fakes.
+- A build only lists slugs with `NUXT_CONTENT_VENDOR_BASE_URL` set. CI's e2e build sets none,
+  prerenders only the listed routes, and serves the rest at runtime from its fakes.
 - Each page is two files, `index.html` and `_payload.json`: about 12,200 at
   [0051](../../docs/decisions/0051-testimonios-discovery.md)'s 6,100 pages, under the free plan's
   20,000 a deploy. `wrangler pages deploy` refuses a deploy past it, and the live one stays.
