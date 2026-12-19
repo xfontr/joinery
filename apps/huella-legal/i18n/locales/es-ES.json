@@ -595,6 +595,11 @@
             "label": "Fecha final"
         }
     },
+    "lawCard": {
+        "error": "No hemos podido cargar el texto de la ley.",
+        "since": "En vigor desde el {date}",
+        "source": "Ver en el BOE"
+    },
     "navPublicationsPanel": {
         "all": "Todas las publicaciones",
         "browse": "Explorar",

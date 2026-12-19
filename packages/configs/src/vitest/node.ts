@@ -1,8 +1,11 @@
 import { fileURLToPath } from "node:url";
 import { configDefaults, coverageConfigDefaults, defineConfig } from "vitest/config";
 import type { CoverageOptions } from "vitest/node";
+import { localBudget } from "./utils/budget.ts";
 
 const consoleGuard = fileURLToPath(new URL("./setup/consoleGuard.ts", import.meta.url));
+
+export const maxWorkers = process.env.CI ? undefined : localBudget().workers;
 
 const FLOOR = { lines: 40, statements: 40, functions: 40, branches: 40 };
 
@@ -14,6 +17,7 @@ const createNodeConfig = () =>
     defineConfig({
         test: {
             globals: false,
+            maxWorkers,
             exclude: [...configDefaults.exclude, "dist/**/*", "e2e/**/*"],
             setupFiles: [consoleGuard],
             coverage: {

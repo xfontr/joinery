@@ -29,5 +29,7 @@ A letter is plain text, its quotation marks stripped since the page quotes it. `
 bodies are WordPress's HTML, unsanitised, for their page blocks to clear.
 [`app/pages/interviews/[slug].vue`](./app/pages/interviews/%5Bslug%5D.vue) renders an interview or
 prologue at its old permalink, bare until `testimonio-page` gives it a layout.
+[`CatalogPicture`](./app/components/CatalogPicture.vue) renders any `Picture`, sized as the
+[app README](../../README.md#images) sets out.
 Lists page through WordPress at `MAX_PER_PAGE` (50), so the interview index is about 116 requests;
 the index is cached an hour in production, five minutes in dev.

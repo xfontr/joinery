@@ -41,7 +41,7 @@ stay off.
 | Pull request | A preview, listed with every other app's in the PR's one previews comment ([`pr-previews.yml`](../../.github/workflows/pr-previews.yml)) |
 | Monday 05:00 UTC, or by hand | Production. Also the way to purge the CDN after an urgent fix |
 
-- The `huella-legal` job is a required check that passes when the deploy does, including when it
+- `huella-legal / deploy` is a required check that passes when the deploy does, including when it
   skips because nothing the build reads changed: this app, its `workspace:*` dependencies, and the
   install.
 - Never split the deploy into `netlify build` + `deploy --no-build`: the upload drops the image CDN

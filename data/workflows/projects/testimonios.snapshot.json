@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-12-19T14:20:23.199Z",
+    "syncedAt": "2026-12-19T13:59:53.881Z",
     "milestone": "Testimonios para la Historia",
     "issues": [
         {
@@ -331,14 +331,20 @@
             "number": 706,
             "title": "Images",
             "url": "https://github.com/xfontr/joinery/issues/706",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "images"
             ],
             "createdAt": "2026-12-11T20:51:02Z",
-            "closedAt": null,
-            "activity": [],
+            "closedAt": "2026-12-19T13:59:53.881Z",
+            "activity": [
+                "2026-12-14",
+                "2026-12-14",
+                "2026-12-14",
+                "2026-12-14",
+                "2026-12-14"
+            ],
             "blockedBy": [
                 {
                     "number": 701,
@@ -347,7 +353,7 @@
                 }
             ],
             "branch": false,
-            "pr": true,
+            "pr": false,
             "owner": false,
             "complexity": 5
         },
@@ -451,7 +457,7 @@
                 }
             ],
             "branch": false,
-            "pr": true,
+            "pr": false,
             "owner": false,
             "complexity": 17
         },
@@ -493,8 +499,8 @@
             "number": 711,
             "title": "Nuestros protagonistas, Prólogos, Reconocimientos, Contacto",
             "url": "https://github.com/xfontr/joinery/issues/711",
-            "state": "closed",
-            "reason": "completed",
+            "state": "open",
+            "reason": null,
             "caps": [
                 "contacto-page",
                 "prologos-page",
@@ -502,7 +508,7 @@
                 "reconocimientos-page"
             ],
             "createdAt": "2026-12-11T20:52:02Z",
-            "closedAt": "2026-12-19T14:20:23.199Z",
+            "closedAt": null,
             "activity": [],
             "blockedBy": [
                 {
@@ -595,8 +601,8 @@
                 },
                 {
                     "number": 706,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-19T13:59:53.881Z"
                 },
                 {
                     "number": 708,
@@ -610,8 +616,8 @@
                 },
                 {
                     "number": 711,
-                    "open": false,
-                    "closedAt": "2026-12-19T14:20:23.199Z"
+                    "open": true,
+                    "closedAt": null
                 },
                 {
                     "number": 712,

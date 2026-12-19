@@ -1,7 +1,7 @@
-/** An image on the WordPress host, with its stored size when WordPress has it. */
+/** An image on the WordPress host, at its stored size in pixels. */
 export interface Picture {
     src: string;
     alt: string;
-    width?: number;
-    height?: number;
+    width: number;
+    height: number;
 }
