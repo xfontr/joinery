@@ -10,11 +10,17 @@ browser.
 | Route | Answers | From |
 | --- | --- | --- |
 | `/api/testimonios/:kind` | `TestimonioSummary[]`, A to Z by name | Every `entrevista` or `prologo`, one cached index per kind |
-| `/api/testimonios/:kind/:slug` | `Testimonio`: text or PDF | One `entrevista` or `prologo` |
+| `/api/testimonios/:kind/:slug` | `Testimonio`: text or PDF, and its neighbours A to Z | One `entrevista` or `prologo`, and its kind's index |
 | `/api/obras`, `/api/obras/:slug` | `Libro` | `obra` |
+| `/api/volumenes/:slug` | `Libro` with its protagonists | A volume's WordPress page, and both indexes filtered by its terms |
 | `/api/cartas` | `Carta[]`, newest first | Every `agradecimiento` |
 | `/api/volumenes` | `Volumen[]` | The `volumen` taxonomy |
 | `/api/pages/:slug` | `Pagina` | A WordPress page |
+
+[`shared/constants.ts`](./shared/constants.ts) assigns the pages: `STANDARD_PAGES` go on the
+standard layout and `VOLUME_PAGES` maps each volume page to the terms whose interviews it lists.
+The term slugs were read off the live breadcrumbs; the COVID volume's own term only shows once #680
+exposes the taxonomy, so its page lists no protagonists until then.
 
 ## Mapping
 
@@ -23,10 +29,10 @@ browser.
 | `name`, `honorific`, `role` | `toProtagonist` splits the title: leading `Sr.`, `Dra.`, `Excmo.` and the like are the honorific, a dash or a full stop after a whole word starts the role, and a name in capitals is title-cased |
 | `body` | A body that is only a link to a PDF in `/wp-content/uploads/` is `{ format: "pdf", url }`. Any other is sanitised with `rehype-sanitize`'s GitHub schema, which drops every inline `style`, and its headings are demoted a level so the name is the only `<h1>` |
 | `writtenOn` | The `Texto del dd/mm/yy` line, when the text has one |
-| `volumes` | The entry's `volumen` terms; mapping a term to its volume page is the `libro-page` block's |
+| `volumes` | The entry's `volumen` terms, each with its volume page's `path` when `VOLUME_PAGES` has one |
+| `title`, `series`, `number` | A book's `TH, VOL. 3. …` or `PC, VOL. 8. …` split; a volume page without one is a Testimonios tome |
+| `html` of a book or page | Sanitised as an interview's. An `obra` loses its `[maxbutton]` shortcodes; a volume page keeps only its Elementor text-editor widgets, since the posts widget under them is what `protagonists` replaces, and takes its cover from the first image widget |
 
-`obra`, letter and page bodies are WordPress's HTML, unsanitised, for their page blocks to clear.
-[`app/pages/interviews/[slug].vue`](./app/pages/interviews/%5Bslug%5D.vue) renders an interview or
-prologue at its old permalink, bare until `testimonio-page` gives it a layout.
+Letter bodies are WordPress's HTML, unsanitised, for their page block to clear.
 Lists page through WordPress at `MAX_PER_PAGE` (50), so the interview index is about 116 requests;
 the index is cached an hour in production, five minutes in dev.

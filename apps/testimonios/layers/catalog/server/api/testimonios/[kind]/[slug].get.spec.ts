@@ -5,12 +5,16 @@ import type { Testimonio } from "#layers/catalog/shared/types/Testimonio";
 
 const nitro = vi.hoisted(() => ({
     getEntry: vi.fn(),
+    getTestimonioIndex: vi.fn(),
     params: {} as Record<string, string>,
 }));
 
 stubNitro();
 vi.stubGlobal("getRouterParam", (_event: unknown, name: string) => nitro.params[name]);
 vi.stubGlobal("useContent", () => ({ getEntry: nitro.getEntry }));
+vi.mock("#layers/catalog/server/services/catalogIndex", () => ({
+    getTestimonioIndex: nitro.getTestimonioIndex,
+}));
 
 const handler = (await import("./[slug].get")).default as unknown as (
     event: unknown,
@@ -18,8 +22,19 @@ const handler = (await import("./[slug].get")).default as unknown as (
 
 const PDF = "https://www.testimoniosparalahistoria.com/wp-content/uploads/2020/12/10.pdf";
 
+const neighbour = (slug: string) => ({
+    slug,
+    name: slug,
+    path: `/entrevista/${slug}/`,
+    kind: "entrevista",
+    volumes: [],
+});
+
 beforeEach(() => {
     vi.clearAllMocks();
+    nitro.getTestimonioIndex.mockResolvedValue(
+        ["alba", "sr-felipe-merino-inaraja", "zapata"].map(neighbour),
+    );
     nitro.params = { kind: "entrevista", slug: "sr-felipe-merino-inaraja" };
     nitro.getEntry.mockResolvedValue(
         fakeEntry({
@@ -58,5 +73,22 @@ describe("GET /api/testimonios/:kind/:slug", () => {
         nitro.getEntry.mockRejectedValue(Object.assign(new Error("http"), { statusCode: 404 }));
 
         await expect(handler({})).rejects.toMatchObject({ statusCode: 404 });
+    });
+
+    it("links its neighbours in the A–Z index, so a reader can walk the collection", async () => {
+        expect(await handler({})).toMatchObject({
+            previous: { name: "alba", path: "/entrevista/alba/" },
+            next: { name: "zapata", path: "/entrevista/zapata/" },
+        });
+    });
+
+    it("leaves the first one without a previous rather than wrapping to the last", async () => {
+        nitro.getTestimonioIndex.mockResolvedValue(
+            ["sr-felipe-merino-inaraja", "zapata"].map(neighbour),
+        );
+
+        const testimonio = await handler({});
+
+        expect([testimonio.previous, testimonio.next?.name]).toEqual([undefined, "zapata"]);
     });
 });

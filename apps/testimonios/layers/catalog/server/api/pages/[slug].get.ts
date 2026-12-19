@@ -1,4 +1,4 @@
-import type { Pagina } from "#layers/catalog/server/types/Pagina";
+import type { Pagina } from "#layers/catalog/shared/types/Pagina";
 import { toPagina } from "#layers/catalog/server/mappers/pagina";
 
 export default defineEventHandler(async (event): Promise<Pagina> => {

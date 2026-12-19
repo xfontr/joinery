@@ -69,7 +69,7 @@ describe("toTestimonio", () => {
         const entry = fakeEntry({ terms: [VOLUME, fakeTerm({ resource: "categories" })] });
 
         expect(toTestimonio(entry, "entrevista").volumes).toEqual([
-            { slug: VOLUME.slug, name: VOLUME.name },
+            { slug: VOLUME.slug, name: VOLUME.name, path: "/crisi-i-perspectiva/" },
         ]);
     });
 
