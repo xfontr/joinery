@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-12-19T20:21:59.737Z",
+    "syncedAt": "2026-12-19T20:34:38.842Z",
     "milestone": "Testimonios para la Historia",
     "issues": [
         {
@@ -502,8 +502,8 @@
             "number": 711,
             "title": "Nuestros protagonistas, Prólogos, Reconocimientos, Contacto",
             "url": "https://github.com/xfontr/joinery/issues/711",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "contacto-page",
                 "prologos-page",
@@ -511,7 +511,7 @@
                 "reconocimientos-page"
             ],
             "createdAt": "2026-12-11T20:52:02Z",
-            "closedAt": null,
+            "closedAt": "2026-12-19T20:25:07Z",
             "activity": [],
             "blockedBy": [
                 {
@@ -619,8 +619,8 @@
                 },
                 {
                     "number": 711,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-19T20:25:07Z"
                 },
                 {
                     "number": 712,
@@ -727,9 +727,11 @@
             ],
             "createdAt": "2026-12-19T20:16:13Z",
             "closedAt": "2026-12-19T20:21:59.737Z",
-            "activity": [],
+            "activity": [
+                "2026-12-19"
+            ],
             "blockedBy": [],
-            "branch": true,
+            "branch": false,
             "pr": false,
             "owner": false,
             "complexity": null

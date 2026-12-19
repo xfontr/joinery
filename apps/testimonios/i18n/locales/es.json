@@ -73,5 +73,36 @@
             "eyebrow": "Protagonistas",
             "title": "{count} protagonistas en este volumen | {count} protagonista en este volumen | {count} protagonistas en este volumen"
         }
+    },
+    "protagonists": {
+        "eyebrow": "Nuestros protagonistas",
+        "title": "Todos nuestros protagonistas, de la A a la Z.",
+        "intro": "Presidentes, empresarios, científicos, artistas y deportistas que han dejado su testimonio en nuestros libros. Busque el suyo, o el de alguien a quien conozca.",
+        "index": "Cada nombre lleva a su testimonio, tal como se publicó en la colección."
+    },
+    "founder": {
+        "eyebrow": "El fundador",
+        "lead": "Formado en la disciplina conventual de la Orden de Predicadores, fundó una multinacional del sector fotográfico antes de dedicar casi tres décadas a editar libros de historia.",
+        "text": "En 2003 inició Testimonios para la Historia con {book}, que reunió a sesenta personalidades de toda España. Hoy la editorial está dirigida por su hijo, {director}.",
+        "alt": "Àngel Font con Xavier Trias",
+        "caption": "Àngel Font, a la derecha, con Xavier Trias, exalcalde de Barcelona."
+    },
+    "prologues": {
+        "eyebrow": "Prólogos",
+        "title": "Quién abre cada volumen.",
+        "intro": "Cada libro de la colección se abre con el prólogo de una figura de su ámbito. Aquí están todos, ordenados por volumen.",
+        "noVolume": "Otros prólogos"
+    },
+    "recognitions": {
+        "eyebrow": "Reconocimientos",
+        "title": "Lo que nos han escrito.",
+        "intro": "Cada volumen llega a las instituciones del país. Estas son sus respuestas, en sus propias palabras.",
+        "letters": "Cartas recibidas",
+        "count": "{count} cartas | {count} carta | {count} cartas"
+    },
+    "contact": {
+        "eyebrow": "Contacto",
+        "title": "Hablemos.",
+        "lead": "Si nuestro equipo se ha puesto en contacto con usted, o desea formar parte de una próxima edición, estaremos encantados de atenderle."
     }
 }

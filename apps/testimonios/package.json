@@ -78,6 +78,7 @@
     "@nuxt/image": "~2.2.1",
     "@nuxt/ui": "^4.13.1",
     "@nuxtjs/i18n": "catalog:",
+    "hast-util-to-text": "^4.0.5",
     "nuxt": "catalog:",
     "ofetch": "^1.5.1",
     "rehype-parse": "^9.0.1",
