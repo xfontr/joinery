@@ -1,14 +1,13 @@
 {
-  "name": "@monorepo/marina-roustan",
+  "name": "@joinery/marina-roustan",
   "description": "Marina Roustan, a website rebuild (Nuxt 4)",
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "nuxi prepare && nx nuxt:build",
+    "build": "nx nuxt:build",
     "dev": "nx serve",
     "preview": "nuxt preview",
     "lint": "nx eslint:lint",
-    "nuxt-prepare": "nuxi prepare",
     "typecheck": "nuxt typecheck",
     "test": "vitest . --watch=false",
     "test:dev": "vitest .",
@@ -27,6 +26,12 @@
           "^production",
           {
             "env": "NUXT_SITE_ENV"
+          },
+          {
+            "env": "NITRO_PRESET"
+          },
+          {
+            "env": "NUXT_PUBLIC_TURNSTILE_SITE_KEY"
           }
         ]
       },
@@ -41,6 +46,12 @@
           },
           {
             "env": "NUXT_SITE_ENV"
+          },
+          {
+            "env": "NITRO_PRESET"
+          },
+          {
+            "env": "NUXT_PUBLIC_TURNSTILE_SITE_KEY"
           }
         ]
       },
@@ -56,13 +67,23 @@
     }
   },
   "dependencies": {
+    "@joinery/forms": "workspace:*",
+    "@joinery/nuxt": "workspace:*",
+    "@nuxt/content": "^3.17.0",
     "@nuxt/fonts": "catalog:",
+    "@nuxt/image": "~2.2.1",
     "@nuxt/ui": "^4.11.0",
+    "@nuxtjs/i18n": "catalog:",
+    "@sindresorhus/slugify": "^4.0.1",
+    "feed": "^6.0.0",
+    "libphonenumber-js": "^1.13.18",
     "nuxt": "catalog:",
-    "tailwindcss": "^4.3.3"
+    "nuxt-llms": "^0.3.2",
+    "tailwindcss": "^4.3.3",
+    "valibot": "^1.5.0"
   },
   "devDependencies": {
-    "@monorepo/configs": "workspace:*",
+    "@joinery/configs": "workspace:*",
     "@nuxt/test-utils": "^4.3.2",
     "@playwright/test": "catalog:",
     "@types/node": "catalog:",
@@ -73,7 +94,8 @@
     "typescript": "catalog:",
     "vitest": "catalog:",
     "vue": "catalog:",
-    "vue-router": "^5.3.1",
-    "vue-tsc": "catalog:"
+    "vue-router": "^5.5.3",
+    "vue-tsc": "catalog:",
+    "wrangler": "^4.168.0"
   }
 }

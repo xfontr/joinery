@@ -130,31 +130,23 @@ button:not(:disabled) {
     to { rotate: 0.4deg; }
 }
 
-/* Page changes; `pageTransition.client.ts` sets `data-page-transition` for the length of each one */
-[data-view-switch] [aria-current="true"] {
-    view-transition-name: view-switch-current;
-}
-
-[data-identity] > header {
-    view-transition-name: visitor-header;
-}
-
 ::view-transition-group(*) {
     animation-duration: 0.45s;
     animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
 }
 
-:root[data-page-transition="dev"]::view-transition-old(root),
-:root[data-page-transition="dev"]::view-transition-new(root) {
+/* `siteReveal.js` sets `data-page-transition="mode"` when a page arrives from the personal site */
+@view-transition {
+    navigation: auto;
+}
+
+[data-view-switch] [aria-current="true"] {
+    view-transition-name: view-switch-current;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
     animation-duration: 0.15s;
-}
-
-:root[data-page-transition="visitor"]::view-transition-old(root) {
-    animation: page-out 0.2s ease-in both;
-}
-
-:root[data-page-transition="visitor"]::view-transition-new(root) {
-    animation: page-in 0.4s cubic-bezier(0.2, 0, 0, 1) 0.08s both;
 }
 
 :root[data-page-transition="mode"]::view-transition-old(root) {
@@ -163,20 +155,6 @@ button:not(:disabled) {
 
 :root[data-page-transition="mode"]::view-transition-new(root) {
     animation: page-reveal 0.7s cubic-bezier(0.7, 0, 0.2, 1) both;
-}
-
-@keyframes page-out {
-    to {
-        opacity: 0;
-        translate: 0 -0.5rem;
-    }
-}
-
-@keyframes page-in {
-    from {
-        opacity: 0;
-        translate: 0 1.5rem;
-    }
 }
 
 @keyframes page-reveal {
@@ -232,9 +210,12 @@ body {
 }
 
 /* With macOS set to always show scrollbars, every scrolling column otherwise gets a grey OS bar */
-* {
-    scrollbar-width: thin;
-    scrollbar-color: var(--ui-border-accented) transparent;
+/* In the base layer, since an unlayered rule would beat every utility, `scrollbar-none` included */
+@layer base {
+    * {
+        scrollbar-width: thin;
+        scrollbar-color: var(--ui-border-accented) transparent;
+    }
 }
 
 .dark {
@@ -268,6 +249,11 @@ mark {
     background: none;
     color: var(--ui-primary);
     font-style: italic;
+}
+
+/* A strip that scrolls by trackpad or drag but would break its row with a visible bar */
+@utility scrollbar-none {
+    scrollbar-width: none;
 }
 
 /* An ink fill that stays dark in both modes, such as the developer rail; it sets the fill itself */
@@ -322,10 +308,4 @@ td[data-meter] {
 /* A README under a page that already shows its title drops its own `# heading` */
 [data-readme] h1:first-child {
     display: none;
-}
-
-/* A card standing in for the pointer, such as the front page's rule previews, hides the real one */
-[data-cursor-hidden],
-[data-cursor-hidden] * {
-    cursor: none !important;
 }

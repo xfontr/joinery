@@ -1,5 +1,5 @@
 import * as v from "valibot";
-import { calendarDate, parseDecimal } from "../utils/interest";
+import { calendarDate, parseDecimal } from "#layers/interest/app/utils/interest";
 
 type InterestAdvancedFormIssue =
     "principal" | "customPercent" | "from" | "fromInvalid" | "to" | "toInvalid" | "order";

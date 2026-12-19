@@ -1,6 +1,6 @@
 import type { H3Event } from "h3";
-import type { ArticleSummary } from "../../shared/types/ArticleSummary";
-import { listCommentedPosts } from "../adapters/wordpress";
+import type { ArticleSummary } from "#layers/articles/shared/types/ArticleSummary";
+import { listCommentedPosts } from "#layers/articles/server/adapters/wordpress";
 
 const { cache } = useRuntimeConfig().articles;
 

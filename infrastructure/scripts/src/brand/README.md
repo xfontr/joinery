@@ -12,7 +12,7 @@ pnpm brand:contrast apps/marina-roustan/layers/design/app/assets/main.css
 | Command | Prints | Exits 1 when |
 | --- | --- | --- |
 | `brand:extract <url>…` | The brand table (Paper, Ink, Primary, Accent, Type, Tone), a 50–950 ramp for each of the four colours, the type scale per tag, the control radii and the twelve most-painted colours | No URL, a URL that isn't http(s), or no page answered 2xx |
-| `brand:contrast <path>` | A `Role \| Token \| Surface \| Ratio` table, ready for the app's `DESIGN.md` | No path, no `--ui-text-*` or `--ui-bg-*` role, a role that points at an undefined variable or a cycle, or any pair below 4.5:1 |
+| `brand:contrast <path>` | A `Role \| Token \| Surface \| Ratio` table to read or paste where it's needed | No path, no `--ui-text-*` or `--ui-bg-*` role, a role that points at an undefined variable or a cycle, or any pair below 4.5:1 |
 
 `extract` needs Chromium (`pnpm exec playwright install chromium`, once) and loads each page at
 1280 × 800. Tone is always `—`: a person judges it. `contrast` is offline. Every pair is held to

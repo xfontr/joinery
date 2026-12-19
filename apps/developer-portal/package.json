@@ -1,6 +1,6 @@
 {
-  "name": "@monorepo/developer-portal",
-  "description": "the repository's public portal/front door over its docs, projects, architecture and engineering health",
+  "name": "@joinery/developer-portal",
+  "description": "the repository's developer portal over its docs, projects, architecture, workflows and engineering health",
   "private": true,
   "type": "module",
   "imports": {
@@ -10,13 +10,13 @@
     "build": "nx build-static",
     "dev": "nuxt dev",
     "lint": "nx eslint:lint",
-    "nuxt-prepare": "nuxi prepare",
     "typecheck": "nuxt typecheck",
     "test": "vitest . --watch=false",
     "test:dev": "vitest .",
     "test:coverage": "vitest . --watch=false --coverage",
     "test:e2e": "playwright test",
-    "collect": "node tools/collect/index.ts"
+    "collect": "node tools/collect/index.ts",
+    "verify": "node tools/verify/index.ts"
   },
   "nx": {
     "tags": [
@@ -51,22 +51,21 @@
   "dependencies": {
     "@dagrejs/dagre": "^3.1.3",
     "@iconify-json/lucide": "^1.2.128",
+    "@joinery/nuxt": "workspace:*",
     "@nuxt/content": "^3.16.0",
     "@nuxt/ui": "^4.11.0",
     "@nuxtjs/i18n": "catalog:",
-    "@nuxtjs/robots": "^7.0.2",
-    "@nuxtjs/sitemap": "^9.1.0",
     "@vueuse/core": "^15.0.0",
+    "cytoscape": "^3.35.0",
+    "cytoscape-dagre": "^4.1.0",
     "nuxt": "catalog:",
-    "nuxt-schema-org": "^7.0.1",
-    "nuxt-seo-utils": "^9.0.2",
     "vue": "catalog:",
     "vue-draggable-plus": "^0.6.1",
-    "vue-router": "^5.4.0",
+    "vue-router": "^5.5.3",
     "yaml": "^2.9.1"
   },
   "devDependencies": {
-    "@monorepo/configs": "workspace:*",
+    "@joinery/configs": "workspace:*",
     "@nuxt/test-utils": "^4.3.2",
     "@playwright/test": "catalog:",
     "@types/node": "catalog:",
@@ -78,7 +77,6 @@
     "serve-handler": "^6.1.8",
     "tailwindcss": "^4.3.3",
     "typescript": "catalog:",
-    "vite-imagetools": "^12.0.2",
     "vitest": "catalog:",
     "vue-tsc": "catalog:",
     "wrangler": "^4.166.0"

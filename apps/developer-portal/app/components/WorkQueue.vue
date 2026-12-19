@@ -10,12 +10,10 @@
         <EmptyState v-if="shown.length === 0">{{ empty }}</EmptyState>
         <ul v-else class="divide-y divide-default">
             <li v-for="row in page" :key="row.key">
-                <component
-                    :is="row.to ? NuxtLink : 'div'"
-                    :to="row.to ?? undefined"
+                <NuxtLink
+                    :to="row.to"
                     :target="row.external ? '_blank' : undefined"
-                    class="flex items-baseline gap-3 px-4 py-2"
-                    :class="row.to && 'hover:bg-elevated'"
+                    class="flex items-baseline gap-3 px-4 py-2 hover:bg-elevated"
                 >
                     <span class="w-18 shrink-0 truncate font-mono text-xs text-muted">
                         {{ row.id }}
@@ -33,14 +31,13 @@
                     >
                         {{ row.meta }}
                     </span>
-                </component>
+                </NuxtLink>
             </li>
         </ul>
     </WidgetPanel>
 </template>
 
 <script setup lang="ts">
-import { NuxtLink } from "#components";
 import type { QueueKind } from "~/types/QueueKind";
 import type { QueueRow } from "~/types/QueueRow";
 
@@ -56,26 +53,22 @@ const { rows, issuesRead, issuesError } = defineProps<Props>();
 const PAGE_SIZE = 8;
 
 const FILTERS = [
-    { value: "all", to: null },
     { value: "issues", to: "/issues" },
     { value: "decisions", to: "/decisions" },
     { value: "audits", to: "/audits" },
     { value: "releases", to: "/projects" },
-    { value: "attention", to: null },
-] as const satisfies { value: QueueKind | "all"; to: string | null }[];
+] as const satisfies { value: QueueKind; to: string }[];
 
 const { t } = useI18n();
 
-const kind = ref("all");
+const kind = ref<string>("issues");
 
 const isKind = (value: string): value is QueueKind => Object.hasOwn(rows, value);
 
-const every = computed(() => Object.values(rows).flat());
-const shown = computed(() => (isKind(kind.value) ? rows[kind.value] : every.value));
+const shown = computed(() => (isKind(kind.value) ? rows[kind.value] : []));
 const page = computed(() => shown.value.slice(0, PAGE_SIZE));
 
-const badgeFor = (value: QueueKind | "all"): number | undefined => {
-    if (value === "all") return every.value.length;
+const badgeFor = (value: QueueKind): number | undefined => {
     if (value === "issues" && !issuesRead) return undefined;
     return rows[value].length;
 };
@@ -89,13 +82,15 @@ const filters = computed(() =>
 );
 
 const all = computed(() => {
-    const to = FILTERS.find((filter) => filter.value === kind.value)?.to ?? null;
+    const to = FILTERS.find((filter) => filter.value === kind.value)?.to;
     return shown.value.length > PAGE_SIZE && to
         ? { label: t("workQueue.all", { count: shown.value.length }), to }
         : null;
 });
 
-const empty = computed(() =>
-    kind.value === "issues" && issuesError ? t("workQueue.githubError") : t("workQueue.empty"),
-);
+const empty = computed(() => {
+    if (kind.value !== "issues") return t("workQueue.empty");
+    if (!issuesRead) return t("workQueue.reading");
+    return issuesError ? t("workQueue.githubError") : t("workQueue.empty");
+});
 </script>

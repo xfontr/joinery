@@ -8,7 +8,6 @@ import {
     layerBoundaries,
     pureDomain,
     routeMeta,
-    i18nKeys,
     tailwind,
 } from "./index.ts";
 
@@ -44,8 +43,42 @@ describe("eslint factories", () => {
         });
 
         expect(result?.messages.map(({ ruleId }) => ruleId)).toContain(
-            "monorepo/require-route-meta",
+            "joinery/require-route-meta",
         );
+    });
+
+    it("reports a JSON attribute indented off the file's layout", async () => {
+        const eslint = new ESLint({
+            overrideConfigFile: true,
+            overrideConfig: createNodeConfig() as Linter.Config[],
+        });
+        const ruleIds = async (text: string, file: string) => {
+            const [result] = await eslint.lintText(text, {
+                filePath: `${process.cwd()}/${file}`,
+            });
+            return result?.messages.map(({ ruleId }) => ruleId) ?? [];
+        };
+
+        expect(await ruleIds('{\n  "name": "x",\n  "private": true\n}\n', "package.json")).toEqual(
+            [],
+        );
+        expect(
+            await ruleIds('{\n      "name": "x",\n  "private": true\n}\n', "package.json"),
+        ).toContain("format/prettier");
+        expect(await ruleIds('{\n    "a": 1,\n      "b": 2\n}\n', "data/settings.json")).toContain(
+            "format/prettier",
+        );
+    });
+
+    it("bans plain useFetch only in Nuxt app code, never in specs or plain Vue projects", async () => {
+        const rule = "joinery/no-plain-fetch";
+
+        expect(severity((await resolve(createNuxtConfig(), "app/pages/index.vue"))?.[rule])).toBe(
+            2,
+        );
+        expect(severity((await resolve(createNuxtConfig(), "app/useItems.ts"))?.[rule])).toBe(2);
+        expect((await resolve(createNuxtConfig(), "app/useItems.spec.ts"))?.[rule]).toBeUndefined();
+        expect((await resolve(createVueConfig(), "src/App.vue"))?.[rule]).toBeUndefined();
     });
 
     it("keeps each import ban on its own paths instead of one replacing another", async () => {
@@ -55,6 +88,23 @@ describe("eslint factories", () => {
         expect(await importBans(config, "app/composables/useItems.ts")).toContain("tools");
         expect(await importBans(config, "server/api/items.get.ts")).toContain("tools");
         expect(await importBans(config, "e2e/home.spec.ts")).toContain("@playwright/test");
+    });
+
+    it("keeps a package's or layer's server code out of app/, which ships to the browser", async () => {
+        const config = createNuxtConfig();
+
+        expect(await importBans(config, "app/components/Form.vue")).toContain("server/**");
+        expect(await importBans(config, "server/api/items.get.ts")).not.toContain("server/**");
+        expect(await importBans(config, "app/utils/format.spec.ts")).not.toContain("server/**");
+        expect(await importBans(config, "app/utils/format.spec.ts")).toContain("tools");
+    });
+
+    it("bans relative imports in core source, where plain Node loads it, but not in its specs", async () => {
+        const config = createNodeConfig();
+
+        expect(await importBans(config, "src/core/registry.ts")).toContain("./*");
+        expect(await importBans(config, "src/core/registry.spec.ts")).not.toContain("./*");
+        expect(await importBans(config, "src/core/registry.spec.ts")).toContain("nitropack");
     });
 
     it("lints a project's root config file, with only the rules that need its types turned off", async () => {
@@ -75,45 +125,16 @@ describe("eslint factories", () => {
         expect(await importBans(config, "src/map/domain/render.spec.ts")).toBeUndefined();
     });
 
-    it("lets specs log and build HTML, and nothing else", async () => {
-        const config = createNodeConfig();
-        const source = await resolve(config, "src/report.ts");
-        const spec = await resolve(config, "src/report.spec.ts");
-
-        expect(severity(source?.["no-console"])).toBe(2);
-        expect(severity(source?.["no-eval"])).toBe(2);
-        expect(spec?.["no-console"]).toBeUndefined();
-        expect(spec?.["no-eval"]).toBeUndefined();
-    });
-
     it("applies the Vue rules only to the Vue flavours, and route meta only when appended", async () => {
         const node = await resolve(createNodeConfig(), "server/api/items.get.ts");
         const vue = await resolve(createVueConfig(), "lib/Button.vue");
         const nuxt = await resolve(createNuxtConfig(), "server/api/items.get.ts");
 
-        expect(node?.["monorepo/require-route-meta"]).toBeUndefined();
-        expect(nuxt?.["monorepo/require-route-meta"]).toBeUndefined();
-        expect(severity(vue?.["monorepo/no-template-call"])).toBe(2);
-        expect(severity(vue?.["monorepo/props-shape"])).toBe(2);
+        expect(node?.["joinery/require-route-meta"]).toBeUndefined();
+        expect(nuxt?.["joinery/require-route-meta"]).toBeUndefined();
+        expect(severity(vue?.["joinery/no-template-call"])).toBe(2);
+        expect(severity(vue?.["joinery/props-shape"])).toBe(2);
         expect(severity(vue?.["vue/no-v-html"])).toBe(2);
-    });
-
-    it("requires a reason on every disable, in scripts and templates alike", async () => {
-        const script = await resolve(createNodeConfig(), "src/report.ts");
-        const component = await resolve(createNuxtConfig(), "app/App.vue");
-
-        expect(severity(script?.["monorepo/disable-needs-reason"])).toBe(2);
-        expect(severity(component?.["monorepo/disable-needs-reason"])).toBe(2);
-    });
-
-    it("runs ESLint's core recommended rules in a Nuxt app without tripping on auto-imports", async () => {
-        const config = createNuxtConfig();
-        const component = await resolve(config, "app/App.vue");
-        const server = await resolve(config, "server/utils/items.ts");
-
-        expect(severity(component?.["no-fallthrough"])).toBe(2);
-        expect(severity(server?.["no-cond-assign"])).toBe(2);
-        expect(severity(component?.["no-undef"])).toBe(0);
     });
 
     it("type-checks a Nuxt app's scripts but not the specs and stories that import components", async () => {
@@ -130,53 +151,15 @@ describe("eslint factories", () => {
         expect(component?.["@typescript-eslint/no-misused-promises"]).toBeUndefined();
     });
 
-    it("flags a quadratic regex, a nested ternary and an await in a loop outside specs", async () => {
-        const config = createNodeConfig();
-        const source = await resolve(config, "src/report.ts");
-        const spec = await resolve(config, "src/report.spec.ts");
-
-        expect(severity(source?.["regexp/no-super-linear-move"])).toBe(2);
-        expect(severity(source?.["no-await-in-loop"])).toBe(2);
-        expect(severity(source?.["no-nested-ternary"])).toBe(2);
-        expect(spec?.["no-await-in-loop"]).toBeUndefined();
-        expect(spec?.["no-nested-ternary"]).toBeUndefined();
-    });
-
-    it("runs the SonarJS preset on source but not on specs", async () => {
-        const config = createNodeConfig();
-        const source = await resolve(config, "src/report.ts");
-        const spec = await resolve(config, "src/report.spec.ts");
-
-        expect(severity(source?.["sonarjs/cognitive-complexity"])).toBe(2);
-        expect(spec?.["sonarjs/cognitive-complexity"]).toBeUndefined();
-    });
-
-    it("scopes Tailwind to the entry point the app passes", async () => {
-        const config = [...createNuxtConfig(), tailwind("app/main.css")];
-        const rules = await resolve(config, "app/App.vue");
-
-        expect(severity(rules?.["better-tailwindcss/no-unknown-classes"])).toBe(2);
-        expect(severity(rules?.["better-tailwindcss/enforce-consistent-line-wrapping"])).toBe(0);
-    });
-
     it("holds every spec to observable behaviour: no call order, snapshots or instance reads", async () => {
         const rules = await resolve(createNuxtConfig(), "app/components/Thing.spec.ts");
         const source = await resolve(createNuxtConfig(), "app/components/Thing.ts");
 
-        expect(severity(rules?.["monorepo/no-implementation-details"])).toBe(2);
+        expect(severity(rules?.["joinery/no-implementation-details"])).toBe(2);
         expect(JSON.stringify(rules?.["vitest/no-restricted-matchers"])).toContain(
             "toHaveBeenNthCalledWith",
         );
-        expect(source?.["monorepo/no-implementation-details"]).toBeUndefined();
-    });
-
-    it("checks i18n keys in app code but never in specs, whose messages are placeholders", async () => {
-        const config = [...createNuxtConfig(), i18nKeys("i18n/locales/*.json")];
-        const app = await resolve(config, "app/App.vue");
-        const spec = await resolve(config, "app/App.spec.ts");
-
-        expect(severity(app?.["@intlify/vue-i18n/no-missing-keys"])).toBe(2);
-        expect(spec?.["@intlify/vue-i18n/no-missing-keys"]).toBeUndefined();
+        expect(source?.["joinery/no-implementation-details"]).toBeUndefined();
     });
 
     it("scopes layer boundaries to layers/ and leaves the tools/ ban in place there", async () => {
@@ -187,9 +170,9 @@ describe("eslint factories", () => {
         const layer = await resolve(config, "layers/audits/app/utils/format.ts");
         const shell = await resolve(config, "app/pages/index.vue");
 
-        expect(severity(layer?.["monorepo/layer-boundaries"])).toBe(2);
+        expect(severity(layer?.["joinery/layer-boundaries"])).toBe(2);
         expect(await importBans(config, "layers/audits/app/utils/format.ts")).toContain("tools");
-        expect(shell?.["monorepo/layer-boundaries"]).toBeUndefined();
+        expect(shell?.["joinery/layer-boundaries"]).toBeUndefined();
     });
 
     it("lints the kit paths an app names and still leaves the rest of the shell alone", async () => {
@@ -200,19 +183,14 @@ describe("eslint factories", () => {
         const kit = await resolve(config, "app/composables/useTrack.ts");
         const shell = await resolve(config, "app/layouts/default.vue");
 
-        expect(severity(kit?.["monorepo/layer-boundaries"])).toBe(2);
-        expect(shell?.["monorepo/layer-boundaries"]).toBeUndefined();
+        expect(severity(kit?.["joinery/layer-boundaries"])).toBe(2);
+        expect(shell?.["joinery/layer-boundaries"]).toBeUndefined();
     });
-    it("caps the blocks of a page, in a layer too, but not a lab page or a component", async () => {
-        const config = createNuxtConfig();
-        const page = await resolve(config, "app/pages/index.vue");
-        const layerPage = await resolve(config, "layers/archive/app/pages/authors/[slug].vue");
-        const lab = await resolve(config, "app/pages/lab/idea/index.vue");
-        const component = await resolve(config, "app/components/home/Hero.vue");
 
-        expect(severity(page?.["vue/max-lines-per-block"])).toBe(2);
-        expect(severity(layerPage?.["vue/max-lines-per-block"])).toBe(2);
-        expect(lab?.["vue/max-lines-per-block"]).toBeUndefined();
-        expect(component?.["vue/max-lines-per-block"]).toBeUndefined();
+    it("scopes Tailwind to the entry point the app passes", async () => {
+        const config = [...createNuxtConfig(), tailwind("app/main.css")];
+        const rules = await resolve(config, "app/App.vue");
+
+        expect(severity(rules?.["better-tailwindcss/no-unknown-classes"])).toBe(2);
     });
 });

@@ -1,5 +1,5 @@
 import type { CookieValue } from "vanilla-cookieconsent";
-import type { TrackerKey } from "../trackers";
+import type { TrackerKey } from "#layers/tracking/app/trackers";
 
 export default defineNuxtPlugin(async (nuxtApp) => {
     const { trackers } = useRuntimeConfig().public;
@@ -17,7 +17,7 @@ export default defineNuxtPlugin(async (nuxtApp) => {
     window.addEventListener("cc:onConsent", sync);
     window.addEventListener("cc:onChange", sync);
 
-    const { TRACKERS } = await import("../trackers");
+    const { TRACKERS } = await import("#layers/tracking/app/trackers");
 
     for (const key of active) {
         const consent = computed(() => accepted.value.includes(TRACKERS[key].category));

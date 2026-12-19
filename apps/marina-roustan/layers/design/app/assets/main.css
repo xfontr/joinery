@@ -1,8 +1,10 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
 
-/* Ramps from `pnpm brand:extract`, except danger, generated from #B84D43; see DESIGN.md */
+/* Ramps from `pnpm brand:extract`, except danger, generated from #B84D43 */
 @theme static {
+    --color-white: #ffffff;
+
     --color-paper-50: #f6fbfe;
     --color-paper-100: #def1fc;
     --color-paper-200: #d7e8f2;
@@ -26,6 +28,10 @@
     --color-ink-800: #152934;
     --color-ink-900: #0c1920;
     --color-ink-950: #050b0f;
+    /* The lab's ink-500 muted text, darkened until it passes AA on every surface role */
+    --color-ink-muted: #496b7e;
+    /* The lab footer's body text */
+    --color-mist: #e4e9f0;
 
     --color-tide-50: #eefdff;
     --color-tide-100: #e0faff;
@@ -63,7 +69,7 @@
     --color-danger-900: #2c0a08;
     --color-danger-950: #160503;
 
-    --font-sans: Lato, ui-sans-serif, system-ui, sans-serif;
+    --font-sans: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
 
     /* The live site's steps at 1280 px, sizes in rem of 16 px */
     --text-h1: 3.44rem;
@@ -80,27 +86,142 @@
     --text-card--line-height: 1.2;
     --text-body: 1.3125rem;
     --text-body--line-height: 1.6;
+
+    /* The approved lab's steps */
+    --text-display: clamp(2.375rem, 5.2vw, 3.875rem);
+    --text-display--line-height: 1.08;
+    --text-page: clamp(2.375rem, 5vw, 3.5rem);
+    --text-page--line-height: 1.08;
+    --text-section: clamp(2.25rem, 5vw, 3.75rem);
+    --text-section--line-height: 1.1;
+    --text-section-sm: clamp(1.875rem, 3.5vw, 2.625rem);
+    --text-section-sm--line-height: 1.15;
+    --text-service: clamp(1.5rem, 2.4vw, 1.875rem);
+    --text-service--line-height: 1.2;
+    --text-row: clamp(1.25rem, 2.2vw, 1.5rem);
+    --text-row--line-height: 1.3;
+    --text-item: 1.375rem;
+    --text-item--line-height: 1.25;
+    --text-brand: 1.5rem;
+    --text-brand--line-height: 1.6;
+    --text-brand-lg: 1.75rem;
+    --text-brand-lg--line-height: 1.2;
+    --text-lead: 1.1875rem;
+    --text-lead--line-height: 1.6;
+    --text-button: 1.125rem;
+    --text-button--line-height: 1.3;
+    --text-proof: 0.9875rem;
+    --text-proof--line-height: 1.6;
+    --text-fine: 0.9375rem;
+    --text-label: 0.8125rem;
+
+    --leading-copy: 1.6;
+    --leading-loose: 1.7;
+
+    --tracking-brand: -0.02em;
+    --tracking-label: 0.08em;
+
+    /* Where the site's layouts go multi-column and the gutter widens */
+    --breakpoint-wide: 56.25rem;
+
+    --container-headline: 16ch;
+
+    /* The mobile menu panel; the keyframes are Nuxt UI's */
+    --animate-panel-in: slide-in-from-right 320ms cubic-bezier(0.16, 1, 0.3, 1);
+    --animate-panel-out: slide-out-to-right 240ms cubic-bezier(0.7, 0, 0.84, 0);
+}
+
+/* Every section's content box; `UContainer` is 5rem wider and switches gutters at 768px instead */
+@utility site-wrap {
+    max-width: 75rem;
+    margin-inline: auto;
+    padding-inline: var(--site-gutter);
+}
+
+:root {
+    --site-gutter: 1.25rem;
+
+    @variant wide {
+        --site-gutter: 2.5rem;
+    }
+}
+
+@utility grid-cols-hero {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+}
+
+@utility grid-cols-media-text {
+    grid-template-columns: minmax(0, 19rem) minmax(0, 1fr);
+}
+
+@utility grid-cols-text-media {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 19rem);
+}
+
+@utility grid-cols-narrow-wide {
+    grid-template-columns: 2fr 3fr;
+}
+
+@utility grid-cols-wide-narrow {
+    grid-template-columns: 3fr 2fr;
+}
+
+@utility grid-cols-contact {
+    grid-template-columns: 1fr 1.3fr;
+}
+
+@utility grid-cols-title-fit {
+    grid-template-columns: minmax(0, 1fr) auto;
+}
+
+@utility grid-cols-article {
+    grid-template-columns: minmax(0, 42rem) 16rem;
+}
+
+@utility grid-cols-cv {
+    grid-template-columns: 16rem minmax(0, 46rem);
+}
+
+@utility grid-cols-post-entry {
+    grid-template-columns: 11rem minmax(0, 1fr);
+}
+
+@utility grid-cols-post-row {
+    grid-template-columns: 6rem 1fr;
+}
+
+@utility grid-cols-year-row {
+    grid-template-columns: 4rem 1fr;
+}
+
+@utility grid-cols-footer {
+    grid-template-columns: 1.6fr repeat(3, 1fr);
+}
+
+/* The mobile menu's bottom padding, kept clear of the home indicator */
+@utility pb-safe {
+    padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
 }
 
 /* Nuxt UI's semantic roles, pointed at the Marina palette. Light only: colour mode is off. */
 :root {
-    --ui-bg: var(--color-paper-100);
-    --ui-bg-muted: var(--color-paper-50);
-    --ui-bg-elevated: var(--color-paper-50);
+    --ui-bg: var(--color-paper-50);
+    --ui-bg-muted: var(--color-paper-100);
+    --ui-bg-elevated: var(--color-white);
     --ui-bg-accented: var(--color-paper-200);
-    --ui-bg-inverted: var(--color-ink-600);
+    --ui-bg-inverted: var(--color-ink-800);
 
-    --ui-text-dimmed: var(--color-paper-600);
-    --ui-text-muted: var(--color-paper-600);
+    --ui-text-dimmed: var(--color-ink-muted);
+    --ui-text-muted: var(--color-ink-muted);
     --ui-text-toned: var(--color-ink-600);
-    --ui-text: var(--color-ink-600);
-    --ui-text-highlighted: var(--color-ink-700);
-    --ui-text-inverted: var(--color-paper-50);
+    --ui-text: var(--color-ink-700);
+    --ui-text-highlighted: var(--color-ink-800);
+    --ui-text-inverted: var(--color-white);
 
-    --ui-border: var(--color-paper-300);
+    --ui-border: color-mix(in srgb, var(--color-ink-800) 14%, transparent);
     --ui-border-muted: var(--color-paper-200);
     --ui-border-accented: var(--color-ink-400);
-    --ui-border-inverted: var(--color-ink-600);
+    --ui-border-inverted: var(--color-ink-800);
 
     /* The brand tide (400) and ochre (500) fail contrast as text; the 600 steps are legible */
     --ui-primary: var(--color-tide-600);
@@ -119,7 +240,40 @@ html {
     text-rendering: optimizeLegibility;
 }
 
+body {
+    font-size: 1.125rem;
+    line-height: 1.6;
+}
+
+/* A dark band points the roles at light text, so what sits in it keeps using them */
+[data-dark] {
+    --ui-text: var(--color-ink-200);
+    --ui-text-muted: var(--color-ink-300);
+    --ui-text-highlighted: var(--color-white);
+    --ui-border: rgb(255 255 255 / 16%);
+    background-color: var(--ui-bg-inverted);
+    color: var(--ui-text);
+}
+
+[data-dark] em {
+    color: var(--color-ochre-300);
+}
+
+[data-dark="footer"] {
+    --ui-text: var(--color-mist);
+    --ui-text-inverted: var(--color-ink-800);
+    --ui-border: rgb(255 255 255 / 20%);
+}
+
 @layer base {
+    h1,
+    h2,
+    h3 {
+        color: var(--ui-text-highlighted);
+        font-weight: 500;
+        letter-spacing: -0.03em;
+    }
+
     /* Any utility outranks this layer, so a component only spells out how its ring differs */
     :focus-visible {
         outline: 2px solid var(--ui-primary);

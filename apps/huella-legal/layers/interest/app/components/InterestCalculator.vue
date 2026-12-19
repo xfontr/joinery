@@ -40,8 +40,8 @@
 </template>
 
 <script setup lang="ts">
-import type { InterestInput } from "../types/InterestInput";
-import type { InterestResult } from "../types/InterestResult";
+import type { InterestInput } from "#layers/interest/app/types/InterestInput";
+import type { InterestResult } from "#layers/interest/app/types/InterestResult";
 import InterestCalculatorAdvancedForm from "./InterestCalculatorAdvancedForm.vue";
 import InterestCalculatorForm from "./InterestCalculatorForm.vue";
 import InterestCalculatorHistory from "./InterestCalculatorHistory.vue";

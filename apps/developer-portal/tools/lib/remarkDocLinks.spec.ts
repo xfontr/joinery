@@ -60,13 +60,14 @@ describe("remarkDocLinks", () => {
         });
     });
 
-    it("routes known markdown pages and extensionless markdown pages but sends non-page files to the repo", () => {
+    it("routes known markdown pages and extensionless markdown pages but sends non-page files and translated READMEs to the repo", () => {
         const tree = {
             type: "root",
             children: [
                 { type: "link", url: "./docs/README.md", children: [] },
                 { type: "link", url: "./docs/README", children: [] },
                 { type: "link", url: "./nx.json", children: [] },
+                { type: "link", url: "./README.es.md", children: [] },
             ],
         };
 
@@ -76,6 +77,7 @@ describe("remarkDocLinks", () => {
             { type: "link", url: "/wiki/docs/readme", children: [] },
             { type: "link", url: "/wiki/docs/readme", children: [] },
             { type: "link", url: "repo:nx.json", children: [] },
+            { type: "link", url: "repo:README.es%2Emd", children: [] },
         ]);
     });
 

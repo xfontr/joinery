@@ -3,7 +3,7 @@ import { join, relative } from "node:path";
 import { at, repoRoot } from "../../shared/adapters/git.ts";
 import { PROJECT_ROOTS } from "../../shared/domain/layout.ts";
 import type { Doc, ProjectScripts } from "../domain/capabilities.ts";
-import { BOUNDARIES_PATH, README_PATH, type ProjectManifest } from "../domain/readme.ts";
+import { BOUNDARIES_PATH, type ProjectManifest } from "../domain/readme.ts";
 
 const read = (path: string): string => readFileSync(path, "utf8");
 
@@ -110,10 +110,15 @@ const walkMarkdown = (dir: string, found: string[] = []): string[] => {
 
 export const MAP_PATH = "docs/FEATURES.md";
 
-/** Two deliberate exclusions from the markdown scan — see ./README.md#picking-the-doc. */
+const TRANSLATION = /(?:^|\/)README\.[a-z]{2}(?:-[A-Z]{2})?\.md$/;
+
+/** Three deliberate exclusions from the markdown scan — see ./README.md#picking-the-doc. */
 export const docs = (): Doc[] =>
     walkMarkdown(repoRoot())
-        .filter((path) => !path.endsWith("CHANGELOG.md") && path !== MAP_PATH)
+        .filter(
+            (path) =>
+                !path.endsWith("CHANGELOG.md") && path !== MAP_PATH && !TRANSLATION.test(path),
+        )
         .map((path) => ({ path, text: read(at(path)) }));
 
 export const readMap = (): string => {
@@ -128,6 +133,6 @@ export const writeMap = (markdown: string): void => writeFileSync(at(MAP_PATH), 
 
 export const readBoundaries = (): string => read(at(BOUNDARIES_PATH));
 
-export const readReadme = (): string => read(at(README_PATH));
+export const readDoc = (path: string): string => read(at(path));
 
-export const writeReadme = (markdown: string): void => writeFileSync(at(README_PATH), markdown);
+export const writeDoc = (path: string, markdown: string): void => writeFileSync(at(path), markdown);

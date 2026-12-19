@@ -1,15 +1,16 @@
-import { MAX_SEARCH_LENGTH, type TermResource } from "@monorepo/content";
+import { MAX_SEARCH_LENGTH, type TermResource } from "@joinery/content";
 import type { H3Event } from "h3";
 import * as v from "valibot";
-import type { ArticleListing } from "../../../shared/types/ArticleListing";
-import type { ArticleSummary } from "../../../shared/types/ArticleSummary";
-import type { ListingQuery } from "../../../shared/types/ListingQuery";
-import type { ListingScope } from "../../../shared/types/ListingScope";
-import { FORMATS, toArticleListing } from "../../mappers/articleListing";
-import { toCategory } from "../../mappers/articleSummary";
-import { getArticleIndex } from "../../services/articleIndex";
-import { withCommentCounts } from "../../services/commentCounts";
-import { isHiddenTerm } from "../../services/hiddenTerms";
+import type { ArticleListing } from "#layers/articles/shared/types/ArticleListing";
+import type { ArticleSummary } from "#layers/articles/shared/types/ArticleSummary";
+import type { ListingQuery } from "#layers/articles/shared/types/ListingQuery";
+import type { ListingScope } from "#layers/articles/shared/types/ListingScope";
+import { FORMATS, toArticleListing } from "#layers/articles/server/mappers/articleListing";
+import { toCategory } from "#layers/articles/server/mappers/articleSummary";
+import { getArticleIndex } from "#layers/articles/server/services/articleIndex";
+import { withCommentCounts } from "#layers/articles/server/services/commentCounts";
+import { isHiddenTerm } from "#layers/articles/server/services/hiddenTerms";
+import { getSearchMatches } from "#layers/articles/server/services/searchMatches";
 
 const listingQuerySchema = v.object({
     page: v.optional(v.pipe(v.string(), v.toNumber(), v.integer(), v.minValue(1)), "1"),
@@ -60,8 +61,12 @@ const toScope = async (
 
 export default defineEventHandler(async (event): Promise<ArticleListing> => {
     const query = parseListingQuery(event);
-    const index = await withCommentCounts(event, await getArticleIndex(event));
-    const listing = toArticleListing(index, query, await toScope(event, query, index));
+    const [summaries, matches] = await Promise.all([
+        getArticleIndex(event),
+        getSearchMatches(event, query.query),
+    ]);
+    const index = await withCommentCounts(event, summaries);
+    const listing = toArticleListing(index, query, await toScope(event, query, index), matches);
 
     if (query.page > listing.totalPages)
         throw notFound(`"page" must be between 1 and ${listing.totalPages}`);
@@ -92,9 +97,9 @@ defineRouteMeta({
             {
                 name: "query",
                 in: "query",
-                // `MAX_SEARCH_LENGTH` from `@monorepo/content`, since route meta only takes literals
+                // `MAX_SEARCH_LENGTH` from `@joinery/content`, since route meta only takes literals
                 description:
-                    "Up to 100 characters, trimmed; matches every word, ignoring accents and case",
+                    "Up to 100 characters, trimmed; matches every word of the title, excerpt, subject, tags and authors ignoring accents and case, or what WordPress's search finds, body included",
                 schema: { type: "string" },
             },
         ],

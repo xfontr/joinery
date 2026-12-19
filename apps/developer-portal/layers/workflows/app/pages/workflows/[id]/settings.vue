@@ -89,12 +89,5 @@ const crumbs = computed(() => [
     { label: id.value, to: `/workflows/${id.value}` },
 ]);
 
-useHead({
-    title: () =>
-        t("workflowSettings.titleOf", {
-            project: base.value?.project.title ?? t("workflow.fallback"),
-        }),
-});
-
 await ready;
 </script>

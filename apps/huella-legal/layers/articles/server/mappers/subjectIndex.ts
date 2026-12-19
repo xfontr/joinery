@@ -1,6 +1,6 @@
-import type { ArticleSummary } from "../../shared/types/ArticleSummary";
-import type { Category } from "../../shared/types/Category";
-import type { SubjectIndex } from "../../shared/types/SubjectIndex";
+import type { ArticleSummary } from "#layers/articles/shared/types/ArticleSummary";
+import type { Category } from "#layers/articles/shared/types/Category";
+import type { SubjectIndex } from "#layers/articles/shared/types/SubjectIndex";
 import { toFormats, toSubjects } from "./articleListing";
 import { isTopic } from "./articleSummary";
 import { byName, toFacets } from "./facet";

@@ -1,5 +1,5 @@
 <template>
-    <div>
+    <div ref="prose">
         <!-- eslint-disable vue/no-v-html -- sanitised by the articles layer's body mapper -->
         <div class="hl-prose max-w-measure" v-html="lead" />
         <figure v-if="image" class="my-10 max-w-measure md:my-11">
@@ -13,13 +13,20 @@
                 class="aspect-video w-full rounded-xs object-cover"
             />
         </figure>
-        <div class="hl-prose mt-[1.25em] max-w-measure" v-html="html" />
+        <div class="hl-prose max-w-measure" v-html="html" />
         <!-- eslint-enable vue/no-v-html -->
+        <LazyArticleLawCard
+            v-if="citation"
+            v-model:open="open"
+            :reference="citation"
+            @enter="keepOpen"
+            @leave="close"
+        />
     </div>
 </template>
 
 <script setup lang="ts">
-import type { Asset } from "@monorepo/content";
+import type { Asset } from "@joinery/content";
 
 interface Props {
     lead: string;
@@ -28,6 +35,8 @@ interface Props {
 }
 
 const props = defineProps<Props>();
+
+const { citation, open, keepOpen, close } = useLawCard(useTemplateRef("prose"));
 
 const imageHeight = computed(() => coverHeight(props.image?.width, 16 / 9));
 </script>

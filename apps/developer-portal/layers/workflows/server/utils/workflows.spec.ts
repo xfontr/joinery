@@ -2,7 +2,7 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { diaryHeader } from "../../shared/workflows.ts";
+import { diaryHeader } from "#layers/workflows/shared/workflows.ts";
 import { applyEdit, loadWorkflows } from "./workflows.ts";
 
 const TEMPLATE = `id: site
@@ -381,7 +381,7 @@ describe("loadWorkflows", () => {
 
         expect(problems).toEqual([]);
         expect(projects[0]?.syncedAt).toBe("2026-11-09T00:00:00Z");
-        expect(projects[0]?.unsorted.map(({ issue }) => issue.number)).toEqual([7]);
+        expect(projects[0]?.snapshot?.issues.map(({ number }) => number)).toEqual([7]);
     });
 
     it("reports a snapshot that isn't JSON instead of blanking every project", async () => {

@@ -8,7 +8,14 @@ import {
     waitForMerge,
     watchChecks,
 } from "./adapters/gh.ts";
-import { checkoutMaster, currentBranch, pullMaster, push } from "./adapters/git.ts";
+import {
+    checkoutMaster,
+    currentBranch,
+    fetchMaster,
+    inLinkedWorktree,
+    pullMaster,
+    push,
+} from "./adapters/git.ts";
 import { shipReport } from "./domain/report.ts";
 
 const MERGE_METHOD = "merge";
@@ -42,7 +49,9 @@ export const main = (): void => {
     const merged = passed && waitForMerge(url);
     const report = shipReport({ checksPassed: passed, merged });
 
-    if (report.syncMaster) {
+    if (report.syncMaster && inLinkedWorktree()) {
+        fetchMaster();
+    } else if (report.syncMaster) {
         checkoutMaster();
         pullMaster();
     }

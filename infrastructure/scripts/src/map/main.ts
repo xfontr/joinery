@@ -10,16 +10,23 @@ import {
     projectScripts,
     readBoundaries,
     readMap,
-    readReadme,
+    readDoc,
     rootScripts,
     skillFiles,
     workflowFiles,
     writeMap,
-    writeReadme,
+    writeDoc,
 } from "./adapters/files.ts";
 import { hooks, projectCommands, rootCommands, skills, workflows } from "./domain/capabilities.ts";
 import { render } from "./domain/render.ts";
-import { constraintsIn, README_PATH, readmeRegions, spliceRegions } from "./domain/readme.ts";
+import {
+    BOUNDARIES_DOC_PATH,
+    boundaryRegions,
+    constraintsIn,
+    README_PATH,
+    readmeRegions,
+    spliceRegions,
+} from "./domain/readme.ts";
 
 interface Output {
     path: string;
@@ -48,36 +55,36 @@ const featureMap = (): Output => {
     };
 };
 
-const readme = (): Output => {
-    const current = readReadme();
-    const regions = readmeRegions(
-        constraintsIn(readBoundaries()),
-        projectManifests(),
-        PROJECT_ROOTS,
-    );
+const spliced = (path: string, regions: Parameters<typeof spliceRegions>[1]): Output => {
+    const current = readDoc(path);
 
     return {
-        path: README_PATH,
+        path,
         current,
-        rendered: spliceRegions(current, regions),
-        write: writeReadme,
+        rendered: spliceRegions(current, regions, path),
+        write: (markdown) => writeDoc(path, markdown),
     };
 };
 
 export const main = ({ flags }: Args): void => {
-    const outputs = [featureMap(), readme()];
+    const projects = projectManifests();
+    const outputs = [
+        featureMap(),
+        spliced(README_PATH, readmeRegions(projects, PROJECT_ROOTS)),
+        spliced(BOUNDARIES_DOC_PATH, boundaryRegions(constraintsIn(readBoundaries()), projects)),
+    ];
 
     if (flags.has("check")) {
         const stale = outputs.filter(({ current, rendered }) => current !== rendered);
 
         if (stale.length > 0) {
-            const paths = stale.map(({ path }) => path).join(" and ");
+            const paths = stale.map(({ path }) => path).join(", ");
             throw new ExpectedError(
                 `${paths} out of date. Run \`pnpm docs:map\` and commit the result.`,
             );
         }
 
-        out.success(`${outputs.map(({ path }) => path).join(" and ")} up to date.`);
+        out.success(`${outputs.map(({ path }) => path).join(", ")} up to date.`);
         return;
     }
 

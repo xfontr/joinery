@@ -1,5 +1,5 @@
 {
-  "name": "@monorepo/translations",
+  "name": "@joinery/translations",
   "version": "0.0.0",
   "description": "TMS serving the locale files over HTTP",
   "private": true,
@@ -19,14 +19,17 @@
     "test:coverage": "vitest . --watch=false --coverage"
   },
   "nx": {
-    "tags": ["type:infra", "scope:infra"]
+    "tags": [
+      "type:infra",
+      "scope:infra"
+    ]
   },
   "dependencies": {
     "@hono/node-server": "catalog:",
     "hono": "catalog:"
   },
   "devDependencies": {
-    "@monorepo/configs": "workspace:*",
+    "@joinery/configs": "workspace:*",
     "@types/node": "catalog:",
     "@vitest/coverage-v8": "catalog:",
     "eslint": "catalog:",

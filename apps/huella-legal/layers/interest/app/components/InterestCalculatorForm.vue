@@ -46,9 +46,9 @@
 
 <script setup lang="ts">
 import type { FormErrorEvent, FormSubmitEvent } from "@nuxt/ui";
-import { useErrorSummary } from "#layers/forms/app/composables/useErrorSummary";
-import { type InterestForm, interestFormSchema } from "../schemas/interestForm";
-import type { InterestInput } from "../types/InterestInput";
+import { useErrorSummary } from "@joinery/forms/composables/useErrorSummary";
+import { type InterestForm, interestFormSchema } from "#layers/interest/app/schemas/interestForm";
+import type { InterestInput } from "#layers/interest/app/types/InterestInput";
 
 interface FormState {
     principal: string;

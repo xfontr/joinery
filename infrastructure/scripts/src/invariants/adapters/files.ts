@@ -4,6 +4,7 @@ import { at } from "../../shared/adapters/git.ts";
 import { PROJECT_ROOTS } from "../../shared/domain/layout.ts";
 import type { PackageSource } from "../domain/contracts.ts";
 import type { NuxtSources } from "../domain/sides.ts";
+import type { WorkflowSource } from "../domain/workflows.ts";
 
 const GENERATED = new Set([".nuxt", ".output", "node_modules", "coverage", "dist", "public"]);
 
@@ -71,8 +72,19 @@ export const readManifests = (): { path: string; manifest: unknown }[] =>
         },
     );
 
-export const readTableSources = (): { boundaries: string; readme: string } => ({
+/** The baseline package's files, package-relative and without generated output. */
+export const readBaselineFiles = (): string[] => {
+    const root = at("packages", "nuxt");
+    return existsSync(root) ? filesUnder(root, root, [], GENERATED) : [];
+};
+
+export const readTableSources = (): {
+    boundaries: string;
+    boundariesDoc: string;
+    readme: string;
+} => ({
     boundaries: readFileSync(at("packages/configs/src/eslint/lib/boundaries.ts"), "utf8"),
+    boundariesDoc: readFileSync(at("docs/concepts/boundaries.md"), "utf8"),
     readme: readFileSync(at("README.md"), "utf8"),
 });
 
@@ -87,3 +99,8 @@ export const readNuxtSources = (): NuxtSources[] =>
                 .map((path) => ({ path, text: readFileSync(join(root, path), "utf8") }));
             return { app, files };
         });
+
+export const readWorkflows = (): WorkflowSource[] =>
+    readdirSync(at(".github/workflows"))
+        .filter((file) => /\.ya?ml$/.test(file))
+        .map((file) => ({ file, text: readFileSync(at(".github/workflows", file), "utf8") }));

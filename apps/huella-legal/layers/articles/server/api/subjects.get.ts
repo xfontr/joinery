@@ -1,7 +1,7 @@
-import type { SubjectIndex } from "../../shared/types/SubjectIndex";
-import { toSubjectIndex } from "../mappers/subjectIndex";
-import { getArticleIndex } from "../services/articleIndex";
-import { getCategories } from "../services/categories";
+import type { SubjectIndex } from "#layers/articles/shared/types/SubjectIndex";
+import { toSubjectIndex } from "#layers/articles/server/mappers/subjectIndex";
+import { getArticleIndex } from "#layers/articles/server/services/articleIndex";
+import { getCategories } from "#layers/articles/server/services/categories";
 
 export default defineEventHandler(async (event): Promise<SubjectIndex> => {
     const [index, categories] = await Promise.all([getArticleIndex(event), getCategories(event)]);

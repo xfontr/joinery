@@ -1,0 +1,9 @@
+at,script,command,target,flags,area,caller,exit,outcome,error,ms
+2026-12-08,issue,pick,,,configs,claude-code,0,ok,,10361
+2026-12-08,issue,brief,,,configs,claude-code,0,ok,,1826
+2026-12-08,issue,brief,,,configs,claude-code,0,ok,,1792
+2026-12-08,worktree,,,,repo,claude-code,0,ok,,23572
+2026-12-08,issue,pick,,,scripts,claude-code,0,ok,,15158
+2026-12-08,map,,,check,scripts,claude-code,0,ok,,226
+2026-12-08,invariants,,,,scripts,claude-code,0,ok,,328
+2026-12-08,tasks,check,,,scripts,claude-code,0,ok,,15292

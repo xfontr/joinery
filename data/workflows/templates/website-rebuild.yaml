@@ -227,7 +227,8 @@ capabilities:
     summary: Semantic colour roles, a type scale and a contrast table, with raw palette classes banned from day one.
     reuse: { plan: method, from: apps/huella-legal/layers/design }
     doneWhen:
-      - Every text-on-surface pair has a contrast ratio in the app's DESIGN.md.
+      - "`pnpm brand:contrast` passes for every text-on-surface pair."
+      - One theme, with Nuxt UI's `colorMode` off, unless the project switches `color-modes` on.
       - The app's eslint config bans raw palette steps.
     lessons:
       - text: Semantic roles and the raw-palette ban only arrived after launch, and the theme file reached 260 lines before it was split.
@@ -235,32 +236,62 @@ capabilities:
       - text: A headless shared UI package was weighed and dropped; each app owns its design system.
         issues: [26]
 
+  - id: color-modes
+    stage: design
+    title: Light and dark themes
+    complexity: 5
+    dependsOn: [design-tokens]
+    optional: true
+    default: false
+    summary: A second set of colour roles and a visible theme toggle. Off, the app ships one theme with Nuxt UI's colour mode switched off.
+    reuse: { plan: method, from: apps/developer-portal/app/layouts/default.vue }
+    doneWhen:
+      - "`pnpm brand:contrast` passes for every text-on-surface pair in both themes."
+      - A visible toggle switches the theme on every page, and the choice survives a reload; the system setting only picks the first visit's theme.
+    lessons:
+      - text: The portfolio shipped a light and a dark theme nobody asked for, switching with the OS and with no toggle, because no block made the theme count a decision.
+        issues: [667]
+
   - id: design-lab
     stage: design
     title: Design lab
     complexity: 13
     dependsOn: [design-tokens, content-audit, feature-inventory]
     summary: Two or three directions as dev-only lab pages on real content, reviewed as screenshots at three widths.
-    reuse: { plan: method, from: apps/huella-legal/DESIGN.md }
+    reuse: { plan: method, from: apps/huella-legal/layers/design }
     doneWhen:
       - One direction is approved for every page in the feature inventory.
     lessons:
       - text: Figma, then Penpot, then code — three tools in a week. Design in code from the start.
         issues: [27]
 
+  - id: lab-review
+    stage: design
+    title: Lab design review
+    complexity: 3
+    dependsOn: [design-lab]
+    summary: Every lab direction run through Impeccable before you pick one, so the choice is made with each direction's AI tells already named.
+    reuse: { plan: method, from: docs/decisions/0043-impeccable-for-ai-made-designs.md }
+    doneWhen:
+      - The Impeccable detector has scanned every lab page at 390 and 1280 px, and an Impeccable critique of each direction is done.
+      - The findings are listed on the design approval ticket for you to accept or drop; the agent changes nothing in the lab on its own.
+
   - id: design-approval
     stage: design
     title: Design approval
     complexity: 1
     kind: owner
-    dependsOn: [design-lab]
+    dependsOn: [design-lab, lab-review]
     summary: You pick one direction per page, from lab screenshots at 390, 768 and 1280 px.
     reuse: { plan: new }
     doneWhen:
       - Every page in the feature inventory has an approved direction at 390, 768 and 1280 px.
+      - Every build block, filed or not, has been reread against the approved lab and names the lab page it builds.
     lessons:
       - text: Build tickets for the first direction were filed the night before the final one existed.
         issues: [208]
+      - text: The build blocks kept the map's first draft after the lab changed the design, so a filed ticket built the old plan and was thrown away; every build block is redrafted against the approved lab before it is filed or picked.
+        issues: [479, 489]
     tickets:
       - title: "[OWNER] Approve the design direction"
         criteria:
@@ -307,12 +338,12 @@ capabilities:
     title: Storybook
     complexity: 8
     dependsOn: [app-scaffold]
-    summary: Components in light and dark, published beside the developer portal.
+    summary: Components in every theme the app ships, published beside the developer portal.
     optional: true
     default: false
     reuse: { plan: method, from: apps/huella-legal/.storybook }
     doneWhen:
-      - Every component in the kit has a story in light and dark.
+      - Every component in the kit has a story in every theme the app ships.
       - The Storybook build runs in CI and publishes beside the developer portal without breaking its deploy.
     lessons:
       - text: Storybook broke on layer imports and broke the portal deploy once each.
@@ -324,7 +355,7 @@ capabilities:
     complexity: 8
     dependsOn: [app-scaffold]
     summary: Every host and key from env vars, checked at startup.
-    reuse: { plan: method, from: apps/huella-legal/modules/requiredEnv.ts }
+    reuse: { plan: package, from: packages/nuxt }
     doneWhen:
       - The app refuses to start with a required variable missing, and no host is a literal.
     lessons:
@@ -336,7 +367,7 @@ capabilities:
     title: Content source
     complexity: 13
     dependsOn: [app-scaffold, content-audit, content-migration]
-    summary: Read the content — a CMS through @monorepo/content, or Markdown through Nuxt Content.
+    summary: Read the content — a CMS through @joinery/content, or Markdown through Nuxt Content.
     reuse: { plan: package, from: packages/content }
     doneWhen:
       - Articles, pages, taxonomies and authors render from the real source, with errors handled.
@@ -356,7 +387,10 @@ capabilities:
     doneWhen:
       - Every kept post and page is a Markdown file with its frontmatter, and its media is in the repo or on the CDN.
       - Page-builder markup and shortcodes are converted or listed, and internal links point at the new URLs.
-      - The export re-runs from a script, so a late edit on the old site is one command away.
+      - Titles, SEO titles, dates, edit dates, descriptions, headings and featured images match the old site's.
+    lessons:
+      - text: The ticket asked for a re-runnable export, so a one-off move of ten posts got a permanent script in the monorepo that was then deleted; a small site migrates once, from a throwaway script in the scratchpad.
+        issues: [459]
 
   - id: rendering-strategy
     stage: foundations
@@ -377,7 +411,7 @@ capabilities:
     complexity: 8
     dependsOn: [content-source, scope-signoff]
     summary: Build in CI, deploy previews per branch, production from master.
-    reuse: { plan: copy, from: .github/workflows }
+    reuse: { plan: method, from: .github/workflows/shared-deploy-nuxt-site.yml }
     doneWhen:
       - Every PR gets a preview URL.
       - A preview deploy renders one real article from the real content source, before any page is built.
@@ -387,29 +421,13 @@ capabilities:
       - text: Deploy fixes only showed on the real deploy, so deploy work is done on a preview, not on a green local check.
         issues: [382, 387, 388, 395]
 
-  - id: staging-gate
-    stage: foundations
-    title: Preview login gate
-    complexity: 2
-    dependsOn: [ci-deploy]
-    summary: Previews behind a login so they aren't indexed or shared.
-    optional: true
-    default: true
-    reuse: { plan: method, from: apps/huella-legal/modules/stagingGate.ts }
-    doneWhen:
-      - A preview URL asks for a login and sends noindex.
-      - Production hosts never ask for the login.
-    lessons:
-      - text: The gate ran on production hosts too and cost article TTFB until it was scoped.
-        issues: [385, 402]
-
   # ── Build ──────────────────────────────────────────────────────────────────────────────────────
   - id: component-kit
     stage: build
     title: Component kit
     complexity: 21
     dependsOn: [component-inventory, test-harness, content-source]
-    summary: The approved components built on Nuxt UI, with specs and stories.
+    summary: The approved components built on Nuxt UI, with specs, and stories when `storybook` is on.
     reuse: { plan: new }
     doneWhen:
       - Every component on the inventory exists and has been reviewed once.
@@ -498,6 +516,8 @@ capabilities:
       - A query returns real results from the content source, with an empty state.
       - Only the approved form, a page or a dialog, ships.
     lessons:
+      - text: A small site was filed a search it never needed because nobody asked, so ask at scope sign-off rather than leaving it on the default.
+        issues: [584]
       - text: A search page was replaced by a header dialog the day after it shipped.
         issues: [248, 316]
 
@@ -532,6 +552,10 @@ capabilities:
     lessons:
       - issues: [311, 313, 390]
         text: A slow-reply notice was added after launch.
+      - issues: [585]
+        text: >-
+          On a Cloudflare Pages host the form's Function can't rate-limit itself in code, so the
+          limit is a dashboard rule on the domain, set at go-live.
 
   - id: spam-protection
     stage: build
@@ -541,7 +565,7 @@ capabilities:
     optional: true
     default: true
     summary: Turnstile and a honeypot behind every public form.
-    reuse: { plan: method, from: apps/huella-legal/layers/forms }
+    reuse: { plan: package, from: packages/forms }
     doneWhen:
       - Every public form checks the captcha on the server and rejects a filled honeypot.
       - It ships as its own ticket, before the first form.
@@ -586,7 +610,7 @@ capabilities:
     complexity: 5
     dependsOn: [content-source, scope-signoff]
     summary: Responsive images through Nuxt Image and a CDN.
-    reuse: { plan: method, from: apps/huella-legal/server/plugins/cdn.ts }
+    reuse: { plan: method, from: apps/huella-legal/nuxt.config.ts }
     doneWhen:
       - Content images are served responsive through the CDN, with width and height set.
       - The image provider matches the host signed off in scope.
@@ -654,6 +678,17 @@ capabilities:
         criteria:
           - The overview is linked in a comment, and every change asked for is filed or settled.
 
+  - id: site-icons
+    stage: hardening
+    title: Favicon and web manifest
+    complexity: 3
+    dependsOn: [design-approval, app-scaffold]
+    summary: A favicon, touch icon, web manifest and theme colour drawn from the approved brand, picked by you from a few candidates and iterated until it holds at 16 px.
+    reuse: { plan: method, from: apps/huella-legal/public/site.webmanifest }
+    doneWhen:
+      - You picked the mark from candidates on the approved tokens, checked at 16, 32 and 180 px on light and dark tabs.
+      - favicon.svg, favicon.ico, apple-touch-icon.png, the 192 and 512 px manifest icons and theme-color answer on a preview deploy.
+
   - id: performance
     stage: hardening
     title: Performance
@@ -694,13 +729,25 @@ capabilities:
       - text: All of it came as one ticket on cutover day.
         issues: [362]
 
+  - id: ai-review
+    stage: hardening
+    title: AI design and copy review
+    complexity: 5
+    dependsOn: [build-review]
+    summary: Every page through Impeccable for design and no-ai-slop for copy, once the build review's changes are in.
+    reuse: { plan: method, from: docs/decisions/0043-impeccable-for-ai-made-designs.md }
+    doneWhen:
+      - The Impeccable detector has scanned every page at 390 and 1280 px, and an Impeccable critique of each page template is done.
+      - The design findings are listed for you; only the ones you accept are fixed or filed, and type, colour and layout never change without your pick.
+      - Every string the build wrote, the locale files and any page written in code, has been through no-ai-slop's detect mode, and each pattern it names is listed with its line for you to accept or keep. Migrated content is the owner's and stays out.
+
   - id: seo
     stage: hardening
     title: SEO and feeds
     complexity: 5
     dependsOn: [home-page]
     summary: Canonicals, sitemap, robots, structured data, RSS and llms.txt.
-    reuse: { plan: method, from: apps/huella-legal/nuxt.config.ts }
+    reuse: { plan: package, from: packages/nuxt }
     doneWhen:
       - Every page has a canonical URL and structured data that validates.
       - The sitemap, robots.txt, RSS feed and llms.txt answer on a preview deploy.
@@ -752,7 +799,7 @@ capabilities:
     title: Go-live approval
     complexity: 1
     kind: owner
-    dependsOn: [build-review, seo, performance, security, accessibility, legacy-redirects, quality-sweep, env-discipline, images, observability, content-migration, search, newsletter, contact-form, comments, consent-analytics, i18n]
+    dependsOn: [build-review, ai-review, seo, site-icons, performance, security, accessibility, legacy-redirects, quality-sweep, env-discipline, images, observability, content-migration, search, newsletter, contact-form, comments, consent-analytics, i18n]
     summary: You approve the cutover once every switched-on feature is done and a preview deploy passes the field performance, axe, security-header and SEO checks.
     reuse: { plan: new }
     doneWhen:

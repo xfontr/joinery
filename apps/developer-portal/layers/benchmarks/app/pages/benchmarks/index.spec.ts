@@ -45,7 +45,6 @@ const MESSAGES = {
         screenshot: "{title}, first screen",
     },
     benchmarksFacts: {
-        provenance: "Read from docs/benchmarks/",
         sites: "Sites",
     },
     benchmarksToolbar: {
@@ -58,7 +57,7 @@ const MESSAGES = {
         writes: "The {skill} skill writes {each}{collect}.",
     },
     pageHeader: {
-        wordmark: "monorepo",
+        wordmark: "joinery",
     },
 };
 

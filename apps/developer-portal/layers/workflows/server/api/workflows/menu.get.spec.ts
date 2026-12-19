@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const workflows = vi.hoisted(() => ({ loadWorkflows: vi.fn() }));
 const h3 = vi.hoisted(() => ({ defineEventHandler: (handler: unknown) => handler }));
 
-vi.mock("../../utils/workflows.ts", () => workflows);
+vi.mock("#layers/workflows/server/utils/workflows.ts", () => workflows);
 vi.mock("h3", () => h3);
 
 import handler from "./menu.get.ts";

@@ -4,7 +4,7 @@ import {
     compareTagTables,
     projectsInLayoutBlock,
     tagsInBoundaries,
-    tagsInReadmeTable,
+    tagsInDocTable,
 } from "./tables.ts";
 
 const BOUNDARIES = `
@@ -24,9 +24,9 @@ const README = `
 <!-- docs:map:layout -->
 \`\`\`
 apps/
-    huella-legal/     @monorepo/huella-legal
+    huella-legal/     @joinery/huella-legal
 packages/
-    ui/               @monorepo/ui
+    ui/               @joinery/ui
 \`\`\`
 <!-- /docs:map:layout -->
 
@@ -39,14 +39,14 @@ packages/
 `;
 
 describe("tagsInBoundaries", () => {
-    it("reads every enforced source tag, which is the list the README has to match", () => {
+    it("reads every enforced source tag, which is the list the boundaries doc has to match", () => {
         expect(tagsInBoundaries(BOUNDARIES)).toEqual(["type:app", "type:ui"]);
     });
 });
 
-describe("tagsInReadmeTable", () => {
+describe("tagsInDocTable", () => {
     it("reads only the leftmost column, so a tag named in the 'may depend on' column is not counted twice", () => {
-        expect(tagsInReadmeTable(README)).toEqual(["type:app", "type:ui"]);
+        expect(tagsInDocTable(README)).toEqual(["type:app", "type:ui"]);
     });
 });
 
@@ -63,12 +63,6 @@ describe("projectsInLayoutBlock", () => {
 describe("compareTagTables", () => {
     it("finds nothing when the two copies agree", () => {
         expect(compareTagTables(BOUNDARIES, README)).toEqual([]);
-    });
-
-    it("reports drift without blocking, since docs checks stay advisory", () => {
-        const extra = `${README}| \`type:ghost\` | nothing | — |\n`;
-
-        expect(compareTagTables(BOUNDARIES, extra).every((finding) => !finding.blocks)).toBe(true);
     });
 
     it("reports a tag that is enforced but undocumented — the drift this repo actually had", () => {

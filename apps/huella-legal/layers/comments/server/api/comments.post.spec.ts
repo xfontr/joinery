@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { httpError, stubNitro } from "@monorepo/configs/vitest/utils/nitro";
-import { assertForm } from "../../../forms/server/utils/assertForm";
+import { httpError, stubNitro } from "@joinery/configs/vitest/utils/nitro";
+import { assertForm } from "@joinery/forms/server/assertForm";
+import { readForm } from "@joinery/forms/server/readForm";
 
 const nitro = vi.hoisted(() => ({
     body: vi.fn(),
@@ -8,13 +9,16 @@ const nitro = vi.hoisted(() => ({
     createComment: vi.fn(),
 }));
 
-// The `forms` layer's `assertForm` reaches this layer only as a Nitro auto-import
+// The `forms` layer's helpers reach this layer only as Nitro auto-imports
+vi.stubGlobal("readForm", readForm);
 vi.stubGlobal("assertForm", assertForm);
 vi.stubGlobal("assertChallenge", nitro.assertChallenge);
 stubNitro();
 vi.stubGlobal("readBody", nitro.body);
 
-vi.mock("../adapters/wordpress", () => ({ createComment: nitro.createComment }));
+vi.mock("#layers/comments/server/adapters/wordpress", () => ({
+    createComment: nitro.createComment,
+}));
 
 const handler = (await import("./comments.post")).default as unknown as (
     event: unknown,

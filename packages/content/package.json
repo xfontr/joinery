@@ -1,7 +1,7 @@
 {
-  "name": "@monorepo/content",
-  "version": "0.0.13",
-  "description": "CMS entries and taxonomies + a Nuxt module",
+  "name": "@joinery/content",
+  "version": "0.0.14",
+  "description": "CMS entries, taxonomies and galleries + a Nuxt module",
   "private": true,
   "author": "Xifré Font",
   "license": "ISC",
@@ -36,7 +36,7 @@
     ]
   },
   "dependencies": {
-    "entities": "^8.1.0",
+    "entities": "^9.0.0",
     "ofetch": "^1.5.1",
     "ohash": "^2.0.11"
   },
@@ -66,9 +66,9 @@
   },
   "devDependencies": {
     "@faker-js/faker": "^10.6.0",
-    "@monorepo/configs": "workspace:*",
-    "@nuxt/kit": "^4.6.3",
-    "@nuxt/schema": "^4.6.3",
+    "@joinery/configs": "workspace:*",
+    "@nuxt/kit": "^4.7.0",
+    "@nuxt/schema": "^4.7.0",
     "@types/node": "catalog:",
     "@vitest/coverage-v8": "catalog:",
     "eslint": "catalog:",

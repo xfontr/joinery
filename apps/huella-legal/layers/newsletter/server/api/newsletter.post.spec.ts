@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { stubNitro } from "@monorepo/configs/vitest/utils/nitro";
-import { assertForm } from "../../../forms/server/utils/assertForm";
+import { stubNitro } from "@joinery/configs/vitest/utils/nitro";
+import { assertForm } from "@joinery/forms/server/assertForm";
+import { readForm } from "@joinery/forms/server/readForm";
 
 const nitro = vi.hoisted(() => ({
     body: vi.fn(),
@@ -8,9 +9,10 @@ const nitro = vi.hoisted(() => ({
     addSubscriber: vi.fn(),
 }));
 
-vi.mock("../adapters/kit", () => ({ addSubscriber: nitro.addSubscriber }));
+vi.mock("#layers/newsletter/server/adapters/kit", () => ({ addSubscriber: nitro.addSubscriber }));
 
-// The `forms` layer's `assertForm` reaches this layer only as a Nitro auto-import
+// The `forms` layer's helpers reach this layer only as Nitro auto-imports
+vi.stubGlobal("readForm", readForm);
 vi.stubGlobal("assertForm", assertForm);
 vi.stubGlobal("assertChallenge", nitro.assertChallenge);
 stubNitro();

@@ -3,15 +3,15 @@ packages:
   - apps/*
   - infrastructure/*
 catalog:
-  '@nuxt/fonts': 1.2.0
-  '@nuxtjs/i18n': 10.6.0
-  nuxt: ^4.6.4
+  '@nuxt/fonts': 1.2.1
+  '@nuxtjs/i18n': 10.7.0
+  nuxt: ^4.7.0
   vue-tsc: ^3.3.0
-  vue: ^3.5.38
+  vue: ^3.5.46
   typescript: ^6.0.3
   '@types/node': ^26.6.2
   vitest: ^5.0.4
-  '@vitest/coverage-v8': 5.1.0
+  '@vitest/coverage-v8': 5.1.2
   '@playwright/test': 1.64.1
   eslint: ^10.4.1
   hono: ^4.13.16
@@ -35,11 +35,14 @@ overrides:
   esbuild: '>=0.28.1'
   undici@>=7.0.0 <7.30.1: ^7.30.1
   tinypool@<2.1.2: ^2.2.0
-  '@vitest/coverage-v8': 5.1.0
+  vue-router@5.5.2: ^5.5.3
+  '@vitest/coverage-v8': 5.1.2
 allowBuilds:
   '@parcel/watcher': false
   esbuild: false
   nx: false
   vue-demi: false
+  workerd: false
 minimumReleaseAgeExclude:
   - msw@3.0.1
+  - vue-router@5.5.3

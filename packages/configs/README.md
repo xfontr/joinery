@@ -1,11 +1,10 @@
-# 📦 @monorepo/configs
+# 📦 @joinery/configs
 
-Shared ESLint, Vitest, Playwright and TypeScript presets. Every project's config file is a thin
-wrapper over one of these, so a change here lands everywhere at once.
+Shared ESLint, Vitest, Playwright and TypeScript presets every project wraps, and the Nx plugin that wires `.nuxt`.
 
-Raw TypeScript, tagged `type:config`: it depends on nothing in the workspace. `apps/huella-legal`
-extends no tsconfig preset (it references Nuxt's generated ones), so a compiler option added here
-doesn't reach it.
+Raw TypeScript, tagged `type:config`: it depends on nothing in the workspace. The Nuxt apps
+and `packages/forms` extend no tsconfig preset (they reference Nuxt's generated ones), so a compiler
+option added here doesn't reach them.
 
 ## Layout
 
@@ -15,42 +14,59 @@ One folder per tool under `src/`, each sorted the same way:
 | --- | --- | --- |
 | Tool folder root | A preset | A project's config file |
 | `setup/` | Wiring the preset hooks in itself | Nobody directly |
-| `utils/` | A test helper | Specs, as `@monorepo/configs/<tool>/utils/<name>` |
+| `utils/` | A test helper | Specs, as `@joinery/configs/<tool>/utils/<name>` |
 
 ESLint has `lib/` (one file per concern, mapped in [`lib/README.md`](./src/eslint/lib/README.md))
-and `rules/` (in-house `monorepo/*` rules, each with a `RuleTester` spec).
+and `rules/` (in-house `joinery/*` rules, each with a `RuleTester` spec).
 
 ## Usage
 
 ```ts
-import { eslint, vitest } from "@monorepo/configs";
+import { eslint, vitest } from "@joinery/configs";
 
 export default eslint.createNodeConfig(); // or createVueConfig() / createNuxtConfig()
 export default vitest.createNodeConfig(); // or createVueConfig(viteConfig) / createNuxtConfig({ root })
 ```
 
 ```json
-{ "extends": "@monorepo/configs/tsconfig/node.json" }
+{ "extends": "@joinery/configs/tsconfig/node.json" }
 ```
 
-`tsconfig/base.json` is strict plus `noUncheckedIndexedAccess`; every consumer extends `node.json`.
+`tsconfig/base.json` is strict plus `noUncheckedIndexedAccess`; every non-Nuxt consumer extends
+`node.json`.
 
 ## Vitest
 
 - Coverage runs on `test:coverage`, never `test`. A project needs `@vitest/coverage-v8` in its own
-  `devDependencies`. `COVERAGE_THRESHOLDS=off` disables thresholds (the portal deploy sets it).
+  `devDependencies`. Every project gets the same 40% floor on lines, statements, functions and branches, and there
+  is no per-project override. `COVERAGE_THRESHOLDS=off` disables it (the portal deploy sets it).
 - **Any console output fails the test** ([`consoleGuard.ts`](./src/vitest/setup/consoleGuard.ts),
   [0032](../../docs/decisions/0032-console-output-policy.md)). Stub it with
   `vi.spyOn(console, "warn").mockImplementation(() => {})` and assert on the spy.
-- [`prepareNuxt.mjs`](./src/vitest/setup/prepareNuxt.mjs) runs `nuxi prepare` when a Nuxt project
-  has no `.nuxt` yet.
 - This package's own `test:e2e` runs its `browser` Vitest project, the specs that launch
   Playwright; `test` and `test:coverage` leave them out.
 
+### How much of the machine a check takes
+
+Outside CI, [`budget.ts`](./src/vitest/utils/budget.ts) sets Vitest's workers and the tasks the root
+commands give Nx, from the machine's total memory and cores:
+
+| Machine | Nx tasks × Vitest workers |
+| --- | --- |
+| 8 GB, 8 cores | 1 × 3 |
+| 16 GB, 10 cores | 2 × 3 |
+| 32 GB, 10 cores | 3 × 3 |
+| 64 GB, 16 cores | 3 × 5 |
+
+Checks aim for a third of the memory. To give them more or less, set `JOINERY_CHECKS_GB` in the root
+`.env`; `--parallel`, `NX_PARALLEL` and `--maxWorkers` still win for one run. It's a target, not a
+hard limit: ESLint and typecheck processes aren't counted. Don't use `VITEST_MAX_WORKERS`, which also
+splits the shared `nuxt` project below across workers.
+
 ### Nuxt apps
 
-`createNuxtConfig({ root, nodeSpecs?, setupFiles?, coverageExclude?, thresholds? })` builds three
-projects, each covering the app root and every `layers/*`:
+`createNuxtConfig({ root, nodeSpecs?, setupFiles?, blankMessages?, coverageExclude? })`
+builds three projects, each covering the app root and every `layers/*`:
 
 | Project | Specs | Environment |
 | --- | --- | --- |
@@ -60,6 +76,8 @@ projects, each covering the app root and every `layers/*`:
 
 - In the shared `nuxt` project, a spec must restore anything global it changes (fake timers, stubbed
   globals, the DOM) in `afterEach`, or the next file breaks without naming the cause.
+- `blankMessages: true` empties the i18n messages before every `nuxt` spec, so a `t()` renders its
+  key and a reworded string never fails a spec. A spec that needs copy merges its own messages.
 - Helpers: [`vitest/utils/nuxt`](./src/vitest/utils/nuxt.ts) (`withSetup`, `serveEndpoint`,
   `slotStub`) and [`vitest/utils/nitro`](./src/vitest/utils/nitro.ts) (`stubNitro()` before the
   dynamic `import()` of a server file).
@@ -67,6 +85,14 @@ projects, each covering the app root and every `layers/*`:
   `@vue/test-utils` and `happy-dom`.
 - The test boot builds into `node_modules/.cache/nuxt-vitest`, never `.nuxt`, and runs with
   `JITI_MODULE_CACHE=0`. Both prevent failures that take down every `nx` command.
+
+## Nx
+
+[`nx/plugin.ts`](./src/nx/plugin.ts) is registered in the root [`nx.json`](../../nx.json) by path.
+It gives every project with a `nuxt.config.ts` and a `package.json` a `nuxt-prepare` target, and
+`nx.json`'s `targetDefaults` make every target that reads `.nuxt` depend on it. A new Nuxt project
+needs nothing added by hand. A run outside Nx, such as a bare `vitest`, needs `.nuxt` to exist
+already: `pnpm quick-start` and `pnpm worktree:prepare` generate it.
 
 ## Playwright
 
@@ -77,13 +103,17 @@ export default playwright.createConfig({ port, command, env });
 - Chromium at 390, 768 and 1280 px. Tag a test `@desktop` (≥ 1024 px), `@mobile` (below) or
   `@any-width` (first width only, for `request`/`<head>`-only tests). Tests run fully parallel, on
   two workers locally and Playwright's default in CI.
-- Specs import `test` from `@monorepo/configs/playwright/utils/test`, never `@playwright/test`
+- `locale` sets the browser's language, which is Chromium's `en-US` otherwise; a site that
+  redirects on it passes its default.
+- Specs import `test` from `@joinery/configs/playwright/utils/test`, never `@playwright/test`
   (lint enforces it). Any browser console output fails the test unless `allowedConsole` matches it;
   `page.goto` waits for hydration.
-- The server preload calls `recordServerConsole()` from `@monorepo/configs/playwright/setup/server`,
-  and teardown fails the run on anything the server logged.
+- The server preload calls `recordServerConsole()` from `@joinery/configs/playwright/setup/server`,
+  and teardown fails the run on anything the server logged. An app with vendors calls
+  `fakeVendors(...handlers)` from [`setup/vendors`](./src/playwright/setup/vendors.ts) instead,
+  which also fails any request no MSW handler answers.
 - Helpers: [`utils/a11y`](./src/playwright/utils/a11y.ts) (`axeViolations`, asserted with `toEqual([])`) and
-  [`utils/i18n`](./src/playwright/utils/i18n.ts) (`createT`, `rawKeysIn`).
+  [`utils/i18n`](./src/playwright/utils/i18n.ts) (`readMessages`, `createT`, `rawKeysIn`).
 - `@playwright/test` must stay a `catalog:` entry; a second resolved copy fails every spec.
 
 ## What the ESLint factories bundle
@@ -93,7 +123,9 @@ Every factory includes Prettier as a lint rule (100 columns, 4 spaces, double qu
 safety, and the house style rules: arrow functions, destructuring, `interface` over `type`,
 helpers declared above use, no nested ternaries, no `await` in loops, sorted-with-comparator arrays,
 no `console`, no raw-HTML sinks, and `eslint-disable` must give a reason. Vue configs add
-`eslint-plugin-vue` and the `monorepo/*` template rules. Specs get `@vitest/eslint-plugin` and must
+`eslint-plugin-vue` and the `joinery/*` template rules. Nuxt configs add `joinery/no-plain-fetch`,
+which bans `useFetch` and `useLazyFetch` in an app whose `nuxt.config.ts` turns on
+`joinery.cachedFetch`. Specs get `@vitest/eslint-plugin` and must
 assert behaviour, not call order or `wrapper.vm`.
 
 [`lib/README.md`](./src/eslint/lib/README.md) has the file for each. Opt-in pieces a project appends
@@ -101,10 +133,10 @@ after its factory:
 
 | Export | Does | Used by |
 | --- | --- | --- |
-| `eslint.layerBoundaries({ cores, kit })` | Enforces Nuxt layer directions, auto-imports included | `huella-legal`, `developer-portal` |
+| `eslint.layerBoundaries({ cores, kit })` | Enforces Nuxt layer directions, auto-imports included | `huella-legal`, `developer-portal`, `alba-tomico` |
 | `eslint.routeMeta` | Every Nitro route has `defineRouteMeta` with `tags` and `summary` | `huella-legal` |
-| `eslint.i18nKeys(localeGlob)` | Every static `t()` key exists | `huella-legal` |
-| `eslint.tailwind(entryPoint)` | `better-tailwindcss` rules | Every app |
+| `eslint.i18nKeys(localeGlob)` | Every static `t()` key exists | `huella-legal`, `developer-portal`, `alba-tomico`, `marina-roustan`, `portfolio` |
+| `eslint.tailwind(entryPoint, bans?)` | `better-tailwindcss` rules, plus `no-restricted-classes` from `bans`: `roles` (palette steps), `typeValues`, `colourValues`, the app's own `restrict`, then `brackets` (any `-[…]` value and any `min-[…]`/`max-[…]` breakpoint) | Every app |
 | `eslint.pureDomain` | No I/O, `process` or `adapters/` in `domain/` | `infrastructure/scripts` |
 
 A rule for everyone goes in `lib/`; a rule for one flavour goes in its factory. The

@@ -1,7 +1,7 @@
-import { JOURNAL_LOCALE, LONG_DATE } from "../../../../i18n/dateFormats";
-import type { ArticleSummary } from "../../shared/types/ArticleSummary";
-import type { Citation } from "../../shared/types/Citation";
-import type { Journal } from "../../shared/types/Journal";
+import { JOURNAL_LOCALE, LONG_DATE } from "~~/i18n/dateFormats";
+import type { ArticleSummary } from "#layers/articles/shared/types/ArticleSummary";
+import type { Citation } from "#layers/articles/shared/types/Citation";
+import type { Journal } from "#layers/articles/shared/types/Journal";
 
 interface Source {
     authors: string[];

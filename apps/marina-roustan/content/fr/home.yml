@@ -1,0 +1,36 @@
+areas:
+  - title: Stress
+    body: Pris dans l'étau de notre époque, entre l'algorithme de Google et la promesse de la solitude, il est devenu difficile de trouver une issue.
+  - title: Anxiété
+    body: La vie moderne est pleine d'exigences, d'obligations, de frustrations et d'attentes, et nous finissons souvent par nous plier à elles jusqu'à en tomber malades.
+  - title: Difficultés de couple
+    body: Si c'est en vivant ensemble dans l'amour que l'on atteint le plus pleinement le bonheur, alors une vie partagée est une chance d'aimer et d'être aimé.
+  - title: Accompagnement face au cancer
+    body: Depuis plus de 15 ans, je mène des thérapies individuelles et de groupe pour aider à faire face aux conséquences psychologiques du cancer.
+  - title: Psychoneuroimmunologie
+    body: Comment le psychisme et le système immunitaire agissent l'un sur l'autre. Nous envisageons la santé comme un équilibre entre le corps et l'esprit.
+  - title: Stress post-traumatique (TSPT)
+    body: Il apparaît après une expérience traumatique. Mieux vaut en traiter les symptômes tôt, avant qu'ils ne deviennent chroniques.
+services:
+  - title: Thérapie individuelle
+    lead: Un accompagnement pensé pour vous.
+    body: En réunissant les dimensions psychologique, sociale, personnelle et éthique de la situation de chacun, pour offrir le meilleur traitement, fondé sur les preuves et sur la personne que vous êtes.
+    image: /media/servicios/individual.png
+  - title: Thérapie de groupe
+    lead: Une occasion rare, en parlant et en écoutant, de prendre soin de soi et des autres, d'améliorer sa vie et d'être plus heureux.
+    body: Dans un monde où l'on perd pied et où les repères se brouillent, le groupe offre un sol ferme d'où rassembler une énergie dispersée.
+    image: /media/servicios/grupal.png
+  - title: Coordination parentale
+    lead: La coordination parentale allège la charge des tribunaux et aide les enfants pris entre leurs parents.
+    body: La coordinatrice parentale gère le conflit, transmet aux parents de nouveaux outils et prend en charge la dimension émotionnelle durement touchée, ce qui demande savoir-faire, sensibilité et connaissance du développement de l'enfant.
+    image: /media/servicios/parentalidad.png
+testimonials:
+  - name: Roser Vidal
+    lang: es
+    text: Excelente profesional, sumamente empática y rigurosa con su trabajo. Hace tiempo que acudo a su consulta y representa para mí un gran apoyo, psicológico y humano. Gran psicóloga, gran persona, muy humana.
+  - name: Joan Llibre
+    lang: es
+    text: Llevo años realizando terapia con la Dra. Roustan. El proceso ha ido tan bien que he querido seguir para afrontar otros retos de mi vida, y estoy muy satisfecho con la evolución. Sin duda una terapeuta altamente recomendable.
+  - name: Marie-Eve Mounier
+    lang: fr
+    text: Une grande professionnelle, avec beaucoup d’expérience, qui sait accompagner sur le chemin de la vie et aide à découvrir les forces en nous qui nous permettent de surmonter tous les obstacles.

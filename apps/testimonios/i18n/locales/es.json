@@ -1,0 +1,77 @@
+{
+    "home": {
+        "title": "Testimonios para la Historia"
+    },
+    "error": {
+        "head": "{status} · Testimonios para la Historia",
+        "notFound": "Esta página no existe.",
+        "server": "Algo ha fallado.",
+        "home": "Ir a la portada"
+    },
+    "site": {
+        "name": "Testimonios para la Historia",
+        "tagline": "Editora · Barcelona",
+        "copyright": "© {year} Testimonios para la Historia, S.L. Editora",
+        "legal": "Aviso legal"
+    },
+    "a11y": {
+        "skip": "Saltar al contenido",
+        "newTab": "{label} (se abre en una pestaña nueva)"
+    },
+    "nav": {
+        "label": "Principal",
+        "social": "Redes sociales",
+        "menu": "Menú",
+        "home": "Inicio",
+        "protagonists": "Nuestros protagonistas",
+        "prologues": "Prólogos",
+        "recognitions": "Reconocimientos",
+        "contact": "Contacto"
+    },
+    "portada": {
+        "label": "Algunos de nuestros protagonistas",
+        "near": "Le mostramos unos pocos, grandes, para que los reconozca. Son {total} en nuestros archivos.",
+        "far": "{shown} protagonistas a la vez. Y no son ni el 2 % de los 10.000. Pase el ratón por cualquiera, o acérquese con la lupa.",
+        "zoomIn": "Acercar"
+    },
+    "people": {
+        "search": "Buscar protagonistas",
+        "searchPlaceholder": "Busque un nombre o un cargo",
+        "count": "{count} protagonistas | {count} protagonista | {count} protagonistas",
+        "none": "Ningún protagonista coincide con «{query}».",
+        "index": {
+            "title": "Índice",
+            "search": "Buscar en el índice",
+            "searchPlaceholder": "Nombre, cargo o empresa",
+            "letters": "Letras",
+            "more": "Ver los {count} nombres"
+        }
+    },
+    "books": {
+        "number": "Nº"
+    },
+    "testimonio": {
+        "kind": {
+            "entrevista": "Entrevista",
+            "prologo": "Prólogo"
+        },
+        "writtenOn": "Texto del {date}",
+        "pdf": "Leer el testimonio (PDF)",
+        "pdfLead": "Este testimonio se conserva en PDF, tal como se publicó en el libro.",
+        "neighbours": "Otros testimonios",
+        "previous": "Anterior",
+        "next": "Siguiente"
+    },
+    "libro": {
+        "series": {
+            "TH": "Testimonios para la Historia",
+            "PC": "Personatges de Catalunya",
+            "none": "Obra de Àngel Font"
+        },
+        "order": "Solicitar un ejemplar",
+        "protagonists": {
+            "eyebrow": "Protagonistas",
+            "title": "{count} protagonistas en este volumen | {count} protagonista en este volumen | {count} protagonistas en este volumen"
+        }
+    }
+}

@@ -2,7 +2,7 @@
     <div class="flex flex-col gap-4">
         <div ref="grid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div
-                v-for="widget in shown"
+                v-for="{ widget, label } in cards"
                 :key="widget.id"
                 :data-widget-id="widget.id"
                 :class="[SPAN_CLASSES[widget.size], editing && 'widget-wiggle']"
@@ -20,15 +20,15 @@
                         size="xs"
                         variant="ghost"
                         color="neutral"
-                        :aria-label="$t('dashboardGrid.drag', { widget: labelFor(widget.id) })"
+                        :aria-label="$t('dashboardGrid.drag', { widget: label })"
                     />
-                    <span class="mr-auto truncate font-medium">{{ labelFor(widget.id) }}</span>
+                    <span class="mr-auto truncate font-medium">{{ label }}</span>
                     <UButton
                         icon="i-lucide-arrow-left"
                         size="xs"
                         variant="ghost"
                         color="neutral"
-                        :aria-label="$t('dashboardGrid.earlier', { widget: labelFor(widget.id) })"
+                        :aria-label="$t('dashboardGrid.earlier', { widget: label })"
                         @click="apply(moveWidget(layout, widget.id, -1))"
                     />
                     <UButton
@@ -36,7 +36,7 @@
                         size="xs"
                         variant="ghost"
                         color="neutral"
-                        :aria-label="$t('dashboardGrid.later', { widget: labelFor(widget.id) })"
+                        :aria-label="$t('dashboardGrid.later', { widget: label })"
                         @click="apply(moveWidget(layout, widget.id, 1))"
                     />
                     <UButton
@@ -46,7 +46,7 @@
                         color="neutral"
                         :aria-label="
                             $t('dashboardGrid.resize', {
-                                widget: labelFor(widget.id),
+                                widget: label,
                                 size: $t(`dashboardGrid.sizes.${widget.size}`),
                             })
                         "
@@ -57,7 +57,7 @@
                         size="xs"
                         variant="ghost"
                         color="error"
-                        :aria-label="$t('dashboardGrid.remove', { widget: labelFor(widget.id) })"
+                        :aria-label="$t('dashboardGrid.remove', { widget: label })"
                         @click="apply(removeWidget(layout, widget.id))"
                     />
                 </div>
@@ -189,7 +189,12 @@ const shown = computed(() =>
 );
 
 const byId = computed(() => new Map(widgets.map((widget) => [widget.id, widget])));
-const labelFor = (id: string) => byId.value.get(id)?.label ?? id;
+const cards = computed(() =>
+    shown.value.map((widget) => ({
+        widget,
+        label: byId.value.get(widget.id)?.label ?? widget.id,
+    })),
+);
 
 const apply = (next: DashboardLayout) => (layout.value = next);
 const reset = () => (layout.value = initialLayout());

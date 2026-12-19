@@ -11,7 +11,7 @@ decision: accepted
 The Marina Roustan rebuild moves a small WordPress site, built with Oxygen, to a Nuxt app whose
 content is Markdown in the repo. Before design or build starts, the discovery spike says what the
 live site holds, what each URL becomes, which surfaces stay, and which provider replaces each
-integration. Hosting is Netlify, as for Huella Legal.
+integration. Hosting is Cloudflare Pages, as for the portfolio.
 
 ## Result
 
@@ -46,8 +46,8 @@ description; no body holds an image, table, embed or shortcode.
 | Change | Where | What |
 | --- | --- | --- |
 | 1 | `apps/marina-roustan/content/` | One Markdown file per post and Standard page, with `title`, `slug`, `date`, `description`, `image` |
-| 2 | An export script under `infrastructure/scripts`, per the `scripts-new-script` skill | Writes change 1 and copies the media; re-runs in one command |
-| 3 | `apps/marina-roustan/layers/legacy/`, copying Huella's | The redirects above, in Netlify's `_redirects` |
+| 2 | A one-off export from a throwaway script, kept out of the repo | Writes change 1 and copies the media into `public/media/`, at WordPress's upload path |
+| 3 | `apps/marina-roustan/layers/legacy/`, copying Huella's | The redirects above, in Cloudflare Pages' `_redirects` |
 | 4 | `apps/marina-roustan/nuxt.config.ts`, `nitro.prerender` | Every route prerendered |
 
 ## Options considered

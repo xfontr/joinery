@@ -52,7 +52,7 @@
                         icon="i-lucide-x"
                         :aria-label="
                             $t('workflowPagePicker.remove', {
-                                page: card.title || card.typeTitle.toLowerCase(),
+                                page: card.name,
                             })
                         "
                         color="neutral"
@@ -120,6 +120,7 @@ const cards = computed(() => {
         return {
             ...page,
             typeTitle: type?.title ?? page.type,
+            name: page.title || (type?.title ?? page.type).toLowerCase(),
             points,
             note: [
                 ...setup.map((block) =>

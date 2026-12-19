@@ -34,7 +34,7 @@
                     />
                 </div>
             </UFormField>
-            <FormHoneypot v-model="honeypot" />
+            <FormHoneypot v-model="honeypot" :label="$t('formHoneypot.label')" />
             <UAlert
                 v-if="status === 'error'"
                 role="alert"
@@ -62,14 +62,14 @@
 </template>
 
 <script setup lang="ts">
-import { useFormSubmission } from "#layers/forms/app/composables/useFormSubmission";
+import { useFormSubmission } from "@joinery/forms/composables/useFormSubmission";
 import type { Form, FormErrorWithId } from "@nuxt/ui";
 import {
     type Subscription,
     type SubscriptionIssue,
     subscriptionSchema,
-} from "../../shared/schemas/subscription";
-import { useNewsletter } from "../composables/useNewsletter";
+} from "#layers/newsletter/shared/schemas/subscription";
+import { useNewsletter } from "#layers/newsletter/app/composables/useNewsletter";
 
 type Layout = "stacked" | "inline";
 

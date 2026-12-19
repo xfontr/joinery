@@ -2,9 +2,9 @@ import { mockNuxtImport, mountSuspended } from "@nuxt/test-utils/runtime";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import ErrorPage from "./error.vue";
 
-const nuxt = vi.hoisted(() => ({ useHead: vi.fn(), reloadNuxtApp: vi.fn() }));
+const nuxt = vi.hoisted(() => ({ useErrorHead: vi.fn(), reloadNuxtApp: vi.fn() }));
 
-mockNuxtImport("useHead", () => nuxt.useHead);
+mockNuxtImport("useErrorHead", () => nuxt.useErrorHead);
 mockNuxtImport("reloadNuxtApp", () => nuxt.reloadNuxtApp);
 
 const NOT_FOUND = {
@@ -22,21 +22,14 @@ beforeEach(() => {
 });
 
 describe("error page", () => {
-    it("renders inside the visitor layout, so a reader who lands on it can still navigate away", async () => {
-        const wrapper = await mountError(NOT_FOUND);
-
-        expect(wrapper.find("[data-identity] header").exists()).toBe(true);
-        expect(wrapper.find("[data-identity] main h1").exists()).toBe(true);
-    });
-
-    it("links a 404 back to the front page and the developer view", async () => {
+    it("links a 404 back to the overview", async () => {
         const wrapper = await mountError(NOT_FOUND);
 
         const links = wrapper
             .findAll("[data-error='not-found'] a")
             .map((a) => a.attributes("href"));
 
-        expect(links).toEqual(["/", "/overview"]);
+        expect(links).toEqual(["/"]);
     });
 
     it.each([500, 503])(
@@ -58,13 +51,12 @@ describe("error page", () => {
         expect(nuxt.reloadNuxtApp).toHaveBeenCalledExactlyOnceWith({ force: true });
     });
 
-    it("keeps error pages out of search results and outranks the page title", async () => {
+    it("heads the page from the status it shows, through the baseline's error head", async () => {
         await mountError(NOT_FOUND);
 
-        const [input, options] = nuxt.useHead.mock.calls[0] as [{ meta: object[] }, object];
+        const [status] = nuxt.useErrorHead.mock.calls[0] as [() => number];
 
-        expect(input.meta).toContainEqual({ name: "robots", content: "noindex" });
-        expect(options).toEqual({ tagPriority: "high" });
+        expect(status()).toBe(404);
     });
 
     it.each([NOT_FOUND, SERVER])(

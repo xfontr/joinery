@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { resolve } from "node:path";
 import { WORKSPACE_ROOT } from "../lib/paths.ts";
 import { collectDocs } from "./docs.ts";
-import { decisionMetaOf, hrefsIn } from "./docs.ts";
+import { decisionMetaOf } from "./docs.ts";
 
 const state = vi.hoisted(() => ({
     files: new Set<string>(),
@@ -100,61 +100,8 @@ describe("decisionMetaOf", () => {
     });
 });
 
-describe("hrefsIn", () => {
-    it("skips link syntax shown in a code span or a fenced sample, so documenting a link never reports it broken", () => {
-        const source = [
-            "Write `[x](y)` to link.",
-            "```md",
-            "[template](./<previous>.md)",
-            "```",
-            "- A list item:",
-            "  ```sh",
-            "  echo [a](b)",
-            "  ```",
-            "[real](./real.md)",
-        ].join("\n");
-
-        expect(hrefsIn(source)).toEqual(["./real.md"]);
-    });
-
-    it("keeps a link whose text is code, including brackets inside that code", () => {
-        expect(
-            hrefsIn("See [`add.ts`](./add.ts) and [`pages/[slug].vue`](./pages/%5Bslug%5D.vue)."),
-        ).toEqual(["./add.ts", "./pages/%5Bslug%5D.vue"]);
-        expect(hrefsIn('[`[artifact].get.ts`](./[artifact].get.ts "Route [artifact]")')).toEqual([
-            "./[artifact].get.ts",
-        ]);
-    });
-
-    it("pairs a code span that wraps a line, but never lets one run past a blank line", () => {
-        expect(
-            hrefsIn("the `pnpm install\n--prod` in the [`Dockerfile`](./docker/Dockerfile)"),
-        ).toEqual(["./docker/Dockerfile"]);
-        expect(hrefsIn("a stray ` tick\n\n[after](./after.md)")).toEqual(["./after.md"]);
-    });
-
-    it("reads titled links after malformed brackets without rescanning a long prefix", () => {
-        const source = `${"[".repeat(20_000)}\n[good](./good.md "A title")`;
-
-        expect(hrefsIn(source)).toEqual(["./good.md"]);
-        expect(hrefsIn(`${"[bad](unterminated ".repeat(20_000)}[good](./good.md)`)).toEqual([
-            "./good.md",
-        ]);
-    });
-
-    it("skips multiline code spans and leaves links after unmatched backtick runs", () => {
-        expect(hrefsIn("``[hidden](./hidden.md)\nstill hidden`` [shown](./shown.md)")).toEqual([
-            "./shown.md",
-        ]);
-        expect(hrefsIn(`stray ${"`".repeat(20_000)}\n\n[after](./after.md)`)).toEqual([
-            "./after.md",
-        ]);
-        expect(hrefsIn("`` [visible](./visible.md) ```")).toEqual(["./visible.md"]);
-    });
-});
-
 describe("collectDocs", () => {
-    it("collects only tracked and unignored markdown paths with titles, fallback names and timestamps", async () => {
+    it("collects only tracked and unignored markdown paths, never a translated README, with titles, fallback names and timestamps", async () => {
         const files = [
             ["README.md", "# Workspace\n"],
             ["CLAUDE.md", "## Agent guidance\n"],
@@ -163,11 +110,13 @@ describe("collectDocs", () => {
             ["docs/decisions/0001-first.md", "# Decision\n"],
             ["docs/guides/no-heading.md", "word word\n"],
             ["docs/README.md", "# Docs\n"],
+            ["packages/ui/README.md", '<h1 align="center">🪵 UI</h1>\n\n## Usage\n'],
         ] as const;
         files.forEach(([path, source], index) =>
             addFile(path, source, `2026-09-${String(index + 1).padStart(2, "0")}T10:00:00Z`),
         );
-        state.paths = [...files.map(([path]) => path), "docs/ignored.md"];
+        addFile("README.es.md", "# Espacio de trabajo\n");
+        state.paths = [...files.map(([path]) => path), "README.es.md", "docs/ignored.md"];
 
         const result = await collectDocs("now");
 
@@ -198,34 +147,10 @@ describe("collectDocs", () => {
         expect(result.pages.find((page) => page.path === "docs/README.md")).toMatchObject({
             kind: "doc",
         });
+        expect(result.pages.find((page) => page.path === "packages/ui/README.md")).toMatchObject({
+            title: "🪵 UI",
+        });
         expect(result.pages).toHaveLength(files.length);
-    });
-
-    it("counts missing relative targets while excluding external, anchor, mailto, placeholder and existing-directory links", async () => {
-        addFile(
-            "docs/source.md",
-            [
-                "# Source",
-                "[valid](./target.md)",
-                "[extensionless](./target)",
-                "[missing](./gone.md)",
-                "[external](https://example.test)",
-                "[anchor](#section)",
-                "[mail](mailto:docs@example.test)",
-                "[placeholder](<file>.md)",
-                "[directory](../packages/ui)",
-            ].join("\n"),
-        );
-        addFile("docs/target.md", "# Target\n");
-        addFile("packages/ui/README.md", "# UI\n");
-        addFile("packages/ui", "");
-        state.paths = ["docs/source.md"];
-
-        const result = await collectDocs("now");
-        const page = result.pages[0];
-
-        expect(page?.brokenLinks).toEqual([{ href: "./gone.md", resolved: "docs/gone.md" }]);
-        expect(result.brokenLinkCount).toBe(1);
     });
 
     it("parses decision metadata only for numbered decision reports", async () => {
@@ -257,7 +182,7 @@ describe("collectDocs", () => {
     it("parses an audit's scope and findings, and leaves every other page's audit null", async () => {
         addFile(
             "docs/audits/2026-09-25-portal.md",
-            `${frontmatter('scope: "@monorepo/developer-portal"\ncommit: 61b6f7f')}\n## Bugs\n\n| ID | Where | Status |\n| --- | --- | --- |\n| B1 | x.ts | fixed #3 |\n`,
+            `${frontmatter('scope: "@joinery/developer-portal"\ncommit: 61b6f7f')}\n## Bugs\n\n| ID | Where | Status |\n| --- | --- | --- |\n| B1 | x.ts | fixed #3 |\n`,
         );
         addFile("docs/audits/README.md", frontmatter("scope: nothing"));
         state.paths = ["docs/audits/2026-09-25-portal.md", "docs/audits/README.md"];
@@ -267,7 +192,7 @@ describe("collectDocs", () => {
         expect(result.pages.find((page) => page.path.includes("2026"))).toMatchObject({
             kind: "audit",
             audit: {
-                scope: "@monorepo/developer-portal",
+                scope: "@joinery/developer-portal",
                 commit: "61b6f7f",
                 findings: [{ id: "B1", category: "Bugs", status: "fixed", ref: "#3" }],
             },

@@ -1,0 +1,61 @@
+name: Monitor / Links
+
+on:
+    schedule:
+        - cron: "41 6 * * 1"
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+jobs:
+    links:
+        runs-on: ubuntu-latest
+        permissions:
+            contents: read
+            deployments: read
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+                  sparse-checkout: .github
+
+            - id: production
+              uses: ./.github/actions/production-urls
+
+            - name: List every page in each site's sitemap
+              env:
+                  URLS: ${{ steps.production.outputs.file }}
+              run: |
+                  set -euo pipefail
+                  while read -r app url; do
+                      sitemap="${url%/}/sitemap.xml"
+                      if ! curl --silent --fail --proto =https --proto-redir =https --location --max-time 60 "$sitemap" > sitemap.xml; then
+                          echo "::notice::$app has no $sitemap, so only its home page is checked"
+                          echo "$url" >> pages.txt
+                          continue
+                      fi
+                      python3 -I -c '
+                  import sys, xml.etree.ElementTree as ET
+                  for loc in (el for el in ET.parse(sys.argv[1]).iter() if el.tag.endswith("}loc")):
+                      print(loc.text.strip())
+                  ' sitemap.xml >> pages.txt
+                  done < "$URLS"
+                  sort -u -o pages.txt pages.txt
+                  wc -l pages.txt
+
+            # A cache key is immutable, so each run saves its own and restores the newest
+            - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+              with:
+                  path: .lycheecache
+                  key: lychee-${{ github.run_id }}
+                  restore-keys: lychee-
+
+            - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+              with:
+                  args: >-
+                      --no-progress
+                      --cache --max-cache-age 7d --cache-exclude-status 429
+                      --max-concurrency 8
+                      --accept 200..=299,429
+                      --files-from pages.txt

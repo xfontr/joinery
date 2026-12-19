@@ -1,13 +1,12 @@
-# 📦 @monorepo/content
+# 📦 @joinery/content
 
-A vendor-neutral client for CMS entries and taxonomies: a framework-agnostic core plus an optional
-Nuxt module that gives server code a cached reader. WordPress is the only vendor today.
+CMS client for entries, taxonomies and image galleries, with an optional cached Nuxt module.
 
 | Import | Contains | Depends on |
 | --- | --- | --- |
-| `@monorepo/content` | Domain, ports, adapters, vendor registry, cache key | `ofetch`, `ohash`, `entities` |
-| `@monorepo/content/nuxt` | The Nuxt module — see [`src/nuxt/README.md`](./src/nuxt/README.md) | `@nuxt/kit`, `h3`, `nitropack` |
-| `@monorepo/content/testing` | Seeded fakes and MSW WordPress handlers — see [🧪 Fake vendors](#fake-vendors) | `msw`, `@faker-js/faker` |
+| `@joinery/content` | Domain, ports, adapters, vendor registry, cache key | `ofetch`, `ohash`, `entities` |
+| `@joinery/content/nuxt` | The Nuxt module — see [`src/nuxt/README.md`](./src/nuxt/README.md) | `@nuxt/kit`, `h3`, `nitropack` |
+| `@joinery/content/testing` | Seeded fakes and MSW handlers per vendor — see [`src/testing/README.md`](./src/testing/README.md) | `msw`, `@faker-js/faker` |
 
 The second and third entries' dependencies are optional peers, so a plain consumer of the core
 installs none of them.
@@ -15,9 +14,9 @@ installs none of them.
 ## Structure
 
 ```
-src/core/domain/      Entry, Term, Page, errors, vendor config — imports nothing
+src/core/domain/      Entry, Term, Gallery, Page, errors, vendor config — imports nothing
 src/core/ports/       HttpClient and ContentProvider
-src/core/adapters/    OfetchHttpClient, and one folder per vendor under providers/
+src/core/adapters/    OfetchHttpClient, and one folder per vendor under providers/ (ImageKit has a README)
 src/core/registry.ts  vendor name → provider, and the config type
 src/core/contentKey.ts  the cache key
 src/nuxt/             the Nuxt module
@@ -28,22 +27,26 @@ Nothing under `core/` may import Nuxt or Nitro; lint enforces it.
 
 ## The domain
 
-```ts
-interface Entry  { id, slug, title, excerpt?, body, wordCount?, publishedAt?, updatedAt?, image?, terms, authors, seo?, fields? }
-interface Term   { id, resource, slug, name, description?, seo? }
-interface Author { id, slug, name, bio?, avatar? }
-interface Page<T> { items, page, perPage, total, totalPages }
-```
+The types are in [`core/domain/`](./src/core/domain).
 
 | Family | Resources | Read with |
 | --- | --- | --- |
 | Entries | `posts`, `pages` | `listEntries`, `getEntry` |
 | Terms | `categories`, `tags` | `listTerms`, `getTerm` |
+| Galleries | `galleries` | `getGallery` |
 
+- A site's own post types and taxonomies join the two families by augmenting `CustomResources`
+  (`declare module "@joinery/content" { interface CustomResources { entrevista: "entry"; volumen: "term" } }`);
+  WordPress reads each at `/wp-json/wp/v2/<name>`. An embedded term of a custom taxonomy keeps its
+  taxonomy as its resource; WordPress's own (`wp_*`, `post_format`, `nav_menu`) are dropped. Only a
+  built-in taxonomy can filter a list.
 - `body` and `excerpt` are HTML (`{ format: "html", value }`). **Every other string is plain text**,
   already decoded.
 - `seo` comes from Yoast, `avatar` from Simple Local Avatars, `fields` from ACF — each unset when the
   plugin isn't installed. `fields` is unvalidated.
+- `Photo.alt` is keyed by locale and empty when the vendor holds none; the app supplies the default.
+- `photos` and `albums` arrive in display order, and every photo carries its stored `width` and
+  `height`.
 - Ids are always strings.
 - `MAX_PAGE`, `MAX_PER_PAGE` and `MAX_SEARCH_LENGTH` bound any query forwarded from a request, so the
   cache key space stays finite.
@@ -56,37 +59,40 @@ only, and is required when the provider declares it, forbidden when it doesn't:
 
 ```ts
 { name: "wordpress", baseURL }                       // options not allowed
-{ name: "contentful", baseURL, options: { token } }  // a vendor with credentials
+{ name: "imagekit", baseURL: "https://api.imagekit.io/v1", options: { privateKey } }
 ```
+
+| Vendor | Serves | Notes |
+| --- | --- | --- |
+| `wordpress` | Entries, terms | Yoast, Simple Local Avatars and ACF read when installed |
+| `imagekit` | Galleries | Below |
 
 Adding a vendor (the `content-new-vendor` skill walks it):
 
 1. Write `core/adapters/providers/<name>/<Name>Provider.ts` extending `ContentProvider` (or
-   `ContentProvider<YourOptions>`), overriding `listEntries` and `listTerms`. Directory, file, class
-   and registry key share the name. Helpers and wire types go in siblings —
-   [`wordpress/`](./src/core/adapters/providers/wordpress) is the example.
-2. If it takes `options`, override `configProblems()` — see [validation](#validation).
-3. Add one line to `providers`.
-4. Override `getEntry` / `getTerm` only if the vendor has a single-document endpoint.
+   `ContentProvider<YourOptions>`) and implementing the reader ports for what the vendor holds, and
+   only those. Directory, file, class and registry key share the name.
+2. Put the wire contract (paths, limits, response types) in `<Name>Api.ts` and the mapping to the
+   domain in `<Name>Mappers.ts`, as [`wordpress/`](./src/core/adapters/providers/wordpress) and
+   [`imagekit/`](./src/core/adapters/providers/imagekit) do.
+3. If it takes `options`, override `configProblems()` — see [validation](#validation).
+4. Add one line to `providers`.
 
 The import is lazy, so a deployment ships only the vendor it configured.
 
 ## The ports
 
-```ts
-interface HttpClient {
-    get<T>(url: string, options?: RequestOptions): Promise<HttpResponse<T>>
-}
+[`ContentProvider`](./src/core/ports/ContentProvider.ts) has a default for every read.
 
-abstract class ContentProvider<T extends object = object> {
-    abstract listEntries(resource, query?): Promise<Page<Entry>>
-    abstract listTerms(resource, query?): Promise<Page<Term>>
-    protected configProblems(): string[]
-    getEntry(resource, slug): Promise<Entry>   // a one-item list unless overridden
-    getTerm(resource, slug): Promise<Term>
-}
-```
+| Vendor | `resources` | Overrides |
+| --- | --- | --- |
+| `WordpressProvider` | posts, pages, categories, tags | the entry and term reads |
+| `ImageKitProvider` | galleries | `getGallery` |
 
+- A read a vendor doesn't override rejects with an `UndefinedResourceError` (404) naming the
+  vendor's `resources`, before any request, so callers just call it.
+- A vendor overrides the read for every resource it lists; the registry spec fails one that
+  doesn't.
 - A provider knows its vendor's URLs but does no I/O itself; the consumer injects the client.
 - `url` is relative to the client's `baseURL`. `HttpResponse` exposes headers, since vendors
   paginate there.
@@ -95,43 +101,20 @@ abstract class ContentProvider<T extends object = object> {
 
 ## Validation
 
-A provider validates its config in its constructor, so it can't exist misconfigured. `baseURL` must
-be an absolute URL; `configProblems()` checks the vendor's `options`. All problems are reported at
-once in one `MisconfiguredVendorError` (a `500`).
-
-`configProblems()` runs from the base constructor, so an override may only read `options` — a
-subclass's own fields aren't initialised yet.
+A provider can't exist misconfigured: `baseURL` and `configProblems()` are checked in the
+constructor, and every problem comes back at once in one `MisconfiguredVendorError` (a `500`).
 
 ## Framework-agnostic use
 
 ```ts
 const http = new OfetchHttpClient(ofetch.create({ baseURL }));
-const provider = await createProvider({ name: "wordpress", baseURL }, http);
+const provider = await createProvider({ name: "wordpress", baseURL }, http);   // a WordpressProvider
 const page = await provider.listEntries("posts", { perPage: 6 });
 ```
 
 The core doesn't cache. It provides `contentKey(vendor, resource, query)`, the identity of an
 upstream document: the vendor config minus `options` (credentials aren't identity), plus the sorted
 query, hashed to word characters only because Nitro's storage splits keys on `/`, `:` and `?`.
-
-## Fake vendors
-
-```ts
-import { fakeEntry, fakeTerm, wordpressHandlers } from "@monorepo/content/testing";
-
-const entry = fakeEntry({ terms: [fakeTerm({ slug: "derecho-penal" })] });
-setupServer(...wordpressHandlers(baseURL, { posts: [entry] })).listen();
-```
-
-| Export | Gives |
-| --- | --- |
-| `wordpressHandlers(baseURL, content)` | MSW handlers for `/wp-json/wp/v2/:resource`: slug, term, search and paging filters, WordPress's headers and error codes |
-| `fakeEntry`, `fakeTerm`, `fakeAuthor`, `fakeAsset` | Domain values; pass only the fields a spec asserts on |
-| `faker` | The seeded Spanish `faker` instance, for any other value |
-
-The faker is seeded, so values are stable — but adding a call shifts every value after it. Use the
-exported `faker`, not your own import. [`wordpress.spec.ts`](./src/testing/wordpress.spec.ts) runs
-the real provider against the handlers so the fake can't drift.
 
 ## Errors
 
@@ -156,5 +139,6 @@ vendor's URL; the real failure is on `cause`, and logging it is the app's job.
 | No timeout or retry | A slow vendor holds an SSR request open. ofetch supports both |
 | Lists fetch every body | ~53 KB per post when a listing needs only `wordCount` |
 | No sanitising of `body` | Fine while the CMS is first-party |
+| No list filter by a custom taxonomy | `query.ts` bounds the term's resource against the built-ins; a custom one needs a runtime list of the app's names |
 | No locale axis | Adding one later must touch the query, the cache key and the Nuxt reader together |
-| Vendor plumbing duplicated with `@monorepo/i18n` | Deliberate until a third consumer ([D2](../../docs/audits/2026-10-21-monorepo.md)) |
+| Vendor plumbing duplicated with `@joinery/i18n` | Deliberate until a third consumer ([D2](../../docs/audits/2026-10-21-monorepo.md)) |

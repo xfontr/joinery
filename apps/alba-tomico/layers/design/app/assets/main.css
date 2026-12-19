@@ -1,0 +1,140 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+/* The old site's SCSS variables, one token per variable */
+@theme static {
+    --color-paper: #fff;
+    --color-ink: #000;
+
+    --font-sans: Montserrat, ui-sans-serif, system-ui, sans-serif;
+
+    --spacing-s: 1rem;
+    --spacing-m: 1.5rem;
+    --spacing-l: 3rem;
+    --spacing-toggle: 2rem;
+
+    /* The old media queries were `max-width` 480, 768, 1024 and 1280, so each step starts 1 px above */
+    --breakpoint-phone: 481px;
+    --breakpoint-tablet: 769px;
+    --breakpoint-laptop: 1025px;
+    --breakpoint-desktop: 1281px;
+    /* The old menu and project gallery switch at a bare 500px, which no SCSS variable names */
+    --breakpoint-wide: 500px;
+
+    /* Clears Tailwind's scale, whose `--text-xl--line-height` would outlive the token below */
+    --text-*: initial;
+    --text-m: 1.25rem;
+    --text-l: 2rem;
+    --text-xl: 2.75rem;
+    --text-xxl: 4.5rem;
+    --text-status: calc(1.5 * 4.5rem);
+
+    --ease-lift: ease;
+    --ease-scatter: cubic-bezier(0.075, 0.82, 0.165, 1);
+
+    --z-index-s: 1;
+    --z-index-m: 2;
+    --z-index-l: 3;
+    --z-index-xl: 4;
+    --z-index-xxl: 5;
+}
+
+/* The error page's block: most of the viewport, less the layout's top and bottom padding */
+@utility h-status {
+    height: calc(70vh - 2 * var(--spacing-m));
+}
+
+@utility transition-clip {
+    transition-property: clip-path;
+    transition-timing-function: var(--default-transition-timing-function);
+    transition-duration: var(--default-transition-duration);
+}
+
+/* Nuxt UI's semantic roles on the site's two colours. Dark only: colour mode is off. */
+:root,
+[data-theme="default"] {
+    --ui-bg: var(--color-ink);
+    --ui-bg-muted: var(--color-ink);
+    --ui-bg-elevated: var(--color-ink);
+    --ui-bg-accented: var(--color-ink);
+    --ui-bg-inverted: var(--color-paper);
+
+    --ui-text-dimmed: var(--color-paper);
+    --ui-text-muted: var(--color-paper);
+    --ui-text-toned: var(--color-paper);
+    --ui-text: var(--color-paper);
+    --ui-text-highlighted: var(--color-paper);
+    --ui-text-inverted: var(--color-ink);
+
+    --ui-border: var(--color-paper);
+    --ui-border-muted: var(--color-paper);
+    --ui-border-accented: var(--color-paper);
+    --ui-border-inverted: var(--color-ink);
+
+    --ui-primary: var(--color-paper);
+}
+
+/* The invert toggle's theme, set on <body> so <html> keeps the old site's black canvas */
+[data-theme="invert"] {
+    --ui-bg: var(--color-paper);
+    --ui-bg-muted: var(--color-paper);
+    --ui-bg-elevated: var(--color-paper);
+    --ui-bg-accented: var(--color-paper);
+    --ui-bg-inverted: var(--color-ink);
+
+    --ui-text-dimmed: var(--color-ink);
+    --ui-text-muted: var(--color-ink);
+    --ui-text-toned: var(--color-ink);
+    --ui-text: var(--color-ink);
+    --ui-text-highlighted: var(--color-ink);
+    --ui-text-inverted: var(--color-paper);
+
+    --ui-border: var(--color-ink);
+    --ui-border-muted: var(--color-ink);
+    --ui-border-accented: var(--color-ink);
+    --ui-border-inverted: var(--color-paper);
+
+    --ui-primary: var(--color-ink);
+}
+
+/* The old site's `:root`, and the line height and text rendering from its reset */
+html {
+    background: var(--ui-bg);
+    color: var(--ui-text);
+    font-family: var(--font-sans);
+    line-height: 1;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    text-size-adjust: none;
+}
+
+@layer base {
+    :focus-visible {
+        outline: 2px solid var(--ui-primary);
+        outline-offset: 2px;
+    }
+}
+
+/* Inside Nuxt UI's isolated #__nuxt, so the invert lens and the menu bar's blend both see it */
+#__nuxt {
+    min-height: 100vh;
+    background: var(--ui-bg);
+}
+
+/* Tailwind v4 preflight leaves native <button> at `cursor: default` */
+button:not(:disabled) {
+    cursor: pointer;
+}
+
+
+/* The old site's square brackets around a menu or action label; the empty alt keeps screen
+   readers from reading them out */
+@utility bracketed {
+    &::before {
+        content: "[ " / "";
+    }
+
+    &::after {
+        content: " ]" / "";
+    }
+}

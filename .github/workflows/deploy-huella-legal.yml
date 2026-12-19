@@ -1,0 +1,78 @@
+name: Deploy / Huella Legal
+
+on:
+    push:
+        branches: [master]
+    pull_request:
+    # Prerendered pages only change on a build, and corrections to old posts arrive with no commit.
+    schedule:
+        - cron: "0 5 * * 1"
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: deploy-huella-legal-${{ github.event.pull_request.number || 'production' }}
+    cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+    # The master ruleset requires `huella-legal / deploy`, so renaming this job blocks every PR.
+    huella-legal:
+        permissions:
+            contents: read
+            deployments: write
+        uses: ./.github/workflows/shared-deploy-nuxt-site.yml
+        with:
+            app: huella-legal
+            site-id: ${{ vars.NETLIFY_SITE_ID }}
+            production-url: https://www.huellalegal.com
+            # The prerender would otherwise run a local `ipx` that fetches every image.
+            build-env: NUXT_IMAGE_PROVIDER=netlifyImageCdn
+        secrets:
+            NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+
+    # A deploy empties the CDN, and a cold listing render pages through every WordPress post, so the
+    # runner pays for it once and the durable cache serves every edge after that.
+    warm-cache:
+        needs: huella-legal
+        if: needs.huella-legal.outputs.url != ''
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+              env:
+                  SITE_URL: ${{ needs.huella-legal.outputs.url }}
+              with:
+                  script: |
+                      const url = process.env.SITE_URL;
+                      const get = (path) => fetch(new URL(path, url), { signal: AbortSignal.timeout(30_000) });
+
+                      try {
+                          const sitemap = await (await get("/sitemap.xml")).text();
+                          // The sitemap's `<loc>`s carry the site URL, which needn't be this host
+                          const listings = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)]
+                              .map(([, loc]) => new URL(loc).pathname)
+                              .filter((path) => /^\/(areas|colaboradores)\/[^/]+\/$/.test(path));
+                          const paths = ["/publicaciones/", "/buscar/", ...listings].flatMap((path) => [
+                              path,
+                              `${path}_payload.json`,
+                          ]);
+
+                          for (let i = 0; i < paths.length; i += 4) {
+                              const batch = paths.slice(i, i + 4);
+                              const results = await Promise.allSettled(
+                                  batch.map(async (path) => {
+                                      const response = await get(path);
+                                      await response.arrayBuffer();
+                                      return response.status;
+                                  })
+                              );
+                              results.forEach((result, j) =>
+                                  result.status === "fulfilled"
+                                      ? core.info(`${result.value} ${batch[j]}`)
+                                      : core.warning(`${batch[j]}: ${result.reason}`)
+                              );
+                          }
+                      } catch (error) {
+                          core.warning(`Cache warm-up stopped: ${error.message}`);
+                      }

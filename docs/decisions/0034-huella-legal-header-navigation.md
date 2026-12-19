@@ -80,7 +80,7 @@ unless `/` or the search palette already has.
   menu that changes per route.
 - **The triggers stay links before hydration.** A horizontal trigger is `NavigationMenuTrigger
   as-child` around the item's link, so *Publicaciones*, *Áreas* and *Revista* work as plain `<a>`
-  until window `load`, when [`deferHydration.ts`](../../apps/huella-legal/server/plugins/deferHydration.ts)
+  until window `load`, when [`deferHydration.ts`](https://github.com/xfontr/joinery/blob/b4d13d1/apps/huella-legal/server/plugins/deferHydration.ts)
   starts hydration. *Revista* has a `to` for this reason. In the slideover it is a `trigger`
   instead, because a link there would leave only the chevron to open the accordion.
 - **The viewport needs `shrink-0`.** It is a flex item of a wrapper as wide as the nav, so without
@@ -97,7 +97,7 @@ is the answer only if the dropdowns go.
 
 | Claim | Check |
 | --- | --- |
-| No menu or floating-ui code is a static import of the layout | `pnpm exec nx build @monorepo/huella-legal`, then confirm that the chunk in `.output/public/_nuxt` containing `ShellSiteHeader` imports no chunk containing `NavigationMenuRoot` or `middlewareData` |
+| No menu or floating-ui code is a static import of the layout | `pnpm exec nx build @joinery/huella-legal`, then confirm that the chunk in `.output/public/_nuxt` containing `ShellSiteHeader` imports no chunk containing `NavigationMenuRoot` or `middlewareData` |
 | A phone never loads the desktop menu | `SiteHeader.spec.ts`: *holds the inline menu below lg* |
 | The active marker follows a client-side navigation | `e2e/shell.spec.ts`: *the header follows a client-side navigation before anyone has touched it* |
 | `/sobre/` is one step from every header | `e2e/shell.spec.ts`: *the about page is one step from the header*, on all three viewports |

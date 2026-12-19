@@ -9,19 +9,18 @@
             <ArchiveAuthor :author="profile.author" :total="archiveTotal" :since="profile.since" />
         </BasePageIntro>
         <ArchiveLayout>
-            <ArchiveResults
-                v-model:sort="sort"
-                :listing
-                :to="pageLink"
-                :pending="status === 'pending'"
-                :heading="$t('author.heading')"
-                class="lg:col-span-8"
-            />
-            <ArchiveSubjects
-                :title="$t('author.subjects')"
-                :subjects="listing.subjects"
-                class="lg:col-span-4"
-            />
+            <template #main>
+                <ArchiveResults
+                    v-model:sort="sort"
+                    :listing
+                    :to="pageLink"
+                    :pending="status === 'pending'"
+                    :heading="$t('author.heading')"
+                />
+            </template>
+            <template #aside>
+                <ArchiveSubjects :title="$t('author.subjects')" :subjects="listing.subjects" />
+            </template>
         </ArchiveLayout>
         <NewsletterBand />
     </div>

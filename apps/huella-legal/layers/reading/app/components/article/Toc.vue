@@ -32,17 +32,17 @@
                 <span
                     v-if="indicator"
                     aria-hidden="true"
-                    class="absolute top-0 -left-px w-0.5 rounded-full bg-primary transition-[translate,height] duration-200 ease-out motion-reduce:transition-none"
+                    class="absolute top-0 -left-px w-0.5 rounded-full bg-primary transition-indicator duration-200 ease-out motion-reduce:transition-none"
                     :style="{ height: `${indicator.height}px`, translate: `0 ${indicator.top}px` }"
                 />
                 <ol class="flex flex-col border-l border-default">
-                    <li v-for="item in sections" :key="item.id">
+                    <li v-for="item in railItems" :key="item.id">
                         <ULink
                             :to="`#${item.id}`"
                             raw
                             @click="track('toc_click', {})"
-                            :data-lit="lit.includes(item.id) || undefined"
-                            :aria-current="lit[0] === item.id ? 'location' : undefined"
+                            :data-lit="item.lit || undefined"
+                            :aria-current="item.current"
                             class="flex min-h-11 items-center py-1 pl-4 font-sans text-sm/snug text-muted transition-colors hover:text-highlighted focus-visible:outline-offset-0 data-lit:font-semibold data-lit:text-highlighted"
                         >
                             {{ item.label }}
@@ -77,6 +77,14 @@ const lit = computed(() => {
 
     return visible.length ? visible : sections.value.slice(0, 1).map(({ id }) => id);
 });
+
+const railItems = computed(() =>
+    sections.value.map((item) => ({
+        ...item,
+        lit: lit.value.includes(item.id),
+        current: lit.value[0] === item.id ? ("location" as const) : undefined,
+    })),
+);
 
 const rail = useTemplateRef("rail");
 const indicator = shallowRef<{ top: number; height: number }>();

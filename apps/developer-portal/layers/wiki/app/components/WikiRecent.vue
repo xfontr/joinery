@@ -40,9 +40,7 @@ interface Props {
 
 const { pages, known } = defineProps<Props>();
 
-const COLLECT = "pnpm exec nx collect @monorepo/developer-portal";
-
-const { t } = useI18n();
+const COLLECT = "pnpm exec nx collect @joinery/developer-portal";
 
 const recent = computed(() =>
     pages
@@ -53,7 +51,7 @@ const recent = computed(() =>
             path: page.path,
             to: `/wiki${toCollectionPath(page.path)}`,
             icon: kindIcon(page.kind),
-            updated: relativeTime(page.updatedAt, t),
+            updated: page.updatedAt ? calendarDay(page.updatedAt.slice(0, 10)) : "",
         })),
 );
 </script>

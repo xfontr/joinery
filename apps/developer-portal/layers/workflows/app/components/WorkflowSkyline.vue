@@ -1,23 +1,23 @@
 <template>
     <ol class="skyline grid grid-cols-7 items-end">
         <li
-            v-for="(stage, index) in stages"
+            v-for="({ stage, hue, cells }, index) in columns"
             :key="stage.id"
             class="relative flex min-w-0 flex-col gap-2"
-            :style="{ '--hue': stageColor(index) }"
+            :style="{ '--hue': hue }"
         >
             <div
                 class="tower pointer-events-none relative z-10 flex flex-wrap-reverse gap-0.75 rounded-lg p-1 transition-colors sm:p-1.5"
                 :class="{ 'is-selected': stage.id === selected }"
             >
                 <button
-                    v-for="capability in stage.capabilities"
+                    v-for="{ capability, stateColor } in cells"
                     :key="capability.id"
                     type="button"
                     class="cell pointer-events-auto size-3 rounded-xs border sm:size-3.5"
                     :class="[capability.state, capability.id === highlight && 'is-highlighted']"
                     :aria-pressed="capability.id === highlight"
-                    :style="{ '--state': capabilityColor(capability.state) }"
+                    :style="{ '--state': stateColor }"
                     :title="
                         $t('workflowSkyline.title', {
                             title: capability.title,
@@ -73,6 +73,17 @@ const emit = defineEmits<{
     "select-stage": [stage: string];
     select: [capability: string];
 }>();
+
+const columns = computed(() =>
+    stages.map((stage, index) => ({
+        stage,
+        hue: stageColor(index),
+        cells: stage.capabilities.map((capability) => ({
+            capability,
+            stateColor: capabilityColor(capability.state),
+        })),
+    })),
+);
 </script>
 
 <style scoped>

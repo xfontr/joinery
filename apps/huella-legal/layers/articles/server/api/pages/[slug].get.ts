@@ -1,5 +1,5 @@
-import type { Page } from "../../../shared/types/Page";
-import { toPage } from "../../mappers/page";
+import type { Page } from "#layers/articles/shared/types/Page";
+import { toPage } from "#layers/articles/server/mappers/page";
 
 export default defineEventHandler(async (event): Promise<Page> => {
     const {

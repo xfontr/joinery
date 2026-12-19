@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import messages from "../../../../i18n/locales/es-ES.json";
+import messages from "~~/i18n/locales/es-ES.json";
 import { FORMAT_KEYS } from "./formatKeys";
 
 // Every place that labels a format builds its key from FORMAT_KEYS, which the missing-keys lint

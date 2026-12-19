@@ -1,5 +1,5 @@
 {
-  "name": "@monorepo/scripts",
+  "name": "@joinery/scripts",
   "version": "0.0.0",
   "description": "repo-local dev tooling, one folder per script",
   "private": true,
@@ -15,7 +15,11 @@
     "ci:failures": "pnpm --silent cli src/ci-failures/index.ts",
     "worktree:prepare": "pnpm --silent cli src/worktree/index.ts",
     "docs:drift": "pnpm --silent cli src/drift/index.ts",
+    "lighthouse:compare": "pnpm --silent cli src/lighthouse/index.ts",
     "docs:map": "pnpm --silent cli src/map/index.ts",
+    "docs-review:prepare": "pnpm --silent cli src/docs-review/index.ts prepare",
+    "docs-review:comment": "pnpm --silent cli src/docs-review/index.ts comment",
+    "new:app": "pnpm --silent cli src/new-app/index.ts",
     "invariants:check": "pnpm --silent cli src/invariants/index.ts",
     "usage:flush": "pnpm --silent cli src/usage/index.ts",
     "env:sync": "pnpm --silent cli src/env-sync/index.ts",
@@ -27,6 +31,7 @@
     "brand:extract": "pnpm --silent cli src/brand/index.ts extract",
     "brand:contrast": "pnpm --silent cli src/brand/index.ts contrast",
     "coverage": "pnpm --silent cli src/coverage-report/index.ts",
+    "tasks": "pnpm --silent cli src/tasks/index.ts",
     "cli": "node --disable-warning=ExperimentalWarning",
     "lint": "nx eslint:lint",
     "typecheck": "tsc --noEmit",
@@ -48,10 +53,11 @@
     "istanbul-lib-report": "^3.0.1",
     "istanbul-reports": "^3.2.0",
     "postcss": "^8.5.32",
+    "typescript": "catalog:",
     "yaml": "^2.9.1"
   },
   "devDependencies": {
-    "@monorepo/configs": "workspace:*",
+    "@joinery/configs": "workspace:*",
     "@types/culori": "^4.0.1",
     "@types/istanbul-lib-coverage": "^2.0.6",
     "@types/istanbul-lib-report": "^3.0.3",
@@ -59,7 +65,6 @@
     "@types/node": "catalog:",
     "@vitest/coverage-v8": "catalog:",
     "eslint": "catalog:",
-    "typescript": "catalog:",
     "vitest": "catalog:"
   }
 }

@@ -1,17 +1,12 @@
-import { newCommentSchema } from "../../shared/schemas/comment";
-import type { CommentRequest } from "../../shared/types/CommentRequest";
-import { createComment } from "../adapters/wordpress";
+import { newCommentSchema } from "#layers/comments/shared/schemas/comment";
+import { createComment } from "#layers/comments/server/adapters/wordpress";
 
 const schema = newCommentSchema((issue) => issue);
 
 export default defineEventHandler(async (event): Promise<void> => {
-    const body = (await readBody<Partial<CommentRequest> | null>(event)) ?? {};
+    const comment = await readForm(event, schema);
 
-    if (body.honeypot) return;
-
-    await assertChallenge(event, body.token);
-
-    const comment = assertForm(schema, body);
+    if (!comment) return;
 
     await createComment(event, comment);
 });

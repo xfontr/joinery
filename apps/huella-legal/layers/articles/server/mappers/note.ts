@@ -1,7 +1,7 @@
 import type { Element, Root } from "hast";
-import type { Note } from "../../shared/types/Note";
-import { noteAnchor, noteReferenceAnchor } from "../../shared/utils/noteAnchors";
-import { eachElement, stringifyNodes } from "../utils/hast";
+import type { Note } from "#layers/articles/shared/types/Note";
+import { noteAnchor, noteReferenceAnchor } from "#layers/articles/shared/utils/noteAnchors";
+import { eachElement, stringifyNodes } from "#layers/articles/server/utils/hast";
 
 const NOTE_REFERENCE = /^#_ftn(\d+)$/;
 const NOTE_BACKLINK = /^#_ftnref(\d+)$/;

@@ -1,7 +1,7 @@
 import { readdir, readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { parse } from "yaml";
-import type { ParsedFile } from "../../shared/workflows.ts";
+import type { ParsedFile } from "#layers/workflows/shared/workflows.ts";
 
 interface WorkflowFiles {
     templates: ParsedFile[];

@@ -15,7 +15,8 @@ One file per site, named after its URL in kebab case: `linear-app-method.md` for
 The frontmatter is the index. The page opens with the verdict in one line, a first-screen
 screenshot in [`images/`](./images/) and a row with the link, fonts and colours. Then a short
 critical essay: what the site is trying to do, what works and why, what fails and why, ending with
-one **Take** and **Leave** line. A
+one **Take** and **Leave** line and a **Not seen** line listing what the captures didn't reach, so
+nobody judges the site on a state nobody saw. A
 measured value belongs in a sentence that argues something. A list of what's on screen is not an
 entry.
 
@@ -40,6 +41,7 @@ Values come from these lists only. A new value is added here first.
 | `product` | A company selling a product |
 | `design-system` | A design system's docs site |
 | `editorial` | A publication, report, library or long read |
+| `practice` | A clinician or clinic selling care to the public |
 
 | Page types | |
 | --- | --- |
@@ -51,6 +53,7 @@ Values come from these lists only. A new value is added here first.
 | `case-study` | One project told in depth |
 | `dashboard` | A home of panels, stats and short lists, read at a glance |
 | `detail` | One item's page with tabs: a repo, a package, a project |
+| `contact` | An enquiry or booking page with a form |
 
 | Traits | |
 | --- | --- |
@@ -62,6 +65,7 @@ Values come from these lists only. A new value is added here first.
 | `code-figure` | ASCII, dot-matrix or other code-native imagery |
 | `photo-led` | Photography carries the page |
 | `motion-led` | Content depends on motion, WebGL or interaction |
+| `illustrated` | Drawn illustration carries the page |
 
 ## Finding entries
 

@@ -1,6 +1,6 @@
 {
-  "name": "@monorepo/i18n",
-  "version": "0.0.19",
+  "name": "@joinery/i18n",
+  "version": "0.0.20",
   "description": "translations core + a Nuxt module",
   "private": true,
   "author": "Xifré Font",
@@ -63,9 +63,9 @@
     }
   },
   "devDependencies": {
-    "@monorepo/configs": "workspace:*",
-    "@nuxt/kit": "^4.6.3",
-    "@nuxt/schema": "^4.6.3",
+    "@joinery/configs": "workspace:*",
+    "@nuxt/kit": "^4.7.0",
+    "@nuxt/schema": "^4.7.0",
     "@nuxtjs/i18n": "catalog:",
     "@types/node": "catalog:",
     "@vitest/coverage-v8": "catalog:",

@@ -1,0 +1,174 @@
+{
+    "site": {
+        "name": "Marina Roustan",
+        "role": "Psicóloga clínica en Barcelona",
+        "credentials": "Colegiada 7538 COPC · Centro Sanitario n.º E08947240",
+        "description": "Psicóloga clínica en Barcelona. Terapia individual, de pareja y de grupo en la consulta del Eixample, psicología forense y acompañamiento en el cáncer."
+    },
+    "nav": {
+        "label": "Principal",
+        "home": "Inicio",
+        "therapies": "Terapias",
+        "about": "Sobre mí",
+        "posts": "Publicaciones",
+        "contact": "Contacto",
+        "legal": "Aviso legal",
+        "privacy": "Privacidad",
+        "language": "Idioma"
+    },
+    "actions": {
+        "appointment": "Pide cita",
+        "whatsapp": "WhatsApp",
+        "callNumber": "Llamar al {phone}",
+        "writeMe": "Escríbeme",
+        "directions": "Cómo llegar",
+        "caseContact": "Contactar sobre un caso",
+        "tellMe": "Cuéntame"
+    },
+    "footer": {
+        "label": "Pie",
+        "practice": "Consulta",
+        "contact": "Contacto",
+        "whatsapp": "Escríbeme por WhatsApp",
+        "web": "Web",
+        "copyright": "© {year} Marina Roustan",
+        "cookies": "Esta web no usa cookies."
+    },
+    "hero": {
+        "title": "Hablar con alguien ayuda. Empecemos por ahí.",
+        "lead": "Soy Marina Roustan, psicóloga clínica. Te atiendo en mi consulta del Eixample, en terapia individual, de pareja o de grupo.",
+        "whatsapp": "Escríbeme por WhatsApp",
+        "proof": "Especialista en Psicología Clínica · Colegiada 7538 · Consulta propia desde 1994"
+    },
+    "areas": {
+        "title": "En qué te puedo ayudar"
+    },
+    "services": {
+        "title": "Servicios",
+        "more": "Más sobre las terapias",
+        "forensic": "¿Te deriva un juzgado o un abogado? También hago psicología forense."
+    },
+    "testimonials": {
+        "title": "Lo que dicen quienes ya han venido"
+    },
+    "latest": {
+        "title": "Publicaciones",
+        "all": "Todas las publicaciones"
+    },
+    "cancer": {
+        "kicker": "Cáncer",
+        "title": "Más de 15 años acompañando a quien vive un cáncer",
+        "lead": "En sesiones individuales y en grupo, para afrontar lo que la enfermedad deja en la vida y en el cuerpo.",
+        "book": "Lo cuento en mi libro, {title}: la resiliencia ante el cáncer a partir de las historias de vida de cuatro mujeres.",
+        "cover": "Portada del libro {title}",
+        "cta": "Hablar de tu caso"
+    },
+    "concerns": {
+        "title": "En qué te puedo ayudar"
+    },
+    "courtReferral": {
+        "title": "¿Te deriva un juzgado o un abogado?",
+        "body": "Hago coordinación de parentalidad e informes periciales, y los defiendo en juicio.",
+        "trajectory": "Ver mi trayectoria"
+    },
+    "intro": {
+        "title": "Hola, soy Marina",
+        "pageTitle": "Sobre mí",
+        "portrait": "Retrato de la Dra. Marina Roustan",
+        "cv": "Ver mi currículum completo"
+    },
+    "cv": {
+        "work": "Experiencia",
+        "education": "Formación",
+        "publications": "Publicaciones",
+        "full": "El currículum completo",
+        "fullLead": "Con cursos, ponencias y congresos desde 1996. Lo suelen pedir abogados y juzgados.",
+        "download": "Descargar el CV (PDF, 7 páginas)"
+    },
+    "posts": {
+        "language": {
+            "en": "En inglés",
+            "es": "En español"
+        },
+        "back": "Publicaciones",
+        "author": "Escrito por",
+        "byline": "{date} · Marina Roustan"
+    },
+    "contact": {
+        "title": "Escríbeme",
+        "lead": "Cuéntame qué te trae. Con tu nombre y un teléfono o un email basta.",
+        "direct": "¿Prefieres hablar directamente?",
+        "address": "{address}, {city}",
+        "whatsappText": "Hola, me gustaría concertar una cita. Gracias."
+    },
+    "contactForm": {
+        "name": "Tu nombre",
+        "reach": "¿Cómo te respondo? Déjame un email, un teléfono o los dos.",
+        "email": "Email",
+        "phone": "Teléfono",
+        "placeholders": {
+            "name": "Lucía García",
+            "email": "lucia{'@'}ejemplo.com",
+            "phone": "600 123 456"
+        },
+        "message": "Si quieres, cuéntame algo más",
+        "optional": "Opcional",
+        "consent": "Acepto que la Dra. Roustan use estos datos solo para responderme.",
+        "submit": "Enviar mensaje",
+        "orCall": "o llama al {phone}",
+        "errors": {
+            "required": "Falta este dato.",
+            "invalid": "Revisa este dato, no parece válido.",
+            "long": "Es demasiado largo.",
+            "reach": "Déjame un email o un teléfono."
+        },
+        "success": {
+            "title": "Mensaje enviado",
+            "description": "Gracias. Te respondo yo misma, por teléfono o por email, normalmente en uno o dos días laborables."
+        },
+        "error": {
+            "title": "No he podido recibir tu mensaje",
+            "description": "El fallo no es tuyo y lo que has escrito sigue aquí. Vuelve a intentarlo en unos minutos o llámame al {phone}."
+        }
+    },
+    "a11y": {
+        "newTab": "(se abre en una pestaña nueva)",
+        "skip": "Saltar al contenido"
+    },
+    "header": {
+        "menu": "Menú",
+        "close": "Cerrar"
+    },
+    "therapies": {
+        "title": "Terapias",
+        "lead": "Individual, de pareja o de grupo, en la consulta del Eixample. Si no sabes qué necesitas, escríbeme y lo vemos juntos."
+    },
+    "publications": {
+        "title": "Publicaciones",
+        "lead": "Artículos sobre terapia, cáncer, familia y ética, algunos publicados en revistas científicas.",
+        "pageTitle": "Publicaciones, página {page}",
+        "more": "Más publicaciones",
+        "pages": "Páginas de publicaciones"
+    },
+    "formHoneypot": {
+        "label": "Deja este campo vacío"
+    },
+    "formReplyNotice": {
+        "title": "Estos días respondo más despacio",
+        "description": "Tu mensaje me llega igual, pero tardaré más de lo habitual en contestarte. Si es urgente, llámame."
+    },
+    "error": {
+        "head": "Error {status}",
+        "kicker": "Error {status}",
+        "notFound": {
+            "title": "Esta página no existe o ha cambiado de dirección",
+            "lead": "Puede que el enlace sea antiguo. Desde la portada llegas a todo lo demás.",
+            "home": "Ir a la portada"
+        },
+        "server": {
+            "title": "No se ha podido cargar esta página",
+            "lead": "El fallo es de la web, no tuyo. Vuelve a intentarlo en unos minutos; si sigue igual, llámame.",
+            "retry": "Reintentar"
+        }
+    }
+}

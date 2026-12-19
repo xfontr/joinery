@@ -1,10 +1,10 @@
-/** Mirrors `CAPABILITY_LABEL_PREFIX` in apps/developer-portal/layers/workflows/shared/constants.ts. */
+/** The prefix of the GitHub label that places an issue under a capability. */
 export const CAPABILITY_LABEL_PREFIX = "cap:";
 
 /** Mirrors `OWNER_LABEL` in apps/developer-portal/layers/workflows/shared/constants.ts. */
 export const OWNER_LABEL = "owner";
 
-export const BOARD = "Monorepo";
+export const BOARD = "Joinery";
 
 /** The board's Number field holding a ticket's Fibonacci complexity estimate. */
 export const COMPLEXITY_FIELD = "Complexity";

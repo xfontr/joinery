@@ -1,4 +1,4 @@
-import { serveEndpoint } from "@monorepo/configs/vitest/utils/nuxt";
+import { serveEndpoint } from "@joinery/configs/vitest/utils/nuxt";
 import { mockNuxtImport, mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises, type VueWrapper } from "@vue/test-utils";
 import { defineComponent, h } from "vue";
@@ -86,7 +86,7 @@ const MESSAGES = {
     },
     pageHeader: {
         breadcrumb: "Breadcrumb",
-        wordmark: "monorepo",
+        wordmark: "joinery",
     },
     ticketSize: {
         block: {
@@ -411,7 +411,7 @@ describe("new project wizard", () => {
 
         await button(wrapper, "Next")?.trigger("click");
         await wrapper.find("input").setValue("Harbour Notes");
-        const id = wrapper.findAll("input")[1]!;
+        const id = wrapper.findAll("input")[2]!;
         await id.setValue("typed");
         await id.setValue("");
 

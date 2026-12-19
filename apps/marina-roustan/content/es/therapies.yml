@@ -1,0 +1,16 @@
+concerns:
+  - title: Ansiedad y estrés
+    detail: La exigencia de cada día puede llevarnos a adaptarnos tanto que enfermamos. Trabajamos qué la sostiene y cómo bajar el ritmo sin que todo se caiga.
+  - title: Pareja
+    detail: Un espacio para que los dos podáis escucharos de verdad, entender qué os está pasando y decidir cómo seguir.
+  - title: Cáncer
+    detail: Terapia individual y en grupo para afrontar lo que la enfermedad deja en la vida y en el cuerpo.
+  - title: Después de un trauma
+    detail: El estrés postraumático aparece tras vivir algo que nos supera. Tratarlo a tiempo evita que los síntomas se cronifiquen.
+  - title: Familia y separación
+    detail: Como coordinadora de parentalidad, ayudo a gestionar el conflicto entre padres para que los hijos no queden en medio.
+  - title: Cuerpo y emociones
+    detail: Lo que sentimos y nuestra salud física se influyen. Desde la psiconeuroinmunología, miramos los dos a la vez.
+book:
+  title: "Cáncer: cuando habla el cuerpo"
+  image: /media/2020/05/Cancer-cuando-habla-el-cuerpo-Dra.-Marina-Roustan.png

@@ -134,7 +134,7 @@
 
 <script setup lang="ts">
 import { useClipboard } from "@vueuse/core";
-import type { InterestEntry } from "../types/InterestEntry";
+import type { InterestEntry } from "#layers/interest/app/types/InterestEntry";
 
 interface Props {
     entries: InterestEntry[];

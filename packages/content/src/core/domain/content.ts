@@ -2,11 +2,29 @@ export const ENTRY_RESOURCES = ["posts", "pages"] as const;
 
 export const TERM_RESOURCES = ["categories", "tags"] as const;
 
-export type EntryResource = (typeof ENTRY_RESOURCES)[number];
+/**
+ * A site's own entry types and taxonomies, which an app adds by augmenting this interface:
+ * `declare module "@joinery/content" { interface CustomResources { entrevista: "entry"; volumen: "term" } }`.
+ * WordPress serves each at `/wp-json/wp/v2/<name>`, so a name is its REST base.
+ */
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type -- filled by module augmentation
+export interface CustomResources {}
 
-export type TermResource = (typeof TERM_RESOURCES)[number];
+type CustomResource<K extends "entry" | "term"> = {
+    [R in keyof CustomResources]: CustomResources[R] extends K ? R : never;
+}[keyof CustomResources];
 
-export type Resource = EntryResource | TermResource;
+/* eslint-disable @typescript-eslint/no-redundant-type-constituents -- `never` until an app augments CustomResources */
+export type EntryResource = (typeof ENTRY_RESOURCES)[number] | CustomResource<"entry">;
+
+export type TermResource = (typeof TERM_RESOURCES)[number] | CustomResource<"term">;
+/* eslint-enable @typescript-eslint/no-redundant-type-constituents */
+
+export const GALLERY_RESOURCES = ["galleries"] as const;
+
+export type GalleryResource = (typeof GALLERY_RESOURCES)[number];
+
+export type Resource = EntryResource | TermResource | GalleryResource;
 
 export const MAX_PAGE = 1000;
 
@@ -68,6 +86,30 @@ export interface Entry {
     fields?: Record<string, unknown>;
 }
 
+/** A gallery's image; `alt` is keyed by locale and empty when the vendor holds none. */
+export interface Photo {
+    id: string;
+    url: string;
+    alt: Record<string, string>;
+    width: number;
+    height: number;
+    featured: boolean;
+}
+
+export interface Album {
+    id: string;
+    slug: string;
+    title: string;
+    photos: Photo[];
+}
+
+/** Photos and albums each come in the vendor's display order. */
+export interface Gallery {
+    slug: string;
+    photos: Photo[];
+    albums: Album[];
+}
+
 export interface Page<T> {
     items: T[];
     page: number;
@@ -83,13 +125,20 @@ export interface Query {
     search?: string;
 }
 
+// Only a built-in taxonomy filters a list: the Nuxt half bounds the cache key against these at runtime
 export type EntryQuery = Query & {
-    term?: { resource: TermResource; id: string };
+    term?: { resource: (typeof TERM_RESOURCES)[number]; id: string };
     author?: string;
 };
 
-export const isEntryResource = (resource: string | undefined): resource is EntryResource =>
-    ENTRY_RESOURCES.includes(resource as EntryResource);
+/** True for a built-in entry resource only; an app's own types aren't known at runtime. */
+export const isEntryResource = (
+    resource: string | undefined,
+): resource is (typeof ENTRY_RESOURCES)[number] =>
+    ENTRY_RESOURCES.includes(resource as (typeof ENTRY_RESOURCES)[number]);
 
-export const isTermResource = (resource: string | undefined): resource is TermResource =>
-    TERM_RESOURCES.includes(resource as TermResource);
+/** True for a built-in taxonomy only; an app's own aren't known at runtime. */
+export const isTermResource = (
+    resource: string | undefined,
+): resource is (typeof TERM_RESOURCES)[number] =>
+    TERM_RESOURCES.includes(resource as (typeof TERM_RESOURCES)[number]);

@@ -1,0 +1,8 @@
+at,rule,project,severity,fixable,caller
+2026-12-02,@typescript-eslint/no-floating-promises,nuxt-baseline,error,0,claude-code
+2026-12-02,sonarjs/deprecation,nuxt-baseline,error,0,claude-code
+2026-12-02,sonarjs/deprecation,nuxt-baseline,error,0,claude-code
+2026-12-02,sonarjs/deprecation,nuxt-baseline,error,0,claude-code
+2026-12-02,sonarjs/deprecation,nuxt-baseline,error,0,claude-code
+2026-12-02,sonarjs/deprecation,nuxt-baseline,error,0,claude-code
+2026-12-02,no-await-in-loop,nuxt-baseline,error,0,claude-code

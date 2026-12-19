@@ -55,7 +55,7 @@
 </template>
 
 <script setup lang="ts">
-import type { InterestResult } from "../types/InterestResult";
+import type { InterestResult } from "#layers/interest/app/types/InterestResult";
 
 interface Props {
     result?: InterestResult;

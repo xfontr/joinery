@@ -1,6 +1,7 @@
-import { fakeAsset } from "@monorepo/content/testing";
+import { serveEndpoint } from "@joinery/configs/vitest/utils/nuxt";
+import { fakeAsset } from "@joinery/content/testing";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import ArticleProse from "./Prose.vue";
 
 const PROPS = {
@@ -37,5 +38,72 @@ describe("article prose", () => {
         const wrapper = await mountSuspended(ArticleProse, { props: PROPS });
 
         expect(wrapper.find("figure").exists()).toBe(false);
+    });
+});
+
+describe("law citations", () => {
+    const LAW: LawArticle = {
+        law: "Código Civil",
+        title: "Artículo 1902",
+        paragraphs: ["El que causa daño a otro está obligado a repararlo."],
+        inForceSince: "1889-08-16T12:00:00Z",
+        url: "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1902",
+    };
+
+    const mountCitation = () =>
+        mountSuspended(ArticleProse, {
+            props: {
+                lead: "",
+                html: `<p>El <a href="${LAW.url}" target="_blank" data-law="BOE-A-1889-4763/art1902">artículo 1902</a>.</p>`,
+            },
+            attachTo: document.body,
+        });
+
+    const card = () => document.querySelector('[role="dialog"]')?.textContent ?? "";
+
+    const tap = (target: Element, pointerType: string): MouseEvent => {
+        const click = new MouseEvent("click", { bubbles: true, cancelable: true });
+
+        target.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, pointerType }));
+        target.dispatchEvent(click);
+
+        return click;
+    };
+
+    beforeEach(() => {
+        clearNuxtData();
+        serveEndpoint("/api/laws/BOE-A-1889-4763/art1902", () => LAW);
+    });
+
+    it("shows the law's text on hover and puts it away when the pointer leaves", async () => {
+        const wrapper = await mountCitation();
+        const link = wrapper.find("a").element;
+
+        link.dispatchEvent(
+            new PointerEvent("pointerover", { bubbles: true, pointerType: "mouse" }),
+        );
+        await vi.waitFor(() => expect(card()).toContain(LAW.paragraphs[0]));
+
+        link.dispatchEvent(new PointerEvent("pointerout", { bubbles: true, pointerType: "mouse" }));
+        await vi.waitFor(() => expect(card()).toBe(""));
+
+        wrapper.unmount();
+    });
+
+    it("opens the card on a tap instead of leaving, since a finger can't hover", async () => {
+        const wrapper = await mountCitation();
+
+        expect(tap(wrapper.find("a").element, "touch").defaultPrevented).toBe(true);
+        await vi.waitFor(() => expect(card()).toContain(LAW.title));
+
+        wrapper.unmount();
+    });
+
+    it("lets a mouse click through to the BOE", async () => {
+        const wrapper = await mountCitation();
+
+        expect(tap(wrapper.find("a").element, "mouse").defaultPrevented).toBe(false);
+
+        wrapper.unmount();
     });
 });

@@ -36,9 +36,9 @@ data/workflows/
 
 | Template | For | Blocks with defaults on |
 | --- | --- | --- |
-| [`website-rebuild`](../../data/workflows/templates/website-rebuild.yaml) | An existing site, usually WordPress, rebuilt on the same brand: discovery spikes, migration, redirects and a domain cutover | 41 |
-| [`new-website`](../../data/workflows/templates/new-website.yaml) | A site started from nothing: no audit, migration, redirects or cutover, but a brand, a content model and the launch copy to create | 33 |
-| [`custom`](../../data/workflows/templates/custom.yaml) | Anything no template fits, such as a developer tool, a package or an internal feature: three stages, five recommended blocks (scope sign-off, 404 and error pages, build review, docs, go live) the project switches off where they don't fit, and the rest of the map in its `extras`, drafted with the `project-workflow` skill | 5 |
+| [`website-rebuild`](../../data/workflows/templates/website-rebuild.yaml) | An existing site, usually WordPress, rebuilt on the same brand: discovery spikes, migration, redirects and a domain cutover | 43 |
+| [`new-website`](../../data/workflows/templates/new-website.yaml) | A site started from nothing: no audit, migration, redirects or cutover, but a brand, a content model and the launch copy to create | 35 |
+| [`custom`](../../data/workflows/templates/custom.yaml) | Anything no template fits, such as a developer tool, a package or an internal feature: three stages, six recommended blocks (scope sign-off, 404 and error pages, build review, AI design and copy review, docs, go live) the project switches off where they don't fit, and the rest of the map in its `extras`, drafted with the `project-workflow` skill | 6 |
 
 ## Three kinds of block
 
@@ -97,9 +97,9 @@ finishes all of them. The size locks once the milestone holds one live `cap:` ti
 
 | `ticketSize` | Who checks the code | A ticket holds | `new-website` | `website-rebuild` |
 | --- | --- | --- | --- | --- |
-| `block` (the default) | A person reviews every PR | One block, or each of its suggested tickets | 35 | 43 |
-| `supervised` | AI builds it; each ticket runs plan, checks and adversarial review | A stage's build blocks, up to 13 SP | 31 | 36 |
-| `fast` | Nobody closely; internal tools and experiments | Up to 21 SP, with the spikes together | 26 | 26 |
+| `block` (the default) | A person reviews every PR | One block, or each of its suggested tickets | 37 | 45 |
+| `supervised` | AI builds it; each ticket runs plan, checks and adversarial review | A stage's build blocks, up to 13 SP | 33 | 38 |
+| `fast` | Nobody closely; internal tools and experiments | Up to 21 SP, with the spikes together | 28 | 27 |
 
 Counts are tickets with each template's defaults on. Widths are `TICKET_WIDTH` in both copies of
 `bundlesOf`. Merging never breaks these:
@@ -128,7 +128,7 @@ Points measure how much a person has to understand, decide and check — not how
 | Where | Figure |
 | --- | --- |
 | A block not filed yet | The template's `complexity`, from what Huella's tickets for it added up to |
-| A filed ticket | The `Complexity` field on the `Monorepo` board; filing sets it from the template, a bundle to the sum of its blocks, and a block with several suggested tickets leaves it blank |
+| A filed ticket | The `Complexity` field on the `Joinery` board; filing sets it from the template, a bundle to the sum of its blocks, and a block with several suggested tickets leaves it blank |
 | A ticket under several blocks | Split evenly between them, so a project total counts it once |
 | A settled or switched-off block | Nothing |
 
@@ -176,20 +176,14 @@ A block's state comes from its switch, the project file and its tickets, in this
 A block is blocked by the map as well as by GitHub's links. **Progress** is done blocks over blocks
 that are on and not skipped.
 
-## The page
-
-A day-by-day replay from the first commit, the blocks left, stage cards, and a graph of what blocks
-what. **Settings** (features, ticket size, details, delete) writes the project file under `pnpm dev`
-and is read-only when deployed.
-
 ## How a ticket finds its place
 
 | The issue has | It shows |
 | --- | --- |
 | The milestone and `cap:comments` | Under the Comments block |
-| The milestone and no `cap:` label | Under **To organise** |
-| A `cap:` label naming no block, naming a feature that bundles blocks, or, while open, one switched off | Under **To organise**, with the reason |
-| The area label, no milestone, and open | Under **To organise** while any block that is on is unfinished, then nowhere: from there on it is maintenance |
+| The milestone and no `cap:` label | Nowhere, and `pnpm workflow:sync` fails naming it |
+| A `cap:` label naming no block, naming a feature that bundles blocks, or, while open, one switched off | Nowhere, and sync fails with the reason |
+| The area label, no milestone, and open | Sync fails while any block that is on is unfinished; after that it is maintenance |
 | Neither the milestone nor the area label | Nowhere: it isn't part of the effort |
 
 Place a ticket by adding the milestone and a `cap:` label on GitHub.
@@ -199,20 +193,11 @@ Place a ticket by adding the milestone and a `cap:` label on GitHub.
 The sync reads `git log`: each commit naming a ticket as `[#N]` marks a day of activity on it. It
 shows when work happened, not how long it took.
 
-## Commands
+## Outside the commands
 
-| Need | How |
-| --- | --- |
-| Create a project | The plus card on the Workflows page under `pnpm dev developer-portal`. Deployed, it downloads the file for a PR |
-| Create its milestone and labels | `pnpm workflow:setup <id> --yes` |
-| Refresh the portal's snapshot | `pnpm workflow:sync [<id>]`; post-merge also runs it in the main checkout, and post-checkout on any branch but `master` |
-| See what can be taken now | `pnpm workflow:next <id>` |
-| File everything that can be filed (dry run without `--yes`) | `pnpm workflow:file <id> --yes` |
-| Abandon a project | `pnpm workflow:drop <id> --yes`, then delete it in Settings |
-| Switch features, ticket size, edit, delete | The project's Settings page under `pnpm dev` |
-| Settle a block without a ticket | Its panel on the project page under `pnpm dev`: done or skipped, with a note and `on:` date |
-| Add an extra or a page | Edit `projects/<id>.yaml` |
-| Change the generic map | Edit the template |
+Create, switch, edit, settle and delete a project on its pages under `pnpm dev developer-portal`;
+deployed, they are read-only. Extras and pages are edits to `projects/<id>.yaml`, the generic map
+an edit to the template.
 
 ## Diary
 

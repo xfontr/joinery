@@ -35,7 +35,7 @@ vi.mock("@opentelemetry/instrumentation", () => ({
 }));
 
 const url = "https://otlp-gateway-prod-eu-west-0.grafana.net/otlp";
-const app = { name: "@monorepo/external", version: "1.0.0", environment: "production" };
+const app = { name: "@joinery/external", version: "1.0.0", environment: "production" };
 
 type Config = Parameters<typeof startNodeTelemetry>[0];
 
@@ -80,26 +80,5 @@ describe("startNodeTelemetry", () => {
             "service.version": app.version,
             "deployment.environment.name": app.environment,
         });
-    });
-
-    it("instruments outbound fetches, the half of a server trace the caller cannot open itself", () => {
-        start();
-
-        expect(undici.UndiciInstrumentation).toHaveBeenCalledOnce();
-        expect(autoLoader.registerInstrumentations).toHaveBeenCalledWith({
-            instrumentations: [undici.UndiciInstrumentation.mock.instances[0]],
-        });
-    });
-
-    it("registers itself globally, so a caller's trace.getTracer() reaches this provider", () => {
-        start();
-
-        expect(provider.instance.register).toHaveBeenCalledOnce();
-    });
-
-    it("returns the provider, so the caller can flush it on shutdown", () => {
-        const started: unknown = start();
-
-        expect(started).toBe(provider.instance);
     });
 });

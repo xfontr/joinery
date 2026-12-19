@@ -14,8 +14,8 @@ export default defineNuxtConfig({
         },
     },
 
-    requiredEnv: {
-        articles: ["NUXT_CONTENT_VENDOR_BASE_URL"],
+    joinery: {
+        env: ["NUXT_CONTENT_VENDOR_BASE_URL"],
     },
 
     rendering: {
@@ -30,6 +30,7 @@ export default defineNuxtConfig({
             "/api/pages/**": { isr: 60 * 60 * 24 },
             "/api/authors": { isr: 60 * 60 * 24 },
             "/api/subjects": { isr: 60 * 60 * 24 },
+            "/api/laws/**": { isr: 60 * 60 * 24 },
             "/api/home": { isr: 60 * 60 * 24 },
         },
     },

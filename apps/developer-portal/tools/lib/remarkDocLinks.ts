@@ -53,8 +53,8 @@ const eachImage = (parent: MarkdownNode, apply: (image: MarkdownNode) => void): 
 
 /** The `.md` is appended rather than required, because a link may omit it and `checkLink` accepts that. */
 const isPage = (repoPath: string): boolean => {
-    // `content.config.ts` leaves every CLAUDE.md out of the collection, so none has a page.
-    if (/(?:^|\/)CLAUDE(?:\.md)?$/i.test(repoPath)) return false;
+    // `content.config.ts` leaves every CLAUDE.md and translated README out, so none has a page.
+    if (/(?:^|\/)(?:CLAUDE(?:\.md)?|README\.[a-z]{2}\.md)$/i.test(repoPath)) return false;
 
     const absolute = resolve(WORKSPACE_ROOT, repoPath);
 
@@ -87,7 +87,7 @@ export default function remarkDocLinks() {
             const url = resolveDocLink(href, from, isPage) ?? href;
 
             // `@nuxt/content` rewrites a `repo:…/x.md` href to the relative route `…/x`, which the
-            // prerender crawler follows into a 404; the page's broken-links banner still names it.
+            // prerender crawler follows into a 404.
             if (isMissing(url)) return link.children ?? [];
 
             link.url = url;

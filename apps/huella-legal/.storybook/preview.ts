@@ -27,7 +27,7 @@ sb.mock("../layers/newsletter/app/composables/useNewsletter.ts");
 sb.mock("../layers/contact/app/composables/useContact.ts");
 sb.mock("../layers/publish/app/composables/useSubmission.ts");
 sb.mock("../layers/comments/app/composables/usePostComment.ts");
-sb.mock("../layers/forms/app/composables/useReplyPace.ts");
+sb.mock("../../../packages/forms/app/composables/useReplyPace.ts");
 
 setup((app) => {
     // FormChallenge mounts the module's widget on focus, which would load Cloudflare's script

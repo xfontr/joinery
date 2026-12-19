@@ -1,5 +1,5 @@
-import { JOURNAL_LOCALE } from "../../../../i18n/dateFormats";
-import type { Facet } from "../../shared/types/Facet";
+import { JOURNAL_LOCALE } from "~~/i18n/dateFormats";
+import type { Facet } from "#layers/articles/shared/types/Facet";
 
 export const toFacets = <T extends { id: string }>(values: T[]): Facet<T>[] => {
     const facets = new Map<string, Facet<T>>();

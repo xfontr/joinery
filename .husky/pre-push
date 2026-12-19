@@ -1,7 +1,12 @@
 #!/bin/sh
 
-# Scripts record a usage row unless this is set; a hook running them is not anyone choosing to.
-export MONOREPO_GIT_HOOK=1
+# Scripts skip their usage row when this is set, since no one chose to run them; Nx task timings
+# keep theirs, tagged with this hook's name.
+export JOINERY_GIT_HOOK=pre-push
+
+# Git sets GIT_DIR in a linked worktree's hooks, so a tool run from a package folder took that
+# folder for the repo root; unset, git finds the same repository from the hook's cwd.
+unset GIT_DIR
 
 # =========================
 # Colors
@@ -50,6 +55,18 @@ if ! echo "$BRANCH" | grep -Eq "$VALID_REGEX"; then
   echo "  fix/<project>/<issue number>-<slug>"
   echo "  feature/<project>/<issue number>-<slug>"
   echo "  release/<project>/<issue number>-<slug>"
+  echo ""
+  exit 1
+fi
+
+# Keep in step with MAX_BRANCH_LENGTH in infrastructure/scripts/src/issue/domain/branch.ts. A
+# branch already on origin is let through, so one pushed before the limit can still push.
+MAX_BRANCH_LENGTH=60
+
+if [ ${#BRANCH} -gt $MAX_BRANCH_LENGTH ] && ! git rev-parse --verify --quiet "refs/remotes/origin/$BRANCH" >/dev/null; then
+  echo ""
+  error "Branch name is ${#BRANCH} characters; the limit is $MAX_BRANCH_LENGTH."
+  echo "Shorten the slug: git branch -m <type>/<project>/<issue number>-<shorter-slug>"
   echo ""
   exit 1
 fi
@@ -122,6 +139,19 @@ fi
 # =========================
 # Run checks
 # =========================
+
+# Whole-repo, not affected: a link breaks when its target moves, in a commit that touches no markdown.
+echo ""
+info "Checking links, audits, decisions and workflow files..."
+pnpm docs:verify
+
+if [ $? -ne 0 ]; then
+  error "Broken links or malformed docs"
+  exit 1
+fi
+
+echo ""
+success "Docs hold"
 
 echo ""
 info "Running lint..."

@@ -18,11 +18,16 @@ code, ADRs and git history; a doc earns its place by holding what those can't sh
 
 ## Shape
 
-- Title: one emoji, then the name — `# 📦 @monorepo/<name>` for a package.
+- Title: one emoji, then the name — `# 📦 @joinery/<name>` for a package.
 - Open with one or two sentences: what it is and what it's for. No badges, no feature list.
 - `##` and deeper headings are plain text in sentence case, no emoji: the title carries the only one.
   Use only the sections the thing needs.
 - Hard-wrap at roughly 100 columns.
+- The root `README.md` is the exception: it's the repo's front door, so it opens with a centred
+  `<h1>`, the logo, at most five shields.io badges and the language line, and ends with the support
+  footer. The `<h1>` comes first and HTML `src`/`href` values are absolute, because the portal
+  takes its title from the first heading and rewrites only markdown links. Any change to it lands
+  in `README.es.md` in the same diff.
 
 ## Length
 
@@ -41,7 +46,8 @@ code, ADRs and git history; a doc earns its place by holding what those can't sh
 ## Rules
 
 - Link to the source when naming an invariant, with a relative path.
-- Don't restate the root README or another project's README — link to it.
+- A fact lives in one file. Don't restate the root README, another project's README, or in a
+  skill an invariant its project's `CLAUDE.md` already holds: link to it.
 - A known stub or inconsistency gets one line saying so, not a section.
 - `docs/FEATURES.md` is rendered by `pnpm docs:map` and matches each capability to the doc that
   names it. Cutting the only mention of a command leaves its row empty, so re-render and check.

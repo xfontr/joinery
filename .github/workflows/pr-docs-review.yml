@@ -1,0 +1,112 @@
+name: PR / Docs review
+
+on:
+    pull_request:
+        types: [opened, reopened, synchronize]
+
+permissions:
+    contents: read
+    pull-requests: write
+
+concurrency:
+    group: pr-docs-review-${{ github.repository }}-${{ github.event.pull_request.number }}
+    cancel-in-progress: true
+
+jobs:
+    review:
+        if: >-
+            github.event.pull_request.head.repo.full_name == github.repository &&
+            github.event.pull_request.user.login != 'dependabot[bot]'
+        runs-on: ubuntu-latest
+        steps:
+            - name: Check Copilot secret
+              id: copilot-secret
+              env:
+                  COPILOT_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
+              run: |
+                  if [ -z "$COPILOT_TOKEN" ]; then
+                      echo "available=false" >> "$GITHUB_OUTPUT"
+                      {
+                          echo "### Focused documentation review"
+                          echo
+                          echo "Skipped: the COPILOT_GITHUB_TOKEN repository secret is not configured."
+                      } >> "$GITHUB_STEP_SUMMARY"
+                  else
+                      echo "available=true" >> "$GITHUB_OUTPUT"
+                  fi
+
+            - name: Check out pull request head
+              id: checkout
+              if: steps.copilot-secret.outputs.available == 'true'
+              continue-on-error: true
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+                  ref: ${{ github.event.pull_request.head.sha }}
+                  fetch-depth: 0
+
+            - name: Install workspace
+              id: install
+              if: steps.copilot-secret.outputs.available == 'true' && steps.checkout.outcome == 'success'
+              continue-on-error: true
+              uses: ./.github/actions/install
+
+            - name: Prepare bounded review context
+              id: prepare
+              if: steps.install.outcome == 'success'
+              continue-on-error: true
+              env:
+                  BASE_SHA: ${{ github.event.pull_request.base.sha }}
+                  HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+              run: pnpm --silent --dir infrastructure/scripts docs-review:prepare
+
+            - name: Install Copilot CLI
+              id: copilot-install
+              if: steps.prepare.outputs.eligible == 'true'
+              continue-on-error: true
+              run: npm install --global --ignore-scripts @github/copilot@1.0.87
+
+            - name: Run focused documentation inference
+              id: inference
+              if: steps.prepare.outputs.eligible == 'true' && steps.copilot-install.outcome == 'success'
+              continue-on-error: true
+              uses: actions/ai-inference@2c43c91ae16266ca159d311430343c67a5ffa222 # v3
+              with:
+                  prompt-file: ./.github/prompts/docs-review.prompt.yml
+                  file_input: |
+                      changed_files: ./.github/docs-review-context/changed-files.txt
+                      diff: ./.github/docs-review-context/diff.patch
+                      documentation: ./.github/docs-review-context/documentation.txt
+                  model: ""
+                  provider: copilot
+                  token: ""
+                  copilot-allow-tools: ""
+              env:
+                  COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
+
+            - name: Report unavailable inference
+              if: steps.prepare.outputs.eligible == 'true' && (steps.copilot-install.outcome != 'success' || steps.inference.outcome != 'success')
+              run: |
+                  {
+                      echo "### Focused documentation review"
+                      echo
+                      echo "Skipped: Copilot CLI installation or inference was unavailable; this advisory review will not affect the PR."
+                  } >> "$GITHUB_STEP_SUMMARY"
+
+            - name: Report unavailable review preparation
+              if: steps.copilot-secret.outputs.available == 'true' && (steps.checkout.outcome != 'success' || steps.prepare.outcome != 'success')
+              run: |
+                  {
+                      echo "### Focused documentation review"
+                      echo
+                      echo "Skipped: review context preparation was unavailable; this advisory review will not affect the PR."
+                  } >> "$GITHUB_STEP_SUMMARY"
+
+            - name: Synchronize focused review comment
+              if: steps.inference.outcome == 'success'
+              continue-on-error: true
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  PR_NUMBER: ${{ github.event.pull_request.number }}
+                  RESPONSE_FILE: ${{ steps.inference.outputs.response-file }}
+              run: pnpm --silent --dir infrastructure/scripts docs-review:comment

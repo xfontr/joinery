@@ -1,0 +1,42 @@
+{
+    "meta": {
+        "title": "Alba Tomico",
+        "home": "Alba Tomico, fashion and beauty photographer in Barcelona and Milan, working worldwide.",
+        "contact": "Commissions and inquiries for Alba Tomico, fashion and beauty photographer.",
+        "genre": "{genre} by Alba Tomico, fashion and beauty photographer in Barcelona and Milan.",
+        "project": "{project}, photographed by Alba Tomico."
+    },
+    "error": {
+        "head": "{status} · Alba Tomico",
+        "notFound": "The frame is empty",
+        "server": "Something went really, really wrong.",
+        "cta": "Don't worry — beauty is just one click away.",
+        "home": "Go back home",
+        "retry": "Try again"
+    },
+    "menu": {
+        "menu": "Menu",
+        "menuLanding": "MENU",
+        "contactLanding": "CONTACT",
+        "home": "Home",
+        "work": "Work",
+        "editorial": "Editorial",
+        "travel": "Travel",
+        "still-life": "Still life",
+        "contact": "Contact",
+        "close": "Close"
+    },
+    "contact": {
+        "description": "FASHION & BEAUTY PHOTOGRAPHER",
+        "location": "BARCELONA/MILANO/ WORLDWIDE",
+        "inquiries": "Commissions and inquiries {email}",
+        "instagram": "{'@'}ALBATOMICO"
+    },
+    "invert": {
+        "toggle": "⚡️",
+        "label": "Invert the colours"
+    },
+    "photo": {
+        "alt": "Photography by Alba Tomico"
+    }
+}

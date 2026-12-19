@@ -1,7 +1,7 @@
 {
-  "name": "@monorepo/configs",
-  "version": "0.0.18",
-  "description": "shared ESLint, Vitest, Playwright and tsconfig presets",
+  "name": "@joinery/configs",
+  "version": "0.0.19",
+  "description": "shared ESLint, Vitest, Playwright and tsconfig presets, and an Nx plugin",
   "private": true,
   "author": "Xifré Font",
   "license": "ISC",
@@ -11,9 +11,11 @@
       "import": "./src/index.ts"
     },
     "./playwright/setup/server": "./src/playwright/setup/server.ts",
+    "./playwright/setup/vendors": "./src/playwright/setup/vendors.ts",
     "./playwright/utils/a11y": "./src/playwright/utils/a11y.ts",
     "./playwright/utils/i18n": "./src/playwright/utils/i18n.ts",
     "./playwright/utils/test": "./src/playwright/utils/test.ts",
+    "./vitest/utils/budget": "./src/vitest/utils/budget.ts",
     "./vitest/utils/nitro": "./src/vitest/utils/nitro.ts",
     "./vitest/utils/nuxt": "./src/vitest/utils/nuxt.ts",
     "./tsconfig/*": "./src/tsconfig/*"
@@ -37,6 +39,7 @@
     "@eslint/js": "^10.0.1",
     "@intlify/eslint-plugin-vue-i18n": "^4.5.1",
     "@nuxt/test-utils": "^4.3.2",
+    "@nx/devkit": "24.0.6",
     "@nx/eslint-plugin": "24.0.6",
     "@playwright/test": "catalog:",
     "@types/node": "catalog:",
@@ -53,6 +56,7 @@
     "eslint-plugin-vue": "^10.9.1",
     "globals": "^17.6.0",
     "h3": "^1.15.11",
+    "msw": "^3.0.1",
     "typescript": "catalog:",
     "typescript-eslint": "^8.60.0",
     "vitest": "catalog:",
@@ -64,6 +68,7 @@
     "@nuxt/test-utils": "^4.3.2",
     "@playwright/test": "catalog:",
     "@vue/test-utils": "^2.4.11",
+    "msw": "^3.0.1",
     "vue": "catalog:"
   },
   "peerDependenciesMeta": {
@@ -74,6 +79,9 @@
       "optional": true
     },
     "@vue/test-utils": {
+      "optional": true
+    },
+    "msw": {
       "optional": true
     },
     "vue": {

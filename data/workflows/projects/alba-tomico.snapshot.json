@@ -1,0 +1,403 @@
+{
+    "syncedAt": "2026-12-07T15:03:06.355Z",
+    "milestone": "Alba Tomico",
+    "issues": [
+        {
+            "number": 544,
+            "title": "404 and error pages, App scaffold",
+            "url": "https://github.com/xfontr/joinery/issues/544",
+            "state": "closed",
+            "reason": "completed",
+            "caps": [
+                "app-scaffold",
+                "error-pages"
+            ],
+            "createdAt": "2026-11-27T23:37:10Z",
+            "closedAt": "2026-11-28T00:40:39.090Z",
+            "activity": [
+                "2026-11-28",
+                "2026-11-28"
+            ],
+            "blockedBy": [],
+            "branch": true,
+            "pr": false,
+            "owner": false,
+            "complexity": 5
+        },
+        {
+            "number": 545,
+            "title": "Visual baseline and bug inventory, ImageKit content model",
+            "url": "https://github.com/xfontr/joinery/issues/545",
+            "state": "closed",
+            "reason": "completed",
+            "caps": [
+                "imagekit-content-model",
+                "visual-baseline"
+            ],
+            "createdAt": "2026-11-27T23:37:21Z",
+            "closedAt": "2026-11-29T19:02:44.700Z",
+            "activity": [
+                "2026-11-28",
+                "2026-11-28",
+                "2026-11-28",
+                "2026-11-28",
+                "2026-11-29",
+                "2026-11-29"
+            ],
+            "blockedBy": [],
+            "branch": false,
+            "pr": false,
+            "owner": false,
+            "complexity": 15
+        },
+        {
+            "number": 546,
+            "title": "Layouts, navigation and menu, Landing and contact, Work and travel grids",
+            "url": "https://github.com/xfontr/joinery/issues/546",
+            "state": "closed",
+            "reason": "completed",
+            "caps": [
+                "grid-views",
+                "landing-contact",
+                "shell-and-menu"
+            ],
+            "createdAt": "2026-11-28T00:24:41Z",
+            "closedAt": "2026-11-29T18:04:41.208Z",
+            "activity": [
+                "2026-11-28",
+                "2026-11-28",
+                "2026-11-28",
+                "2026-11-28",
+                "2026-11-28"
+            ],
+            "blockedBy": [
+                {
+                    "number": 544,
+                    "open": false,
+                    "closedAt": "2026-11-28T00:40:39.090Z"
+                }
+            ],
+            "branch": false,
+            "pr": false,
+            "owner": false,
+            "complexity": 16
+        },
+        {
+            "number": 547,
+            "title": "Editorial and still-life scatter",
+            "url": "https://github.com/xfontr/joinery/issues/547",
+            "state": "closed",
+            "reason": "completed",
+            "caps": [
+                "scatter-layout"
+            ],
+            "createdAt": "2026-11-28T00:24:52Z",
+            "closedAt": "2026-11-29T18:31:25.581Z",
+            "activity": [
+                "2026-11-28",
+                "2026-11-28",
+                "2026-11-29",
+                "2026-11-29"
+            ],
+            "blockedBy": [
+                {
+                    "number": 546,
+                    "open": false,
+                    "closedAt": "2026-11-29T18:04:41.208Z"
+                }
+            ],
+            "branch": false,
+            "pr": false,
+            "owner": false,
+            "complexity": 8
+        },
+        {
+            "number": 548,
+            "title": "Project gallery",
+            "url": "https://github.com/xfontr/joinery/issues/548",
+            "state": "closed",
+            "reason": "completed",
+            "caps": [
+                "project-page"
+            ],
+            "createdAt": "2026-11-28T00:25:04Z",
+            "closedAt": "2026-11-29T18:59:44.332Z",
+            "activity": [
+                "2026-11-28",
+                "2026-11-28",
+                "2026-11-29"
+            ],
+            "blockedBy": [
+                {
+                    "number": 546,
+                    "open": false,
+                    "closedAt": "2026-11-29T18:04:41.208Z"
+                }
+            ],
+            "branch": false,
+            "pr": false,
+            "owner": false,
+            "complexity": 3
+        },
+        {
+            "number": 549,
+            "title": "GSAP transitions",
+            "url": "https://github.com/xfontr/joinery/issues/549",
+            "state": "closed",
+            "reason": "completed",
+            "caps": [
+                "motion"
+            ],
+            "createdAt": "2026-11-28T00:25:17Z",
+            "closedAt": "2026-11-30T21:31:14Z",
+            "activity": [
+                "2026-11-30",
+                "2026-11-30",
+                "2026-11-30",
+                "2026-11-30",
+                "2026-11-30",
+                "2026-11-30",
+                "2026-11-30",
+                "2026-11-30",
+                "2026-11-30",
+                "2026-11-30",
+                "2026-11-30",
+                "2026-11-30",
+                "2026-11-30",
+                "2026-11-30",
+                "2026-11-30",
+                "2026-11-30"
+            ],
+            "blockedBy": [
+                {
+                    "number": 546,
+                    "open": false,
+                    "closedAt": "2026-11-29T18:04:41.208Z"
+                },
+                {
+                    "number": 547,
+                    "open": false,
+                    "closedAt": "2026-11-29T18:31:25.581Z"
+                },
+                {
+                    "number": 548,
+                    "open": false,
+                    "closedAt": "2026-11-29T18:59:44.332Z"
+                }
+            ],
+            "branch": false,
+            "pr": true,
+            "owner": false,
+            "complexity": 13
+        },
+        {
+            "number": 556,
+            "title": "ImageKit vendor",
+            "url": "https://github.com/xfontr/joinery/issues/556",
+            "state": "closed",
+            "reason": "completed",
+            "caps": [
+                "imagekit-vendor"
+            ],
+            "createdAt": "2026-11-29T19:07:00Z",
+            "closedAt": "2026-11-29T19:25:38.495Z",
+            "activity": [],
+            "blockedBy": [],
+            "branch": true,
+            "pr": false,
+            "owner": false,
+            "complexity": 8
+        },
+        {
+            "number": 557,
+            "title": "CI build, previews and rebuilds",
+            "url": "https://github.com/xfontr/joinery/issues/557",
+            "state": "closed",
+            "reason": "completed",
+            "caps": [
+                "ci-deploy"
+            ],
+            "createdAt": "2026-11-29T19:07:19Z",
+            "closedAt": "2026-11-29T20:22:03.736Z",
+            "activity": [
+                "2026-11-29",
+                "2026-11-29",
+                "2026-11-29",
+                "2026-11-29",
+                "2026-11-29",
+                "2026-11-29",
+                "2026-11-29"
+            ],
+            "blockedBy": [],
+            "branch": false,
+            "pr": false,
+            "owner": false,
+            "complexity": 8
+        },
+        {
+            "number": 564,
+            "title": "Bring Alba Tomico in line with huella-legal before the ImageKit work",
+            "url": "https://github.com/xfontr/joinery/issues/564",
+            "state": "closed",
+            "reason": "completed",
+            "caps": [
+                "architecture-review"
+            ],
+            "createdAt": "2026-11-29T21:46:22Z",
+            "closedAt": "2026-11-29T21:49:27.395Z",
+            "activity": [
+                "2026-11-29",
+                "2026-11-29",
+                "2026-11-29",
+                "2026-11-29"
+            ],
+            "blockedBy": [],
+            "branch": true,
+            "pr": false,
+            "owner": false,
+            "complexity": null
+        },
+        {
+            "number": 566,
+            "title": "Images from ImageKit",
+            "url": "https://github.com/xfontr/joinery/issues/566",
+            "state": "closed",
+            "reason": "completed",
+            "caps": [
+                "images"
+            ],
+            "createdAt": "2026-11-29T22:14:08Z",
+            "closedAt": "2026-11-29T22:33:28.024Z",
+            "activity": [],
+            "blockedBy": [],
+            "branch": true,
+            "pr": false,
+            "owner": false,
+            "complexity": 5
+        },
+        {
+            "number": 573,
+            "title": "Cutover runbook",
+            "url": "https://github.com/xfontr/joinery/issues/573",
+            "state": "closed",
+            "reason": "not_planned",
+            "caps": [
+                "cutover-runbook"
+            ],
+            "createdAt": "2026-11-30T21:32:28Z",
+            "closedAt": "2026-12-07T14:55:32Z",
+            "activity": [],
+            "blockedBy": [
+                {
+                    "number": 575,
+                    "open": false,
+                    "closedAt": "2026-11-30T22:02:26.639Z"
+                }
+            ],
+            "branch": false,
+            "pr": false,
+            "owner": false,
+            "complexity": 2
+        },
+        {
+            "number": 574,
+            "title": "[OWNER] Review the build as a whole",
+            "url": "https://github.com/xfontr/joinery/issues/574",
+            "state": "closed",
+            "reason": "completed",
+            "caps": [
+                "build-review"
+            ],
+            "createdAt": "2026-11-30T21:32:40Z",
+            "closedAt": "2026-11-30T21:40:33Z",
+            "activity": [],
+            "blockedBy": [
+                {
+                    "number": 572,
+                    "open": false,
+                    "closedAt": "2026-11-30T21:40:31Z"
+                }
+            ],
+            "branch": false,
+            "pr": false,
+            "owner": true,
+            "complexity": 3
+        },
+        {
+            "number": 575,
+            "title": "Docs brought up to date, SEO basics, image quality and render modes",
+            "url": "https://github.com/xfontr/joinery/issues/575",
+            "state": "closed",
+            "reason": "completed",
+            "caps": [
+                "docs-update",
+                "seo-performance"
+            ],
+            "createdAt": "2026-11-30T21:41:07Z",
+            "closedAt": "2026-11-30T22:02:26.639Z",
+            "activity": [
+                "2026-11-30",
+                "2026-11-30",
+                "2026-11-30"
+            ],
+            "blockedBy": [],
+            "branch": true,
+            "pr": false,
+            "owner": false,
+            "complexity": 10
+        },
+        {
+            "number": 576,
+            "title": "[OWNER] Approve the release",
+            "url": "https://github.com/xfontr/joinery/issues/576",
+            "state": "closed",
+            "reason": "completed",
+            "caps": [
+                "go-live"
+            ],
+            "createdAt": "2026-11-30T21:41:22Z",
+            "closedAt": "2026-12-07T14:55:34Z",
+            "activity": [],
+            "blockedBy": [
+                {
+                    "number": 573,
+                    "open": false,
+                    "closedAt": "2026-12-07T14:55:32Z"
+                },
+                {
+                    "number": 575,
+                    "open": false,
+                    "closedAt": "2026-11-30T22:02:26.639Z"
+                }
+            ],
+            "branch": false,
+            "pr": false,
+            "owner": true,
+            "complexity": 1
+        },
+        {
+            "number": 617,
+            "title": "Photos load slowly and the landing flip stalls, worst in Safari",
+            "url": "https://github.com/xfontr/joinery/issues/617",
+            "state": "closed",
+            "reason": "completed",
+            "caps": [
+                "seo-performance"
+            ],
+            "createdAt": "2026-12-04T18:22:56Z",
+            "closedAt": "2026-12-04T18:24:34.521Z",
+            "activity": [
+                "2026-12-04",
+                "2026-12-04",
+                "2026-12-04",
+                "2026-12-04"
+            ],
+            "blockedBy": [],
+            "branch": true,
+            "pr": false,
+            "owner": false,
+            "complexity": null
+        }
+    ],
+    "noMilestone": []
+}

@@ -1,6 +1,6 @@
 import { defineEventHandler } from "h3";
-import { projectCard } from "../../../shared/workflows.ts";
-import { loadWorkflows } from "../../utils/workflows.ts";
+import { projectCard } from "#layers/workflows/shared/workflows.ts";
+import { loadWorkflows } from "#layers/workflows/server/utils/workflows.ts";
 
 /** Each project folder's workflows, for the tab this layer adds to the catalog's project pages. */
 export default defineEventHandler(async () => {

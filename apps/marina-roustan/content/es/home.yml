@@ -1,0 +1,36 @@
+areas:
+  - title: Gestión del estrés
+    body: Atrapado en el impasse de nuestra era, la del algoritmo de Google y del pronóstico de la soledad, el ser humano ya no puede escapar.
+  - title: Problemas de ansiedad
+    body: La era moderna se halla repleta de exigencias, deberes, frustraciones y mandatos, lo que provoca que a menudo nos sintamos abocados a una sobreadaptación enfermiza.
+  - title: Problemas de pareja
+    body: Si la aspiración a la felicidad se alcanza, en su plenitud, con la convivencia en el amor, entonces hay que entender que el matrimonio da esta oportunidad de amar y ser amado.
+  - title: Ayuda contra el cáncer
+    body: Llevo más de 15 años realizando terapias individuales y en grupo para afrontar las consecuencias psicológicas de sufrir cáncer.
+  - title: Psiconeuroinmunología
+    body: Las interacciones entre la mente y el sistema inmune. Consideramos la salud como una armonización biopsicológica.
+  - title: Trastorno postraumático (TEPT)
+    body: Se desarrolla tras experimentar un trauma. Es mejor tratar la sintomatología para que no se cronifique en el tiempo.
+services:
+  - title: Terapia individual
+    lead: Relación asistencial calibrada en el paciente.
+    body: Interrelacionar los aspectos psíquicos, sociales, personales y éticos que concurren en el paciente, y garantizar el mejor tratamiento basado en la evidencia y la subjetividad.
+    image: /media/servicios/individual.png
+  - title: Terapia grupal
+    lead: Una oportunidad única y privilegiada por medio de la palabra y de la comunicación, de cuidar de uno mismo y de los demás, mejorar su vida y ser más feliz.
+    body: En un mundo donde las personas pierden sus puntales y sus pilares devienen borrosos, la pasarela grupal se vislumbra como la única salida firme y segura para volver a focalizar las energías dispersas.
+    image: /media/servicios/grupal.png
+  - title: Coordinación de parentalidad
+    lead: Con la Coordinación de Parentalidad aliviamos el peso que cargan los tribunales, y ayudamos a los niños inmersos entre sus padres.
+    body: El trabajo del Coordinador de Parentalidad consiste en gestionar el conflicto, enseñar recursos, y contener la parte emocional duramente afectada, necesitando de destreza, sensibilidad y conocimiento del desarrollo infantil.
+    image: /media/servicios/parentalidad.png
+testimonials:
+  - name: Roser Vidal
+    lang: es
+    text: Excelente profesional, sumamente empática y rigurosa con su trabajo. Hace tiempo que acudo a su consulta y representa para mí un gran apoyo, psicológico y humano. Gran psicóloga, gran persona, muy humana.
+  - name: Joan Llibre
+    lang: es
+    text: Llevo años realizando terapia con la Dra. Roustan. El proceso ha ido tan bien que he querido seguir para afrontar otros retos de mi vida, y estoy muy satisfecho con la evolución. Sin duda una terapeuta altamente recomendable.
+  - name: Marie-Eve Mounier
+    lang: fr
+    text: Une grande professionnelle, avec beaucoup d’expérience, qui sait accompagner sur le chemin de la vie et aide à découvrir les forces en nous qui nous permettent de surmonter tous les obstacles.

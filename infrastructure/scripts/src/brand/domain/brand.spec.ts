@@ -126,7 +126,7 @@ describe("summarise", () => {
 });
 
 describe("brandTable", () => {
-    it("prints the six ingredients DESIGN.md's brand table needs, with Tone left for a person", () => {
+    it("prints the six ingredients the brand table needs, with Tone left for a person", () => {
         const summary = summarise([
             sample({ tag: "body", background: CREAM, area: 1280 * 3000 }),
             sample({ tag: "h1", isHeading: true, fontFamily: "Playfair Display", textChars: 50 }),

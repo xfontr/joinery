@@ -54,6 +54,22 @@ capabilities:
       - text: The developer portal shipped with neither page because no block in its map named them.
         issues: [505]
 
+  - id: color-modes
+    stage: build
+    title: Light and dark themes
+    complexity: 5
+    dependsOn: [scope-signoff]
+    optional: true
+    default: false
+    summary: A second set of colour roles and a visible theme toggle. Off, the app ships one theme with Nuxt UI's colour mode switched off.
+    reuse: { plan: method, from: apps/developer-portal/app/layouts/default.vue }
+    doneWhen:
+      - "`pnpm brand:contrast` passes for every text-on-surface pair in both themes."
+      - A visible toggle switches the theme on every page, and the choice survives a reload; the system setting only picks the first visit's theme.
+    lessons:
+      - text: The portfolio shipped a light and a dark theme nobody asked for, switching with the OS and with no toggle, because no block made the theme count a decision.
+        issues: [667]
+
   - id: build-review
     stage: ship
     kind: owner
@@ -76,6 +92,19 @@ capabilities:
       - title: "[OWNER] Review the build as a whole"
         criteria:
           - The overview is linked in a comment, and every change asked for is filed or settled.
+
+  - id: ai-review
+    stage: ship
+    title: AI design and copy review
+    complexity: 3
+    optional: true
+    default: true
+    dependsOn: [build-review]
+    summary: Every screen through Impeccable for design and every user-facing string through no-ai-slop for copy; off for a project with neither.
+    reuse: { plan: method, from: docs/decisions/0043-impeccable-for-ai-made-designs.md }
+    doneWhen:
+      - The Impeccable detector has scanned every screen the build touched at 390 and 1280 px, and its findings are listed for you; only the ones you accept are fixed or filed.
+      - Every user-facing string the build wrote has been through no-ai-slop's detect mode, and each pattern it names is listed with its line for you to accept or keep.
 
   - id: docs-update
     stage: ship

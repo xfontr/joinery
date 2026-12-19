@@ -1,4 +1,4 @@
-import { vitest } from "@monorepo/configs";
+import { vitest } from "@joinery/configs";
 
 // A tracker ID in a local .env boots the cookie banner in every spec, and dotenv never overrides
 // a var that is already set
@@ -17,7 +17,6 @@ export default vitest.createNuxtConfig({
         "layers/interest/app/{schemas,utils}/**/*.spec.ts",
         "layers/tracking/app/utils/consentTranslation.spec.ts",
     ],
-    setupFiles: ["./vitest.setup.ts"],
+    blankMessages: true,
     coverageExclude: ["**/app/pages/**", "**/__mocks__/**"],
-    thresholds: { lines: 97, statements: 97, functions: 95, branches: 93 },
 });

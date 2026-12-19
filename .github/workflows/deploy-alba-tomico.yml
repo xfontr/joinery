@@ -1,0 +1,32 @@
+name: Deploy / Alba Tomico
+
+# An ImageKit upload rebuilds through the Netlify project's build hook, not through this workflow.
+on:
+    push:
+        branches: [master]
+    pull_request:
+    # A photo deleted in ImageKit fires no build hook, so the prerendered pages would keep it.
+    schedule:
+        - cron: "0 5 */3 * *"
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: deploy-alba-tomico-${{ github.event.pull_request.number || 'production' }}
+    cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+    alba-tomico:
+        permissions:
+            contents: read
+            deployments: write
+        uses: ./.github/workflows/shared-deploy-nuxt-site.yml
+        with:
+            app: alba-tomico
+            site-id: ${{ vars.ALBA_TOMICO_NETLIFY_SITE_ID }}
+        secrets:
+            NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+            # A GitHub secret, so Actions masks the key wherever it reaches this public log.
+            BUILD_SECRETS: NUXT_CONTENT_VENDOR_OPTIONS_PRIVATE_KEY=${{ secrets.ALBA_TOMICO_IMAGEKIT_PRIVATE_KEY }}

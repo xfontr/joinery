@@ -9,10 +9,19 @@ const boundaries: object = {
             {
                 allow: [],
                 // Browsers lazy-load it while servers import `/node`, which crashes this check
-                checkDynamicDependenciesExceptions: ["@monorepo/observability"],
+                checkDynamicDependenciesExceptions: ["@joinery/observability"],
                 depConstraints: [
                     {
                         sourceTag: "type:app",
+                        onlyDependOnLibsWithTags: [
+                            "type:nuxt",
+                            "type:integration",
+                            "type:observability",
+                            "type:config",
+                        ],
+                    },
+                    {
+                        sourceTag: "type:nuxt",
                         onlyDependOnLibsWithTags: [
                             "type:integration",
                             "type:observability",
@@ -26,12 +35,24 @@ const boundaries: object = {
                     { sourceTag: "type:config", onlyDependOnLibsWithTags: [] },
                     { sourceTag: "scope:shared", onlyDependOnLibsWithTags: ["scope:shared"] },
                     {
+                        sourceTag: "scope:alba-tomico",
+                        onlyDependOnLibsWithTags: ["scope:alba-tomico", "scope:shared"],
+                    },
+                    {
                         sourceTag: "scope:huella-legal",
                         onlyDependOnLibsWithTags: ["scope:huella-legal", "scope:shared"],
                     },
                     {
                         sourceTag: "scope:marina-roustan",
                         onlyDependOnLibsWithTags: ["scope:marina-roustan", "scope:shared"],
+                    },
+                    {
+                        sourceTag: "scope:portfolio",
+                        onlyDependOnLibsWithTags: ["scope:portfolio", "scope:shared"],
+                    },
+                    {
+                        sourceTag: "scope:testimonios",
+                        onlyDependOnLibsWithTags: ["scope:testimonios", "scope:shared"],
                     },
                     {
                         sourceTag: "scope:internal",

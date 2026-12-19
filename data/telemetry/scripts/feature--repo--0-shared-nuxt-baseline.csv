@@ -1,0 +1,3 @@
+at,script,command,target,flags,area,caller,exit,outcome,error,ms
+2026-12-02,map,,,,repo,claude-code,0,ok,,145
+2026-12-02,invariants,,,,repo,claude-code,0,ok,,304

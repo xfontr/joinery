@@ -1,5 +1,5 @@
 import { createError, defineEventHandler, getRequestHeader, readBody } from "h3";
-import { applyEdit } from "../../utils/workflows.ts";
+import { applyEdit } from "#layers/workflows/server/utils/workflows.ts";
 
 /** The deployed site is a static prerender with no server, so this only ever answers under `nuxt dev`. */
 export default defineEventHandler(async (event) => {

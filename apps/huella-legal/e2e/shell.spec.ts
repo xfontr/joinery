@@ -1,6 +1,6 @@
 import type { Page } from "@playwright/test";
-import { axeViolations } from "@monorepo/configs/playwright/utils/a11y";
-import { expect, NOT_FOUND_DOCUMENT, test } from "@monorepo/configs/playwright/utils/test";
+import { axeViolations } from "@joinery/configs/playwright/utils/a11y";
+import { expect, NOT_FOUND_DOCUMENT, test } from "@joinery/configs/playwright/utils/test";
 import { t } from "./copy.ts";
 import { SUBJECT } from "./fakes.ts";
 
@@ -174,30 +174,26 @@ test.describe("the not-found page", () => {
     });
 });
 
-test(
-    "a tap on the menu before the page hydrates still opens it once the app wakes",
-    { tag: "@mobile" },
-    async ({ page, baseURL }) => {
-        let release = () => {};
-        const held = new Promise<void>((resolve) => (release = resolve));
-
-        await page.route("**/_nuxt/*.js", async (route) => {
-            await held;
-            await route.continue();
-        });
-
-        // The frame's goto, since the fixture's `page.goto` waits for a hydration the held JS blocks
-        await page.mainFrame().goto(`${baseURL}/`, { waitUntil: "domcontentloaded" });
-        await page.getByRole("button", { name: "Abrir menú" }).click();
-        release();
-
-        await expect(page.getByRole("dialog", { name: t("app.header.menu.title") })).toBeVisible();
-    },
-);
-
 test("the open mobile menu has no WCAG AA violations", { tag: "@mobile" }, async ({ page }) => {
     await page.goto("/");
     await openMenu(page);
 
     expect(await axeViolations(page)).toEqual([]);
 });
+
+test(
+    "a page change tells a screen reader which page it reached",
+    { tag: "@desktop" },
+    async ({ page }) => {
+        await page.goto("/");
+
+        await page
+            .getByRole("banner")
+            .getByRole("navigation", { name: t("app.header.nav.label") })
+            .getByRole("link", { name: "Publicaciones" })
+            .click();
+        await expect(page).toHaveURL(/\/publicaciones\/$/);
+
+        await expect(page.getByRole("status")).toContainText(t("publications.title"));
+    },
+);

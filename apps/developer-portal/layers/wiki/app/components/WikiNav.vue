@@ -8,16 +8,16 @@
                 {{ section.label }}
             </div>
 
-            <div v-for="group in section.groups" :key="group.key" class="flex flex-col">
+            <div
+                v-for="{ group, sole, open, overview } in groupsOf[section.id]"
+                :key="group.key"
+                class="flex flex-col"
+            >
                 <NuxtLink
-                    v-if="soleEntry(group)"
-                    :to="`/wiki${soleEntry(group)?.path}`"
+                    v-if="sole"
+                    :to="`/wiki${sole.path}`"
                     class="flex items-center gap-1 rounded-md px-2 py-1 font-mono text-xs transition-colors hover:bg-elevated/50"
-                    :class="
-                        soleEntry(group)?.path === current
-                            ? 'bg-elevated text-primary'
-                            : 'text-muted'
-                    "
+                    :class="sole.path === current ? 'bg-elevated text-primary' : 'text-muted'"
                 >
                     <span class="size-3 shrink-0" />
                     <span class="flex-1 truncate">{{ group.label }}</span>
@@ -33,18 +33,14 @@
                         @click="toggle(section, group)"
                     >
                         <UIcon
-                            :name="
-                                isOpen(section, group)
-                                    ? 'i-lucide-chevron-down'
-                                    : 'i-lucide-chevron-right'
-                            "
+                            :name="open ? 'i-lucide-chevron-down' : 'i-lucide-chevron-right'"
                             class="size-3 text-dimmed"
                         />
                     </button>
 
                     <NuxtLink
-                        v-if="overviewPath(group)"
-                        :to="`/wiki${overviewPath(group)}`"
+                        v-if="overview"
+                        :to="`/wiki${overview}`"
                         class="flex-1 truncate font-mono transition-colors hover:text-primary"
                     >
                         {{ group.label }}
@@ -60,9 +56,7 @@
                 </div>
 
                 <NuxtLink
-                    v-for="entry in isOpen(section, group) && !soleEntry(group)
-                        ? group.entries
-                        : []"
+                    v-for="entry in open && !sole ? group.entries : []"
                     :key="entry.path"
                     :to="`/wiki${entry.path}`"
                     class="flex items-center gap-2 rounded-md py-1 pr-2 pl-6 transition-colors hover:bg-elevated/50"
@@ -115,6 +109,20 @@ const isOpen = (section: WikiSection, group: WikiGroup): boolean => {
 
     return toggled.value.has(key) ? !isDefault : isDefault;
 };
+
+const groupsOf = computed(() =>
+    Object.fromEntries(
+        sections.map((section) => [
+            section.id,
+            section.groups.map((group) => ({
+                group,
+                sole: soleEntry(group),
+                open: isOpen(section, group),
+                overview: overviewPath(group),
+            })),
+        ]),
+    ),
+);
 
 const toggle = (section: WikiSection, group: WikiGroup): void => {
     const key = `${section.id}/${group.key}`;

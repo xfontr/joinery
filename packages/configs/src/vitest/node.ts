@@ -1,25 +1,24 @@
 import { fileURLToPath } from "node:url";
 import { configDefaults, coverageConfigDefaults, defineConfig } from "vitest/config";
 import type { CoverageOptions } from "vitest/node";
+import { localBudget } from "./utils/budget.ts";
 
-// A `globalSetup` path resolves against the consuming project's root, never against this file.
-const prepareNuxt = fileURLToPath(new URL("./setup/prepareNuxt.mjs", import.meta.url));
 const consoleGuard = fileURLToPath(new URL("./setup/consoleGuard.ts", import.meta.url));
 
-interface NodeConfigOptions {
-    thresholds?: CoverageOptions["thresholds"];
-}
+export const maxWorkers = process.env.CI ? undefined : localBudget().workers;
 
-/** A project's thresholds, unless the run only collects coverage for the developer portal's page. */
-export const gated = (thresholds: CoverageOptions["thresholds"]) =>
-    process.env.COVERAGE_THRESHOLDS === "off" ? undefined : thresholds;
+const FLOOR = { lines: 40, statements: 40, functions: 40, branches: 40 };
 
-const createNodeConfig = ({ thresholds }: NodeConfigOptions = {}) =>
+/** The floor, unless the run only collects coverage for the developer portal's page. */
+export const gated = (): CoverageOptions["thresholds"] =>
+    process.env.COVERAGE_THRESHOLDS === "off" ? undefined : FLOOR;
+
+const createNodeConfig = () =>
     defineConfig({
         test: {
             globals: false,
-            exclude: [...configDefaults.exclude, "dist/**/*"],
-            globalSetup: [prepareNuxt],
+            maxWorkers,
+            exclude: [...configDefaults.exclude, "dist/**/*", "e2e/**/*"],
             setupFiles: [consoleGuard],
             coverage: {
                 provider: "v8",
@@ -43,7 +42,7 @@ const createNodeConfig = ({ thresholds }: NodeConfigOptions = {}) =>
                     "**/*.stories.ts",
                 ],
                 reporter: ["text", "html", "clover", "json", "json-summary", "lcov"],
-                thresholds: gated(thresholds),
+                thresholds: gated(),
             },
         },
         plugins: [],

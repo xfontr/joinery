@@ -34,13 +34,28 @@ jobs:
               env:
                   INVARIANTS_BASE: ${{ github.event_name == 'pull_request' && env.NX_BASE || '' }}
 
+            # Whole-repo too: a link breaks when its target moves, in a commit that touches no markdown
+            - run: pnpm docs:verify
+
             # Whole-workspace too: an export goes unused when its last importer changes, not itself
             - run: pnpm unused:check
 
-            # Coverage rather than plain tests, so a project falling below its thresholds fails here
-            - run: pnpm exec nx affected --base="$NX_BASE" --head="$NX_HEAD" -t lint typecheck test:coverage build
+            # A PR restores only its own entries or master's, so a PR can never poison master's cache
+            - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+              with:
+                  path: .nx/cache
+                  key: nx-${{ github.sha }}
+                  restore-keys: nx-
+
+            # Coverage rather than plain tests, so a project falling below the 40% floor fails here
+            - run: pnpm exec nx affected --base="$NX_BASE" --head="$NX_HEAD" -t lint typecheck test:coverage
               env:
-                  NX_CLOUD_ACCESS_TOKEN: ${{ secrets.NX_CLOUD_ACCESS_TOKEN }}
+                  NX_MAX_CACHE_SIZE: 2GB
+
+            # After the specs, since `nuxi build` clears the `.nuxt` whose tsconfig a running spec reads
+            - run: pnpm exec nx affected --base="$NX_BASE" --head="$NX_HEAD" -t build
+              env:
+                  NX_MAX_CACHE_SIZE: 2GB
 
     e2e:
         runs-on: ubuntu-latest
@@ -60,9 +75,17 @@ jobs:
               with:
                   main-branch-name: master
 
+            - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+              with:
+                  path: .nx/cache
+                  key: nx-${{ github.sha }}-e2e
+                  restore-keys: |
+                      nx-${{ github.sha }}
+                      nx-
+
             - run: pnpm exec nx affected --base="$NX_BASE" --head="$NX_HEAD" -t test:e2e
               env:
-                  NX_CLOUD_ACCESS_TOKEN: ${{ secrets.NX_CLOUD_ACCESS_TOKEN }}
+                  NX_MAX_CACHE_SIZE: 2GB
 
             - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
               if: failure()
@@ -71,8 +94,39 @@ jobs:
                   # Off by default, and it would drop .playwright/ with each failure's error-context.md
                   include-hidden-files: true
                   path: |
+                      apps/alba-tomico/.playwright
                       apps/huella-legal/.playwright
                       apps/marina-roustan/.playwright
+                      apps/portfolio/.playwright
+                      apps/testimonios/.playwright
+                      apps/wp-editor/.playwright
+                      packages/nuxt/.playwright
+
+    # PRs run only affected projects, so a red master push run reaches nobody unless it opens an issue.
+    master-health:
+        if: always() && github.event_name == 'push'
+        needs: [checks, e2e]
+        runs-on: ubuntu-latest
+        permissions:
+            issues: write
+        steps:
+            - env:
+                  GH_TOKEN: ${{ github.token }}
+                  GH_REPO: ${{ github.repository }}
+                  RESULT: ${{ contains(needs.*.result, 'failure') && 'failure' || 'success' }}
+                  RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+              run: |
+                  title="master CI is red"
+                  open=$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number // empty')
+                  if [ "$RESULT" = failure ]; then
+                      if [ -n "$open" ]; then
+                          gh issue comment "$open" --body "Still red: $RUN_URL"
+                      else
+                          gh issue create --title "$title" --label bug --label repo --body "A push run on master failed: $RUN_URL"
+                      fi
+                  elif [ -n "$open" ]; then
+                      gh issue close "$open" --comment "Green again: $RUN_URL"
+                  fi
 
     # Needs a base ref to diff against, so it's meaningless on a push to master.
     dependency-review:
@@ -87,7 +141,7 @@ jobs:
                   persist-credentials: false
 
             # Fails only on what the PR adds, so an advisory already on master never blocks it
-            - uses: actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294 # v5.0.0
+            - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
               with:
                   fail-on-severity: high
                   comment-summary-in-pr: always

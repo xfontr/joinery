@@ -1,5 +1,5 @@
-import { withSetup } from "@monorepo/configs/vitest/utils/nuxt";
-import { fakeAsset, fakeAuthor } from "@monorepo/content/testing";
+import { withSetup } from "@joinery/configs/vitest/utils/nuxt";
+import { fakeAsset, fakeAuthor } from "@joinery/content/testing";
 import { mockNuxtImport, registerEndpoint } from "@nuxt/test-utils/runtime";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useArticle } from "./useArticle";
@@ -110,15 +110,6 @@ describe("useArticle", () => {
     });
 
     describe("author counts", () => {
-        it("reads them lazily under a key of their own", async () => {
-            await setUp();
-
-            expect(nuxt.fetches.get("/api/authors")).toMatchObject({
-                key: "author-counts",
-                lazy: true,
-            });
-        });
-
         it("server-renders them, so a prerendered article carries them in its payload", async () => {
             await setUp();
 

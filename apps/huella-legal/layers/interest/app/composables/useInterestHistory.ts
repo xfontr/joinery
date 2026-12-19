@@ -1,7 +1,7 @@
 import { useLocalStorage } from "@vueuse/core";
 import * as v from "valibot";
-import { interestEntrySchema } from "../schemas/interestEntry";
-import type { InterestEntry } from "../types/InterestEntry";
+import { interestEntrySchema } from "#layers/interest/app/schemas/interestEntry";
+import type { InterestEntry } from "#layers/interest/app/types/InterestEntry";
 
 const STORAGE_KEY = "huella-legal:interest-history";
 

@@ -1,6 +1,6 @@
 ---
 name: project-workflow
-description: Run a multi-ticket effort (a site rebuild, a new site, a launch) through docs/workflows — start a project from a template, file a block of the map as GitHub tickets with blocked-by links once nothing it needs is undecided, place unsorted tickets, sync, and answer "where are we" or "what can I take". Use when asked to start, plan, ticket, organise or report on a project tracked on the portal's Workflows page, or to build a new website or redesign or rebuild an existing one.
+description: Run a multi-ticket effort (a site rebuild, a new site, a launch) through docs/workflows: start, file, place, sync and report. Use when asked to start, plan, ticket, organise or report on a project tracked on the portal's Workflows page, to answer "where are we" or "what can I take", or to build a new website or redesign or rebuild an existing one.
 ---
 
 # Running a project through a workflow
@@ -11,53 +11,61 @@ to do things in and the traps.
 
 ## 0. Answering "where are we" and "what can I take"
 
-Run `pnpm workflow:next <id>`. It reads GitHub live and prints *Waiting on you*, *Ready* (most
-unblocking first), *In flight* and *Blocked*. Don't answer from memory, git log or an old snapshot.
-Report it in three lines: what waits on the user, the top of the ready list, and the blocked count.
-For the picture, run `pnpm workflow:sync <id>` and point the user at `/workflows/<id>` in the portal.
+Run `pnpm workflow:next <id>`, which reads GitHub live; never answer from memory or an old
+snapshot. Report three lines: what waits on the user, the top of *Ready*, the blocked count. For
+the picture, `pnpm workflow:sync <id>` and `/workflows/<id>` in the portal. A *Can file now*
+section gets filed before answering (step 2). Never tune anything to how many agents are running.
 
-Never tune anything to how many agents are running. The ready list is the same for one agent or a
-hundred. A *Can file now* section means blocks sit unfiled while agents could take them: file them
-before answering (step 2).
+## 0.5 When a ticket ships
+
+Once a workflow ticket's PR is open with auto-merge armed, or merged, close the turn with this
+report from `pnpm workflow:next <id>`. Until the merge lands, name what it will open.
+
+```md
+✅ #584 Page shell is done — PR #614, merged.
+
+**Next:** #585 Shell, contact, errors — fresh agent.
+**In parallel:** #585 + #587. Hold #586 until the pages it sweeps exist.
+```
+
+- **Next** is the top of *Ready*, the one that unblocks most. Recommend **this session** only when
+  that ticket was blocked by the one that just shipped, builds on the files it touched, and the
+  session is still short. Otherwise, and for every parallel ticket, recommend a **fresh agent**:
+  `/ship-issue <n>` or `start-issue` in a new session, each parallel one in its own worktree
+  (`pnpm worktree:prepare`).
+- **In parallel** lists the *Ready* tickets that can run together, leaving out any two that rewrite
+  the same files (a shared one-line list doesn't count). A sweep over every page runs after them.
+- Owner tickets waiting on the user go on their own line, before Next.
 
 ## 1. Starting a project
 
-1. Pick the template: `new-website` for a site started from nothing, `website-rebuild` when an
-   old site's content and URLs come along, `custom` for anything else — a developer tool, a
-   package, an internal feature — and then draft its map under
-   [Drafting a map](#15-drafting-a-map-for-a-custom-project). Then ask for what the code can't tell you: the
-   audience, the page readers land on first, which features are wanted, and the ticket size —
-   `block` when a person reviews every PR, `supervised` when AI builds it under a review pipeline, `fast` for an internal tool or experiment nobody will review. Ask about every feature the same way, search no differently from
-   storybook; each one's `summary` and `lessons` in the template is the question, in plain words.
-2. Write `data/workflows/projects/<id>.yaml` by copying [`huella-legal.yaml`](../../../data/workflows/projects/huella-legal.yaml).
-   Set `switches` only where the answer differs from the template's default; a rebuild without
-   search, which that template turns on, is `search: false`. A blog is a page, not a switch: see [Adding the pages](#14-adding-the-pages). Features are set once; the project's Settings page in the portal is for the rare change after. Under `pnpm dev` the
-   portal's new-project wizard, behind the plus card on the Workflows page, writes this same file, if the user would rather click through it.
-   Put features only this project has under `extras`, each with its `dependsOn`. Set
-   `ticketSize` unless it is `block`.
-   Written by hand, open `data/workflows/projects/<id>.diary.md` beside it, copying
-   [`marina-roustan.diary.md`](../../../data/workflows/projects/marina-roustan.diary.md)'s header
-   and no lines; the wizard does this itself.
-3. GitHub side: `pnpm workflow:setup <id>` prints the milestone and labels it would create. Show
-   the user, and only on their go run it with `--yes`, since it writes to GitHub. Run it again after
-   a feature is switched on, for the new blocks' `cap:` labels.
+1. Pick the template: `new-website` (from nothing), `website-rebuild` (old content and URLs come
+   along) or `custom` (anything else; see [Drafting a map](#15-drafting-a-map-for-a-custom-project)).
+   Ask what the code can't tell you: the audience, the first page readers land on, which features
+   are wanted, and the ticket size (`block` when a person reviews every PR, `supervised` under a
+   review pipeline, `fast` when nobody reviews). Each feature's `summary` and `lessons` is the
+   question, asked the same way for every feature.
+2. Write `data/workflows/projects/<id>.yaml` from [`huella-legal.yaml`](../../../data/workflows/projects/huella-legal.yaml),
+   or let the portal's new-project wizard under `pnpm dev` write it. Set `switches` only where they
+   differ from the template's default; a blog is a page, not a switch. Project-only features go in
+   `extras` with their `dependsOn`. Set `ticketSize` unless it is `block`. By hand, also open
+   `<id>.diary.md` with [`marina-roustan.diary.md`](../../../data/workflows/projects/marina-roustan.diary.md)'s
+   header.
+3. `pnpm workflow:setup <id>` prints the milestone and labels; show the user and run it with `--yes`
+   only on their go. Re-run it after switching a feature on.
 
 ## 1.4 Adding the pages
 
-A feature inventory or site brief ends with every page template, custom page and blog in the
-project's `extras`, each naming a type from the template: `page-template`, `custom-page`, `blog` or
-`blog-comments`. **A page on a template is not an extra.** The legal, about and privacy pages on one
-layout are one `page-template`, whose `summary` names them; a page with a different layout is a second
-template, and a page written in code, such as a landing, is a `custom-page`. Never suggest one extra
-per content page. Comments are set up once, by the first blog that takes them, so a second one adds
-no comments work. Show the user the list before the scope sign-off closes, since each extra becomes
-its own block and ticket cost. A page that fits no type is an ordinary extra with its own
-`dependsOn`, and a lesson for the template.
+Every page template, custom page and blog goes in `extras`, typed `page-template`, `custom-page`,
+`blog` or `blog-comments`. **A page on a template is not an extra**: pages sharing a layout are one
+`page-template` whose `summary` names them; a page written in code is a `custom-page`. Comments are
+set up once, by the first blog. Show the user the list before scope sign-off, since each extra is a
+block. A page that fits no type is an ordinary extra and a lesson for the template.
 
 ## 1.5 Drafting a map for a custom project
 
-A `custom` project starts with five recommended blocks from the template — `scope-signoff`,
-`error-pages`, `build-review`, `docs-update` and `go-live` — and the rest of its map is the project
+A `custom` project starts with six recommended blocks from the template — `scope-signoff`,
+`error-pages`, `build-review`, `ai-review`, `docs-update` and `go-live` — and the rest of its map is the project
 file's `extras`, which you draft and the user checks. Switch a recommended block off only where it
 can't apply, such as `error-pages` on a dev-only tool or a package, with a one-line comment above
 the switch saying why; never redraw one as an extra, since an extra can't reuse a template id.
@@ -85,26 +93,20 @@ becomes a template.
 
 ## 1.6 Every build ends in a review
 
-Per-ticket review sees one block; nobody sees the build as a whole. Every template carries a
-`build-review` owner block with `dependsOn: [stage:build]`, so it waits on every build block, the
-project's own pages included; in `custom` it is a recommended block, switched off only for a build
-too small to review.
+Every template has a `build-review` owner block waiting on every build block. When the build
+closes, prepare the overview its `doneWhen` asks for; the user makes the calls or settles it as
+skipped. Never settle it yourself.
 
-When the build closes, the agent prepares the overview its `doneWhen` asks for and the user makes
-the calls. The user may instead settle it as skipped in its panel, but that is their call; never
-settle it yourself (`developer-portal-front-door` drew six build blocks over two designs and no
-review).
+Two AI reviews use the tools [`0043`](../../../docs/decisions/0043-impeccable-for-ai-made-designs.md)
+sets up: `lab-review` runs Impeccable over every lab direction before `design-approval`, and
+`ai-review` runs Impeccable on every page and no-ai-slop on every string before `go-live`. Both
+list findings for the owner and change nothing themselves. `custom` carries only `ai-review`.
 
 ## 2. Filing a block
 
-File everything the map says can be filed, never one block at a time: the point of the map is that
-every unblocked block has a ticket an agent can take in parallel. A block that needs only build
-blocks can be filed as soon as those have tickets. In the portal a block that can be filed reads
-*Can file now*; one that can't reads *Waits* and names what it waits on.
-
-After any filing, any close and any merge, run `pnpm workflow:file <id>` with no block. It lists
-every block that can be filed now; with `--yes` it files them, round after round until nothing more
-opens.
+File everything the map says can be filed, never one block at a time. After any filing, close or
+merge, run `pnpm workflow:file <id>` with no block; with `--yes` it files round after round until
+nothing more opens.
 
 1. `pnpm workflow:file <id> <block>` files one block. It prints the tickets, their labels and their blocked-by links
    without writing anything. Under a `ticketSize` other than `block` it is one ticket for the
@@ -119,10 +121,27 @@ opens.
 A dependency that turns up later is added on GitHub, on the issue's *Relationships* panel or with
 `gh issue edit <n> --add-blocked-by <m>`, not in the project file. After filing, GitHub wins.
 
+## 2.5 Redrafting once the design is approved
+
+The map is drafted from the idea a project starts with, and the lab changes that idea. Once the user
+picks a direction, and before `design-approval` closes, re-read every build block against the
+approved lab and the decision reports. Where the two differ, the design wins (#479 built
+the old plan and was thrown away).
+
+| Block is | Do |
+| --- | --- |
+| Unfiled | Rewrite it in the project yaml, naming its lab page, then file it |
+| Filed, not started | Edit the issue's body and criteria with `gh issue edit`, since GitHub wins after filing; close it as not planned if the design dropped it |
+| In flight | Ask the user: re-scope it, or let it finish and file a follow-up |
+| Closed | Never reopen it; file a follow-up if the design changed what it built |
+
+A block the design added and the map lacks becomes an `extra`, and a lesson for the template.
+
 ## 3. Placing unsorted tickets
 
-To organise lists milestone issues with no usable `cap:` label, and open issues with the project's
-area label but no milestone — `pnpm issue:add` sets none, so that's where the user's own tickets land.
+`pnpm workflow:sync` fails listing milestone issues with no usable `cap:` label, and open issues with
+the project's area label but no milestone — `pnpm issue:add` sets none, so that's where the user's
+own tickets land.
 Propose a capability for each in a table (issue, title, proposed `cap:`, why). After the user
 confirms, add them with `gh issue edit <n> --milestone "<Milestone>" --add-label cap:<id>` and sync
 again.
@@ -141,10 +160,9 @@ template. Say which.
 
 ## 5. Feeding the template
 
-When a project finds something the template didn't ask for (a late feature, a provider swap, a
-redo, a dependency nobody drew), add it to the template as a block, a `dependsOn` link or a
-`lessons` entry with the issue numbers. The next project learns it up front. That is the template's
-whole point.
+Anything the template didn't ask for (a late feature, a provider swap, a redo, a missing
+dependency) goes into the template as a block, a `dependsOn` or a `lessons` entry with the issue
+numbers.
 
 ## 6. Abandoning a project
 
@@ -166,9 +184,8 @@ Every project has a `<id>.diary.md`. Append one line in the
   went well, logged as it happens;
 - the map, a ticket's text, a rule or a command turns out wrong, or plainly works.
 
-Before appending, ask: does this line say something worked or went wrong? If not, don't write it.
-What the work found (measurements, the decision, a green `pnpm check`) belongs in the decision report
-or the commit. Never praise your own work.
+Only lines that say something worked or went wrong. Findings belong in the report or the commit.
+Never praise your own work.
 
 ## The design stage of a website rebuild
 
@@ -191,5 +208,5 @@ What the `website-rebuild` design capabilities expect, learned on Huella:
 ```sh
 pnpm workflow:sync <id>
 pnpm workflow:next <id>
-pnpm exec nx collect @monorepo/developer-portal   # invariants include every workflow file's rules
+pnpm exec nx collect @joinery/developer-portal   # invariants include every workflow file's rules
 ```

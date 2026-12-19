@@ -1,7 +1,7 @@
 import { MisconfiguredVendorError } from "#core/domain/errors";
 import type { Locale, TranslationMap } from "#core/domain/translations";
 import type { Vendor } from "#core/domain/vendor";
-import type { HttpClient } from "./HttpClient";
+import type { HttpClient } from "#core/ports/HttpClient";
 
 abstract class TranslationProvider<T extends object = object> implements Vendor<T> {
     readonly baseURL: string;

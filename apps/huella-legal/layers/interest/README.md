@@ -13,7 +13,7 @@ anything.
 | Path | What it is |
 | --- | --- |
 | [`interest-calculator.vue`](./app/pages/interest-calculator.vue) | The page: calculator, then the WordPress page `calculo-intereses` as its guide. Prerendered |
-| [`InterestCalculator`](./app/components/InterestCalculator.vue) | *Sencilla* and *Avanzada* tabs over the private form, result and history parts. The only public component |
+| [`InterestCalculator`](./app/components/InterestCalculator.vue) | *Sencilla* and *Avanzada* tabs over the private form, result and history parts. Public, as is `InterestGuide`; the parts aren't |
 | [`useInterestHistory`](./app/composables/useInterestHistory.ts) | The table's rows in `localStorage`, read after mount |
 | [`app/schemas/`](./app/schemas) | Valibot rules for both forms |
 | [`app/utils/interest.ts`](./app/utils/interest.ts) | `calculateInterest` (cents, actual days, 365-day year), the rate presets and `parseDecimal` |

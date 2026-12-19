@@ -5,7 +5,7 @@ import {
     readProject,
     readTemplate,
     type SnapshotIssue,
-} from "../../shared/workflows.ts";
+} from "#layers/workflows/shared/workflows.ts";
 
 const { template } = readTemplate({
     id: "t",

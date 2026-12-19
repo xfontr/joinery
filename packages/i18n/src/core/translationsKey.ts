@@ -1,6 +1,6 @@
 import { hash } from "ohash";
-import type { Locale } from "./domain/translations";
-import type { VendorConfig } from "./registry";
+import type { Locale } from "#core/domain/translations";
+import type { VendorConfig } from "#core/registry";
 
 const toWordChars = (part: string): string => part.replaceAll("_", "_u").replaceAll("-", "_d");
 

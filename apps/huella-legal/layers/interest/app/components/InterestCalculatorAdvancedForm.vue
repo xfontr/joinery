@@ -29,11 +29,15 @@
         </UFormField>
 
         <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
-            <fieldset v-for="{ date, errorPattern, parts } in DATES" :key="date" class="min-w-0">
+            <fieldset
+                v-for="{ date, errorPattern, parts, error } in dates"
+                :key="date"
+                class="min-w-0"
+            >
                 <legend class="mb-2 font-sans text-sm font-medium text-highlighted">
                     {{ $t(`interestCalculator.advanced.${date}.legend`) }}
                 </legend>
-                <div class="grid grid-cols-[1fr_1fr_1.5fr] gap-3">
+                <div class="grid grid-cols-interest-row gap-3">
                     <!-- Each part carries its date's issue for screen readers; it shows once below -->
                     <UFormField
                         v-for="part in parts"
@@ -54,12 +58,8 @@
                         />
                     </UFormField>
                 </div>
-                <p
-                    v-if="form?.getErrors(`${date}Day`)[0]"
-                    aria-hidden="true"
-                    class="mt-2 text-sm text-error"
-                >
-                    {{ form.getErrors(`${date}Day`)[0]?.message }}
+                <p v-if="error" aria-hidden="true" class="mt-2 text-sm text-error">
+                    {{ error }}
                 </p>
             </fieldset>
         </div>
@@ -96,13 +96,13 @@
 
 <script setup lang="ts">
 import type { FormErrorEvent, FormSubmitEvent } from "@nuxt/ui";
-import { useErrorSummary } from "#layers/forms/app/composables/useErrorSummary";
+import { useErrorSummary } from "@joinery/forms/composables/useErrorSummary";
 import {
     type InterestAdvancedForm,
     interestAdvancedFormSchema,
-} from "../schemas/interestAdvancedForm";
-import type { InterestInput } from "../types/InterestInput";
-import type { InterestRate } from "../types/InterestRate";
+} from "#layers/interest/app/schemas/interestAdvancedForm";
+import type { InterestInput } from "#layers/interest/app/types/InterestInput";
+import type { InterestRate } from "#layers/interest/app/types/InterestRate";
 
 type DatePart = number | "";
 
@@ -135,6 +135,13 @@ const DATES = (["from", "to"] as const).map((date) => ({
 const { t } = useI18n();
 
 const form = useTemplateRef("form");
+
+const dates = computed(() =>
+    DATES.map((date) => ({
+        ...date,
+        error: form.value?.getErrors(`${date.date}Day`)[0]?.message,
+    })),
+);
 
 const schema = interestAdvancedFormSchema((issue) => t(`interestCalculator.errors.${issue}`));
 

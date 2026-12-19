@@ -40,7 +40,7 @@ vi.mock("./usage.ts", () => ({ collectUsage: state.collectUsage }));
 
 const projects = {
     generatedAt: "generated",
-    projects: [{ name: "@monorepo/ui", root: "packages/ui" }],
+    projects: [{ name: "@joinery/ui", root: "packages/ui" }],
 };
 const coverage = { generatedAt: "generated", totals: null, report: false, projects: [] };
 
@@ -59,7 +59,6 @@ const successfulCollectors = (): void => {
             commit: "commit",
             branch: "branch",
             projects: [],
-            invariantFindings: [],
             conventionalCommitRate: null,
             commitsSinceLastRelease: null,
         }),
@@ -74,7 +73,6 @@ const successfulCollectors = (): void => {
     state.collectDocs.mockImplementation(async (generatedAt: string) => ({
         generatedAt,
         pages: [],
-        brokenLinkCount: 0,
     }));
     state.collectUsage.mockImplementation(async (generatedAt: string) => ({
         generatedAt,

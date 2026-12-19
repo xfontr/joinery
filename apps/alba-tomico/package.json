@@ -1,0 +1,102 @@
+{
+  "name": "@joinery/alba-tomico",
+  "description": "Alba Tomico, a photographer's portfolio port (Nuxt 4)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "nx nuxt:build",
+    "dev": "nx serve",
+    "preview": "nuxt preview",
+    "lint": "nx eslint:lint",
+    "typecheck": "nuxt typecheck",
+    "test": "vitest . --watch=false",
+    "test:dev": "vitest .",
+    "test:coverage": "vitest . --watch=false --coverage",
+    "test:e2e": "playwright test"
+  },
+  "nx": {
+    "tags": [
+      "type:app",
+      "scope:alba-tomico"
+    ],
+    "targets": {
+      "build": {
+        "inputs": [
+          "production",
+          "^production",
+          "{projectRoot}/mocks/**/*",
+          "{projectRoot}/e2e/fakes.ts",
+          {
+            "env": "NUXT_SITE_ENV"
+          }
+        ]
+      },
+      "nuxt:build": {
+        "inputs": [
+          "production",
+          "^production",
+          "{projectRoot}/mocks/**/*",
+          "{projectRoot}/e2e/fakes.ts",
+          {
+            "externalDependencies": [
+              "nuxt"
+            ]
+          },
+          {
+            "env": "NUXT_SITE_ENV"
+          }
+        ],
+        "options": {
+          "command": "node --import ./mocks/server.ts node_modules/nuxt/bin/nuxt.mjs build"
+        }
+      },
+      "test:e2e": {
+        "inputs": [
+          "default",
+          "^production",
+          {
+            "env": "CI"
+          }
+        ]
+      },
+      "serve": {
+        "options": {
+          "env": {
+            "NODE_OPTIONS": "--import ./mocks/server.ts"
+          }
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "@joinery/content": "workspace:*",
+    "@joinery/nuxt": "workspace:*",
+    "@nuxt/fonts": "catalog:",
+    "@nuxt/image": "~2.2.1",
+    "@nuxt/ui": "^4.11.0",
+    "@nuxtjs/i18n": "catalog:",
+    "@vueuse/core": "^15.1.0",
+    "matter-js": "^0.20.0",
+    "nuxt": "catalog:",
+    "pure-rand": "^8.4.2",
+    "tailwindcss": "^4.3.3"
+  },
+  "devDependencies": {
+    "@faker-js/faker": "^10.6.0",
+    "@joinery/configs": "workspace:*",
+    "@nuxt/test-utils": "^4.3.2",
+    "@playwright/test": "catalog:",
+    "@types/matter-js": "^0.20.2",
+    "@types/node": "catalog:",
+    "@vitest/coverage-v8": "catalog:",
+    "@vue/test-utils": "^2.4.11",
+    "eslint": "catalog:",
+    "happy-dom": "^21.0.1",
+    "msw": "^3.0.8",
+    "typescript": "catalog:",
+    "vitest": "catalog:",
+    "vue": "catalog:",
+    "vue-router": "^5.5.3",
+    "vue-tsc": "catalog:"
+  }
+}

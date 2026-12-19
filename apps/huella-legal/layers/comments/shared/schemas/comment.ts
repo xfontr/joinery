@@ -1,4 +1,5 @@
 import type { FormError } from "@nuxt/ui";
+import { consent, email, requiredText } from "@joinery/forms/schemas/fields";
 import * as v from "valibot";
 
 export type CommentIssue = "invalid" | "long" | "required";
@@ -13,14 +14,6 @@ const MAX_EMAIL_LENGTH = 100;
 
 type Message = (issue: CommentIssue) => string;
 
-const text = (message: Message, maxLength: number) =>
-    v.pipe(
-        v.string(() => message("required")),
-        v.trim(),
-        v.nonEmpty(() => message("required")),
-        v.maxLength(maxLength, () => message("long")),
-    );
-
 const id = (message: Message) =>
     v.pipe(
         v.string(() => message("invalid")),
@@ -28,20 +21,13 @@ const id = (message: Message) =>
     );
 
 const fields = (message: Message) => ({
-    name: text(message, MAX_NAME_LENGTH),
+    name: requiredText(message, MAX_NAME_LENGTH),
     email: v.pipe(
-        v.string(() => message("required")),
-        v.trim(),
-        v.nonEmpty(() => message("required")),
-        v.email(() => message("invalid")),
+        email(message),
         v.maxLength(MAX_EMAIL_LENGTH, () => message("long")),
     ),
-    content: text(message, MAX_COMMENT_LENGTH),
-    // A boolean that must be true, not `literal(true)`, so a checkbox's state fits the input
-    consent: v.pipe(
-        v.boolean(() => message("required")),
-        v.value(true, () => message("required")),
-    ),
+    content: requiredText(message, MAX_COMMENT_LENGTH),
+    consent: consent(message),
 });
 
 /** What the reader types: the form validates this. */

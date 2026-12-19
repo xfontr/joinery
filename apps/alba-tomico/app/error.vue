@@ -1,0 +1,37 @@
+<template>
+    <NuxtLayout>
+        <section
+            :data-error="isNotFound ? 'not-found' : 'server'"
+            class="flex h-status flex-col items-center justify-center gap-m"
+        >
+            <h1 class="text-status font-black">{{ error.status }}</h1>
+            <p class="text-center text-l">
+                {{ $t(isNotFound ? "error.notFound" : "error.server") }}
+            </p>
+            <p class="text-m">{{ $t("error.cta") }}</p>
+            <button
+                v-if="!isNotFound"
+                type="button"
+                class="bracketed"
+                @click="reloadNuxtApp({ force: true })"
+            >
+                {{ $t("error.retry") }}
+            </button>
+            <NuxtLink to="/" class="mt-m bracketed">{{ $t("error.home") }}</NuxtLink>
+        </section>
+    </NuxtLayout>
+</template>
+
+<script lang="ts" setup>
+import type { NuxtError } from "#app";
+
+interface Props {
+    error: NuxtError;
+}
+
+const { error } = defineProps<Props>();
+
+const isNotFound = computed(() => error.status === 404);
+
+useErrorHead(() => error.status);
+</script>

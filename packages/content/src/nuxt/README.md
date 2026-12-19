@@ -1,6 +1,6 @@
-# 🟢 @monorepo/content/nuxt
+# 🟢 @joinery/content/nuxt
 
-The Nuxt integration for [`@monorepo/content`](../../README.md): one config block gives server code a
+The Nuxt integration for [`@joinery/content`](../../README.md): one config block gives server code a
 cached `useContent(event)`. Nothing is reachable from the browser; an app exposes content through
 its own routes.
 
@@ -8,7 +8,7 @@ its own routes.
 
 ```ts
 export default defineNuxtConfig({
-    modules: ["@monorepo/content/nuxt"],
+    modules: ["@joinery/content/nuxt"],
     content: { vendor: { name: "wordpress", baseURL: "" } }, // filled from NUXT_CONTENT_VENDOR_BASE_URL
 });
 ```
@@ -21,8 +21,8 @@ export default defineEventHandler(async (event) => {
 });
 ```
 
-`useContent` is a Nitro auto-import, server-only. It returns `listEntries`, `getEntry`, `listTerms`
-and `getTerm`, each cached, bounded and mapped to an HTTP status. Pass the event so a
+`useContent` is a Nitro auto-import, server-only. It returns `listEntries`, `getEntry`, `listTerms`,
+`getTerm` and `getGallery`, each cached, bounded and mapped to an HTTP status. Pass the event so a
 stale-while-revalidate refresh reaches the platform's `waitUntil`.
 
 ### Options
@@ -37,7 +37,7 @@ stale-while-revalidate refresh reaches the platform's `waitUntil`.
 ```
 module.ts                         build time (@nuxt/kit)
 config.ts                         shared by both halves: cache windows, config shape
-runtime/server/utils/useContent.ts  the four cached reads
+runtime/server/utils/useContent.ts  the cached reads
 runtime/server/utils/query.ts       query defaults and ceilings
 ```
 
@@ -48,7 +48,7 @@ runtime/server/utils/query.ts       query defaults and ceilings
 | Read | `maxAge` | `swr` |
 | --- | --- | --- |
 | A list | 1 h | on |
-| One document | 6 h | on |
+| One document or gallery | 6 h | on |
 
 - Keys come from the core's `contentKey`, over the normalised query, so `{}` and `{ page: 1 }` share
   an entry.

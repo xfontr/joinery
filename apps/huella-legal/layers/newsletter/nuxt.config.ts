@@ -13,7 +13,7 @@ export default defineNuxtConfig({
         },
     },
 
-    requiredEnv: {
-        newsletter: ["NUXT_NEWSLETTER_API_KEY", "NUXT_NEWSLETTER_FORM_ID"],
+    joinery: {
+        env: ["NUXT_NEWSLETTER_API_KEY", "NUXT_NEWSLETTER_FORM_ID"],
     },
 });

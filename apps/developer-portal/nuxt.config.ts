@@ -1,55 +1,54 @@
+import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { imagetools } from "vite-imagetools";
 
 // `@nuxtjs/i18n` imports this too, and loading both at once trips a Node ESM-loader assert
 await import("vue-router/unplugin");
 
 const WORKSPACE_ROOT = resolve(import.meta.dirname, "../..");
 
-const SITE_URL = "https://xfontr-monorepo.pages.dev";
+const SITE_URL = "https://xifre.dev";
+
+// Served beneath the personal site's origin, since a view transition can't cross origins
+const BASE_URL = "/portal/";
+
+const SITE_REVEAL = readFileSync(resolve(import.meta.dirname, "app/assets/siteReveal.js"), "utf8");
+
+const PRERENDER_PERSONAL_SITE = {
+    prerender: [
+        {
+            where: { and: [{ href_matches: "/*" }, { not: { href_matches: `${BASE_URL}*` } }] },
+            eagerness: "moderate",
+        },
+    ],
+};
 
 export default defineNuxtConfig({
     compatibilityDate: "2025-01-15",
 
-    modules: [
-        "@nuxtjs/i18n",
-        "@nuxt/ui",
-        "@nuxt/content",
-        "@nuxtjs/robots",
-        "@nuxtjs/sitemap",
-        "nuxt-schema-org",
-        "nuxt-seo-utils",
-    ],
+    modules: ["@nuxtjs/i18n", "@nuxt/ui", "@nuxt/content", "@joinery/nuxt"],
+
+    joinery: {
+        seo: {},
+        head: true,
+        errorHead: true,
+        performance: true,
+    },
 
     ssr: true,
     devtools: false,
 
+    // `@nuxt/schema` 4.6 resolves an unset host to `{}`, which `nuxt dev` then crashes on
+    devServer: { host: "localhost" },
+
     typescript: {
         typeCheck: false,
         tsConfig: {
-            include: ["../vitest.setup.ts"],
             vueCompilerOptions: { checkUnknownComponents: true },
         },
     },
 
-    features: { inlineStyles: true },
-
     experimental: {
         viewTransition: true,
-        defaults: {
-            nuxtLink: { prefetchOn: { visibility: false, interaction: true } },
-        },
-    },
-
-    $production: {
-        hooks: {
-            "build:manifest": (manifest) => {
-                for (const chunk of Object.values(manifest)) {
-                    chunk.prefetch = false;
-                    if (chunk.resourceType === "script") chunk.preload = false;
-                }
-            },
-        },
     },
 
     content: {
@@ -61,29 +60,18 @@ export default defineNuxtConfig({
     site: {
         url: SITE_URL,
         name: "Developer portal",
-        trailingSlash: true,
-        separator: "-",
-    },
-
-    robots: {
-        header: false,
-    },
-
-    schemaOrg: {
-        identity: {
-            type: "Person",
-            name: "Xifré Font",
-            jobTitle: "Senior frontend developer",
-            sameAs: ["https://www.linkedin.com/in/xifre/", "https://github.com/xfontr"],
-        },
+        trailingSlash: false,
     },
 
     routeRules: {
-        "/overview/**": { robots: "noindex, follow" },
+        "/**": { robots: "noindex, follow" },
     },
 
     nitro: {
         prerender: {
+            // Cloudflare Pages serves `wiki/readme.html` at `/wiki/readme`, the route it rendered.
+            autoSubfolderIndex: false,
+            routes: ["/embed/data.json"],
             ignore: ["/huella-legal-storybook/"],
         },
 
@@ -93,8 +81,6 @@ export default defineNuxtConfig({
     },
 
     vite: {
-        plugins: [imagetools()],
-
         server: {
             fs: {
                 allow: [WORKSPACE_ROOT],
@@ -116,8 +102,13 @@ export default defineNuxtConfig({
     },
 
     app: {
+        baseURL: BASE_URL,
         head: {
-            link: [{ rel: "icon", type: "image/svg+xml", href: "/favicon.svg" }],
+            link: [{ rel: "icon", type: "image/svg+xml", href: `${BASE_URL}favicon.svg` }],
+            script: [
+                { innerHTML: SITE_REVEAL },
+                { type: "speculationrules", innerHTML: JSON.stringify(PRERENDER_PERSONAL_SITE) },
+            ],
         },
     },
 });

@@ -1,12 +1,18 @@
 app:developer-portal:
     - changed-files:
           - any-glob-to-any-file: apps/developer-portal/**
+app:alba-tomico:
+    - changed-files:
+          - any-glob-to-any-file: apps/alba-tomico/**
 app:huella-legal:
     - changed-files:
           - any-glob-to-any-file: apps/huella-legal/**
 app:marina-roustan:
     - changed-files:
           - any-glob-to-any-file: apps/marina-roustan/**
+app:portfolio:
+    - changed-files:
+          - any-glob-to-any-file: apps/portfolio/**
 package:configs:
     - changed-files:
           - any-glob-to-any-file: packages/configs/**

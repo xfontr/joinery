@@ -1,9 +1,9 @@
 <template>
     <UDashboardPanel id="telemetry">
         <template #header>
-            <PageHeader :title="$t('telemetry.title')">
-                <template #intro>
-                    <PageFacts v-model:series="series" :provenance :facts />
+            <PageHeader :title="$t('telemetry.title')" :lead="provenance">
+                <template #facts>
+                    <PageFacts v-model:series="series" :facts />
                 </template>
             </PageHeader>
         </template>
@@ -31,7 +31,11 @@
             <template v-if="usage">
                 <TelemetryDaily :usage :series />
 
+                <TelemetryBuildTimes :usage />
+
                 <TelemetryScriptActivity :usage />
+
+                <TelemetryFailureCauses :usage />
 
                 <TelemetryUsageTriage :usage />
 
@@ -44,7 +48,7 @@
 <script setup lang="ts">
 const GIT = ".git";
 const FOLDER = "data/telemetry/scripts";
-const COLLECT = "pnpm exec nx collect @monorepo/developer-portal";
+const COLLECT = "pnpm exec nx collect @joinery/developer-portal";
 
 const { usage, hasRuns, provenance, facts } = useTelemetryPage();
 const series = ref("runs");

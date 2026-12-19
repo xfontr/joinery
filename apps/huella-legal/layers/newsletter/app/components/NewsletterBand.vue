@@ -24,7 +24,7 @@
 </template>
 
 <script setup lang="ts">
-import { NEWSLETTER_ID } from "../composables/useNewsletterJump";
+import { NEWSLETTER_ID } from "#layers/newsletter/app/composables/useNewsletterJump";
 import NewsletterForm from "./NewsletterForm.vue";
 
 const titleId = useId();

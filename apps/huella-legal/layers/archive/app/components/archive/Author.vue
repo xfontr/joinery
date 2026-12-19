@@ -1,5 +1,5 @@
 <template>
-    <div class="grid gap-6 md:grid-cols-[auto_1fr] md:gap-8 lg:grid-cols-[auto_1fr_16rem]">
+    <div class="grid gap-6 md:grid-cols-fit-fill md:gap-8 lg:grid-cols-author">
         <UAvatar
             :src="author.avatar?.url"
             :text="authorInitials"

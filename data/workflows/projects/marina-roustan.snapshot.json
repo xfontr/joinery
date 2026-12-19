@@ -1,11 +1,11 @@
 {
-    "syncedAt": "2026-11-17T09:37:59.693Z",
+    "syncedAt": "2026-12-07T14:55:41.952Z",
     "milestone": "Marina Roustan",
     "issues": [
         {
             "number": 446,
             "title": "Content audit, URL inventory, Feature inventory, Forms, integrations and providers, Hosting prototype",
-            "url": "https://github.com/xfontr/monorepo/issues/446",
+            "url": "https://github.com/xfontr/joinery/issues/446",
             "state": "closed",
             "reason": "completed",
             "caps": [
@@ -32,7 +32,7 @@
         {
             "number": 447,
             "title": "Brand extraction, Design tokens",
-            "url": "https://github.com/xfontr/monorepo/issues/447",
+            "url": "https://github.com/xfontr/joinery/issues/447",
             "state": "closed",
             "reason": "completed",
             "caps": [
@@ -59,7 +59,7 @@
         {
             "number": 448,
             "title": "App scaffold, Test harness and fake content, Environment discipline",
-            "url": "https://github.com/xfontr/monorepo/issues/448",
+            "url": "https://github.com/xfontr/joinery/issues/448",
             "state": "closed",
             "reason": "completed",
             "caps": [
@@ -83,17 +83,19 @@
         {
             "number": 459,
             "title": "Content migration",
-            "url": "https://github.com/xfontr/monorepo/issues/459",
-            "state": "open",
-            "reason": null,
+            "url": "https://github.com/xfontr/joinery/issues/459",
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "content-migration"
             ],
             "createdAt": "2026-11-15T15:38:38Z",
-            "closedAt": null,
-            "activity": [],
+            "closedAt": "2026-12-02T17:09:59.826Z",
+            "activity": [
+                "2026-12-02"
+            ],
             "blockedBy": [],
-            "branch": false,
+            "branch": true,
             "pr": false,
             "owner": false,
             "complexity": 5
@@ -101,15 +103,23 @@
         {
             "number": 460,
             "title": "Design lab",
-            "url": "https://github.com/xfontr/monorepo/issues/460",
-            "state": "open",
-            "reason": null,
+            "url": "https://github.com/xfontr/joinery/issues/460",
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "design-lab"
             ],
             "createdAt": "2026-11-15T15:38:52Z",
-            "closedAt": null,
-            "activity": [],
+            "closedAt": "2026-12-02T16:39:19Z",
+            "activity": [
+                "2026-11-16",
+                "2026-11-26",
+                "2026-11-26",
+                "2026-11-27",
+                "2026-11-28",
+                "2026-12-02",
+                "2026-12-02"
+            ],
             "blockedBy": [
                 {
                     "number": 447,
@@ -117,32 +127,32 @@
                     "closedAt": "2026-11-15T16:32:16Z"
                 }
             ],
-            "branch": true,
-            "pr": false,
+            "branch": false,
+            "pr": true,
             "owner": false,
             "complexity": 13
         },
         {
             "number": 461,
             "title": "Content source, CI build and preview deploys",
-            "url": "https://github.com/xfontr/monorepo/issues/461",
-            "state": "open",
-            "reason": null,
+            "url": "https://github.com/xfontr/joinery/issues/461",
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "ci-deploy",
                 "content-source"
             ],
             "createdAt": "2026-11-15T15:39:20Z",
-            "closedAt": null,
+            "closedAt": "2026-12-03T14:44:52.377Z",
             "activity": [],
             "blockedBy": [
                 {
                     "number": 459,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-02T17:09:59.826Z"
                 }
             ],
-            "branch": false,
+            "branch": true,
             "pr": false,
             "owner": false,
             "complexity": 21
@@ -150,20 +160,20 @@
         {
             "number": 462,
             "title": "Rendering and caching",
-            "url": "https://github.com/xfontr/monorepo/issues/462",
-            "state": "open",
-            "reason": null,
+            "url": "https://github.com/xfontr/joinery/issues/462",
+            "state": "closed",
+            "reason": "not_planned",
             "caps": [
                 "rendering-strategy"
             ],
             "createdAt": "2026-11-15T15:39:35Z",
-            "closedAt": null,
+            "closedAt": "2026-12-04T11:41:41Z",
             "activity": [],
             "blockedBy": [
                 {
                     "number": 461,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-03T14:44:52.377Z"
                 }
             ],
             "branch": false,
@@ -174,21 +184,21 @@
         {
             "number": 463,
             "title": "Security hardening, Observability",
-            "url": "https://github.com/xfontr/monorepo/issues/463",
-            "state": "open",
-            "reason": null,
+            "url": "https://github.com/xfontr/joinery/issues/463",
+            "state": "closed",
+            "reason": "not_planned",
             "caps": [
                 "observability",
                 "security"
             ],
             "createdAt": "2026-11-15T15:39:51Z",
-            "closedAt": null,
+            "closedAt": "2026-12-04T11:41:44Z",
             "activity": [],
             "blockedBy": [
                 {
                     "number": 461,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-03T14:44:52.377Z"
                 }
             ],
             "branch": false,
@@ -199,20 +209,20 @@
         {
             "number": 464,
             "title": "Images",
-            "url": "https://github.com/xfontr/monorepo/issues/464",
-            "state": "open",
-            "reason": null,
+            "url": "https://github.com/xfontr/joinery/issues/464",
+            "state": "closed",
+            "reason": "not_planned",
             "caps": [
                 "images"
             ],
             "createdAt": "2026-11-15T15:40:08Z",
-            "closedAt": null,
+            "closedAt": "2026-12-04T11:41:47Z",
             "activity": [],
             "blockedBy": [
                 {
                     "number": 461,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-03T14:44:52.377Z"
                 }
             ],
             "branch": false,
@@ -223,7 +233,7 @@
         {
             "number": 465,
             "title": "[OWNER] Approve the design direction",
-            "url": "https://github.com/xfontr/monorepo/issues/465",
+            "url": "https://github.com/xfontr/joinery/issues/465",
             "state": "closed",
             "reason": "not_planned",
             "caps": [
@@ -235,14 +245,565 @@
             "blockedBy": [
                 {
                     "number": 460,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-02T16:39:19Z"
                 }
             ],
             "branch": false,
             "pr": false,
             "owner": true,
             "complexity": 1
+        },
+        {
+            "number": 580,
+            "title": "Component inventory",
+            "url": "https://github.com/xfontr/joinery/issues/580",
+            "state": "closed",
+            "reason": "completed",
+            "caps": [
+                "component-inventory"
+            ],
+            "createdAt": "2026-12-02T16:40:42Z",
+            "closedAt": "2026-12-02T17:09:22.790Z",
+            "activity": [
+                "2026-12-02"
+            ],
+            "blockedBy": [],
+            "branch": true,
+            "pr": false,
+            "owner": false,
+            "complexity": 2
+        },
+        {
+            "number": 581,
+            "title": "Build the content components on Nuxt UI",
+            "url": "https://github.com/xfontr/joinery/issues/581",
+            "state": "closed",
+            "reason": "completed",
+            "caps": [
+                "component-kit"
+            ],
+            "createdAt": "2026-12-02T16:40:55Z",
+            "closedAt": "2026-12-03T15:48:36.777Z",
+            "activity": [],
+            "blockedBy": [
+                {
+                    "number": 461,
+                    "open": false,
+                    "closedAt": "2026-12-03T14:44:52.377Z"
+                },
+                {
+                    "number": 580,
+                    "open": false,
+                    "closedAt": "2026-12-02T17:09:22.790Z"
+                }
+            ],
+            "branch": true,
+            "pr": false,
+            "owner": false,
+            "complexity": null
+        },
+        {
+            "number": 582,
+            "title": "Build the interactive components on Nuxt UI",
+            "url": "https://github.com/xfontr/joinery/issues/582",
+            "state": "closed",
+            "reason": "completed",
+            "caps": [
+                "component-kit"
+            ],
+            "createdAt": "2026-12-02T16:41:01Z",
+            "closedAt": "2026-12-04T11:45:54.976Z",
+            "activity": [],
+            "blockedBy": [
+                {
+                    "number": 461,
+                    "open": false,
+                    "closedAt": "2026-12-03T14:44:52.377Z"
+                },
+                {
+                    "number": 580,
+                    "open": false,
+                    "closedAt": "2026-12-02T17:09:22.790Z"
+                }
+            ],
+            "branch": true,
+            "pr": false,
+            "owner": false,
+            "complexity": null
+        },
+        {
+            "number": 583,
+            "title": "Review the component kit",
+            "url": "https://github.com/xfontr/joinery/issues/583",
+            "state": "closed",
+            "reason": "completed",
+            "caps": [
+                "component-kit"
+            ],
+            "createdAt": "2026-12-02T16:41:09Z",
+            "closedAt": "2026-12-04T12:26:50Z",
+            "activity": [
+                "2026-12-04"
+            ],
+            "blockedBy": [
+                {
+                    "number": 461,
+                    "open": false,
+                    "closedAt": "2026-12-03T14:44:52.377Z"
+                },
+                {
+                    "number": 580,
+                    "open": false,
+                    "closedAt": "2026-12-02T17:09:22.790Z"
+                }
+            ],
+            "branch": false,
+            "pr": true,
+            "owner": false,
+            "complexity": null
+        },
+        {
+            "number": 584,
+            "title": "Page shell, Standard, Terapias",
+            "url": "https://github.com/xfontr/joinery/issues/584",
+            "state": "closed",
+            "reason": "completed",
+            "caps": [
+                "standard-page",
+                "standard-pages",
+                "terapias-page"
+            ],
+            "createdAt": "2026-12-02T16:41:18Z",
+            "closedAt": "2026-12-04T13:42:21.608Z",
+            "activity": [],
+            "blockedBy": [
+                {
+                    "number": 461,
+                    "open": false,
+                    "closedAt": "2026-12-03T14:44:52.377Z"
+                },
+                {
+                    "number": 581,
+                    "open": false,
+                    "closedAt": "2026-12-03T15:48:36.777Z"
+                },
+                {
+                    "number": 582,
+                    "open": false,
+                    "closedAt": "2026-12-04T11:45:54.976Z"
+                },
+                {
+                    "number": 583,
+                    "open": false,
+                    "closedAt": "2026-12-04T12:26:50Z"
+                }
+            ],
+            "branch": true,
+            "pr": false,
+            "owner": false,
+            "complexity": 21
+        },
+        {
+            "number": 585,
+            "title": "404 and error pages, Header, footer and navigation, Contact form, Captcha and honeypot",
+            "url": "https://github.com/xfontr/joinery/issues/585",
+            "state": "closed",
+            "reason": "completed",
+            "caps": [
+                "contact-form",
+                "error-pages",
+                "navigation-shell",
+                "spam-protection"
+            ],
+            "createdAt": "2026-12-02T16:41:33Z",
+            "closedAt": "2026-12-04T16:09:24.543Z",
+            "activity": [
+                "2026-12-04",
+                "2026-12-04",
+                "2026-12-04",
+                "2026-12-04",
+                "2026-12-04"
+            ],
+            "blockedBy": [
+                {
+                    "number": 581,
+                    "open": false,
+                    "closedAt": "2026-12-03T15:48:36.777Z"
+                },
+                {
+                    "number": 582,
+                    "open": false,
+                    "closedAt": "2026-12-04T11:45:54.976Z"
+                },
+                {
+                    "number": 583,
+                    "open": false,
+                    "closedAt": "2026-12-04T12:26:50Z"
+                }
+            ],
+            "branch": false,
+            "pr": false,
+            "owner": false,
+            "complexity": 17
+        },
+        {
+            "number": 586,
+            "title": "Accessibility",
+            "url": "https://github.com/xfontr/joinery/issues/586",
+            "state": "closed",
+            "reason": "completed",
+            "caps": [
+                "accessibility"
+            ],
+            "createdAt": "2026-12-02T16:41:47Z",
+            "closedAt": "2026-12-05T12:48:54.353Z",
+            "activity": [
+                "2026-12-05",
+                "2026-12-05"
+            ],
+            "blockedBy": [
+                {
+                    "number": 581,
+                    "open": false,
+                    "closedAt": "2026-12-03T15:48:36.777Z"
+                },
+                {
+                    "number": 582,
+                    "open": false,
+                    "closedAt": "2026-12-04T11:45:54.976Z"
+                },
+                {
+                    "number": 583,
+                    "open": false,
+                    "closedAt": "2026-12-04T12:26:50Z"
+                }
+            ],
+            "branch": false,
+            "pr": false,
+            "owner": false,
+            "complexity": 5
+        },
+        {
+            "number": 587,
+            "title": "Sobre mí, Publicaciones",
+            "url": "https://github.com/xfontr/joinery/issues/587",
+            "state": "closed",
+            "reason": "completed",
+            "caps": [
+                "articulos-page",
+                "sobre-mi-page"
+            ],
+            "createdAt": "2026-12-02T16:42:00Z",
+            "closedAt": "2026-12-04T15:25:38.565Z",
+            "activity": [],
+            "blockedBy": [
+                {
+                    "number": 461,
+                    "open": false,
+                    "closedAt": "2026-12-03T14:44:52.377Z"
+                },
+                {
+                    "number": 581,
+                    "open": false,
+                    "closedAt": "2026-12-03T15:48:36.777Z"
+                },
+                {
+                    "number": 582,
+                    "open": false,
+                    "closedAt": "2026-12-04T11:45:54.976Z"
+                },
+                {
+                    "number": 583,
+                    "open": false,
+                    "closedAt": "2026-12-04T12:26:50Z"
+                }
+            ],
+            "branch": true,
+            "pr": false,
+            "owner": false,
+            "complexity": 18
+        },
+        {
+            "number": 588,
+            "title": "Home page",
+            "url": "https://github.com/xfontr/joinery/issues/588",
+            "state": "closed",
+            "reason": "completed",
+            "caps": [
+                "home-page"
+            ],
+            "createdAt": "2026-12-02T16:42:16Z",
+            "closedAt": "2026-12-05T12:28:42.239Z",
+            "activity": [
+                "2026-12-05"
+            ],
+            "blockedBy": [
+                {
+                    "number": 584,
+                    "open": false,
+                    "closedAt": "2026-12-04T13:42:21.608Z"
+                },
+                {
+                    "number": 585,
+                    "open": false,
+                    "closedAt": "2026-12-04T16:09:24.543Z"
+                }
+            ],
+            "branch": true,
+            "pr": false,
+            "owner": false,
+            "complexity": 3
+        },
+        {
+            "number": 589,
+            "title": "[OWNER] Review the build as a whole",
+            "url": "https://github.com/xfontr/joinery/issues/589",
+            "state": "closed",
+            "reason": "completed",
+            "caps": [
+                "build-review"
+            ],
+            "createdAt": "2026-12-02T16:42:30Z",
+            "closedAt": "2026-12-07T14:55:29Z",
+            "activity": [],
+            "blockedBy": [
+                {
+                    "number": 461,
+                    "open": false,
+                    "closedAt": "2026-12-03T14:44:52.377Z"
+                },
+                {
+                    "number": 464,
+                    "open": false,
+                    "closedAt": "2026-12-04T11:41:47Z"
+                },
+                {
+                    "number": 581,
+                    "open": false,
+                    "closedAt": "2026-12-03T15:48:36.777Z"
+                },
+                {
+                    "number": 582,
+                    "open": false,
+                    "closedAt": "2026-12-04T11:45:54.976Z"
+                },
+                {
+                    "number": 583,
+                    "open": false,
+                    "closedAt": "2026-12-04T12:26:50Z"
+                },
+                {
+                    "number": 584,
+                    "open": false,
+                    "closedAt": "2026-12-04T13:42:21.608Z"
+                },
+                {
+                    "number": 585,
+                    "open": false,
+                    "closedAt": "2026-12-04T16:09:24.543Z"
+                },
+                {
+                    "number": 587,
+                    "open": false,
+                    "closedAt": "2026-12-04T15:25:38.565Z"
+                },
+                {
+                    "number": 588,
+                    "open": false,
+                    "closedAt": "2026-12-05T12:28:42.239Z"
+                }
+            ],
+            "branch": false,
+            "pr": false,
+            "owner": true,
+            "complexity": 3
+        },
+        {
+            "number": 590,
+            "title": "Performance",
+            "url": "https://github.com/xfontr/joinery/issues/590",
+            "state": "closed",
+            "reason": "completed",
+            "caps": [
+                "performance"
+            ],
+            "createdAt": "2026-12-02T16:42:47Z",
+            "closedAt": "2026-12-05T13:42:04.858Z",
+            "activity": [
+                "2026-12-05",
+                "2026-12-05"
+            ],
+            "blockedBy": [
+                {
+                    "number": 588,
+                    "open": false,
+                    "closedAt": "2026-12-05T12:28:42.239Z"
+                },
+                {
+                    "number": 607,
+                    "open": false,
+                    "closedAt": "2026-12-04T12:06:47.904Z"
+                }
+            ],
+            "branch": false,
+            "pr": false,
+            "owner": false,
+            "complexity": 13
+        },
+        {
+            "number": 591,
+            "title": "SEO and feeds, Quality sweep",
+            "url": "https://github.com/xfontr/joinery/issues/591",
+            "state": "closed",
+            "reason": "completed",
+            "caps": [
+                "quality-sweep",
+                "seo"
+            ],
+            "createdAt": "2026-12-02T16:43:01Z",
+            "closedAt": "2026-12-05T12:55:53.719Z",
+            "activity": [
+                "2026-12-05",
+                "2026-12-05",
+                "2026-12-05",
+                "2026-12-05",
+                "2026-12-05"
+            ],
+            "blockedBy": [
+                {
+                    "number": 588,
+                    "open": false,
+                    "closedAt": "2026-12-05T12:28:42.239Z"
+                }
+            ],
+            "branch": false,
+            "pr": false,
+            "owner": false,
+            "complexity": 18
+        },
+        {
+            "number": 592,
+            "title": "Legacy redirects",
+            "url": "https://github.com/xfontr/joinery/issues/592",
+            "state": "closed",
+            "reason": "completed",
+            "caps": [
+                "legacy-redirects"
+            ],
+            "createdAt": "2026-12-02T16:43:14Z",
+            "closedAt": "2026-12-05T12:35:10.420Z",
+            "activity": [
+                "2026-12-05",
+                "2026-12-05"
+            ],
+            "blockedBy": [
+                {
+                    "number": 591,
+                    "open": false,
+                    "closedAt": "2026-12-05T12:55:53.719Z"
+                }
+            ],
+            "branch": false,
+            "pr": false,
+            "owner": false,
+            "complexity": 3
+        },
+        {
+            "number": 607,
+            "title": "Rendering, security headers and images",
+            "url": "https://github.com/xfontr/joinery/issues/607",
+            "state": "closed",
+            "reason": "completed",
+            "caps": [
+                "images",
+                "rendering-strategy",
+                "security"
+            ],
+            "createdAt": "2026-12-04T11:41:31Z",
+            "closedAt": "2026-12-04T12:06:47.904Z",
+            "activity": [
+                "2026-12-04",
+                "2026-12-04",
+                "2026-12-04"
+            ],
+            "blockedBy": [],
+            "branch": true,
+            "pr": false,
+            "owner": false,
+            "complexity": 5
+        },
+        {
+            "number": 628,
+            "title": "Polish the last details before go-live",
+            "url": "https://github.com/xfontr/joinery/issues/628",
+            "state": "closed",
+            "reason": "completed",
+            "caps": [
+                "build-review"
+            ],
+            "createdAt": "2026-12-06T13:26:05Z",
+            "closedAt": "2026-12-06T14:54:58.966Z",
+            "activity": [
+                "2026-12-06",
+                "2026-12-06",
+                "2026-12-06",
+                "2026-12-06",
+                "2026-12-06",
+                "2026-12-06",
+                "2026-12-06",
+                "2026-12-06",
+                "2026-12-06",
+                "2026-12-06"
+            ],
+            "blockedBy": [],
+            "branch": true,
+            "pr": false,
+            "owner": false,
+            "complexity": null
+        },
+        {
+            "number": 630,
+            "title": "Serve Marina Roustan's site in English",
+            "url": "https://github.com/xfontr/joinery/issues/630",
+            "state": "closed",
+            "reason": "completed",
+            "caps": [
+                "build-review"
+            ],
+            "createdAt": "2026-12-06T15:23:20Z",
+            "closedAt": "2026-12-06T15:37:03.346Z",
+            "activity": [
+                "2026-12-06",
+                "2026-12-06",
+                "2026-12-06",
+                "2026-12-06",
+                "2026-12-06",
+                "2026-12-06"
+            ],
+            "blockedBy": [],
+            "branch": true,
+            "pr": false,
+            "owner": false,
+            "complexity": null
+        },
+        {
+            "number": 633,
+            "title": "Polish the owner-review details: French, mobile menu and contact form",
+            "url": "https://github.com/xfontr/joinery/issues/633",
+            "state": "closed",
+            "reason": "completed",
+            "caps": [
+                "build-review"
+            ],
+            "createdAt": "2026-12-06T16:07:49Z",
+            "closedAt": "2026-12-06T16:08:19.342Z",
+            "activity": [],
+            "blockedBy": [],
+            "branch": true,
+            "pr": false,
+            "owner": false,
+            "complexity": null
         }
     ],
     "noMilestone": []

@@ -4,11 +4,15 @@ import * as api from "./index";
 describe("testing entrypoint", () => {
     it("exports only the fake vendors and domain factories, so a test helper never widens the package by accident", () => {
         expect(Object.keys(api).sort()).toEqual([
+            "fakeAlbum",
             "fakeAsset",
             "fakeAuthor",
             "fakeEntry",
+            "fakeGallery",
+            "fakePhoto",
             "fakeTerm",
             "faker",
+            "imagekitHandlers",
             "wordpressHandlers",
         ]);
     });

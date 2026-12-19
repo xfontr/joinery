@@ -1,4 +1,4 @@
-import { format, formatVue } from "./format.ts";
+import { format, formatVue, formatJson } from "./format.ts";
 import arrowFunctions from "./arrowFunctions.ts";
 import destructuring from "./destructuring.ts";
 import jsonc from "./jsonc.ts";
@@ -8,9 +8,10 @@ import baseIgnores from "./ignores.ts";
 import coreIsolation from "./coreIsolation.ts";
 import layerIsolation from "./layerIsolation.ts";
 import layerBoundaries from "./layerBoundaries.ts";
+import layerImports from "./layerImports.ts";
 import { constTables, constTablesVue } from "./constTables.ts";
 import propsInterface from "./propsInterface.ts";
-import pageLength from "./pageLength.ts";
+import pageShape from "./pageShape.ts";
 import { disableReasons, disableReasonsVue } from "./disableReasons.ts";
 import { defaultExports, defaultExportsVue } from "./defaultExports.ts";
 import templateI18n from "./templateI18n.ts";
@@ -33,11 +34,12 @@ import sonarjs from "./sonarjs.ts";
 
 const shared: object[] = [
     format,
+    ...formatJson,
     arrowFunctions,
     destructuring,
     jsonc,
     boundaries,
-    coreIsolation,
+    ...coreIsolation,
     constTables,
     typeDefinitions,
     useBeforeDefine,
@@ -56,10 +58,11 @@ const shared: object[] = [
 
 const vueOnly: object[] = [
     formatVue,
-    layerIsolation,
+    ...layerIsolation,
+    layerImports,
     constTablesVue,
     propsInterface,
-    pageLength,
+    pageShape,
     templateI18n,
     templateCalls,
     typeDefinitionsVue,

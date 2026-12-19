@@ -1,5 +1,9 @@
-import type { Submission } from "../../shared/schemas/submission";
-import { isManuscript, MANUSCRIPT_TYPES, submissionSchema } from "../../shared/schemas/submission";
+import type { Submission } from "#layers/publish/shared/schemas/submission";
+import {
+    isManuscript,
+    MANUSCRIPT_TYPES,
+    submissionSchema,
+} from "#layers/publish/shared/schemas/submission";
 
 const schema = submissionSchema((issue) => issue);
 

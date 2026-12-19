@@ -9,7 +9,7 @@ const h3 = vi.hoisted(() => ({
 const workflows = vi.hoisted(() => ({ applyEdit: vi.fn() }));
 
 vi.mock("h3", () => h3);
-vi.mock("../../utils/workflows.ts", () => workflows);
+vi.mock("#layers/workflows/server/utils/workflows.ts", () => workflows);
 
 const route = (await import("./edit.post.ts")).default as (event: unknown) => Promise<unknown>;
 

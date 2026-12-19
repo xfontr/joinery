@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import WordpressProvider from "./WordpressProvider";
-import { PageNotFoundError, UpstreamError } from "#core/domain/errors";
+import { NotFoundError, PageNotFoundError, UpstreamError } from "#core/domain/errors";
 import type { HttpClient } from "#core/ports/HttpClient";
 
 const get = vi.fn();
@@ -52,34 +52,18 @@ describe("WordpressProvider", () => {
             });
         });
 
-        it("filters by author id", async () => {
-            await build().listEntries("posts", { author: "12" });
+        it.each([
+            ["author id", { author: "12" }, { author: "12" }],
+            [
+                "the taxonomy the term names",
+                { term: { resource: "categories", id: "12" } },
+                { categories: "12" },
+            ],
+        ])("filters by %s", async (_, query, expected) => {
+            await build().listEntries("posts", query as never);
 
             expect(get).toHaveBeenCalledWith(POSTS_URL, {
-                query: {
-                    page: undefined,
-                    per_page: 10,
-                    slug: undefined,
-                    search: undefined,
-                    author: "12",
-                    _embed: "wp:featuredmedia,wp:term,author",
-                },
-            });
-        });
-
-        it("filters by the taxonomy the term names", async () => {
-            await build().listEntries("posts", { term: { resource: "categories", id: "12" } });
-
-            expect(get).toHaveBeenCalledWith(POSTS_URL, {
-                query: {
-                    page: undefined,
-                    per_page: 10,
-                    slug: undefined,
-                    search: undefined,
-                    categories: "12",
-                    author: undefined,
-                    _embed: "wp:featuredmedia,wp:term,author",
-                },
+                query: expect.objectContaining(expected) as unknown,
             });
         });
     });
@@ -114,6 +98,45 @@ describe("WordpressProvider", () => {
             get.mockRejectedValue(refused);
 
             await expect(build().listEntries("posts")).rejects.toBe(refused);
+        });
+    });
+
+    describe("a single document", () => {
+        it("is a one-item list filtered by slug, unwrapped", async () => {
+            await expect(build().getEntry("posts", "hello-world")).resolves.toMatchObject({
+                id: "7",
+                slug: "hello-world",
+            });
+            expect(get).toHaveBeenCalledWith(POSTS_URL, {
+                query: {
+                    page: undefined,
+                    per_page: 1,
+                    slug: "hello-world",
+                    search: undefined,
+                    author: undefined,
+                    _embed: "wp:featuredmedia,wp:term,author",
+                },
+            });
+        });
+
+        it.each([
+            ["entry", () => build().getEntry("posts", "nope")],
+            ["term", () => build().getTerm("categories", "nope")],
+        ])(
+            "404s an %s slug that matches nothing, rather than returning undefined",
+            async (_, read) => {
+                respond([]);
+
+                await expect(read()).rejects.toBeInstanceOf(NotFoundError);
+                await expect(read()).rejects.toThrow(/"nope"/);
+            },
+        );
+
+        it("lets the vendor's own failure through, rather than reporting it as a miss", async () => {
+            const cause = new UpstreamError(502);
+            get.mockRejectedValue(cause);
+
+            await expect(build().getEntry("posts", "hello-world")).rejects.toBe(cause);
         });
     });
 });

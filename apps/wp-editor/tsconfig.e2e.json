@@ -1,0 +1,5 @@
+{
+    // Playwright runs on plain Node, outside every tsconfig Nuxt generates
+    "extends": "@joinery/configs/tsconfig/node.json",
+    "include": ["e2e/**/*.ts", "playwright.config.ts"]
+}

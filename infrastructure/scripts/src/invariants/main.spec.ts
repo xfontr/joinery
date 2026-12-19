@@ -1,10 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const files = vi.hoisted(() => ({
+    readBaselineFiles: vi.fn(),
     readManifests: vi.fn(),
     readPackages: vi.fn(),
     readTableSources: vi.fn(),
     readNuxtSources: vi.fn(),
+    readWorkflows: vi.fn(),
     projectRoots: vi.fn(),
 }));
 const git = vi.hoisted(() => ({ assertCommit: vi.fn(), manifestAt: vi.fn() }));
@@ -25,9 +27,11 @@ beforeEach(() => {
     files.readManifests.mockReturnValue([
         { path: "packages/demo/package.json", manifest: { version: "0.0.2" } },
     ]);
+    files.readBaselineFiles.mockReturnValue([]);
     files.readPackages.mockReturnValue([]);
-    files.readTableSources.mockReturnValue({ boundaries: "", readme: "" });
+    files.readTableSources.mockReturnValue({ boundaries: "", boundariesDoc: "", readme: "" });
     files.readNuxtSources.mockReturnValue([]);
+    files.readWorkflows.mockReturnValue([]);
     files.projectRoots.mockReturnValue([]);
     git.assertCommit.mockImplementation((ref: string) => ref);
     git.manifestAt.mockReturnValue({ version: "0.0.1" });
@@ -45,17 +49,10 @@ describe("invariants main", () => {
         expect(git.manifestAt).toHaveBeenCalledWith("HEAD", "packages/demo/package.json");
     });
 
-    it("warns about docs drift without failing", () => {
+    it("fails on a project missing from the README layout block", () => {
         files.projectRoots.mockReturnValue(["apps/ghost"]);
 
-        expect(() => main(args())).not.toThrow();
-        expect(io.out.warn).toHaveBeenCalledWith(expect.stringContaining("ghost"));
-    });
-
-    it("prints findings as json and exits clean, so the portal can render a failing tree", () => {
-        expect(() => main(args("base=HEAD", "json"))).not.toThrow();
-        expect(io.out.json).toHaveBeenCalledWith([
-            expect.objectContaining({ id: "version-hand-edit", blocks: true }),
-        ]);
+        expect(() => main(args())).toThrow("found 1 violation(s)");
+        expect(io.out.error).toHaveBeenCalledWith(expect.stringContaining("ghost"));
     });
 });

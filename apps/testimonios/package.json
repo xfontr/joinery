@@ -1,0 +1,105 @@
+{
+  "name": "@joinery/testimonios",
+  "description": "Testimonios para la Historia, a website rebuild (Nuxt 4)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "nx nuxt:build",
+    "dev": "nx serve",
+    "preview": "nuxt preview",
+    "lint": "nx eslint:lint",
+    "typecheck": "nuxt typecheck",
+    "test": "vitest . --watch=false",
+    "test:dev": "vitest .",
+    "test:coverage": "vitest . --watch=false --coverage",
+    "test:e2e": "playwright test"
+  },
+  "nx": {
+    "tags": [
+      "type:app",
+      "scope:testimonios"
+    ],
+    "targets": {
+      "build": {
+        "inputs": [
+          "production",
+          "^production",
+          {
+            "env": "NUXT_SITE_ENV"
+          },
+          {
+            "env": "NITRO_PRESET"
+          }
+        ]
+      },
+      "nuxt:build": {
+        "inputs": [
+          "production",
+          "^production",
+          {
+            "externalDependencies": [
+              "nuxt"
+            ]
+          },
+          {
+            "env": "NUXT_SITE_ENV"
+          },
+          {
+            "env": "NITRO_PRESET"
+          }
+        ]
+      },
+      "serve": {
+        "options": {
+          "env": {
+            "NODE_OPTIONS": "--import ./mocks/server.ts",
+            "NUXT_CONTENT_VENDOR_BASE_URL": "http://localhost/wordpress"
+          }
+        }
+      },
+      "test:e2e": {
+        "inputs": [
+          "default",
+          "^production",
+          {
+            "env": "CI"
+          }
+        ]
+      }
+    }
+  },
+  "dependencies": {
+    "@iconify-json/lucide": "^1.2.160",
+    "@joinery/content": "workspace:*",
+    "@joinery/nuxt": "workspace:*",
+    "@nuxt/fonts": "catalog:",
+    "@nuxt/image": "~2.2.1",
+    "@nuxt/ui": "^4.13.1",
+    "@nuxtjs/i18n": "catalog:",
+    "nuxt": "catalog:",
+    "ofetch": "^1.5.1",
+    "rehype-parse": "^9.0.1",
+    "rehype-sanitize": "^6.0.0",
+    "rehype-stringify": "^10.0.1",
+    "tailwindcss": "^4.3.5",
+    "unified": "^11.0.5"
+  },
+  "devDependencies": {
+    "@faker-js/faker": "^10.6.0",
+    "@joinery/configs": "workspace:*",
+    "@nuxt/test-utils": "^4.3.2",
+    "@playwright/test": "catalog:",
+    "@types/node": "catalog:",
+    "@vitest/coverage-v8": "catalog:",
+    "@vue/test-utils": "^2.4.11",
+    "eslint": "catalog:",
+    "happy-dom": "^21.0.1",
+    "msw": "^3.0.1",
+    "typescript": "catalog:",
+    "vitest": "catalog:",
+    "vue": "catalog:",
+    "vue-router": "^5.5.3",
+    "vue-tsc": "catalog:",
+    "wrangler": "^4.168.0"
+  }
+}

@@ -1,6 +1,6 @@
-import { LONG_DATE } from "../../../../i18n/dateFormats";
-import type { Article } from "../../shared/types/Article";
-import type { Journal } from "../../shared/types/Journal";
+import { LONG_DATE } from "~~/i18n/dateFormats";
+import type { Article } from "#layers/articles/shared/types/Article";
+import type { Journal } from "#layers/articles/shared/types/Journal";
 
 interface MetaTag {
     name: string;

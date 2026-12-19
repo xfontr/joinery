@@ -1,6 +1,6 @@
-import type { ReaderComment } from "../../shared/types/ReaderComment";
-import type { WordpressComment } from "../adapters/wordpress";
-import { parseFragment, textContent } from "../utils/hast";
+import type { ReaderComment } from "#layers/articles/shared/types/ReaderComment";
+import type { WordpressComment } from "#layers/articles/server/adapters/wordpress";
+import { parseFragment, textContent } from "#layers/articles/server/utils/hast";
 
 // Readers' HTML never reaches the page: each block WordPress wrapped the comment in becomes plain text
 const toParagraphs = (html: string): string[] => {

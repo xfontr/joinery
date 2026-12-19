@@ -1,7 +1,7 @@
 <template>
     <header class="shrink-0 border-b border-default bg-default pb-5 has-data-tabs:pb-0">
         <div class="flex h-12 items-center gap-2 px-4 surface-ink lg:hidden">
-            <NuxtLink to="/overview" class="font-display text-xl text-highlighted italic">
+            <NuxtLink to="/" class="font-display text-xl text-highlighted italic">
                 {{ $t("pageHeader.wordmark") }}
             </NuxtLink>
             <span v-if="appLabel" class="truncate font-mono text-xs text-muted">
@@ -34,9 +34,16 @@
                 <slot name="title">
                     <h1 class="truncate text-2xl font-semibold text-highlighted">{{ title }}</h1>
                 </slot>
+                <p v-if="lead" class="mt-1 text-xs text-muted">{{ lead }}</p>
             </div>
-            <div v-if="$slots.actions" class="flex shrink-0 items-center gap-2 pb-1">
-                <slot name="actions" />
+            <div
+                v-if="$slots.actions || $slots.facts"
+                class="flex shrink-0 flex-col items-end gap-3 pb-1"
+            >
+                <div v-if="$slots.actions" class="flex items-center gap-2">
+                    <slot name="actions" />
+                </div>
+                <slot name="facts" />
             </div>
         </div>
 
@@ -54,12 +61,16 @@ import type { NavLink } from "~/types/NavLink";
 
 interface Props {
     title: string;
+    /** Where the page's figures come from, under the title. */
+    lead?: string;
     /** The steps below the app, the page's own last. */
     crumbs?: Crumb[];
     tabs?: PageTab[];
 }
 
-const { title, crumbs = [], tabs } = defineProps<Props>();
+const { title, lead = "", crumbs = [], tabs } = defineProps<Props>();
+
+useHead({ title: () => title });
 
 const { nav }: { nav: Record<string, NavLink | undefined> } = useAppConfig();
 const route = useRoute();
@@ -73,7 +84,7 @@ const trail = computed((): Crumb[] => {
     const app = here.value?.app;
 
     return [
-        { label: t("pageHeader.wordmark"), to: "/overview" },
+        { label: t("pageHeader.wordmark"), to: "/" },
         ...(app && app.id !== "home" ? [{ label: appLabel.value, to: app.entries[0]?.to }] : []),
         ...crumbs,
     ];

@@ -3,11 +3,11 @@ import { createRequire } from "node:module";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { defineConfig } from "vitest/config";
-import type { CoverageOptions } from "vitest/node";
-import createNodeConfig, { gated } from "./node.ts";
+import createNodeConfig, { gated, maxWorkers } from "./node.ts";
 
 const stubs = fileURLToPath(new URL("./setup/stubs.ts", import.meta.url));
 const autoUnmount = fileURLToPath(new URL("./setup/autoUnmount.ts", import.meta.url));
+const blankMessages = fileURLToPath(new URL("./setup/blankMessages.ts", import.meta.url));
 
 export interface NuxtConfigOptions {
     /** The app root, usually `import.meta.dirname`. */
@@ -16,9 +16,10 @@ export interface NuxtConfigOptions {
     nodeSpecs?: string[];
     /** Setup files for the `nuxt` project, run after the Nuxt entry registers its boot but before it runs. */
     setupFiles?: string[];
+    /** Empties the locale's messages before each `nuxt` spec, so a `t()` renders its key. */
+    blankMessages?: boolean;
     /** Extra paths kept out of the coverage denominator. */
     coverageExclude?: string[];
-    thresholds?: CoverageOptions["thresholds"];
 }
 
 // Nuxt auto-registers `<rootDir>/layers/*`, and each layer repeats the app's own directory layout
@@ -71,17 +72,25 @@ const createNuxtConfig = async ({
     root,
     nodeSpecs = [],
     setupFiles = [],
+    blankMessages: blanks = false,
     coverageExclude = [],
-    thresholds,
 }: NuxtConfigOptions) => {
     const nodeConfig = createNodeConfig();
-    const { globalSetup, coverage, ...nodeTest } = nodeConfig.test ?? {};
+    const { coverage, ...nodeTest } = nodeConfig.test ?? {};
     const mockingSpecs = findMockingSpecs(root);
 
     const nuxtBase = await defineNuxtProject(root, {
+        maxWorkers,
         fileParallelism: false,
+        // Four Nuxt suites booting side by side on a 4-core CI runner have run past the 10 s default
+        hookTimeout: 20_000,
         sequence: { groupOrder: 1 },
-        setupFiles: [nodeTest.setupFiles ?? [], autoUnmount, setupFiles].flat(),
+        setupFiles: [
+            nodeTest.setupFiles ?? [],
+            autoUnmount,
+            blanks ? [blankMessages] : [],
+            setupFiles,
+        ].flat(),
         environmentOptions: {
             nuxt: {
                 rootDir: root,
@@ -92,6 +101,8 @@ const createNuxtConfig = async ({
                     buildDir: join(root, "node_modules/.cache/nuxt-vitest"),
                     // nuxt-seo-utils warns on that boot about test-utils' `ssr: false` otherwise
                     site: { indexable: false },
+                    // Specs pin routes, not the path a deploy mounts the app under
+                    app: { baseURL: "/" },
                 },
             },
         },
@@ -101,6 +112,13 @@ const createNuxtConfig = async ({
     const projects = [
         {
             ...nodeConfig,
+            // Nuxt's own aliases, which `nuxt` specs get from the boot this project skips
+            resolve: {
+                alias: [
+                    { find: /^#layers\//, replacement: join(root, "layers/") },
+                    { find: /^~~\//, replacement: join(root, "/") },
+                ],
+            },
             test: {
                 ...nodeTest,
                 name: "node",
@@ -128,13 +146,12 @@ const createNuxtConfig = async ({
 
     return defineConfig({
         test: {
-            globalSetup,
             // Vitest reads coverage only from the root, so a block on either project is ignored
             coverage: {
                 ...coverage,
                 include: [...(coverage?.include ?? []), ...LAYER_SOURCES],
                 exclude: [...(coverage?.exclude ?? []), ...coverageExclude],
-                thresholds: gated(thresholds),
+                thresholds: gated(),
             },
             projects: projects.filter((project) => project !== false),
         },

@@ -44,7 +44,7 @@ describe("resolve", () => {
 });
 
 describe("contrastTable", () => {
-    it("prints 21.00:1 for black on white, the two-decimal form DESIGN.md quotes", () => {
+    it("prints 21.00:1 for black on white, the two-decimal form the table quotes", () => {
         const rows = measure(
             new Map([
                 ["--ui-text", "#000000"],

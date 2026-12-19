@@ -6,7 +6,7 @@ const files = vi.hoisted(() => ({
     copyMissing: vi.fn(),
     isInstalled: vi.fn(),
 }));
-const pnpm = vi.hoisted(() => ({ install: vi.fn() }));
+const pnpm = vi.hoisted(() => ({ install: vi.fn(), installHooks: vi.fn(), prepareNuxt: vi.fn() }));
 vi.mock("./adapters/git.ts", () => git);
 vi.mock("./adapters/files.ts", () => files);
 vi.mock("./adapters/pnpm.ts", () => pnpm);
@@ -36,6 +36,8 @@ beforeEach(() => {
     git.envFiles.mockReturnValue(["apps/huella-legal/.env"]);
     files.copyMissing.mockReturnValue(["apps/huella-legal/.env"]);
     pnpm.install.mockReturnValue({ status: 0, stdout: "", stderr: "" });
+    pnpm.installHooks.mockReturnValue({ status: 0, stdout: "", stderr: "" });
+    pnpm.prepareNuxt.mockReturnValue({ status: 0, stdout: "", stderr: "" });
 });
 
 afterEach(() => {
@@ -50,6 +52,8 @@ describe("worktree main", () => {
             "apps/huella-legal/.env",
         ]);
         expect(pnpm.install).toHaveBeenCalledWith("/repo/.claude/worktrees/a1");
+        expect(pnpm.installHooks).toHaveBeenCalledWith("/repo/.claude/worktrees/a1");
+        expect(pnpm.prepareNuxt).toHaveBeenCalledWith("/repo/.claude/worktrees/a1");
         expect(io.out.success).toHaveBeenCalledWith(
             "/repo/.claude/worktrees/a1: installed, copied apps/huella-legal/.env",
         );
@@ -77,6 +81,28 @@ describe("worktree main", () => {
         });
 
         expect(() => main(args(".claude/worktrees/a1"))).toThrow("ERR_PNPM_OUTDATED_LOCKFILE");
+        expect(io.out.success).not.toHaveBeenCalled();
+    });
+
+    it("fails when husky can't install, since the worktree would then commit with no hooks", () => {
+        pnpm.installHooks.mockReturnValue({
+            status: 1,
+            stdout: "",
+            stderr: "husky - .git can't be found",
+        });
+
+        expect(() => main(args(".claude/worktrees/a1"))).toThrow("husky failed");
+        expect(io.out.success).not.toHaveBeenCalled();
+    });
+
+    it("fails when .nuxt can't be generated, since a bare vitest run would then fail cold", () => {
+        pnpm.prepareNuxt.mockReturnValue({
+            status: 1,
+            stdout: "",
+            stderr: "nuxi: Cannot find module",
+        });
+
+        expect(() => main(args(".claude/worktrees/a1"))).toThrow("nuxt-prepare failed");
         expect(io.out.success).not.toHaveBeenCalled();
     });
 });

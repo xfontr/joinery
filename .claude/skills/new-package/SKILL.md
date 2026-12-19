@@ -5,6 +5,9 @@ description: Scaffold a new project in this monorepo under packages/, apps/ or i
 
 # Scaffolding a workspace project
 
+**A Nuxt app is not scaffolded here.** `pnpm new:app` writes it, its `@joinery/nuxt` block
+and its scope row; [its README](../../../infrastructure/scripts/src/new-app/README.md) has the kinds.
+
 Six files have to agree, and two of them live outside the new directory. That is the whole reason
 this skill exists — a scaffold that forgets step 5 lints clean until someone imports it.
 
@@ -16,8 +19,8 @@ this skill exists — a scaffold that forgets step 5 lints clean until someone i
 | `apps/` | A user-facing product | No — `"private": true` |
 | `infrastructure/` | A service apps reach **over the network** (`translations`), or repo-local dev tooling nothing imports (`scripts`) — either way, deployable/runnable on its own | No — `"private": true` |
 
-The directory name is the package name: `packages/foo` → `@monorepo/foo`. Infrastructure is not
-separately namespaced (`infrastructure/translations` → `@monorepo/translations`).
+The directory name is the package name: `packages/foo` → `@joinery/foo`. Infrastructure is not
+separately namespaced (`infrastructure/translations` → `@joinery/translations`).
 
 ## 2. `package.json`
 
@@ -26,34 +29,8 @@ Copy the shape from the closest sibling rather than writing it fresh —
 plainest example, [`packages/content/package.json`](../../../packages/content/package.json) the one
 with two entry points and optional peers. 2-space indent, because pnpm rewrites it that way.
 
-```json
-{
-  "name": "@monorepo/<dirname>",
-  "version": "0.0.1",
-  "description": "<three words, no marketing>",
-  "private": true,
-  "author": "Xifré Font",
-  "license": "ISC",
-  "type": "module",
-  "exports": { ".": { "import": "./src/index.ts" } },
-  "scripts": {
-    "lint": "nx eslint:lint",
-    "typecheck": "tsc --noEmit",
-    "test": "vitest . --watch=false",
-    "test:dev": "vitest .",
-    "test:coverage": "vitest . --watch=false --coverage"
-  },
-  "nx": { "tags": ["type:<kind>", "scope:<area>"] },
-  "devDependencies": {
-    "@monorepo/configs": "workspace:*",
-    "@types/node": "catalog:",
-    "@vitest/coverage-v8": "catalog:",
-    "eslint": "catalog:",
-    "typescript": "catalog:",
-    "vitest": "catalog:"
-  }
-}
-```
+Keep its scripts (`lint`, `typecheck`, `test`, `test:dev`, `test:coverage`), `"type": "module"`,
+`"private": true`, an `exports` map and `@joinery/configs` in `devDependencies`.
 
 - **No build step**: the `exports` map points at source. No `main`, no `types`, no `dist`.
 - **Script names are the stable ones** — `lint`, `typecheck`, `test`, `build` — delegating to the
@@ -62,7 +39,7 @@ with two entry points and optional peers. 2-space indent, because pnpm rewrites 
   files and types go inside the project.
 - **Exactly two Nx tags**, `type:<kind>` and `scope:<area>`. They live here, not in a
   `project.json` — there are none in this workspace. Pick `<kind>` from the
-  [root README's tag table](../../../README.md#architecture--boundaries): a vendor wrapper is
+  [tag table](../../../docs/concepts/boundaries.md#the-tag-tables): a vendor wrapper is
   `type:integration`, like `content` and `i18n`. Every project needs exactly one `scope:*` tag too,
   since the scope rules bind it the moment it is tagged: `scope:shared` for a package any app may
   use, otherwise the app or area it belongs to.
@@ -73,30 +50,8 @@ with two entry points and optional peers. 2-space indent, because pnpm rewrites 
 
 ## 3. The three wrapper configs
 
-Never hand-roll these. Each is a one-liner over a `@monorepo/configs` factory:
-
-```ts
-// eslint.config.ts
-import { eslint } from "@monorepo/configs";
-
-export default eslint.createNodeConfig();   // or createVueConfig() / createNuxtConfig()
-```
-
-```ts
-// vitest.config.ts
-import { vitest } from "@monorepo/configs";
-
-export default vitest.createNodeConfig();   // or createVueConfig(viteConfig)
-```
-
-```json
-// tsconfig.json
-{
-    "extends": "@monorepo/configs/tsconfig/node.json",
-    "include": ["src", "eslint.config.ts"]
-}
-```
-
+Never hand-roll these: copy them from the same sibling. Each is a one-liner over a
+`@joinery/configs` factory (`createNodeConfig`, `createVueConfig`, `createNuxtConfig`).
 `tsconfig/base.json` when the package needs no Node types, `tsconfig/node.json` when it does.
 
 ## 4. `README.md`
@@ -115,22 +70,22 @@ directory:
    everything else stays a leaf.
 2. Add the new tag to the `onlyDependOnLibsWithTags` of whatever is allowed to consume it — usually
    `type:app` alone. A new scope gets `["scope:<area>", "scope:shared"]` and joins no other list.
-3. Run `pnpm docs:map`. It renders the tag and scope tables in the
-   [root README](../../../README.md#architecture--boundaries) from `boundaries.ts` and every
+3. Run `pnpm docs:map`. It renders the tag and scope tables in
+   [`boundaries.md`](../../../docs/concepts/boundaries.md#the-tag-tables) from `boundaries.ts` and every
    project's `nx.tags`; never edit them by hand.
 
 ## 6. The root README
 
 Give `package.json` a `description` — one lower-case line, the same form as its neighbours'. The
-workspace-layout block renders it as `@monorepo/name — description` on the `pnpm docs:map` run
+workspace-layout block renders it as `@joinery/name — description` on the `pnpm docs:map` run
 above.
 
 ## 7. Verify
 
 ```sh
 pnpm install
-pnpm exec nx show project @monorepo/<name>    # targets inferred from the scripts and plugins?
-pnpm exec nx run-many -t lint typecheck test --projects @monorepo/<name>
+pnpm exec nx show project @joinery/<name>    # targets inferred from the scripts and plugins?
+pnpm exec nx run-many -t lint typecheck test --projects @joinery/<name>
 ```
 
 If `lint` passes but the package is unreachable from its consumer, the tag wiring in step 5 is

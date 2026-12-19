@@ -1,7 +1,6 @@
-# 🤖 @monorepo/scripts
+# 🤖 @joinery/scripts
 
-The repo's CLI toolbox: dev startup, issue workflows, doc checks and repo gates. Nothing imports
-it; every script is run by hand, a hook or CI.
+The repo's CLI scripts: dev startup, issues, doc checks and gates.
 
 ⚠️ This is a mostly vibe-coded app, with low human intervention. Why: it's purely a DX tool. I do not
 have the resources to properly build and maintain this, so I went for the quick and easy shortcut.
@@ -32,9 +31,13 @@ domain/      pure functions and their types. No fs, no subprocess, no clack, no 
 | [`workflow`](./src/workflow/README.md) | `pnpm workflow:setup`, `workflow:sync`, `workflow:next`, `workflow:file`, `workflow:drop` | Managing a [workflow project](../../docs/workflows/README.md): set up, snapshot, list what's ready, file tickets, drop |
 | [`brand`](./src/brand/README.md) | `pnpm brand:extract`, `brand:contrast` | Reading a live site's brand, and checking a token file's contrast |
 | [`drift`](./src/drift/README.md) | `pnpm docs:drift` | Warning when a changed project's docs look stale, and offering to file it |
+| [`docs-review`](./src/docs-review/README.md) | `pnpm docs-review:prepare`, `docs-review:comment` | The PR docs review's context and comment, run by its workflow |
+| [`lighthouse`](./src/lighthouse/README.md) | `pnpm lighthouse:compare` | The PR Lighthouse comment, master against the preview, run by its workflow |
 | [`map`](./src/map/README.md) | `pnpm docs:map` | Rendering the feature index, and asserting in CI that it's current |
+| [`new-app`](./src/new-app/README.md) | `pnpm new:app` | Scaffolding a Nuxt app with its kind's baseline block and boundary row |
 | [`invariants`](./src/invariants/README.md) | `pnpm invariants:check` | The repo rules every author is held to, run by hooks and CI |
 | [`usage`](./src/usage/README.md) | `pnpm usage:flush` | Moving the runs every script records into the committed log; the pre-commit hook runs it |
+| [`tasks`](./src/tasks/README.md) | `pnpm check`, `lint`, `typecheck`, `test`, `build`, `test:coverage`, `unused:check` (root) | Running the root Nx commands and timing every task they run |
 | [`coverage-report`](./src/coverage-report/README.md) | `pnpm test:coverage` (root) | Merging every project's coverage into one browsable HTML report |
 
 ## Run by agents, not only by people
@@ -68,8 +71,9 @@ The `scripts-new-script` skill has the steps. The rules:
 
 - A folder under `src/` with `index.ts`, `main.ts`, `adapters/`, `domain/` and a `README.md`, a line
   in this package's `scripts` (`pnpm --silent cli src/<name>/index.ts`) and a row in the table above.
-- Every `index.ts` is the same five lines; only [`dev/index.ts`](./src/dev/index.ts) differs, since
-  it runs before `pnpm install`:
+- Every `index.ts` is the shape below, or passes `run` an object of commands when the script has
+  several (`issue`, `workflow`). Only [`dev/index.ts`](./src/dev/index.ts) differs, since it runs
+  before `pnpm install`:
 
 ```ts
 #!/usr/bin/env node
@@ -85,7 +89,7 @@ await run(main);
 - Entries run on plain `node` with type stripping, so internal imports use the `.ts` extension.
 - Real logic (parsers, diffs, formatting) goes in its own file with a spec; prompts and `gh` calls
   aren't unit-tested.
-- Don't name a folder `coverage/` or `types/`: both are in ESLint's
+- Don't name a folder `coverage/`: it's in ESLint's
   [`baseIgnores`](../../packages/configs/src/eslint/lib/ignores.ts) and would go unlinted.
 
 ## Requirements

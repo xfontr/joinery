@@ -1,7 +1,18 @@
 # 🏷 How a version gets derived from a commit
 
-The [root README](../../README.md#versioning) has the bump rules. The point of this page: no
-version number in this repo is ever someone's judgment call.
+No version number in this repo is ever someone's judgment call.
+
+## The bump rules
+
+- Each `packages/*` project is versioned **independently**, from the commits that touched its files.
+- `feat` → minor, `fix` → patch; `chore`, `refactor`, `docs`, `test`, `ci` and `style` don't bump.
+  A `!` suffix or `BREAKING CHANGE:` footer → major.
+- While a package is on `0.x`, Nx downshifts bumps one level (breaking → minor, feat → patch).
+- Current versions come from git tags (`<projectName>@<version>`), falling back to `package.json`.
+
+Cut versions with the **Release** workflow ([`release.yml`](../../.github/workflows/release.yml)):
+leave `dry-run` on to preview, tick `first-release` only for a project with no tag yet. Each bumped
+package gets a GitHub Release. Locally, `pnpm release:dry` previews.
 
 ## The chain
 

@@ -27,3 +27,6 @@ motion. Where it breaks from what sites in its field usually do.>
 <Where it fails and why: what's affectation, what's unreadable, what only works for this one site.>
 
 **Take:** <what another project could reuse>. **Leave:** <what to avoid>.
+
+**Not seen:** <states and pages the captures didn't reach: forms and errors, dark mode, the phone
+menu, pages behind a login>.

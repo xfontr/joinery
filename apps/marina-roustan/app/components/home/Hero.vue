@@ -1,0 +1,24 @@
+<template>
+    <section class="overflow-hidden bg-muted">
+        <div
+            class="site-wrap grid gap-10 pt-10 wide:min-h-136 wide:grid-cols-hero wide:gap-12 wide:pt-16"
+        >
+            <div class="self-center wide:pb-18">
+                <h1 class="max-w-headline text-display">{{ $t("hero.title") }}</h1>
+                <p class="mt-5 max-w-136 text-xl/copy">{{ $t("hero.lead") }}</p>
+                <div class="mt-7 flex flex-wrap gap-3">
+                    <BaseCta :to="{ hash: '#contacto' }">{{ $t("actions.appointment") }}</BaseCta>
+                    <BaseCta :to="whatsapp" variant="outline" external>
+                        {{ $t("hero.whatsapp") }}
+                    </BaseCta>
+                </div>
+                <p class="mt-6 text-proof text-muted">{{ $t("hero.proof") }}</p>
+            </div>
+            <HomeArch class="block h-auto w-full max-w-100 self-end justify-self-center" />
+        </div>
+    </section>
+</template>
+
+<script setup lang="ts">
+const whatsapp = useWhatsApp();
+</script>
