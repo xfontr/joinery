@@ -1,6 +1,109 @@
 {
     "home": {
-        "title": "Testimonios para la Historia"
+        "title": "Testimonios para la Historia",
+        "description": "Presidentes, empresarios, científicos, artistas y deportistas: más de 10.000 protagonistas de la historia reciente de España han dejado su testimonio en nuestros 52 libros.",
+        "hero": {
+            "eyebrow": "Colección Testimonios para la Historia · desde 2003",
+            "title": "La historia reciente de España, {em}",
+            "titleEm": "en primera persona.",
+            "lead": "Presidentes, empresarios, científicos, artistas y deportistas: {people} han dejado su testimonio en nuestros {books}.",
+            "people": "más de 10.000 protagonistas",
+            "books": "52 libros",
+            "protagonists": "Conozca a los protagonistas",
+            "collection": "Ver la colección"
+        },
+        "letter": {
+            "eyebrow": "La editorial",
+            "side": "Testimonios para la Historia, S.L. Editora. Fundada por Àngel Font, dirigida por Àldric Font.",
+            "names": "En estas páginas han dejado su testimonio dos presidentes del Gobierno, {suarez} y {calvoSotelo}; deportistas como {cruyff} y dirigentes como {samaranch}; artistas como {carreras} y {bofill}; empresarios como {roig} y {lara}; periodistas como {otero} e {gabilondo}.",
+            "many": "Junto a ellos, miles de profesionales —médicos, abogados, arquitectos, rectores, emprendedores— que rara vez salen en los titulares y que, sin embargo, tejen la historia del país década a década.",
+            "volumes": "Cada volumen reúne sus voces en primera persona, en libros de gran formato pensados para durar. Una verdadera lección de intrahistoria para el futuro."
+        },
+        "figures": [
+            {
+                "value": "10.000",
+                "label": "protagonistas en nuestras páginas"
+            },
+            {
+                "value": "52",
+                "label": "libros publicados"
+            },
+            {
+                "value": "2.000.000",
+                "label": "ejemplares difundidos"
+            },
+            {
+                "value": "30",
+                "label": "años recopilando la historia"
+            }
+        ],
+        "praise": {
+            "eyebrow": "Lo que dicen de nuestra obra",
+            "title": "Jefes de Estado, presidentes y rectores han escrito sobre estos libros.",
+            "featured": {
+                "text": "Con este libro ha creado usted un texto muy valioso, con el que además ha recogido un episodio de la Historia.",
+                "name": "Angela Merkel",
+                "role": "Canciller Federal de Alemania"
+            },
+            "letterLabel": "Una carta que llegó a la Casa Blanca",
+            "letter": {
+                "text": "It will be an interesting addition to our Embassy’s library. Also, as you requested, I have forwarded one of them, along with your letter, to President Obama.",
+                "name": "Alan D. Solomont",
+                "role": "Embajador de los Estados Unidos en España"
+            },
+            "letterHighlight": "I have forwarded one of them, along with your letter, to President Obama.",
+            "quotes": [
+                {
+                    "text": "He estado encantado de participar en el libro ‘El crac del 2008. La crisis que cambió el mundo’, y lo leeré con gran interés.",
+                    "name": "Mariano Rajoy",
+                    "role": "Expresidente del Gobierno"
+                },
+                {
+                    "text": "Reconforta disponer de una valiosa guía como es Testimonios para la Historia y de las aportaciones de sus reconocidos colaboradores.",
+                    "name": "Alfonso Rueda",
+                    "role": "Presidente de la Xunta de Galicia"
+                },
+                {
+                    "text": "Obras como la suya, que reflexionan sobre nuestro presente, son más necesarias que nunca.",
+                    "name": "Xavier Trias",
+                    "role": "Exalcalde de Barcelona"
+                },
+                {
+                    "text": "La obra de Àngel Font es una búsqueda profesional y apasionada de testimonios de emprendedores que deberían haber sido protagonistas de nuestro tiempo.",
+                    "name": "Fernando Ónega",
+                    "role": "Periodista"
+                },
+                {
+                    "text": "Asentados en el conocimiento del pasado debemos impulsar hoy un nuevo futuro. Esta es la idea que me inspiran los libros que me ha enviado.",
+                    "name": "Iñigo Urkullu",
+                    "role": "Lehendakari del Gobierno Vasco"
+                },
+                {
+                    "text": "Está prestando un servicio de incalculable valor para aquellos que habrán de estudiar en el futuro nuestra historia.",
+                    "name": "Luisa Fernanda Rudi",
+                    "role": "Presidenta de Aragón"
+                }
+            ]
+        },
+        "collection": {
+            "eyebrow": "La colección",
+            "title": "Libros de gran formato, editados para perdurar.",
+            "latest": "Novedad",
+            "volumes": "{count} volúmenes | {count} volumen | {count} volúmenes",
+            "since": "{count} volúmenes · desde 2003 | {count} volumen · desde 2003 | {count} volúmenes · desde 2003",
+            "obra": "Novela y ensayo"
+        },
+        "faces": {
+            "eyebrow": "Nuestros protagonistas",
+            "title": "{count} rostros de los 10.000. | {count} rostro de los 10.000. | {count} rostros de los 10.000."
+        },
+        "index": "Los rostros de esta página, de la A a la Z. Los {all} están en su propio índice.",
+        "indexAll": "más de 5.000 nombres",
+        "letters": {
+            "eyebrow": "Reconocimientos",
+            "lead": "Cada volumen llega a las instituciones del país. Estas son algunas de las respuestas, en sus propias palabras. {all}.",
+            "all": "Lea todas las cartas"
+        }
     },
     "error": {
         "head": "{status} · Testimonios para la Historia",

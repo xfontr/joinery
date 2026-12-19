@@ -47,7 +47,7 @@
             >
                 <template #total>
                     <b class="font-serif text-standfirst font-medium text-highlighted">
-                        {{ people.length }}
+                        {{ total ?? people.length }}
                     </b>
                 </template>
                 <template #shown>
@@ -87,6 +87,8 @@ interface Props {
     /** Best known first: the first ones fill the corner the close-up shows. */
     people: ProtagonistPortrait[];
     eyebrow?: string;
+    /** How many there are in all, when `people` is only the wall's share. */
+    total?: number;
     /** Opens on the whole wall and glides in to the big faces once, on its own. */
     intro?: boolean;
 }

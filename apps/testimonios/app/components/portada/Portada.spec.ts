@@ -85,4 +85,10 @@ describe("portada", () => {
 
         expect([before, zoom.attributes("aria-pressed")]).toEqual(["true", "false"]);
     });
+
+    it("counts every protagonist, not only the wall's share of them", async () => {
+        const wrapper = await mountSuspended(Portada, { props: { people: PEOPLE, total: 5793 } });
+
+        expect(wrapper.text()).toContain("5793");
+    });
 });
