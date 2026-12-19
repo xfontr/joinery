@@ -102,3 +102,16 @@ at,run,trigger,hook,caller,area,project,target,cache,exit,ms,load
 2026-12-19,3423ae64,check,,claude-code,testimonios,testimonios,test,miss,0,9918,2.22
 2026-12-19,3423ae64,check,,claude-code,testimonios,testimonios,eslint:lint,miss,0,18114,2.22
 2026-12-19,3423ae64,check,,claude-code,testimonios,testimonios,typecheck,miss,0,9393,2.22
+2026-12-19,611a49ac,check,,claude-code,testimonios,configs,typecheck,hit,0,1,0.45
+2026-12-19,611a49ac,check,,claude-code,testimonios,developer-portal,nuxt-prepare,hit,0,1,0.45
+2026-12-19,611a49ac,check,,claude-code,testimonios,forms,nuxt-prepare,hit,0,1,0.45
+2026-12-19,611a49ac,check,,claude-code,testimonios,nuxt,typecheck,hit,0,0,0.45
+2026-12-19,611a49ac,check,,claude-code,testimonios,forms,typecheck,hit,0,0,0.45
+2026-12-19,611a49ac,check,,claude-code,testimonios,content,typecheck,hit,0,0,0.45
+2026-12-19,611a49ac,check,,claude-code,testimonios,developer-portal,eslint:lint,hit,0,0,0.45
+2026-12-19,611a49ac,check,,claude-code,testimonios,developer-portal,test,hit,0,0,0.45
+2026-12-19,611a49ac,check,,claude-code,testimonios,developer-portal,typecheck,hit,0,0,0.45
+2026-12-19,611a49ac,check,,claude-code,testimonios,testimonios,nuxt-prepare,miss,0,1143,0.45
+2026-12-19,611a49ac,check,,claude-code,testimonios,testimonios,test,miss,0,9953,0.45
+2026-12-19,611a49ac,check,,claude-code,testimonios,testimonios,eslint:lint,miss,0,18043,0.45
+2026-12-19,611a49ac,check,,claude-code,testimonios,testimonios,typecheck,miss,0,9137,0.45

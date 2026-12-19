@@ -15,7 +15,7 @@
             :caption="$t('founder.caption')"
             class="border-t border-default"
         >
-            <I18nT keypath="founder.text" tag="p">
+            <I18nT keypath="founder.text" tag="p" scope="global">
                 <template #book><i>La transición política española</i></template>
                 <template #director><b>Àldric Font</b></template>
             </I18nT>
@@ -25,6 +25,7 @@
 </template>
 
 <script setup lang="ts">
+import { LATEST_VOLUME } from "#layers/catalog/shared/constants";
 import type { Carta } from "#layers/catalog/shared/types/Carta";
 import type { Libro } from "#layers/catalog/shared/types/Libro";
 import type { TestimonioSummary } from "#layers/catalog/shared/types/TestimonioSummary";
@@ -34,8 +35,6 @@ import type { CollectionBook } from "~/types/CollectionBook";
 // The wall's 20 by 8
 const FACES = 160;
 const LETTERS = 9;
-// The newest volume with a WordPress page; the next one replaces it here
-const LATEST = "biografias-relevantes-empresarios-de-cosmetica-y-belleza";
 
 const { t } = useI18n();
 
@@ -50,7 +49,7 @@ const { data: home, error } = await useAsyncData("home", async () => {
         $fetch<Carta[]>("/api/cartas"),
     ]);
     const portrayed = interviews.filter(({ portrait }) => portrait);
-    const latest = libros.find(({ slug }) => slug === LATEST);
+    const latest = libros.find(({ slug }) => slug === LATEST_VOLUME);
     const [latestBook] = latest ? toBook(latest) : [];
 
     return {

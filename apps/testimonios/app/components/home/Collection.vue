@@ -49,28 +49,23 @@ const shelves = computed(() => {
 
     return [
         {
-            shape: "tall",
+            shape: "tall" as const,
             title: t("libro.series.TH"),
             note: t("home.collection.since", th.length),
             books: th,
         },
         {
-            shape: "square",
+            shape: "square" as const,
             title: t("libro.series.PC"),
             note: t("home.collection.volumes", pc.length),
             books: pc,
         },
         {
-            shape: "novel",
+            shape: "novel" as const,
             title: t("libro.series.none"),
             note: t("home.collection.obra"),
             books: others,
         },
-    ].filter(({ books }) => books.length) as {
-        shape: "tall" | "square" | "novel";
-        title: string;
-        note: string;
-        books: CollectionBook[];
-    }[];
+    ].filter(({ books }) => books.length);
 });
 </script>

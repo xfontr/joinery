@@ -53,14 +53,14 @@ The [`reading`](./layers/reading) layer holds every page read from the catalog, 
 
 | Route | Template |
 | --- | --- |
-| `/` | The home from `/lab/a`: the wall of 160 faces, earliest volume first, the collection's books, the latest letters, and the copy and quotes in the locale file. `LATEST` in [`index.vue`](./app/pages/index.vue) names the featured volume |
+| `/` | The home from `/lab/a`: the wall of 160 faces, earliest volume first, the collection's books, the latest letters, and the copy and quotes in the locale file. `LATEST_VOLUME` names the featured volume |
 | `/entrevista/:slug/`, `/prologo/:slug/` | Testimonio: the text, or a button to its PDF, then the previous and next A to Z |
 | `/obra/:slug/` | Libro, one of the other titles |
 | `/:slug/` | The page shell: a volume's page on Libro, with its protagonists, or a `STANDARD_PAGES` page such as `aviso-legal` on the standard prose layout. Any other slug is a 404 |
 
 A new legal page is a WordPress page plus its slug in
 [`STANDARD_PAGES`](./layers/catalog/shared/constants.ts); a new volume is its page and terms in
-`VOLUME_PAGES`.
+`VOLUME_PAGES`, and `LATEST_VOLUME` once it is the newest.
 
 ## Rendering
 
