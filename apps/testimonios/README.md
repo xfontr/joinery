@@ -53,13 +53,14 @@ The [`reading`](./layers/reading) layer holds every page read from the catalog, 
 
 | Route | Template |
 | --- | --- |
+| `/` | The home from `/lab/a`: the wall of 160 faces, earliest volume first, the collection's books, the latest letters, and the copy and quotes in the locale file. `LATEST_VOLUME` names the featured volume |
 | `/entrevista/:slug/`, `/prologo/:slug/` | Testimonio: the text, or a button to its PDF, then the previous and next A to Z |
 | `/obra/:slug/` | Libro, one of the other titles |
 | `/:slug/` | The page shell: a volume's page on Libro, with its protagonists, or a `STANDARD_PAGES` page such as `aviso-legal` on the standard prose layout. Any other slug is a 404 |
 
 A new legal page is a WordPress page plus its slug in
 [`STANDARD_PAGES`](./layers/catalog/shared/constants.ts); a new volume is its page and terms in
-`VOLUME_PAGES`.
+`VOLUME_PAGES`, and `LATEST_VOLUME` once it is the newest.
 
 ## Rendering
 
@@ -70,8 +71,8 @@ build time or it is a `404`.
 | --- | --- |
 | `/`, `/404.html`, `/robots.txt`, `/sitemap.xml` | Prerendered, from `nitro.prerender.routes` |
 | `/entrevista/:slug/`, `/prologo/:slug/`, `/obra/:slug/`, the shell's pages | Prerendered. [`modules/rendering.ts`](./modules/rendering.ts) lists every slug from WordPress, about 118 list requests |
-| `/nuestros-protagonistas/`, `/prologos/`, `/reconocimientos/`, `/contacto/` and every other page | Prerendered, as Nuxt lists every static page and `crawlLinks` follows the rest. A build with no WordPress prerenders only the first row |
-| `/api/testimonios/**`, `/api/obras/**`, `/api/cartas`, `/api/volumenes/**`, `/api/pages/**` | Build time only, excluded from the Function. A page's data ships in its `_payload.json` |
+| `/nuestros-protagonistas/`, `/prologos/`, `/reconocimientos/`, `/contacto/` and every other page | Prerendered, as Nuxt lists every static page and `crawlLinks` follows the rest. A build with no WordPress prerenders only the first row, less `/` |
+| `/api/testimonios/**`, `/api/obras/**`, `/api/cartas`, `/api/libros`, `/api/volumenes/**`, `/api/pages/**` | Build time only, excluded from the Function. A page's data ships in its `_payload.json` |
 | Any other `/api/*`, the contact `POST` and Nuxt UI's icons among them | Live, on the Function |
 
 - `"/**": { prerender: true }` tells the client every page has a `_payload.json`, and keeps the

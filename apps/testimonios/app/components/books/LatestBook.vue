@@ -10,7 +10,7 @@
             />
         </div>
         <div>
-            <p class="mb-5 text-numeral font-light tracking-numeral text-highlighted">
+            <p v-if="number" class="mb-5 text-numeral font-light tracking-numeral text-highlighted">
                 <small class="mr-1.5 align-top text-numeral-mark text-primary">{{
                     $t("books.number")
                 }}</small>{{ number }}
@@ -32,7 +32,7 @@ import type { Book } from "~/types/Book";
 interface Props {
     book: Book;
     /** The volume's number in the collection. */
-    number: number | string;
+    number?: number | string;
     eyebrow: string;
     subtitle?: string;
 }

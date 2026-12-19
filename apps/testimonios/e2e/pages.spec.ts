@@ -52,3 +52,17 @@ test("links every built section from the header", async ({ page }) => {
         await expect(nav.getByRole("link", { name })).toBeVisible();
     }
 });
+
+test("builds the home from WordPress: its faces, books and letters", async ({ page }) => {
+    await page.goto("/");
+
+    await expect(page.getByRole("link", { name: "Antoni Daura i Jorba" }).first()).toHaveAttribute(
+        "href",
+        "/entrevista/antoni-daura-i-jorba/",
+    );
+    await expect(page.getByRole("link", { name: "Crisi i Perspectiva" })).toHaveAttribute(
+        "href",
+        "/crisi-i-perspectiva/",
+    );
+    await expect(page.getByText("Con mi felicitación más sincera.")).toBeVisible();
+});

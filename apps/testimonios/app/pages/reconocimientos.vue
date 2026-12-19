@@ -16,7 +16,6 @@
 
 <script setup lang="ts">
 import type { Carta } from "#layers/catalog/shared/types/Carta";
-import type { ReceivedLetter } from "~/types/ReceivedLetter";
 
 const { t } = useI18n();
 
@@ -31,15 +30,7 @@ if (error.value) {
     });
 }
 
-const letters = computed((): ReceivedLetter[] =>
-    (cartas.value ?? []).map((carta) => ({
-        id: carta.slug,
-        date: carta.date ?? "",
-        name: carta.name,
-        role: carta.role ?? "",
-        text: carta.text,
-    })),
-);
+const letters = computed(() => (cartas.value ?? []).map(toReceivedLetter));
 
 useSeoMeta({ title: () => t("recognitions.title"), description: () => t("recognitions.intro") });
 </script>

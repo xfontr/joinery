@@ -85,6 +85,7 @@ export default defineNuxtConfig({
                         "/api/obras",
                         "/api/obras/*",
                         "/api/cartas",
+                        "/api/libros",
                         "/api/volumenes",
                         "/api/volumenes/*",
                         "/api/pages/*",
