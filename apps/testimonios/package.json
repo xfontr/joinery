@@ -85,7 +85,6 @@
     "@nuxt/image": "~2.2.1",
     "@nuxt/ui": "^4.13.1",
     "@nuxtjs/i18n": "catalog:",
-    "feed": "^6.0.0",
     "hast-util-to-text": "^4.0.5",
     "nuxt": "catalog:",
     "nuxt-llms": "^0.3.2",

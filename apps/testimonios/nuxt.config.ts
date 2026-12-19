@@ -38,12 +38,6 @@ export default defineNuxtConfig({
                 { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
                 { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
                 { rel: "manifest", href: "/site.webmanifest" },
-                {
-                    rel: "alternate",
-                    type: "application/rss+xml",
-                    title: es.site.name,
-                    href: "/feed.xml",
-                },
             ],
             meta: [{ name: "theme-color", content: "#16130f" }],
         },
@@ -114,7 +108,7 @@ export default defineNuxtConfig({
             failOnError: true,
             crawlLinks: true,
             // Cloudflare Pages answers a missing file with this one, at status 404
-            routes: ["/", "/404.html", "/feed.xml", "/llms.txt", "/robots.txt", "/sitemap.xml"],
+            routes: ["/", "/404.html", "/llms.txt", "/robots.txt", "/sitemap.xml"],
         },
         // Every other path is a file, served free and outside the Functions request quota
         cloudflare: {

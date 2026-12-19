@@ -17,13 +17,6 @@ export const readAllEntries = (event: H3Event, resource: EntryResource): Promise
     return readAllPages((page) => content.listEntries(resource, { page, perPage: MAX_PER_PAGE }));
 };
 
-/** The newest entries of a type, in WordPress's default order of newest first. */
-export const readNewestEntries = async (
-    event: H3Event,
-    resource: EntryResource,
-    count: number,
-): Promise<Entry[]> => (await useContent(event).listEntries(resource, { perPage: count })).items;
-
 // One cached index per kind, since the A–Z index and every page's prev/next read the same ~5,800 entries
 const readTestimonioIndex = defineCachedFunction(
     async (event: H3Event, kind: TestimonioKind): Promise<TestimonioSummary[]> =>

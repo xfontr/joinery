@@ -33,16 +33,13 @@ const types = (nodes: Record<string, unknown>[]): string[] =>
 
 for (const path of PAGES) {
     test(
-        `${path} carries a canonical at its own path and a link to the feed`,
+        `${path} carries a canonical at its own path, which a crawler would otherwise guess`,
         { tag: "@any-width" },
         async ({ request }) => {
             const document = await html(request, path);
             const canonical = /<link[^>]*rel="canonical"[^>]*href="([^"]*)"/.exec(document)?.[1];
 
             expect(new URL(canonical ?? "").pathname).toBe(path);
-            expect(document).toMatch(
-                /<link[^>]*rel="alternate"[^>]*type="application\/rss\+xml"[^>]*href="\/feed\.xml"/,
-            );
         },
     );
 }
@@ -69,50 +66,22 @@ test(
 
         expect(article).toMatchObject({
             headline: "Antoni Daura i Jorba",
+            datePublished: expect.stringMatching(/^\d{4}-\d{2}-\d{2}T/),
             author: { "@id": publisher?.["@id"] },
         });
         expect(types(await graph(request, "/obra/la-web-de-dios/"))).not.toContain("Article");
     },
 );
 
-test(
-    "serves the feed with every interview and prologue at its own page, each once",
-    { tag: "@any-width" },
-    async ({ request }) => {
-        const response = await request.get("/feed.xml");
-        const links = [...(await response.text()).matchAll(/<item>[\s\S]*?<link>([^<]*)<\/link>/g)]
-            .map(([, link]) => new URL(link ?? "").pathname)
-            .sort();
-
-        expect(response.headers()["content-type"]).toMatch(/rss\+xml/);
-        expect(links).toEqual([
-            "/entrevista/antoni-daura-i-jorba/",
-            "/entrevista/sr-felipe-merino-inaraja/",
-            "/prologo/antoni-canete-prologo/",
-        ]);
-    },
-);
-
-test(
-    "serves llms.txt naming the site and linking its sections",
-    { tag: "@any-width" },
-    async ({ request }) => {
-        const response = await request.get("/llms.txt");
-        const text = await response.text();
-
-        expect(response.ok()).toBe(true);
-        expect(text).toMatch(/^# Testimonios para la Historia$/m);
-        expect(text).toContain("/nuestros-protagonistas/");
-    },
-);
-
 // Its paths are written in `nuxt.config.ts`, apart from the pages that own them
 test("links llms.txt only to pages that answer", { tag: "@any-width" }, async ({ request }) => {
-    const text = await (await request.get("/llms.txt")).text();
+    const response = await request.get("/llms.txt");
+    const text = await response.text();
     const paths = [
         ...text.matchAll(/https:\/\/www\.testimoniosparalahistoria\.com(\/[^)\s]*)/g),
     ].map(([, path]) => path ?? "");
 
+    expect(response.ok()).toBe(true);
     expect(paths.length).toBeGreaterThan(0);
     for (const path of paths) expect((await request.get(path)).status(), path).toBe(200);
 });
@@ -128,9 +97,18 @@ test(
     },
 );
 
-test("serves sitemap.xml as a sitemap", { tag: "@any-width" }, async ({ request }) => {
-    const response = await request.get("/sitemap.xml");
+// A build without WordPress prerenders no interview, so only the app's own pages can be listed
+test(
+    "lists the site's pages in the sitemap at the production origin, and no lab page",
+    { tag: "@any-width" },
+    async ({ request }) => {
+        const response = await request.get("/sitemap.xml");
+        const sitemap = await response.text();
 
-    expect(response.ok()).toBe(true);
-    expect(await response.text()).toContain("<urlset");
-});
+        expect(response.ok()).toBe(true);
+        expect(sitemap).toContain(
+            "<loc>https://www.testimoniosparalahistoria.com/nuestros-protagonistas/</loc>",
+        );
+        expect(sitemap).not.toContain("/lab");
+    },
+);

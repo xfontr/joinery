@@ -60,9 +60,8 @@ export default defineNuxtModule({
         if (!baseURL) {
             hook("nitro:config", (config) => {
                 const listed = new Set(config.prerender?.routes);
-                // The home and the feed read content as well
+                // The home reads content as well
                 listed.delete("/");
-                listed.delete("/feed.xml");
                 // A listed page's data is a file too, which the client asks for
                 const unlisted = (route: string): boolean =>
                     !listed.has(route.replace(/_payload\.json$/, ""));

@@ -245,9 +245,6 @@
         "title": "Estos días respondemos más despacio",
         "description": "Leemos todos los mensajes, pero tardaremos algo más de lo habitual en contestar."
     },
-    "feed": {
-        "description": "Las entrevistas y los prólogos más recientes de la colección Testimonios para la Historia."
-    },
     "llms": {
         "description": "Editorial de Barcelona que desde 2003 recoge en libros el testimonio en primera persona de más de 10.000 protagonistas de la historia reciente de España.",
         "sections": "Secciones",

@@ -69,9 +69,9 @@ build time or it is a `404`.
 
 | Route | Mode |
 | --- | --- |
-| `/`, `/404.html`, `/feed.xml`, `/llms.txt`, `/robots.txt`, `/sitemap.xml` | Prerendered, from `nitro.prerender.routes` |
+| `/`, `/404.html`, `/llms.txt`, `/robots.txt`, `/sitemap.xml` | Prerendered, from `nitro.prerender.routes` |
 | `/entrevista/:slug/`, `/prologo/:slug/`, `/obra/:slug/`, the shell's pages | Prerendered. [`modules/rendering.ts`](./modules/rendering.ts) lists every slug from WordPress, about 118 list requests |
-| `/nuestros-protagonistas/`, `/prologos/`, `/reconocimientos/`, `/contacto/` and every other page | Prerendered, as Nuxt lists every static page and `crawlLinks` follows the rest. A build with no WordPress prerenders only the first row, less `/` and `/feed.xml` |
+| `/nuestros-protagonistas/`, `/prologos/`, `/reconocimientos/`, `/contacto/` and every other page | Prerendered, as Nuxt lists every static page and `crawlLinks` follows the rest. A build with no WordPress prerenders only the first row, less `/` |
 | `/api/testimonios/**`, `/api/obras/**`, `/api/cartas`, `/api/libros`, `/api/volumenes/**`, `/api/pages/**` | Build time only, excluded from the Function. A page's data ships in its `_payload.json` |
 | Any other `/api/*`, the contact `POST` and Nuxt UI's icons among them | Live, on the Function |
 
@@ -136,11 +136,12 @@ prerendered, so `NUXT_SITE_ENV` at build decides the result: anything but `produ
 
 | Path | What it is |
 | --- | --- |
-| Every page | A canonical at its own path, and a `<link rel="alternate">` to the feed |
+| Every page | A canonical at its own path |
 | Structured data | The publisher as the `Organization` identity in `nuxt.config.ts`, with `WebSite` and `WebPage`; an interview or prologue adds an `Article` |
 | `/sitemap.xml`, `/robots.txt` | Every prerendered page |
-| `/feed.xml` | RSS 2.0 of the 20 newest interviews and prologues, from [`feed.xml.get.ts`](./layers/catalog/server/routes/feed.xml.get.ts) |
 | `/llms.txt` | `nuxt-llms`, with the sections listed in `nuxt.config.ts` |
+
+No RSS feed: [0051](../../docs/decisions/0051-testimonios-discovery.md) drops the WordPress feeds.
 
 ## Design
 
