@@ -4,21 +4,18 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { nextTick } from "vue";
 import SiteHeader from "./SiteHeader.vue";
 
-const BUILT = ["nuestros-protagonistas", "prologos", "contacto"];
+// Every section has a page now, so one is taken away to stand for a section not built yet
+const UNBUILT = "reconocimientos";
 
 const hrefsIn = (element: Pick<DOMWrapper<Element>, "findAll">) =>
     element.findAll("a").map((link) => link.attributes("href"));
 
 beforeAll(() => {
-    const router = useRouter();
-
-    for (const name of BUILT) router.addRoute({ name, path: `/${name}/`, component: {} });
+    useRouter().removeRoute(UNBUILT);
 });
 
 afterAll(() => {
-    const router = useRouter();
-
-    for (const name of BUILT) router.removeRoute(name);
+    useRouter().addRoute({ name: UNBUILT, path: `/${UNBUILT}/`, component: {} });
 });
 
 describe("site header", () => {

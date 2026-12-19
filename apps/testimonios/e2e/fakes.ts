@@ -47,6 +47,8 @@ export const CONTENT: WordpressContent = {
         fakeEntry({
             slug: "mariano-rajoy-brey",
             title: "Mariano Rajoy Brey. Presidente del Gobierno",
+            body: { format: "html", value: "<p>» Con mi felicitación más sincera.»</p>" },
+            publishedAt: "2013-03-04T10:00:00Z",
             terms: [],
             authors: [],
         }),

@@ -1,0 +1,54 @@
+import { expect, test } from "@joinery/configs/playwright/utils/test";
+
+test("links every protagonist in the A–Z index to their testimonio", async ({ page }) => {
+    await page.goto("/nuestros-protagonistas/");
+
+    await expect(page.getByRole("link", { name: "Antoni Daura i Jorba" })).toHaveAttribute(
+        "href",
+        "/entrevista/antoni-daura-i-jorba/",
+    );
+});
+
+test("lists each prologue under its volume, linked to its page", async ({ page }) => {
+    await page.goto("/prologos/");
+
+    const volume = page.locator("section", {
+        has: page.getByRole("heading", { name: "TH, 6è VOLUM. Crisi i Perspectiva" }),
+    });
+
+    await expect(volume.getByRole("link", { name: "Antoni Cañete" })).toHaveAttribute(
+        "href",
+        "/prologo/antoni-canete-prologo/",
+    );
+});
+
+test("shows every letter on one page, anchored where its old page redirects", async ({ page }) => {
+    await page.goto("/reconocimientos/#mariano-rajoy-brey");
+
+    await expect(page.locator("#mariano-rajoy-brey")).toContainText(
+        "Con mi felicitación más sincera.",
+    );
+});
+
+test("gives the phone and email on the contact page as links", async ({ page }) => {
+    await page.goto("/contacto/");
+
+    await expect(page.getByRole("link", { name: "931 599 477" })).toHaveAttribute(
+        "href",
+        "tel:+34931599477",
+    );
+    await expect(
+        page.getByRole("link", { name: "direccio@testimoniosparalahistoria.com" }),
+    ).toHaveAttribute("href", "mailto:direccio@testimoniosparalahistoria.com");
+});
+
+test("links every built section from the header", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto("/");
+
+    const nav = page.getByRole("navigation", { name: "Principal" }).first();
+
+    for (const name of ["Nuestros protagonistas", "Prólogos", "Reconocimientos", "Contacto"]) {
+        await expect(nav.getByRole("link", { name })).toBeVisible();
+    }
+});
