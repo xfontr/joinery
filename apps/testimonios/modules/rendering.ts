@@ -52,12 +52,23 @@ export default defineNuxtModule({
 
         if (options._prepare || options.dev) return;
 
-        // CI's e2e build has no WordPress and serves every page at runtime from its fakes, so a
-        // link the home page crawls to would fail the build
+        // CI's e2e build has no WordPress and serves every page at runtime from its fakes
         const baseURL = process.env.NUXT_CONTENT_VENDOR_BASE_URL;
 
+        // Nuxt, the sitemap and the crawler add pages that read content, and each would bake in a
+        // failed read, since the fakes only answer the built server
         if (!baseURL) {
-            options.nitro.prerender = { ...options.nitro.prerender, crawlLinks: false };
+            hook("nitro:config", (config) => {
+                const listed = new Set(config.prerender?.routes);
+                // A listed page's data is a file too, which the client asks for
+                const unlisted = (route: string): boolean =>
+                    !listed.has(route.replace(/_payload\.json$/, ""));
+
+                config.prerender = {
+                    ...config.prerender,
+                    ignore: [...(config.prerender?.ignore ?? []), unlisted],
+                };
+            });
 
             return;
         }

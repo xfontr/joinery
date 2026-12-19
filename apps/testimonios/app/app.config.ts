@@ -1,5 +1,13 @@
+const PHONE = "+34931599477";
+
 export default defineAppConfig({
     site: {
+        contact: {
+            phone: "931 599 477",
+            phoneHref: `tel:${PHONE}`,
+            email: "direccio@testimoniosparalahistoria.com",
+            address: "Villarroel 216–218, 5º 2ª · 08036 Barcelona",
+        },
         // Route names; the header leaves out any whose page isn't built yet
         nav: [
             { key: "home", to: "index" },
