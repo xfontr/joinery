@@ -26,8 +26,24 @@ export const areaFor = (labels: string[]): string => {
     return REPO_AREA;
 };
 
-export const branchName = (type: BranchType, area: string, issue: number, title: string): string =>
-    `${type}/${slugify(area)}/${issue}-${slugify(title)}`;
+/** `.husky/pre-push` refuses a new branch longer than this, so keep the two in step. */
+export const MAX_BRANCH_LENGTH = 60;
+
+const fitSlug = (slug: string, room: number): string => {
+    if (slug.length <= room) return slug;
+    const lastBreak = slug.slice(0, room + 1).lastIndexOf("-");
+    return lastBreak > 0 ? slug.slice(0, lastBreak) : slug.slice(0, room);
+};
+
+export const branchName = (
+    type: BranchType,
+    area: string,
+    issue: number,
+    title: string,
+): string => {
+    const prefix = `${type}/${slugify(area)}/${issue}-`;
+    return prefix + fitSlug(slugify(title), MAX_BRANCH_LENGTH - prefix.length);
+};
 
 interface BranchIssue {
     area: string;

@@ -4,7 +4,7 @@ kind: product
 page-types: [landing, collection, detail]
 traits: [light, serif-display, mono-labels, motion-led]
 verdict: partial
-used-for: [testimonios-para-la-historia]
+used-for: [testimonios]
 analysed: 2026-11-29
 ---
 

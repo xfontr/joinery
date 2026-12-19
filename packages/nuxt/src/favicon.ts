@@ -6,7 +6,10 @@ const FAVICONS = ["favicon.ico", "favicon.svg"];
 
 const favicon = {
     setup: (_, { options }) => {
-        if (process.env.NUXT_SITE_ENV !== "production" || options._prepare || options.dev) return;
+        const building = !options._prepare && !options.dev && !options.test;
+
+        // `test` is `@nuxt/test-utils` loading the app for Vitest, which Nx's graph does in every deploy
+        if (process.env.NUXT_SITE_ENV !== "production" || !building) return;
 
         const publicDirs = options._layers.map(({ config }) =>
             resolve(config.rootDir, config.dir?.public ?? "public"),

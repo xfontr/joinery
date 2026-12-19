@@ -60,6 +60,12 @@
 .hl-prose a:hover,
 .hl-links a:hover { text-decoration-color: currentColor; }
 
+.hl-prose a[data-law] {
+    text-decoration-style: dotted;
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 0.1em;
+}
+
 .hl-prose a:focus-visible,
 .hl-links a:focus-visible { border-radius: var(--radius-xs); }
 

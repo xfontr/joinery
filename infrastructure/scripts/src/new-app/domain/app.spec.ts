@@ -58,6 +58,16 @@ describe("appSpec", () => {
 });
 
 describe("appFiles", () => {
+    it.each(["site", "static"] as const)(
+        "pairs a %s app's error page with a spec, so a new app clears the coverage threshold in CI",
+        (kind) => {
+            const files = appFiles(SPECS[kind]);
+
+            expect(files).toHaveProperty("app/error.vue");
+            expect(files["app/error.spec.ts"]).toContain('from "./error.vue"');
+        },
+    );
+
     it("gives a tool no baseline at all, so nothing it doesn't use is switched on", () => {
         const files = appFiles(SPECS.tool);
 

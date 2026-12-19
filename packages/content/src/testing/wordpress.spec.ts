@@ -2,7 +2,7 @@ import { setupServer } from "msw/node";
 import { ofetch } from "ofetch";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { OfetchHttpClient } from "#core/adapters/clients/OfetchHttpClient";
-import type { Entry, Term } from "#core/domain/content";
+import type { Entry, EntryResource, Term, TermResource } from "#core/domain/content";
 import { NotFoundError, PageNotFoundError } from "#core/domain/errors";
 import createProvider from "#core/registry";
 import { fakeEntry } from "./factories";
@@ -63,13 +63,15 @@ const ESCAPED: Entry = fakeEntry({
     terms: [{ ...CIVIL, name: "Civil & Mercantil", description: "Contratos & <obligaciones>" }],
 });
 
+const ENCODED: Entry = fakeEntry({ slug: "il%c2%b7lustre" });
+
 const server = setupServer(
     ...wordpressHandlers(BASE_URL, {
         posts: [...POSTS, GENERATED],
         pages: [BARE_PAGE],
         categories: [CIVIL],
     }),
-    ...wordpressHandlers(SITE_URL, { posts: [ESCAPED] }),
+    ...wordpressHandlers(SITE_URL, { posts: [ESCAPED, ENCODED] }),
 );
 
 const provider = (baseURL = BASE_URL) =>
@@ -133,6 +135,15 @@ describe("the fake WordPress", () => {
         await expect(wordpress.getEntry("posts", "missing")).rejects.toBeInstanceOf(NotFoundError);
     });
 
+    it.each(["il·lustre", "il%c2%b7lustre"])(
+        "finds a non-ASCII slug WordPress stores encoded, asked as %s",
+        async (slug) => {
+            await expect((await provider(SITE_URL)).getEntry("posts", slug)).resolves.toEqual(
+                ENCODED,
+            );
+        },
+    );
+
     it("filters entries by term, so a category listing doesn't serve every post", async () => {
         const { items } = await (
             await provider()
@@ -168,6 +179,28 @@ describe("the fake WordPress", () => {
 
         await expect(failure).rejects.toBeInstanceOf(PageNotFoundError);
         await expect(failure).rejects.toMatchObject({ statusCode: 404 });
+    });
+
+    it("serves a site's own entry type and taxonomy, so an app with custom types can fake them", async () => {
+        const volume: Term = {
+            id: "30",
+            resource: "volumen" as TermResource,
+            slug: "i",
+            name: "I",
+        };
+        const interview = fakeEntry({ slug: "entrevista-1", terms: [volume] });
+        const baseURL = "https://custom.test";
+        server.use(
+            ...wordpressHandlers(baseURL, { entrevista: [interview], volumen: [volume] } as never),
+        );
+        const custom = await provider(baseURL);
+
+        await expect(
+            custom.getEntry("entrevista" as EntryResource, "entrevista-1"),
+        ).resolves.toEqual(interview);
+        await expect(custom.listTerms("volumen" as TermResource)).resolves.toMatchObject({
+            items: [volume],
+        });
     });
 
     it("answers a resource it was given no content for with a 404", async () => {

@@ -63,6 +63,8 @@ and are documented once in the [root README](../README.md#getting-started).
 | `pnpm exec nx preview @joinery/marina-roustan` | [`apps/marina-roustan/package.json`](../apps/marina-roustan/package.json) | [`apps/marina-roustan/README.md`](../apps/marina-roustan/README.md) |
 | `pnpm exec nx test:e2e @joinery/marina-roustan` | [`apps/marina-roustan/package.json`](../apps/marina-roustan/package.json) | [`apps/marina-roustan/README.md`](../apps/marina-roustan/README.md) |
 | `pnpm exec nx test:e2e @joinery/portfolio` | [`apps/portfolio/package.json`](../apps/portfolio/package.json) | [`apps/portfolio/README.md`](../apps/portfolio/README.md) |
+| `pnpm exec nx preview @joinery/testimonios` | [`apps/testimonios/package.json`](../apps/testimonios/package.json) | [`apps/testimonios/README.md`](../apps/testimonios/README.md) |
+| `pnpm exec nx test:e2e @joinery/testimonios` | [`apps/testimonios/package.json`](../apps/testimonios/package.json) | [`apps/testimonios/README.md`](../apps/testimonios/README.md) |
 | `pnpm exec nx dev:api @joinery/wp-editor` | [`apps/wp-editor/package.json`](../apps/wp-editor/package.json) | [`apps/wp-editor/README.md`](../apps/wp-editor/README.md) |
 | `pnpm exec nx mocks:reset @joinery/wp-editor` | [`apps/wp-editor/package.json`](../apps/wp-editor/package.json) | [`apps/wp-editor/README.md`](../apps/wp-editor/README.md) |
 | `pnpm exec nx test:e2e @joinery/wp-editor` | [`apps/wp-editor/package.json`](../apps/wp-editor/package.json) | [`apps/wp-editor/README.md`](../apps/wp-editor/README.md) |
@@ -104,6 +106,7 @@ GitHub Actions, named as the Actions tab shows them rather than by filename.
 | `Deploy / Huella Legal` | [`.github/workflows/deploy-huella-legal.yml`](../.github/workflows/deploy-huella-legal.yml) | [`apps/huella-legal/README.md`](../apps/huella-legal/README.md) |
 | `Deploy / Marina Roustan` | [`.github/workflows/deploy-marina-roustan.yml`](../.github/workflows/deploy-marina-roustan.yml) | [`apps/marina-roustan/README.md`](../apps/marina-roustan/README.md) |
 | `Deploy / Portfolio` | [`.github/workflows/deploy-portfolio.yml`](../.github/workflows/deploy-portfolio.yml) | [`apps/portfolio/README.md`](../apps/portfolio/README.md) |
+| `Deploy / Testimonios` | [`.github/workflows/deploy-testimonios.yml`](../.github/workflows/deploy-testimonios.yml) | [`apps/testimonios/README.md`](../apps/testimonios/README.md) |
 | `Monitor / Links` | [`.github/workflows/monitor-links.yml`](../.github/workflows/monitor-links.yml) | [`docs/decisions/0048-production-monitoring.md`](../docs/decisions/0048-production-monitoring.md) |
 | `Monitor / Uptime` | [`.github/workflows/monitor-uptime.yml`](../.github/workflows/monitor-uptime.yml) | [`docs/decisions/0048-production-monitoring.md`](../docs/decisions/0048-production-monitoring.md) |
 | `PR / Cache cleanup` | [`.github/workflows/pr-cache-cleanup.yml`](../.github/workflows/pr-cache-cleanup.yml) | [`docs/decisions/0044-nx-cache-in-github-actions.md`](../docs/decisions/0044-nx-cache-in-github-actions.md) |

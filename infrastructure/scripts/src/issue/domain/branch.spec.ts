@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { areaFor, branchName, branchTypeFor, issueFromBranch, slugify } from "./branch.ts";
+import {
+    MAX_BRANCH_LENGTH,
+    areaFor,
+    branchName,
+    branchTypeFor,
+    issueFromBranch,
+    slugify,
+} from "./branch.ts";
 
 describe("slugify", () => {
     it.each([
@@ -22,6 +29,25 @@ describe("branchName", () => {
         expect(branchName("feature", "huella-legal", 42, "Add dashboards for spaces")).toBe(
             "feature/huella-legal/42-add-dashboards-for-spaces",
         );
+    });
+
+    it("cuts a long title at a word break so pre-push never refuses the branch it makes", () => {
+        const branch = branchName(
+            "feature",
+            "testimonios",
+            674,
+            "Scaffold the Testimonios para la Historia app and start its workflow",
+        );
+
+        expect(branch).toBe("feature/testimonios/674-scaffold-the-testimonios-para-la");
+        expect(branch.length).toBeLessThanOrEqual(MAX_BRANCH_LENGTH);
+    });
+
+    it("cuts mid-word only when the first word alone overflows, keeping the branch pushable", () => {
+        const branch = branchName("fix", "repo", 1, "a".repeat(100));
+
+        expect(branch).toHaveLength(MAX_BRANCH_LENGTH);
+        expect(branch).toMatch(/^fix\/repo\/1-a+$/);
     });
 });
 

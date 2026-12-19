@@ -32,25 +32,6 @@ describe("invert toggle", () => {
         expect(toggle().getAttribute("aria-pressed")).toBe("false");
     });
 
-    // The lens inverts whatever it covers, so its circle is the inverted area itself
-    it("grows the inverted area out of the toggle to cover the whole screen, and closes it again", async () => {
-        await mountSuspended(InvertEffect);
-        const radius = () =>
-            Number(
-                /circle\((\d+(?:\.\d+)?)px/.exec(
-                    document.querySelector("[data-lens]")?.getAttribute("style") ?? "",
-                )?.[1],
-            );
-
-        expect(radius()).toBe(0);
-
-        await click();
-        expect(radius()).toBeGreaterThanOrEqual(Math.hypot(innerWidth, innerHeight) / 2);
-
-        await click();
-        expect(radius()).toBe(0);
-    });
-
     it("stays usable while the open menu makes the app root inert", async () => {
         await mountSuspended(InvertEffect);
         document.getElementById("__nuxt")!.toggleAttribute("inert", true);

@@ -1,5 +1,5 @@
 <template>
-    <div>
+    <div ref="prose">
         <!-- eslint-disable vue/no-v-html -- sanitised by the articles layer's body mapper -->
         <div class="hl-prose max-w-measure" v-html="lead" />
         <figure v-if="image" class="my-10 max-w-measure md:my-11">
@@ -15,6 +15,13 @@
         </figure>
         <div class="hl-prose max-w-measure" v-html="html" />
         <!-- eslint-enable vue/no-v-html -->
+        <LazyArticleLawCard
+            v-if="citation"
+            v-model:open="open"
+            :reference="citation"
+            @enter="keepOpen"
+            @leave="close"
+        />
     </div>
 </template>
 
@@ -28,6 +35,8 @@ interface Props {
 }
 
 const props = defineProps<Props>();
+
+const { citation, open, keepOpen, close } = useLawCard(useTemplateRef("prose"));
 
 const imageHeight = computed(() => coverHeight(props.image?.width, 16 / 9));
 </script>

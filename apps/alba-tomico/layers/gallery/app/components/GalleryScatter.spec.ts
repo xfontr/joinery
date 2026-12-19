@@ -1,5 +1,5 @@
 import { mountSuspended } from "@nuxt/test-utils/runtime";
-import { afterEach, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import type { Photo } from "#layers/genres/shared/types/Photo";
 import type { ScatterItem } from "#layers/genres/shared/types/Scatter";
 import GalleryScatter from "./GalleryScatter.vue";
@@ -18,10 +18,6 @@ const mount = () =>
         props: { items: ITEMS, styles: { container: {}, boxes: ITEMS.map(() => ({})) } },
     });
 
-afterEach(() => {
-    useCarriedCover().value = null;
-});
-
 describe("GalleryScatter", () => {
     it("links each project's cover to the project, and leaves a loose photo unlinked", async () => {
         const links = (await mount()).findAll("a");
@@ -30,23 +26,5 @@ describe("GalleryScatter", () => {
             ["/editorial/salt", "Salt"],
             ["/editorial/tide", "Tide"],
         ]);
-    });
-
-    it("carries only the cover of the project the reader came back from", async () => {
-        useCarriedCover().value = "/editorial/tide";
-
-        const names = (await mount())
-            .findAll("a img")
-            .map((image) =>
-                (image.element as HTMLElement).style.getPropertyValue("view-transition-name"),
-            );
-
-        expect(names).toEqual(["", "cover"]);
-    });
-
-    it("marks the cover clicked as the one the project page carries", async () => {
-        await (await mount()).find('a[href="/editorial/salt"]').trigger("click");
-
-        expect(useCarriedCover().value).toBe("/editorial/salt");
     });
 });

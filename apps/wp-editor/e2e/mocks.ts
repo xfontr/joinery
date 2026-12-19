@@ -47,7 +47,7 @@ export const proposedContent = (key: string): string =>
 export const itemState = (key: string): ItemState =>
     readJson<ItemState>(changesetFile("state", `${key}.json`));
 
-/** An article's review level, or `undefined` until the server first writes its state. */
+/** An article's review level, or nothing while the server hasn't written its state yet. */
 export const itemLevel = (key: string): ItemState["level"] | undefined =>
     existsSync(changesetFile("state", `${key}.json`)) ? itemState(key).level : undefined;
 
