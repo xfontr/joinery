@@ -35,13 +35,19 @@
       "scope:shared"
     ]
   },
-  "dependencies": {
+  "devDependencies": {
     "@axe-core/playwright": "^4.14.0",
     "@eslint/js": "^10.0.1",
     "@intlify/eslint-plugin-vue-i18n": "^4.5.1",
+    "@nuxt/test-utils": "catalog:",
     "@nx/devkit": "24.0.6",
     "@nx/eslint-plugin": "24.0.6",
+    "@playwright/test": "catalog:",
+    "@types/node": "catalog:",
+    "@types/serve-handler": "^6.1.4",
     "@vitest/eslint-plugin": "^1.6.18",
+    "@vue/test-utils": "catalog:",
+    "eslint": "catalog:",
     "eslint-plugin-better-tailwindcss": "^4.10.0",
     "eslint-plugin-format": "^2.0.1",
     "eslint-plugin-jsonc": "^3.2.0",
@@ -51,22 +57,14 @@
     "eslint-plugin-sonarjs": "^4.2.2",
     "eslint-plugin-vue": "^10.9.1",
     "globals": "^17.6.0",
-    "serve-handler": "^6.1.8",
-    "typescript-eslint": "^8.60.0",
-    "vue-eslint-parser": "^10.4.0"
-  },
-  "devDependencies": {
-    "@nuxt/test-utils": "catalog:",
-    "@playwright/test": "catalog:",
-    "@types/node": "catalog:",
-    "@types/serve-handler": "^6.1.4",
-    "@vue/test-utils": "catalog:",
-    "eslint": "catalog:",
     "h3": "^1.15.11",
     "msw": "^3.0.1",
+    "serve-handler": "^6.1.8",
     "typescript": "catalog:",
+    "typescript-eslint": "^8.60.0",
     "vitest": "catalog:",
     "vue": "catalog:",
+    "vue-eslint-parser": "^10.4.0",
     "vue-i18n": "^11.4.18"
   },
   "peerDependencies": {
