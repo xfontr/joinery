@@ -25,7 +25,8 @@ browser.
 | `writtenOn` | The `Texto del dd/mm/yy` line, when the text has one |
 | `volumes` | The entry's `volumen` terms; mapping a term to its volume page is the `libro-page` block's |
 
-`obra`, letter and page bodies are WordPress's HTML, unsanitised, for their page blocks to clear.
+A letter is plain text, its quotation marks stripped since the page quotes it. `obra` and page
+bodies are WordPress's HTML, unsanitised, for their page blocks to clear.
 [`app/pages/interviews/[slug].vue`](./app/pages/interviews/%5Bslug%5D.vue) renders an interview or
 prologue at its old permalink, bare until `testimonio-page` gives it a layout.
 Lists page through WordPress at `MAX_PER_PAGE` (50), so the interview index is about 116 requests;
