@@ -1,10 +1,10 @@
-import type { ComputedRef } from "vue";
+import type { Ref } from "vue";
 import { projectView, replayRange, type ProjectView } from "#layers/workflows/shared/workflows.ts";
 
 const DAY_MS = 86_400_000;
 
 /** Lays the synced project over any day its snapshot covers, the latest by default. */
-export const useProjectReplay = (base: ComputedRef<ProjectView | undefined>) => {
+export const useProjectReplay = (base: Readonly<Ref<ProjectView | null>>) => {
     const range = computed(() => replayRange(base.value?.snapshot ?? null));
     const days = computed(() => {
         if (!range.value) return [];

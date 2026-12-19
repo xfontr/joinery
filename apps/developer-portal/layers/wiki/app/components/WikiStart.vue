@@ -3,16 +3,18 @@
         <section v-for="group in groups" :key="group.label" class="flex flex-col gap-2">
             <h2 class="text-sm font-semibold">{{ group.label }}</h2>
             <div class="grid gap-3 sm:grid-cols-2">
-                <NuxtLink
+                <UCard
                     v-for="entry in group.items"
                     :key="entry.to"
+                    :as="NuxtLink"
                     :to="entry.to"
-                    class="flex flex-col gap-1 rounded-lg border border-default bg-default p-4 transition-colors hover:bg-elevated/50"
+                    variant="link"
+                    :ui="{ body: 'flex flex-col gap-1' }"
                 >
                     <UIcon :name="entry.icon" class="size-4 text-primary" />
                     <span class="text-sm font-medium">{{ entry.label }}</span>
                     <span class="text-xs text-dimmed">{{ entry.hint }}</span>
-                </NuxtLink>
+                </UCard>
             </div>
         </section>
     </div>
@@ -47,6 +49,7 @@ const GROUPS = [
     },
 ];
 
+const NuxtLink = resolveComponent("NuxtLink");
 const { t } = useI18n();
 
 const groups = computed(() =>

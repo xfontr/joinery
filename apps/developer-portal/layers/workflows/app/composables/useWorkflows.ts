@@ -1,11 +1,18 @@
 import type { EditProblem } from "#layers/workflows/shared/types/EditProblem.ts";
-import type { Workflows } from "#layers/workflows/shared/workflows.ts";
+import type { ProjectView, WorkflowIndex } from "#layers/workflows/shared/workflows.ts";
 
-const NONE: Workflows = { templates: [], projects: [], problems: [] };
+const NONE: WorkflowIndex = { templates: [], projects: [] };
 
 /** Baked at build like every server route here; under `nuxt dev` it re-reads `data/workflows` on refresh. */
 export const useWorkflows = () =>
-    useFetch<Workflows>("/api/workflows", { key: "workflows", default: () => NONE });
+    useFetch<WorkflowIndex>("/api/workflows", { key: "workflows", default: () => NONE });
+
+/** One project with its blocks; `null` when no project has that id. */
+export const useWorkflowView = (id: Ref<string>) =>
+    useFetch<ProjectView | null>(() => `/api/workflows/${id.value}`, {
+        key: computed(() => `workflow-${id.value}`),
+        default: () => null,
+    });
 
 /** Only `nuxt dev` has a server to write through; the static build offers the file as a download. */
 export const useWorkflowEdit = () => {
@@ -17,7 +24,7 @@ export const useWorkflowEdit = () => {
     const edit = async (body: Record<string, unknown>): Promise<boolean> => {
         try {
             await $fetch("/api/workflows/edit", { method: "POST", body });
-            await refreshNuxtData("workflows");
+            await refreshNuxtData();
             return true;
         } catch (cause) {
             const problem = (cause as { data?: { data?: EditProblem } } | null)?.data?.data;

@@ -7,7 +7,7 @@ let reads = 0;
 const server = (edit: () => unknown) => {
     serveEndpoint("/api/workflows", () => {
         reads += 1;
-        return { templates: [], projects: [], problems: [] };
+        return { templates: [], projects: [] };
     });
     serveEndpoint("/api/workflows/edit", edit);
 };

@@ -1,14 +1,25 @@
 import type { RunReport } from "#shared/types/RunReport.ts";
 
-/** How each kind of bulk run names itself, what it did to an article, and what a rerun retries. */
-export const RUN_LABELS = {
-    apply: { name: "Bulk apply", ok: "Applied", doing: "Writing", retried: "pending" },
-    "dry-run": { name: "Dry run", ok: "Would apply", doing: "Checking", retried: "pending" },
-    restore: { name: "Bulk restore", ok: "Restored", doing: "Restoring", retried: "applied" },
-} as const satisfies Record<
-    RunReport["kind"],
-    { name: string; ok: string; doing: string; retried: string }
->;
+type Translate = (key: string, params?: Record<string, unknown>) => string;
 
-export const runLabel = ({ kind, incomplete }: Pick<RunReport, "kind" | "incomplete">): string =>
-    `${RUN_LABELS[kind].name}${incomplete ? " (incomplete)" : ""}`;
+const RUN_MESSAGES = {
+    apply: "run.apply",
+    "dry-run": "run.dryRun",
+    restore: "run.restore",
+} as const;
+
+/** One of what a kind of bulk run calls itself, what it did to an article, and what a rerun retries. */
+export const runText = (
+    t: Translate,
+    kind: RunReport["kind"],
+    part: "name" | "ok" | "doing" | "retried",
+): string => t(`${RUN_MESSAGES[kind]}.${part}`);
+
+export const runLabel = (
+    t: Translate,
+    { kind, incomplete }: Pick<RunReport, "kind" | "incomplete">,
+): string => {
+    const name = runText(t, kind, "name");
+
+    return incomplete ? t("run.incomplete", { name }) : name;
+};

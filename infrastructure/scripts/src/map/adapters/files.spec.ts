@@ -50,7 +50,12 @@ describe("map filesystem adapter", () => {
 
         expect(rootScripts()).toEqual(["lint", "graph"]);
         expect(projectScripts()).toEqual([
-            { root: "packages/ui", name: "@joinery/ui", scripts: ["test", "storybook"] },
+            {
+                root: "packages/ui",
+                name: "@joinery/ui",
+                scripts: ["test", "storybook"],
+                helpers: [],
+            },
         ]);
     });
 

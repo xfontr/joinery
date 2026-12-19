@@ -15,17 +15,17 @@
         </I18nT>
 
         <div class="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-            <WorkflowCard v-for="view in projects" :key="view.project.id" :project="view" />
+            <WorkflowCard v-for="card in projects" :key="card.id" :card />
             <WorkflowNewProjectCard />
         </div>
     </section>
 </template>
 
 <script setup lang="ts">
-import { PROJECTS_FOLDER, type ProjectView } from "#layers/workflows/shared/workflows.ts";
+import { PROJECTS_FOLDER, type ProjectCard } from "#layers/workflows/shared/workflows.ts";
 
 interface Props {
-    projects: ProjectView[];
+    projects: ProjectCard[];
 }
 
 const { projects } = defineProps<Props>();

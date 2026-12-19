@@ -2,19 +2,23 @@
     <UPageCard variant="subtle" class="shrink-0">
         <div class="flex flex-col gap-3">
             <div class="flex items-baseline justify-between gap-4">
-                <p class="font-semibold">{{ RUN_LABELS[kind].name }}</p>
+                <p class="font-semibold">{{ name }}</p>
                 <p class="text-sm text-muted tabular-nums">
-                    {{ report?.total === undefined ? "Starting…" : `${done} / ${report.total}` }}
+                    {{
+                        report?.total === undefined
+                            ? $t("run.starting")
+                            : `${done} / ${report.total}`
+                    }}
                 </p>
             </div>
 
             <UProgress :model-value="report?.total ? done : null" :max="report?.total" />
 
             <p v-if="report?.current" class="truncate text-sm">
-                <span class="text-muted">{{ RUN_LABELS[kind].doing }}</span>
+                <span class="text-muted">{{ doing }}</span>
                 {{ report.current }}<template v-if="currentTitle"> · {{ currentTitle }}</template>
             </p>
-            <p v-else-if="report" class="text-sm text-muted">Pausing before the next article</p>
+            <p v-else-if="report" class="text-sm text-muted">{{ $t("run.pausing") }}</p>
 
             <div class="flex flex-wrap gap-2">
                 <UBadge
@@ -22,7 +26,7 @@
                     :key="count.label"
                     :color="count.color"
                     variant="subtle"
-                    :label="`${count.label} ${count.n}`"
+                    :label="$t('run.count', { label: count.label, count: count.n })"
                 />
             </div>
         </div>
@@ -41,6 +45,11 @@ interface Props {
 
 const props = defineProps<Props>();
 
+const { t } = useI18n();
+
+const name = computed(() => runText(t, props.kind, "name"));
+const doing = computed(() => runText(t, props.kind, "doing"));
+
 const done = computed(() => {
     const { ok = [], refused = [], failed = [] } = props.report ?? {};
 
@@ -52,12 +61,12 @@ const counts = computed(() => {
 
     return [
         {
-            label: RUN_LABELS[props.kind].ok,
+            label: runText(t, props.kind, "ok"),
             color: "success",
             n: ok.length,
         },
-        { label: "Refused", color: "warning", n: refused.length },
-        { label: "Failed", color: "error", n: failed.length },
+        { label: t("run.refused"), color: "warning", n: refused.length },
+        { label: t("run.failed"), color: "error", n: failed.length },
     ] as const;
 });
 </script>

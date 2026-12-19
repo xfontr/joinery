@@ -10,11 +10,12 @@
         </div>
 
         <div class="grid gap-3 @2xl:grid-cols-3">
-            <NuxtLink
+            <UCard
                 v-for="route in ROUTES"
                 :key="route.to"
+                :as="NuxtLink"
                 :to="route.to"
-                class="border border-default bg-default p-4 hover:bg-elevated"
+                variant="link"
             >
                 <UIcon :name="route.icon" class="size-5 text-muted" />
                 <h3 class="mt-3 font-semibold">
@@ -23,12 +24,14 @@
                 <p class="mt-1 text-sm text-muted">
                     {{ $t(`projectsWelcome.routes.${route.id}.line`) }}
                 </p>
-            </NuxtLink>
+            </UCard>
         </div>
     </section>
 </template>
 
 <script setup lang="ts">
+const NuxtLink = resolveComponent("NuxtLink");
+
 const ROUTES = [
     { id: "explore", to: "/projects", icon: "i-lucide-boxes" },
     { id: "understand", to: "/graph", icon: "i-lucide-git-fork" },

@@ -1,7 +1,10 @@
 <template>
-    <NuxtLink
+    <UCard
+        :as="NuxtLink"
         to="/projects"
-        class="flex h-full flex-col gap-1 rounded-lg border border-default bg-default p-4 transition-colors hover:bg-elevated/50"
+        variant="link"
+        class="h-full"
+        :ui="{ body: 'flex h-full flex-col gap-1' }"
     >
         <div class="flex items-center gap-1.5 text-xs text-muted">
             <UIcon name="i-lucide-boxes" class="size-3.5" />
@@ -11,9 +14,10 @@
         <div data-figure class="text-2xl leading-none">
             {{ count }}
         </div>
-    </NuxtLink>
+    </UCard>
 </template>
 
 <script setup lang="ts">
+const NuxtLink = resolveComponent("NuxtLink");
 const count = projectsArtifact()?.projects.length ?? 0;
 </script>

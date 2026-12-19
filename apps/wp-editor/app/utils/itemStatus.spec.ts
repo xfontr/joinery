@@ -2,14 +2,17 @@ import { describe, expect, it } from "vitest";
 import type { ItemState } from "#shared/types/ItemState.ts";
 import { itemBadge, matchesFilter } from "./itemStatus.ts";
 
+const t = (key: string, params?: Record<string, unknown>) =>
+    params ? `${key} ${JSON.stringify(params)}` : key;
+
 const item = (state: Partial<ItemState>, proposal = true) => ({
-    proposal: proposal ? { content: "b" } : null,
+    proposal: proposal ? { title: "b" } : null,
     state: { level: "unreviewed" as const, ...state },
 });
 
 describe("item status", () => {
     it("shows drift over every other state, since it blocks the apply", () => {
-        expect(itemBadge(item({ level: "confirmed", drift: true })).label).toBe("drift");
+        expect(itemBadge(item({ level: "confirmed", drift: true }), t).label).toBe("badge.drift");
     });
 
     it("keeps applied items out of the review-level filters", () => {
@@ -26,6 +29,6 @@ describe("item status", () => {
         });
 
         expect(matchesFilter(restored, "applied")).toBe(false);
-        expect(itemBadge(restored).label).toBe("unreviewed · restored");
+        expect(itemBadge(restored, t).label).toBe('badge.restored {"state":"badge.unreviewed"}');
     });
 });

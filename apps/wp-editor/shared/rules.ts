@@ -2,6 +2,7 @@ import { decodeHTML } from "entities";
 import { Refusal } from "./refusal.ts";
 import type { Changeset } from "./types/Changeset.ts";
 import type { Item } from "./types/Item.ts";
+import type { ItemSummary } from "./types/ItemSummary.ts";
 import type { ItemState } from "./types/ItemState.ts";
 import type { Proposal } from "./types/Proposal.ts";
 import type { ReviewLevel } from "./types/ReviewLevel.ts";
@@ -51,10 +52,10 @@ export const unrejectBlocker = (
 };
 
 /** Has a proposal that is neither rejected nor live; a restored article is pending again. */
-export const isPending = ({ proposal, state }: Pick<Item, "proposal" | "state">): boolean =>
+export const isPending = ({ proposal, state }: Pick<ItemSummary, "proposal" | "state">): boolean =>
     proposal !== null && !state.rejected && !(state.applied && !state.restored);
 
-export const isApplied = ({ state }: Pick<Item, "state">): boolean =>
+export const isApplied = ({ state }: Pick<ItemSummary, "state">): boolean =>
     !!state.applied && !state.restored;
 
 /** The live `modified_gmt` if nothing but this tool wrote the article since the pull. */
@@ -86,7 +87,7 @@ export const reject = (state: ItemState): ItemState => ({ ...state, rejected: tr
 
 export const unreject = (state: ItemState): ItemState => ({ ...state, rejected: undefined });
 
-export const isReviewRequested = ({ proposal }: Pick<Item, "proposal">): boolean =>
+export const isReviewRequested = ({ proposal }: Pick<ItemSummary, "proposal">): boolean =>
     !!proposal?.reviewRequested;
 
 /** Why an empty queue, the review gate or drift keeps bulk apply shut, or null when none do. */

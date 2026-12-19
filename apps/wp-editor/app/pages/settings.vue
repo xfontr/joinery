@@ -1,12 +1,12 @@
 <template>
     <UDashboardPanel id="settings">
         <template #header>
-            <UDashboardNavbar title="Settings" icon="i-lucide-settings-2">
+            <UDashboardNavbar :title="$t('app.nav.settings')" icon="i-lucide-settings-2">
                 <template #right>
                     <UButton
                         v-if="draft"
                         icon="i-lucide-save"
-                        label="Save"
+                        :label="$t('settings.save')"
                         :disabled="!dirty"
                         :loading="saving"
                         @click="save"
@@ -21,20 +21,20 @@
                 color="error"
                 variant="subtle"
                 icon="i-lucide-triangle-alert"
-                title="The store can't be read"
+                :title="$t('app.unreadable')"
                 :description="errorMessage"
             />
 
             <div v-else-if="draft" class="flex w-full max-w-2xl flex-col gap-8">
                 <section class="flex flex-col gap-3">
-                    <h2 class="font-semibold">WordPress</h2>
+                    <h2 class="font-semibold">{{ $t("settings.wordpress") }}</h2>
                     <UPageCard
                         variant="subtle"
                         :ui="{ container: 'gap-y-0 divide-y divide-default' }"
                     >
                         <UFormField
-                            label="Dry-run mode"
-                            description="Check every write against WordPress without saving it."
+                            :label="$t('settings.dryRun.label')"
+                            :description="$t('settings.dryRun.description')"
                             orientation="horizontal"
                             class="pb-4"
                         >
@@ -42,8 +42,12 @@
                         </UFormField>
 
                         <UFormField
-                            label="Pause between articles"
-                            :description="`Milliseconds a bulk run waits before the next article, so the host doesn't block us. ${DEFAULT_SETTINGS.pauseMs} is the recommended value; raise it after a block.`"
+                            :label="$t('settings.pause.label')"
+                            :description="
+                                $t('settings.pause.description', {
+                                    pause: DEFAULT_SETTINGS.pauseMs,
+                                })
+                            "
                             orientation="horizontal"
                             class="pt-4"
                         >
@@ -59,14 +63,14 @@
                 </section>
 
                 <section class="flex flex-col gap-3">
-                    <h2 class="font-semibold">Bulk apply</h2>
+                    <h2 class="font-semibold">{{ $t("settings.bulkApply") }}</h2>
                     <UPageCard
                         variant="subtle"
                         :ui="{ container: 'gap-y-0 divide-y divide-default' }"
                     >
                         <UFormField
-                            label="Require review"
-                            description="Which pending articles must be reviewed first."
+                            :label="$t('settings.gate.label')"
+                            :description="$t('settings.gate.description')"
                             orientation="horizontal"
                             class="pb-4"
                         >
@@ -75,8 +79,8 @@
 
                         <UFormField
                             v-if="draft.reviewGate !== 'none'"
-                            label="Reviewed means"
-                            description="Opened at least once, or explicitly confirmed."
+                            :label="$t('settings.level.label')"
+                            :description="$t('settings.level.description')"
                             orientation="horizontal"
                             class="py-4"
                         >
@@ -88,8 +92,8 @@
                         </UFormField>
 
                         <UFormField
-                            label="Require a dry run"
-                            description="A dry run must clear the current proposals first."
+                            :label="$t('settings.requireDryRun.label')"
+                            :description="$t('settings.requireDryRun.description')"
                             orientation="horizontal"
                             class="pt-4"
                         >
@@ -108,6 +112,7 @@ import type { Settings } from "#shared/types/Settings.ts";
 import { DEFAULT_SETTINGS, MAX_PAUSE_MS } from "#shared/constants.ts";
 
 const toast = useToast();
+const { t } = useI18n();
 const { data: settings, error } = await useFetch<Settings>("/api/settings");
 const errorMessage = computed(() => (error.value ? messageOf(error.value) : ""));
 
@@ -115,16 +120,19 @@ const draft = ref<Settings | null>(settings.value ? { ...settings.value } : null
 const dirty = computed(() => JSON.stringify(draft.value) !== JSON.stringify(settings.value));
 const saving = ref(false);
 
-const GATES = [
-    { value: "all", label: "All articles" },
-    { value: "requested", label: "Flagged for review" },
-    { value: "none", label: "None" },
-] satisfies SelectItem[];
+const GATES = computed(() =>
+    (["all", "requested", "none"] as const).map((value): SelectItem => ({
+        value,
+        label: t(`settings.gate.${value}`),
+    })),
+);
 
-const LEVELS = [
-    { value: "seen", label: "Seen" },
-    { value: "confirmed", label: "Confirmed" },
-] satisfies SelectItem[];
+const LEVELS = computed(() =>
+    (["seen", "confirmed"] as const).map((value): SelectItem => ({
+        value,
+        label: t(`settings.level.${value}`),
+    })),
+);
 
 const save = async () => {
     saving.value = true;
@@ -135,9 +143,13 @@ const save = async () => {
             body: draft.value,
         });
         draft.value = { ...settings.value };
-        toast.add({ title: "Saved", color: "success", icon: "i-lucide-check" });
+        toast.add({ title: t("settings.saved"), color: "success", icon: "i-lucide-check" });
     } catch (saveError) {
-        toast.add({ title: "Not saved", description: messageOf(saveError), color: "error" });
+        toast.add({
+            title: t("settings.notSaved"),
+            description: messageOf(saveError),
+            color: "error",
+        });
     } finally {
         saving.value = false;
     }

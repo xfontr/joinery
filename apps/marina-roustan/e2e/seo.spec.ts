@@ -121,6 +121,17 @@ test(
     },
 );
 
+// Its paths are written in `nuxt.config.ts`, apart from the pages that own them
+test("links llms.txt only to pages that answer", { tag: "@any-width" }, async ({ request }) => {
+    const text = await (await request.get("/llms.txt")).text();
+    const paths = [...text.matchAll(/https:\/\/marinaroustan\.com(\/[^)\s]*)/g)].map(
+        ([, path]) => path ?? "",
+    );
+
+    expect(paths.length).toBeGreaterThan(0);
+    for (const path of paths) expect((await request.get(path)).status(), path).toBe(200);
+});
+
 test(
     "serves robots.txt, which keeps crawlers out of a build that isn't production",
     { tag: "@any-width" },

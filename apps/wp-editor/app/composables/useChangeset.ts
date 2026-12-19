@@ -1,13 +1,14 @@
 import type { Changeset } from "#shared/types/Changeset.ts";
 import type { Item } from "#shared/types/Item.ts";
 import type { ItemKey } from "#shared/types/ItemKey.ts";
+import type { ItemSummary } from "#shared/types/ItemSummary.ts";
 import type { Proposal } from "#shared/types/Proposal.ts";
 import type { RunReport } from "#shared/types/RunReport.ts";
 import type { Settings } from "#shared/types/Settings.ts";
 
 interface ChangesetView {
     changeset: Changeset;
-    items: Item[];
+    items: ItemSummary[];
     settings: Settings;
     runs: RunReport[];
     bulkBlocker: string | null;
@@ -31,8 +32,22 @@ export const messageOf = (error: unknown): string =>
 
 const PROGRESS_POLL_MS = 1000;
 
+const TOAST_MESSAGES = {
+    seen: "changeset.toast.seen",
+    confirm: "changeset.toast.confirm",
+    unconfirm: "changeset.toast.unconfirm",
+    reject: "changeset.toast.reject",
+    unreject: "changeset.toast.unreject",
+    apply: "changeset.toast.apply",
+    "dry-run": "changeset.toast.dryRun",
+    restore: "changeset.toast.restore",
+    repull: "changeset.toast.repull",
+} as const satisfies Record<ItemAction, string>;
+
 export const useChangeset = (id: string) => {
     const toast = useToast();
+    const { t } = useI18n();
+    /** The write in flight: an item action, `save`, or `bulk:<kind>`. */
     const busy = ref<string | null>(null);
     const running = ref<RunReport["kind"] | null>(null);
     const progress = ref<RunReport | null>(null);
@@ -41,14 +56,16 @@ export const useChangeset = (id: string) => {
     // A plain string path: Nitro's typed-route inference over these templates exceeds tsc's depth.
     const call = <T>(path: string, options: { method: "POST" | "PUT"; body?: Proposal }) =>
         $fetch<T>(`${base}${path}`, options);
+    const refreshes: (() => Promise<void>)[] = [() => request.refresh()];
 
     /** Runs a write, reports a refusal as a toast, and refreshes the view either way. */
     const run = async <T>(
+        task: string,
         label: string,
         write: () => Promise<T>,
         quiet = false,
     ): Promise<T | null> => {
-        busy.value = label;
+        busy.value = task;
 
         try {
             const result = await write();
@@ -57,12 +74,16 @@ export const useChangeset = (id: string) => {
 
             return result;
         } catch (error) {
-            toast.add({ title: `${label} refused`, description: messageOf(error), color: "error" });
+            toast.add({
+                title: t("changeset.toast.refused", { action: label }),
+                description: messageOf(error),
+                color: "error",
+            });
 
             return null;
         } finally {
             busy.value = null;
-            await request.refresh();
+            await Promise.all(refreshes.map((refresh) => refresh()));
         }
     };
 
@@ -89,22 +110,44 @@ export const useChangeset = (id: string) => {
         }
     };
 
+    /** The one article being reviewed, with both bodies; refreshed with the list after every action. */
+    const openItem = (key: () => ItemKey | undefined) => {
+        const item = useAsyncData(
+            () => `changeset-${id}-${key() ?? "none"}`,
+            () => {
+                const current = key();
+
+                return current ? $fetch<Item>(`${base}/items/${current}`) : Promise.resolve(null);
+            },
+            { default: () => null },
+        );
+
+        refreshes.push(() => item.refresh());
+
+        return item;
+    };
+
     return Object.assign(request, {
+        openItem,
         busy,
         running,
         progress,
         act: (key: ItemKey, action: ItemAction, quiet = false) =>
             run(
-                `${action[0]!.toUpperCase()}${action.slice(1)} ${key}`,
+                action,
+                t(TOAST_MESSAGES[action], { key }),
                 () => call(`/items/${key}/${action}`, { method: "POST" }),
                 quiet,
             ),
         save: (key: ItemKey, proposal: Proposal) =>
-            run(`Saved ${key}`, () => call(`/items/${key}`, { method: "PUT", body: proposal })),
+            run("save", t("changeset.toast.saved", { key }), () =>
+                call(`/items/${key}`, { method: "PUT", body: proposal }),
+            ),
         /** Resolves once the view is refreshed, so the new report is `runs[0]`. */
         bulk: (kind: RunReport["kind"]) =>
             run(
-                RUN_LABELS[kind].name,
+                `bulk:${kind}`,
+                runText(t, kind, "name"),
                 () => watchProgress(kind, () => call<RunReport>(`/${kind}`, { method: "POST" })),
                 true,
             ),

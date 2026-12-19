@@ -1,6 +1,6 @@
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { describe, expect, it } from "vitest";
-import { assembleWorkflows } from "#layers/workflows/shared/workflows.ts";
+import { assembleWorkflows, projectCard } from "#layers/workflows/shared/workflows.ts";
 import WorkflowProjects from "./WorkflowProjects.vue";
 
 const TEMPLATE = {
@@ -24,7 +24,9 @@ describe("WorkflowProjects", () => {
             {},
         );
 
-        const wrapper = await mountSuspended(WorkflowProjects, { props: { projects } });
+        const wrapper = await mountSuspended(WorkflowProjects, {
+            props: { projects: projects.map(projectCard) },
+        });
 
         expect(wrapper.find("a[href='/workflows/blog']").exists()).toBe(true);
         expect(wrapper.find("a[href='/workflows/new']").exists()).toBe(true);

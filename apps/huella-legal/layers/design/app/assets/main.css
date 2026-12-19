@@ -155,6 +155,10 @@
     --tracking-kicker: 0.12em;
     --tracking-label: 0.14em;
 
+    /* Decorative marks on the paper: leader dots, hover bars, a placeholder glyph and its label */
+    --color-mark: var(--color-ivory-400);
+    --color-mark-strong: var(--color-ivory-700);
+
     /* About 70 characters of Georgia at the reading size */
     --container-measure: 42.5rem;
     --container-site: 75rem;
@@ -215,7 +219,16 @@ html {
     --ui-text-highlighted: var(--color-ivory-50);
     --ui-border: var(--color-huella-slate-700);
     --ui-border-accented: var(--color-huella-slate-500);
+    --ui-border-inverted: var(--color-ivory-50);
     --ui-secondary: var(--color-huella-teal-300);
+}
+
+/* Re-points the roles for content on the teal-800 fill; pair it with `bg-inverted`, which it turns teal */
+@utility surface-brand {
+    --ui-bg-inverted: var(--color-huella-teal-800);
+    --ui-bg-accented: var(--color-huella-teal-700);
+    --ui-text-muted: var(--color-huella-teal-100);
+    --ui-border-inverted: var(--color-ivory-50);
 }
 
 /* The hover underline on a serif title link */

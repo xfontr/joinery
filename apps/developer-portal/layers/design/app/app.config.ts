@@ -22,6 +22,12 @@ export default defineAppConfig({
                         root: "bg-default ring ring-default divide-y divide-default",
                         body: "p-0 sm:p-0",
                     },
+                    // A whole card that is one link, rendered `:as="NuxtLink"`
+                    link: {
+                        root: "border border-default bg-default transition-colors hover:bg-elevated/50",
+                        header: "p-0 sm:p-0",
+                        body: "p-4 sm:p-4",
+                    },
                 },
             },
         },

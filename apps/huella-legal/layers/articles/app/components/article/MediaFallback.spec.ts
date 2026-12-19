@@ -15,6 +15,6 @@ describe("article media fallback", () => {
     it("darkens to slate when asked, so it can stand in on a dark band", async () => {
         const wrapper = await mountSuspended(MediaFallback, { props: { tone: "slate" } });
 
-        expect(wrapper.classes()).toContain("bg-huella-slate-800");
+        expect(wrapper.classes()).toContain("surface-inverted");
     });
 });

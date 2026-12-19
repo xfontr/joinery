@@ -29,7 +29,7 @@ stale-while-revalidate refresh reaches the platform's `waitUntil`.
 
 | Option | What it is |
 | --- | --- |
-| `content.vendor` | A `VendorConfig` — see [vendors](../../README.md#vendors). Declare runtime values empty and fill them with `NUXT_CONTENT_VENDOR_*` |
+| `content.vendor` | A `VendorConfig` — see [vendors](../../README.md#vendors). Declare runtime values empty and fill them with `NUXT_CONTENT_VENDOR_*`: a production build (`NUXT_SITE_ENV=production`) fails naming each one unset, and `nuxt dev` warns |
 | `content.cache` | `{ list, item }`, each `{ maxAge, swr }`; one passed alone keeps the other's default. Defaults in [`config.ts`](./config.ts) |
 
 ## Structure

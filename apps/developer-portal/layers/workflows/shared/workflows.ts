@@ -16,12 +16,14 @@ export type { Template } from "./types/Template.ts";
 export type { TicketSize } from "./types/TicketSize.ts";
 export type { TicketStatus } from "./types/TicketStatus.ts";
 export type { WorkflowProblem } from "./types/WorkflowProblem.ts";
+export type { ProjectCard } from "./types/ProjectCard.ts";
+export type { WorkflowIndex } from "./types/WorkflowIndex.ts";
 export type { Workflows } from "./types/Workflows.ts";
 export { lessonCount, readTemplate } from "./template.ts";
 export { featuresOf, readProject, typedExtra } from "./project.ts";
 export { dropPlan, replayRange, ticketStatus } from "./ticket.ts";
 export { projectView } from "./projectView.ts";
-export { activeProjects, projectCard } from "./projectCard.ts";
+export { activeCards, activeProjects, projectCard, workflowIndex } from "./projectCard.ts";
 export { formatPoints } from "./complexity.ts";
 export {
     draftProject,

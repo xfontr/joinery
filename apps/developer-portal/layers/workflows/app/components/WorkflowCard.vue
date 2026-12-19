@@ -15,13 +15,11 @@
 </template>
 
 <script setup lang="ts">
-import { projectCard, type ProjectView } from "#layers/workflows/shared/workflows.ts";
+import type { ProjectCard } from "#layers/workflows/shared/workflows.ts";
 
 interface Props {
-    project: ProjectView;
+    card: ProjectCard;
 }
 
-const { project } = defineProps<Props>();
-
-const card = computed(() => projectCard(project));
+const { card } = defineProps<Props>();
 </script>

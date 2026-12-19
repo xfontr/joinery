@@ -1,4 +1,5 @@
 import {
+    addPlugin,
     addServerHandler,
     createResolver,
     defineNuxtModule,
@@ -61,6 +62,11 @@ export default defineNuxtModule<Omit<TranslationsConfig, "locales">>({
             route: `${TRANSLATIONS_API_PATH}/:locale`,
             method: "get",
             handler: resolver.resolve("./runtime/server/translations.get"),
+        });
+
+        addPlugin({
+            src: resolver.resolve("./runtime/plugins/failOnMissingMessages.server"),
+            mode: "server",
         });
 
         // Locale loader

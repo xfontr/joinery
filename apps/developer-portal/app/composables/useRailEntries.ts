@@ -34,6 +34,15 @@ export const useRailEntries = (
                 : { label: row.badge, class: toneClass(coverageTone(row.coverage)) },
     });
 
+    const unfoldsBelow = (entry: { key: string; to: string }): boolean =>
+        here.value?.entry.key === entry.key && route.path !== entry.to;
+
+    /** Which app and page the rail unfolds for the current route; it changes only when they do. */
+    const unfolded = computed(() => {
+        const entry = here.value?.app.entries.find(unfoldsBelow);
+        return `${here.value?.app.id ?? ""}/${entry?.key ?? ""}`;
+    });
+
     const menuSections = (rows: MenuRow[]): NavigationMenuItem[] =>
         (rows.find((row) => (row.children ?? []).some(holds))?.children ?? rows).map(toItem);
 
@@ -60,8 +69,7 @@ export const useRailEntries = (
                               to: entry.to,
                               value: entry.key,
                               active: here.value?.entry.key === entry.key,
-                              defaultOpen:
-                                  here.value?.entry.key === entry.key && route.path !== entry.to,
+                              defaultOpen: unfoldsBelow(entry),
                               badge: figures.value[entry.key]?.badge,
                               children: children.length === 0 ? undefined : children,
                           };
@@ -70,5 +78,5 @@ export const useRailEntries = (
         }),
     );
 
-    return { apps, menus, items };
+    return { apps, menus, items, unfolded };
 };

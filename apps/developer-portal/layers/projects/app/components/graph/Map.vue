@@ -194,6 +194,7 @@ const themeColors = (element: HTMLElement) => {
         folderBorder: token("--ui-border-accented"),
         highlight: token("--ui-primary"),
         highlightLabel: token("--ui-text-highlighted"),
+        font: token("--font-sans"),
     };
 };
 

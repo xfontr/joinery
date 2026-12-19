@@ -35,8 +35,8 @@ Every token lives in [`layers/design`](./layers/design), on Nuxt UI and Tailwind
 
 Same mechanism as [huella-legal](../huella-legal/README.md#environment): a variable a feature
 needs goes under `joinery.env` in its layer's `nuxt.config.ts`, checked by
-[`@joinery/nuxt`](../../packages/nuxt/README.md). ImageKit's key is listed in
-[`layers/genres`](./layers/genres/nuxt.config.ts).
+[`@joinery/nuxt`](../../packages/nuxt/README.md). ImageKit's key is checked by
+[`@joinery/content`](../../packages/content/src/nuxt/README.md), from the vendor field left empty.
 
 | Variable | What it is |
 | --- | --- |

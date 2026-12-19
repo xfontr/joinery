@@ -16,6 +16,7 @@ Local tool to review and apply bulk edits to WordPress posts, with backups.
 | [`server/testing/`](./server/testing) | The route specs' setup: a fresh copy of `mocks/` per test. Nitro never scans it |
 | [`tools/cli/`](./tools/cli) | `pnpm editor`, which imports the same adapters and operations |
 | [`app/`](./app) | Registry, review screen and settings, on Nuxt UI |
+| [`i18n/locales/en.json`](./i18n/locales/en.json) | The app's copy. A rule's refusal stays plain English in `shared/` and `server/`, since the CLI prints the same text |
 
 The CLI imports from `server/`, never the reverse (lint forbids `app/` and `server/` importing `tools/`).
 

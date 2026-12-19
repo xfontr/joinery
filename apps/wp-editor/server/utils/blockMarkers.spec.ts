@@ -24,4 +24,11 @@ describe("block marker guard", () => {
             "separator/",
         ]);
     });
+
+    // A marker's text inside a style block or an attribute is not a comment WordPress reads
+    it("reads only real comments, never marker text inside a style block", () => {
+        const styled = `<style>/* <!-- wp:paragraph --> */</style>${BASE}`;
+
+        expect(blockMarkers(styled)).toEqual(blockMarkers(BASE));
+    });
 });

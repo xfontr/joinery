@@ -36,6 +36,7 @@ Locales are declared under `i18n`; the module reads them (across layers) and der
 module.ts                          build time (@nuxt/kit)
 config.ts                          shared by both halves: API path, cache window, config shape
 runtime/locales/loader.ts          the @nuxtjs/i18n loader
+runtime/plugins/failOnMissingMessages.server.ts  a 502 for a server render whose messages failed to load
 runtime/server/translations.get.ts the cached route
 ```
 
@@ -62,5 +63,7 @@ route rule if needed. The cache key is the core's `translationsKey`.
 - **Set `i18n.defaultLocale`**, or every path is prefixed and `/` 404s. The module warns if it isn't
   among the declared locales.
 - **`:locale` is case-sensitive.** `en-gb` 404s.
+- A server render whose locale has no messages answers `502`, since `@nuxtjs/i18n` would otherwise
+  render raw keys with a `200`. Messages that fail to load on a client navigation still show keys.
 - An unknown `vendor.name` fails the build. Everything else is checked per request, since env vars
   replace it at boot: a missing value answers `500` naming it.

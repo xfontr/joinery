@@ -22,10 +22,9 @@
                 class="text-highlighted hover:text-highlighted"
             />
             <UButton
-                variant="link"
+                variant="linkLight"
                 :label="$t('homeTheses.publish')"
                 :to="{ name: 'publish', hash: '#tesis' }"
-                class="text-huella-teal-200 hover:text-huella-teal-100"
             />
         </template>
         <ol class="grid gap-x-8 md:grid-cols-3 lg:col-span-8">
@@ -40,7 +39,7 @@
                 <ULink
                     raw
                     :to="{ name: 'article', params: { slug: article.slug } }"
-                    class="mt-2 block font-serif text-lg/snug text-highlighted underline-title after:absolute after:inset-0 hover:underline focus-visible:rounded-xs focus-visible:outline-offset-2 focus-visible:outline-ivory-50"
+                    class="mt-2 block font-serif text-lg/snug text-highlighted underline-title after:absolute after:inset-0 hover:underline focus-visible:rounded-xs focus-visible:outline-offset-2 focus-visible:outline-inverted"
                     >{{ article.title }}</ULink
                 >
                 <p class="mt-2 font-sans text-meta text-muted">

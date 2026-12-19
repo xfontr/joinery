@@ -54,9 +54,11 @@
                     :ui="{ leadingIcon: collapsed ? 'size-4' : 'size-3.5' }"
                 />
 
-                <!-- It hands every nested list's open state to one v-model, so it stays uncontrolled -->
+                <!-- It hands every nested list's open state to one v-model, so it stays uncontrolled
+                     and remounts only when the route unfolds a different app or page -->
                 <UNavigationMenu
-                    :key="route.path"
+                    data-rail
+                    :key="unfolded"
                     :items="rail"
                     :collapsed
                     orientation="vertical"
@@ -132,13 +134,27 @@
 <script setup lang="ts">
 import "#layers/design/app/assets/main.css";
 
-const route = useRoute();
 const {
     public: { repoUrl },
 } = useRuntimeConfig();
 
 const { figures, collected } = useShellFigures();
-const { apps, menus, items: rail } = useRailEntries(figures);
+const { apps, menus, items: rail, unfolded } = useRailEntries(figures);
+
+const railElement = () => document.querySelector<HTMLElement>("[data-rail]");
+let focusInRail = false;
+
+watch(unfolded, () => (focusInRail = railElement()?.contains(document.activeElement) ?? false), {
+    flush: "pre",
+});
+watch(
+    unfolded,
+    () => {
+        if (focusInRail)
+            railElement()?.querySelector<HTMLElement>("[aria-current='page']")?.focus();
+    },
+    { flush: "post" },
+);
 const statusItems = useStatusItems(figures);
 const search = useShellSearch(apps, menus.projects);
 </script>

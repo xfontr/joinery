@@ -8,7 +8,7 @@ import {
 } from "node:fs";
 import { at, git, repoRoot } from "../../shared/adapters/git.ts";
 import { PROJECT_ROOTS } from "../../shared/domain/layout.ts";
-import type { Doc, ProjectScripts } from "../domain/capabilities.ts";
+import { helperScripts, type Doc, type ProjectScripts } from "../domain/capabilities.ts";
 import { BOUNDARIES_PATH, type ProjectManifest } from "../domain/readme.ts";
 
 const read = (path: string): string => readFileSync(path, "utf8");
@@ -59,7 +59,14 @@ export const projectManifests = (): (ProjectManifest & { scripts: string[] })[] 
     );
 
 export const projectScripts = (): ProjectScripts[] =>
-    projectManifests().map(({ root, name, scripts }) => ({ root, name, scripts }));
+    projectManifests().map(({ root, name, scripts }) => ({
+        root,
+        name,
+        scripts,
+        helpers: helperScripts(
+            (readJson(at(root, "package.json")).scripts ?? {}) as Record<string, string>,
+        ),
+    }));
 
 export const hookNames = (): string[] =>
     filesIn(at(".husky")).filter((name) => !name.startsWith("_"));

@@ -34,20 +34,20 @@
 </template>
 
 <script setup lang="ts">
-import { activeProjects, projectCard } from "#layers/workflows/shared/workflows.ts";
+import { activeCards } from "#layers/workflows/shared/workflows.ts";
 import type { SplitPart } from "~/types/SplitPart";
 
 const { t } = useI18n();
 const { data: workflows } = await useWorkflows();
 
 const rows = computed(() =>
-    activeProjects(workflows.value.projects).map((view) => ({
-        ...projectCard(view),
+    activeCards(workflows.value.projects).map((card) => ({
+        ...card,
         parts: [
-            { label: t("workflowHomePanel.parts.done"), value: view.progress.done, tone: "ink" },
+            { label: t("workflowHomePanel.parts.done"), value: card.done, tone: "ink" },
             {
                 label: t("workflowHomePanel.parts.left"),
-                value: view.progress.total - view.progress.done,
+                value: card.total - card.done,
                 tone: "soft",
             },
         ] satisfies SplitPart[],

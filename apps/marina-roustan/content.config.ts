@@ -45,7 +45,10 @@ export default defineContentConfig({
             type: "data",
             source: "*/therapies.yml",
             schema: z.object({
-                concerns: z.array(z.object({ title: z.string(), detail: z.string() })),
+                concerns: z.array(
+                    // `anchor` is the id old links and `_redirects` point at, so a retitle keeps it
+                    z.object({ title: z.string(), anchor: z.string(), detail: z.string() }),
+                ),
                 book: z.object({ title: z.string(), image: z.string() }),
             }),
         }),

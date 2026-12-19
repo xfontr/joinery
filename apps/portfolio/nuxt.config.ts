@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { basename, resolve } from "node:path";
+import { parseFrontMatter } from "remark-mdc";
 import { imagetools } from "vite-imagetools";
-import { parse } from "yaml";
 import { GITHUB, LINKEDIN, SITE_URL } from "./app/utils/links";
 
 // `@nuxtjs/i18n` imports this too, and loading both at once trips a Node ESM-loader assert
@@ -24,15 +24,8 @@ const PRERENDER_PORTAL = {
 
 const WORK = resolve(import.meta.dirname, "content/work");
 
-const isCaseStudy = (file: string): boolean => {
-    const frontmatter = /^---\r?\n([\s\S]*?)\r?\n---/.exec(
-        readFileSync(resolve(WORK, file), "utf8"),
-    );
-
-    const { caseStudy } = parse(frontmatter?.[1] ?? "") as { caseStudy?: boolean };
-
-    return caseStudy === true;
-};
+const isCaseStudy = (file: string): boolean =>
+    parseFrontMatter(readFileSync(resolve(WORK, file), "utf8")).data.caseStudy === true;
 
 export default defineNuxtConfig({
     compatibilityDate: "2025-01-15",

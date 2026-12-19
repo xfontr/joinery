@@ -29,7 +29,9 @@
         <template #header>
             <UDashboardNavbar :ui="{ title: 'min-w-0' }">
                 <template #title>
-                    <span class="truncate">{{ item?.base.title ?? "Nothing selected" }}</span>
+                    <span class="truncate">{{
+                        summary?.base.title ?? $t("changeset.nothingSelected")
+                    }}</span>
                     <UBadge v-if="badge" v-bind="badge" variant="subtle" class="ml-2" />
                 </template>
 
@@ -39,44 +41,44 @@
                         icon="i-lucide-history"
                         color="neutral"
                         variant="ghost"
-                        label="Reports"
+                        :label="$t('changeset.reports')"
                         @click="openReports"
                     />
-                    <UTooltip text="Check every pending article against WordPress, writing nothing">
+                    <UTooltip :text="$t('changeset.dryRunHint')">
                         <UButton
                             icon="i-lucide-flask-conical"
                             color="neutral"
                             variant="outline"
-                            label="Dry run"
+                            :label="$t('changeset.dryRun')"
                             :disabled="!!busy"
-                            :loading="busy === 'Dry run'"
+                            :loading="busy === 'bulk:dry-run'"
                             @click="runBulk('dry-run')"
                         />
                     </UTooltip>
-                    <UTooltip :text="data?.restoreBlocker ?? 'Restore every applied article'">
+                    <UTooltip :text="data?.restoreBlocker ?? $t('changeset.restoreAllHint')">
                         <UButton
                             icon="i-lucide-undo-2"
                             color="neutral"
                             variant="outline"
-                            label="Restore all"
+                            :label="$t('changeset.restoreAll')"
                             :disabled="!!data?.restoreBlocker || !!busy"
-                            :loading="busy === RUN_LABELS.restore.name"
+                            :loading="busy === 'bulk:restore'"
                             @click="restoreOpen = true"
                         />
                     </UTooltip>
-                    <UTooltip :text="data?.bulkBlocker ?? 'Apply every pending article'">
+                    <UTooltip :text="data?.bulkBlocker ?? $t('changeset.bulkApplyHint')">
                         <UButton
                             icon="i-lucide-upload-cloud"
-                            label="Bulk apply"
+                            :label="$t('changeset.bulkApply')"
                             :disabled="!!data?.bulkBlocker || !!busy"
-                            :loading="busy === 'Bulk apply'"
+                            :loading="busy === 'bulk:apply'"
                             @click="runBulk('apply')"
                         />
                     </UTooltip>
                 </template>
             </UDashboardNavbar>
 
-            <UDashboardToolbar v-if="item">
+            <UDashboardToolbar v-if="summary">
                 <template #left>
                     <UButton
                         icon="i-lucide-chevron-left"
@@ -97,23 +99,23 @@
                     />
                     <UTabs v-model="mode" :items="MODES" :content="false" size="xs" class="ml-2" />
                     <UButton
-                        :to="item.base.link"
+                        :to="summary.base.link"
                         target="_blank"
                         icon="i-lucide-external-link"
                         color="neutral"
                         variant="ghost"
                         size="sm"
-                        aria-label="Open in WordPress"
+                        :aria-label="$t('changeset.openInWordPress')"
                     />
                 </template>
 
                 <template #right>
                     <ReviewToolbar
-                        :item
+                        :item="summary"
                         :busy
                         :dirty
                         :dry-run
-                        @act="act(item.key, $event)"
+                        @act="act(summary.key, $event)"
                         @save="saveDraft"
                         @discard="draft = proposed"
                     />
@@ -126,7 +128,7 @@
                 v-if="error"
                 color="error"
                 variant="subtle"
-                title="Changeset can't be read"
+                :title="$t('changeset.unreadable')"
                 :description="errorMessage"
             />
 
@@ -135,8 +137,8 @@
                 color="warning"
                 variant="subtle"
                 icon="i-lucide-flask-conical"
-                title="Dry-run mode is on"
-                description="Apply, Bulk apply and Restore only check against WordPress; nothing is written. Turn it off in Settings."
+                :title="$t('changeset.dryRunOn.title')"
+                :description="$t('changeset.dryRunOn.description')"
                 class="shrink-0"
             />
 
@@ -145,44 +147,49 @@
                 color="neutral"
                 variant="subtle"
                 icon="i-lucide-lock"
-                title="Bulk apply is disabled"
-                :description="`${data.bulkBlocker} The workflow is set in Settings.`"
+                :title="$t('changeset.bulkDisabled.title')"
+                :description="
+                    $t('changeset.bulkDisabled.description', { blocker: data.bulkBlocker })
+                "
                 class="shrink-0"
             />
 
             <RunProgress v-if="running" :kind="running" :report="progress" :current-title />
 
             <UEmpty
-                v-if="!item"
+                v-if="!summary"
                 icon="i-lucide-inbox"
-                title="No articles to review"
+                :title="$t('changeset.empty')"
                 class="flex-1"
             />
 
             <template v-else>
                 <UAlert
-                    v-if="item.proposal?.reviewRequested"
+                    v-if="summary.proposal?.reviewRequested"
                     color="warning"
                     variant="subtle"
                     icon="i-lucide-flag"
-                    title="Review requested"
-                    :description="item.proposal.reviewRequested"
+                    :title="$t('changeset.reviewRequested')"
+                    :description="summary.proposal.reviewRequested"
                     class="shrink-0"
                 />
 
                 <div
                     v-if="
-                        item.proposal?.title !== undefined &&
-                        item.proposal.title !== item.base.title
+                        summary.proposal?.title !== undefined &&
+                        summary.proposal.title !== summary.base.title
                     "
                     class="shrink-0 rounded-md border border-default p-3 text-sm"
                 >
-                    <span class="text-muted">Title:</span>
-                    <del class="mx-1 bg-error/15">{{ item.base.title }}</del>
-                    <ins class="bg-success/15 no-underline">{{ item.proposal.title }}</ins>
+                    <span class="text-muted">{{ $t("changeset.proposedTitle") }}</span>
+                    <del class="mx-1 bg-error/15">{{ summary.base.title }}</del>
+                    <ins class="bg-success/15 no-underline">{{ summary.proposal.title }}</ins>
                 </div>
 
-                <div class="min-h-0 flex-1 overflow-hidden rounded-md border border-default">
+                <div
+                    v-if="item"
+                    class="min-h-0 flex-1 overflow-hidden rounded-md border border-default"
+                >
                     <DiffPreview
                         v-if="mode === 'preview'"
                         :before="item.base.content"
@@ -200,12 +207,12 @@
 
             <UModal
                 v-model:open="restoreOpen"
-                title="Restore every applied article?"
-                :description="`${appliedCount} articles go back to how they were before this changeset. Articles that were never applied get no request.`"
+                :title="$t('changeset.restoreConfirm.title')"
+                :description="$t('changeset.restoreConfirm.description', { count: appliedCount })"
             >
                 <template #footer>
                     <UButton
-                        label="Cancel"
+                        :label="$t('changeset.restoreConfirm.cancel')"
                         color="neutral"
                         variant="ghost"
                         @click="restoreOpen = false"
@@ -213,13 +220,17 @@
                     <UButton
                         icon="i-lucide-undo-2"
                         color="error"
-                        label="Restore all"
+                        :label="$t('changeset.restoreAll')"
                         @click="restoreAll"
                     />
                 </template>
             </UModal>
 
-            <UModal v-model:open="reportsOpen" title="Reports" :ui="{ content: 'sm:max-w-2xl' }">
+            <UModal
+                v-model:open="reportsOpen"
+                :title="$t('changeset.reports')"
+                :ui="{ content: 'sm:max-w-2xl' }"
+            >
                 <template #body>
                     <USelect
                         v-if="runs.length > 1"
@@ -239,11 +250,12 @@ import { isApplied, isPending } from "#shared/rules.ts";
 import type { ItemKey } from "#shared/types/ItemKey.ts";
 import type { RunReport } from "#shared/types/RunReport.ts";
 
+const { t } = useI18n();
 const route = useRoute();
 const router = useRouter();
 const id = route.params.id as string;
 
-const { data, error, busy, running, progress, act, save, bulk } = useChangeset(id);
+const { data, error, busy, running, progress, act, save, bulk, openItem } = useChangeset(id);
 
 const filter = ref<ItemFilter>("all");
 const mode = ref<"preview" | "html">("preview");
@@ -257,8 +269,9 @@ const visible = computed(() => items.value.filter((item) => matchesFilter(item, 
 const selectedKey = computed(
     () => (route.query.item as ItemKey | undefined) ?? visible.value[0]?.key,
 );
-const item = computed(() => items.value.find(({ key }) => key === selectedKey.value));
-const badge = computed(() => (item.value ? itemBadge(item.value) : undefined));
+const summary = computed(() => items.value.find(({ key }) => key === selectedKey.value));
+const { data: item } = openItem(() => selectedKey.value);
+const badge = computed(() => (summary.value ? itemBadge(summary.value, t) : undefined));
 const position = computed(() => visible.value.findIndex(({ key }) => key === selectedKey.value));
 
 const proposed = computed(() => item.value?.proposal?.content ?? item.value?.base.content ?? "");
@@ -314,7 +327,7 @@ const runs = computed(() => data.value?.runs ?? []);
 const shownRun = computed(() => runs.value[runIndex.value]);
 const runItems = computed(() =>
     runs.value.map((run, index) => ({
-        label: `${runLabel(run)} · ${new Date(run.at).toLocaleString()}`,
+        label: t("run.at", { name: runLabel(t, run), at: new Date(run.at).toLocaleString() }),
         value: index,
     })),
 );
@@ -346,8 +359,8 @@ const openFromReport = (key: ItemKey) => {
     reportsOpen.value = false;
 };
 
-const MODES = [
-    { label: "Preview", value: "preview", icon: "i-lucide-eye" },
-    { label: "HTML", value: "html", icon: "i-lucide-code" },
-];
+const MODES = computed(() => [
+    { label: t("changeset.modes.preview"), value: "preview", icon: "i-lucide-eye" },
+    { label: t("changeset.modes.html"), value: "html", icon: "i-lucide-code" },
+]);
 </script>

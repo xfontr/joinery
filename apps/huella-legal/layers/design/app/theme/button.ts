@@ -5,6 +5,8 @@ export default {
             "transition-transform group-hover/btn:translate-x-0.5 group-disabled/btn:translate-x-0",
     },
     variants: {
+        // For dark fills: `paper` is the light solid, `outlineLight` and `linkLight` the quiet ones
+        variant: { paper: "", outlineLight: "", linkLight: "" },
         size: {
             xl: {
                 base: "px-5 py-2.5 text-sm gap-2",
@@ -36,15 +38,31 @@ export default {
             class: "text-toned hover:bg-inverted/6 hover:text-highlighted",
         },
         {
-            variant: "link",
+            variant: ["link", "linkLight"],
             class: "decoration-1 underline-offset-4 hover:underline hover:text-primary-700 active:text-primary-800 disabled:no-underline",
         },
         {
             variant: ["solid", "outline", "soft", "subtle", "ghost", "link"],
             class: "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
         },
+        {
+            variant: "paper",
+            class: "bg-muted text-secondary-900 hover:bg-default active:bg-default",
+        },
+        {
+            variant: "outlineLight",
+            class: "text-inverted ring ring-inset ring-inverted/60 hover:bg-accented active:bg-accented",
+        },
+        {
+            variant: "linkLight",
+            class: "text-secondary-200 hover:text-secondary-100 active:text-secondary-100",
+        },
+        {
+            variant: ["paper", "outlineLight", "linkLight"],
+            class: "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-inverted",
+        },
         // Link buttons hang into the margin with `-ml-3` / `-mr-3`, so their text aligns with the copy
-        { size: "xl", variant: "link", class: "px-3" },
+        { size: "xl", variant: ["link", "linkLight"], class: "px-3" },
         { size: "xl", square: true, class: "min-w-11 justify-center p-2.5" },
         { loading: true, class: "cursor-wait disabled:opacity-100" },
     ],

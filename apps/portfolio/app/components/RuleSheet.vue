@@ -60,7 +60,12 @@ const PROOFS = {
 const { t } = useI18n();
 
 const [{ data: benchmarks }, { data: rules }, { data: specs }, { data: decisions }] =
-    await Promise.all([useBenchmarks(), useRuleCounts(), useSpecTotal(), useDecisionReports()]);
+    await Promise.all([
+        useBenchmarks(),
+        useRuleCounts(),
+        useSpecTotal(),
+        useDecisionReports([DECISION]),
+    ]);
 
 const example = computed(() => decisions.value.find((report) => report.id === DECISION));
 

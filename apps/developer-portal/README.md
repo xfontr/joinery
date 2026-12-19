@@ -144,8 +144,8 @@ semantic roles and Tailwind's scale; ESLint rejects bracketed values.
 | `.data-table`, `.numeric` | `main.css` | Every table |
 | `.embedded-report` | `main.css` | The frame around the coverage report |
 | `variant="flush"` on `UCard` | [`app.config.ts`](./layers/design/app/app.config.ts) | A card with no body padding |
-| `--state-*`, `--stage-*` | [`workflows.css`](./layers/workflows/app/assets/workflows.css) | Workflow colours, kept with that feature |
-| `--usage-*` | [`telemetry.css`](./layers/telemetry/app/assets/telemetry.css) | Tooling-usage colours, kept with that feature |
+| `--state-*`, `--stage-*` | `main.css` | The workflow states' and stages' colours |
+| `--usage-*` | `main.css` | The tooling-usage colours |
 
 The three status colours were validated as a set for contrast and colour-blind separation. Re-run
 the `dataviz` skill's validator before changing one.

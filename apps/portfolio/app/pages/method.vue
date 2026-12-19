@@ -86,6 +86,7 @@ const [
     useWorkList(),
     useRuleCounts(),
     useSpecTotal(),
+    useDecisionReports(Object.values(DECISIONS)),
 ]);
 const example = computed(() =>
     work.value.filter(isStudy).find((entry) => entry.slug === "huella-legal"),

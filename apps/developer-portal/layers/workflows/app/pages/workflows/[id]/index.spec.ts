@@ -203,7 +203,9 @@ const workflows = (project: object, issues: SnapshotIssue[] = ISSUES): Workflows
     );
 
 const open = async (data: Workflows = workflows(PROJECT), route = "/workflows/blog") => {
-    serveEndpoint("/api/workflows", () => data);
+    for (const view of data.projects) {
+        serveEndpoint(`/api/workflows/${view.project.id}`, () => view);
+    }
     const wrapper = await mountSuspended(Page, { route });
     await flushPromises();
     return wrapper;

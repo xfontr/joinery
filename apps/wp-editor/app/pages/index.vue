@@ -1,7 +1,7 @@
 <template>
     <UDashboardPanel id="changesets">
         <template #header>
-            <UDashboardNavbar title="Changesets" icon="i-lucide-layers" />
+            <UDashboardNavbar :title="$t('app.nav.changesets')" icon="i-lucide-layers" />
         </template>
 
         <template #body>
@@ -10,15 +10,15 @@
                 color="error"
                 variant="subtle"
                 icon="i-lucide-triangle-alert"
-                title="The store can't be read"
+                :title="$t('app.unreadable')"
                 :description="errorMessage"
             />
 
             <UEmpty
                 v-else-if="changesets.length === 0"
                 icon="i-lucide-layers"
-                title="No changesets yet"
-                description='Claude opens one with `pnpm editor new "<title>"`; it shows up here to review.'
+                :title="$t('changesets.empty.title')"
+                :description="$t('changesets.empty.description', { command: NEW_COMMAND })"
             />
 
             <div v-else class="grid gap-4 lg:grid-cols-2">
@@ -38,7 +38,7 @@
                             <UBadge
                                 :color="STATUS_COLOR[changeset.status]"
                                 variant="subtle"
-                                :label="changeset.status"
+                                :label="$t(`changesets.status.${changeset.status}`)"
                             />
                         </div>
 
@@ -59,7 +59,9 @@
 
                         <dl class="mt-3 grid grid-cols-3 gap-2 text-sm sm:grid-cols-6">
                             <div v-for="(value, label) in changeset.counts" :key="label">
-                                <dt class="text-xs text-dimmed capitalize">{{ label }}</dt>
+                                <dt class="text-xs text-dimmed capitalize">
+                                    {{ $t(`changesets.counts.${label}`) }}
+                                </dt>
                                 <dd class="font-medium tabular-nums">{{ value }}</dd>
                             </div>
                         </dl>
@@ -83,6 +85,8 @@ interface Row extends Changeset {
 
 const { data: changesets, error } = await useFetch<Row[]>("/api/changesets", { default: () => [] });
 const errorMessage = computed(() => (error.value ? messageOf(error.value) : ""));
+
+const NEW_COMMAND = 'pnpm editor new "<title>"';
 
 const STATUS_COLOR = {
     open: "primary",

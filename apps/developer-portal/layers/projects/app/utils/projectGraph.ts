@@ -13,6 +13,7 @@ export interface ProjectGraphColors {
     folderBorder: string;
     highlight: string;
     highlightLabel: string;
+    font: string;
 }
 
 const folderId = (root: string) => `folder:${areaOf(root)}`;
@@ -99,7 +100,7 @@ export const projectGraphStyle = (colors: ProjectGraphColors): StylesheetJson =>
         selector: "node",
         style: {
             label: "data(label)",
-            "font-family": "IBM Plex Sans, system-ui, sans-serif",
+            "font-family": colors.font,
             "font-size": 12,
             "text-halign": "center",
             "text-valign": "top",

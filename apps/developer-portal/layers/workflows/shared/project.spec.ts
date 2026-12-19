@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isEnabled, projectProblems, readProject } from "./project.ts";
+import { featuresOf, isEnabled, projectProblems, readProject } from "./project.ts";
 import { readTemplate } from "./template.ts";
 
 const PROJECT = {
@@ -142,5 +142,37 @@ describe("on-demand blocks", () => {
         ).toContain(
             "capability `comments`: an `onDemand` block has no switch, so it can't be `optional`",
         );
+    });
+});
+
+describe("featuresOf", () => {
+    const { template } = readTemplate({
+        id: "site",
+        title: "Site",
+        stages: [{ id: "build", title: "Build" }],
+        groups: [{ id: "blog", title: "Blog", optional: true, default: true }],
+        capabilities: [
+            {
+                id: "feed",
+                stage: "build",
+                title: "Feed",
+                group: "blog",
+                optional: true,
+                default: true,
+            },
+        ],
+    });
+    const enabled = (switches: Record<string, boolean>) =>
+        featuresOf(readProject({ ...PROJECT, template: "site", switches }).project, template).find(
+            ({ id }) => id === "feed",
+        )?.enabled;
+
+    // The wizard's Review lists an enabled feature under "Features on"
+    it("reports a feature off while the group it sits in is off", () => {
+        expect(enabled({ blog: false })).toBe(false);
+    });
+
+    it("reports it on while its group is on", () => {
+        expect(enabled({})).toBe(true);
     });
 });

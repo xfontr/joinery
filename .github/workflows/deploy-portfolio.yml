@@ -80,10 +80,8 @@ jobs:
             - name: Put the portal beneath /portal/
               run: cp -R "$RUNNER_TEMP/portal" apps/portfolio/.output/public/portal
 
-            - uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
+            - uses: ./.github/actions/pages-deploy
               with:
-                  apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-                  accountId: fb3cf13b48ae51ed991e8f95c68d173b
-                  # The action `pnpm add`s a missing wrangler at the workspace root, which pnpm refuses.
-                  workingDirectory: apps/portfolio
+                  api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+                  working-directory: apps/portfolio
                   command: pages deploy .output/public --project-name=xifre-dev --branch=master

@@ -11,6 +11,7 @@
       "import": "./src/index.ts"
     },
     "./playwright/setup/server": "./src/playwright/setup/server.ts",
+    "./playwright/setup/static": "./src/playwright/setup/static.ts",
     "./playwright/setup/vendors": "./src/playwright/setup/vendors.ts",
     "./playwright/utils/a11y": "./src/playwright/utils/a11y.ts",
     "./playwright/utils/i18n": "./src/playwright/utils/i18n.ts",
@@ -49,6 +50,7 @@
     "eslint-plugin-sonarjs": "^4.2.2",
     "eslint-plugin-vue": "^10.9.1",
     "globals": "^17.6.0",
+    "serve-handler": "^6.1.8",
     "typescript-eslint": "^8.60.0",
     "vue-eslint-parser": "^10.4.0"
   },
@@ -56,6 +58,7 @@
     "@nuxt/test-utils": "catalog:",
     "@playwright/test": "catalog:",
     "@types/node": "catalog:",
+    "@types/serve-handler": "^6.1.4",
     "@vue/test-utils": "catalog:",
     "eslint": "catalog:",
     "h3": "^1.15.11",

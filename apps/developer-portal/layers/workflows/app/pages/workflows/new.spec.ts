@@ -5,7 +5,11 @@ import { defineComponent, h } from "vue";
 import { parse } from "yaml";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { NuxtPage } from "#components";
-import { assembleWorkflows, type Workflows } from "#layers/workflows/shared/workflows.ts";
+import {
+    assembleWorkflows,
+    type Workflows,
+    workflowIndex,
+} from "#layers/workflows/shared/workflows.ts";
 
 const MESSAGES = {
     app: {
@@ -256,7 +260,7 @@ const templates = (template: object = TEMPLATE): Workflows =>
 const Routed = defineComponent({ render: () => h(NuxtPage) });
 
 const open = async (data: Workflows = templates()) => {
-    serveEndpoint("/api/workflows", () => data);
+    serveEndpoint("/api/workflows", () => workflowIndex(data));
     const wrapper = await mountSuspended(Routed, { route: "/workflows/new" });
     await flushPromises();
     return wrapper;

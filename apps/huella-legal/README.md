@@ -46,6 +46,9 @@ stay off.
   install.
 - Never split the deploy into `netlify build` + `deploy --no-build`: the upload drops the image CDN
   config and every WordPress image breaks.
+- [`netlify.toml`](./netlify.toml) caps `/api/search` and `/api/articles` at 60 requests a minute per
+  IP, answering `429` past it. Netlify lists the rules it applied in the deploy log's
+  post-processing stage.
 - `NETLIFY_SITE_ID` is a repo variable and `NETLIFY_AUTH_TOKEN` a secret. Fork and Dependabot PRs
   get neither and pass without a preview.
 
@@ -88,7 +91,8 @@ domains. Abusive IPs are blocked by hand in Netlify's firewall, never in the rep
 
 ## Environment
 
-A variable a feature can't work without goes under `joinery.env` in its layer's `nuxt.config.ts`.
+A variable a feature can't work without goes under `joinery.env` in its layer's `nuxt.config.ts`;
+`@joinery/content` checks the content vendor's own the same way.
 A production build fails naming each unset one; `nuxt dev` warns; other builds ignore them. Every
 variable is read at startup, except that prerendered pages bake in what the build had — so Netlify
 must expose them to builds too.

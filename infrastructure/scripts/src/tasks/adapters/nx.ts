@@ -3,6 +3,7 @@ import { createRequire } from "node:module";
 import { join } from "node:path";
 import { inherit } from "../../shared/adapters/exec.ts";
 import { at, repoRoot } from "../../shared/adapters/git.ts";
+import { out } from "../../shared/adapters/io.ts";
 import type { NxRun } from "../domain/runs.ts";
 
 export const nx = (args: readonly string[]): number | null =>
@@ -19,10 +20,23 @@ const cacheDir = (): string =>
     (createRequire(at("package.json"))("nx/src/utils/cache-directory") as { cacheDir: string })
         .cacheDir;
 
-/** Fails open: a missing or unreadable `run.json` records nothing rather than breaking the run. */
+let warned = false;
+
+/** Fails open: a run with no `run.json` records nothing; a cache folder Nx stopped exposing warns once. */
 export const lastRun = (): NxRun | undefined => {
+    let folder: string;
+
     try {
-        return JSON.parse(readFileSync(join(cacheDir(), "run.json"), "utf8")) as NxRun;
+        folder = cacheDir();
+    } catch (cause) {
+        if (!warned)
+            out.warn(`Nx's cache folder moved, so no task times are recorded: ${String(cause)}`);
+        warned = true;
+        return undefined;
+    }
+
+    try {
+        return JSON.parse(readFileSync(join(folder, "run.json"), "utf8")) as NxRun;
     } catch {
         return undefined;
     }

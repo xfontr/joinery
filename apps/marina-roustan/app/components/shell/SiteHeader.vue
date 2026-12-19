@@ -28,18 +28,18 @@
                 :ui="{ content: PANEL, overlay: 'hidden' }"
                 :title="$t('header.menu')"
             >
-                <button type="button" :class="TOGGLE" class="min-[47.5rem]:hidden">
+                <UButton variant="toggle" class="min-[47.5rem]:hidden">
                     {{ $t("header.menu") }}
-                </button>
+                </UButton>
 
                 <template #content="{ close }">
                     <div class="site-wrap flex w-full items-center justify-between py-[1.1rem]">
                         <ULink raw :to="$localePath('index')" :class="BRAND">
                             {{ $t("site.name") }}
                         </ULink>
-                        <button type="button" :class="TOGGLE" @click="close">
+                        <UButton variant="toggle" @click="close">
                             {{ $t("header.close") }}
-                        </button>
+                        </UButton>
                     </div>
 
                     <nav
@@ -93,7 +93,6 @@ const BRAND =
     "inline-flex min-h-11 items-center text-brand font-semibold tracking-brand text-highlighted";
 const LINK =
     "inline-flex min-h-11 items-center text-highlighted underline-offset-[0.2em] decoration-2 hover:underline";
-const TOGGLE = "min-h-11 min-w-11 shrink-0 px-1 py-[0.7rem] font-semibold text-highlighted";
 const MENU_LINK =
     "inline-flex min-h-11 items-center text-section-sm font-medium tracking-brand text-highlighted underline-offset-[0.15em] decoration-2 hover:underline";
 

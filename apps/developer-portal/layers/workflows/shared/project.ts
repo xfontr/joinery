@@ -237,7 +237,9 @@ export const featuresOf = (project: Project, template: Template): Feature[] => {
                 id: capability.id,
                 title: capability.title,
                 summary: capability.summary,
-                enabled: switchedOn(capability, project),
+                enabled:
+                    isGroupEnabled(capability.group, project, template) &&
+                    switchedOn(capability, project),
                 ...priced([capability]),
                 within: template.groups.some((g) => g.id === capability.group && g.optional)
                     ? capability.group

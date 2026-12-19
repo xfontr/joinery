@@ -15,7 +15,7 @@ const CAPABILITY_TONES = {
 
 export const capabilityStateTone = (state: CapabilityState): Tone => CAPABILITY_TONES[state];
 
-/** One `--state-*` token per state in `workflows.css`, shared by blocks and tickets. */
+/** One `--state-*` token per state in the design layer's `main.css`, shared by blocks and tickets. */
 export const stateColor = (state: CapabilityState | TicketStatus): string =>
     `var(--state-${state})`;
 
@@ -27,7 +27,7 @@ const BLOCK_ICONS = {
 
 export const blockKindIcon = (kind: Kind): string | null => BLOCK_ICONS[kind];
 
-/** How many `--stage-*` tokens `workflows.css` defines; a longer template wraps round. */
+/** How many `--stage-*` tokens the design layer's `main.css` defines; a longer template wraps round. */
 const STAGE_COLORS = 7;
 
 export const stageColor = (index: number): string => `var(--stage-${(index % STAGE_COLORS) + 1})`;
