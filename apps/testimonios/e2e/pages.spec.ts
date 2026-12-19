@@ -42,6 +42,15 @@ test("gives the phone and email on the contact page as links", async ({ page }) 
     ).toHaveAttribute("href", "mailto:direccio@testimoniosparalahistoria.com");
 });
 
+test("offers the contact form on the contact page, where every order button leads", async ({
+    page,
+}) => {
+    await page.goto("/contacto/");
+
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(page.locator("form").getByRole("textbox").first()).toBeVisible();
+});
+
 test("links every built section from the header", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto("/");

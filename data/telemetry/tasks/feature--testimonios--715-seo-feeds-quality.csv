@@ -129,3 +129,11 @@ at,run,trigger,hook,caller,area,project,target,cache,exit,ms,load
 2026-12-19,1046afd5,check,,claude-code,testimonios,testimonios,test,miss,0,14010,0.49
 2026-12-19,1046afd5,check,,claude-code,testimonios,testimonios,eslint:lint,miss,0,17575,0.49
 2026-12-19,1046afd5,check,,claude-code,testimonios,testimonios,typecheck,miss,0,9443,0.49
+2026-12-19,75c69427,unused:check,,claude-code,testimonios,forms,nuxt-prepare,hit,0,213,0.33
+2026-12-19,75c69427,unused:check,,claude-code,testimonios,developer-portal,nuxt-prepare,hit,0,213,0.33
+2026-12-19,75c69427,unused:check,,claude-code,testimonios,portfolio,nuxt-prepare,hit,0,213,0.33
+2026-12-19,75c69427,unused:check,,claude-code,testimonios,huella-legal,nuxt-prepare,hit,0,213,0.33
+2026-12-19,75c69427,unused:check,,claude-code,testimonios,marina-roustan,nuxt-prepare,hit,0,213,0.33
+2026-12-19,75c69427,unused:check,,claude-code,testimonios,alba-tomico,nuxt-prepare,hit,0,213,0.33
+2026-12-19,75c69427,unused:check,,claude-code,testimonios,wp-editor,nuxt-prepare,hit,0,213,0.33
+2026-12-19,75c69427,unused:check,,claude-code,testimonios,testimonios,nuxt-prepare,miss,0,1209,0.33

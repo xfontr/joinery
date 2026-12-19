@@ -188,7 +188,8 @@ email, message and a consent box, behind Turnstile and a honeypot. `POST /api/co
 with the time the sender consented. Every field is capped, on the server too.
 
 `ContactBand` is lab A's night band: phone, email and address beside the form, and the slow-reply
-notice while `NUXT_FORMS_SLOW_REPLIES_UNTIL` names a day. The details are in the layer's
+notice while `NUXT_FORMS_SLOW_REPLIES_UNTIL` names a day. It closes the home and is the whole of
+`/contacto/`, at `level` 1. The details are in the layer's
 [`app.config.ts`](./layers/contact/app/app.config.ts).
 
 ## Error pages

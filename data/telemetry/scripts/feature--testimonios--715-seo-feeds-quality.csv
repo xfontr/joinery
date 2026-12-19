@@ -3,3 +3,4 @@ at,script,command,target,flags,area,caller,exit,outcome,error,ms
 2026-12-19,invariants,,,,testimonios,claude-code,0,ok,,357
 2026-12-19,tasks,check,,,testimonios,claude-code,0,ok,,26663
 2026-12-19,ship,,,,testimonios,claude-code,1,finding,,293028
+2026-12-19,tasks,unused:check,,outputStyle,testimonios,claude-code,0,ok,,2266
