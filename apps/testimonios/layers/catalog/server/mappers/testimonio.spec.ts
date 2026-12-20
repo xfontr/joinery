@@ -37,6 +37,12 @@ describe("toTestimonioBody", () => {
 
         expect(toTestimonioBody(html).format).toBe("html");
     });
+
+    it("keeps a lone link with a script URL as text, so it never becomes the PDF button's href", () => {
+        const html = `<a href="javascript:alert(1)//wp-content/uploads/x.pdf">PDF</a>`;
+
+        expect(toTestimonioBody(html)).toEqual({ format: "html", html: "<a>PDF</a>" });
+    });
 });
 
 describe("toWrittenOn", () => {
@@ -47,7 +53,7 @@ describe("toWrittenOn", () => {
         expect(toWrittenOn(html)).toBe(date);
     });
 
-    it.each(["<p>Sin fecha</p>", "<p>Texto del 31/02/2016</p>"])(
+    it.each(["<p>Sin fecha</p>", "<p>Texto del 31/02/2016</p>", "<p>Texto del 08/13/14</p>"])(
         "gives no date for %o rather than inventing one",
         (html) => {
             expect(toWrittenOn(html)).toBeUndefined();
@@ -83,5 +89,11 @@ describe("toTestimonio", () => {
         const entry = fakeEntry({ image: fakeAsset({ width: undefined, height: undefined }) });
 
         expect(toTestimonio(entry, "entrevista").portrait).toBeUndefined();
+    });
+
+    it("carries WordPress's publication date, which the structured data dates the text by", () => {
+        const entry = fakeEntry({ publishedAt: "2014-01-08T10:00:00Z" });
+
+        expect(toTestimonio(entry, "entrevista").publishedAt).toBe("2014-01-08T10:00:00Z");
     });
 });

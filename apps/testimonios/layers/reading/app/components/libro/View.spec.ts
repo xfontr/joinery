@@ -1,5 +1,6 @@
 import { mountSuspended } from "@nuxt/test-utils/runtime";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import type { RouteRecordRaw } from "vue-router";
 import type { Libro } from "#layers/catalog/shared/types/Libro";
 import type { TestimonioSummary } from "#layers/catalog/shared/types/TestimonioSummary";
 import Bookshelf from "~/components/books/Bookshelf.vue";
@@ -40,10 +41,20 @@ const VOLUME: Libro = {
 const mount = (libro: Partial<Libro> = {}) =>
     mountSuspended(LibroView, { props: { libro: { ...VOLUME, ...libro } } });
 
+// The real contact page, put back after each test: the Nuxt app and its router outlive this file
+let contacto: RouteRecordRaw | undefined;
+
+beforeEach(() => {
+    contacto = useRouter()
+        .getRoutes()
+        .find(({ name }) => name === "contacto");
+});
+
 afterEach(() => {
     const router = useRouter();
 
     if (router.hasRoute("contacto")) router.removeRoute("contacto");
+    if (contacto) router.addRoute(contacto);
 });
 
 describe("libro view", () => {
@@ -70,6 +81,8 @@ describe("libro view", () => {
     });
 
     it("asks for a copy only once the contact page exists, so the button never 404s", async () => {
+        useRouter().removeRoute("contacto");
+
         expect((await mount()).find('a[href="/contacto/"]').exists()).toBe(false);
 
         useRouter().addRoute({ name: "contacto", path: "/contacto/", component: {} });
