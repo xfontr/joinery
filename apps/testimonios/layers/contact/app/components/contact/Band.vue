@@ -10,12 +10,16 @@
                 <ULink
                     raw
                     :to="site.contact.phoneHref"
-                    class="mt-8 mb-6 inline-block border-b-2 border-primary font-serif text-phone"
+                    class="mt-8 mb-6 inline-block min-h-11 border-b-2 border-primary font-serif text-phone"
                 >
                     {{ site.contact.phone }}
                 </ULink>
                 <p class="font-sans text-body">
-                    <ULink raw :to="`mailto:${site.contact.email}`" class="hover:underline">
+                    <ULink
+                        raw
+                        :to="`mailto:${site.contact.email}`"
+                        class="inline-flex min-h-11 items-center hover:underline"
+                    >
                         {{ site.contact.email }}
                     </ULink>
                     <br />

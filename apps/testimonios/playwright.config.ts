@@ -9,5 +9,6 @@ export default playwright.createConfig({
         NUXT_PUBLIC_SITE_URL: "http://localhost:4370",
         // The build defaults to a preview, which robots.txt and every page keep out of search
         NUXT_SITE_ENV: "production",
+        NUXT_PUBLIC_TURNSTILE_SITE_KEY: "e2e",
     },
 });

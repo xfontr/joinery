@@ -20,7 +20,7 @@
                         :to="item.to"
                         target="_blank"
                         :aria-label="$t('a11y.newTab', { label: item.label })"
-                        class="inline-flex min-h-11 items-center hover:text-highlighted hover:underline"
+                        class="inline-flex min-h-11 min-w-11 items-center justify-center hover:text-highlighted hover:underline"
                     >
                         {{ item.label }}
                     </ULink>

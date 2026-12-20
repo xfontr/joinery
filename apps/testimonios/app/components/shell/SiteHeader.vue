@@ -68,7 +68,7 @@
 import logo from "~/assets/logo.svg";
 
 const LINK =
-    "inline-flex min-h-11 items-center border-b-[1.5px] border-transparent text-control text-highlighted hover:border-primary";
+    "inline-flex min-h-11 min-w-11 items-center border-b-[1.5px] border-transparent text-control text-highlighted hover:border-primary";
 
 const { site } = useAppConfig();
 const route = useRoute();
