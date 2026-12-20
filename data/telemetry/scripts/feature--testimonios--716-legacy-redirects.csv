@@ -1,0 +1,12 @@
+at,script,command,target,flags,area,caller,exit,outcome,error,ms
+2026-12-20,issue,brief,,,repo,claude-code,0,ok,,1705
+2026-12-20,issue,pick,,,testimonios,claude-code,0,ok,,11935
+2026-12-20,map,,,check,testimonios,claude-code,0,ok,,192
+2026-12-20,invariants,,,,testimonios,claude-code,0,ok,,370
+2026-12-20,tasks,check,,,testimonios,claude-code,0,ok,,21522
+2026-12-20,ship,,,,testimonios,claude-code,1,finding,,361090
+2026-12-20,worktree,,,,repo,claude-code,0,ok,,30003
+2026-12-20,issue,add,,help,testimonios,claude-code,1,refused,,39
+2026-12-20,map,,,check,testimonios,claude-code,0,ok,,168
+2026-12-20,invariants,,,,testimonios,claude-code,0,ok,,264
+2026-12-20,tasks,check,,,testimonios,claude-code,0,ok,,29126

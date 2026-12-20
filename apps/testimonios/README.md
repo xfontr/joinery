@@ -127,6 +127,33 @@ would otherwise resolve to `none` and ship WordPress's originals; `pnpm dev` use
 starts with: `seo`, `errorHead`, `performance`, `security`, `serverErrors`. A variable a feature can't work without goes under
 `joinery.env`, which fails a production build naming it; `@joinery/content` checks the vendor's own the same way.
 
+## Legacy URLs
+
+[`public/_redirects`](./public/_redirects) sends the old WordPress paths the app dropped to their
+new home with a 301, per [0051](../../docs/decisions/0051-testimonios-discovery.md)'s URL table. The
+preset appends its 404 fallback after them, and Cloudflare applies a rule before it serves a file
+at the same path. A literal path is listed with and without its trailing slash, since Cloudflare
+matches it exactly.
+
+| Old URL | Goes to |
+| --- | --- |
+| `/obra/<slug>/` of an `obra` that copies a volume, and the post `/obra/biografies-emprenedores-1/` | That volume's page |
+| `/volumen/<term>/` | The volume page that lists the term in `VOLUME_PAGES`; `proleg` to `/prologos/`; a flag, a series or a volume with no page to `/` |
+| `/agradecimiento/<slug>/` | `/reconocimientos/#<slug>` |
+| `/reconocimientos/<n>/` | `/reconocimientos/` |
+| `/test/`, a copy of a volume page | `/biografies-emprenedores-2/` |
+| `/category/obra/`, `/feed/`, `/comments/feed/` | `/` |
+| Yoast's twelve sitemaps | `/sitemap.xml` |
+
+[`e2e/legacy.spec.ts`](./e2e/legacy.spec.ts) runs the file through `wrangler pages dev`, since the
+e2e server doesn't read it, and fails when a `VOLUME_PAGES` term has no rule to its page.
+
+| Gap | Note |
+| --- | --- |
+| `/wp-content/…`, `/wp-admin/…`, `/wp-login.php`, `/wp-json/…` | Not forwarded: they need WordPress's own hostname, which exists only after cutover |
+| `/?s=<term>` | Renders the home page: a rule can't match a query |
+| `/elementor-pagina-30883/`, `/elementor-pagina-30407/` | 404. The second is volume 15's only page, which `VOLUME_PAGES` doesn't list yet: [#745](https://github.com/xfontr/joinery/issues/745) |
+
 ## SEO
 
 The `seo` key of [`@joinery/nuxt`](../../packages/nuxt/README.md) supplies the canonical and
