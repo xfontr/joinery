@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-12-19T21:16:50.059Z",
+    "syncedAt": "2026-12-20T10:00:04.653Z",
     "milestone": "Testimonios para la Historia",
     "issues": [
         {
@@ -653,14 +653,17 @@
             "number": 714,
             "title": "Performance",
             "url": "https://github.com/xfontr/joinery/issues/714",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "performance"
             ],
             "createdAt": "2026-12-11T20:52:42Z",
-            "closedAt": null,
-            "activity": [],
+            "closedAt": "2026-12-20T10:00:04.653Z",
+            "activity": [
+                "2026-12-19",
+                "2026-12-20"
+            ],
             "blockedBy": [
                 {
                     "number": 702,
