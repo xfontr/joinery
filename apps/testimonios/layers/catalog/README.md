@@ -30,6 +30,7 @@ exposes the taxonomy, so its page lists no protagonists until then.
 | `name`, `honorific`, `role` | `toProtagonist` splits the title: leading `Sr.`, `Dra.`, `Excmo.` and the like are the honorific, a dash or a full stop after a whole word starts the role, and a name in capitals is title-cased |
 | `body` | A body that is only a link to a PDF in `/wp-content/uploads/` is `{ format: "pdf", url }`. Any other is sanitised with `rehype-sanitize`'s GitHub schema, which drops every inline `style`, and its headings are demoted a level so the name is the only `<h1>` |
 | `writtenOn` | The `Texto del dd/mm/yy` line, when the text has one |
+| `publishedAt` | WordPress's publication date, which the structured data dates a text by |
 | `volumes` | The entry's `volumen` terms, each with its volume page's `path` when `VOLUME_PAGES` has one |
 | `title`, `series`, `number` | A book's `TH, VOL. 3. …` or `PC, VOL. 8. …` split; a volume page without one is a Testimonios tome |
 | `html` of a book or page | Sanitised as an interview's. An `obra` loses its `[maxbutton]` shortcodes; a volume page keeps only its Elementor text-editor widgets, since the posts widget under them is what `protagonists` replaces, and takes its cover from the first image widget |

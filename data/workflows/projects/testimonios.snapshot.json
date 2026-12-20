@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-12-19T21:16:50.059Z",
+    "syncedAt": "2026-12-20T09:59:44.111Z",
     "milestone": "Testimonios para la Historia",
     "issues": [
         {
@@ -682,15 +682,19 @@
             "number": 715,
             "title": "SEO and feeds, Quality sweep",
             "url": "https://github.com/xfontr/joinery/issues/715",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "quality-sweep",
                 "seo"
             ],
             "createdAt": "2026-12-11T20:52:53Z",
-            "closedAt": null,
-            "activity": [],
+            "closedAt": "2026-12-20T09:59:44.111Z",
+            "activity": [
+                "2026-12-19",
+                "2026-12-19",
+                "2026-12-19"
+            ],
             "blockedBy": [
                 {
                     "number": 712,
@@ -718,8 +722,8 @@
             "blockedBy": [
                 {
                     "number": 715,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-20T09:59:44.111Z"
                 }
             ],
             "branch": false,

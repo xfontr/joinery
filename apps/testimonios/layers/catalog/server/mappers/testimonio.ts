@@ -12,12 +12,17 @@ import { toVolumes } from "./volumen";
 const PDF_ONLY =
     /^\s*(?:<p>\s*)?<a\s(?:[^>]*\s)?href="([^"]*\/wp-content\/uploads\/[^"]*\.pdf)"[^>]*>[^<]*<\/a>\s*(?:<\/p>\s*)?$/i;
 
+// The button renders the URL as its `href`, so a `javascript:` one would run on click
+const WEB_URL = /^https?:\/\//i;
+
 const WRITTEN_ON = /\bTexto? del?\s+(\d{1,2})[-/.](\d{1,2})[-/.](\d{4}|\d{2})\b/i;
 
 export const toTestimonioBody = (html: string): TestimonioBody => {
     const pdf = PDF_ONLY.exec(html)?.[1];
 
-    return pdf ? { format: "pdf", url: pdf } : { format: "html", html: toSafeHtml(html) };
+    return pdf && WEB_URL.test(pdf)
+        ? { format: "pdf", url: pdf }
+        : { format: "html", html: toSafeHtml(html) };
 };
 
 // A two-digit year is read as 20yy: every text sampled in 0051's audit is from after 2000
@@ -25,7 +30,13 @@ export const toWrittenOn = (html: string): string | undefined => {
     const [, day = "", month = "", year = ""] = WRITTEN_ON.exec(html) ?? [];
     const date = new Date(Date.UTC(Number(year.padStart(4, "20")), Number(month) - 1, Number(day)));
 
-    if (Number.isNaN(date.getTime()) || date.getUTCDate() !== Number(day)) return undefined;
+    if (
+        Number.isNaN(date.getTime()) ||
+        date.getUTCDate() !== Number(day) ||
+        date.getUTCMonth() !== Number(month) - 1
+    ) {
+        return undefined;
+    }
 
     return date.toISOString().slice(0, 10);
 };
@@ -47,5 +58,6 @@ export const toTestimonio = (entry: Entry, kind: TestimonioKind): Testimonio => 
     ...toTestimonioSummary(entry, kind),
     body: toTestimonioBody(entry.body.value),
     writtenOn: toWrittenOn(entry.body.value),
+    publishedAt: entry.publishedAt,
     seo: entry.seo,
 });

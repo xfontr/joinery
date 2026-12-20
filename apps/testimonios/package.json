@@ -87,6 +87,7 @@
     "@nuxtjs/i18n": "catalog:",
     "hast-util-to-text": "^4.0.5",
     "nuxt": "catalog:",
+    "nuxt-llms": "^0.3.2",
     "ofetch": "^1.5.1",
     "rehype-parse": "^9.0.1",
     "rehype-sanitize": "^6.0.0",
