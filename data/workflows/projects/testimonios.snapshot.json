@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-12-20T10:09:52.415Z",
+    "syncedAt": "2026-12-20T10:32:53.811Z",
     "milestone": "Testimonios para la Historia",
     "issues": [
         {
@@ -716,14 +716,18 @@
             "number": 716,
             "title": "Legacy redirects",
             "url": "https://github.com/xfontr/joinery/issues/716",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "legacy-redirects"
             ],
             "createdAt": "2026-12-11T20:53:05Z",
-            "closedAt": null,
-            "activity": [],
+            "closedAt": "2026-12-20T10:32:53.811Z",
+            "activity": [
+                "2026-12-20",
+                "2026-12-20",
+                "2026-12-20"
+            ],
             "blockedBy": [
                 {
                     "number": 715,
@@ -750,6 +754,24 @@
             "activity": [
                 "2026-12-19"
             ],
+            "blockedBy": [],
+            "branch": false,
+            "pr": false,
+            "owner": false,
+            "complexity": null
+        },
+        {
+            "number": 745,
+            "title": "Volume 15 and the Covid volume's own term are missing from VOLUME_PAGES",
+            "url": "https://github.com/xfontr/joinery/issues/745",
+            "state": "open",
+            "reason": null,
+            "caps": [
+                "libro-page"
+            ],
+            "createdAt": "2026-12-20T10:19:41Z",
+            "closedAt": null,
+            "activity": [],
             "blockedBy": [],
             "branch": false,
             "pr": false,
