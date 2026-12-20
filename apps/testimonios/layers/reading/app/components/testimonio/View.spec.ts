@@ -7,6 +7,9 @@ import TestimonioView from "./View.vue";
 
 const PDF = "https://www.testimoniosparalahistoria.com/wp-content/uploads/2020/12/10.pdf";
 
+// The one host the image module resizes from
+const UPLOADS = "https://www.testimoniosparalahistoria.com/wp-content/uploads";
+
 const TESTIMONIO: Testimonio = {
     kind: "entrevista",
     slug: "antoni-daura-i-jorba",
@@ -73,14 +76,17 @@ describe("testimonio view", () => {
     });
 
     it("shows the portrait in the file the home's wall and the grids reuse, so a face stays one file in the deploy", async () => {
-        const person = { name: TESTIMONIO.name, portrait: TESTIMONIO.portrait! };
+        const portrait = { ...TESTIMONIO.portrait!, src: `${UPLOADS}/daura.jpg` };
+        const person = { name: TESTIMONIO.name, portrait };
         const [page, wall, grid] = await Promise.all([
-            mount(),
+            mount({ portrait }),
             mountSuspended(Portada, { props: { people: [person] } }),
             mountSuspended(ProtagonistGrid, { props: { people: [person] } }),
         ]);
 
         const source = page.find("figure img").attributes("src");
+
+        expect(source).toMatch(/^\/_ipx\//);
 
         expect([
             wall.find("[data-wall] img").attributes("src"),

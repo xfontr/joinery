@@ -6,6 +6,9 @@ import Bookshelf from "~/components/books/Bookshelf.vue";
 import LatestBook from "~/components/books/LatestBook.vue";
 import LibroView from "./View.vue";
 
+// The one host the image module resizes from
+const UPLOADS = "https://www.testimoniosparalahistoria.com/wp-content/uploads";
+
 const PROTAGONIST: TestimonioSummary = {
     kind: "entrevista",
     slug: "antoni-daura-i-jorba",
@@ -75,14 +78,17 @@ describe("libro view", () => {
     });
 
     it("shows the cover in the file the home's shelves and latest book reuse, so a book stays one file in the deploy", async () => {
-        const book = { title: VOLUME.title, cover: VOLUME.cover! };
+        const cover = { ...VOLUME.cover!, src: `${UPLOADS}/crisi.png` };
+        const book = { title: VOLUME.title, cover };
         const [page, shelf, latest] = await Promise.all([
-            mount(),
+            mount({ cover }),
             mountSuspended(Bookshelf, { props: { title: "TH", books: [book] } }),
             mountSuspended(LatestBook, { props: { book, eyebrow: "Novedad" } }),
         ]);
 
         const source = page.find("section img").attributes("src");
+
+        expect(source).toMatch(/^\/_ipx\//);
 
         expect([shelf.find("img").attributes("src"), latest.find("img").attributes("src")]).toEqual(
             [source, source],
