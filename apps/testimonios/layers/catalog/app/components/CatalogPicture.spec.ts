@@ -10,7 +10,7 @@ const PORTRAIT = {
     height: 3072,
 } satisfies Picture;
 
-const mount = (options: { decorative?: boolean; priority?: boolean } = {}) =>
+const mount = (options: { decorative?: boolean; priority?: boolean; eager?: boolean } = {}) =>
     mountSuspended(CatalogPicture, { props: { picture: PORTRAIT, sizes: "160px", ...options } });
 
 describe("CatalogPicture", () => {
@@ -39,6 +39,15 @@ describe("CatalogPicture", () => {
         expect(lazy.attributes("fetchpriority")).toBeUndefined();
         expect(lead.attributes("loading")).toBeUndefined();
         expect(lead.attributes()).toMatchObject({ fetchpriority: "high" });
+    });
+
+    it("loads an eager picture at once, leaving the head start to the lead picture", async () => {
+        const image = (await mount({ eager: true })).find("img");
+
+        expect([image.attributes("loading"), image.attributes("fetchpriority")]).toEqual([
+            undefined,
+            undefined,
+        ]);
     });
 
     it("keeps the alt, or leaves it empty for a picture its caption already names", async () => {

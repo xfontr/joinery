@@ -7,7 +7,7 @@
         :sizes
         densities="x2"
         format="webp"
-        :loading="priority ? undefined : 'lazy'"
+        :loading="priority || eager ? undefined : 'lazy'"
         :fetchpriority="priority ? 'high' : undefined"
     />
 </template>
@@ -15,7 +15,7 @@
 <script setup lang="ts">
 import type { Picture } from "#layers/catalog/shared/types/Picture";
 
-const { decorative = false, priority = false } = defineProps<Props>();
+const { decorative = false, priority = false, eager = false } = defineProps<Props>();
 
 interface Props {
     picture: Picture;
@@ -25,5 +25,7 @@ interface Props {
     decorative?: boolean;
     /** The picture at the top of a page: fetched first instead of lazily. */
     priority?: boolean;
+    /** Fetched at once, without `priority`'s head start: one of many in the first screen. */
+    eager?: boolean;
 }
 </script>

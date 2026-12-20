@@ -24,17 +24,17 @@
             v-if="found.length"
             class="grid grid-cols-3 gap-x-3 gap-y-5.5 sm:grid-cols-[repeat(auto-fill,minmax(6rem,1fr))]"
         >
-            <li v-for="person in found" :key="person.image" class="min-w-0">
+            <li v-for="person in found" :key="person.to ?? person.name" class="min-w-0">
                 <component
                     :is="person.to ? ULink : 'div'"
                     v-bind="person.to ? { to: person.to, raw: true } : {}"
                     class="group block"
                 >
                     <div class="aspect-4/5 overflow-hidden bg-accented">
-                        <img
-                            :src="person.image"
-                            alt=""
-                            loading="lazy"
+                        <CatalogPicture
+                            :picture="person.portrait"
+                            :sizes="PORTRAIT_FRAME"
+                            decorative
                             class="size-full object-cover object-[50%_20%] grayscale sepia-[0.2] transition-[filter,scale] duration-350 group-hover:filter-none motion-safe:group-hover:scale-106"
                         />
                     </div>
@@ -55,6 +55,7 @@
 </template>
 
 <script setup lang="ts">
+import { PORTRAIT_FRAME } from "#layers/catalog/shared/constants";
 import { ULink } from "#components";
 import type { ProtagonistPortrait } from "~/types/ProtagonistPortrait";
 

@@ -109,14 +109,17 @@ would otherwise resolve to `none` and ship WordPress's originals; `pnpm dev` use
 - Every rendition is a file, and the free plan caps a deploy at 20,000. About 6,100 pages and their
   payloads take some 12,200, so a picture gets **one** rendition per frame size, at twice that size
   (`densities="x2"`): 5,800 interview portraits at one size each still fit, at two they wouldn't.
+- So a portrait is cut for one frame wherever it shows, `PORTRAIT_FRAME`, and a cover for
+  `COVER_FRAME` ([`constants.ts`](./layers/catalog/shared/constants.ts)): the home's wall and
+  shelves and a volume's grid reuse the testimonio and book pages' files and add none.
 - Every picture sets its stored `width` and `height`; one WordPress keeps no size for is dropped.
 - An upload IPX can't read, such as one WordPress links but no longer holds, is logged as
   `[images] no rendition` and skipped, so the page shows a broken picture and the deploy goes on.
   The sample's ROMERO I TOMÀS portrait is one.
 - Quality 70 and WebP. The files keep the source's extension, so Cloudflare labels them
   `image/jpeg` or `image/png`, which browsers sniff past for images.
-- The picture at the top of a page takes `priority` (`fetchpriority="high"`); every other is
-  `loading="lazy"`.
+- The picture at the top of a page takes `priority` (`fetchpriority="high"`); the faces a phone
+  shows on the home's wall take `eager`; every other is `loading="lazy"`.
 - `/_ipx/*` is cached a day: a rendition's name carries no hash, so a replaced upload shows within
   a day of the next deploy.
 
@@ -267,5 +270,7 @@ project with `wrangler pages deploy`
   in the testimoniosparalahistoria.com zone's dashboard; a `pages.dev` host has no zone to hold it.
 - No telemetry is wired, as on [marina-roustan](../marina-roustan/README.md), so no reader data is
   sent anywhere.
+- Field p75 TTFB and LCP therefore come from the Chrome UX Report once the domain points here:
+  PageSpeed Insights shows the origin's, and the BigQuery `country_es` tables the readers' region.
 - Cloudflare answers a missing path with `dist/404.html` at status 404.
 - `NUXT_SITE_ENV` is set by the workflow at build time, since a prerendered page bakes it in.
