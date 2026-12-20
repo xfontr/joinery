@@ -24,7 +24,7 @@
             v-if="found.length"
             class="grid grid-cols-3 gap-x-3 gap-y-5.5 sm:grid-cols-[repeat(auto-fill,minmax(6rem,1fr))]"
         >
-            <li v-for="person in found" :key="person.portrait.src" class="min-w-0">
+            <li v-for="person in found" :key="person.to ?? person.name" class="min-w-0">
                 <component
                     :is="person.to ? ULink : 'div'"
                     v-bind="person.to ? { to: person.to, raw: true } : {}"

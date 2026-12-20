@@ -5,7 +5,7 @@
             <span v-if="note" class="font-sans text-meta text-muted">{{ note }}</span>
         </div>
         <ul class="grid gap-x-4.5 gap-y-8" :class="COLUMNS[shape]">
-            <li v-for="book in books" :key="book.cover.src" class="min-w-0">
+            <li v-for="book in books" :key="book.to ?? book.title" class="min-w-0">
                 <component
                     :is="book.to ? ULink : 'div'"
                     v-bind="book.to ? { to: book.to, raw: true } : {}"
