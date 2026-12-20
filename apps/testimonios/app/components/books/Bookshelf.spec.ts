@@ -16,12 +16,12 @@ const BOOKS = [
 ] satisfies Book[];
 
 describe("bookshelf", () => {
-    it("serves each cover the rendition its book page shows, not WordPress's original", async () => {
+    it("serves each cover a rendition, not WordPress's original", async () => {
         const wrapper = await mountSuspended(Bookshelf, {
             props: { title: "Testimonios para la Historia", books: BOOKS },
         });
 
-        expect(wrapper.find("img").attributes("src")).toMatch(/^\/_ipx\/\S*s_720x960\/b\/1\.webp$/);
+        expect(wrapper.find("img").attributes("src")).toMatch(/^\/_ipx\/\S*\/b\/1\.webp$/);
     });
 
     it("links only a book with a page of its own, so no cover leads nowhere", async () => {

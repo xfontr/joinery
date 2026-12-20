@@ -2,6 +2,8 @@ import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { afterEach, describe, expect, it } from "vitest";
 import type { Libro } from "#layers/catalog/shared/types/Libro";
 import type { TestimonioSummary } from "#layers/catalog/shared/types/TestimonioSummary";
+import Bookshelf from "~/components/books/Bookshelf.vue";
+import LatestBook from "~/components/books/LatestBook.vue";
 import LibroView from "./View.vue";
 
 const PROTAGONIST: TestimonioSummary = {
@@ -70,5 +72,20 @@ describe("libro view", () => {
         useRouter().addRoute({ name: "contacto", path: "/contacto/", component: {} });
 
         expect((await mount()).find('a[href="/contacto/"]').exists()).toBe(true);
+    });
+
+    it("shows the cover in the file the home's shelves and latest book reuse, so a book stays one file in the deploy", async () => {
+        const book = { title: VOLUME.title, cover: VOLUME.cover! };
+        const [page, shelf, latest] = await Promise.all([
+            mount(),
+            mountSuspended(Bookshelf, { props: { title: "TH", books: [book] } }),
+            mountSuspended(LatestBook, { props: { book, eyebrow: "Novedad" } }),
+        ]);
+
+        const source = page.find("section img").attributes("src");
+
+        expect([shelf.find("img").attributes("src"), latest.find("img").attributes("src")]).toEqual(
+            [source, source],
+        );
     });
 });

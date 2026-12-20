@@ -18,4 +18,12 @@ describe("latest book", () => {
             BOOK.title,
         ]);
     });
+
+    it("serves the cover a rendition, not WordPress's original", async () => {
+        const wrapper = await mountSuspended(LatestBook, {
+            props: { book: BOOK, eyebrow: "Novedad · 2026" },
+        });
+
+        expect(wrapper.find("img").attributes("src")).toMatch(/^\/_ipx\/\S*\/b\/1\.webp$/);
+    });
 });

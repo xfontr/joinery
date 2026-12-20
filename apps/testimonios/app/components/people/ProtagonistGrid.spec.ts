@@ -58,12 +58,12 @@ describe("protagonist grid", () => {
         ]);
     });
 
-    it("serves each face the rendition its testimonio page shows, not WordPress's original", async () => {
+    it("serves each face a rendition, not WordPress's original", async () => {
         const wrapper = await mountGrid();
 
         const sources = wrapper.findAll("img").map((image) => image.attributes("src"));
 
-        expect(sources[1]).toMatch(/^\/_ipx\/\S*s_480x600\/f\/2\.jpg$/);
+        expect(sources[1]).toMatch(/^\/_ipx\/\S*\/f\/2\.jpg$/);
     });
 
     it("links only a protagonist with a page and prints every role, so touch readers get it too", async () => {

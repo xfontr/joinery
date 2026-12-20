@@ -18,7 +18,8 @@ browser.
 | `/api/volumenes` | `Volumen[]` | The `volumen` taxonomy |
 | `/api/pages/:slug` | `Pagina` | A WordPress page |
 
-[`shared/constants.ts`](./shared/constants.ts) assigns the pages: `STANDARD_PAGES` go on the
+[`shared/constants.ts`](./shared/constants.ts) holds `PORTRAIT_FRAME` and `COVER_FRAME`, the one
+width each picture is cut for, and assigns the pages: `STANDARD_PAGES` go on the
 standard layout and `VOLUME_PAGES` maps each volume page to the terms whose interviews it lists.
 The term slugs were read off the live breadcrumbs; the COVID volume's own term only shows once #680
 exposes the taxonomy, so its page lists no protagonists until then.

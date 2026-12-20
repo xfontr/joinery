@@ -1,6 +1,8 @@
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { describe, expect, it } from "vitest";
 import type { Testimonio } from "#layers/catalog/shared/types/Testimonio";
+import Portada from "~/components/portada/Portada.vue";
+import ProtagonistGrid from "~/components/people/ProtagonistGrid.vue";
 import TestimonioView from "./View.vue";
 
 const PDF = "https://www.testimoniosparalahistoria.com/wp-content/uploads/2020/12/10.pdf";
@@ -68,5 +70,21 @@ describe("testimonio view", () => {
         const wrapper = await mount({ next: undefined });
 
         expect(wrapper.findAll("nav")).toHaveLength(0);
+    });
+
+    it("shows the portrait in the file the home's wall and the grids reuse, so a face stays one file in the deploy", async () => {
+        const person = { name: TESTIMONIO.name, portrait: TESTIMONIO.portrait! };
+        const [page, wall, grid] = await Promise.all([
+            mount(),
+            mountSuspended(Portada, { props: { people: [person] } }),
+            mountSuspended(ProtagonistGrid, { props: { people: [person] } }),
+        ]);
+
+        const source = page.find("figure img").attributes("src");
+
+        expect([
+            wall.find("[data-wall] img").attributes("src"),
+            grid.find("img").attributes("src"),
+        ]).toEqual([source, source]);
     });
 });

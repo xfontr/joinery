@@ -41,12 +41,12 @@ describe("portada", () => {
         expect(alts).toContain("Persona 3 · Cargo 3");
     });
 
-    it("serves each face the rendition its testimonio page shows, not WordPress's original", async () => {
+    it("serves each face a rendition, not WordPress's original", async () => {
         const wrapper = await mountSuspended(Portada, { props: { people: PEOPLE } });
 
         const face = wrapper.find("[data-wall] img[alt^='Persona 3 ']");
 
-        expect(face.attributes("src")).toMatch(/^\/_ipx\/\S*s_480x600\/f\/3\.jpg$/);
+        expect(face.attributes("src")).toMatch(/^\/_ipx\/\S*\/f\/3\.jpg$/);
     });
 
     it("loads lazily only the faces a phone hides, so a phone never fetches what it can't show", async () => {
