@@ -7,7 +7,7 @@ import { VOLUME_PAGES } from "../layers/catalog/shared/constants";
 
 const REDIRECTS = join(import.meta.dirname, "../public/_redirects");
 const WRANGLER = join(import.meta.dirname, "../node_modules/.bin/wrangler");
-const PREVIEW_PORT = 4470;
+const PREVIEW_PORT = 4480;
 
 // One old URL per family of 0051's URL table, each to a page the e2e fakes serve
 const MOVED: [from: string, to: string][] = [
