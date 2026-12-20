@@ -40,6 +40,7 @@ commit, so every finding here is from the read.
 | ID | Where | What goes wrong | Fix | Status |
 | --- | --- | --- | --- | --- |
 | S1 | `layers/catalog/server/mappers/testimonio.ts:12-21` `PDF_ONLY`, `toTestimonioBody`; rendered at `layers/reading/app/components/testimonio/View.vue:40` | **Confirmed.** A PDF-only body skips `toSafeHtml`, and the regex accepts any `href` that contains `/wp-content/uploads/…pdf`. The body `<a href="javascript:alert(document.cookie)//wp-content/uploads/x.pdf">PDF</a>` yields that string as `body.url`, which the PDF button renders as its `href`, giving stored XSS on the site's origin. Writing it takes a WordPress account with `unfiltered_html`, so the risk is low. The regex also leaves HTML entities in place, so `&amp;` reaches the URL undecoded | Parse the body with `parseHtml`, read the `<a>`'s decoded `href` and accept it only if `new URL(href)` is `https:` or `http:` with a path under `/wp-content/uploads/`. Otherwise treat the body as HTML | fixed |
+| S2 | `layers/catalog/server/mappers/testimonio.ts` `toTestimonioBody` | **Confirmed.** A PDF-only body's `href` is taken raw from the HTML, so an entity such as `&amp;` reaches `body.url` undecoded and the PDF button links a URL that differs from the one WordPress stored. The host is not checked either, so a PDF on another site under a `/wp-content/uploads/` path is offered as the text | Read the `<a>`'s decoded `href` through `parseHtml` and accept it only on the WordPress host | open |
 
 ## Duplication
 
