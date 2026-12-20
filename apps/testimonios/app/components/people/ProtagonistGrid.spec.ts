@@ -3,10 +3,17 @@ import { describe, expect, it } from "vitest";
 import type { ProtagonistPortrait } from "~/types/ProtagonistPortrait";
 import ProtagonistGrid from "./ProtagonistGrid.vue";
 
+const portrait = (id: number) => ({ src: `/f/${id}.jpg`, alt: "", width: 400, height: 500 });
+
 const PEOPLE = [
-    { name: "Adolfo Suárez", role: "Presidente del Gobierno", image: "/f/1.jpg" },
-    { name: "Julia Otero", role: "Periodista", image: "/f/2.jpg", to: "/entrevista/julia-otero/" },
-    { name: "Iñaki Gabilondo", role: "Periodista", image: "/f/3.jpg" },
+    { name: "Adolfo Suárez", role: "Presidente del Gobierno", portrait: portrait(1) },
+    {
+        name: "Julia Otero",
+        role: "Periodista",
+        portrait: portrait(2),
+        to: "/entrevista/julia-otero/",
+    },
+    { name: "Iñaki Gabilondo", role: "Periodista", portrait: portrait(3) },
 ] satisfies ProtagonistPortrait[];
 
 const mountGrid = () =>
@@ -49,6 +56,14 @@ describe("protagonist grid", () => {
             false,
             expect.stringContaining("zzz"),
         ]);
+    });
+
+    it("serves each face a rendition, not WordPress's original", async () => {
+        const wrapper = await mountGrid();
+
+        const sources = wrapper.findAll("img").map((image) => image.attributes("src"));
+
+        expect(sources[1]).toMatch(/^\/_ipx\/\S*\/f\/2\.jpg$/);
     });
 
     it("links only a protagonist with a page and prints every role, so touch readers get it too", async () => {

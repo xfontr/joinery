@@ -3,9 +3,10 @@
         <div
             class="bg-[radial-gradient(60%_55%_at_50%_45%,var(--ui-bg-elevated)_0%,transparent_70%)] p-6"
         >
-            <img
-                :src="book.cover"
-                alt=""
+            <CatalogPicture
+                :picture="book.cover"
+                :sizes="COVER_FRAME"
+                decorative
                 class="mx-auto max-h-140 w-auto drop-shadow-[0_36px_46px_rgb(0_0_0/60%)]"
             />
         </div>
@@ -27,6 +28,7 @@
 </template>
 
 <script setup lang="ts">
+import { COVER_FRAME } from "#layers/catalog/shared/constants";
 import type { Book } from "~/types/Book";
 
 interface Props {

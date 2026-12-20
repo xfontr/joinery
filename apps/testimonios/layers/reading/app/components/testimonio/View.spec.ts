@@ -1,9 +1,14 @@
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { describe, expect, it } from "vitest";
 import type { Testimonio } from "#layers/catalog/shared/types/Testimonio";
+import Portada from "~/components/portada/Portada.vue";
+import ProtagonistGrid from "~/components/people/ProtagonistGrid.vue";
 import TestimonioView from "./View.vue";
 
 const PDF = "https://www.testimoniosparalahistoria.com/wp-content/uploads/2020/12/10.pdf";
+
+// The one host the image module resizes from
+const UPLOADS = "https://www.testimoniosparalahistoria.com/wp-content/uploads";
 
 const TESTIMONIO: Testimonio = {
     kind: "entrevista",
@@ -68,5 +73,24 @@ describe("testimonio view", () => {
         const wrapper = await mount({ next: undefined });
 
         expect(wrapper.findAll("nav")).toHaveLength(0);
+    });
+
+    it("shows the portrait in the file the home's wall and the grids reuse, so a face stays one file in the deploy", async () => {
+        const portrait = { ...TESTIMONIO.portrait!, src: `${UPLOADS}/daura.jpg` };
+        const person = { name: TESTIMONIO.name, portrait };
+        const [page, wall, grid] = await Promise.all([
+            mount({ portrait }),
+            mountSuspended(Portada, { props: { people: [person] } }),
+            mountSuspended(ProtagonistGrid, { props: { people: [person] } }),
+        ]);
+
+        const source = page.find("figure img").attributes("src");
+
+        expect(source).toMatch(/^\/_ipx\//);
+
+        expect([
+            wall.find("[data-wall] img").attributes("src"),
+            grid.find("img").attributes("src"),
+        ]).toEqual([source, source]);
     });
 });

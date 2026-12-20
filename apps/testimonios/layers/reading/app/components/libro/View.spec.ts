@@ -1,8 +1,14 @@
 import { mountSuspended } from "@nuxt/test-utils/runtime";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import type { RouteRecordRaw } from "vue-router";
 import type { Libro } from "#layers/catalog/shared/types/Libro";
 import type { TestimonioSummary } from "#layers/catalog/shared/types/TestimonioSummary";
+import Bookshelf from "~/components/books/Bookshelf.vue";
+import LatestBook from "~/components/books/LatestBook.vue";
 import LibroView from "./View.vue";
+
+// The one host the image module resizes from
+const UPLOADS = "https://www.testimoniosparalahistoria.com/wp-content/uploads";
 
 const PROTAGONIST: TestimonioSummary = {
     kind: "entrevista",
@@ -35,10 +41,20 @@ const VOLUME: Libro = {
 const mount = (libro: Partial<Libro> = {}) =>
     mountSuspended(LibroView, { props: { libro: { ...VOLUME, ...libro } } });
 
+// The real contact page, put back after each test: the Nuxt app and its router outlive this file
+let contacto: RouteRecordRaw | undefined;
+
+beforeEach(() => {
+    contacto = useRouter()
+        .getRoutes()
+        .find(({ name }) => name === "contacto");
+});
+
 afterEach(() => {
     const router = useRouter();
 
     if (router.hasRoute("contacto")) router.removeRoute("contacto");
+    if (contacto) router.addRoute(contacto);
 });
 
 describe("libro view", () => {
@@ -65,10 +81,30 @@ describe("libro view", () => {
     });
 
     it("asks for a copy only once the contact page exists, so the button never 404s", async () => {
+        useRouter().removeRoute("contacto");
+
         expect((await mount()).find('a[href="/contacto/"]').exists()).toBe(false);
 
         useRouter().addRoute({ name: "contacto", path: "/contacto/", component: {} });
 
         expect((await mount()).find('a[href="/contacto/"]').exists()).toBe(true);
+    });
+
+    it("shows the cover in the file the home's shelves and latest book reuse, so a book stays one file in the deploy", async () => {
+        const cover = { ...VOLUME.cover!, src: `${UPLOADS}/crisi.png` };
+        const book = { title: VOLUME.title, cover };
+        const [page, shelf, latest] = await Promise.all([
+            mount({ cover }),
+            mountSuspended(Bookshelf, { props: { title: "TH", books: [book] } }),
+            mountSuspended(LatestBook, { props: { book, eyebrow: "Novedad" } }),
+        ]);
+
+        const source = page.find("section img").attributes("src");
+
+        expect(source).toMatch(/^\/_ipx\//);
+
+        expect([shelf.find("img").attributes("src"), latest.find("img").attributes("src")]).toEqual(
+            [source, source],
+        );
     });
 });

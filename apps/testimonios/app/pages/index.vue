@@ -39,7 +39,7 @@ const LETTERS = 9;
 const { t } = useI18n();
 
 const toBook = ({ path, title, series, number, cover }: Libro): CollectionBook[] =>
-    cover ? [{ title, cover: cover.src, to: path, series, number }] : [];
+    cover ? [{ title, cover, to: path, series, number }] : [];
 
 // Runs where the page renders, so only what the home shows reaches its payload
 const { data: home, error } = await useAsyncData("home", async () => {
@@ -56,12 +56,9 @@ const { data: home, error } = await useAsyncData("home", async () => {
         total: portrayed.length,
         faces: sortByVolume(portrayed)
             .slice(0, FACES)
-            .map(({ name, role, path, portrait }) => ({
-                name,
-                role,
-                image: portrait?.src ?? "",
-                to: path,
-            })),
+            .flatMap(({ name, role, path, portrait }) =>
+                portrait ? [{ name, role, portrait, to: path }] : [],
+            ),
         books: libros.flatMap(toBook),
         latest: latestBook && { ...latestBook, description: latest?.seo?.description },
         letters: cartas.slice(0, LETTERS).map(toReceivedLetter),

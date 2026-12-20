@@ -9,7 +9,7 @@ const PEOPLE = Array.from(
         ({
             name: `Persona ${index}`,
             role: `Cargo ${index}`,
-            image: `/f/${index}.jpg`,
+            portrait: { src: `/f/${index}.jpg`, alt: "", width: 400, height: 500 },
         }) satisfies ProtagonistPortrait,
 );
 
@@ -39,6 +39,14 @@ describe("portada", () => {
         const alts = wrapper.findAll("[data-wall] img").map((image) => image.attributes("alt"));
 
         expect(alts).toContain("Persona 3 · Cargo 3");
+    });
+
+    it("serves each face a rendition, not WordPress's original", async () => {
+        const wrapper = await mountSuspended(Portada, { props: { people: PEOPLE } });
+
+        const face = wrapper.find("[data-wall] img[alt^='Persona 3 ']");
+
+        expect(face.attributes("src")).toMatch(/^\/_ipx\/\S*\/f\/3\.jpg$/);
     });
 
     it("loads lazily only the faces a phone hides, so a phone never fetches what it can't show", async () => {

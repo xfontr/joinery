@@ -3,19 +3,21 @@ import { describe, expect, it } from "vitest";
 import type { CollectionBook } from "~/types/CollectionBook";
 import Collection from "./Collection.vue";
 
+const cover = (src: string) => ({ src, alt: "", width: 600, height: 800 });
+
 const LATEST = {
     title: "La transición",
-    cover: "/b/1.webp",
+    cover: cover("/b/1.webp"),
     to: "/la-transicion/",
     series: "TH",
     description: "Sesenta personalidades.",
 } satisfies CollectionBook;
 
 const BOOKS = [
-    { title: "La transición", cover: "/b/1.webp", to: "/la-transicion/", series: "TH" },
-    { title: "La web de Dios", cover: "/b/2.webp", to: "/obra/la-web-de-dios/" },
-    { title: "Crisi i perspectiva", cover: "/b/3.webp", to: "/crisi/", series: "TH" },
-    { title: "Fundacions", cover: "/b/4.webp", to: "/fundacions/", series: "PC" },
+    { title: "La transición", cover: cover("/b/1.webp"), to: "/la-transicion/", series: "TH" },
+    { title: "La web de Dios", cover: cover("/b/2.webp"), to: "/obra/la-web-de-dios/" },
+    { title: "Crisi i perspectiva", cover: cover("/b/3.webp"), to: "/crisi/", series: "TH" },
+    { title: "Fundacions", cover: cover("/b/4.webp"), to: "/fundacions/", series: "PC" },
 ] satisfies CollectionBook[];
 
 describe("home collection", () => {
