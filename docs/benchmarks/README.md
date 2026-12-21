@@ -42,6 +42,7 @@ Values come from these lists only. A new value is added here first.
 | `design-system` | A design system's docs site |
 | `editorial` | A publication, report, library or long read |
 | `practice` | A clinician or clinic selling care to the public |
+| `extension` | An editor extension, or a view built into the editor, judged inside the editor |
 
 | Page types | |
 | --- | --- |
@@ -54,6 +55,7 @@ Values come from these lists only. A new value is added here first.
 | `dashboard` | A home of panels, stats and short lists, read at a glance |
 | `detail` | One item's page with tabs: a repo, a package, a project |
 | `contact` | An enquiry or booking page with a form |
+| `panel` | A side view read beside the work: a tree, a session list, a status bar item |
 
 | Traits | |
 | --- | --- |
