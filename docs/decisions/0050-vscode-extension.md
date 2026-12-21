@@ -1,6 +1,6 @@
 ---
 issue: 526
-status: to-implement
+status: implemented
 decision: accepted
 ---
 
@@ -23,13 +23,13 @@ Everything it shows or does is a call to a command that already exists, plus one
 | --- | --- | --- |
 | *Now* view: every ticket in flight or waiting on the owner, grouped by project, the branch's project first | `pnpm workflow:next <id> --json`, `claude agents --json` | v1 |
 | *Projects* view: project → blocks under *Waiting on you*, *In flight*, *Ready*, *Can file*, *Blocked*, each project's icon its worst state | `pnpm workflow:next <id> --json` | v1 |
-| A summary line over *Now* (needs you · running · finished) and a count of runs that need the owner on the activity icon | the same | v1 |
+| A summary line over *Now* (running · finished); no "needs you" count, since a run stuck on a prompt still reports `working` (#750) | the same | v1 |
 | A blue dot on a run that finished since the owner last looked | the same | v1 |
 | File a block | `pnpm workflow:file <id> <block> --yes` | v1 |
 | Pick a ticket → worktree → new window with Claude on `/start-issue` | `git worktree add`, `pnpm worktree:prepare`, `claude --bg`, then `claude attach` in the new window | v1 |
-| Run a ticket unattended → the window opens when it finishes | the same, with `/ship-issue <n>` | v1 |
-| Each run's state on its ticket, in the Testing view's icons | `claude agents --json --cwd <worktree>` | v1 |
-| Status bar: the branch's ticket, click for its brief; the running count, yellow when a run needs the owner | `pnpm issue:brief` | v1 |
+| Run a ticket unattended → the blue dot when it finishes | the same, with `/ship-issue <n>` and the project's MCP servers pre-approved (#750) | v1 |
+| Each run's state on its ticket | `claude agents --json`, filtered by `cwd` in the extension, since `--cwd` returns nothing (#750) | v1 |
+| Status bar: the branch's ticket, click for its brief; the running count | `pnpm issue:brief` | v1 |
 | Red CI on the branch's PR | `pnpm ci:failures` | later |
 
 **The rules stay in the scripts.** Ticket status, queues and what can be filed already exist twice,
@@ -113,4 +113,4 @@ Revisit if the panel goes unused for a month, or when the workflow format is pul
 | Text and JSON share one grouping | A spec on `groupQueue` beside `queue.spec.ts`; the existing `describeQueue` cases still pass |
 | The extension respects the boundary | `pnpm exec nx lint @joinery/vscode` |
 | It installs and lists the projects | `pnpm vscode:install`, then the Workflows panel lists `huella-legal` |
-| Runs are Claude Code's own sessions | `claude agents --json --cwd .claude/worktrees/<n>-<slug>` lists the run the panel shows |
+| Runs are Claude Code's own sessions | `claude agents --json` lists the run the panel shows, with `cwd` `.claude/worktrees/<n>-<slug>` |

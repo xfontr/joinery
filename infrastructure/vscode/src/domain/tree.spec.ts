@@ -1,13 +1,32 @@
 import { describe, expect, it } from "vitest";
 import type { NextReport, QueueStatus, Ticket } from "./next.ts";
+import type { Run } from "./runs.ts";
 import {
     activeProject,
     nowMessage,
     nowTree,
     projectCounts,
     projectsTree,
+    type Live,
     type ProjectState,
 } from "./tree.ts";
+
+const run = (ticketNumber: number, overrides: Partial<Run> = {}): Run => ({
+    ticket: ticketNumber,
+    sessionId: `s${ticketNumber}`,
+    cwd: `/repo/.claude/worktrees/${ticketNumber}-x`,
+    name: `#${ticketNumber}`,
+    state: "working",
+    startedAt: 0,
+    unattended: false,
+    ...overrides,
+});
+
+const live = (runs: Run[], seen: string[] = []): Live => ({
+    runs: new Map(runs.map((each) => [each.ticket, each])),
+    now: 5 * 60_000,
+    seen: new Set(seen),
+});
 
 const ticket = (number: number, overrides: Partial<Ticket> = {}): Ticket => ({
     number,
@@ -79,6 +98,67 @@ describe("projectsTree", () => {
     });
 });
 
+describe("ticket actions", () => {
+    it("offers pick and run on a ready ticket, file on a block, and attach only on a ticket with a run", () => {
+        const states = [
+            project("a", { ready: [ticket(1), ticket(2)], "in-flight": [ticket(3)] }, [
+                [
+                    { id: "home", title: "Home" },
+                    { id: "about", title: "About" },
+                ],
+            ]),
+        ];
+
+        const [a] = projectsTree(states, "a", live([run(2)]));
+        const rows = a?.children.flatMap(({ children }) => children) ?? [];
+
+        expect(rows.map(({ label, contextValue }) => [label, contextValue])).toEqual([
+            ["#3 Ticket 3", "ticket"],
+            ["#1 Ticket 1", "ticket ready"],
+            ["#2 Ticket 2", "ticket run"],
+            ["Home + About", "block"],
+        ]);
+        expect(rows[3]?.block).toEqual({ project: "a", ids: ["home", "about"] });
+        expect(rows[1]?.ticket).toEqual({ number: 1, title: "Ticket 1" });
+    });
+});
+
+describe("run state", () => {
+    it("shows each run's state from claude agents on its ticket, and an unseen finished run as unread", () => {
+        const states = [project("a", { "in-flight": [ticket(1), ticket(2), ticket(3)] })];
+
+        const [a] = nowTree(
+            states,
+            null,
+            live(
+                [run(1), run(2, { state: "done", unattended: true }), run(3, { state: "done" })],
+                ["s3"],
+            ),
+        );
+
+        expect(
+            a?.children.map(({ description, icon, unread }) => [description, icon?.name, unread]),
+        ).toEqual([
+            ["working · 5m", "loading~spin", false],
+            ["done · unattended · 5m", "pass-filled", true],
+            ["done · 5m", "pass-filled", false],
+        ]);
+    });
+
+    it("never maps a state it hasn't seen to working or needs-you", () => {
+        const [a] = nowTree(
+            [project("a", { "in-flight": [ticket(1)] })],
+            null,
+            live([run(1, { state: "paused" })]),
+        );
+
+        expect([a?.children[0]?.description, a?.children[0]?.icon?.name]).toEqual([
+            "paused · 5m",
+            "circle-outline",
+        ]);
+    });
+});
+
 describe("projectCounts", () => {
     it("says a project with nothing open or to file is done, not blank", () => {
         expect(projectCounts(project("a"))).toBe("nothing open");
@@ -111,5 +191,12 @@ describe("nowMessage", () => {
         expect(nowMessage(states)).toBe(
             "1 waiting on you · 2 in flight · 1 project failed to load",
         );
+    });
+
+    it("adds the runs still working and the finished ones not yet seen", () => {
+        const states = [project("a", { "in-flight": [ticket(1), ticket(2), ticket(3)] })];
+        const runs = live([run(1), run(2, { state: "done" }), run(3, { state: "done" })], ["s3"]);
+
+        expect(nowMessage(states, runs)).toBe("3 in flight · 1 running · 1 finished");
     });
 });

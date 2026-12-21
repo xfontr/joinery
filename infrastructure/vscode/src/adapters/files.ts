@@ -1,4 +1,4 @@
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, readdirSync, realpathSync } from "node:fs";
 import { join } from "node:path";
 
 const PROJECTS_DIR = "data/workflows/projects";
@@ -13,3 +13,5 @@ export const projectIds = (root: string): string[] => {
               .sort((a, b) => a.localeCompare(b))
         : [];
 };
+
+export const canonical = (path: string): string => (existsSync(path) ? realpathSync(path) : path);
