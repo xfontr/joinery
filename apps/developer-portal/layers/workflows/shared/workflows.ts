@@ -9,7 +9,6 @@ export type { ParsedFile } from "./types/ParsedFile.ts";
 export type { ProjectView } from "./types/ProjectView.ts";
 export type { ReceiptRow } from "./types/ReceiptRow.ts";
 export type { ReviewRow } from "./types/ReviewRow.ts";
-export type { SettledState } from "./types/SettledState.ts";
 export type { SnapshotIssue } from "./types/SnapshotIssue.ts";
 export type { StageView } from "./types/StageView.ts";
 export type { Template } from "./types/Template.ts";

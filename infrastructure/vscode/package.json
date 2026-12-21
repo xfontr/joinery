@@ -1,0 +1,110 @@
+{
+  "name": "@joinery/vscode",
+  "displayName": "Joinery",
+  "version": "0.0.0",
+  "description": "vs code panel over the workflow scripts",
+  "private": true,
+  "author": "Xifré Font",
+  "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xfontr/joinery",
+    "directory": "infrastructure/vscode"
+  },
+  "type": "module",
+  "publisher": "xfontr",
+  "engines": {
+    "vscode": "^1.150.0"
+  },
+  "main": "./dist/extension.cjs",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "joinery",
+          "title": "Joinery",
+          "icon": "media/joinery.svg"
+        }
+      ]
+    },
+    "views": {
+      "joinery": [
+        {
+          "id": "joinery.now",
+          "name": "Now"
+        },
+        {
+          "id": "joinery.projects",
+          "name": "Projects"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "joinery.refresh",
+        "title": "Refresh",
+        "category": "Joinery",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "joinery.openIssue",
+        "title": "Open the issue",
+        "category": "Joinery",
+        "icon": "$(link-external)"
+      },
+      {
+        "command": "joinery.showBrief",
+        "title": "Show the branch's brief",
+        "category": "Joinery"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "joinery.refresh",
+          "when": "view == joinery.now || view == joinery.projects",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "joinery.openIssue",
+          "when": "viewItem == ticket",
+          "group": "inline"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "joinery.openIssue",
+          "when": "false"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "esbuild src/extension.ts --bundle --platform=node --format=cjs --external:vscode --outfile=dist/extension.cjs",
+    "package": "pnpm build && rm -rf dist/vsix && mkdir -p dist/vsix && cp -R package.json README.md media dist/extension.cjs dist/vsix && cd dist/vsix && npm pkg set name=joinery main=./extension.cjs && npm pkg delete devDependencies scripts nx && vsce package --no-dependencies --skip-license --out ../joinery.vsix",
+    "lint": "nx eslint:lint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest . --watch=false",
+    "test:dev": "vitest .",
+    "test:coverage": "vitest . --watch=false --coverage"
+  },
+  "nx": {
+    "tags": [
+      "type:tooling",
+      "scope:tooling"
+    ]
+  },
+  "devDependencies": {
+    "@joinery/configs": "workspace:*",
+    "@types/node": "catalog:",
+    "@types/vscode": "~1.150.0",
+    "@vitest/coverage-v8": "catalog:",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "eslint": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

@@ -6,3 +6,4 @@ The tooling and services that support the monorepo.
 | --- | --- |
 | `scripts` | AI, with some human supervision |
 | `translations` | AI, with some human supervision |
+| `vscode` | AI, with some human supervision |

@@ -37,6 +37,7 @@
         "workflow:next": "pnpm --silent --dir infrastructure/scripts cli src/workflow/index.ts next",
         "workflow:file": "pnpm --silent --dir infrastructure/scripts cli src/workflow/index.ts file",
         "workflow:drop": "pnpm --silent --dir infrastructure/scripts cli src/workflow/index.ts drop",
+        "vscode:install": "pnpm --silent --dir infrastructure/vscode run package && code --install-extension infrastructure/vscode/dist/joinery.vsix --force",
         "brand:extract": "pnpm --silent --dir infrastructure/scripts cli src/brand/index.ts extract",
         "brand:contrast": "pnpm --silent --dir infrastructure/scripts cli src/brand/index.ts contrast",
         "release": "nx release --skip-publish",

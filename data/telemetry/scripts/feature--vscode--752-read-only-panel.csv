@@ -18,3 +18,10 @@ at,script,command,target,flags,area,caller,exit,outcome,error,ms
 2026-12-21,tasks,check,,,repo,claude-code,0,ok,,27142
 2026-12-21,issue,brief,,,repo,claude-code,0,ok,,1527
 2026-12-21,issue,pick,,,vscode,claude-code,0,ok,,12041
+2026-12-21,workflow,next,,,vscode,claude-code,0,ok,,1836
+2026-12-21,workflow,next,,json,vscode,claude-code,0,ok,,1833
+2026-12-21,map,,,,vscode,claude-code,0,ok,,173
+2026-12-21,map,,,check,vscode,claude-code,0,ok,,156
+2026-12-21,invariants,,,,vscode,claude-code,0,ok,,230
+2026-12-21,tasks,check,,,vscode,claude-code,0,ok,,153173
+2026-12-21,workflow,sync,,close,vscode,claude-code,0,ok,,2664

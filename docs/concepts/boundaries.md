@@ -17,7 +17,7 @@ that `@nx/enforce-module-boundaries` checks. Apps compose, every dependency poin
 | `type:integration` | `type:config` | `content`, `forms`, `i18n` |
 | `type:observability` | `type:config` | `observability` |
 | `type:infra` | `type:config` | `translations` |
-| `type:tooling` | `type:config` | `scripts` |
+| `type:tooling` | `type:config` | `scripts`, `vscode` |
 | `type:config` | nothing | `configs` |
 <!-- /docs:map:type-tags -->
 
@@ -33,7 +33,7 @@ Every project also carries exactly one `scope:*` tag, and both rules apply at on
 | `scope:portfolio` | `scope:portfolio`, `scope:shared` | `portfolio` |
 | `scope:testimonios` | `scope:testimonios`, `scope:shared` | `testimonios` |
 | `scope:internal` | `scope:internal`, `scope:shared` | `developer-portal`, `wp-editor` |
-| `scope:tooling` | `scope:tooling`, `scope:shared` | `scripts` |
+| `scope:tooling` | `scope:tooling`, `scope:shared` | `scripts`, `vscode` |
 | `scope:infra` | `scope:infra`, `scope:shared` | `translations` |
 <!-- /docs:map:scope-tags -->
 

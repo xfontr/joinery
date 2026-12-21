@@ -54,6 +54,7 @@ apps/
 infrastructure/
     scripts/          @joinery/scripts — repo-local dev tooling, one folder per script
     translations/     @joinery/translations — TMS serving the locale files over HTTP
+    vscode/           @joinery/vscode — vs code panel over the workflow scripts
 ```
 <!-- /docs:map:layout -->
 
