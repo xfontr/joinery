@@ -1,0 +1,14 @@
+at,rule,project,severity,fixable,caller
+2026-12-21,@typescript-eslint/no-unsafe-assignment,vscode,error,0,claude-code
+2026-12-21,@typescript-eslint/no-unsafe-call,vscode,error,0,claude-code
+2026-12-21,@typescript-eslint/no-unsafe-call,vscode,error,0,claude-code
+2026-12-21,@typescript-eslint/no-unsafe-call,vscode,error,0,claude-code
+2026-12-21,@typescript-eslint/no-unsafe-member-access,vscode,error,0,claude-code
+2026-12-21,@typescript-eslint/no-unsafe-member-access,vscode,error,0,claude-code
+2026-12-21,sonarjs/super-linear-regex,vscode,error,0,claude-code
+2026-12-21,regexp/no-super-linear-move,vscode,error,0,claude-code
+2026-12-21,sonarjs/no-nested-template-literals,vscode,error,0,claude-code
+2026-12-21,format/prettier,vscode,error,1,claude-code
+2026-12-21,format/prettier,vscode,error,1,claude-code
+2026-12-21,format/prettier,vscode,error,1,claude-code
+2026-12-21,format/prettier,vscode,error,1,claude-code

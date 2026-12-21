@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-12-21T17:58:28.512Z",
+    "syncedAt": "2026-12-21T18:10:50.642Z",
     "milestone": "VS Code extension",
     "issues": [
         {
@@ -62,13 +62,13 @@
             "number": 753,
             "title": "Ticket actions and run state",
             "url": "https://github.com/xfontr/joinery/issues/753",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "ticket-actions"
             ],
             "createdAt": "2026-12-21T15:54:28Z",
-            "closedAt": null,
+            "closedAt": "2026-12-21T18:10:50.642Z",
             "activity": [],
             "blockedBy": [
                 {
@@ -77,7 +77,7 @@
                     "closedAt": "2026-12-21T17:58:28.512Z"
                 }
             ],
-            "branch": false,
+            "branch": true,
             "pr": false,
             "owner": false,
             "complexity": 8
@@ -102,8 +102,8 @@
                 },
                 {
                     "number": 753,
-                    "open": true,
-                    "closedAt": null
+                    "open": false,
+                    "closedAt": "2026-12-21T18:10:50.642Z"
                 }
             ],
             "branch": false,

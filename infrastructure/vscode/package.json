@@ -16,6 +16,9 @@
   "engines": {
     "vscode": "^1.150.0"
   },
+  "activationEvents": [
+    "workspaceContains:data/workflows/projects/*.yaml"
+  ],
   "main": "./dist/extension.cjs",
   "contributes": {
     "viewsContainers": {
@@ -56,6 +59,30 @@
         "command": "joinery.showBrief",
         "title": "Show the branch's brief",
         "category": "Joinery"
+      },
+      {
+        "command": "joinery.file",
+        "title": "File this block",
+        "category": "Joinery",
+        "icon": "$(add)"
+      },
+      {
+        "command": "joinery.pick",
+        "title": "Pick: worktree + Claude on /start-issue",
+        "category": "Joinery",
+        "icon": "$(play)"
+      },
+      {
+        "command": "joinery.ship",
+        "title": "Run unattended: /ship-issue",
+        "category": "Joinery",
+        "icon": "$(run-all)"
+      },
+      {
+        "command": "joinery.attach",
+        "title": "Open its window and attach",
+        "category": "Joinery",
+        "icon": "$(window)"
       }
     ],
     "menus": {
@@ -68,17 +95,69 @@
       ],
       "view/item/context": [
         {
+          "command": "joinery.file",
+          "when": "viewItem == block",
+          "group": "inline@1"
+        },
+        {
+          "command": "joinery.pick",
+          "when": "viewItem =~ /\\bready\\b/",
+          "group": "inline@1"
+        },
+        {
+          "command": "joinery.ship",
+          "when": "viewItem =~ /\\bready\\b/",
+          "group": "inline@2"
+        },
+        {
+          "command": "joinery.attach",
+          "when": "viewItem =~ /\\brun\\b/",
+          "group": "inline@1"
+        },
+        {
           "command": "joinery.openIssue",
-          "when": "viewItem == ticket",
-          "group": "inline"
+          "when": "viewItem =~ /^ticket\\b/",
+          "group": "inline@3"
         }
       ],
       "commandPalette": [
         {
           "command": "joinery.openIssue",
           "when": "false"
+        },
+        {
+          "command": "joinery.file",
+          "when": "false"
+        },
+        {
+          "command": "joinery.pick",
+          "when": "false"
+        },
+        {
+          "command": "joinery.ship",
+          "when": "false"
+        },
+        {
+          "command": "joinery.attach",
+          "when": "false"
         }
       ]
+    },
+    "configuration": {
+      "title": "Joinery",
+      "properties": {
+        "joinery.claudePath": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "The `claude` binary. Empty uses the one on `PATH`, which VS Code may not have: `claude install` puts it in `~/.local/bin`."
+        },
+        "joinery.maxRuns": {
+          "type": "number",
+          "default": 1,
+          "minimum": 1,
+          "markdownDescription": "How many unattended runs may work at once before *Run unattended* asks first. Each one runs `pnpm check`."
+        }
+      }
     }
   },
   "scripts": {
@@ -106,5 +185,8 @@
     "eslint": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
+  },
+  "dependencies": {
+    "slugify": "^1.6.9"
   }
 }
