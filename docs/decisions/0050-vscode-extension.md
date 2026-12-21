@@ -21,13 +21,16 @@ Everything it shows or does is a call to a command that already exists, plus one
 
 | Use | Calls | Version |
 | --- | --- | --- |
-| Workflows panel: project → blocks under *Can file*, *Waiting on you*, *Ready*, *In flight*, *Blocked* | `pnpm workflow:next <id> --json` | v1 |
+| *Now* view: every ticket in flight or waiting on the owner, grouped by project, the branch's project first | `pnpm workflow:next <id> --json`, `claude agents --json` | v1 |
+| *Projects* view: project → blocks under *Waiting on you*, *In flight*, *Ready*, *Can file*, *Blocked*, each project's icon its worst state | `pnpm workflow:next <id> --json` | v1 |
+| A summary line over *Now* (needs you · running · finished) and a count of runs that need the owner on the activity icon | the same | v1 |
+| A blue dot on a run that finished since the owner last looked | the same | v1 |
 | File a block | `pnpm workflow:file <id> <block> --yes` | v1 |
 | Pick a ticket → worktree → new window with Claude on `/start-issue` | `git worktree add`, `pnpm worktree:prepare`, `claude --bg`, then `claude attach` in the new window | v1 |
 | Run a ticket unattended → the window opens when it finishes | the same, with `/ship-issue <n>` | v1 |
-| Each run's state on its ticket in the panel | `claude agents --json --cwd <worktree>` | v1 |
-| Status bar: the branch's ticket, click for its brief | `pnpm issue:brief` | v1 |
-| Red CI on the branch's PR, an inbox of `owner` gates, the project's diary line | `pnpm ci:failures`, the panel's *Waiting on you*, the diary file | later |
+| Each run's state on its ticket, in the Testing view's icons | `claude agents --json --cwd <worktree>` | v1 |
+| Status bar: the branch's ticket, click for its brief; the running count, yellow when a run needs the owner | `pnpm issue:brief` | v1 |
+| Red CI on the branch's PR | `pnpm ci:failures` | later |
 
 **The rules stay in the scripts.** Ticket status, queues and what can be filed already exist twice,
 in `@joinery/scripts` and the portal, held together by shared spec tables
@@ -72,11 +75,13 @@ extension takes the binary from a `joinery.claudePath` setting and falls back to
 
 ## Consequences
 
-The uses above are a starting list, not the scope. #665 designs the extension in a lab first,
-and the owner picks the features there; the build is then mapped as a workflow project from the
-approved lab. Its suggested order: `next --json` and the project scaffold first, then the read-only
-panel, then filing and picking, then unattended runs. Picking waits on a spike that runs
-`claude --bg`, `agents --json` and `attach` by hand, since nothing here has run them yet.
+The uses above are the scope the owner approved in #665's lab
+([`infrastructure/vscode/lab`](../../infrastructure/vscode/lab/index.html)): direction B, a *Now*
+view over a *Projects* view, both native tree views. The project's diary line was dropped there. The
+build is mapped as a workflow project from that lab. Its suggested order: `next --json` and the
+project scaffold first, then the read-only panel, then filing and picking, then unattended runs.
+Picking waits on a spike that runs `claude --bg`, `agents --json` and `attach` by hand, since
+nothing here has run them yet.
 
 Tripwires:
 

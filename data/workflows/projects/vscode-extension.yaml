@@ -1,0 +1,70 @@
+id: vscode-extension
+title: VS Code extension
+template: custom
+area: infra:vscode
+milestone: VS Code extension
+summary: Workflows panel in the editor
+
+ticketSize: fast
+
+switches:
+  # A VS Code side panel serves no pages, so there is no route to 404.
+  error-pages: false
+  # Impeccable scans web pages; the panel is native VS Code trees in the user's theme.
+  ai-review: false
+
+settled:
+  design-lab:
+    status: done
+    on: 2026-12-21
+    note: "#665 built infrastructure/vscode/lab; the owner picked direction B. Its feature list is Claude's proposal, checked at scope sign-off."
+
+extras:
+  - id: design-lab
+    stage: plan
+    kind: owner
+    title: Design lab and direction
+    complexity: 3
+    summary: Three directions for the panel in a static HTML lab, and the owner's pick.
+    reuse: { plan: method, from: infrastructure/vscode/lab/index.html }
+    doneWhen:
+      - The owner picked one direction in the lab.
+
+  - id: cli-sessions
+    stage: plan
+    kind: spike
+    title: Try Claude's background sessions by hand
+    complexity: 3
+    summary: Run `claude --bg`, `claude agents --json` and `claude attach` by hand on a real
+      worktree, and report what each actually does, since the lab's run features assume them.
+    reuse: { plan: new }
+    doneWhen:
+      - Each of the three commands was run, and its real output or failure is quoted in the issue.
+      - Every lab feature that reads a run's state is marked possible or not from that output.
+
+  - id: read-only-panel
+    stage: build
+    title: Read-only panel
+    complexity: 8
+    dependsOn: [scope-signoff]
+    summary: The extension scaffolded under infrastructure/vscode, showing the projects and their
+      queues from `workflow:next --json`, with the branch's ticket in the status bar; only the
+      features approved at scope sign-off.
+    reuse: { plan: method, from: infrastructure/scripts/src/workflow }
+    doneWhen:
+      - "`pnpm workflow:next <id> --json` prints valid JSON with every queue, and the text output is unchanged."
+      - "`pnpm vscode:install` installs the extension, and its panel lists every project in data/workflows/projects."
+      - Nothing outside the features approved at scope sign-off is built.
+
+  - id: ticket-actions
+    stage: build
+    title: Ticket actions and run state
+    complexity: 8
+    dependsOn: [read-only-panel, cli-sessions]
+    summary: The approved actions on a block or ticket (file, pick into a worktree, run
+      unattended) and each run's state, built only on what the cli-sessions spike showed works.
+    reuse: { plan: method, from: infrastructure/scripts/src/worktree }
+    doneWhen:
+      - Each action runs the same command it would from a terminal, and nothing else.
+      - A run's state in the panel matches `claude agents --json` for its worktree.
+      - Nothing outside the features approved at scope sign-off is built.
