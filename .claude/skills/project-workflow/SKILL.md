@@ -59,13 +59,12 @@ report from `pnpm workflow:next <id>`. Until the merge lands, name what it will 
 Every page template, custom page and blog goes in `extras`, typed `page-template`, `custom-page`,
 `blog` or `blog-comments`. **A page on a template is not an extra**: pages sharing a layout are one
 `page-template` whose `summary` names them; a page written in code is a `custom-page`. Comments are
-set up once, by the first blog. Show the user the list before scope sign-off, since each extra is a
-block. A page that fits no type is an ordinary extra and a lesson for the template.
+set up once, by the first blog. Show the user the list before filing, since each extra is a block. A page that fits no type is an ordinary extra and a lesson for the template.
 
 ## 1.5 Drafting a map for a custom project
 
-A `custom` project starts with six recommended blocks from the template — `scope-signoff`,
-`error-pages`, `build-review`, `ai-review`, `docs-update` and `go-live` — and the rest of its map is the project
+A `custom` project starts with five recommended blocks from the template — `error-pages`,
+`build-review`, `ai-review`, `docs-update` and `go-live` — and the rest of its map is the project
 file's `extras`, which you draft and the user checks. Switch a recommended block off only where it
 can't apply, such as `error-pages` on a dev-only tool or a package, with a one-line comment above
 the switch saying why; never redraw one as an extra, since an extra can't reuse a template id.
@@ -76,7 +75,7 @@ done looks like, and what is still undecided.
    [complexity scale](../../../docs/workflows/README.md#complexity). Anything bigger gets suggested
    `tickets` or becomes two blocks.
 2. **Every open question is a `spike`, and every call only the user can make is an `owner` block**,
-   such as scope, a provider or an API shape. Build blocks that depend on the answer go in
+   such as a provider or an API shape. Build blocks that depend on the answer go in
    `dependsOn`, so filing waits for them.
 3. **Every block has `doneWhen`**, written as checks rather than tasks, and a `reuse` naming the
    precedent to copy — a package, a script folder, a layer — with a path that exists. Copy is
@@ -151,9 +150,10 @@ template. Say which.
 
 ## 4. Sign-offs and settling
 
-- An `owner` block is the user's call, never yours. The user approves it either by marking it done
-  in its panel on the project page under `pnpm dev`, with no ticket, or by closing its ticket on
-  GitHub. Never do either yourself, and don't file an owner ticket the user would rather settle.
+- An `owner` block is the user's call, never yours. The user approves it by closing its ticket on
+  GitHub, or by saying so, and then you write it in `settled`. Never close or settle one on your own
+  call, and don't file an owner ticket the user would rather settle. Scope sign-off is off by
+  default: the user approved every one, so never switch it on unasked.
 - Use `settled` with a one-line note and an `on:` date when a block was done or deliberately
   skipped without a ticket of its own, so the replay counts it from that day. Never settle
   something only to raise the %.

@@ -36,9 +36,9 @@ data/workflows/
 
 | Template | For | Blocks with defaults on |
 | --- | --- | --- |
-| [`website-rebuild`](../../data/workflows/templates/website-rebuild.yaml) | An existing site, usually WordPress, rebuilt on the same brand: discovery spikes, migration, redirects and a domain cutover | 43 |
-| [`new-website`](../../data/workflows/templates/new-website.yaml) | A site started from nothing: no audit, migration, redirects or cutover, but a brand, a content model and the launch copy to create | 35 |
-| [`custom`](../../data/workflows/templates/custom.yaml) | Anything no template fits, such as a developer tool, a package or an internal feature: three stages, six recommended blocks (scope sign-off, 404 and error pages, build review, AI design and copy review, docs, go live) the project switches off where they don't fit, and the rest of the map in its `extras`, drafted with the `project-workflow` skill | 6 |
+| [`website-rebuild`](../../data/workflows/templates/website-rebuild.yaml) | An existing site, usually WordPress, rebuilt on the same brand: discovery spikes, migration, redirects and a domain cutover | 42 |
+| [`new-website`](../../data/workflows/templates/new-website.yaml) | A site started from nothing: no audit, migration, redirects or cutover, but a brand, a content model and the launch copy to create | 34 |
+| [`custom`](../../data/workflows/templates/custom.yaml) | Anything no template fits, such as a developer tool, a package or an internal feature: three stages, five recommended blocks (404 and error pages, build review, AI design and copy review, docs, go live) the project switches off where they don't fit, and the rest of the map in its `extras`, drafted with the `project-workflow` skill | 5 |
 
 ## Three kinds of block
 
@@ -48,8 +48,8 @@ data/workflows/
 | `owner` | Only the project's owner can close it: approve a direction, pick a provider, hand over a credential, point DNS | Design choice #208, cutover DNS #251, Grafana provisioning #212, which waited 39 days |
 | `build` (the default) | Agent-sized code work with criteria a check can verify | Everything else |
 
-A gate is an `owner` block. `scope-signoff`, `design-approval` and `go-live` hold back only the
-blocks that need them, and closing the ticket is the approval. Nothing else waits.
+A gate is an `owner` block. `design-approval` and `go-live` hold back only the blocks that need
+them, and closing the ticket is the approval. Nothing else waits.
 
 ## Page types
 
@@ -97,9 +97,9 @@ finishes all of them. The size locks once the milestone holds one live `cap:` ti
 
 | `ticketSize` | Who checks the code | A ticket holds | `new-website` | `website-rebuild` |
 | --- | --- | --- | --- | --- |
-| `block` (the default) | A person reviews every PR | One block, or each of its suggested tickets | 37 | 45 |
-| `supervised` | AI builds it; each ticket runs plan, checks and adversarial review | A stage's build blocks, up to 13 SP | 33 | 38 |
-| `fast` | Nobody closely; internal tools and experiments | Up to 21 SP, with the spikes together | 28 | 27 |
+| `block` (the default) | A person reviews every PR | One block, or each of its suggested tickets | 36 | 44 |
+| `supervised` | AI builds it; each ticket runs plan, checks and adversarial review | A stage's build blocks, up to 13 SP | 33 | 37 |
+| `fast` | Nobody closely; internal tools and experiments | Up to 21 SP, with the spikes together | 29 | 28 |
 
 Counts are tickets with each template's defaults on. Widths are `TICKET_WIDTH` in both copies of
 `bundlesOf`. Merging never breaks these:
@@ -195,7 +195,7 @@ shows when work happened, not how long it took.
 
 ## Outside the commands
 
-Create, switch, edit, settle and delete a project on its pages under `pnpm dev developer-portal`;
+Create, switch, edit and delete a project on its pages under `pnpm dev developer-portal`;
 deployed, they are read-only. Extras and pages are edits to `projects/<id>.yaml`, the generic map
 an edit to the template.
 

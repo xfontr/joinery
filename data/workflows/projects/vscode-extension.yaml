@@ -17,7 +17,7 @@ settled:
   design-lab:
     status: done
     on: 2026-12-21
-    note: "#665 built infrastructure/vscode/lab; the owner picked direction B. Its feature list is Claude's proposal, checked at scope sign-off."
+    note: "#665 built infrastructure/vscode/lab; the owner picked direction B. Its feature list is Claude's proposal, checked at the build review."
 
 extras:
   - id: design-lab
@@ -46,25 +46,27 @@ extras:
     stage: build
     title: Read-only panel
     complexity: 8
-    dependsOn: [scope-signoff]
     summary: The extension scaffolded under infrastructure/vscode, showing the projects and their
-      queues from `workflow:next --json`, with the branch's ticket in the status bar; only the
-      features approved at scope sign-off.
+      queues from `workflow:next --json`, with the branch's ticket in the status bar.
     reuse: { plan: method, from: infrastructure/scripts/src/workflow }
     doneWhen:
       - "`pnpm workflow:next <id> --json` prints valid JSON with every queue, and the text output is unchanged."
       - "`pnpm vscode:install` installs the extension, and its panel lists every project in data/workflows/projects."
-      - Nothing outside the features approved at scope sign-off is built.
+      - Nothing outside the lab's v1 features is built.
 
   - id: ticket-actions
     stage: build
     title: Ticket actions and run state
     complexity: 8
     dependsOn: [read-only-panel, cli-sessions]
-    summary: The approved actions on a block or ticket (file, pick into a worktree, run
+    summary: The lab's actions on a block or ticket (file, pick into a worktree, run
       unattended) and each run's state, built only on what the cli-sessions spike showed works.
     reuse: { plan: method, from: infrastructure/scripts/src/worktree }
     doneWhen:
       - Each action runs the same command it would from a terminal, and nothing else.
-      - A run's state in the panel matches `claude agents --json` for its worktree.
-      - Nothing outside the features approved at scope sign-off is built.
+      - A run's state in the panel matches `state` in `claude agents --json`, filtered by `cwd` in
+        the extension, since `--cwd` returned nothing in #750.
+      - An unattended run starts with the repo's MCP servers pre-approved, so it never stops on
+        their prompt (#750).
+      - No "needs you" state is shown, since a stuck run still reports `working` (#750).
+      - Nothing outside the lab's v1 features is built.

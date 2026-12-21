@@ -23,51 +23,6 @@
         <p v-if="why" class="text-muted">
             {{ why }}
         </p>
-        <section v-if="settleable" class="flex flex-col gap-2">
-            <h3 class="text-xs font-semibold tracking-wide text-dimmed uppercase">
-                {{ $t("workflowCapabilityDetail.headings.settle") }}
-            </h3>
-            <div v-if="settled" class="flex items-center gap-2">
-                <span class="flex-1 text-muted">{{
-                    $t("workflowCapabilityDetail.settle.settled")
-                }}</span>
-                <UButton
-                    :label="$t('workflowCapabilityDetail.settle.undo')"
-                    icon="i-lucide-undo-2"
-                    color="neutral"
-                    variant="outline"
-                    size="xs"
-                    @click="emit('settle', null)"
-                />
-            </div>
-            <template v-else>
-                <UInput
-                    v-model="settleNote"
-                    :placeholder="$t('workflowCapabilityDetail.settle.notePlaceholder')"
-                    :aria-label="$t('workflowCapabilityDetail.settle.noteLabel')"
-                    class="w-full"
-                />
-                <div class="flex gap-2">
-                    <UButton
-                        :label="$t('workflowCapabilityDetail.settle.done')"
-                        icon="i-lucide-check"
-                        size="xs"
-                        :disabled="noteMissing"
-                        @click="settle('done')"
-                    />
-                    <UButton
-                        :label="$t('workflowCapabilityDetail.settle.skip')"
-                        icon="i-lucide-circle-slash"
-                        color="neutral"
-                        variant="outline"
-                        size="xs"
-                        :disabled="noteMissing"
-                        @click="settle('skipped')"
-                    />
-                </div>
-            </template>
-        </section>
-
         <code
             v-if="fileCommand"
             class="block rounded-md bg-elevated px-2 py-1 font-mono text-xs select-all"
@@ -166,7 +121,6 @@ import type { CapabilityActivity } from "#layers/workflows/app/types/CapabilityA
 import {
     ticketStatus,
     type CapabilityView,
-    type SettledState,
     type SnapshotIssue,
 } from "#layers/workflows/shared/workflows.ts";
 
@@ -176,21 +130,12 @@ interface Props {
     project?: string | null;
     /** Capability id to its title, for the blocks it needs and unblocks. */
     titles?: Record<string, string>;
-    /** Whether a block with no ticket can be marked done or skipped from here. */
-    canSettle?: boolean;
     activity?: CapabilityActivity | null;
 }
 
-const {
-    capability,
-    project = null,
-    titles = {},
-    canSettle = false,
-    activity = null,
-} = defineProps<Props>();
+const { capability, project = null, titles = {}, activity = null } = defineProps<Props>();
 const emit = defineEmits<{
     select: [capability: string];
-    settle: [settlement: { status: SettledState; note: string } | null];
 }>();
 
 const { t } = useI18n();
@@ -202,16 +147,6 @@ const kindText = computed(() =>
 );
 const kindIconName = computed(() => blockKindIcon(capability.kind) ?? undefined);
 const unfiled = computed(() => capability.issues.every(({ reason }) => reason === "not_planned"));
-const settled = computed(
-    () => unfiled.value && (capability.state === "done" || capability.state === "skipped"),
-);
-const settleable = computed(() => canSettle && unfiled.value && capability.state !== "off");
-const settleNote = ref("");
-const noteMissing = computed(() => !settleNote.value.trim());
-const settle = (status: SettledState): void => {
-    emit("settle", { status, note: settleNote.value.trim() });
-    settleNote.value = "";
-};
 const fileCommand = computed(() =>
     project && unfiled.value && ["can-file", "waiting-on-you"].includes(capability.state)
         ? `pnpm workflow:file ${project} ${capability.id}`
@@ -231,10 +166,9 @@ const why = computed(() => {
         case "can-file":
             return t("workflowCapabilityDetail.why.canFile");
         case "waiting-on-you":
-            if (!unfiled.value) return t("workflowCapabilityDetail.why.yours");
-            return canSettle
-                ? t("workflowCapabilityDetail.why.yoursSettle")
-                : t("workflowCapabilityDetail.why.yoursUnfiled");
+            return unfiled.value
+                ? t("workflowCapabilityDetail.why.yoursUnfiled")
+                : t("workflowCapabilityDetail.why.yours");
         case "ready":
             return t("workflowCapabilityDetail.why.ready");
         default:

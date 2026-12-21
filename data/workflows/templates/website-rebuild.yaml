@@ -184,11 +184,14 @@ capabilities:
         criteria:
           - Cold and warm TTFB from the readers' region are recorded for the prototype.
 
+  # Off by default since 2026-12-21: the owner approved every one, so it only held build back.
   - id: scope-signoff
     stage: discovery
     title: Scope, providers and host sign-off
     complexity: 1
     kind: owner
+    optional: true
+    default: false
     dependsOn: [feature-inventory, integrations-inventory, hosting-prototype]
     summary: You switch every optional block on or off and name one provider per integration and one host, from what the spikes found.
     reuse: { plan: new }
@@ -516,7 +519,7 @@ capabilities:
       - A query returns real results from the content source, with an empty state.
       - Only the approved form, a page or a dialog, ships.
     lessons:
-      - text: A small site was filed a search it never needed because nobody asked, so ask at scope sign-off rather than leaving it on the default.
+      - text: A small site was filed a search it never needed because nobody asked, so ask when the map is drafted rather than leaving it on the default.
         issues: [584]
       - text: A search page was replaced by a header dialog the day after it shipped.
         issues: [248, 316]
