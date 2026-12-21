@@ -1093,20 +1093,11 @@
             "doneWhen": "Done when",
             "lessons": "Lessons",
             "needs": "Needs",
-            "settle": "Settle",
             "startFrom": "Start from",
             "tickets": "Tickets",
             "unblocks": "Unblocks"
         },
         "optional": "Optional",
-        "settle": {
-            "done": "Mark done",
-            "noteLabel": "Why it is settled",
-            "notePlaceholder": "Why, in one line",
-            "settled": "Settled in the project file, with no ticket.",
-            "skip": "Skip",
-            "undo": "Undo"
-        },
         "why": {
             "blocked": "Blocked: it waits on {waiting}.",
             "blockedOpen": "Blocked by an open ticket on GitHub.",
@@ -1114,7 +1105,6 @@
             "ready": "Nothing open blocks it, so an agent can take it.",
             "waits": "Not fileable yet: it waits on {waiting}, which can still change what its tickets say.",
             "yours": "Only you can close this, and everything after it waits.",
-            "yoursSettle": "Only you can approve this: mark it done below, or file its ticket and close it. Everything after it waits.",
             "yoursUnfiled": "Only you can approve this: file its ticket and close it, or settle it in the project file. Everything after it waits."
         }
     },
@@ -1129,16 +1119,12 @@
             "badPageType": "`{type}` isn't a page type of {template}",
             "badPages": "The pages are a list",
             "badProjectId": "`{id}` isn't a kebab-case project id",
-            "badSettledState": "`{status}` isn't one of {states}",
             "badSwitch": "A switch is on or off",
             "badTicketSize": "`{size}` isn't a ticket size",
-            "blockHasTickets": "{title} has tickets, so it is finished by closing them on GitHub",
-            "blockOff": "`{block}` isn't a block this project has on",
             "exists": "{id} already exists",
             "milestoneTaken": "`{milestone}` is already {owner}'s milestone",
             "missing": "{id} doesn't exist",
             "noMilestone": "A project needs a milestone",
-            "noNote": "A settled block needs a note saying why",
             "noPageTitle": "A page needs a title",
             "noTemplate": "`{template}` names no template",
             "noTitle": "A project needs a title",

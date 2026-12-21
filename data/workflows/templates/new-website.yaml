@@ -130,11 +130,14 @@ capabilities:
         criteria:
           - Cold and warm TTFB from the readers' region are recorded for the prototype.
 
+  # Off by default since 2026-12-21: the owner approved every one, so it only held build back.
   - id: scope-signoff
     stage: plan
     title: Scope, providers and host sign-off
     complexity: 1
     kind: owner
+    optional: true
+    default: false
     dependsOn: [site-brief, hosting-prototype]
     summary: You switch every optional block on or off and name one provider per integration and one host.
     reuse: { plan: new }

@@ -8,7 +8,6 @@ import {
     dropPlan,
     PROJECT_ID,
     projectYaml,
-    SETTLED_STATES,
     TICKET_SIZES,
     type NewPage,
     type ProjectView,
@@ -209,42 +208,6 @@ const editSettings = (
     return null;
 };
 
-/** Settles a block that has no ticket, or with no `status` takes its settlement back. */
-const editSettle = (
-    edit: Record<string, unknown>,
-    document: Document,
-    view: ProjectView,
-): EditProblem | null => {
-    const block = textOf(edit.block);
-    const capability = view.capabilities.find(({ id }) => id === block);
-
-    if (!capability?.enabled) return refuse("blockOff", { block });
-    if (capability.issues.some(({ reason }) => reason !== "not_planned")) {
-        return refuse("blockHasTickets", { title: capability.title });
-    }
-
-    if (edit.status === null) {
-        document.deleteIn(["settled", block]);
-        const settled = document.get("settled");
-        if (isMap(settled) && settled.items.length === 0) document.delete("settled");
-        return null;
-    }
-
-    const status = textOf(edit.status);
-    const note = textOf(edit.note);
-
-    if (!(SETTLED_STATES as readonly string[]).includes(status)) {
-        return refuse("badSettledState", { status, states: SETTLED_STATES.join(", ") });
-    }
-    if (!note) return refuse("noNote");
-
-    if (!isMap(document.get("settled"))) document.set("settled", document.createNode({}));
-    const on = new Date().toISOString().slice(0, 10);
-    document.setIn(["settled", block], document.createNode({ status, on, note }));
-
-    return null;
-};
-
 /**
  * One edit to a project file through the YAML document model, so the comments and layout a person
  * wrote survive the round trip. Returns a problem, or null once the file is written.
@@ -283,7 +246,6 @@ export const applyEdit = async (body: unknown): Promise<EditProblem | null> => {
     let problem: EditProblem | null;
 
     if (edit.action === "settings") problem = editSettings(edit, document, view, workflows);
-    else if (edit.action === "settle") problem = editSettle(edit, document, view);
     else return refuse("badAction", { action: String(edit.action) });
 
     if (problem) return problem;

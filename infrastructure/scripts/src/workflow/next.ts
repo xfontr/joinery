@@ -1,9 +1,10 @@
+import process from "node:process";
 import { out } from "../shared/adapters/io.ts";
-import type { Args } from "../shared/cli.ts";
+import { flag, type Args } from "../shared/cli.ts";
 import { ExpectedError } from "../shared/errors.ts";
 import { oneProject, projectMap, readProject } from "./adapters/files.ts";
 import { fileableNow } from "./domain/filing.ts";
-import { describeQueue } from "./domain/queue.ts";
+import { describeQueue, nextReport } from "./domain/queue.ts";
 import { syncTargetOf } from "./domain/snapshot.ts";
 import { liveIssues } from "./liveIssues.ts";
 
@@ -15,10 +16,25 @@ export const next = ({ positionals }: Args): void => {
     if ("problem" in read) throw new ExpectedError(`${id}.yaml can't be read: ${read.problem}.`);
 
     const issues = liveIssues(read.milestone);
-    const fileable = fileableNow(projectMap(id), issues).map((ids) => `  ${ids.join(" + ")}`);
+    const map = projectMap(id);
+    const fileable = fileableNow(map, issues);
+
+    if (flag("json")) {
+        const titles = new Map(map.blocks.map((block) => [block.id, block.title]));
+        const blocks = fileable.map((ids) =>
+            ids.map((block) => ({ id: block, title: titles.get(block) ?? block })),
+        );
+
+        process.stdout.write(`${JSON.stringify(nextReport(id, read.milestone, blocks, issues))}\n`);
+        return;
+    }
+
     const lines = [
         ...(fileable.length > 0
-            ? [`Can file now (${fileable.length}) · pnpm workflow:file ${id} --yes`, ...fileable]
+            ? [
+                  `Can file now (${fileable.length}) · pnpm workflow:file ${id} --yes`,
+                  ...fileable.map((ids) => `  ${ids.join(" + ")}`),
+              ]
             : []),
         ...describeQueue(issues),
     ];

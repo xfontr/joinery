@@ -43,6 +43,7 @@ and are documented once in the [root README](../README.md#getting-started).
 | `pnpm workflow:next` | [`package.json`](../package.json) | [`infrastructure/scripts/README.md`](../infrastructure/scripts/README.md) |
 | `pnpm workflow:file` | [`package.json`](../package.json) | [`docs/workflows/README.md`](../docs/workflows/README.md) |
 | `pnpm workflow:drop` | [`package.json`](../package.json) | [`infrastructure/scripts/README.md`](../infrastructure/scripts/README.md) |
+| `pnpm vscode:install` | [`package.json`](../package.json) | [`infrastructure/vscode/README.md`](../infrastructure/vscode/README.md) |
 | `pnpm brand:extract` | [`package.json`](../package.json) | [`infrastructure/scripts/README.md`](../infrastructure/scripts/README.md) |
 | `pnpm brand:contrast` | [`package.json`](../package.json) | [`apps/alba-tomico/README.md`](../apps/alba-tomico/README.md) |
 | `pnpm release` | [`package.json`](../package.json) | [`README.md`](../README.md) |
@@ -77,6 +78,7 @@ and are documented once in the [root README](../README.md#getting-started).
 | `pnpm exec nx docker:up @joinery/translations` | [`infrastructure/translations/package.json`](../infrastructure/translations/package.json) | [`infrastructure/translations/README.md`](../infrastructure/translations/README.md) |
 | `pnpm exec nx docker:down @joinery/translations` | [`infrastructure/translations/package.json`](../infrastructure/translations/package.json) | [`infrastructure/translations/README.md`](../infrastructure/translations/README.md) |
 | `pnpm exec nx docker:logs @joinery/translations` | [`infrastructure/translations/package.json`](../infrastructure/translations/package.json) | [`infrastructure/translations/README.md`](../infrastructure/translations/README.md) |
+| `pnpm exec nx package @joinery/vscode` | [`infrastructure/vscode/package.json`](../infrastructure/vscode/package.json) | [`infrastructure/vscode/README.md`](../infrastructure/vscode/README.md) |
 
 ## Git hooks
 

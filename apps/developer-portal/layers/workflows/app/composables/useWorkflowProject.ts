@@ -1,5 +1,4 @@
 import { useMediaQuery } from "@vueuse/core";
-import type { SettledState } from "#layers/workflows/shared/workflows.ts";
 import { projectActivity } from "#layers/workflows/app/utils/workflowActivity.ts";
 
 /** One workflow project, replayable to any synced day, with the block picked across the page. */
@@ -9,10 +8,9 @@ export const useWorkflowProject = () => {
 
     const read = useWorkflowView(id);
     const { data: base } = read;
-    const { editable, edit } = useWorkflowEdit();
 
     const replay = useProjectReplay(base);
-    const { view, isLatest } = replay;
+    const { view } = replay;
     const syncedActivity = computed(() => (base.value ? projectActivity(base.value) : null));
     const activity = computed(() =>
         view.value && syncedActivity.value
@@ -30,17 +28,7 @@ export const useWorkflowProject = () => {
     );
 
     const selection = useCapabilitySelection(view);
-    const { selected, select, clear } = selection;
-
-    const settle = (settlement: { status: SettledState; note: string } | null) =>
-        selected.value &&
-        edit({
-            action: "settle",
-            project: id.value,
-            block: selected.value.id,
-            status: settlement?.status ?? null,
-            note: settlement?.note ?? "",
-        });
+    const { select, clear } = selection;
 
     /** Tailwind's `xl`, where the block pane fits beside the board. */
     const wide = useMediaQuery("(min-width: 80rem)");
@@ -68,8 +56,6 @@ export const useWorkflowProject = () => {
         blank,
         titles,
         selection,
-        canSettle: computed(() => editable && isLatest.value),
-        settle,
         wide,
         detailsOpen,
         pick,

@@ -58,40 +58,89 @@ const SECTIONS = [
     ["blocked", "Blocked"],
 ] as const;
 
-/** The open tickets as printable sections, each most-unblocking first; empty sections are left out. */
-export const describeQueue = (issues: SnapshotIssue[]): string[] => {
+const HEADINGS = Object.fromEntries(SECTIONS) as Record<QueueGroup["status"], string>;
+
+/** The numbers of the tickets still holding `issue` back. */
+const openBlockers = (issue: SnapshotIssue): number[] =>
+    issue.blockedBy.filter(({ open }) => open).map(({ number }) => number);
+
+export interface QueueGroup {
+    status: (typeof SECTIONS)[number][0];
+    tickets: { issue: SnapshotIssue; unblocks: number }[];
+}
+
+/** Every open-ticket queue, empty ones included, each most-unblocking first. */
+export const groupQueue = (issues: SnapshotIssue[]): QueueGroup[] => {
     const counts = unblockCounts(issues);
-    const lines: string[] = [];
 
-    for (const [status, heading] of SECTIONS) {
-        const tickets = issues
+    return SECTIONS.map(([status]) => ({
+        status,
+        tickets: issues
             .filter((issue) => ticketStatus(issue) === status)
-            .sort(
-                (a, b) =>
-                    (counts.get(b.number) ?? 0) - (counts.get(a.number) ?? 0) ||
-                    a.number - b.number,
-            );
-
-        if (tickets.length === 0) continue;
-
-        lines.push(`${heading} (${tickets.length})`);
-
-        for (const issue of tickets) {
-            const unblocks = counts.get(issue.number) ?? 0;
-            const tails = [
-                issue.caps.length > 0 ? issue.caps.join(", ") : "no cap: label",
-                unblocks > 0 ? `unblocks ${unblocks}` : "",
-                status === "blocked"
-                    ? `by ${issue.blockedBy
-                          .filter(({ open }) => open)
-                          .map(({ number }) => `#${number}`)
-                          .join(" ")}`
-                    : "",
-            ].filter(Boolean);
-
-            lines.push(`  #${issue.number} ${issue.title} — ${tails.join(" · ")}`);
-        }
-    }
-
-    return lines;
+            .map((issue) => ({ issue, unblocks: counts.get(issue.number) ?? 0 }))
+            .sort((a, b) => b.unblocks - a.unblocks || a.issue.number - b.issue.number),
+    }));
 };
+
+/** The open tickets as printable sections; empty sections are left out. */
+export const describeQueue = (issues: SnapshotIssue[]): string[] =>
+    groupQueue(issues).flatMap(({ status, tickets }) =>
+        tickets.length === 0
+            ? []
+            : [
+                  `${HEADINGS[status]} (${tickets.length})`,
+                  ...tickets.map(({ issue, unblocks }) => {
+                      const tails = [
+                          issue.caps.length > 0 ? issue.caps.join(", ") : "no cap: label",
+                          unblocks > 0 ? `unblocks ${unblocks}` : "",
+                          status === "blocked"
+                              ? `by ${openBlockers(issue)
+                                    .map((number) => `#${number}`)
+                                    .join(" ")}`
+                              : "",
+                      ].filter(Boolean);
+
+                      return `  #${issue.number} ${issue.title} — ${tails.join(" · ")}`;
+                  }),
+              ],
+    );
+
+/** What `next --json` prints; infrastructure/vscode/src/domain/next.ts reads this shape, so change both together. */
+export interface NextReport {
+    project: string;
+    milestone: string;
+    fileable: { id: string; title: string }[][];
+    queues: {
+        status: QueueGroup["status"];
+        tickets: {
+            number: number;
+            title: string;
+            url: string;
+            caps: string[];
+            unblocks: number;
+            blockedBy: number[];
+        }[];
+    }[];
+}
+
+export const nextReport = (
+    project: string,
+    milestone: string,
+    fileable: { id: string; title: string }[][],
+    issues: SnapshotIssue[],
+): NextReport => ({
+    project,
+    milestone,
+    fileable,
+    queues: groupQueue(issues).map(({ status, tickets }) => ({
+        status,
+        tickets: tickets.map(({ issue, unblocks }) => ({
+            number: issue.number,
+            title: issue.title,
+            url: issue.url,
+            caps: issue.caps,
+            unblocks,
+            blockedBy: openBlockers(issue),
+        })),
+    })),
+});

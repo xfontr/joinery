@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { describeQueue, dropPlan, ticketStatus, unblockCounts } from "./queue.ts";
+import {
+    describeQueue,
+    dropPlan,
+    groupQueue,
+    nextReport,
+    ticketStatus,
+    unblockCounts,
+} from "./queue.ts";
 import type { SnapshotIssue } from "./snapshot.ts";
 
 const open = (number: number, overrides: Partial<SnapshotIssue> = {}): SnapshotIssue => ({
@@ -97,6 +104,49 @@ describe("describeQueue", () => {
             "  #4 Ticket 4 — search",
             "Blocked (1)",
             "  #6 Ticket 6 — search · by #5",
+        ]);
+    });
+});
+
+describe("groupQueue", () => {
+    it("keeps an empty queue, so the JSON form always lists all four", () => {
+        expect(
+            groupQueue([open(4)]).map(({ status, tickets }) => [status, tickets.length]),
+        ).toEqual([
+            ["waiting-on-you", 0],
+            ["ready", 1],
+            ["in-flight", 0],
+            ["blocked", 0],
+        ]);
+    });
+});
+
+describe("nextReport", () => {
+    it("lists only the blockers still open, so a closed one never reads as holding a ticket back", () => {
+        const report = nextReport(
+            "harbour-notes",
+            "Harbour Notes",
+            [],
+            [
+                open(5),
+                open(6, {
+                    blockedBy: [
+                        { number: 5, open: true, closedAt: null },
+                        { number: 2, open: false, closedAt: "2026-10-03T00:00:00Z" },
+                    ],
+                }),
+            ],
+        );
+
+        expect(report.queues.find(({ status }) => status === "blocked")?.tickets).toEqual([
+            {
+                number: 6,
+                title: "Ticket 6",
+                url: "",
+                caps: ["search"],
+                unblocks: 0,
+                blockedBy: [5],
+            },
         ]);
     });
 });

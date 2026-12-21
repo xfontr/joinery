@@ -17,9 +17,7 @@
                     :project
                     :titles
                     :activity
-                    :can-settle
                     @select="emit('select', $event)"
-                    @settle="emit('settle', $event)"
                     @hide="emit('hide')"
                 />
             </template>
@@ -32,9 +30,7 @@
                     :project
                     :titles
                     :activity
-                    :can-settle
                     @select="emit('select', $event)"
-                    @settle="emit('settle', $event)"
                 />
             </template>
         </USlideover>
@@ -42,11 +38,7 @@
 </template>
 
 <script setup lang="ts">
-import type {
-    CapabilityView,
-    SettledState,
-    StageView,
-} from "#layers/workflows/shared/workflows.ts";
+import type { CapabilityView, StageView } from "#layers/workflows/shared/workflows.ts";
 import type { CapabilityActivity } from "#layers/workflows/app/types/CapabilityActivity.ts";
 
 interface Props {
@@ -56,21 +48,11 @@ interface Props {
     project: string;
     titles: Record<string, string>;
     activity?: CapabilityActivity | null;
-    canSettle: boolean;
 }
 
-const {
-    capability,
-    stage,
-    stageIndex,
-    project,
-    titles,
-    activity = null,
-    canSettle,
-} = defineProps<Props>();
+const { capability, stage, stageIndex, project, titles, activity = null } = defineProps<Props>();
 const emit = defineEmits<{
     select: [capability: string];
-    settle: [settlement: { status: SettledState; note: string } | null];
     hide: [];
 }>();
 const open = defineModel<boolean>("open", { required: true });

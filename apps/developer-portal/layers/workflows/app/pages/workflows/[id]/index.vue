@@ -72,8 +72,6 @@ const {
     blank,
     titles,
     selection,
-    canSettle,
-    settle,
     wide,
     detailsOpen,
     pick,
@@ -98,11 +96,10 @@ const block = computed(() => {
         project: id.value,
         titles: titles.value,
         activity: activity.value?.capabilities[selected.value.id] ?? null,
-        canSettle: canSettle.value,
     };
 });
 
-const paneEvents = { select: pick, settle, hide: () => (paneShown.value = false) };
+const paneEvents = { select: pick, hide: () => (paneShown.value = false) };
 
 await ready;
 </script>

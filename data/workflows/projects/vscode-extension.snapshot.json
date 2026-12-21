@@ -1,18 +1,18 @@
 {
-    "syncedAt": "2026-12-21T15:23:19.980Z",
+    "syncedAt": "2026-12-21T17:58:28.512Z",
     "milestone": "VS Code extension",
     "issues": [
         {
             "number": 749,
             "title": "Scope sign-off",
             "url": "https://github.com/xfontr/joinery/issues/749",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "not_planned",
             "caps": [
                 "scope-signoff"
             ],
             "createdAt": "2026-12-21T15:23:04Z",
-            "closedAt": null,
+            "closedAt": "2026-12-21T15:54:04Z",
             "activity": [],
             "blockedBy": [],
             "branch": false,
@@ -24,18 +24,91 @@
             "number": 750,
             "title": "Try Claude's background sessions by hand",
             "url": "https://github.com/xfontr/joinery/issues/750",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "cli-sessions"
             ],
             "createdAt": "2026-12-21T15:23:12Z",
-            "closedAt": null,
+            "closedAt": "2026-12-21T15:42:28Z",
             "activity": [],
             "blockedBy": [],
             "branch": false,
             "pr": false,
             "owner": false,
+            "complexity": 3
+        },
+        {
+            "number": 752,
+            "title": "Read-only panel",
+            "url": "https://github.com/xfontr/joinery/issues/752",
+            "state": "closed",
+            "reason": "completed",
+            "caps": [
+                "read-only-panel"
+            ],
+            "createdAt": "2026-12-21T15:54:20Z",
+            "closedAt": "2026-12-21T17:58:28.512Z",
+            "activity": [
+                "2026-12-21"
+            ],
+            "blockedBy": [],
+            "branch": true,
+            "pr": false,
+            "owner": false,
+            "complexity": 8
+        },
+        {
+            "number": 753,
+            "title": "Ticket actions and run state",
+            "url": "https://github.com/xfontr/joinery/issues/753",
+            "state": "open",
+            "reason": null,
+            "caps": [
+                "ticket-actions"
+            ],
+            "createdAt": "2026-12-21T15:54:28Z",
+            "closedAt": null,
+            "activity": [],
+            "blockedBy": [
+                {
+                    "number": 752,
+                    "open": false,
+                    "closedAt": "2026-12-21T17:58:28.512Z"
+                }
+            ],
+            "branch": false,
+            "pr": false,
+            "owner": false,
+            "complexity": 8
+        },
+        {
+            "number": 754,
+            "title": "[OWNER] Review the build as a whole",
+            "url": "https://github.com/xfontr/joinery/issues/754",
+            "state": "open",
+            "reason": null,
+            "caps": [
+                "build-review"
+            ],
+            "createdAt": "2026-12-21T15:54:35Z",
+            "closedAt": null,
+            "activity": [],
+            "blockedBy": [
+                {
+                    "number": 752,
+                    "open": false,
+                    "closedAt": "2026-12-21T17:58:28.512Z"
+                },
+                {
+                    "number": 753,
+                    "open": true,
+                    "closedAt": null
+                }
+            ],
+            "branch": false,
+            "pr": false,
+            "owner": true,
             "complexity": 3
         }
     ],

@@ -23,20 +23,14 @@
             :project
             :titles
             :activity
-            :can-settle
             class="p-4 sm:px-6"
             @select="emit('select', $event)"
-            @settle="emit('settle', $event)"
         />
     </article>
 </template>
 
 <script setup lang="ts">
-import type {
-    CapabilityView,
-    SettledState,
-    StageView,
-} from "#layers/workflows/shared/workflows.ts";
+import type { CapabilityView, StageView } from "#layers/workflows/shared/workflows.ts";
 import type { CapabilityActivity } from "#layers/workflows/app/types/CapabilityActivity.ts";
 
 interface Props {
@@ -47,21 +41,11 @@ interface Props {
     project: string;
     titles: Record<string, string>;
     activity?: CapabilityActivity | null;
-    canSettle: boolean;
 }
 
-const {
-    capability,
-    stage,
-    stageIndex,
-    project,
-    titles,
-    activity = null,
-    canSettle,
-} = defineProps<Props>();
+const { capability, stage, stageIndex, project, titles, activity = null } = defineProps<Props>();
 const emit = defineEmits<{
     select: [capability: string];
-    settle: [settlement: { status: SettledState; note: string } | null];
     hide: [];
 }>();
 
