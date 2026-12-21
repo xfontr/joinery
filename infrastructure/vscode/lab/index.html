@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <title>Joinery for VS Code · lab</title>
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/@vscode/codicons@0.0.36/dist/codicon.css"
+        />
+        <link rel="stylesheet" href="./lab.css" />
+    </head>
+    <body>
+        <header class="lab-bar">
+            <strong>Joinery for VS Code · lab (#665)</strong>
+            <nav class="lab-tabs" aria-label="Directions">
+                <button data-direction="a">A · One tree</button>
+                <button data-direction="b" class="is-on">B · Now + Projects (chosen)</button>
+                <button data-direction="c">C · Webview home</button>
+            </nav>
+            <label class="lab-toggle"
+                ><input type="checkbox" id="later" /> Show the "later" features</label
+            >
+        </header>
+
+        <p class="lab-lede" id="lede"></p>
+
+        <div class="window">
+            <div class="titlebar">
+                <span class="dots"><i></i><i></i><i></i></span>
+                <span class="title">745-volume-15 — monorepo</span>
+            </div>
+            <div class="body">
+                <aside class="activitybar">
+                    <i class="codicon codicon-files"></i>
+                    <i class="codicon codicon-search"></i>
+                    <i class="codicon codicon-source-control"></i>
+                    <i class="codicon codicon-debug-alt"></i>
+                    <i class="codicon codicon-extensions"></i>
+                    <i class="codicon codicon-type-hierarchy is-on" title="Joinery"
+                        ><b class="badge" id="badge"></b
+                    ></i>
+                    <span class="spacer"></span>
+                    <i class="codicon codicon-account"></i>
+                    <i class="codicon codicon-settings-gear"></i>
+                </aside>
+                <section class="sidebar" id="sidebar"></section>
+                <main class="editor">
+                    <div class="tabs" id="editor-tabs"></div>
+                    <div class="editor-body" id="editor-body"></div>
+                </main>
+            </div>
+            <footer class="statusbar" id="statusbar"></footer>
+            <div class="toasts" id="toasts"></div>
+        </div>
+
+        <section class="lab-features">
+            <h2>Features</h2>
+            <p>B is the chosen direction. The decisions are the build scope; A and C stay for comparison.</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>Where it shows in this direction</th>
+                        <th>Source</th>
+                        <th>Decision</th>
+                    </tr>
+                </thead>
+                <tbody id="features"></tbody>
+            </table>
+        </section>
+
+        <script src="./lab.js"></script>
+    </body>
+</html>

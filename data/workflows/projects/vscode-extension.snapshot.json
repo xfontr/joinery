@@ -1,0 +1,43 @@
+{
+    "syncedAt": "2026-12-21T15:23:19.980Z",
+    "milestone": "VS Code extension",
+    "issues": [
+        {
+            "number": 749,
+            "title": "Scope sign-off",
+            "url": "https://github.com/xfontr/joinery/issues/749",
+            "state": "open",
+            "reason": null,
+            "caps": [
+                "scope-signoff"
+            ],
+            "createdAt": "2026-12-21T15:23:04Z",
+            "closedAt": null,
+            "activity": [],
+            "blockedBy": [],
+            "branch": false,
+            "pr": false,
+            "owner": true,
+            "complexity": 1
+        },
+        {
+            "number": 750,
+            "title": "Try Claude's background sessions by hand",
+            "url": "https://github.com/xfontr/joinery/issues/750",
+            "state": "open",
+            "reason": null,
+            "caps": [
+                "cli-sessions"
+            ],
+            "createdAt": "2026-12-21T15:23:12Z",
+            "closedAt": null,
+            "activity": [],
+            "blockedBy": [],
+            "branch": false,
+            "pr": false,
+            "owner": false,
+            "complexity": 3
+        }
+    ],
+    "noMilestone": []
+}

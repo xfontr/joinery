@@ -13,6 +13,8 @@ export default {
     workspaces: {
         ".": {
             entry: [".claude/workflows/*.js"],
+            // The extension's design lab is opened in a browser as a file, never imported
+            ignore: ["infrastructure/vscode/lab/**"],
         },
         "apps/alba-tomico": {
             // The first is preloaded with `--import` by the `nuxt:build` and `serve` targets; the
