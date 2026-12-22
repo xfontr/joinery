@@ -1,4 +1,5 @@
 import { expect, NOT_FOUND_DOCUMENT, test } from "@joinery/configs/playwright/utils/test";
+import { t } from "./copy.ts";
 import { PDF_URL } from "./fakes.ts";
 
 test("renders an interview on its layout, linked to its volume and its neighbour", async ({
@@ -10,7 +11,9 @@ test("renders an interview on its layout, linked to its volume and its neighbour
     await expect(page).toHaveTitle(/Antoni Daura i Jorba/);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Antoni Daura i Jorba");
     await expect(
-        page.getByRole("link", { name: "TH, 6è VOLUM. Crisi i Perspectiva" }),
+        page
+            .getByRole("navigation", { name: t("libro.crumbs") })
+            .getByRole("link", { name: "Crisi i Perspectiva" }),
     ).toHaveAttribute("href", "/crisi-i-perspectiva/");
     await expect(page.locator('a[rel="next"]')).toHaveAttribute(
         "href",

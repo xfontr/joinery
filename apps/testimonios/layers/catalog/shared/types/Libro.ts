@@ -1,4 +1,5 @@
 import type { SEO } from "@joinery/content";
+import type { BookField } from "./BookField";
 import type { BookSeries } from "./BookSeries";
 import type { Picture } from "./Picture";
 import type { TestimonioSummary } from "./TestimonioSummary";
@@ -11,6 +12,8 @@ export interface Libro {
     series?: BookSeries;
     /** The volume's number in its series, `4-5` for a double volume. */
     number?: string;
+    /** A volume's field; other titles have none. */
+    field?: BookField;
     cover?: Picture;
     html: string;
     /** A volume's interviews and prologues, A to Z; empty for any other title. */

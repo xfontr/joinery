@@ -1,5 +1,5 @@
 <template>
-    <Portada :people="faces" :total :eyebrow="$t('home.hero.eyebrow')" intro>
+    <Portada :people="faces" intro>
         <template #title>
             <I18nT keypath="home.hero.title" scope="global">
                 <template #em>
@@ -16,7 +16,9 @@
             </template>
         </I18nT>
         <template #actions>
-            <UButton to="#protagonistas" size="xl">{{ $t("home.hero.protagonists") }}</UButton>
+            <UButton to="#protagonistas" size="xl" color="neutral">{{
+                $t("home.hero.protagonists")
+            }}</UButton>
             <UButton to="#libros" size="xl" color="neutral" variant="outline">
                 {{ $t("home.hero.collection") }}
             </UButton>
@@ -29,7 +31,6 @@ import type { ProtagonistPortrait } from "~/types/ProtagonistPortrait";
 
 interface Props {
     faces: ProtagonistPortrait[];
-    total?: number;
 }
 
 defineProps<Props>();

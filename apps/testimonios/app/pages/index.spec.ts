@@ -1,7 +1,7 @@
 import { serveEndpoint } from "@joinery/configs/vitest/utils/nuxt";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { describe, expect, it } from "vitest";
-import { LATEST_VOLUME } from "#layers/catalog/shared/constants";
+import { LATEST_VOLUME, WALL_FACES } from "#layers/catalog/shared/constants";
 import type { Carta } from "#layers/catalog/shared/types/Carta";
 import type { Libro } from "#layers/catalog/shared/types/Libro";
 import type { TestimonioSummary } from "#layers/catalog/shared/types/TestimonioSummary";
@@ -41,6 +41,7 @@ const serve = () => {
         interview("ana", PORTRAIT),
         interview("berta"),
     ]);
+    serveEndpoint("/api/testimonios/prologo", () => []);
     serveEndpoint("/api/libros", () => [LATEST]);
     serveEndpoint("/api/cartas", () => Array.from({ length: 12 }, (_, index) => letter(index)));
 };
@@ -58,6 +59,22 @@ describe("home page", () => {
             ["/entrevista/ana/"],
             expect.stringContaining("Noventa profesionales de la belleza."),
         ]);
+    });
+
+    it("opens the wall on the faces the list names, prologues among them", async () => {
+        serve();
+        const chosen = WALL_FACES.find((path) => path.startsWith("/prologo/"))!;
+        const slug = chosen.split("/")[2]!;
+        serveEndpoint("/api/testimonios/prologo", () => [
+            { ...interview(slug, PORTRAIT), kind: "prologo", path: chosen },
+        ]);
+        const wrapper = await mountSuspended(Home);
+
+        const links = wrapper
+            .findAll("#protagonistas a[href]")
+            .map((link) => link.attributes("href"));
+
+        expect(links.slice(0, 2)).toEqual([chosen, "/entrevista/ana/"]);
     });
 
     it("shows the nine newest letters, not every one", async () => {

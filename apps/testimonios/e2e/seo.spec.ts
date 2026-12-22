@@ -3,6 +3,7 @@ import { expect, test } from "@joinery/configs/playwright/utils/test";
 const PAGES = [
     "/",
     "/nuestros-protagonistas/",
+    "/libros/",
     "/prologos/",
     "/reconocimientos/",
     "/contacto/",

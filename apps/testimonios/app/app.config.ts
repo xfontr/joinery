@@ -12,10 +12,12 @@ export default defineAppConfig({
         nav: [
             { key: "home", to: "index" },
             { key: "protagonists", to: "nuestros-protagonistas" },
+            { key: "books", to: "libros" },
             { key: "prologues", to: "prologos" },
             { key: "recognitions", to: "reconocimientos" },
             { key: "contact", to: "contacto" },
         ],
+        // The footer lists them all; the header's icons only those marked `header`
         social: [
             {
                 label: "Instagram",
@@ -26,6 +28,7 @@ export default defineAppConfig({
                 label: "LinkedIn",
                 icon: "i-lucide-linkedin",
                 to: "https://www.linkedin.com/company/testimonios-para-la-historia",
+                header: true,
             },
             { label: "X", icon: "i-lucide-twitter", to: "https://x.com/testimoniosedSL" },
             {

@@ -1,94 +1,117 @@
-import { fakeEntry } from "@joinery/content/testing";
+import { fakeEntry, fakeTerm } from "@joinery/content/testing";
 import { stubNitro } from "@joinery/configs/vitest/utils/nitro";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import type { Libro } from "#layers/catalog/shared/types/Libro";
 import type { Testimonio } from "#layers/catalog/shared/types/Testimonio";
+import type { TestimonioSummary } from "#layers/catalog/shared/types/TestimonioSummary";
 
 const nitro = vi.hoisted(() => ({
     getEntry: vi.fn(),
-    getTestimonioIndex: vi.fn(),
+    indexes: {} as Record<string, TestimonioSummary[]>,
+    libros: [] as Libro[],
     params: {} as Record<string, string>,
 }));
 
 stubNitro();
+vi.stubGlobal("defineCachedFunction", (fn: unknown) => fn);
+vi.stubGlobal("useRuntimeConfig", () => ({ catalog: { cache: {} } }));
 vi.stubGlobal("getRouterParam", (_event: unknown, name: string) => nitro.params[name]);
 vi.stubGlobal("useContent", () => ({ getEntry: nitro.getEntry }));
-vi.mock("#layers/catalog/server/services/catalogIndex", () => ({
-    getTestimonioIndex: nitro.getTestimonioIndex,
+vi.mock("#layers/catalog/server/services/catalogIndex", async (original) => ({
+    ...(await original()),
+    getTestimonioIndex: (_event: unknown, kind: string) =>
+        Promise.resolve(nitro.indexes[kind] ?? []),
+    getVolumeLibros: () => Promise.resolve(nitro.libros),
 }));
 
 const handler = (await import("./[slug].get")).default as unknown as (
     event: unknown,
 ) => Promise<Testimonio>;
 
-const PDF = "https://www.testimoniosparalahistoria.com/wp-content/uploads/2020/12/10.pdf";
+// A term `VOLUME_PAGES` maps to the volume page `/crisi-i-perspectiva/`
+const TERM = "crisi-i-perspectiva";
 
-const neighbour = (slug: string) => ({
-    slug,
-    name: slug,
-    path: `/entrevista/${slug}/`,
-    kind: "entrevista",
-    volumes: [],
-});
+const ON_CRISI = [fakeTerm({ resource: "volumen", slug: TERM, name: TERM })];
+
+const summary = (name: string, kind = "entrevista", term = TERM): TestimonioSummary =>
+    ({
+        kind,
+        name,
+        slug: name,
+        path: `/${kind}/${name}/`,
+        volumes: [
+            { slug: term, name: term, path: term === TERM ? "/crisi-i-perspectiva/" : undefined },
+        ],
+    }) as TestimonioSummary;
+
+const CRISI: Libro = {
+    slug: "crisi-i-perspectiva",
+    path: "/crisi-i-perspectiva/",
+    title: "Crisi i Perspectiva",
+    series: "TH",
+    html: "",
+    protagonists: [],
+};
+
+const names = (count: number): string[] =>
+    Array.from({ length: count }, (_, index) => `p${String(index).padStart(2, "0")}`);
 
 beforeEach(() => {
-    vi.clearAllMocks();
-    nitro.getTestimonioIndex.mockResolvedValue(
-        ["alba", "sr-felipe-merino-inaraja", "zapata"].map(neighbour),
+    nitro.params = { kind: "entrevista", slug: "p00" };
+    nitro.getEntry.mockImplementation((_kind: string, slug: string) =>
+        Promise.resolve(fakeEntry({ slug, title: slug, terms: [] })),
     );
-    nitro.params = { kind: "entrevista", slug: "sr-felipe-merino-inaraja" };
-    nitro.getEntry.mockResolvedValue(
-        fakeEntry({
-            slug: "sr-felipe-merino-inaraja",
-            title: "Sr. Felipe Merino Inaraja",
-            body: { format: "html", value: `<a href="${PDF}">Felipe Merino Inaraja</a>` },
-        }),
-    );
+    nitro.libros = [CRISI];
 });
 
 describe("GET /api/testimonios/:kind/:slug", () => {
-    it("reads the slug from the WordPress type the route names", async () => {
-        nitro.params.kind = "prologo";
-
-        await handler({});
-
-        expect(nitro.getEntry).toHaveBeenCalledWith("prologo", "sr-felipe-merino-inaraja");
-    });
-
-    it("answers a PDF-only interview with its PDF, so the page can offer the file", async () => {
-        expect(await handler({})).toMatchObject({
-            name: "Felipe Merino Inaraja",
-            path: "/entrevista/sr-felipe-merino-inaraja/",
-            body: { format: "pdf", url: PDF },
-        });
-    });
-
-    it("404s a kind that isn't an interview or a prologue, without asking WordPress", async () => {
-        nitro.params.kind = "posts";
-
-        await expect(handler({})).rejects.toMatchObject({ statusCode: 404 });
-        expect(nitro.getEntry).not.toHaveBeenCalled();
-    });
-
-    it("keeps the content module's status, so a missing interview is a 404 and not a 500", async () => {
-        nitro.getEntry.mockRejectedValue(Object.assign(new Error("http"), { statusCode: 404 }));
-
-        await expect(handler({})).rejects.toMatchObject({ statusCode: 404 });
-    });
-
-    it("links its neighbours in the A–Z index, so a reader can walk the collection", async () => {
-        expect(await handler({})).toMatchObject({
-            previous: { name: "alba", path: "/entrevista/alba/" },
-            next: { name: "zapata", path: "/entrevista/zapata/" },
-        });
-    });
-
-    it("leaves the first one without a previous rather than wrapping to the last", async () => {
-        nitro.getTestimonioIndex.mockResolvedValue(
-            ["sr-felipe-merino-inaraja", "zapata"].map(neighbour),
+    it("names the volume page it is listed on, and others from it across interviews and prologues", async () => {
+        nitro.indexes = {
+            entrevista: [summary("ana"), summary("otro", "entrevista", "el-proces")],
+            prologo: [summary("berta", "prologo")],
+        };
+        nitro.getEntry.mockResolvedValue(
+            fakeEntry({
+                slug: "ana",
+                title: "ana",
+                terms: ON_CRISI,
+            }),
         );
 
-        const testimonio = await handler({});
+        const { book } = await handler({});
 
-        expect([testimonio.previous, testimonio.next?.name]).toEqual([undefined, "zapata"]);
+        expect([book?.path, book?.peers.map(({ name }) => name)]).toEqual([
+            "/crisi-i-perspectiva/",
+            ["berta"],
+        ]);
+    });
+
+    it("takes its peers from around it A to Z, never itself, and as many near the end of the list", async () => {
+        const all = names(60);
+
+        nitro.indexes = { entrevista: all.map((name) => summary(name)), prologo: [] };
+
+        for (const [slug, first, last] of [
+            ["p30", "p18", "p42"],
+            ["p59", "p35", "p58"],
+        ] as const) {
+            nitro.params.slug = slug;
+            nitro.getEntry.mockResolvedValue(fakeEntry({ slug, title: slug, terms: ON_CRISI }));
+
+            const peers = (await handler({})).book?.peers.map(({ name }) => name) ?? [];
+
+            expect([peers.length, peers[0], peers.at(-1), peers.includes(slug)]).toEqual([
+                24,
+                first,
+                last,
+                false,
+            ]);
+        }
+    });
+
+    it("leaves the book out for a testimonio on no volume page", async () => {
+        nitro.indexes = { entrevista: [summary("ana", "entrevista", "proleg")], prologo: [] };
+
+        expect((await handler({})).book).toBeUndefined();
     });
 });

@@ -1,5 +1,5 @@
 {
-    "syncedAt": "2026-12-20T10:32:53.811Z",
+    "syncedAt": "2026-12-22T06:57:07.522Z",
     "milestone": "Testimonios para la Historia",
     "issues": [
         {
@@ -584,13 +584,13 @@
             "number": 713,
             "title": "[OWNER] Review the build as a whole",
             "url": "https://github.com/xfontr/joinery/issues/713",
-            "state": "open",
-            "reason": null,
+            "state": "closed",
+            "reason": "completed",
             "caps": [
                 "build-review"
             ],
             "createdAt": "2026-12-11T20:52:28Z",
-            "closedAt": null,
+            "closedAt": "2026-12-22T06:57:07.522Z",
             "activity": [],
             "blockedBy": [
                 {
@@ -644,7 +644,7 @@
                     "closedAt": "2026-12-19T20:21:59.737Z"
                 }
             ],
-            "branch": false,
+            "branch": true,
             "pr": false,
             "owner": true,
             "complexity": 3

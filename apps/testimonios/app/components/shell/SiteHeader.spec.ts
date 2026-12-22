@@ -31,6 +31,7 @@ describe("site header", () => {
         expect(hrefsIn(wrapper.find("nav"))).toEqual([
             "/",
             "/nuestros-protagonistas/",
+            "/libros/",
             "/prologos/",
             "/contacto/",
         ]);

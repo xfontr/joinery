@@ -15,7 +15,8 @@
                 :key="index"
                 :person
                 :steady="near"
-                :lazy="index >= PHONE_FACES"
+                :lazy="!wide && index >= PHONE_FACES"
+                :held="!released && !inCorner(index)"
                 :class="
                     index >= TABLET_FACES
                         ? 'max-lg:hidden'
@@ -23,13 +24,13 @@
                 "
                 @show="showTip(person, $event)"
                 @hide="tip = undefined"
+                @settled="settle(index)"
             />
         </ul>
 
         <div
             class="flex min-w-0 flex-col justify-center bg-default p-[clamp(1.375rem,2.4vw,2.75rem)] lg:absolute lg:bottom-[3px] lg:left-[3px] lg:z-3 lg:h-[calc(75%-4px)] lg:w-[calc(40%-4px)]"
         >
-            <p v-if="eyebrow" class="mb-3.5 eyebrow">{{ eyebrow }}</p>
             <h1 class="mb-4.5 text-display font-normal">
                 <slot name="title" />
             </h1>
@@ -39,23 +40,6 @@
             <div class="flex flex-wrap gap-2.5">
                 <slot name="actions" />
             </div>
-            <I18nT
-                :keypath="near ? 'portada.near' : 'portada.far'"
-                tag="p"
-                scope="global"
-                class="mt-7 border-t border-default pt-3.5 font-sans text-caption text-muted"
-            >
-                <template #total>
-                    <b class="font-serif text-standfirst font-medium text-highlighted">
-                        {{ total ?? people.length }}
-                    </b>
-                </template>
-                <template #shown>
-                    <b class="font-serif text-standfirst font-medium text-highlighted">
-                        {{ field.length }}
-                    </b>
-                </template>
-            </I18nT>
         </div>
 
         <UButton
@@ -86,10 +70,7 @@ import type { ProtagonistPortrait } from "~/types/ProtagonistPortrait";
 interface Props {
     /** Best known first: the first ones fill the corner the close-up shows. */
     people: ProtagonistPortrait[];
-    eyebrow?: string;
-    /** How many there are in all, when `people` is only the wall's share. */
-    total?: number;
-    /** Opens on the whole wall and glides in to the big faces once, on its own. */
+    /** Opens on the close-up and pulls back to the whole wall once every face has loaded. */
     intro?: boolean;
 }
 
@@ -101,11 +82,18 @@ const ZOOM = 2;
 const TABLET_FACES = 150;
 const PHONE_FACES = 120;
 const INTRO_DELAY_MS = 1800;
+// Tailwind's `lg`, the only width that zooms
+const WIDE = "(min-width: 64rem)";
 
 const field = computed(() => wallField(props.people, COLS, ROWS, ZOOM));
+const inCorner = (index: number): boolean => inWallCorner(index, COLS, ROWS, ZOOM);
 const chosen = ref<boolean>();
-const near = computed(() => chosen.value ?? !props.intro);
+const near = computed(() => chosen.value ?? true);
 const tip = ref<{ name: string; role?: string; x: number; y: number }>();
+const wide = ref(false);
+const released = ref(false);
+const settled = new Set<number>();
+let waited = false;
 
 const zoom = (value: boolean): void => {
     chosen.value = value;
@@ -123,14 +111,38 @@ const showTip = (person: ProtagonistPortrait, tile: HTMLElement): void => {
     };
 };
 
+const pullBack = (): void => {
+    const loaded = settled.size === field.value.length;
+
+    if (props.intro && wide.value && waited && loaded && chosen.value === undefined) zoom(false);
+};
+
+const settle = (index: number): void => {
+    settled.add(index);
+
+    const corner = field.value.map((_, cell) => cell).filter(inCorner);
+
+    if (corner.every((cell) => settled.has(cell))) released.value = true;
+    pullBack();
+};
+
 let timer: ReturnType<typeof setTimeout> | undefined;
 
 onMounted(() => {
+    wide.value = matchMedia(WIDE).matches;
+
+    if (!wide.value) released.value = true;
     if (!props.intro) return;
 
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    timer = setTimeout(() => zoom(true), still ? 0 : INTRO_DELAY_MS);
+    timer = setTimeout(
+        () => {
+            waited = true;
+            pullBack();
+        },
+        still ? 0 : INTRO_DELAY_MS,
+    );
 });
 
 onBeforeUnmount(() => clearTimeout(timer));

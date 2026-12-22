@@ -5,11 +5,7 @@
         </BasePageHead>
 
         <section class="site-wrap pb-16 sm:pb-24">
-            <LettersReceived
-                :eyebrow="$t('recognitions.count', letters.length)"
-                :title="$t('recognitions.letters')"
-                :letters
-            />
+            <LettersReceived :title="$t('recognitions.letters')" :letters />
         </section>
     </div>
 </template>

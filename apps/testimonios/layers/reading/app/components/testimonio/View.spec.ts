@@ -32,6 +32,11 @@ const TESTIMONIO: Testimonio = {
     body: { format: "html", html: "<h2>Llibreria</h2><p>Llibres Parcir.</p>" },
     writtenOn: "2014-01-08",
     next: { name: "Bárbara Bosch", path: "/entrevista/barbara-bosch/" },
+    book: {
+        title: "Crisi i Perspectiva",
+        path: "/crisi-i-perspectiva/",
+        peers: [{ name: "Santiago Plans i Roger", path: "/entrevista/santiago-plans-i-roger/" }],
+    },
 };
 
 const mount = (testimonio: Partial<Testimonio> = {}) =>
@@ -45,13 +50,22 @@ describe("testimonio view", () => {
         expect(wrapper.find("h2").text()).toBe("Llibreria");
     });
 
-    it("links a volume that has a page and leaves one without as text", async () => {
+    it("leads back to its book, and to the others in it", async () => {
         const wrapper = await mount();
 
-        const links = wrapper.find("header").findAll("a");
+        expect(
+            wrapper
+                .find("header")
+                .findAll("a")
+                .map((link) => link.attributes("href")),
+        ).toContain("/crisi-i-perspectiva/");
+        expect(wrapper.find('a[href="/entrevista/santiago-plans-i-roger/"]').exists()).toBe(true);
+    });
 
-        expect(links.map((link) => link.attributes("href"))).toEqual(["/crisi-i-perspectiva/"]);
-        expect(wrapper.find("header").text()).toContain("Pròleg");
+    it("drops the book and its peers for a testimonio on no volume page", async () => {
+        const wrapper = await mount({ book: undefined });
+
+        expect(wrapper.find('a[href="/crisi-i-perspectiva/"]').exists()).toBe(false);
     });
 
     it("offers the PDF in a new tab when the text is only a PDF", async () => {
@@ -72,7 +86,7 @@ describe("testimonio view", () => {
     it("drops the neighbours' nav when there are none", async () => {
         const wrapper = await mount({ next: undefined });
 
-        expect(wrapper.findAll("nav")).toHaveLength(0);
+        expect(wrapper.findAll("a[rel]")).toHaveLength(0);
     });
 
     it("shows the portrait in the file the home's wall and the grids reuse, so a face stays one file in the deploy", async () => {

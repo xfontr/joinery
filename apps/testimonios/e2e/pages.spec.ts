@@ -57,7 +57,7 @@ test("links every built section from the header", async ({ page }) => {
 
     const nav = page.getByRole("navigation", { name: "Principal" }).first();
 
-    for (const name of ["Nuestros protagonistas", "Prólogos", "Reconocimientos", "Contacto"]) {
+    for (const name of ["Protagonistas", "Libros", "Prólogos", "Reconocimientos", "Contacto"]) {
         await expect(nav.getByRole("link", { name })).toBeVisible();
     }
 });
@@ -74,4 +74,21 @@ test("builds the home from WordPress: its faces, books and letters", async ({ pa
         "/crisi-i-perspectiva/",
     );
     await expect(page.getByText("Con mi felicitación más sincera.")).toBeVisible();
+});
+
+test("leads from the books page to a book, and from the book to the people inside it", async ({
+    page,
+}) => {
+    await page.goto("/libros/");
+
+    await expect(page.getByRole("link", { name: /Crisi i Perspectiva/ })).toHaveAttribute(
+        "href",
+        "/crisi-i-perspectiva/",
+    );
+
+    await page.goto("/crisi-i-perspectiva/");
+
+    await expect(
+        page.locator("#dentro").getByRole("link", { name: /Antoni Daura i Jorba/ }),
+    ).toHaveAttribute("href", "/entrevista/antoni-daura-i-jorba/");
 });

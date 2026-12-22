@@ -6,6 +6,7 @@ import { t } from "./copy.ts";
 const PAGES = [
     "/",
     "/nuestros-protagonistas/",
+    "/libros/",
     "/prologos/",
     "/reconocimientos/",
     "/contacto/",
@@ -129,7 +130,17 @@ test.describe("the mobile menu", () => {
 
             expect(await axeViolations(page)).toEqual([]);
 
-            for (const key of ["home", "protagonists", "prologues", "recognitions", "contact"]) {
+            await page.keyboard.press("Tab");
+            await expect(page.getByRole("searchbox", { name: t("menu.search") })).toBeFocused();
+
+            for (const key of [
+                "home",
+                "protagonists",
+                "books",
+                "prologues",
+                "recognitions",
+                "contact",
+            ]) {
                 await page.keyboard.press("Tab");
                 await expect(menu.getByRole("link", { name: t(`nav.${key}`) })).toBeFocused();
             }

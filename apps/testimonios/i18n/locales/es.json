@@ -3,7 +3,6 @@
         "title": "Testimonios para la Historia",
         "description": "Presidentes, empresarios, científicos, artistas y deportistas: más de 10.000 protagonistas de la historia reciente de España han dejado su testimonio en nuestros 52 libros.",
         "hero": {
-            "eyebrow": "Colección Testimonios para la Historia · desde 2003",
             "title": "La historia reciente de España, {em}",
             "titleEm": "en primera persona.",
             "lead": "Presidentes, empresarios, científicos, artistas y deportistas: {people} han dejado su testimonio en nuestros {books}.",
@@ -136,15 +135,14 @@
         "social": "Redes sociales",
         "menu": "Menú",
         "home": "Inicio",
-        "protagonists": "Nuestros protagonistas",
+        "protagonists": "Protagonistas",
+        "books": "Libros",
         "prologues": "Prólogos",
         "recognitions": "Reconocimientos",
         "contact": "Contacto"
     },
     "portada": {
         "label": "Algunos de nuestros protagonistas",
-        "near": "Le mostramos unos pocos, grandes, para que los reconozca. Son {total} en nuestros archivos.",
-        "far": "{shown} protagonistas a la vez. Y no son ni el 2 % de los 10.000. Pase el ratón por cualquiera, o acérquese con la lupa.",
         "zoomIn": "Acercar"
     },
     "people": {
@@ -154,8 +152,9 @@
         "none": "Ningún protagonista coincide con «{query}».",
         "index": {
             "title": "Índice",
-            "search": "Buscar en el índice",
+            "search": "Buscar",
             "searchPlaceholder": "Nombre, cargo o empresa",
+            "submit": "Buscar",
             "letters": "Letras",
             "more": "Ver los {count} nombres"
         }
@@ -173,7 +172,10 @@
         "pdfLead": "Este testimonio se conserva en PDF, tal como se publicó en el libro.",
         "neighbours": "Otros testimonios",
         "previous": "Anterior",
-        "next": "Siguiente"
+        "next": "Siguiente",
+        "publishedIn": "Publicado en",
+        "alsoIn": "También en {book}",
+        "seeBook": "Ver el libro"
     },
     "libro": {
         "series": {
@@ -182,16 +184,21 @@
             "none": "Obra de Àngel Font"
         },
         "order": "Solicitar un ejemplar",
-        "protagonists": {
-            "eyebrow": "Protagonistas",
-            "title": "{count} protagonistas en este volumen | {count} protagonista en este volumen | {count} protagonistas en este volumen"
-        }
-    },
-    "protagonists": {
-        "eyebrow": "Nuestros protagonistas",
-        "title": "Todos nuestros protagonistas, de la A a la Z.",
-        "intro": "Presidentes, empresarios, científicos, artistas y deportistas que han dejado su testimonio en nuestros libros. Busque el suyo, o el de alguien a quien conozca.",
-        "index": "Cada nombre lleva a su testimonio, tal como se publicó en la colección."
+        "crumbs": "Migas de pan",
+        "read": "Leer la presentación",
+        "close": "Cerrar la presentación",
+        "inside": "Quién está en este libro",
+        "search": "Buscar en este libro",
+        "none": "Nadie en este libro coincide con «{query}».",
+        "facts": {
+            "people": "Protagonistas",
+            "count": "{count} personas | {count} persona | {count} personas",
+            "field": "Ámbito",
+            "among": "Entre otros"
+        },
+        "related": "Más libros de {field}",
+        "relatedOther": "Otros títulos",
+        "seeAll": "Ver todos"
     },
     "founder": {
         "eyebrow": "El fundador",
@@ -210,8 +217,7 @@
         "eyebrow": "Reconocimientos",
         "title": "Lo que nos han escrito.",
         "intro": "Cada volumen llega a las instituciones del país. Estas son sus respuestas, en sus propias palabras.",
-        "letters": "Cartas recibidas",
-        "count": "{count} cartas | {count} carta | {count} cartas"
+        "letters": "Cartas recibidas"
     },
     "contact": {
         "eyebrow": "Contacto",
@@ -251,6 +257,64 @@
         "protagonists": "Índice de la A a la Z de todos los protagonistas, con un enlace a cada testimonio",
         "prologues": "Los prólogos de cada volumen de la colección",
         "recognitions": "Cartas de agradecimiento y reconocimientos recibidos",
-        "contact": "Cómo escribir a la editorial o pedir un ejemplar"
+        "contact": "Cómo escribir a la editorial o pedir un ejemplar",
+        "books": "Todos los libros de las dos colecciones, por ámbito, con quién aparece en cada uno"
+    },
+    "fields": {
+        "politica": "Política e historia",
+        "empresa": "Empresa",
+        "derecho": "Derecho y asesoría",
+        "salud": "Medicina y ciencia",
+        "ciudad": "Arquitectura e inmobiliaria",
+        "sociedad": "Sociedad y entidades"
+    },
+    "menu": {
+        "search": "Buscar un protagonista",
+        "searchPlaceholder": "Buscar un nombre",
+        "people": {
+            "featured": "Algunos protagonistas",
+            "fields": "Libros por ámbito",
+            "search": "Busque a cualquiera de los {count} protagonistas.",
+            "index": "Ver el índice completo",
+            "byBook": "Ver los protagonistas libro a libro"
+        },
+        "books": {
+            "series": "Colecciones",
+            "all": "Ver los {count} libros",
+            "latest": "Los más recientes"
+        }
+    },
+    "directory": {
+        "title": "Protagonistas",
+        "intro": "{count} personas han contado su historia en nuestros libros. Búsquelas por nombre o libro a libro.",
+        "search": "Buscar protagonistas",
+        "searchPlaceholder": "Nombre, cargo o empresa",
+        "books": "Libros",
+        "allBooks": "Todos los libros",
+        "count": "{count} protagonistas | {count} protagonista | {count} protagonistas",
+        "order": {
+            "label": "Ordenar",
+            "az": "A–Z",
+            "book": "Libro a libro"
+        },
+        "featured": "Destacados",
+        "featuredMark": "destacado",
+        "none": "Nadie coincide con «{query}».",
+        "letters": "Letras",
+        "clear": "Quitar «{label}»",
+        "seeBook": "Ver el libro"
+    },
+    "shelf": {
+        "title": "Libros",
+        "intro": "Dos colecciones de biografías, cada libro dedicado a un ámbito, y otros títulos de la editorial. Abra un libro para ver quién está dentro.",
+        "series": "Colección",
+        "fields": "Ámbito",
+        "all": "Todos",
+        "allFields": "Todos los ámbitos",
+        "count": "{count} libros | {count} libro | {count} libros",
+        "people": "{count} protagonistas | {count} protagonista | {count} protagonistas",
+        "with": "Con {names}",
+        "withMore": "Con {names} y {count} más",
+        "none": "Ningún libro de esta colección es de este ámbito."
     }
 }

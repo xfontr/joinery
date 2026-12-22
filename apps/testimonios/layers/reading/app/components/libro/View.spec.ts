@@ -34,7 +34,13 @@ const VOLUME: Libro = {
     html: "<p>Una obra necessària.</p>",
     protagonists: [
         PROTAGONIST,
-        { ...PROTAGONIST, slug: "sense-foto", name: "Sense foto", portrait: undefined },
+        {
+            ...PROTAGONIST,
+            slug: "sense-foto",
+            path: "/entrevista/sense-foto/",
+            name: "Sense foto",
+            portrait: undefined,
+        },
     ],
 };
 
@@ -66,12 +72,43 @@ describe("libro view", () => {
         expect(wrapper.text()).toContain("Una obra necessària.");
     });
 
-    it("links each protagonist with a portrait to their testimonio", async () => {
+    it("links every protagonist to their testimonio, those without a portrait too", async () => {
         const wrapper = await mount();
 
-        const links = wrapper.findAll("li a").map((link) => link.attributes("href"));
+        const links = wrapper.findAll("#dentro li a").map((link) => link.attributes("href"));
 
-        expect(links).toEqual(["/entrevista/antoni-daura-i-jorba/"]);
+        expect(links).toEqual(["/entrevista/antoni-daura-i-jorba/", "/entrevista/sense-foto/"]);
+    });
+
+    it("folds a long presentation behind a toggle and shows a short one whole", async () => {
+        const long = await mount({ html: `<p>${"Una obra necessària. ".repeat(40)}</p>` });
+        const toggle = long.find("button[aria-expanded]");
+
+        await toggle.trigger("click");
+
+        expect(toggle.attributes("aria-expanded")).toBe("true");
+        expect((await mount()).find("button[aria-expanded]").exists()).toBe(false);
+    });
+
+    it("searches a long book's protagonists by name, whatever the accents", async () => {
+        const people = [
+            "Àngel Font",
+            "Berta Puig",
+            ...Array.from({ length: 12 }, (_, i) => `Persona ${i}`),
+        ];
+        const wrapper = await mount({
+            protagonists: people.map((name) => ({
+                ...PROTAGONIST,
+                slug: name,
+                path: `/entrevista/${name}/`,
+                name,
+                portrait: undefined,
+            })),
+        });
+
+        await wrapper.find("#dentro input[type='search']").setValue("angel");
+
+        expect(wrapper.findAll("#dentro li a").map((link) => link.text())).toEqual(["Àngel Font"]);
     });
 
     it("shows another title without an empty protagonists band", async () => {
@@ -99,7 +136,7 @@ describe("libro view", () => {
             mountSuspended(LatestBook, { props: { book, eyebrow: "Novedad" } }),
         ]);
 
-        const source = page.find("section img").attributes("src");
+        const source = page.find("header img").attributes("src");
 
         expect(source).toMatch(/^\/_ipx\//);
 
