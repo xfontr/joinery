@@ -88,13 +88,17 @@ const clipped = computed(() => !all.value && !query.value.trim() && found.value.
 const shown = computed(() => {
     if (!clipped.value) return groups.value;
 
+    const kept: typeof groups.value = [];
     let count = 0;
 
-    return groups.value.filter(([, list]) => {
-        const keep = count < PREVIEW;
-        count += list.length;
-        return keep;
-    });
+    for (const group of groups.value) {
+        if (count >= PREVIEW) break;
+
+        kept.push(group);
+        count += group[1].length;
+    }
+
+    return kept;
 });
 
 const search = (): void => {

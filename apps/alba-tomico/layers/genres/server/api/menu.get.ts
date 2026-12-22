@@ -14,10 +14,8 @@ export default defineEventHandler(async (event): Promise<MenuPhotos> => {
             scatterItems(toGenre(name, await content.getGallery(name))).map(({ photo }) => photo),
         ] as const;
 
-    const [home, genres] = await Promise.all([
-        content.getGallery("home"),
-        Promise.all(GENRES.map(carousel)),
-    ]);
+    const carousels = Promise.all(GENRES.map(carousel));
+    const [home, genres] = await Promise.all([content.getGallery("home"), carousels]);
 
     return {
         home: toPhotos(home.photos),

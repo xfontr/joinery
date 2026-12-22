@@ -32,12 +32,17 @@ export const graphLayout = (shown: CapabilityView[]) => {
         needs.get(id)!.push(...list.filter((need) => needs.has(need)));
     for (const { id } of shown) graph.setNode(id, { width: NODE_WIDTH, height: NODE_HEIGHT });
 
-    const reaches = (from: string, target: string, seen = new Set<string>()): boolean =>
-        (needs.get(from) ?? []).some(
-            (need) =>
-                need === target ||
-                (!seen.has(need) && (seen.add(need), reaches(need, target, seen))),
-        );
+    const reaches = (from: string, target: string, seen = new Set<string>()): boolean => {
+        for (const need of needs.get(from) ?? []) {
+            if (need === target) return true;
+            if (seen.has(need)) continue;
+
+            seen.add(need);
+            if (reaches(need, target, seen)) return true;
+        }
+
+        return false;
+    };
 
     const links = shown.flatMap(({ id }) => {
         const own = needs.get(id)!;

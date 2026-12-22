@@ -133,13 +133,14 @@ export const boundDocumentation = (
         Math.max(0, maxCharacters - fixed),
     );
 
-    let truncated = 0;
+    const truncated = documents.filter(
+        (document, index) => document.content.length > (allowed[index] ?? 0),
+    ).length;
     const text = documents
         .map((document, index) => {
             const header = headerOf(document.path);
             const allowance = allowed[index] ?? 0;
             if (document.content.length <= allowance) return header + document.content;
-            truncated += 1;
             return header + document.content.slice(0, allowance) + TRUNCATION_MARKER;
         })
         .join(SEPARATOR);

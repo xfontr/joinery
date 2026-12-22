@@ -23,12 +23,13 @@ const listContentRoutes = async (vendor: VendorConfig): Promise<string[]> => {
         readAllPages((page) =>
             provider.listEntries(resource, { page, perPage: MAX_PER_PAGE }),
         ).then((entries) => entries.map(({ slug }) => slug));
-    const [testimonios, obras, pages] = await Promise.all([
-        Promise.all(
-            TESTIMONIO_KINDS.map(async (kind) =>
-                (await slugs(kind)).map((slug) => `/${kind}/${slug}/`),
-            ),
+    const testimonioRoutes = Promise.all(
+        TESTIMONIO_KINDS.map(async (kind) =>
+            (await slugs(kind)).map((slug) => `/${kind}/${slug}/`),
         ),
+    );
+    const [testimonios, obras, pages] = await Promise.all([
+        testimonioRoutes,
         slugs("obra"),
         slugs("pages"),
     ]);

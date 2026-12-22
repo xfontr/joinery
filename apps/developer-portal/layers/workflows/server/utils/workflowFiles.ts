@@ -41,10 +41,19 @@ export const readWorkflowFiles = async (dir: string): Promise<WorkflowFiles> => 
     const yamlIn = (names: string[]) => names.filter((name) => name.endsWith(".yaml"));
     const snapshotNames = projectNames.filter((name) => name.endsWith(SNAPSHOT_SUFFIX));
 
+    const templateReads = Promise.all(
+        yamlIn(templateNames).map((file) => parseFile(templatesDir, file, parse)),
+    );
+    const projectReads = Promise.all(
+        yamlIn(projectNames).map((file) => parseFile(projectsDir, file, parse)),
+    );
+    const snapshotReads = Promise.all(
+        snapshotNames.map((file) => parseFile(projectsDir, file, JSON.parse)),
+    );
     const [templates, projects, snapshots] = await Promise.all([
-        Promise.all(yamlIn(templateNames).map((file) => parseFile(templatesDir, file, parse))),
-        Promise.all(yamlIn(projectNames).map((file) => parseFile(projectsDir, file, parse))),
-        Promise.all(snapshotNames.map((file) => parseFile(projectsDir, file, JSON.parse))),
+        templateReads,
+        projectReads,
+        snapshotReads,
     ]);
 
     return {

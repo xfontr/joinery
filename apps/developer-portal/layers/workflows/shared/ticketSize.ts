@@ -225,8 +225,9 @@ export const pageCosts = (
     pages: { type: string }[],
 ): { points: number; setup: Capability[] }[] => {
     const brought = new Set<string>();
+    const costs: { points: number; setup: Capability[] }[] = [];
 
-    return pages.map(({ type }) => {
+    for (const { type } of pages) {
         const pageType = template.types.find(({ id }) => id === type);
         const setup = template.capabilities.filter(
             ({ id, onDemand }) =>
@@ -234,8 +235,10 @@ export const pageCosts = (
         );
 
         for (const { id } of setup) brought.add(id);
-        return { points: (pageType?.complexity ?? 0) + complexityOf(setup), setup };
-    });
+        costs.push({ points: (pageType?.complexity ?? 0) + complexityOf(setup), setup });
+    }
+
+    return costs;
 };
 
 /** The core blocks, each feature switched on and each page: `estimateOf`'s points, line by line. */

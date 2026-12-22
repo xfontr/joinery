@@ -6,6 +6,7 @@ import lookupTableShape from "./lookupTableShape.ts";
 import namedDefaultExport from "./namedDefaultExport.ts";
 import noFlatMapFilter from "./noFlatMapFilter.ts";
 import noImplementationDetails from "./noImplementationDetails.ts";
+import noNestedPromiseAll from "./noNestedPromiseAll.ts";
 import noParentImports from "./noParentImports.ts";
 import noPlainFetch from "./noPlainFetch.ts";
 import noTemplateCall from "./noTemplateCall.ts";
@@ -24,6 +25,7 @@ const joinery: ESLint.Plugin = {
         "named-default-export": namedDefaultExport,
         "no-flat-map-filter": noFlatMapFilter,
         "no-implementation-details": noImplementationDetails,
+        "no-nested-promise-all": noNestedPromiseAll,
         "no-parent-imports": noParentImports,
         "no-plain-fetch": noPlainFetch,
         "no-template-call": noTemplateCall,
