@@ -11,11 +11,9 @@
 </template>
 
 <script setup lang="ts">
-import type { TestimonioSummary } from "#layers/catalog/shared/types/TestimonioSummary";
-
 const { t } = useI18n();
 
-const { data: prologues, error } = await useFetch<TestimonioSummary[]>("/api/testimonios/prologo");
+const { data: prologues, error } = await useFetch("/api/testimonios/prologo");
 
 throwIfFailed(error);
 

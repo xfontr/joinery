@@ -76,14 +76,7 @@
 import type { BadgeProps } from "@nuxt/ui";
 import type { Changeset } from "#shared/types/Changeset.ts";
 
-interface Row extends Changeset {
-    counts: Record<
-        "articles" | "scanned" | "proposals" | "pending" | "applied" | "rejected",
-        number
-    >;
-}
-
-const { data: changesets, error } = await useFetch<Row[]>("/api/changesets", { default: () => [] });
+const { data: changesets, error } = await useFetch("/api/changesets", { default: () => [] });
 const errorMessage = computed(() => (error.value ? messageOf(error.value) : ""));
 
 const NEW_COMMAND = 'pnpm editor new "<title>"';

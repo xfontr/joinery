@@ -3,6 +3,7 @@ import { fakeAsset } from "@joinery/content/testing";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import ArticleProse from "./Prose.vue";
+import type { LawArticle } from "#layers/articles/server/mappers/lawArticle";
 
 const PROPS = {
     lead: "<p>El deber de <em>cuidado</em>.</p>",

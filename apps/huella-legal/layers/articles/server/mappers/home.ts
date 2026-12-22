@@ -1,6 +1,16 @@
 import type { ArticleSummary } from "#layers/articles/shared/types/ArticleSummary";
-import type { Home } from "#layers/articles/shared/types/Home";
 import { toFormats, toSubjects } from "./articleListing";
+import type { Category } from "#layers/articles/shared/types/Category";
+import type { Facet } from "#layers/articles/shared/types/Facet";
+
+export interface Home {
+    lead?: ArticleSummary;
+    latest: ArticleSummary[];
+    recent: ArticleSummary[];
+    theses: ArticleSummary[];
+    subjects: Facet<Category>[];
+    formats: Facet<ArticleSummary["format"]>[];
+}
 
 const LATEST = 5;
 const RECENT = 3;

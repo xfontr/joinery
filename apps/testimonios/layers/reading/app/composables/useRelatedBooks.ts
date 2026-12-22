@@ -7,7 +7,7 @@ export const useRelatedBooks = (source: MaybeRefOrGetter<Libro>) => {
     const libro = toValue(source);
 
     return useAsyncData(`related:${libro.slug}`, async () =>
-        (await $fetch<Libro[]>("/api/libros"))
+        (await $fetch("/api/libros"))
             .filter(
                 ({ slug, field, series }) =>
                     slug !== libro.slug && (libro.field ? field === libro.field : !series),

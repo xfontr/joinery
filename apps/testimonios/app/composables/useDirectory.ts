@@ -1,12 +1,10 @@
 import { WALL_FACES } from "#layers/catalog/shared/constants";
-import type { Libro } from "#layers/catalog/shared/types/Libro";
-import type { TestimonioSummary } from "#layers/catalog/shared/types/TestimonioSummary";
 
 const readCatalog = async () => {
     const [interviews, prologues, libros] = await Promise.all([
-        $fetch<TestimonioSummary[]>("/api/testimonios/entrevista"),
-        $fetch<TestimonioSummary[]>("/api/testimonios/prologo"),
-        $fetch<Libro[]>("/api/libros"),
+        $fetch("/api/testimonios/entrevista"),
+        $fetch("/api/testimonios/prologo"),
+        $fetch("/api/libros"),
     ]);
 
     return {

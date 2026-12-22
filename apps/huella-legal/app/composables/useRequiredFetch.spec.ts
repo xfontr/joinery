@@ -11,7 +11,7 @@ const serve = (answer: () => unknown) => {
 
 const setUp = () =>
     withSetup(async () => ({
-        data: await useRequiredFetch<Facet<Author>[]>("/api/authors", () => []),
+        data: await useRequiredFetch("/api/authors", () => []),
     })).then(
         ({ value }) => ({ data: value.data, failure: undefined }),
         (failure: unknown) => ({ data: undefined, failure }),
@@ -31,15 +31,15 @@ describe("useRequiredFetch", () => {
 
     it("reads under the route's default key, so it never takes another read's payload", async () => {
         serve(() => AUTHORS);
-        serveEndpoint("/api/tags", () => [{ value: "dolo", count: 1 }]);
+        serveEndpoint("/api/subjects", () => ({ subjects: [{ value: "dolo", count: 1 }] }));
 
         const { value } = await withSetup(async () => ({
-            authors: await useRequiredFetch<Facet<Author>[]>("/api/authors", () => []),
-            tags: await useRequiredFetch<unknown[]>("/api/tags", () => []),
+            authors: await useRequiredFetch("/api/authors", () => []),
+            subjects: await useRequiredFetch("/api/subjects"),
         }));
 
         expect(value.authors.value).toEqual(AUTHORS);
-        expect(value.tags.value).toEqual([{ value: "dolo", count: 1 }]);
+        expect(value.subjects.value).toEqual({ subjects: [{ value: "dolo", count: 1 }] });
     });
 
     it("throws a fatal page error with the route's status when the route can't be read", async () => {

@@ -63,7 +63,7 @@ const { t, locale } = useI18n();
 const browseId = useId();
 const latestId = useId();
 
-const { data: home, status } = useCachedFetch<Home>("/api/home");
+const { data: home, status } = useCachedFetch("/api/home");
 
 const browse = computed<LinkAction[]>(() => [
     { label: t("navPublicationsPanel.all"), to: { name: "publications" } },

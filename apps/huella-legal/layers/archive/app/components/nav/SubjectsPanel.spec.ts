@@ -3,6 +3,7 @@ import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { describe, expect, it } from "vitest";
 import NavSubjectsPanel from "./SubjectsPanel.vue";
+import type { Home } from "#layers/articles/server/mappers/home";
 
 const subject = (slug: string, count: number): Facet<Category> => ({
     value: { id: slug, slug, name: slug },

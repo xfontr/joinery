@@ -3,6 +3,7 @@ import { getQuery } from "h3";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { nextTick, ref, type Ref } from "vue";
 import { useSearchPreview } from "./useSearchPreview";
+import type { Home } from "#layers/articles/server/mappers/home";
 
 const HOME: Home = { latest: [], recent: [], theses: [], subjects: [], formats: [] };
 

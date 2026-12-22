@@ -30,7 +30,6 @@
 
 <script setup lang="ts">
 import { LATEST_VOLUME, WALL_FACES } from "#layers/catalog/shared/constants";
-import type { Carta } from "#layers/catalog/shared/types/Carta";
 import type { Libro } from "#layers/catalog/shared/types/Libro";
 import type { TestimonioSummary } from "#layers/catalog/shared/types/TestimonioSummary";
 import type { CollectionBook } from "~/types/CollectionBook";
@@ -51,10 +50,10 @@ const toBook = ({ path, title, series, number, cover }: Libro): CollectionBook[]
 // Runs where the page renders, so only what the home shows reaches its payload
 const { data: home, error } = await useAsyncData("home", async () => {
     const [interviews, prologues, libros, cartas] = await Promise.all([
-        $fetch<TestimonioSummary[]>("/api/testimonios/entrevista"),
-        $fetch<TestimonioSummary[]>("/api/testimonios/prologo"),
-        $fetch<Libro[]>("/api/libros"),
-        $fetch<Carta[]>("/api/cartas"),
+        $fetch("/api/testimonios/entrevista"),
+        $fetch("/api/testimonios/prologo"),
+        $fetch("/api/libros"),
+        $fetch("/api/cartas"),
     ]);
 
     const latest = libros.find(({ slug }) => slug === LATEST_VOLUME);

@@ -11,11 +11,9 @@
 </template>
 
 <script setup lang="ts">
-import type { Carta } from "#layers/catalog/shared/types/Carta";
-
 const { t } = useI18n();
 
-const { data: cartas, error } = await useFetch<Carta[]>("/api/cartas");
+const { data: cartas, error } = await useFetch("/api/cartas");
 
 throwIfFailed(error);
 

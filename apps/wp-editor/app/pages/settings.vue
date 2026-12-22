@@ -113,7 +113,7 @@ import { DEFAULT_SETTINGS, MAX_PAUSE_MS } from "#shared/constants.ts";
 
 const toast = useToast();
 const { t } = useI18n();
-const { data: settings, error } = await useFetch<Settings>("/api/settings");
+const { data: settings, error } = await useFetch("/api/settings");
 const errorMessage = computed(() => (error.value ? messageOf(error.value) : ""));
 
 const draft = ref<Settings | null>(settings.value ? { ...settings.value } : null);
@@ -138,11 +138,13 @@ const save = async () => {
     saving.value = true;
 
     try {
-        settings.value = await $fetch<Settings>("/api/settings", {
+        const saved = await $fetch("/api/settings", {
             method: "PUT",
             body: draft.value,
         });
-        draft.value = { ...settings.value };
+
+        settings.value = saved;
+        draft.value = { ...saved };
         toast.add({ title: t("settings.saved"), color: "success", icon: "i-lucide-check" });
     } catch (saveError) {
         toast.add({

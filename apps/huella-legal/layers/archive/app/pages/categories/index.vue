@@ -19,7 +19,7 @@ definePageMeta({ name: "categories", path: "/areas/" });
 
 const { t } = useI18n();
 
-const index = await useRequiredFetch<SubjectIndex>("/api/subjects");
+const index = await useRequiredFetch("/api/subjects");
 
 useSeoMeta({ title: () => t("categories.title"), description: () => t("categories.lead") });
 </script>

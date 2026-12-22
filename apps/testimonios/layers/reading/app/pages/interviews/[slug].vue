@@ -3,13 +3,11 @@
 </template>
 
 <script setup lang="ts">
-import type { Testimonio } from "#layers/catalog/shared/types/Testimonio";
-
 definePageMeta({ name: "interview", path: "/:kind(entrevista|prologo)/:slug/" });
 
 const route = useRoute();
 
-const testimonio = await useCatalogRead<Testimonio>(
+const testimonio = await useCatalogRead(
     () => {
         const { kind, slug } = route.params as { kind: string; slug: string };
 

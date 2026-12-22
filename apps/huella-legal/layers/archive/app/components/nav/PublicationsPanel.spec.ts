@@ -4,6 +4,7 @@ import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises, type VueWrapper } from "@vue/test-utils";
 import { beforeEach, describe, expect, it } from "vitest";
 import NavPublicationsPanel from "./PublicationsPanel.vue";
+import type { Home } from "#layers/articles/server/mappers/home";
 
 const MESSAGES = {
     common: { loading: "loading" },

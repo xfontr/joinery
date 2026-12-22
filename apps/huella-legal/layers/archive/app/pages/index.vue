@@ -11,7 +11,7 @@
 </template>
 
 <script setup lang="ts">
-const home = await useRequiredFetch<Home>("/api/home");
+const home = await useRequiredFetch("/api/home");
 
 useHead({ titleTemplate: "%s" });
 </script>

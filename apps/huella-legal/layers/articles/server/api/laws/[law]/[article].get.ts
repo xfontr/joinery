@@ -1,4 +1,4 @@
-import type { LawArticle } from "#layers/articles/shared/types/LawArticle";
+import type { LawArticle } from "#layers/articles/server/mappers/lawArticle";
 import { readLawArticle } from "#layers/articles/server/adapters/boe";
 import { toLawArticle } from "#layers/articles/server/mappers/lawArticle";
 import { LAWS, toBoeUrl } from "#layers/articles/server/utils/laws";

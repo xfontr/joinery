@@ -2,7 +2,7 @@ import { fakeEntry } from "@joinery/content/testing";
 import { describe, expect, it, vi } from "vitest";
 import { stubNitro } from "@joinery/configs/vitest/utils/nitro";
 import type { ArticleSummary } from "#layers/articles/shared/types/ArticleSummary";
-import type { Home } from "#layers/articles/shared/types/Home";
+import type { Home } from "#layers/articles/server/mappers/home";
 import { toArticleSummary } from "#layers/articles/server/mappers/articleSummary";
 
 const nitro = vi.hoisted(() => ({ index: [] as ArticleSummary[] }));

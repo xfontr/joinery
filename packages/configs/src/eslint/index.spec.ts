@@ -87,6 +87,16 @@ describe("eslint factories", () => {
         expect((await resolve(createVueConfig(), "src/App.vue"))?.[rule]).toBeUndefined();
     });
 
+    it("bans casting an /api/ response only in Nuxt app code, never in specs or plain Vue projects", async () => {
+        const rule = "joinery/no-api-type-argument";
+
+        expect(severity((await resolve(createNuxtConfig(), "app/pages/index.vue"))?.[rule])).toBe(
+            2,
+        );
+        expect((await resolve(createNuxtConfig(), "app/useItems.spec.ts"))?.[rule]).toBeUndefined();
+        expect((await resolve(createVueConfig(), "src/App.vue"))?.[rule]).toBeUndefined();
+    });
+
     it("keeps each import ban on its own paths instead of one replacing another", async () => {
         const config = createNuxtConfig();
 

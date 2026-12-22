@@ -21,7 +21,7 @@ definePageMeta({ name: "interestCalculator", path: "/calculo-intereses/" });
 const { t } = useI18n();
 
 // The guide is the WordPress page's copy, so the calculator still renders when WordPress fails
-const { data: guide } = await useCachedFetch<Page>("/api/pages/calculo-intereses");
+const { data: guide } = await useCachedFetch("/api/pages/calculo-intereses");
 
 useSeoMeta({
     title: () => t("interestCalculator.title"),

@@ -5,6 +5,7 @@ import layerBoundaries from "./layerBoundaries.ts";
 import lengthAsCondition from "./lengthAsCondition.ts";
 import lookupTableShape from "./lookupTableShape.ts";
 import namedDefaultExport from "./namedDefaultExport.ts";
+import noApiTypeArgument from "./noApiTypeArgument.ts";
 import noFlatMapFilter from "./noFlatMapFilter.ts";
 import noImplementationDetails from "./noImplementationDetails.ts";
 import noNestedPromiseAll from "./noNestedPromiseAll.ts";
@@ -26,6 +27,7 @@ const joinery: ESLint.Plugin = {
         "length-as-condition": lengthAsCondition,
         "lookup-table-shape": lookupTableShape,
         "named-default-export": namedDefaultExport,
+        "no-api-type-argument": noApiTypeArgument,
         "no-flat-map-filter": noFlatMapFilter,
         "no-implementation-details": noImplementationDetails,
         "no-nested-promise-all": noNestedPromiseAll,

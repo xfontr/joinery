@@ -1,6 +1,14 @@
 import type { Element } from "hast";
-import type { LawArticle } from "#layers/articles/shared/types/LawArticle";
 import { eachElement, parseFragment, textContent } from "#layers/articles/server/utils/hast";
+
+export interface LawArticle {
+    law: string;
+    title: string;
+    paragraphs: string[];
+    /** When this wording came into force. */
+    inForceSince?: string;
+    url: string;
+}
 
 const toDay = (value: unknown): string =>
     typeof value === "string" ? value.replace(/^(\d{4})(\d{2})(\d{2})$/, "$1-$2-$3") : "";

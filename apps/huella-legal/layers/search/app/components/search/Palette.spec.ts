@@ -5,6 +5,7 @@ import { flushPromises } from "@vue/test-utils";
 import { createError } from "h3";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import SearchPalette from "./Palette.vue";
+import type { Home } from "#layers/articles/server/mappers/home";
 
 const article = (id: string): ArticleSummary => ({
     id,

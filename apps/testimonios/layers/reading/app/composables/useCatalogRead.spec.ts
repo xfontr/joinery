@@ -2,16 +2,11 @@ import { serveEndpoint, withSetup } from "@joinery/configs/vitest/utils/nuxt";
 import { beforeEach, describe, expect, it } from "vitest";
 import { useCatalogRead } from "./useCatalogRead";
 
-interface Item {
-    title: string;
-    seo?: { description?: string };
-}
-
-const URL = "/api/pages/aviso-legal";
+const URL = "/api/pages/aviso-legal" as const;
 
 const setUp = () =>
     withSetup(() =>
-        useCatalogRead<Item>(
+        useCatalogRead(
             () => URL,
             ({ title }) => title,
         ),

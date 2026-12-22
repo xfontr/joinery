@@ -1,19 +1,6 @@
-import type { Changeset } from "#shared/types/Changeset.ts";
-import type { Item } from "#shared/types/Item.ts";
 import type { ItemKey } from "#shared/types/ItemKey.ts";
-import type { ItemSummary } from "#shared/types/ItemSummary.ts";
 import type { Proposal } from "#shared/types/Proposal.ts";
 import type { RunReport } from "#shared/types/RunReport.ts";
-import type { Settings } from "#shared/types/Settings.ts";
-
-interface ChangesetView {
-    changeset: Changeset;
-    items: ItemSummary[];
-    settings: Settings;
-    runs: RunReport[];
-    bulkBlocker: string | null;
-    restoreBlocker: string | null;
-}
 
 export type ItemAction =
     | "seen"
@@ -45,7 +32,7 @@ const TOAST_MESSAGES = {
 } as const satisfies Record<ItemAction, string>;
 
 /** A bulk run's kind and its latest progress save, polled while the run is in flight. */
-const useRunProgress = (base: string) => {
+const useRunProgress = (id: string) => {
     const running = ref<RunReport["kind"] | null>(null);
     const progress = ref<RunReport | null>(null);
 
@@ -57,7 +44,7 @@ const useRunProgress = (base: string) => {
 
         const check = async () => {
             // eslint-disable-next-line joinery/no-silent-catch -- a failed poll skips one tick; the run's own result still arrives
-            const latest = await $fetch<RunReport | null>(`${base}/progress`).catch(() => null);
+            const latest = await $fetch(`/api/changesets/${id}/progress`).catch(() => null);
 
             if (!finished) progress.value = latest && latest.at >= startedAt ? latest : null;
         };
@@ -117,9 +104,9 @@ const useWriteRunner = (refreshes: (() => Promise<void>)[]) => {
 
 export const useChangeset = (id: string) => {
     const { t } = useI18n();
-    const request = useFetch<ChangesetView>(`/api/changesets/${id}`, { key: `changeset-${id}` });
+    const request = useFetch(`/api/changesets/${id}`, { key: `changeset-${id}` });
     const base = `/api/changesets/${id}`;
-    const { running, progress, watchProgress } = useRunProgress(base);
+    const { running, progress, watchProgress } = useRunProgress(id);
 
     // A plain string path: Nitro's typed-route inference over these templates exceeds tsc's depth.
     const call = <T>(path: string, options: { method: "POST" | "PUT"; body?: Proposal }) =>
@@ -135,7 +122,9 @@ export const useChangeset = (id: string) => {
             () => {
                 const current = key();
 
-                return current ? $fetch<Item>(`${base}/items/${current}`) : Promise.resolve(null);
+                return current
+                    ? $fetch(`/api/changesets/${id}/items/${current}`)
+                    : Promise.resolve(null);
             },
             { default: () => null },
         );

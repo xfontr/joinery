@@ -5,10 +5,11 @@ const NONE: WorkflowIndex = { templates: [], projects: [] };
 
 /** Baked at build like every server route here; under `nuxt dev` it re-reads `data/workflows` on refresh. */
 export const useWorkflows = () =>
-    useFetch<WorkflowIndex>("/api/workflows", { key: "workflows", default: () => NONE });
+    useFetch("/api/workflows", { key: "workflows", default: () => NONE });
 
 /** One project with its blocks; `null` when no project has that id. */
 export const useWorkflowView = (id: Ref<string>) =>
+    // eslint-disable-next-line joinery/no-api-type-argument -- `/api/workflows/${string}` also fits the static `areas`, `menu` and `edit` routes, and Nuxt types it `unknown`
     useFetch<ProjectView | null>(() => `/api/workflows/${id.value}`, {
         key: computed(() => `workflow-${id.value}`),
         default: () => null,

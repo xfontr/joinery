@@ -1,22 +1,16 @@
 export const useArticle = async () => {
     const route = useRoute("article");
 
-    const { data: related } = useCachedFetch<ArticleSummary[]>(
-        `/api/articles/${route.params.slug}/related`,
-        {
-            lazy: true,
-            default: () => [],
-        },
-    );
+    const { data: related } = useCachedFetch(`/api/articles/${route.params.slug}/related`, {
+        lazy: true,
+        default: () => [],
+    });
 
-    const { data: comments } = useCachedFetch<ArticleComments>(
-        `/api/articles/${route.params.slug}/comments`,
-        {
-            key: `article-comments-${route.params.slug}`,
-            server: false,
-            lazy: true,
-        },
-    );
+    const { data: comments } = useCachedFetch(`/api/articles/${route.params.slug}/comments`, {
+        key: `article-comments-${route.params.slug}`,
+        server: false,
+        lazy: true,
+    });
 
     const { data: authorCounts } = useCachedFetch("/api/authors", {
         key: "author-counts",
@@ -26,7 +20,7 @@ export const useArticle = async () => {
             Object.fromEntries(authors.map(({ value, count }) => [value.id, count])),
     });
 
-    const request = useCachedFetch<Article>(`/api/articles/${route.params.slug}`);
+    const request = useCachedFetch(`/api/articles/${route.params.slug}`);
     const { data: article } = request;
 
     useSeoMeta({

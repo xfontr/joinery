@@ -109,4 +109,15 @@ const cachedFetch = {
     rules: { "joinery/no-plain-fetch": "error" },
 };
 
-export const createNuxtConfig = (): object[] => [...createBaseVueConfig(false), cachedFetch];
+const apiTypes = {
+    files: ["**/*.ts", "**/*.vue"],
+    ignores: ["**/*.spec.ts"],
+    plugins: { joinery },
+    rules: { "joinery/no-api-type-argument": "error" },
+};
+
+export const createNuxtConfig = (): object[] => [
+    ...createBaseVueConfig(false),
+    cachedFetch,
+    apiTypes,
+];

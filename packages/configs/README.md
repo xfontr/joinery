@@ -129,7 +129,8 @@ sorted-with-comparator arrays, no `console`, no raw-HTML sinks, and `eslint-disa
 reason. Vue configs add
 `eslint-plugin-vue` and the `joinery/*` template rules. Nuxt configs add `joinery/no-plain-fetch`,
 which bans `useFetch` and `useLazyFetch` in an app whose `nuxt.config.ts` turns on
-`joinery.cachedFetch`. Specs get `@vitest/eslint-plugin` and must
+`joinery.cachedFetch`, and `joinery/no-api-type-argument`, which bans a type argument on a fetch of
+the app's own `/api/` route, since Nitro types the response from its handler. Specs get `@vitest/eslint-plugin` and must
 assert behaviour, not call order or `wrapper.vm`.
 
 [`lib/README.md`](./src/eslint/lib/README.md) has the file for each. Opt-in pieces a project appends
