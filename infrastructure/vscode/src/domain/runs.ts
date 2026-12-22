@@ -98,6 +98,24 @@ export const runsByTicket = (
 export const unattendedWorking = (runs: Iterable<Run>): number =>
     [...runs].filter((run) => run.unattended && run.state === "working").length;
 
+/** Why an unattended run waits: the warning `joinery.maxRuns` raises before starting one more. */
+export const runLimitMessage = (ticket: number, working: number, maxRuns: number): string => {
+    const runs = working === 1 ? "1 unattended run is" : `${working} unattended runs are`;
+
+    return `#${ticket} not started: ${runs} already going and joinery.maxRuns is ${maxRuns}. Run it anyway?`;
+};
+
+/** The seen session ids after opening `sessionId`, dropping those of runs that are gone. */
+export const seenAfter = (
+    runs: Iterable<Run>,
+    seen: Iterable<string>,
+    sessionId: string,
+): string[] => {
+    const known = new Set([...runs].map((run) => run.sessionId));
+
+    return [...[...seen].filter((id) => known.has(id)), sessionId];
+};
+
 const age = (startedAt: number, now: number): string => {
     const minutes = Math.max(0, Math.floor((now - startedAt) / 60_000));
     if (minutes < 60) return `${minutes}m`;

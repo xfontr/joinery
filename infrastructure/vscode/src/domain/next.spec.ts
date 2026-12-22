@@ -10,4 +10,15 @@ describe("parseReport", () => {
             problem: "workflow:next printed an unexpected shape",
         });
     });
+
+    it("returns a well-formed report as it was printed", () => {
+        const report = {
+            project: "a",
+            milestone: "m",
+            fileable: [],
+            queues: [{ status: "ready", tickets: [] }],
+        };
+
+        expect(parseReport(JSON.stringify(report))).toEqual(report);
+    });
 });

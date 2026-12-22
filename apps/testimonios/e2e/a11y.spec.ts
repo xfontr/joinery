@@ -118,13 +118,16 @@ test.describe("the mobile menu", () => {
         async ({ page }) => {
             await page.goto("/contacto/");
 
-            const toggle = page.getByRole("button", { name: t("nav.menu") });
+            const dialog = page.getByRole("dialog", { name: t("nav.menu") });
 
+            // The open drawer hides the page behind it, its own toggle included
             await expect(async () => {
-                await toggle.focus();
-                await page.keyboard.press("Enter");
+                if (!(await dialog.isVisible())) {
+                    await page.getByRole("button", { name: t("nav.menu") }).focus();
+                    await page.keyboard.press("Enter");
+                }
 
-                await expect(toggle).toHaveAttribute("aria-expanded", "true", { timeout: 500 });
+                await expect(dialog).toBeVisible({ timeout: 500 });
             }).toPass();
 
             const menu = page.getByRole("navigation", { name: t("nav.label") });

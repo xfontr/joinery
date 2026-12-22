@@ -7,7 +7,9 @@ import { fileBlocks, issueBrief, prepareWorktree, workflowNext } from "./adapter
 import type { Outcome } from "./adapters/run.ts";
 import { ticketOfBranch } from "./domain/branch.ts";
 import {
+    runLimitMessage,
     runsByTicket,
+    seenAfter,
     ticketOfWorktree,
     unattendedWorking,
     worktreePath,
@@ -178,10 +180,9 @@ const underRunLimit = async (number: number, live: Live): Promise<boolean> => {
     if (working < maxRuns) return true;
 
     const anyway = "Run anyway";
-    const runs = working === 1 ? "1 unattended run is" : `${working} unattended runs are`;
 
     const answer = await vscode.window.showWarningMessage(
-        `#${number} not started: ${runs} already going and joinery.maxRuns is ${maxRuns}. Run it anyway?`,
+        runLimitMessage(number, working, maxRuns),
         { modal: true },
         anyway,
     );
@@ -296,10 +297,9 @@ const render = ({ panel, states, active, live }: Session): void => {
 
 const markSeen = async (session: Session, run: Run): Promise<void> => {
     const { live } = session;
-    const known = new Set([...live.runs.values()].map(({ sessionId }) => sessionId));
-    const seen = [...live.seen].filter((id) => known.has(id));
-    await session.context.globalState.update(SEEN_KEY, [...seen, run.sessionId]);
-    session.live = { ...session.live, seen: new Set([...seen, run.sessionId]) };
+    const seen = seenAfter(live.runs.values(), live.seen, run.sessionId);
+    await session.context.globalState.update(SEEN_KEY, seen);
+    session.live = { ...session.live, seen: new Set(seen) };
 };
 
 /** In a window on a run's worktree, opens the terminal attached to that run, once. */

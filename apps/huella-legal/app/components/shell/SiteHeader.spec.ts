@@ -84,12 +84,16 @@ describe("site header", () => {
 
         await wrapper.find("[data-slot='toggle']").trigger("click");
 
-        const dialog = await vi.waitFor(() => {
-            const found = document.body.querySelector("[role='dialog']");
-            expect(found).not.toBeNull();
+        // The slideover is a lazy chunk, which CI's busy runner took nearly 3 s to load
+        const dialog = await vi.waitFor(
+            () => {
+                const found = document.body.querySelector("[role='dialog']");
+                expect(found).not.toBeNull();
 
-            return found;
-        });
+                return found;
+            },
+            { timeout: 5_000 },
+        );
 
         expect(dialog?.textContent).toContain("t(app.header.menu.title)");
         expect(document.getElementById(dialog!.getAttribute("aria-labelledby")!)?.textContent).toBe(

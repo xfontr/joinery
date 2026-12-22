@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
     runDescription,
+    runLimitMessage,
     runsByTicket,
+    seenAfter,
     ticketOfWorktree,
     unattendedWorking,
     worktreePath,
@@ -120,6 +122,23 @@ describe("unattendedWorking", () => {
         );
 
         expect(unattendedWorking(runs.values())).toBe(1);
+    });
+});
+
+describe("runLimitMessage", () => {
+    it("names the ticket, how many runs are going and the cap, in the singular for one", () => {
+        expect(runLimitMessage(753, 1, 1)).toBe(
+            "#753 not started: 1 unattended run is already going and joinery.maxRuns is 1. Run it anyway?",
+        );
+        expect(runLimitMessage(753, 2, 2)).toContain("2 unattended runs are already going");
+    });
+});
+
+describe("seenAfter", () => {
+    it("adds the opened run and forgets runs that no longer exist, so the list never grows", () => {
+        const runs = runsByTicket(list(session({ sessionId: "s1" })), MAIN);
+
+        expect(seenAfter(runs.values(), ["gone", "s1"], "s2")).toEqual(["s1", "s2"]);
     });
 });
 
