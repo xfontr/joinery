@@ -1,12 +1,8 @@
 import type { Libro } from "#layers/catalog/shared/types/Libro";
 import type { Directory } from "~/types/Directory";
-import type { DirectoryPerson } from "~/types/DirectoryPerson";
 import type { ShelfBook } from "~/types/ShelfBook";
 
 const NAMES = 2;
-
-const byFame = (a: DirectoryPerson, b: DirectoryPerson): number =>
-    (a.featured ?? Infinity) - (b.featured ?? Infinity);
 
 /** Every title, volumes first, each with how many protagonists it holds and its best-known names. */
 export const toShelf = ({ people }: Directory, libros: Libro[]): ShelfBook[] =>
@@ -17,7 +13,7 @@ export const toShelf = ({ people }: Directory, libros: Libro[]): ShelfBook[] =>
             ...toDirectoryBook(libro),
             people: inside.length,
             names: [...inside]
-                .sort(byFame)
+                .sort(byFeatured)
                 .slice(0, NAMES)
                 .map(({ name }) => name),
         };

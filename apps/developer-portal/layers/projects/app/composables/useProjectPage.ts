@@ -1,74 +1,64 @@
 import { areaLabel, folderOf } from "#layers/snapshot/shared/projectAreas.ts";
+import type { ComputedRef } from "vue";
 import type { PageTab } from "~/types/PageTab";
 import type { ProjectTab } from "~/types/ProjectTab";
 import type { ProjectTabRow } from "~/types/ProjectTabRow";
 
 const BUILT_IN = ["readme", "coverage", "deps", "issues"];
 
-/**
- * Everything a project page shows but its README, with the tabs other layers add through
- * `projectTabs`. Every read starts here and `ready` settles once the tabs' routes answer.
- */
-export const useProjectPage = () => {
+/** The built-in tabs and the ones other layers register through `projectTabs`, with their rows. */
+const useProjectTabs = () => {
     const { t } = useI18n();
+
     const { projectTabs = {} }: { projectTabs?: Record<string, ProjectTab | undefined> } =
         useAppConfig();
-    const registered = Object.entries(projectTabs).flatMap(([id, entry]) =>
-        entry
-            ? [
-                  {
-                      id,
-                      ...entry,
-                      label: t(`projectTabs.${id}.label`),
-                      empty: t(`projectTabs.${id}.empty`),
-                  },
-              ]
-            : [],
-    );
+
+    const registered = Object.entries(projectTabs)
+        .filter((tab): tab is [string, ProjectTab] => tab[1] !== undefined)
+        .map(([id, entry]) => ({
+            id,
+            ...entry,
+            label: t(`projectTabs.${id}.label`),
+            empty: t(`projectTabs.${id}.empty`),
+        }));
+
     const all = [
         ...BUILT_IN.map((id) => ({ id, label: t(`project.tabs.${id}`) })),
         ...registered.map(({ id, label }) => ({ id, label })),
     ];
 
-    const route = useRoute("projects-name");
-    const name = computed(() => String(route.params.name));
-    const tab = computed(() =>
-        all.some((item) => item.id === route.query.tab) ? String(route.query.tab) : "readme",
-    );
-
-    const { shown: read } = useIssues();
-    const extraReads = registered.map((entry) =>
+    const reads = registered.map((entry) =>
         useFetch<Record<string, ProjectTabRow[]>>(entry.rows, {
             key: `project-tab-${entry.id}`,
             default: () => ({}),
         }),
     );
-    const extraRows = extraReads.map((read) => read.data);
+
+    return { registered, all, reads, rows: reads.map((read) => read.data) };
+};
+
+/** The project's coverage totals and the outdated dependencies it uses. */
+const useProjectHealth = (root: ComputedRef<string | undefined>) => {
     const coverageSnapshot = coverageArtifact();
     const deps = depsArtifact();
 
-    const projects = projectsArtifact()?.projects ?? [];
-    const project = computed(() =>
-        projects.find((candidate) => folderOf(candidate.root) === name.value),
-    );
+    return {
+        coverage: computed(() =>
+            coverageSnapshot?.projects.find((item) => item.root === root.value),
+        ),
+        outdated: computed(
+            () =>
+                deps?.outdated?.filter((item) => item.dependents.includes(root.value ?? "")) ?? [],
+        ),
+    };
+};
 
-    const coverage = computed(() =>
-        coverageSnapshot?.projects.find((item) => item.root === project.value?.root),
-    );
-    const outdated = computed(
-        () =>
-            deps?.outdated?.filter((item) => item.dependents.includes(project.value?.root ?? "")) ??
-            [],
-    );
+/** The open issues labelled with the project's area, aged for the list. */
+const useProjectIssues = (area: ComputedRef<string>) => {
+    const { t } = useI18n();
+    const { shown: read } = useIssues();
 
-    const extra = computed(() => {
-        const index = registered.findIndex((entry) => entry.id === tab.value);
-        const entry = registered[index];
-        return entry ? { ...entry, items: extraRows[index]?.value[name.value] ?? [] } : null;
-    });
-
-    const area = computed(() => areaLabel(project.value?.root ?? `infrastructure/${name.value}`));
-    const issues = computed(() => ({
+    return computed(() => ({
         read: Boolean(read.value.fetchedAt),
         error: read.value.error,
         area: area.value,
@@ -76,6 +66,40 @@ export const useProjectPage = () => {
             .filter((issue) => issue.labels.includes(area.value))
             .map((issue) => ({ ...issue, age: shortAge(issue.updatedAt, t) })),
     }));
+};
+
+/**
+ * Everything a project page shows but its README, with the tabs other layers add through
+ * `projectTabs`. Every read starts here and `ready` settles once the tabs' routes answer.
+ */
+export const useProjectPage = () => {
+    const { registered, all, reads, rows: extraRows } = useProjectTabs();
+
+    const route = useRoute("projects-name");
+    const name = computed(() => String(route.params.name));
+
+    const tab = computed(() =>
+        all.some((item) => item.id === route.query.tab) ? String(route.query.tab) : "readme",
+    );
+
+    const projects = projectsArtifact()?.projects ?? [];
+
+    const project = computed(() =>
+        projects.find((candidate) => folderOf(candidate.root) === name.value),
+    );
+
+    const { coverage, outdated } = useProjectHealth(computed(() => project.value?.root));
+
+    const extra = computed(() => {
+        const index = registered.findIndex((entry) => entry.id === tab.value);
+        const entry = registered[index];
+
+        return entry ? { ...entry, items: extraRows[index]?.value[name.value] ?? [] } : null;
+    });
+
+    const issues = useProjectIssues(
+        computed(() => areaLabel(project.value?.root ?? `infrastructure/${name.value}`)),
+    );
 
     const counts = computed((): Partial<Record<string, number | string>> => ({
         coverage: coverage.value?.lines ? `${coverage.value.lines.pct}%` : undefined,
@@ -111,6 +135,6 @@ export const useProjectPage = () => {
         outdated,
         extra,
         issues,
-        ready: Promise.all(extraReads),
+        ready: Promise.all(reads),
     };
 };

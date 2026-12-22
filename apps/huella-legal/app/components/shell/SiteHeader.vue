@@ -124,7 +124,7 @@ interface Props {
     issn: string;
 }
 
-const props = defineProps<Props>();
+const { sections } = defineProps<Props>();
 
 const WIDE = "(min-width: 64rem)";
 
@@ -141,7 +141,7 @@ const jumpFromMenu = (event: MouseEvent, close?: () => void): void => {
 const homePath = computed(() => router.resolve({ name: "index" }).path);
 
 const menuSections = computed<NavigationMenuItem[]>(() =>
-    props.sections.map((section) =>
+    sections.map((section) =>
         section.children ? { ...section, type: "trigger" as const } : section,
     ),
 );
@@ -150,7 +150,7 @@ const wide = useMediaQuery(WIDE);
 const inlineSections = shallowRef<NavigationMenuItem[]>();
 
 watchEffect(() => {
-    if (wide.value || !inlineSections.value) inlineSections.value = props.sections;
+    if (wide.value || !inlineSections.value) inlineSections.value = sections;
 });
 
 const openSection = ref<string>("");

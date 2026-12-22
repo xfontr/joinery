@@ -43,6 +43,7 @@ const emit = defineEmits<{
 const alt = computed(() => (person.role ? `${person.name} · ${person.role}` : person.name));
 
 const GROW =
-    "hover:z-5 hover:shadow-[0_8px_24px_rgb(0_0_0/60%)] motion-safe:transition-transform motion-safe:duration-180 motion-safe:hover:scale-220";
+    "hover:z-5 hover:shadow-lift motion-safe:transition-transform motion-safe:duration-180 motion-safe:hover:scale-220";
+
 const STEADY = "hover:z-5 hover:outline-2 hover:-outline-offset-2 hover:outline-primary";
 </script>

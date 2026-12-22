@@ -27,11 +27,13 @@ export const prepare = (): void => {
     writeContext("changed-files.txt", `${changed.join("\n")}\n`);
 
     const relevant = changed.filter(isPublicSurface);
-    if (relevant.length === 0) {
+
+    if (!relevant.length) {
         skip(
             "The changed files do not touch a documented public surface.",
             "the deterministic eligibility gate found no documented public-surface change.",
         );
+
         return;
     }
 
@@ -40,10 +42,13 @@ export const prepare = (): void => {
         head,
         relevant.filter((file) => isText(base, head, file)),
     );
+
     writeContext("diff.patch", diff);
+
     if (diff.length > MAX_DIFF_CHARACTERS) {
         const size = `${diff.length} characters, above the ${MAX_DIFF_CHARACTERS}-character review bound.`;
         skip(`The relevant diff is ${size}`, `the relevant diff is ${size}`);
+
         return;
     }
 
@@ -51,15 +56,18 @@ export const prepare = (): void => {
         path,
         content: readRepoFile(path),
     }));
+
     const { text, truncated } = boundDocumentation(documents, MAX_DOCUMENTATION_CHARACTERS);
     writeContext("documentation.txt", text);
 
     setOutput("eligible", "true");
     setOutput("skip_reason", "");
+
     const bounds =
         truncated === 0
             ? "Documentation context is within bounds."
             : `Bounded ${truncated} of ${documents.length} documentation file(s) so every applicable file remains represented.`;
+
     summarise(`${HEADING}\nEligible: ${relevant.length} changed public-surface file(s). ${bounds}`);
 };
 
@@ -82,15 +90,19 @@ export const comment = (): void => {
             for (const id of plan.ids) removeOrResolve(repo, id);
             annotate("notice", "Focused documentation review completed with no drift detected.");
             summarise("Completed: no documentation drift detected.");
+
             return;
         }
+
         case "malformed": {
             annotate(
                 "warning",
                 "The advisory response did not match the expected format; no PR comment was posted.",
             );
+
             return;
         }
+
         case "post": {
             if (plan.update === undefined) createComment(repo, pr, plan.body);
             else updateComment(repo, plan.update, plan.body);

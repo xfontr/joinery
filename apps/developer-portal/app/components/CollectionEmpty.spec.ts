@@ -27,6 +27,7 @@ describe("CollectionEmpty", () => {
 
     it("points at the collect step only for records the collector reads", async () => {
         const collected = await mountSuspended(CollectionEmpty, { props: PROPS });
+
         const direct = await mountSuspended(CollectionEmpty, {
             props: { ...PROPS, collected: false },
         });

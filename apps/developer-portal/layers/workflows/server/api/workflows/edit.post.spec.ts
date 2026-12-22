@@ -6,6 +6,7 @@ const h3 = vi.hoisted(() => ({
     readBody: vi.fn(),
     getRequestHeader: vi.fn(),
 }));
+
 const workflows = vi.hoisted(() => ({ applyEdit: vi.fn() }));
 
 vi.mock("h3", () => h3);

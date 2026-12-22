@@ -14,6 +14,7 @@ describe("RuleSection", () => {
         const wrapper = await mountSuspended(RuleSection, {
             props: { id: "look", bodyParams: { steps: 6 }, to: "/agentic-workflows" },
         });
+
         const bare = await mountSuspended(RuleSection, { props: { id: "look" } });
 
         expect(wrapper.text()).toContain("Body with 6");

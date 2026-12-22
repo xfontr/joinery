@@ -24,9 +24,7 @@ interface Props {
     book: TestimonioBook;
 }
 
-const props = defineProps<Props>();
+const { book } = defineProps<Props>();
 
-const people = computed(() =>
-    props.book.peers.map(({ name, role, path }) => ({ name, role, to: path })),
-);
+const people = computed(() => book.peers.map(({ name, role, path }) => ({ name, role, to: path })));
 </script>

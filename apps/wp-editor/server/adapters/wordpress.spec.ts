@@ -80,6 +80,7 @@ describe("wordpress adapter", () => {
             username: "editora",
             applicationPassword: "ñandú 🔑",
         });
+
         await unicode.list("posts");
 
         expect(requests[0]?.headers.get("authorization")).toBe(

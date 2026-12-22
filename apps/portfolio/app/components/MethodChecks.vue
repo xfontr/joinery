@@ -42,9 +42,11 @@ const roundDown = (count: number): number => (count < 50 ? count : Math.floor(co
 const claimFor = (id: (typeof CHECKS)[number]["id"]): string => {
     if (id === "tests" && specs)
         return t("method.prove.checks.tests.claimCount", { count: roundDown(specs) });
+
     if (id === "lint" && rules) {
         return t("method.prove.checks.lint.claimCount", { count: roundDown(rules.enabled) });
     }
+
     return t(`method.prove.checks.${id}.claim`);
 };
 

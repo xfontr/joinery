@@ -22,6 +22,7 @@ const slots = (example: EnvLine[]): Map<string, EnvLine> => {
     for (const line of example.filter(isEntry)) slot.set(line.key, line);
     for (const line of example.filter(isCommented))
         if (!slot.has(line.key)) slot.set(line.key, line);
+
     return slot;
 };
 
@@ -56,8 +57,9 @@ export const syncEnv = (example: EnvLine[], env: EnvLine[]): Synced => {
         (line): line is Entry | Commented =>
             (isEntry(line) || (isCommented(line) && own.includes(line))) && !slot.has(line.key),
     );
-    if (leftover.length > 0) {
-        if (lines.length > 0 && lines.at(-1)?.trim() !== "") lines.push("");
+
+    if (leftover.length) {
+        if (lines.length && lines.at(-1)?.trim() !== "") lines.push("");
         lines.push(TRAILING_HEADER, ...leftover.flatMap(textOf));
     }
 
@@ -118,5 +120,5 @@ export const describeSync = (synced: Synced): string => {
             `dropped ${plural(synced.droppedComments, "comment line", "comment lines")} not in the example`,
     ].filter((part): part is string => typeof part === "string");
 
-    return parts.length > 0 ? parts.join("; ") : "order and comments matched to the example";
+    return parts.length ? parts.join("; ") : "order and comments matched to the example";
 };

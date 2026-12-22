@@ -25,6 +25,7 @@ export const wordpressCommentHandlers = (
 ): HttpHandler[] => [
     http.get(`${baseURL}/wp-json/wp/v2/comments`, ({ request }) => {
         const post = new URL(request.url).searchParams.get("post");
+
         const matches = post
             ? comments.filter((comment) => String(comment.post) === post)
             : comments;

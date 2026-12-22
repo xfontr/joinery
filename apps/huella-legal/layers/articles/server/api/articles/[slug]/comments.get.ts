@@ -5,6 +5,7 @@ import { getRoutePost } from "#layers/articles/server/services/routePost";
 
 export default defineEventHandler(async (event): Promise<ArticleComments> => {
     const entry = await getRoutePost(event);
+
     const [open, comments] = await Promise.all([
         isOpenForComments(event, entry.id),
         listComments(event, entry.id),

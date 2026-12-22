@@ -75,6 +75,7 @@ describe("decisionProblems", () => {
         const source = report(
             "issue: 37\nstatus: implemented\ndecision: superseded\nsupersededBy: 0099-ghost.md",
         );
+
         const [problem] = decisionProblems([{ ...WELL_FORMED, source }]);
 
         expect(problem?.message).toContain("isn't a filed decision");
@@ -84,6 +85,7 @@ describe("decisionProblems", () => {
         const source = report(
             "issue: 37\nstatus: implemented\ndecision: accepted\nsupersededBy: 0002-other.md",
         );
+
         const [problem] = decisionProblems([{ ...WELL_FORMED, source }]);
 
         expect(problem?.message).toContain("isn't `superseded`");

@@ -15,6 +15,7 @@ const plugin = (await import("./replayClick.client")).default;
 
 const hydrate = () => {
     let resolve = () => {};
+
     const nuxtApp = {
         hooks: { hookOnce: (_name: string, fn: () => void) => (resolve = fn) },
     };
@@ -25,6 +26,7 @@ const hydrate = () => {
 
 const pressed = () => {
     const onClick = vi.fn();
+
     const button = {
         isConnected: true,
         click: onClick,

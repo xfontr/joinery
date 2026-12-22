@@ -17,6 +17,7 @@ for (const { name, path, title } of LISTINGS) {
 
         expect(response?.status()).toBe(200);
         await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
+
         const headings = page
             .getByRole("main")
             .getByRole("listitem")
@@ -99,6 +100,7 @@ test("a format pill narrows the archive and marks itself current", async ({ page
 test.describe("the archive search", () => {
     const searchbox = (page: Page) =>
         page.getByRole("searchbox", { name: t("archiveSearch.label") });
+
     const articles = (page: Page) => page.getByRole("main").getByRole("article");
 
     test("submitting a query narrows the archive to the posts the site search finds, body included, and puts it in the URL", async ({

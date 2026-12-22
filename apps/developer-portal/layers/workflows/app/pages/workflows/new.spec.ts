@@ -263,6 +263,7 @@ const open = async (data: Workflows = templates()) => {
     serveEndpoint("/api/workflows", () => workflowIndex(data));
     const wrapper = await mountSuspended(Routed, { route: "/workflows/new" });
     await flushPromises();
+
     return wrapper;
 };
 
@@ -318,11 +319,13 @@ describe("new project wizard", () => {
 
     it("asks for pages on a template with page types and writes each as an extra of its type", async () => {
         const types = [{ id: "custom-page", stage: "build", title: "Custom page", complexity: 5 }];
+
         const data = assembleWorkflows(
             [{ file: "new-website.yaml", ok: true, value: { ...TEMPLATE, types } }],
             [],
             {},
         );
+
         const wrapper = await open(data);
 
         await button(wrapper, "Next")?.trigger("click");
@@ -374,6 +377,7 @@ describe("new project wizard", () => {
 
     it("keeps the ticket size in view on every step, priced for the features picked so far", async () => {
         const wrapper = await open();
+
         const size = (title: string) =>
             options(wrapper, "Ticket size")
                 .find((option) => option.text().startsWith(title))
@@ -395,6 +399,7 @@ describe("new project wizard", () => {
 
     it("maps only the blocks the picked features switch on, on the review step", async () => {
         const wrapper = await open();
+
         const mapped = () =>
             wrapper
                 .findAll("button[aria-pressed]")
@@ -439,6 +444,7 @@ describe("new project wizard", () => {
             ],
             {},
         );
+
         const wrapper = await open(data);
 
         await button(wrapper, "Next")?.trigger("click");
@@ -465,6 +471,7 @@ describe("new project wizard", () => {
             [],
             {},
         );
+
         const wrapper = await open(data);
 
         expect(
@@ -503,6 +510,7 @@ describe("new project wizard", () => {
         const blobs: Blob[] = [];
         vi.spyOn(URL, "createObjectURL").mockImplementation((blob) => {
             blobs.push(blob as Blob);
+
             return "blob:project";
         });
         vi.spyOn(URL, "revokeObjectURL").mockImplementation(() => {});

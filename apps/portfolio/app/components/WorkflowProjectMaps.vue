@@ -39,15 +39,15 @@
 </template>
 
 <script setup lang="ts">
-const { project } = defineProps<Props>();
-
-/** Wider than this, in the map's own units, a map gets the full width under its heading. */
-const WIDE = 800;
-
 interface Props {
     /** Show only this project's map, as a case study does; unset shows every map. */
     project?: string;
 }
+
+const { project } = defineProps<Props>();
+
+/** Wider than this, in the map's own units, a map gets the full width under its heading. */
+const WIDE = 800;
 
 const { t } = useI18n();
 const { data: projects } = await useWorkflowMaps();

@@ -6,8 +6,9 @@ export type TicketStatus =
 
 export const ticketStatus = (issue: SnapshotIssue): TicketStatus => {
     if (issue.state === "closed") return issue.reason === "not_planned" ? "dropped" : "done";
-    if (issue.branch || issue.pr || issue.activity.length > 0) return "in-flight";
+    if (issue.branch || issue.pr || issue.activity.length) return "in-flight";
     if (issue.blockedBy.some(({ open }) => open)) return "blocked";
+
     return issue.owner ? "waiting-on-you" : "ready";
 };
 
@@ -58,16 +59,16 @@ const SECTIONS = [
     ["blocked", "Blocked"],
 ] as const;
 
+export interface QueueGroup {
+    status: (typeof SECTIONS)[number][0];
+    tickets: { issue: SnapshotIssue; unblocks: number }[];
+}
+
 const HEADINGS = Object.fromEntries(SECTIONS) as Record<QueueGroup["status"], string>;
 
 /** The numbers of the tickets still holding `issue` back. */
 const openBlockers = (issue: SnapshotIssue): number[] =>
     issue.blockedBy.filter(({ open }) => open).map(({ number }) => number);
-
-export interface QueueGroup {
-    status: (typeof SECTIONS)[number][0];
-    tickets: { issue: SnapshotIssue; unblocks: number }[];
-}
 
 /** Every open-ticket queue, empty ones included, each most-unblocking first. */
 export const groupQueue = (issues: SnapshotIssue[]): QueueGroup[] => {
@@ -84,26 +85,24 @@ export const groupQueue = (issues: SnapshotIssue[]): QueueGroup[] => {
 
 /** The open tickets as printable sections; empty sections are left out. */
 export const describeQueue = (issues: SnapshotIssue[]): string[] =>
-    groupQueue(issues).flatMap(({ status, tickets }) =>
-        tickets.length === 0
-            ? []
-            : [
-                  `${HEADINGS[status]} (${tickets.length})`,
-                  ...tickets.map(({ issue, unblocks }) => {
-                      const tails = [
-                          issue.caps.length > 0 ? issue.caps.join(", ") : "no cap: label",
-                          unblocks > 0 ? `unblocks ${unblocks}` : "",
-                          status === "blocked"
-                              ? `by ${openBlockers(issue)
-                                    .map((number) => `#${number}`)
-                                    .join(" ")}`
-                              : "",
-                      ].filter(Boolean);
+    groupQueue(issues)
+        .filter(({ tickets }) => tickets.length > 0)
+        .flatMap(({ status, tickets }) => [
+            `${HEADINGS[status]} (${tickets.length})`,
+            ...tickets.map(({ issue, unblocks }) => {
+                const tails = [
+                    issue.caps.length ? issue.caps.join(", ") : "no cap: label",
+                    unblocks > 0 ? `unblocks ${unblocks}` : "",
+                    status === "blocked"
+                        ? `by ${openBlockers(issue)
+                              .map((number) => `#${number}`)
+                              .join(" ")}`
+                        : "",
+                ].filter(Boolean);
 
-                      return `  #${issue.number} ${issue.title} — ${tails.join(" · ")}`;
-                  }),
-              ],
-    );
+                return `  #${issue.number} ${issue.title} — ${tails.join(" · ")}`;
+            }),
+        ]);
 
 /** What `next --json` prints; infrastructure/vscode/src/domain/next.ts reads this shape, so change both together. */
 export interface NextReport {

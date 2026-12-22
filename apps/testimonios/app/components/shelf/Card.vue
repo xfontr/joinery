@@ -5,7 +5,8 @@
                 v-if="book.cover"
                 :picture="book.cover"
                 :sizes="COVER_FRAME"
-                class="max-h-full w-auto drop-shadow-[0_14px_16px_rgb(0_0_0/35%)] transition-transform duration-300 motion-safe:group-hover:-translate-y-1"
+                decorative
+                class="max-h-full w-auto drop-shadow-cover-md transition-transform duration-300 motion-safe:group-hover:-translate-y-1"
             />
         </span>
         <span class="mt-3 block font-serif text-entry text-highlighted group-hover:text-primary">
@@ -26,27 +27,24 @@ interface Props {
     book: ShelfBook;
 }
 
-const props = defineProps<Props>();
+const { book } = defineProps<Props>();
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
+const bookLabel = useBookLabel();
 
-const label = computed(() =>
-    [
-        props.book.number && `${t("books.number")} ${props.book.number}`,
-        props.book.people && t("shelf.people", props.book.people),
-    ]
-        .filter(Boolean)
-        .join(" · "),
-);
+// The shelf it sits on already names its series
+const label = computed(() => bookLabel({ number: book.number }, book.people || undefined));
 
 const names = computed(() => {
-    const { names: list, people } = props.book;
+    const { names: list, people } = book;
     const rest = people - list.length;
 
     if (!list.length) return "";
 
     return rest
         ? t("shelf.withMore", { names: list.join(", "), count: rest })
-        : t("shelf.with", { names: list.join(" y ") });
+        : t("shelf.with", {
+              names: new Intl.ListFormat(locale.value, { type: "conjunction" }).format(list),
+          });
 });
 </script>

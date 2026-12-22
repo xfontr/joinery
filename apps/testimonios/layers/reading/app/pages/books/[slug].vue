@@ -3,13 +3,11 @@
 </template>
 
 <script setup lang="ts">
-import type { Libro } from "#layers/catalog/shared/types/Libro";
-
 definePageMeta({ name: "book", path: "/obra/:slug/" });
 
 const route = useRoute();
 
-const libro = await useCatalogRead<Libro>(
+const libro = await useCatalogRead(
     () => `/api/obras/${(route.params as { slug: string }).slug}`,
     ({ title }) => title,
 );

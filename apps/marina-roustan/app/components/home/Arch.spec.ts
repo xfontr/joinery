@@ -19,6 +19,7 @@ describe("arch illustration", () => {
         const clipped = wrapper
             .findAll("g[clip-path]")
             .map((group) => group.attributes("clip-path"));
+
         const skies = wrapper.findAll("clipPath").map((sky) => `url(#${sky.attributes("id")})`);
 
         expect(clipped).toEqual(skies);

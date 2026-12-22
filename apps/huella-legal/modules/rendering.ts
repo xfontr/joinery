@@ -51,6 +51,7 @@ const listPostSlugs = async (vendor: VendorConfig): Promise<string[]> => {
         vendor,
         new OfetchHttpClient(ofetch.create({ baseURL: vendor.baseURL })),
     );
+
     const posts = await readAllPages((page) =>
         provider.listEntries("posts", { page, perPage: MAX_PER_PAGE }),
     );

@@ -28,7 +28,7 @@ interface Props {
     drawOnView?: boolean;
 }
 
-const props = withDefaults(defineProps<Props>(), { drawOnView: false });
+const { drawOnView } = defineProps<Props>();
 
 const RIDGES = [
     "M2 12a10 10 0 0 1 18-6",
@@ -45,7 +45,7 @@ const RIDGES = [
 const root = useTemplateRef("root");
 const visible = useElementVisibility(root, { once: true, threshold: 0.25 });
 
-const waiting = computed<boolean>(() => props.drawOnView && !visible.value);
+const waiting = computed<boolean>(() => drawOnView && !visible.value);
 </script>
 
 <style>

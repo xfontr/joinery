@@ -19,6 +19,7 @@ const getTranslations: Handler = async ({ req, json }) => {
     } catch (cause) {
         if (isMissingFile(cause))
             return json({ error: `Locale "${locale}" not found in "${project}"` }, HTTP_NOT_FOUND);
+
         return json(
             { error: `Locale "${locale}" in "${project}" could not be read` },
             HTTP_SERVER_ERROR,

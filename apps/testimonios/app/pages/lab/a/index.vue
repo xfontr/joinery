@@ -309,20 +309,26 @@ const all = ref(false);
 /** The A–Z index: every portrait, grouped under its first letter and filtered by the search. */
 const groups = computed(() => {
     const term = fold(indexQuery.value.trim());
+
     const matches = people
         .filter((person) => !term || fold(`${person.name} ${person.role}`).includes(term))
         .toSorted((first, second) => first.name.localeCompare(second.name, "es"));
+
     const byLetter = new Map<string, typeof people>();
+
     for (const person of matches) {
         const letter = fold(person.name).charAt(0).toUpperCase();
         byLetter.set(letter, [...(byLetter.get(letter) ?? []), person]);
     }
+
     return [...byLetter].map(([letter, list]) => ({ letter, people: list }));
 });
 
 const query = ref("");
+
 const found = computed(() => {
     const term = fold(query.value.trim());
+
     return term
         ? people.filter((person) => fold(`${person.name} ${person.role}`).includes(term))
         : people;

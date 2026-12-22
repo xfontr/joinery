@@ -1,6 +1,12 @@
-import type { Entry } from "@joinery/content";
-import type { Pagina } from "#layers/catalog/shared/types/Pagina";
+import type { Entry, SEO } from "@joinery/content";
 import { toSafeHtml } from "#layers/catalog/server/utils/safeHtml";
+
+export interface Pagina {
+    slug: string;
+    title: string;
+    html: string;
+    seo?: SEO;
+}
 
 export const toPagina = (entry: Entry): Pagina => ({
     slug: entry.slug,

@@ -44,6 +44,7 @@ const ROOT_ENV = fileURLToPath(new URL("../../../../../.env", import.meta.url));
 
 const chosenGb = (): string | undefined => {
     if (process.env[VARIABLE]) return process.env[VARIABLE];
+
     return existsSync(ROOT_ENV) ? parseEnv(readFileSync(ROOT_ENV, "utf8"))[VARIABLE] : undefined;
 };
 

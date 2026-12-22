@@ -9,6 +9,7 @@ for (const path of PAGES) {
         request,
     }) => {
         const html = await (await request.get(path)).text();
+
         const meta = (attribute: string, name: string) =>
             new RegExp(`<meta[^>]*${attribute}="${name}"[^>]*content="([^"]*)"`).exec(html)?.[1];
 
@@ -29,6 +30,7 @@ test("no two pages share a description", async ({ request }) => {
     const descriptions = await Promise.all(
         PAGES.map(async (path) => {
             const html = await (await request.get(path)).text();
+
             return /<meta[^>]*name="description"[^>]*content="([^"]*)"/.exec(html)?.[1];
         }),
     );

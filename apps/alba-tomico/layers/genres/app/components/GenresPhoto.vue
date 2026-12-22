@@ -13,11 +13,6 @@
 <script setup lang="ts">
 import type { Photo } from "#layers/genres/shared/types/Photo";
 
-const { photo, placeholder = false, decorative = false } = defineProps<Props>();
-// px wide; the browser's upscaling of something this small does the rest of the blur
-const PLACEHOLDER_WIDTH = 24;
-const PLACEHOLDER_BLUR = 6;
-
 interface Props {
     photo: Photo;
     sizes: string;
@@ -26,6 +21,11 @@ interface Props {
     /** An empty alt, for a photo whose link or caption already says what it is. */
     decorative?: boolean;
 }
+
+const { photo, placeholder = false, decorative = false } = defineProps<Props>();
+// px wide; the browser's upscaling of something this small does the rest of the blur
+const PLACEHOLDER_WIDTH = 24;
+const PLACEHOLDER_BLUR = 6;
 
 const $img = useImage();
 

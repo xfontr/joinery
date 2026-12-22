@@ -1,11 +1,3 @@
-/** Mirrors `NextReport` in infrastructure/scripts/src/workflow/domain/queue.ts; change both together. */
-export interface NextReport {
-    project: string;
-    milestone: string;
-    fileable: { id: string; title: string }[][];
-    queues: { status: QueueStatus; tickets: Ticket[] }[];
-}
-
 export type QueueStatus = "waiting-on-you" | "ready" | "in-flight" | "blocked";
 
 export interface Ticket {
@@ -17,8 +9,17 @@ export interface Ticket {
     blockedBy: number[];
 }
 
+/** Mirrors `NextReport` in infrastructure/scripts/src/workflow/domain/queue.ts; change both together. */
+export interface NextReport {
+    project: string;
+    milestone: string;
+    fileable: { id: string; title: string }[][];
+    queues: { status: QueueStatus; tickets: Ticket[] }[];
+}
+
 const isReport = (value: unknown): value is NextReport => {
     const report = value as Partial<NextReport> | null;
+
     return (
         typeof report?.project === "string" &&
         Array.isArray(report.fileable) &&
@@ -31,6 +32,7 @@ const isReport = (value: unknown): value is NextReport => {
 export const parseReport = (stdout: string): NextReport | { problem: string } => {
     try {
         const value: unknown = JSON.parse(stdout);
+
         return isReport(value) ? value : { problem: "workflow:next printed an unexpected shape" };
     } catch {
         return { problem: "workflow:next printed no JSON" };

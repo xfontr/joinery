@@ -64,6 +64,7 @@ describe("WorkflowTicketSizePicker", () => {
         const wrapper = await mountSuspended(WorkflowTicketSizePicker, {
             props: { modelValue: "fast" },
         });
+
         expect(wrapper.text()).toContain("Meant for AI-run projects");
     });
 

@@ -15,6 +15,7 @@ const docs = vi.hoisted(() => ({ entries: [] as { path: string; title: string }[
 
 mockNuxtImport("queryCollection", () => () => {
     const query = { select: () => query, all: () => Promise.resolve(docs.entries) };
+
     return query;
 });
 

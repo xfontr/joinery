@@ -70,6 +70,7 @@ describe("compareTagTables", () => {
             '{ sourceTag: "type:app"',
             '{ sourceTag: "type:domain", onlyDependOnLibsWithTags: [] },\n            { sourceTag: "type:app"',
         );
+
         const [finding] = compareTagTables(extra, README);
 
         expect(finding?.id).toBe("tag-table-undocumented");

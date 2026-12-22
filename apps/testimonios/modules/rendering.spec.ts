@@ -19,12 +19,15 @@ type Ignore = (route: string) => boolean;
 type RoutesHook = (context: { routes: Set<string> }) => Promise<void>;
 
 const BASE_URL = "http://wordpress.test";
+
 // One past WordPress's ceiling of 50 a page, so the slugs span two pages
 const INTERVIEWS = Array.from({ length: 51 }, (_, index) =>
     fakeEntry({ slug: `entrevistado-${index}` }),
 );
+
 const PROLOGUES = [fakeEntry({ slug: "prologuista" })];
 const OBRAS = [fakeEntry({ slug: "la-web-de-dios" })];
+
 // A volume page, the legal notice, and a draft the page shell assigns no template
 const PAGES = ["crisi-i-perspectiva", "aviso-legal", "elementor-pagina-30883"].map((slug) =>
     fakeEntry({ slug }),
@@ -41,6 +44,7 @@ const server = setupServer(
 
 const install = (options: Record<string, unknown> = {}) => {
     const hooks = new Map<string, RoutesHook>();
+
     const nuxt = {
         options: {
             dev: false,
@@ -100,6 +104,7 @@ describe("the rendering module", () => {
 
     it("prerenders only the listed routes but the home without a WordPress, so no page bakes in a failed read", () => {
         vi.stubEnv("NUXT_CONTENT_VENDOR_BASE_URL", "");
+
         const config: { prerender: { routes: string[]; ignore?: Ignore[] } } = {
             prerender: { routes: ["/", "/robots.txt"] },
         };

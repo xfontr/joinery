@@ -1,20 +1,7 @@
 <template>
     <article class="pb-16 sm:pb-24">
         <header class="site-wrap">
-            <nav :aria-label="$t('libro.crumbs')" class="pt-6 font-sans text-meta text-muted">
-                <ULink
-                    :to="{ name: 'nuestros-protagonistas' }"
-                    class="hover:text-primary hover:underline"
-                >
-                    {{ $t("nav.protagonists") }}
-                </ULink>
-                <template v-if="testimonio.book">
-                    <span aria-hidden="true" class="px-1.5">/</span>
-                    <ULink :to="testimonio.book.path" class="hover:text-primary hover:underline">
-                        {{ testimonio.book.title }}
-                    </ULink>
-                </template>
-            </nav>
+            <UBreadcrumb :items="crumbs" separator-icon="i-lucide-slash" class="pt-6" />
             <div
                 class="grid items-end gap-x-12 gap-y-4 border-b border-accented pt-6 pb-8 md:grid-cols-[minmax(0,1fr)_auto]"
             >
@@ -35,7 +22,7 @@
                     v-if="testimonio.body.format === 'html'"
                     :html="testimonio.body.html"
                 />
-                <div v-else class="max-w-[52ch]">
+                <div v-else class="max-w-measure">
                     <p class="mb-6 text-standfirst">{{ $t("testimonio.pdfLead") }}</p>
                     <UButton
                         :to="testimonio.body.url"
@@ -62,15 +49,22 @@ interface Props {
     testimonio: Testimonio;
 }
 
-const props = defineProps<Props>();
+const { testimonio } = defineProps<Props>();
 
 const { t } = useI18n();
 
+const crumbs = computed(() => [
+    { label: t("nav.protagonists"), to: { name: "nuestros-protagonistas" }, active: false },
+    ...(testimonio.book
+        ? [{ label: testimonio.book.title, to: testimonio.book.path, active: false }]
+        : []),
+]);
+
 const meta = computed(() =>
     [
-        t(`testimonio.kind.${props.testimonio.kind}`),
-        props.testimonio.writtenOn &&
-            t("testimonio.writtenOn", { date: formatLetterDate(props.testimonio.writtenOn) }),
+        t(`testimonio.kind.${testimonio.kind}`),
+        testimonio.writtenOn &&
+            t("testimonio.writtenOn", { date: formatLetterDate(testimonio.writtenOn) }),
     ]
         .filter(Boolean)
         .join(" · "),

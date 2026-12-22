@@ -28,6 +28,7 @@ const inAppAndLayers = (...globs: string[]) => globs.flatMap((glob) => [glob, `l
 const NODE_SPECS = inAppAndLayers(
     ...["shared", "server", "modules", "tools"].map((dir) => `${dir}/**/*.spec.ts`),
 );
+
 const NUXT_SPECS = inAppAndLayers("app/**/*.spec.ts");
 const LAYER_SOURCES = ["layers/*/{app,server,shared,modules}/**/*.ts", "layers/*/app/**/*.vue"];
 
@@ -44,11 +45,12 @@ const UNRUN_IGNORE = ["node_modules/**", "e2e/**", ".nuxt/**", ".output/**"];
 /** Throws on a spec no project includes, which would otherwise never run and say nothing. */
 const assertEverySpecRuns = (root: string, included: string[]): void => {
     const runs = new Set(globSync(included, { cwd: root }));
+
     const stray = globSync("**/*.spec.ts", { cwd: root, exclude: UNRUN_IGNORE }).filter(
         (path) => !runs.has(path),
     );
 
-    if (stray.length > 0) {
+    if (stray.length) {
         throw new Error(
             `No vitest project includes ${stray.join(", ")}; move it under app/, server/, shared/, modules/ or tools/, or list it in nodeSpecs.`,
         );
@@ -72,6 +74,7 @@ const withEnv = async <T>(vars: Record<string, string>, run: () => Promise<T>): 
 // Resolved from the app, so this runs the same copy its specs import `@nuxt/test-utils/runtime` from
 const defineNuxtProject = async (root: string, test: object) => {
     const entry = createRequire(join(root, "package.json")).resolve("@nuxt/test-utils/config");
+
     const { defineVitestProject } = (await import(
         pathToFileURL(entry).href
     )) as typeof import("@nuxt/test-utils/config");
@@ -80,6 +83,44 @@ const defineNuxtProject = async (root: string, test: object) => {
     // ERR_INTERNAL_ASSERTION as an unhandled rejection, which kills Vitest and Nx's plugin worker
     return withEnv({ JITI_MODULE_CACHE: "0" }, () => defineVitestProject({ root, test }));
 };
+
+const nuxtEnvironment = (root: string) => ({
+    nuxt: {
+        rootDir: root,
+        domEnvironment: "happy-dom",
+        overrides: {
+            // Nx loads this config to build its graph, and a boot into `.nuxt` leaves it
+            // without the tsconfigs `nuxt build`'s typecheck reads through tsconfig.json
+            buildDir: join(root, "node_modules/.cache/nuxt-vitest"),
+            // nuxt-seo-utils warns on that boot about test-utils' `ssr: false` otherwise
+            site: { indexable: false },
+            // Specs pin routes, not the path a deploy mounts the app under
+            app: { baseURL: "/" },
+        },
+    },
+});
+
+/** Specs that need no Nuxt boot, with Nuxt's own aliases set by hand. */
+const nodeProject = (
+    nodeConfig: ReturnType<typeof createNodeConfig>,
+    nodeTest: Omit<NonNullable<ReturnType<typeof createNodeConfig>["test"]>, "coverage">,
+    { root, nodeSpecs }: { root: string; nodeSpecs: string[] },
+) => ({
+    ...nodeConfig,
+    // Nuxt's own aliases, which `nuxt` specs get from the boot this project skips
+    resolve: {
+        alias: [
+            { find: /^#layers\//, replacement: join(root, "layers/") },
+            { find: /^~~\//, replacement: join(root, "/") },
+        ],
+    },
+    test: {
+        ...nodeTest,
+        name: "node",
+        setupFiles: [nodeTest.setupFiles ?? [], stubs].flat(),
+        include: [...NODE_SPECS, ...nodeSpecs],
+    },
+});
 
 /**
  * A `node` project for `server/`, `shared/`, `modules/` and `tools/`, and `nuxt` and
@@ -109,41 +150,13 @@ const createNuxtConfig = async ({
             blanks ? [blankMessages] : [],
             setupFiles,
         ].flat(),
-        environmentOptions: {
-            nuxt: {
-                rootDir: root,
-                domEnvironment: "happy-dom",
-                overrides: {
-                    // Nx loads this config to build its graph, and a boot into `.nuxt` leaves it
-                    // without the tsconfigs `nuxt build`'s typecheck reads through tsconfig.json
-                    buildDir: join(root, "node_modules/.cache/nuxt-vitest"),
-                    // nuxt-seo-utils warns on that boot about test-utils' `ssr: false` otherwise
-                    site: { indexable: false },
-                    // Specs pin routes, not the path a deploy mounts the app under
-                    app: { baseURL: "/" },
-                },
-            },
-        },
+        environmentOptions: nuxtEnvironment(root),
     });
+
     const nuxtProject = (test: object) => ({ ...nuxtBase, test: { ...nuxtBase.test, ...test } });
 
     const projects = [
-        {
-            ...nodeConfig,
-            // Nuxt's own aliases, which `nuxt` specs get from the boot this project skips
-            resolve: {
-                alias: [
-                    { find: /^#layers\//, replacement: join(root, "layers/") },
-                    { find: /^~~\//, replacement: join(root, "/") },
-                ],
-            },
-            test: {
-                ...nodeTest,
-                name: "node",
-                setupFiles: [nodeTest.setupFiles ?? [], stubs].flat(),
-                include: [...NODE_SPECS, ...nodeSpecs],
-            },
-        },
+        nodeProject(nodeConfig, nodeTest, { root, nodeSpecs }),
         nuxtProject({
             name: "nuxt",
             isolate: false,

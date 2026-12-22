@@ -5,6 +5,7 @@ const exec = vi.hoisted(() => ({ run: vi.fn() }));
 vi.mock("./exec.ts", () => ({
     assertNotFlagLike: (value: string, field: string) => {
         if (value.startsWith("-")) throw new Error(`${field} rejected`);
+
         return value;
     },
     run: exec.run,

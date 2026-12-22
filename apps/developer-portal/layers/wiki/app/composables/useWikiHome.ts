@@ -3,11 +3,11 @@ export const useWikiHome = () => {
     const wiki = useWiki();
     const sections = wiki.data;
 
-    const entries = computed(() =>
-        sections.value.flatMap((section) =>
-            section.groups.flatMap((group) => group.entries.map((entry) => entry.path)),
-        ),
-    );
+    const entries = computed(() => {
+        const groups = sections.value.flatMap((section) => section.groups);
+
+        return groups.flatMap((group) => group.entries.map((entry) => entry.path));
+    });
 
     return {
         sections,

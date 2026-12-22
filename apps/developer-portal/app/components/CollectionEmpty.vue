@@ -27,8 +27,6 @@
 </template>
 
 <script setup lang="ts">
-const { icon, folder, skill, each, collected = true } = defineProps<Props>();
-
 interface Props {
     icon: string;
     /** The folder the records live in, such as `docs/audits/`. */
@@ -40,4 +38,6 @@ interface Props {
     /** False for records read straight from the content collection, which no collect step reads. */
     collected?: boolean;
 }
+
+const { icon, folder, skill, each, collected = true } = defineProps<Props>();
 </script>

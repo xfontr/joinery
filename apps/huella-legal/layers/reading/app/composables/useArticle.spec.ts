@@ -32,6 +32,7 @@ const nuxt = vi.hoisted(() => ({
 
 mockNuxtImport("useCachedFetch", (original) => (...args: Parameters<typeof original>) => {
     nuxt.fetches.set(args[0] as string, args[1] as Record<string, unknown> | undefined);
+
     return original(...args);
 });
 
@@ -122,6 +123,7 @@ describe("useArticle", () => {
             const { transform } = nuxt.fetches.get("/api/authors") as {
                 transform: (authors: Facet<Author>[]) => Record<string, number>;
             };
+
             const author = fakeAuthor();
 
             expect(transform([{ value: author, count: 4 }])).toEqual({ [author.id]: 4 });

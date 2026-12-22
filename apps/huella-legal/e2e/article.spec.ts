@@ -69,6 +69,7 @@ test("relates the other posts in its category", async ({ page }) => {
     const siblings = POSTS.filter(
         (post) => post !== ARTICLE && post.terms[0]?.id === ARTICLE.terms[0]?.id,
     );
+
     const related = page.getByRole("region", { name: `También en ${ARTICLE.terms[0]?.name}` });
 
     await expect(related.locator("ol > li")).toHaveCount(Math.min(3, siblings.length));
@@ -83,6 +84,7 @@ test("opens a related post in place, with its own title", async ({ page }) => {
         .first()
         .getByRole("heading")
         .getByRole("link");
+
     const title = (await link.textContent())?.trim() ?? "";
 
     await link.click();

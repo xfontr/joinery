@@ -9,6 +9,7 @@ export const asText = (value: unknown): string | null => {
     if (typeof value === "number") return String(value);
     if (value instanceof Date && !Number.isNaN(value.getTime()))
         return value.toISOString().slice(0, 10);
+
     return null;
 };
 
@@ -22,6 +23,7 @@ export class Reader {
         if (fallback !== undefined) return fallback;
 
         this.problems.push(`${where} is missing \`${key}\``);
+
         return "";
     }
 
@@ -32,16 +34,24 @@ export class Reader {
         if (Array.isArray(value)) return value;
 
         this.problems.push(`${where}: \`${key}\` must be a list`);
+
         return [];
     }
 
     texts(raw: Raw, key: string, where: string): string[] {
-        return this.list(raw, key, where).flatMap((item) => {
+        const texts: string[] = [];
+
+        for (const item of this.list(raw, key, where)) {
             const value = asText(item);
-            if (value !== null) return [value];
-            this.problems.push(`${where}: \`${key}\` holds something that isn't text`);
-            return [];
-        });
+
+            if (value === null) {
+                this.problems.push(`${where}: \`${key}\` holds something that isn't text`);
+            } else {
+                texts.push(value);
+            }
+        }
+
+        return texts;
     }
 
     record(raw: Raw, key: string, where: string): Raw {
@@ -51,6 +61,7 @@ export class Reader {
         if (isRecord(value)) return value;
 
         this.problems.push(`${where}: \`${key}\` must be a mapping`);
+
         return {};
     }
 }

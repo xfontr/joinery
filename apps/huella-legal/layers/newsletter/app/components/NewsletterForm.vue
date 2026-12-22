@@ -82,9 +82,7 @@ interface Props {
     layout?: Layout;
 }
 
-const props = withDefaults(defineProps<Props>(), {
-    layout: "stacked",
-});
+const { layout = "stacked" } = defineProps<Props>();
 
 const LAYOUTS = {
     stacked: { row: "flex flex-col gap-3", block: true },
@@ -99,6 +97,7 @@ const { status, errors, send } = useNewsletter();
 
 const issueMessage = (issue: SubscriptionIssue): string =>
     t(`newsletterForm.email.errors.${issue}`);
+
 const schema = subscriptionSchema(issueMessage);
 
 const state = reactive<Subscription>({ email: "" });
@@ -122,6 +121,7 @@ const onInvalid = async (formErrors: readonly FormErrorWithId[]): Promise<void> 
 
     if (!input || matchMedia("(prefers-reduced-motion: reduce)").matches) {
         onError(formErrors);
+
         return;
     }
 
@@ -135,5 +135,5 @@ const onInvalid = async (formErrors: readonly FormErrorWithId[]): Promise<void> 
     announcement.value = required;
 };
 
-const arrangement = computed<LayoutRecipe>(() => LAYOUTS[props.layout]);
+const arrangement = computed<LayoutRecipe>(() => LAYOUTS[layout]);
 </script>

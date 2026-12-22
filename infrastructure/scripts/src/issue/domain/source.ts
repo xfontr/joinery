@@ -13,5 +13,6 @@ export const issueSource = ({
 }: IssueSourceInput): IssueSource => {
     if (knownOffline || (requestFailed && !online)) return "cache";
     if (requestFailed) return "auth-error";
+
     return "live";
 };

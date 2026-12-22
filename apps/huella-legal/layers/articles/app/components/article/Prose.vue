@@ -34,9 +34,9 @@ interface Props {
     image?: Asset;
 }
 
-const props = defineProps<Props>();
+const { image } = defineProps<Props>();
 
 const { citation, open, keepOpen, close } = useLawCard(useTemplateRef("prose"));
 
-const imageHeight = computed(() => coverHeight(props.image?.width, 16 / 9));
+const imageHeight = computed(() => coverHeight(image?.width, 16 / 9));
 </script>

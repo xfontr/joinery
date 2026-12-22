@@ -135,11 +135,13 @@ const {
     days,
     dayLabel,
 } = defineProps<Props>();
+
 const emit = defineEmits<{
     selectStage: [stage: string];
     select: [capability: string];
     clear: [];
 }>();
+
 const day = defineModel<number>("day", { required: true });
 
 defineSlots<{ summary?: () => unknown; aside?: () => unknown }>();
@@ -147,10 +149,12 @@ defineSlots<{ summary?: () => unknown; aside?: () => unknown }>();
 const term = ref("");
 
 const list = useTemplateRef("list");
+
 const pickStage = (stage: string) => {
     emit("selectStage", stage);
     list.value?.showStage(stage);
 };
+
 // The server has no saved choice, so the browser's copy is read only once hydration is done.
 const showActivity = useLocalStorage("workflow-activity", false, { initOnMounted: true });
 
@@ -164,6 +168,7 @@ const route = useRoute();
 const router = useRouter();
 
 const VIEWS = ["cards", "list", "map"] as const;
+
 const views = computed(() =>
     VIEWS.map((value) => ({ value, label: t(`workflowBoard.views.${value}`) })),
 );

@@ -11,6 +11,7 @@ const state = vi.hoisted(() => ({
     writes: [] as { path: string; value: unknown }[],
     originalExitCode: undefined as typeof process.exitCode,
 }));
+
 const fs = vi.hoisted(() => ({ mkdir: vi.fn(), writeFile: vi.fn() }));
 
 vi.mock("node:fs/promises", () => fs);
@@ -42,6 +43,7 @@ const projects = {
     generatedAt: "generated",
     projects: [{ name: "@joinery/ui", root: "packages/ui" }],
 };
+
 const coverage = { generatedAt: "generated", totals: null, report: false, projects: [] };
 
 const successfulCollectors = (): void => {
@@ -182,9 +184,11 @@ describe("collector entrypoint", () => {
             "badges.json",
             "manifest.json",
         ]);
+
         const manifest = state.writes[state.writes.length - 1]!.value as {
             artifacts: Record<string, { ok: boolean; error?: string }>;
         };
+
         expect(manifest.artifacts).toEqual({
             projects: { generatedAt: expect.any(String), ok: true },
             coverage: { generatedAt: expect.any(String), ok: true },

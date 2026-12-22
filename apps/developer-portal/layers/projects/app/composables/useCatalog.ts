@@ -6,7 +6,9 @@ export const useCatalog = () => {
     const readmesRead = useAsyncData("project-readmes", () =>
         queryCollection("docs").select("path", "title", "description").all(),
     );
+
     const readmes = readmesRead.data;
+
     const metrics = new Map(
         metricsArtifact()?.projects.map((project) => [project.name, project]) ?? [],
     );

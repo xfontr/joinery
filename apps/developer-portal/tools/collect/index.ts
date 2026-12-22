@@ -55,12 +55,14 @@ const step = async <T>(
     if (!result.ok) {
         run.artifacts[name] = { generatedAt: run.generatedAt, ok: false, error: result.error };
         printError(`✗ ${name} — ${result.error}`);
+
         return null;
     }
 
     await write(name, result.value);
     run.artifacts[name] = { generatedAt: run.generatedAt, ok: true };
     print(`✓ ${name} — ${summary(result.value)}`);
+
     return result.value;
 };
 
@@ -73,38 +75,9 @@ const collectProjects = async (generatedAt: string) => {
     return { ...graph, retired: retired.ok ? retired.value : [] };
 };
 
-const main = async (): Promise<void> => {
-    const run: Run = { generatedAt: new Date().toISOString(), artifacts: {} };
+/** Every artifact after the project graph; each fails on its own without stopping the rest. */
+const collectReports = async (run: Run, graph: Awaited<ReturnType<typeof collectProjects>>) => {
     const { generatedAt } = run;
-
-    await mkdir(SNAPSHOT_DIR, { recursive: true });
-
-    const [commit, branch] = await Promise.all([
-        git(["rev-parse", "--short", "HEAD"]).then((out) => out.trim()),
-        git(["rev-parse", "--abbrev-ref", "HEAD"]).then((out) => out.trim()),
-    ]);
-
-    const writeManifest = () =>
-        write("manifest", {
-            schemaVersion: SCHEMA_VERSION,
-            generatedAt,
-            commit,
-            branch,
-            artifacts: run.artifacts,
-        } satisfies Manifest);
-
-    const graph = await step(
-        run,
-        "projects",
-        () => collectProjects(generatedAt),
-        (value) => `${value.projects.length} projects`,
-    );
-
-    if (!graph) {
-        await writeManifest();
-        process.exitCode = 1;
-        return;
-    }
 
     const coverage = await step(
         run,
@@ -147,6 +120,45 @@ const main = async (): Promise<void> => {
         (value) =>
             `${Object.values(value.scripts).reduce((sum, item) => sum + item.runs, 0)} runs across ${Object.keys(value.scripts).length} scripts`,
     );
+
+    return { coverage, metrics, deps };
+};
+
+const main = async (): Promise<void> => {
+    const run: Run = { generatedAt: new Date().toISOString(), artifacts: {} };
+    const { generatedAt } = run;
+
+    await mkdir(SNAPSHOT_DIR, { recursive: true });
+
+    const [commit, branch] = await Promise.all([
+        git(["rev-parse", "--short", "HEAD"]).then((out) => out.trim()),
+        git(["rev-parse", "--abbrev-ref", "HEAD"]).then((out) => out.trim()),
+    ]);
+
+    const writeManifest = () =>
+        write("manifest", {
+            schemaVersion: SCHEMA_VERSION,
+            generatedAt,
+            commit,
+            branch,
+            artifacts: run.artifacts,
+        } satisfies Manifest);
+
+    const graph = await step(
+        run,
+        "projects",
+        () => collectProjects(generatedAt),
+        (value) => `${value.projects.length} projects`,
+    );
+
+    if (!graph) {
+        await writeManifest();
+        process.exitCode = 1;
+
+        return;
+    }
+
+    const { coverage, metrics, deps } = await collectReports(run, graph);
 
     await write("badges", toBadges({ deps, coverage, metrics }));
     await writeManifest();

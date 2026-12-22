@@ -33,6 +33,7 @@ const Subject = defineComponent({
     setup: () => {
         const root = ref<HTMLElement | null>(null);
         useReveal(root);
+
         return () => h("ul", { ref: root }, [h("li", { "data-reveal": "0" }, "Ansiedad")]);
     },
 });

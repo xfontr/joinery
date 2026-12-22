@@ -29,7 +29,9 @@ describe("directory card", () => {
             props: { author: { ...AUTHOR, avatar: undefined }, count: 1 },
             global,
         });
+
         const avatar = fakeAsset();
+
         const pictured = await mountSuspended(DirectoryCard, {
             props: { author: { ...AUTHOR, avatar }, count: 1 },
             global,

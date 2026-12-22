@@ -18,14 +18,14 @@ const closes = (text: string, quote: string): boolean => {
         if (text[index] === "\\") index++;
         else if (text[index] === quote) return true;
     }
+
     return false;
 };
 
 export const toLines = (text: string): string[] =>
     text === "" ? [] : text.replace(/\n$/, "").split("\n");
 
-export const render = (lines: string[]): string =>
-    lines.length === 0 ? "" : `${lines.join("\n")}\n`;
+export const render = (lines: string[]): string => (!lines.length ? "" : `${lines.join("\n")}\n`);
 
 const classify = (line: string): EnvLine | undefined => {
     if (line.trim() === "") return { kind: "blank", text: line };
@@ -50,12 +50,14 @@ const entryEnd = (
 
     let index = start;
     let joined = value;
+
     while (!closes(joined, quote)) {
         index++;
         if (index >= raw.length)
             return { problem: `${key} opens a ${quote} quote that never closes` };
         joined += `\n${raw[index]}`;
     }
+
     return { end: index };
 };
 
@@ -80,6 +82,7 @@ export const parseEnv = (text: string): Parsed => {
         }
 
         const entry = ENTRY.exec(line);
+
         if (!entry?.[1]) {
             return { problem: `line ${index + 1} is not KEY=value, a comment or blank` };
         }

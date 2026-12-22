@@ -1,5 +1,6 @@
 import { readdir, readFile } from "node:fs/promises";
 import { resolve } from "node:path";
+import { ifMissing } from "#layers/snapshot/server/utils/files.ts";
 import { parseDisables, summarizeLint } from "#layers/telemetry/shared/lintUsage.ts";
 import type { UsageArtifact } from "#layers/snapshot/shared/types/UsageArtifact.ts";
 import { summarize, summarizeTasks, windowStart } from "#layers/telemetry/shared/usage.ts";
@@ -19,7 +20,7 @@ const NOT_RECORDED = new Set(["shared", "usage"]);
 /** No log folder yet is the state of a repo nobody has committed a row in, so it reads as none. */
 const readLog = async (log: string): Promise<string[]> => {
     const dir = resolve(LOG_ROOT, log);
-    const files = await readdir(dir).catch(() => []);
+    const files = await readdir(dir).catch(ifMissing<string[]>([]));
 
     return Promise.all(
         files
@@ -39,8 +40,9 @@ const countDisables = async (files: string[]): Promise<Record<string, number>> =
     const sources = await Promise.all(
         files
             .filter((file) => !file.endsWith(".spec.ts"))
-            .map((file) => readFile(resolve(WORKSPACE_ROOT, file), "utf8").catch(() => "")),
+            .map((file) => readFile(resolve(WORKSPACE_ROOT, file), "utf8").catch(ifMissing(""))),
     );
+
     const counts: Record<string, number> = {};
 
     for (const rule of sources.flatMap(parseDisables)) counts[rule] = (counts[rule] ?? 0) + 1;
@@ -50,6 +52,7 @@ const countDisables = async (files: string[]): Promise<Record<string, number>> =
 
 export const collectUsage = async (generatedAt: string): Promise<UsageArtifact> => {
     const tracked = (await git(["ls-files", "--", "*.ts", "*.vue"])).split("\n").filter(Boolean);
+
     const [known, scriptLogs, lintLogs, taskLogs, enabled, disabled, ci] = await Promise.all([
         knownScripts(),
         readLog("scripts"),

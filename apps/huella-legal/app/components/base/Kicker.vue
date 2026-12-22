@@ -19,7 +19,7 @@ interface Props {
     muted?: boolean;
 }
 
-const props = withDefaults(defineProps<Props>(), { muted: false });
+const { muted } = defineProps<Props>();
 
-const toneClass = computed<string>(() => (props.muted ? "text-muted" : "text-secondary"));
+const toneClass = computed<string>(() => (muted ? "text-muted" : "text-secondary"));
 </script>

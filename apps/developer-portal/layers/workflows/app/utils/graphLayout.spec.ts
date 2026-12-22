@@ -12,6 +12,7 @@ const { template } = readTemplate({
         { id: "share", stage: "build", title: "Share", dependsOn: ["page"] },
     ],
 });
+
 const { project } = readProject({ id: "p", title: "P", template: "t", milestone: "P" });
 const { capabilities } = projectView(project, template, null);
 

@@ -28,6 +28,7 @@ const sendForm = async (entry: Entry = {}) => {
         attachTo: document.body,
         global: { stubs: { FormChallenge } },
     })) as VueWrapper;
+
     const { consent = true, ...typed } = { ...READER, ...entry };
 
     for (const [field, value] of Object.entries(typed))

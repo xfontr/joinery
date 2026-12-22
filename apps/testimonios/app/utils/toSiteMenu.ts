@@ -1,39 +1,55 @@
 import { BOOK_FIELDS, BOOK_SERIES } from "#layers/catalog/shared/constants";
 import type { Directory } from "~/types/Directory";
+import type { DirectoryPerson } from "~/types/DirectoryPerson";
 import type { SiteMenu } from "~/types/SiteMenu";
 
 const FACES = 8;
 const LATEST = 5;
 
-const numberOf = (number?: string): number => Number.parseInt(number ?? "", 10) || 0;
+type Portrayed = DirectoryPerson & Required<Pick<DirectoryPerson, "portrait">>;
 
-/** The header's panels from the directory: counts, a few known faces and the newest volumes. */
-export const toSiteMenu = ({ books, people }: Directory, titles: number): SiteMenu => {
-    const inBook = (slug: string): number =>
-        people.filter((person) => person.books.includes(slug)).length;
+const isFeaturedFace = (person: DirectoryPerson): person is Portrayed =>
+    person.featured !== undefined && Boolean(person.portrait);
+
+const facesOf = (people: DirectoryPerson[]): SiteMenu["faces"] => {
+    const best = people.filter(isFeaturedFace).sort(byFeatured).slice(0, FACES);
+
+    return best.map(({ name, role, to, portrait }) => ({ name, role, to, portrait }));
+};
+
+const latestOf = ({ books, people }: Directory): SiteMenu["latest"] => {
+    // `books` keeps the collection's order, earliest first
+    const newest = books
+        .filter(({ series, cover }) => series === "TH" && cover)
+        .toReversed()
+        .slice(0, LATEST);
+
+    return newest.map((book) => ({
+        ...book,
+        people: people.filter((person) => person.books.includes(book.slug)).length,
+    }));
+};
+
+/** The header's panels from every interview and prologue: a few known faces and the newest volumes. */
+export const toSiteMenu = (
+    directory: Directory,
+    totals: Pick<SiteMenu, "people" | "titles">,
+): SiteMenu => {
+    const { books } = directory;
+
+    const fields = BOOK_FIELDS.map((field) => ({
+        field,
+        books: books.filter((book) => book.field === field).length,
+    }));
 
     return {
-        people: people.length,
-        titles,
-        faces: people
-            .filter(({ featured, portrait }) => featured !== undefined && portrait)
-            .sort((a, b) => (a.featured ?? 0) - (b.featured ?? 0))
-            .slice(0, FACES)
-            .flatMap(({ name, role, to, portrait }) =>
-                portrait ? [{ name, role, to, portrait }] : [],
-            ),
-        fields: BOOK_FIELDS.map((field) => ({
-            field,
-            books: books.filter((book) => book.field === field).length,
-        })).filter(({ books: count }) => count),
+        ...totals,
+        faces: facesOf(directory.people),
+        fields: fields.filter(({ books: count }) => count),
         series: BOOK_SERIES.map((series) => ({
             series,
             books: books.filter((book) => book.series === series).length,
         })),
-        latest: books
-            .filter(({ series, cover }) => series === "TH" && cover)
-            .sort((a, b) => numberOf(b.number) - numberOf(a.number))
-            .slice(0, LATEST)
-            .map((book) => ({ ...book, people: inBook(book.slug) })),
+        latest: latestOf(directory),
     };
 };

@@ -1,12 +1,8 @@
-import {
-    existsSync,
-    readdirSync,
-    readFileSync,
-    statSync,
-    writeFileSync,
-    type Dirent,
-} from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync, type Dirent } from "node:fs";
+import { parse } from "yaml";
 import { at, git, repoRoot } from "../../shared/adapters/git.ts";
+import { frontmatterOf } from "../../shared/domain/frontmatter.ts";
+import { unlessMissing } from "../../shared/errors.ts";
 import { PROJECT_ROOTS } from "../../shared/domain/layout.ts";
 import { helperScripts, type Doc, type ProjectScripts } from "../domain/capabilities.ts";
 import { BOUNDARIES_PATH, type ProjectManifest } from "../domain/readme.ts";
@@ -18,45 +14,53 @@ const readJson = (path: string): Record<string, unknown> =>
 
 const scriptNames = (pkg: Record<string, unknown>): string[] => Object.keys(pkg.scripts ?? {});
 
-const entriesIn = (path: string, keep: (entry: Dirent) => boolean): string[] => {
-    try {
-        return readdirSync(path, { withFileTypes: true })
-            .filter(keep)
-            .map((entry) => entry.name);
-    } catch {
-        return [];
-    }
-};
+const entriesIn = (path: string, keep: (entry: Dirent) => boolean): string[] =>
+    unlessMissing(() => readdirSync(path, { withFileTypes: true }), [])
+        .filter(keep)
+        .map((entry) => entry.name);
 
 const dirsIn = (path: string): string[] => entriesIn(path, (entry) => entry.isDirectory());
 
 const filesIn = (path: string): string[] => entriesIn(path, (entry) => entry.isFile());
 
-const nameField = (text: string): string | undefined =>
-    /^name:[^\S\n]*(\S.*)$/m.exec(text)?.[1]?.trim();
+const nameOf = (fields: Record<string, unknown>): string | undefined =>
+    typeof fields.name === "string" ? fields.name : undefined;
 
 export const rootScripts = (): string[] => scriptNames(readJson(at("package.json")));
 
-export const projectManifests = (): (ProjectManifest & { scripts: string[] })[] =>
-    PROJECT_ROOTS.flatMap((top) =>
-        dirsIn(at(top)).flatMap((dir) => {
-            try {
-                const pkg = readJson(at(top, dir, "package.json"));
-                const nx = (pkg.nx ?? {}) as { tags?: string[] };
-                return [
-                    {
-                        root: `${top}/${dir}`,
-                        name: String(pkg.name),
-                        description: typeof pkg.description === "string" ? pkg.description : "",
-                        tags: nx.tags ?? [],
-                        scripts: scriptNames(pkg),
-                    },
-                ];
-            } catch {
-                return [];
-            }
-        }),
-    );
+type ScriptedManifest = ProjectManifest & { scripts: string[] };
+
+const readManifest = (top: string, dir: string): ScriptedManifest | undefined => {
+    try {
+        const pkg = readJson(at(top, dir, "package.json"));
+        const nx = (pkg.nx ?? {}) as { tags?: string[] };
+
+        return {
+            root: `${top}/${dir}`,
+            name: String(pkg.name),
+            description: typeof pkg.description === "string" ? pkg.description : "",
+            tags: nx.tags ?? [],
+            scripts: scriptNames(pkg),
+        };
+        // eslint-disable-next-line joinery/no-silent-catch -- a folder with no or a malformed package.json isn't a project, and one can't break the map
+    } catch {
+        return undefined;
+    }
+};
+
+export const projectManifests = (): ScriptedManifest[] => {
+    const manifests: ScriptedManifest[] = [];
+
+    for (const top of PROJECT_ROOTS) {
+        for (const dir of dirsIn(at(top))) {
+            const manifest = readManifest(top, dir);
+
+            if (manifest) manifests.push(manifest);
+        }
+    }
+
+    return manifests;
+};
 
 export const projectScripts = (): ProjectScripts[] =>
     projectManifests().map(({ root, name, scripts }) => ({
@@ -76,23 +80,18 @@ export const workflowFiles = (): { file: string; name: string }[] =>
         .filter((file) => file.endsWith(".yml") || file.endsWith(".yaml"))
         .map((file) => ({
             file,
-            name: nameField(read(at(".github", "workflows", file))) ?? file,
+            name:
+                nameOf(parse(read(at(".github", "workflows", file))) as Record<string, unknown>) ??
+                file,
         }));
 
 const skillsUnder = (dir: string): { source: string; name: string }[] =>
     dirsIn(at(dir))
         .map((skill) => `${dir}/${skill}/SKILL.md`)
-        .filter((source) => {
-            try {
-                statSync(at(source));
-                return true;
-            } catch {
-                return false;
-            }
-        })
+        .filter((source) => existsSync(at(source)))
         .map((source) => ({
             source,
-            name: nameField(read(at(source))) ?? source,
+            name: nameOf(frontmatterOf(read(at(source)), source)) ?? source,
         }));
 
 export const skillFiles = (): { source: string; name: string }[] => skillsUnder(".claude/skills");
@@ -116,13 +115,7 @@ export const docs = (): Doc[] =>
         )
         .map((path) => ({ path, text: read(at(path)) }));
 
-export const readMap = (): string => {
-    try {
-        return read(at(MAP_PATH));
-    } catch {
-        return "";
-    }
-};
+export const readMap = (): string => unlessMissing(() => read(at(MAP_PATH)), "");
 
 export const writeMap = (markdown: string): void => writeFileSync(at(MAP_PATH), markdown);
 

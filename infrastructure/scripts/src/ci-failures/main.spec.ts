@@ -29,6 +29,7 @@ const ACTIONS_FAILURE = check({
     state: "FAILURE",
     link: "https://github.com/owner/repo/actions/runs/1/job/2",
 });
+
 const SONAR_FAILURE = check({
     name: "SonarCloud",
     bucket: "fail",

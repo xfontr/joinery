@@ -82,6 +82,7 @@ const milestoneNumber = (title: string): number => {
             `No milestone called "${title}" on GitHub; \`pnpm workflow:setup\` creates it.`,
         );
     }
+
     return found;
 };
 
@@ -168,6 +169,7 @@ const boardNumber = (): string => {
 
     if (!found) throw new ExpectedError(`No project board called "${BOARD}" for ${repoOwner()}.`);
     board = found;
+
     return found;
 };
 
@@ -206,10 +208,11 @@ export const createTicket = ({
         "--project",
         BOARD,
         ...labels.flatMap((label) => ["--label", assertNotFlagLike(label, "label")]),
-        ...(blockedBy.length > 0 ? ["--blocked-by", blockedBy.join(",")] : []),
+        ...(blockedBy.length ? ["--blocked-by", blockedBy.join(",")] : []),
     ).trim();
 
     if (complexity !== null) setComplexity(url, complexity);
+
     return url;
 };
 

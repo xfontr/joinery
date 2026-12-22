@@ -2,6 +2,7 @@ import { linkSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:
 import { join } from "node:path";
 import { capture } from "../../shared/adapters/exec.ts";
 import { git } from "../../shared/adapters/git.ts";
+import { unlessMissing } from "../../shared/errors.ts";
 import { parseHolder, type Holder } from "../domain/lock.ts";
 
 export const lockPath = (): string =>
@@ -10,16 +11,15 @@ export const lockPath = (): string =>
 const codeOf = (error: unknown): string | undefined => (error as NodeJS.ErrnoException).code;
 
 const readHolder = (path: string): Holder | undefined => {
-    try {
-        return parseHolder(readFileSync(path, "utf8"));
-    } catch {
-        return undefined;
-    }
+    const text = unlessMissing(() => readFileSync(path, "utf8"), undefined);
+
+    return text === undefined ? undefined : parseHolder(text);
 };
 
 /** Matches the command too, since the system hands a dead run's pid to an unrelated process. */
 const isRunning = ({ pid }: Holder): boolean => {
     const { status, stdout } = capture("ps", ["-p", String(pid), "-o", "command="]);
+
     return status === 0 && stdout.includes("src/tasks/index.ts");
 };
 
@@ -29,6 +29,7 @@ const claim = (path: string, self: Holder): boolean => {
 
     try {
         linkSync(draft, path);
+
         return true;
     } catch (error) {
         if (codeOf(error) === "EEXIST") return false;

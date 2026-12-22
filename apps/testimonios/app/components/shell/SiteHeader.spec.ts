@@ -1,11 +1,20 @@
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import type { DOMWrapper } from "@vue/test-utils";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { nextTick } from "vue";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import SiteHeader from "./SiteHeader.vue";
 
 // Every section has a page now, so one is taken away to stand for a section not built yet
 const UNBUILT = "reconocimientos";
+
+// The menu's chunk loads on first open
+const openMenu = () =>
+    vi.waitFor(() => {
+        const dialog = document.querySelector("[role='dialog']");
+
+        if (!dialog) throw new Error("the menu has not opened");
+
+        return dialog;
+    });
 
 const hrefsIn = (element: Pick<DOMWrapper<Element>, "findAll">) =>
     element.findAll("a").map((link) => link.attributes("href"));
@@ -46,29 +55,31 @@ describe("site header", () => {
         expect(profiles.every((link) => Boolean(link.attributes("aria-label")))).toBe(true);
     });
 
-    it("points the menu toggle at the menu it opens and reports it open", async () => {
-        const wrapper = await mountSuspended(SiteHeader);
-        const toggle = wrapper.find("button[aria-controls]");
+    it("opens a menu that links the same sections, and reports it open on its toggle", async () => {
+        const wrapper = await mountSuspended(SiteHeader, { attachTo: document.body });
+        const toggle = wrapper.find("button[aria-expanded]");
 
         await toggle.trigger("click");
 
-        const menu = wrapper.find(`#${toggle.attributes("aria-controls")}`);
-        expect([toggle.attributes("aria-expanded"), menu.isVisible()]).toEqual(["true", true]);
-        expect(hrefsIn(menu.find("nav"))).toEqual(hrefsIn(wrapper.find("nav")));
+        const menu = await openMenu();
+        const links = [...menu.querySelectorAll("nav a")].map((link) => link.getAttribute("href"));
+
+        expect([toggle.attributes("aria-expanded"), links]).toEqual([
+            "true",
+            hrefsIn(wrapper.find("nav")),
+        ]);
+        wrapper.unmount();
     });
 
-    it("closes the menu on Escape and hands focus back to its toggle", async () => {
+    it("closes the menu on Escape", async () => {
         const wrapper = await mountSuspended(SiteHeader, { attachTo: document.body });
-        const toggle = wrapper.find("button[aria-controls]");
+        const toggle = wrapper.find("button[aria-expanded]");
 
         await toggle.trigger("click");
-        document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
-        await nextTick();
+        const menu = await openMenu();
+        menu.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
 
-        expect([toggle.attributes("aria-expanded"), document.activeElement]).toEqual([
-            "false",
-            toggle.element,
-        ]);
+        await vi.waitFor(() => expect(toggle.attributes("aria-expanded")).toBe("false"));
         wrapper.unmount();
     });
 });

@@ -30,6 +30,7 @@ export const serveStatic = ({ dir, base = "/", trailingSlash }: StaticSite): Ser
 
         if (!url.startsWith(base)) {
             response.writeHead(302, { location: base }).end();
+
             return;
         }
 

@@ -49,12 +49,15 @@ const nearestReadme = (
         if (exists(candidate)) return candidate;
         if (dir === root) break;
     }
+
     const projectReadme = posix.join(root, "README.md");
+
     return exists(projectReadme) ? projectReadme : undefined;
 };
 
 const ancestorsOf = (file: string): string[] => {
     const dirs: string[] = [];
+
     for (let dir = posix.dirname(file); ; dir = posix.dirname(dir)) {
         dirs.push(dir);
         if (dir === ".") return dirs;
@@ -75,6 +78,7 @@ export const documentationPaths = (
     }
 
     paths.add("CLAUDE.md");
+
     for (const file of changedFiles) {
         for (const dir of ancestorsOf(file)) {
             const candidate = posix.join(dir, "CLAUDE.md");
@@ -103,17 +107,20 @@ const allowances = (lengths: number[], budget: number): number[] => {
     let remaining = budget;
     let open = lengths.map((length, index) => ({ index, length }));
 
-    while (open.length > 0) {
+    while (open.length) {
         const share = Math.floor(remaining / open.length);
         const fitting = open.filter((entry) => entry.length <= share);
-        if (fitting.length === 0) {
+
+        if (!fitting.length) {
             for (const entry of open) allowed[entry.index] = share;
             break;
         }
+
         for (const entry of fitting) {
             allowed[entry.index] = entry.length;
             remaining -= entry.length;
         }
+
         open = open.filter((entry) => entry.length > share);
     }
 
@@ -128,18 +135,22 @@ export const boundDocumentation = (
         (total, document) => total + headerOf(document.path).length + TRUNCATION_MARKER.length,
         Math.max(0, documents.length - 1) * SEPARATOR.length,
     );
+
     const allowed = allowances(
         documents.map((document) => document.content.length),
         Math.max(0, maxCharacters - fixed),
     );
 
-    let truncated = 0;
+    const truncated = documents.filter(
+        (document, index) => document.content.length > (allowed[index] ?? 0),
+    ).length;
+
     const text = documents
         .map((document, index) => {
             const header = headerOf(document.path);
             const allowance = allowed[index] ?? 0;
             if (document.content.length <= allowance) return header + document.content;
-            truncated += 1;
+
             return header + document.content.slice(0, allowance) + TRUNCATION_MARKER;
         })
         .join(SEPARATOR);

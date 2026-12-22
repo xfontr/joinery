@@ -56,6 +56,7 @@ export const useFormPost = <
 
         if (errors.value.length) {
             status.value = "invalid";
+
             return;
         }
 

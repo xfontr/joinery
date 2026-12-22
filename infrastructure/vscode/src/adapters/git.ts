@@ -4,6 +4,7 @@ import { run, type Outcome } from "./run.ts";
 /** The checked-out branch, or an empty string on a detached head or outside a repo. */
 export const currentBranch = async (root: string): Promise<string> => {
     const outcome = await run("git", ["branch", "--show-current"], root);
+
     return outcome.ok ? outcome.stdout.trim() : "";
 };
 
@@ -14,6 +15,7 @@ export const mainCheckout = async (root: string): Promise<string> => {
         ["rev-parse", "--path-format=absolute", "--git-common-dir"],
         root,
     );
+
     return outcome.ok ? dirname(outcome.stdout.trim()) : root;
 };
 

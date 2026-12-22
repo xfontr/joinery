@@ -15,11 +15,13 @@ const TRIES_PER_KIND = 3;
 
 const isOn = (entry: Linter.RuleEntry | undefined): boolean => {
     const severity = Array.isArray(entry) ? entry[0] : entry;
+
     return severity !== undefined && severity !== 0 && severity !== "off";
 };
 
 const projectOf = (file: string): string | undefined => {
     const [root, name] = file.split("/");
+
     return root && name ? `${root}/${name}` : undefined;
 };
 
@@ -29,6 +31,7 @@ const rulesOf = async (project: string, files: string[]): Promise<string[]> => {
 
     const eslint = new ESLint({ cwd });
     const samples = KINDS.flatMap((kind) => files.filter(kind).slice(0, TRIES_PER_KIND));
+
     const configs = (await Promise.all(
         samples.map((file) => eslint.calculateConfigForFile(resolve(WORKSPACE_ROOT, file))),
     )) as (Linter.Config | undefined)[];
@@ -46,13 +49,17 @@ const rulesOf = async (project: string, files: string[]): Promise<string[]> => {
  */
 export const enabledRules = async (trackedFiles: string[]): Promise<string[]> => {
     const byProject = new Map<string, string[]>();
+
     for (const file of trackedFiles) {
         const project = projectOf(file);
         if (project) byProject.set(project, [...(byProject.get(project) ?? []), file]);
     }
 
     const rules = await Promise.all(
-        [...byProject].map(([project, files]) => rulesOf(project, files).catch(() => [])),
+        [...byProject].map(([project, files]) =>
+            // eslint-disable-next-line joinery/no-silent-catch -- documented above: one broken config can't fail the snapshot
+            rulesOf(project, files).catch(() => []),
+        ),
     );
 
     return [...new Set(rules.flat())].sort((a, b) => a.localeCompare(b));

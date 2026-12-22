@@ -1,9 +1,9 @@
 import type { Term } from "@joinery/content";
-import { VOLUME_PAGES } from "#layers/catalog/shared/constants";
+import { VOLUMES } from "#layers/catalog/shared/constants";
 import type { Volumen } from "#layers/catalog/shared/types/Volumen";
 
-const PAGE_OF_TERM = new Map(
-    Object.entries(VOLUME_PAGES).flatMap(([page, terms]) => terms.map((term) => [term, page])),
+const PAGE_OF_TERM = new Map<string, string>(
+    Object.entries(VOLUMES).flatMap(([page, { terms }]) => terms.map((term) => [term, page])),
 );
 
 export const toVolumen = ({ slug, name }: Term): Volumen => {

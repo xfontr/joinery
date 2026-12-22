@@ -60,10 +60,14 @@ const { reference } = defineProps<Props>();
 
 defineEmits<{ "update:open": [open: boolean]; enter: []; leave: [] }>();
 
-const { data: article, error } = useCachedFetch<LawArticle>(
-    () => `/api/laws/${reference.dataset.law}`,
-    { server: false, lazy: true },
-);
+// `data-law` holds `<boeId>/<anchor>`, split so the path matches the route's two params
+const lawPath = () => {
+    const [law, article] = (reference.dataset.law ?? "").split("/");
+
+    return `/api/laws/${law}/${article}` as const;
+};
+
+const { data: article, error } = useCachedFetch(lawPath, { server: false, lazy: true });
 
 // The reader is mid-sentence: the card must never take the focus from the citation
 const keepFocus = (event: Event): void => event.preventDefault();

@@ -37,7 +37,9 @@
 <script setup lang="ts">
 const SPOTIFY_POST =
     "https://portal.spotify.com/blog/portal-by-spotify-cut-my-claude-code-token-usage-by-90";
+
 const STORY = ["playground", "tooling", "workflows", "apps"] as const;
+
 const STORY_LINKS = {
     playground: { "Nx boundaries": portalUrl("/graph") },
     tooling: {

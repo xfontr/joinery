@@ -3,7 +3,7 @@ import { copyFileSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { expect, test as base } from "@joinery/configs/playwright/utils/test";
-import { VOLUME_PAGES } from "../layers/catalog/shared/constants";
+import { VOLUMES } from "../layers/catalog/shared/constants";
 
 const REDIRECTS = join(import.meta.dirname, "../public/_redirects");
 const WRANGLER = join(import.meta.dirname, "../node_modules/.bin/wrangler");
@@ -31,7 +31,7 @@ const MOVED_TO_UNFAKED: [from: string, to: string][] = [
     ["/obra/biografies-emprenedores/", "/biografies-emprenedores-1/"],
     ["/obra/biografies-emprenedores-1/", "/biografies-emprenedores-1/"],
     ["/test/", "/biografies-emprenedores-2/"],
-    ...Object.entries(VOLUME_PAGES).flatMap(([page, terms]) =>
+    ...Object.entries(VOLUMES).flatMap(([page, { terms }]) =>
         terms.map((term): [string, string] => [`/volumen/${term}/`, `/${page}/`]),
     ),
 ];

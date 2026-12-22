@@ -17,12 +17,36 @@ const readReuse = (reader: Reader, raw: unknown, where: string): Capability["reu
     reader.problems.push(
         `${where}: \`reuse.plan: ${plan || "(missing)"}\` isn't one of ${REUSE_PLANS.join(", ")}`,
     );
+
     return null;
+};
+
+const readComplexity = (reader: Reader, raw: unknown, where: string): number | null => {
+    if (typeof raw === "number" && (COMPLEXITY_SCALE as readonly number[]).includes(raw))
+        return raw;
+
+    if (raw !== undefined) {
+        reader.problems.push(
+            `${where}: \`complexity: ${JSON.stringify(raw)}\` isn't one of ${COMPLEXITY_SCALE.join(", ")}`,
+        );
+    }
+
+    return null;
+};
+
+const readKind = (reader: Reader, raw: unknown, where: string): Kind => {
+    const kind = asText(raw) ?? "build";
+    if ((KINDS as readonly string[]).includes(kind)) return kind as Kind;
+
+    reader.problems.push(`${where}: \`kind: ${kind}\` isn't one of ${KINDS.join(", ")}`);
+
+    return "build";
 };
 
 export const readCapability = (reader: Reader, raw: unknown, index: number): Capability | null => {
     if (!isRecord(raw)) {
         reader.problems.push(`capability #${index + 1} isn't a mapping`);
+
         return null;
     }
 
@@ -38,23 +62,8 @@ export const readCapability = (reader: Reader, raw: unknown, index: number): Cap
     }
 
     const reuse = readReuse(reader, raw.reuse, where);
-    const complexity =
-        typeof raw.complexity === "number" &&
-        (COMPLEXITY_SCALE as readonly number[]).includes(raw.complexity)
-            ? raw.complexity
-            : null;
-
-    if (raw.complexity !== undefined && complexity === null) {
-        reader.problems.push(
-            `${where}: \`complexity: ${JSON.stringify(raw.complexity)}\` isn't one of ${COMPLEXITY_SCALE.join(", ")}`,
-        );
-    }
-
-    const kind = asText(raw.kind) ?? "build";
-
-    if (!(KINDS as readonly string[]).includes(kind)) {
-        reader.problems.push(`${where}: \`kind: ${kind}\` isn't one of ${KINDS.join(", ")}`);
-    }
+    const complexity = readComplexity(reader, raw.complexity, where);
+    const kind = readKind(reader, raw.kind, where);
 
     return {
         id,
@@ -62,35 +71,29 @@ export const readCapability = (reader: Reader, raw: unknown, index: number): Cap
         group: asText(raw.group),
         title: reader.text(raw, "title", where),
         summary: reader.text(raw, "summary", where, ""),
-        kind: (KINDS as readonly string[]).includes(kind) ? (kind as Kind) : "build",
+        kind,
         optional,
         default: optional ? raw.default === true : true,
         onDemand,
         dependsOn: reader.texts(raw, "dependsOn", where),
         doneWhen: reader.texts(raw, "doneWhen", where),
         reuse,
-        lessons: reader.list(raw, "lessons", where).flatMap((lesson) =>
-            isRecord(lesson)
-                ? [
-                      {
-                          text: reader.text(lesson, "text", `${where} lesson`),
-                          issues: reader
-                              .list(lesson, "issues", `${where} lesson`)
-                              .filter((issue): issue is number => typeof issue === "number"),
-                      },
-                  ]
-                : [],
-        ),
-        tickets: reader.list(raw, "tickets", where).flatMap((ticket) =>
-            isRecord(ticket)
-                ? [
-                      {
-                          title: reader.text(ticket, "title", `${where} ticket`),
-                          criteria: reader.texts(ticket, "criteria", `${where} ticket`),
-                      },
-                  ]
-                : [],
-        ),
+        lessons: reader
+            .list(raw, "lessons", where)
+            .filter(isRecord)
+            .map((lesson) => ({
+                text: reader.text(lesson, "text", `${where} lesson`),
+                issues: reader
+                    .list(lesson, "issues", `${where} lesson`)
+                    .filter((issue): issue is number => typeof issue === "number"),
+            })),
+        tickets: reader
+            .list(raw, "tickets", where)
+            .filter(isRecord)
+            .map((ticket) => ({
+                title: reader.text(ticket, "title", `${where} ticket`),
+                criteria: reader.texts(ticket, "criteria", `${where} ticket`),
+            })),
         complexity,
     };
 };
@@ -129,10 +132,12 @@ export const dependencyCycle = (capabilities: Capability[]): string[] | null => 
         if (finished.has(id) || !needs.has(id)) return null;
 
         path.push(id);
+
         for (const need of needs.get(id) ?? []) {
             const cycle = walk(need);
             if (cycle) return cycle;
         }
+
         path.pop();
         finished.add(id);
 
@@ -154,12 +159,19 @@ export const routedNeeds = (
 ): Map<string, string[]> => {
     const byId = new Map(all.map((capability) => [capability.id, capability]));
 
-    const needsOf = (id: string, seen: Set<string>): string[] =>
-        (byId.get(id)?.dependsOn ?? []).flatMap((need) => {
+    const needsOf = (id: string, seen: Set<string>): string[] => {
+        const needs: string[] = [];
+
+        for (const need of byId.get(id)?.dependsOn ?? []) {
             const dependency = byId.get(need);
-            if (!dependency || seen.has(need)) return [];
-            return isOn(dependency) ? [need] : needsOf(need, new Set([...seen, need]));
-        });
+
+            if (!dependency || seen.has(need)) continue;
+            if (isOn(dependency)) needs.push(need);
+            else needs.push(...needsOf(need, new Set([...seen, need])));
+        }
+
+        return needs;
+    };
 
     return new Map(
         all.map((capability) => [
@@ -171,5 +183,6 @@ export const routedNeeds = (
 
 export const cycleProblem = (capabilities: Capability[]): string[] => {
     const cycle = dependencyCycle(capabilities);
+
     return cycle ? [`\`dependsOn\` goes round in a loop: ${cycle.join(" → ")}`] : [];
 };

@@ -7,9 +7,9 @@
 </template>
 
 <script setup lang="ts">
-const { guide } = defineProps<Props>();
-
 interface Props {
     guide: Page;
 }
+
+const { guide } = defineProps<Props>();
 </script>

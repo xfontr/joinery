@@ -65,16 +65,15 @@ export const projectRoots = (): string[] =>
 
 /** The root manifest and every project's, repo-relative; one that fails to parse is left out. */
 export const readManifests = (): { path: string; manifest: unknown }[] =>
-    ["package.json", ...projectRoots().map((project) => `${project}/package.json`)].flatMap(
-        (path) => {
-            const { manifest, readError } = parse(at(path));
-            return readError === undefined ? [{ path, manifest }] : [];
-        },
-    );
+    ["package.json", ...projectRoots().map((project) => `${project}/package.json`)]
+        .map((path) => ({ path, ...parse(at(path)) }))
+        .filter(({ readError }) => readError === undefined)
+        .map(({ path, manifest }) => ({ path, manifest }));
 
 /** The baseline package's files, package-relative and without generated output. */
 export const readBaselineFiles = (): string[] => {
     const root = at("packages", "nuxt");
+
     return existsSync(root) ? filesUnder(root, root, [], GENERATED) : [];
 };
 
@@ -94,9 +93,11 @@ export const readNuxtSources = (): NuxtSources[] =>
         .filter((project) => existsSync(at(project, "nuxt.config.ts")))
         .map((app) => {
             const root = at(app);
+
             const files = filesUnder(root, root, [], GENERATED)
                 .filter((path) => /\.(?:ts|vue)$/.test(path))
                 .map((path) => ({ path, text: readFileSync(join(root, path), "utf8") }));
+
             return { app, files };
         });
 

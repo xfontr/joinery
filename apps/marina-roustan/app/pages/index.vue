@@ -33,7 +33,9 @@ const { data } = await useAsyncData(`home-${locale.value}`, async () => {
             .limit(LATEST)
             .all(),
     ]);
+
     if (!home || !about || !therapies) return null;
+
     return { home, about, therapies, latest: latest.map(toPostSummary) };
 });
 

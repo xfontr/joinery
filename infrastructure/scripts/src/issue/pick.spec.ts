@@ -8,7 +8,9 @@ const prompts = vi.hoisted(() => ({
     select: vi.fn(),
     text: vi.fn(),
 }));
+
 const state = vi.hoisted(() => ({ cancel: Symbol("cancel") }));
+
 const gh = vi.hoisted(() => ({
     assignToMe: vi.fn(),
     blockedBy: vi.fn(),
@@ -19,6 +21,7 @@ const gh = vi.hoisted(() => ({
     moveToInProgress: vi.fn(),
     viewThread: vi.fn(),
 }));
+
 const git = vi.hoisted(() => ({ branchForIssue: vi.fn(), checkout: vi.fn() }));
 vi.mock("@clack/prompts", () => prompts);
 vi.mock("./adapters/gh.ts", () => gh);
@@ -27,6 +30,7 @@ vi.mock("../shared/adapters/io.ts");
 vi.mock("../shared/adapters/prompts.ts", () => ({
     orExit: (value: unknown, message: string) => {
         if (value === state.cancel) throw new CancelledError(message);
+
         return value;
     },
 }));
@@ -38,12 +42,14 @@ const io = vi.mocked(ioModule, true);
 
 const PROJECT = { title: "Roadmap", number: 7, url: "project" };
 const OTHER = { title: "Archive", number: 8, url: "archive" };
+
 const ISSUE = {
     number: 42,
     title: "Fix picker",
     url: "issue",
     labels: ["bug", "app:huella-legal"],
 };
+
 const originalExitCode = process.exitCode;
 
 beforeEach(() => {
@@ -128,6 +134,7 @@ describe("issue pick <number>", () => {
         comments: [],
         boards: [{ title: "Roadmap", status: "Todo" }],
     };
+
     const args = (...argv: string[]) => parse(argv);
 
     beforeEach(() => {

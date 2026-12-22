@@ -32,6 +32,7 @@ export const useIssues = () => {
     const {
         public: { repoUrl },
     } = useRuntimeConfig();
+
     const { t } = useI18n();
 
     const state = useAsyncData<IssuesRead>("issues", () => read(repoUrl, t), {

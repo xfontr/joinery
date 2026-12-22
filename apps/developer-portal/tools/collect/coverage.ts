@@ -1,5 +1,6 @@
-import { access, cp, mkdir, readFile, rm } from "node:fs/promises";
+import { cp, mkdir, readFile, rm } from "node:fs/promises";
 import { resolve } from "node:path";
+import { exists } from "#layers/snapshot/server/utils/files.ts";
 import type { CoverageArtifact } from "#layers/snapshot/shared/types/CoverageArtifact.ts";
 import type { CoverageMetric } from "#layers/snapshot/shared/types/CoverageMetric.ts";
 import type { ProjectCoverage } from "#layers/snapshot/shared/types/ProjectCoverage.ts";
@@ -33,7 +34,7 @@ const metric = (total: number, covered: number): CoverageMetric => ({
 });
 
 const summaryFromCoverage = (raw: RawCoverage): RawSummary | null => {
-    if (Object.keys(raw).length === 0) return null;
+    if (!Object.keys(raw).length) return null;
 
     const files: Record<string, unknown> = {};
     const lines = new Map<string, number>();
@@ -102,11 +103,7 @@ const readSummary = async (root: string): Promise<RawSummary | null> => {
 
 /** Copies in the report `pnpm test:coverage` already merges, which the app embeds as-is. */
 const copyMergedReport = async (): Promise<boolean> => {
-    try {
-        await access(resolve(MERGED_COVERAGE_DIR, "index.html"));
-    } catch {
-        return false;
-    }
+    if (!(await exists(resolve(MERGED_COVERAGE_DIR, "index.html")))) return false;
 
     await rm(COVERAGE_DIR, { recursive: true, force: true });
     await mkdir(COVERAGE_DIR, { recursive: true });

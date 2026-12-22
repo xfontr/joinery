@@ -48,20 +48,25 @@ const readOrigins = (file: string): Origins | undefined => {
     if (cached?.mtimeMs === mtimeMs) return cached.origins;
 
     const origins: Origins = new Map();
+
     for (const [, name, , path] of readFileSync(file, "utf8").matchAll(DECLARATION)) {
         if (name && path) origins.set(name, posix.resolve(posix.dirname(file), path));
     }
+
     cache.set(file, { mtimeMs, origins });
+
     return origins;
 };
 
 const readMaps = (nuxtDir: string, files: readonly string[]): Origins | undefined => {
     const merged: Origins = new Map();
+
     for (const file of files) {
         const origins = readOrigins(posix.join(nuxtDir, file));
         if (!origins) return undefined;
         for (const [name, path] of origins) merged.set(name, path);
     }
+
     return merged;
 };
 
@@ -74,6 +79,7 @@ const toPascal = (tag: string): string =>
 const scriptKind = (path: string): keyof typeof MAPS => {
     if (/(?:^|\/)server\//.test(path)) return "server";
     if (/(?:^|\/)shared\//.test(path)) return "shared";
+
     return "app";
 };
 
@@ -81,8 +87,112 @@ const appRootOf = (filename: string, kit: string[]): string | undefined => {
     const at = filename.indexOf(LAYERS);
     if (at !== -1) return filename.slice(0, at);
     const inKit = kit.map((path) => filename.indexOf(`/${path}`)).find((index) => index !== -1);
+
     return inKit === undefined ? undefined : filename.slice(0, inKit);
 };
+
+// eslint-disable-next-line sonarjs/function-return-type -- Owner names the kit and shell as strings and a layer as an object
+const ownerOf = (path: string, appRoot: string, kit: string[]): Owner | undefined => {
+    if (!path.startsWith(`${appRoot}/`)) return undefined;
+    const relative = path.slice(appRoot.length + 1);
+    if (EXTERNAL.some((prefix) => relative.startsWith(prefix))) return undefined;
+    if (relative.startsWith("layers/")) return { layer: relative.split("/")[1] ?? "" };
+
+    return kit.some((prefix) => relative.startsWith(prefix)) ? "kit" : "shell";
+};
+
+/** Where the linted file sits: its owner, its layer, and whether it's a core or a feature's page. */
+interface Place {
+    self: Owner | undefined;
+    layer: string | undefined;
+    fromCore: boolean;
+    featurePage: boolean;
+    relative: string;
+    fromDir: string;
+}
+
+const placeOf = (
+    filename: string,
+    { appRoot, cores, kit }: { appRoot: string } & LayerBoundariesOptions,
+): Place => {
+    const self = ownerOf(filename, appRoot, kit);
+    const layer = typeof self === "object" ? self.layer : undefined;
+    const fromCore = cores.includes(layer ?? "");
+    const relative = filename.slice(appRoot.length + 1);
+
+    return {
+        self,
+        layer,
+        fromCore,
+        featurePage: !!layer && !fromCore && relative.startsWith(`layers/${layer}/app/pages/`),
+        relative,
+        fromDir: posix.dirname(filename),
+    };
+};
+
+const messageFor = (
+    { self, layer, fromCore, featurePage }: Place,
+    cores: string[],
+    { target, asComponent }: { target: Owner; asComponent: boolean },
+): { messageId: string; target: string } | undefined => {
+    if (target === "kit") return undefined;
+
+    if (self === "kit") {
+        return { messageId: "kitToOutside", target: target === "shell" ? "shell" : target.layer };
+    }
+
+    if (target === "shell") return { messageId: "layerToShell", target: "shell" };
+    if (target.layer === layer) return undefined;
+
+    if (cores.includes(target.layer)) {
+        return fromCore ? { messageId: "coreToCore", target: target.layer } : undefined;
+    }
+
+    if (fromCore) return { messageId: "coreToFeature", target: target.layer };
+    if (featurePage && asComponent) return undefined;
+
+    return { messageId: "featureToFeature", target: target.layer };
+};
+
+const resolveSource = (source: string, appRoot: string, fromDir: string): string | undefined => {
+    if (source.startsWith("#layers/")) return posix.join(appRoot, "layers", source.slice(8));
+    if (source.startsWith(".")) return posix.join(fromDir, source);
+    const alias = Object.keys(ALIASES).find((prefix) => source.startsWith(prefix));
+
+    return alias === undefined
+        ? undefined
+        : posix.join(appRoot, ALIASES[alias] ?? "", source.slice(alias.length));
+};
+
+/** The `.nuxt` maps from each auto-import's name to its file; `undefined` before `nuxi prepare`. */
+const readAppMaps = (appRoot: string, relative: string) => {
+    const nuxtDir = posix.join(appRoot, ".nuxt");
+
+    return {
+        autoImports: readMaps(nuxtDir, MAPS[scriptKind(relative)]),
+        components: readMaps(nuxtDir, MAPS.components),
+        templateImports: readMaps(nuxtDir, MAPS.app),
+    };
+};
+
+type Report = (loc: Rule.Node["loc"], path: string | undefined, asComponent?: boolean) => void;
+
+/** A component tag or a name in a template expression, checked against the auto-import maps. */
+const templateVisitorOf = (
+    report: Report,
+    maps: { components?: Origins; templateImports?: Origins; declaredAtTop: Set<string> },
+) => ({
+    VElement: (node: TemplateElement) => {
+        report(node.loc, maps.components?.get(toPascal(node.rawName)), true);
+    },
+    VExpressionContainer: (node: TemplateContainer) => {
+        for (const { id } of node.references) {
+            if (!maps.declaredAtTop.has(id.name)) {
+                report(id.loc, maps.templateImports?.get(id.name));
+            }
+        }
+    },
+});
 
 const layerBoundaries: Rule.RuleModule = {
     meta: {
@@ -123,48 +233,12 @@ const layerBoundaries: Rule.RuleModule = {
         const appRoot = appRootOf(filename, kit);
         if (appRoot === undefined) return {};
 
-        // eslint-disable-next-line sonarjs/function-return-type -- Owner names the kit and shell as strings and a layer as an object
-        const ownerOf = (path: string): Owner | undefined => {
-            if (!path.startsWith(`${appRoot}/`)) return undefined;
-            const relative = path.slice(appRoot.length + 1);
-            if (EXTERNAL.some((prefix) => relative.startsWith(prefix))) return undefined;
-            if (relative.startsWith("layers/")) return { layer: relative.split("/")[1] ?? "" };
-            return kit.some((prefix) => relative.startsWith(prefix)) ? "kit" : "shell";
-        };
-
-        const self = ownerOf(filename);
-        const layer = typeof self === "object" ? self.layer : undefined;
-        const fromCore = cores.includes(layer ?? "");
-        const relative = filename.slice(appRoot.length + 1);
-        const featurePage =
-            !!layer && !fromCore && relative.startsWith(`layers/${layer}/app/pages/`);
-        const fromDir = posix.dirname(filename);
+        const place = placeOf(filename, { appRoot, cores, kit });
         const data = { cores: cores.join(", "), kit: kit.join(", ") };
 
-        const messageFor = (
-            target: Owner,
-            asComponent: boolean,
-        ): { messageId: string; target: string } | undefined => {
-            if (target === "kit") return undefined;
-            if (self === "kit") {
-                return {
-                    messageId: "kitToOutside",
-                    target: target === "shell" ? "shell" : target.layer,
-                };
-            }
-            if (target === "shell") return { messageId: "layerToShell", target: "shell" };
-            if (target.layer === layer) return undefined;
-            if (cores.includes(target.layer)) {
-                return fromCore ? { messageId: "coreToCore", target: target.layer } : undefined;
-            }
-            if (fromCore) return { messageId: "coreToFeature", target: target.layer };
-            if (featurePage && asComponent) return undefined;
-            return { messageId: "featureToFeature", target: target.layer };
-        };
-
-        const report = (loc: Rule.Node["loc"], path: string | undefined, asComponent = false) => {
-            const target = path === undefined ? undefined : ownerOf(path);
-            const problem = target && messageFor(target, asComponent);
+        const report: Report = (loc, path, asComponent = false) => {
+            const target = path === undefined ? undefined : ownerOf(path, appRoot, kit);
+            const problem = target && messageFor(place, cores, { target, asComponent });
             if (!problem || !loc) return;
             context.report({
                 loc,
@@ -173,33 +247,16 @@ const layerBoundaries: Rule.RuleModule = {
             });
         };
 
-        const resolveSource = (source: string): string | undefined => {
-            if (source.startsWith("#layers/"))
-                return posix.join(appRoot, "layers", source.slice(8));
-            if (source.startsWith(".")) return posix.join(fromDir, source);
-            const alias = Object.keys(ALIASES).find((prefix) => source.startsWith(prefix));
-            return alias === undefined
-                ? undefined
-                : posix.join(appRoot, ALIASES[alias] ?? "", source.slice(alias.length));
-        };
-
-        const autoImports = readMaps(posix.join(appRoot, ".nuxt"), MAPS[scriptKind(relative)]);
-        const components = readMaps(posix.join(appRoot, ".nuxt"), MAPS.components);
-        const templateImports = readMaps(posix.join(appRoot, ".nuxt"), MAPS.app);
+        const { autoImports, components, templateImports } = readAppMaps(appRoot, place.relative);
 
         const declaredAtTop = new Set<string>();
-        const templateVisitor = {
-            VElement: (node: TemplateElement) => {
-                report(node.loc, components?.get(toPascal(node.rawName)), true);
-            },
-            VExpressionContainer: (node: TemplateContainer) => {
-                for (const { id } of node.references) {
-                    if (!declaredAtTop.has(id.name)) {
-                        report(id.loc, templateImports?.get(id.name));
-                    }
-                }
-            },
-        };
+
+        const templateVisitor = templateVisitorOf(report, {
+            components,
+            templateImports,
+            declaredAtTop,
+        });
+
         const parserServices = context.sourceCode.parserServices as TemplateVisitor | undefined;
 
         const scriptVisitor: Rule.RuleListener = {
@@ -208,15 +265,19 @@ const layerBoundaries: Rule.RuleModule = {
             ) => {
                 if ("source" in node && node.source?.type === "Literal") {
                     const { value } = node.source;
-                    if (typeof value === "string") report(node.loc, resolveSource(value));
+                    if (typeof value === "string")
+                        report(node.loc, resolveSource(value, appRoot, place.fromDir));
                 }
             },
             Program: (node) => {
                 if (!autoImports || !components || !templateImports) {
                     context.report({ node, loc: { line: 1, column: 0 }, messageId: "unprepared" });
+
                     return;
                 }
+
                 const { globalScope } = context.sourceCode.scopeManager;
+
                 for (const scope of globalScope?.childScopes ?? []) {
                     for (const { name } of scope.variables) declaredAtTop.add(name);
                 }
@@ -224,6 +285,7 @@ const layerBoundaries: Rule.RuleModule = {
             "Program:exit": () => {
                 const through: Scope.Reference[] =
                     context.sourceCode.scopeManager.globalScope?.through ?? [];
+
                 for (const { identifier } of through) {
                     report(identifier.loc, autoImports?.get(identifier.name));
                 }

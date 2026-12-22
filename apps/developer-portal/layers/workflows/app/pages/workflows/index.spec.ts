@@ -100,6 +100,7 @@ const open = async (data: Workflows) => {
     serveEndpoint("/api/workflows", () => workflowIndex(data));
     const wrapper = await mountSuspended(Page);
     await flushPromises();
+
     return wrapper;
 };
 

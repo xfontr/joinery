@@ -33,7 +33,9 @@ const { template } = readTemplate({
         { id: "comments", stage: "build", title: "Comments", optional: true, default: false },
     ],
 });
+
 const { project } = readProject({ id: "p", title: "P", template: "t", milestone: "P" });
+
 const ticket = (number: number, caps: string[]) => ({
     number,
     title: `#${number}`,
@@ -50,6 +52,7 @@ const ticket = (number: number, caps: string[]) => ({
     owner: false,
     complexity: null,
 });
+
 const view = projectView(project, template, {
     syncedAt: "2026-11-09T00:00:00Z",
     milestone: "P",
@@ -82,10 +85,12 @@ describe("WorkflowStageCards", () => {
             issues: [{ ...ticket(1, ["kit"]), complexity: 5 }, ticket(2, ["page"])],
             noMilestone: [],
         });
+
         const wrapper = await mountSuspended(WorkflowStageCards, {
             props: { stage: estimated.stages[0]!, index: 0 },
             global: { stubs: { UIcon: true } },
         });
+
         const [kit, page] = wrapper.findAll("li button[aria-pressed]");
 
         expect(kit!.text()).toContain("5 SP");
@@ -105,6 +110,7 @@ describe("WorkflowStageCards", () => {
                 issues: Array.from({ length: count }, (_, index) => ticket(index + 1, ["kit"])),
                 noMilestone: [],
             });
+
             const wrapper = await mountSuspended(WorkflowStageCards, {
                 props: {
                     stage: crowded.stages[0]!,
@@ -123,10 +129,13 @@ describe("WorkflowStageCards", () => {
                 },
                 global: { stubs: { UIcon: true } },
             });
+
             expect(wrapper.find(".sr-only").text()).toMatch(new RegExp(`^${count} `));
+
             const dots = wrapper
                 .findAll("[aria-hidden='true']")
                 .find((group) => group.findAll("[title]").length === count);
+
             expect(dots?.classes().includes("grid-rows-2")).toBe(stacked);
         },
     );

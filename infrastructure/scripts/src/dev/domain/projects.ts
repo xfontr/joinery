@@ -20,6 +20,7 @@ export const labelFor = (name: string): string =>
 
 const rank = (root: string): number => {
     const position = ROOT_ORDER.indexOf(root);
+
     return position === -1 ? ROOT_ORDER.length : position;
 };
 

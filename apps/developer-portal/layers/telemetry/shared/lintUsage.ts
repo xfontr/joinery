@@ -22,22 +22,26 @@ const insideString = (before: string): boolean => {
     return quote !== null;
 };
 
+const disabledOnLine = (line: string): string[] => {
+    const match = [...line.matchAll(DIRECTIVE)].find(
+        ({ index }) => !insideString(line.slice(0, index)),
+    );
+
+    if (!match) return [];
+
+    const rest = line.slice(match.index + match[0].length);
+    const [names = ""] = rest.split("--");
+
+    return names
+        .replace("*/", "")
+        .split(",")
+        .map((name) => name.trim())
+        .filter((name) => RULE_ID.test(name));
+};
+
 /** The rule IDs each `eslint-disable` comment in a file names; a bare directive names none. */
 export const parseDisables = (source: string): string[] =>
-    source.split("\n").flatMap((line) => {
-        const match = [...line.matchAll(DIRECTIVE)].find(
-            ({ index }) => !insideString(line.slice(0, index)),
-        );
-        if (!match) return [];
-
-        const rest = line.slice(match.index + match[0].length);
-        const [names = ""] = rest.split("--");
-        return names
-            .replace("*/", "")
-            .split(",")
-            .map((name) => name.trim())
-            .filter((name) => RULE_ID.test(name));
-    });
+    source.split("\n").flatMap(disabledOnLine);
 
 const emptyRule = (enabled: boolean): LintRuleUsage => ({
     enabled,
@@ -70,6 +74,7 @@ export const summarizeLint = (
     for (const rule of enabled) rules[rule] = emptyRule(true);
 
     let first: string | null = null;
+
     for (const record of records) {
         const { at, rule } = record;
         if (!at || !rule) continue;

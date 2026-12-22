@@ -8,6 +8,7 @@ export const SERVER_CONSOLE_ENV = "E2E_SERVER_CONSOLE";
 /** Replaces the server's console with a recorder that `teardown.ts` fails the run on. */
 export const recordServerConsole = (): void => {
     const path = process.env[SERVER_CONSOLE_ENV];
+
     if (!path) {
         throw new Error(`${SERVER_CONSOLE_ENV} is unset; start the server from createConfig`);
     }
@@ -29,6 +30,7 @@ export const recordServerConsole = (): void => {
 
             if (message.startsWith("Listening on ")) {
                 listening = true;
+
                 return;
             }
 

@@ -16,6 +16,7 @@ export const projectSlug = (title: string): string =>
 /** A page's block id from its title, ending in `-page` like the hand-written extras do. */
 export const pageId = (title: string): string => {
     const slug = projectSlug(title);
+
     return !slug || /(?:^|-)page$/.test(slug) ? slug : `${slug}-page`;
 };
 
@@ -30,9 +31,11 @@ export const pageProblems = (
         if (!title.trim()) return { code: "untitled", id };
         if (!id) return { code: "noId", id };
         if (taken.has(id)) return { code: "taken", id };
+
         if (pages.slice(0, index).some((other) => pageId(other.title) === id)) {
             return { code: "duplicate", id };
         }
+
         return null;
     });
 
@@ -49,7 +52,9 @@ export const projectYaml = (project: NewProject): string => {
     const lines = (["id", "title", "template", "area", "milestone", "summary"] as const).map(
         (key) => `${key}: ${scalar(project[key])}`,
     );
+
     const switches = Object.entries(project.switches).map(([key, on]) => `  ${scalar(key)}: ${on}`);
+
     const extras = project.extras.flatMap(({ id, type, title }) => [
         `  - id: ${scalar(id)}`,
         `    type: ${scalar(type)}`,
@@ -59,10 +64,10 @@ export const projectYaml = (project: NewProject): string => {
     return [
         ...lines,
         "",
-        switches.length > 0 ? ["switches:", ...switches].join("\n") : "switches: {}",
+        switches.length ? ["switches:", ...switches].join("\n") : "switches: {}",
         "",
         `ticketSize: ${project.ticketSize}`,
-        ...(extras.length > 0 ? ["", "extras:", ...extras] : []),
+        ...(extras.length ? ["", "extras:", ...extras] : []),
         "",
     ].join("\n");
 };

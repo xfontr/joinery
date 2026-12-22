@@ -3,12 +3,10 @@ interface MenuRowShared {
     icon?: string;
     badge?: string;
     coverage?: number | null;
-    children?: MenuRow[];
 }
 
 /** A row a `menu` route answers with; a `coverage` row's badge takes the coverage tone. */
-export type MenuRow = MenuRowShared &
-    (
+export type MenuRow = MenuRowShared & { children?: MenuRow[] } & (
         | {
               /** Record data such as a project's name. */
               label: string;

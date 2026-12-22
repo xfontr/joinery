@@ -8,6 +8,7 @@ const LIMIT = 8;
 /** The sidebar's submenu: the decisions still to implement, newest first. */
 export default defineEventHandler(async () => {
     const docs = await readArtifact<DocsArtifact>("docs");
+
     return toImplement(toDecisionReports(docs?.pages ?? []))
         .slice(0, LIMIT)
         .map(({ id, number, title }) => ({ label: `${number} ${title}`, to: `/decisions/${id}` }));

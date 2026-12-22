@@ -8,6 +8,7 @@ import type { TestimonioSummary } from "#layers/catalog/shared/types/TestimonioS
 const nitro = vi.hoisted(() => ({
     getEntry: vi.fn(),
     indexes: {} as Record<string, TestimonioSummary[]>,
+    inside: [] as TestimonioSummary[],
     libros: [] as Libro[],
     params: {} as Record<string, string>,
 }));
@@ -22,13 +23,14 @@ vi.mock("#layers/catalog/server/services/catalogIndex", async (original) => ({
     getTestimonioIndex: (_event: unknown, kind: string) =>
         Promise.resolve(nitro.indexes[kind] ?? []),
     getVolumeLibros: () => Promise.resolve(nitro.libros),
+    getVolumeProtagonists: () => Promise.resolve(nitro.inside),
 }));
 
 const handler = (await import("./[slug].get")).default as unknown as (
     event: unknown,
 ) => Promise<Testimonio>;
 
-// A term `VOLUME_PAGES` maps to the volume page `/crisi-i-perspectiva/`
+// A term `VOLUMES` maps to the volume page `/crisi-i-perspectiva/`
 const TERM = "crisi-i-perspectiva";
 
 const ON_CRISI = [fakeTerm({ resource: "volumen", slug: TERM, name: TERM })];
@@ -50,6 +52,7 @@ const CRISI: Libro = {
     title: "Crisi i Perspectiva",
     series: "TH",
     html: "",
+    textLength: 0,
     protagonists: [],
 };
 
@@ -65,11 +68,9 @@ beforeEach(() => {
 });
 
 describe("GET /api/testimonios/:kind/:slug", () => {
-    it("names the volume page it is listed on, and others from it across interviews and prologues", async () => {
-        nitro.indexes = {
-            entrevista: [summary("ana"), summary("otro", "entrevista", "el-proces")],
-            prologo: [summary("berta", "prologo")],
-        };
+    it("names the volume page it is listed on, and the others listed there", async () => {
+        nitro.indexes = { entrevista: [summary("ana")], prologo: [] };
+        nitro.inside = [summary("ana"), summary("berta", "prologo")];
         nitro.getEntry.mockResolvedValue(
             fakeEntry({
                 slug: "ana",
@@ -90,6 +91,7 @@ describe("GET /api/testimonios/:kind/:slug", () => {
         const all = names(60);
 
         nitro.indexes = { entrevista: all.map((name) => summary(name)), prologo: [] };
+        nitro.inside = nitro.indexes.entrevista ?? [];
 
         for (const [slug, first, last] of [
             ["p30", "p18", "p42"],

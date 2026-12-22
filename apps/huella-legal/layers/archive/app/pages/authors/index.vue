@@ -13,7 +13,7 @@ definePageMeta({ name: "authors", path: "/colaboradores/" });
 
 const { t } = useI18n();
 
-const authors = await useRequiredFetch<Facet<Author>[]>("/api/authors", () => []);
+const authors = await useRequiredFetch("/api/authors", () => []);
 
 useSeoMeta({
     title: () => t("authors.title"),

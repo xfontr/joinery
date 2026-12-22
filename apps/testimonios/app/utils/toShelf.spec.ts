@@ -9,6 +9,7 @@ const LIBRO: Libro = {
     title: "Crisi i Perspectiva",
     series: "TH",
     html: "",
+    textLength: 0,
     protagonists: [],
 };
 

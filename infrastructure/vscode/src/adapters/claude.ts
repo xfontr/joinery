@@ -6,6 +6,7 @@ const UNATTENDED_SETTINGS = JSON.stringify({ enableAllProjectMcpServers: true })
 
 export const agents = async (claude: string, root: string): Promise<string> => {
     const outcome = await run(claude, ["agents", "--json"], root);
+
     return outcome.ok ? outcome.stdout : "[]";
 };
 

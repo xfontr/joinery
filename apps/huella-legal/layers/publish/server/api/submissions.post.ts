@@ -14,6 +14,7 @@ export default defineEventHandler(async (event): Promise<void> => {
     if (!fields) return;
 
     const { name, email, kind, title, summary, file } = fields;
+
     const manuscript =
         file instanceof File
             ? { name: file.name, bytes: Buffer.from(await file.arrayBuffer()) }

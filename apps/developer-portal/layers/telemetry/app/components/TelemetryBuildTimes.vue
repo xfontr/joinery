@@ -63,6 +63,7 @@ const { t } = useI18n();
 const labelOf = ({ kind, name }: BuildTimeRow): string => {
     if (kind === "check") return t("telemetryBuildTimes.check");
     if (kind === "job") return t("telemetryBuildTimes.job", { name });
+
     return name;
 };
 

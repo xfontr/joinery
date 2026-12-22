@@ -27,6 +27,7 @@ const { data: entry } = await useAsyncData(`entry-${slug}`, async () => {
     if (!slug) return null;
 
     const post = await queryCollection("posts").where("slug", "=", slug).first();
+
     if (post) {
         const more = await queryCollection("posts")
             .select(...POST_SUMMARY_FIELDS)
@@ -34,6 +35,7 @@ const { data: entry } = await useAsyncData(`entry-${slug}`, async () => {
             .order("date", "DESC")
             .limit(MORE)
             .all();
+
         return { post, more: more.map(toPostSummary) };
     }
 

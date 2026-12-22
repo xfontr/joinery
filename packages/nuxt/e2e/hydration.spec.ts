@@ -5,6 +5,7 @@ test(
     { tag: "@any-width" },
     async ({ page, baseURL }) => {
         let release = () => {};
+
         const held = new Promise<void>((resolve) => (release = resolve));
 
         await page.route("**/_nuxt/*.js", async (route) => {

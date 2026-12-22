@@ -120,6 +120,7 @@ interface FormState {
 }
 
 const emit = defineEmits<{ submit: [input: InterestInput & { concept: string }]; edit: [] }>();
+
 const PARTS = [
     { key: "Day", label: "day", min: 1, max: 31 },
     { key: "Month", label: "month", min: 1, max: 12 },

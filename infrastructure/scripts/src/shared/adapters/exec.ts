@@ -49,5 +49,6 @@ export const assertNotFlagLike = (value: string, field: string): string => {
             `${field} can't start with "-" — it would be read as a flag, not a value: "${value}"`,
         );
     }
+
     return value;
 };

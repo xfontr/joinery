@@ -147,7 +147,7 @@ export const markScanned = async (store: Store, id: string, keys: string[]): Pro
     const changeset = await requireChangeset(store, id);
     const unknown = keys.filter((key) => !changeset.keys.includes(key as ItemKey));
 
-    if (unknown.length > 0) throw new Refusal(`Not in ${id}: ${unknown.join(", ")}.`);
+    if (unknown.length) throw new Refusal(`Not in ${id}: ${unknown.join(", ")}.`);
 
     await store.writeChangeset({
         ...changeset,
@@ -314,6 +314,7 @@ const checkApply = async (store: Store, wp: WordPress, id: string, key: ItemKey)
     const drift = driftRefusal(expectedModified(item), live.modified_gmt);
 
     if (!drift) return { item: pending, landed: null };
+
     if (holdsText(toSnapshot(live), appliedText(pending))) {
         return { item: pending, landed: live.modified_gmt };
     }
@@ -346,6 +347,7 @@ const apply = async (store: Store, wp: WordPress, id: string, key: ItemKey) => {
     const { type, id: postId } = keyOf(key);
     const { item, landed } = await checkApply(store, wp, id, key);
     const modifiedGmt = landed ?? (await wp.update(type, postId, item.proposal)).modified_gmt;
+
     const state: ItemState = {
         ...item.state,
         drift: undefined,
@@ -401,8 +403,10 @@ const runEach = async (
     pauseMs: number,
 ): Promise<RunReport> => {
     const report: RunReport = { kind, at: now(), ok: [], refused: [], failed: [], warnings: [] };
+
     const progress = (current?: ItemKey) =>
         save({ ...report, incomplete: true, total: items.length, current });
+
     let failuresInARow = 0;
 
     await progress();
@@ -447,6 +451,7 @@ export const bulkDryRun = async (
     const items = await store.readItems(id);
     const settings = await store.readSettings();
     const fingerprints: Partial<Record<ItemKey, string>> = {};
+
     const report = await runEach(
         "dry-run",
         items.filter(isPending),
@@ -460,6 +465,7 @@ export const bulkDryRun = async (
         (partial) => store.writeRun(id, { ...partial, fingerprints }),
         pauseMs ?? settings.pauseMs,
     );
+
     const done: RunReport = {
         ...report,
         fingerprints,
@@ -507,12 +513,14 @@ const restore = async (store: Store, wp: WordPress, id: string, key: ItemKey) =>
     await requireWritable(store);
 
     const changesets = await store.listChangesets();
+
     const stack = await Promise.all(
         changesets.map(async (changeset) => ({
             changeset,
             item: await store.readItem(changeset.id, key),
         })),
     );
+
     const index = stack.findIndex(({ changeset }) => changeset.id === id);
     const own = stack[index]?.item;
     const live = await wp.get(type, postId);
@@ -522,9 +530,11 @@ const restore = async (store: Store, wp: WordPress, id: string, key: ItemKey) =>
     if (blocker) throw new Refusal(blocker);
 
     const { base, state } = own!;
+
     const modifiedGmt = landed
         ? live.modified_gmt
         : (await wp.update(type, postId, base)).modified_gmt;
+
     const next: ItemState = { ...state, level: "seen", restored: { at: now(), modifiedGmt } };
 
     await store.writeState(id, key, next);

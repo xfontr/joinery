@@ -71,29 +71,31 @@ const labelsMonth = (day: string, index: number): boolean => {
     return activity.days.slice(0, 7).every((next) => next.slice(0, 7) === day.slice(0, 7));
 };
 
+const segmentOf = (day: string, dayIndex: number, stage: StageView, stageIndex: number) => {
+    const moved = activity.byStage[dayIndex]?.[stageIndex] ?? 0;
+
+    if (moved === 0) return undefined;
+
+    return {
+        stage: stage.id,
+        color: stageColor(stageIndex),
+        share: (moved / activity.busiest) * 100,
+        label: t("workflowActivityStrip.segment", {
+            stage: stage.title,
+            day: calendarDay(day),
+            moved: t("workflowActivityStrip.moved", moved),
+        }),
+    };
+};
+
 /** Segments stack bottom to top in stage order, so a day's colours run the way the stages do. */
 const columns = computed(() =>
     activity.days.map((day, index) => ({
         day,
         month: labelsMonth(day, index) ? calendarDay(day, "only") : null,
-        segments: stages.flatMap((stage, stageIndex) => {
-            const moved = activity.byStage[index]?.[stageIndex] ?? 0;
-
-            return moved === 0
-                ? []
-                : [
-                      {
-                          stage: stage.id,
-                          color: stageColor(stageIndex),
-                          share: (moved / activity.busiest) * 100,
-                          label: t("workflowActivityStrip.segment", {
-                              stage: stage.title,
-                              day: calendarDay(day),
-                              moved: t("workflowActivityStrip.moved", moved),
-                          }),
-                      },
-                  ];
-        }),
+        segments: stages
+            .map((stage, stageIndex) => segmentOf(day, index, stage, stageIndex))
+            .filter((segment) => segment !== undefined),
     })),
 );
 </script>

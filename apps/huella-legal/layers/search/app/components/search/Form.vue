@@ -32,15 +32,19 @@ interface Props {
     placeholder?: string;
 }
 
-const props = defineProps<Props>();
+const { modelValue, action: customAction } = defineProps<Props>();
 
 const emit = defineEmits<{ "update:modelValue": [value: string] }>();
 
 const draft = ref<string>("");
 
-syncRef(toRef(props, "modelValue"), draft, { direction: "ltr" });
+syncRef(
+    toRef(() => modelValue),
+    draft,
+    { direction: "ltr" },
+);
 
 const router = useRouter();
 
-const action = computed<string>(() => props.action ?? router.resolve({ name: "search" }).href);
+const action = computed<string>(() => customAction ?? router.resolve({ name: "search" }).href);
 </script>

@@ -36,6 +36,7 @@ const { template } = readTemplate({
         { id: "comments", stage: "build", title: "Comments", optional: true, default: false },
     ],
 });
+
 const { project } = readProject({ id: "p", title: "P", template: "t", milestone: "P" });
 const view = projectView(project, template, null);
 
@@ -117,6 +118,7 @@ describe("WorkflowGraph", () => {
     it("keeps the keyboard inside the full-screen map and hands it back on the way out", async () => {
         const outside = document.createElement("button");
         document.body.append(outside);
+
         const wrapper = await mountSuspended(WorkflowGraph, {
             props: { capabilities: view.capabilities, stages: view.stages, selected: null },
             global: { stubs: { UIcon: true } },
@@ -145,6 +147,7 @@ describe("WorkflowGraph", () => {
     it("zooms on a pinch or ctrl-wheel and lets a plain wheel scroll the page", async () => {
         const wrapper = await mount(null);
         const viewport = wrapper.find(".touch-none");
+
         const layer = () =>
             wrapper.find("button[aria-pressed]").element.parentElement?.parentElement?.style
                 .transform;

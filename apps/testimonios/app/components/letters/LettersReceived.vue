@@ -1,6 +1,6 @@
 <template>
     <div class="grid items-start gap-18 lg:grid-cols-[4fr_8fr]">
-        <BaseSectionHead :eyebrow :title class="lg:sticky lg:top-27.5">
+        <BaseSectionHead :eyebrow :title class="lg:sticky lg:top-sticky">
             <slot />
         </BaseSectionHead>
         <ol class="border-t border-accented">
@@ -8,7 +8,7 @@
                 v-for="letter in letters"
                 :id="letter.id"
                 :key="letter.id ?? letter.date + letter.name"
-                class="grid scroll-mt-20 gap-x-6 gap-y-1 border-b border-default py-5.5 sm:grid-cols-[6.875rem_1fr]"
+                class="grid gap-x-6 gap-y-1 border-b border-default py-5.5 sm:grid-cols-[6.875rem_1fr]"
             >
                 <time
                     :datetime="letter.date"

@@ -2,22 +2,24 @@
     <div>
         <nav
             :aria-label="$t('directory.letters')"
-            class="sticky top-16 z-5 mt-8 flex flex-wrap bg-default/95 py-2 font-sans backdrop-blur-sm"
+            class="sticky top-header z-5 mt-8 flex flex-wrap bg-default/95 py-2 font-sans backdrop-blur-sm"
         >
-            <a
+            <UButton
                 v-for="group in groups"
                 :key="group.letter"
-                :href="`#${group.id}`"
-                class="grid min-h-11 min-w-11 place-items-center text-control font-semibold text-highlighted hover:text-primary"
-            >
-                {{ group.letter }}
-            </a>
+                :to="{ query: route.query, hash: `#${group.id}` }"
+                color="neutral"
+                variant="link"
+                square
+                :label="group.letter"
+                class="min-w-11 justify-center text-control font-semibold text-highlighted hover:text-primary"
+            />
         </nav>
         <section
             v-for="group in groups"
             :id="group.id"
             :key="group.letter"
-            class="scroll-mt-32 border-t border-default pt-4 pb-6 [contain-intrinsic-size:auto_400px] [content-visibility:auto]"
+            class="scroll-mt-12 border-t border-default pt-4 pb-6 [contain-intrinsic-size:auto_400px] [content-visibility:auto]"
         >
             <h2 class="mb-2 font-serif text-shelf text-primary">{{ group.letter }}</h2>
             <PeopleNameList :people="group.people" />
@@ -33,10 +35,13 @@ interface Props {
     people: DirectoryPerson[];
 }
 
-const props = defineProps<Props>();
+const { people } = defineProps<Props>();
+
+// A bare hash would drop the search and the book filter from the URL
+const route = useRoute();
 
 const groups = computed(() =>
-    groupByLetter(props.people, ({ name }) => name).map(([letter, people]) => ({
+    groupByLetter(people, ({ name }) => name).map(([letter, people]) => ({
         letter,
         id: `letra-${letter.toLowerCase()}`,
         people,

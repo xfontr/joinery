@@ -7,6 +7,7 @@ const gh = vi.hoisted(() => ({
     waitForMerge: vi.fn(),
     watchChecks: vi.fn(),
 }));
+
 const git = vi.hoisted(() => ({
     checkoutMaster: vi.fn(),
     currentBranch: vi.fn(),
@@ -15,6 +16,7 @@ const git = vi.hoisted(() => ({
     pullMaster: vi.fn(),
     push: vi.fn(),
 }));
+
 vi.mock("./adapters/gh.ts", () => gh);
 vi.mock("./adapters/git.ts", () => git);
 vi.mock("../shared/adapters/io.ts");

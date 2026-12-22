@@ -46,6 +46,7 @@ describe("comment item", () => {
 
     it("offers a reply named for its author only when the article takes comments", async () => {
         const closed = await mountSuspended(CommentItem, { props: { comment: COMMENT }, global });
+
         const open = await mountSuspended(CommentItem, {
             props: { comment: COMMENT, replyable: true },
             global,

@@ -63,6 +63,7 @@ describe("WizardReview", () => {
         const withPreview = await mountSuspended(Review, {
             props: { rows: ROWS, preview: PREVIEW },
         });
+
         expect(withPreview.find("button[aria-label^='Page,']").exists()).toBe(true);
     });
 

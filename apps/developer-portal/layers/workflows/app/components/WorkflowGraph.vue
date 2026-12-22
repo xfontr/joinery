@@ -218,12 +218,14 @@ const stageColors = computed(() =>
 
 const shown = computed(() => capabilities.filter(({ state }) => state !== "off"));
 const layout = computed(() => graphLayout(shown.value));
+
 const nodes = computed(() =>
     layout.value.nodes.map((node) => ({
         ...node,
         stateColor: stateColor(node.capability.state),
     })),
 );
+
 const relation = computed(() => pathRelation(shown.value, selected));
 
 const edgeTones = ["path", "off", "plain"] as const;
@@ -231,6 +233,7 @@ type EdgeTone = (typeof edgeTones)[number];
 
 const tones = computed<Record<EdgeTone, { stroke: string; width: number; opacity: number }>>(() => {
     const stage = capabilities.find(({ id }) => id === selected)?.stage;
+
     return {
         path: {
             stroke: (stage && stageColors.value[stage]) || "var(--ui-text-highlighted)",
@@ -244,6 +247,7 @@ const tones = computed<Record<EdgeTone, { stroke: string; width: number; opacity
 
 const edgeTone = ({ from, to }: { from: string; to: string }): EdgeTone => {
     if (!selected) return "plain";
+
     return relation.value[from] !== undefined && relation.value[to] !== undefined ? "path" : "off";
 };
 
@@ -261,6 +265,7 @@ const { camera, easing, dragging, wasDragged, fit, zoomBy, wheel, press, move, r
 
         // The block and what it unblocks next; its whole chain can span most of the map.
         const next = anchor.capability.unblocks.flatMap((id) => byId.get(id) ?? []);
+
         return { nodes: [anchor, ...next], anchor };
     });
 

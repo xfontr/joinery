@@ -64,6 +64,19 @@ describe("toLibro", () => {
 
         expect(libro.html).toBe("<p>Uno</p>");
     });
+
+    it("measures the text a reader sees, not its markup, so the fold doesn't hide a short one", () => {
+        const libro = toLibro(
+            fakeEntry({
+                body: {
+                    format: "html",
+                    value: '<p><a href="https://example.com/a/long/address">Uno</a> <b>dos</b></p>',
+                },
+            }),
+        );
+
+        expect(libro.textLength).toBe("Uno dos".length);
+    });
 });
 
 describe("toVolumeLibro", () => {

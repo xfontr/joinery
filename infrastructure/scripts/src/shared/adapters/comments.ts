@@ -14,6 +14,7 @@ export const listComments = (repo: string, pr: string): Comment[] => {
     const pages = JSON.parse(
         gh("api", "--paginate", "--slurp", `${base(repo)}/${assertNotFlagLike(pr, "PR")}/comments`),
     ) as ApiComment[][];
+
     return pages.flat().map(({ id, user, body }) => ({
         id,
         author: user?.login ?? "",

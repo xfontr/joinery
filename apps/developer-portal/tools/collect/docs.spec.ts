@@ -10,6 +10,7 @@ const state = vi.hoisted(() => ({
     sources: new Map<string, string>(),
     updatedAt: new Map<string, string>(),
 }));
+
 const fs = vi.hoisted(() => ({ access: vi.fn(), readFile: vi.fn() }));
 const run = vi.hoisted(() => ({ git: vi.fn() }));
 
@@ -30,7 +31,7 @@ beforeEach(() => {
     state.sources.clear();
     state.updatedAt.clear();
     fs.access.mockImplementation(async (path: string) => {
-        if (!state.files.has(path)) throw new Error("missing");
+        if (!state.files.has(path)) throw Object.assign(new Error("missing"), { code: "ENOENT" });
     });
     fs.readFile.mockImplementation(async (path: string) => state.sources.get(path) ?? "");
     run.git.mockImplementation(async (args: string[]) => {
@@ -112,6 +113,7 @@ describe("collectDocs", () => {
             ["docs/README.md", "# Docs\n"],
             ["packages/ui/README.md", '<h1 align="center">🪵 UI</h1>\n\n## Usage\n'],
         ] as const;
+
         files.forEach(([path, source], index) =>
             addFile(path, source, `2026-09-${String(index + 1).padStart(2, "0")}T10:00:00Z`),
         );

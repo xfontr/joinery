@@ -10,7 +10,7 @@ export const useArticleListing = async (
     const route = useRoute();
     const { link, navigate } = useListingQuery({ page: "1", sort: "newest" });
 
-    const request = useCachedFetch<ArticleListing>("/api/articles", {
+    const request = useCachedFetch("/api/articles", {
         query: computed(() => ({
             ...scope,
             page: route.query.page,
@@ -19,6 +19,7 @@ export const useArticleListing = async (
             query: route.query.query,
         })),
     });
+
     const { data: listing, status } = request;
 
     const sort = computed<Sort>({

@@ -21,6 +21,7 @@ const startsWith = (bytes: Uint8Array, signature: number[]): boolean =>
 const isPlainText = (bytes: Uint8Array): boolean => {
     try {
         return !new TextDecoder("utf-8", { fatal: true }).decode(bytes).includes("\0");
+        // eslint-disable-next-line joinery/no-silent-catch -- a fatal decoder throws only on bytes that aren't UTF-8, which is the answer
     } catch {
         return false;
     }

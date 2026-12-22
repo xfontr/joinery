@@ -50,7 +50,7 @@ const SUBJECTS = 8;
 
 const titleId = useId();
 
-const { data: home, status } = useCachedFetch<Home>("/api/home");
+const { data: home, status } = useCachedFetch("/api/home");
 
 const subjects = computed<Facet<Category>[]>(
     () => home.value?.subjects.toSorted((a, b) => b.count - a.count).slice(0, SUBJECTS) ?? [],

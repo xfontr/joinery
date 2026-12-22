@@ -14,6 +14,7 @@ const EMPTY: SiteData = {
  */
 const useSiteData = async <T>(key: string, pick: (data: SiteData) => T) => {
     const { dataUrl } = useRuntimeConfig().public;
+
     const result = await useAsyncData(
         `site-${key}`,
         async () => pick(dataUrl ? await $fetch<SiteData>(dataUrl) : EMPTY),

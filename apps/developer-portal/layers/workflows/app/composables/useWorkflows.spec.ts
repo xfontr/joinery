@@ -7,6 +7,7 @@ let reads = 0;
 const server = (edit: () => unknown) => {
     serveEndpoint("/api/workflows", () => {
         reads += 1;
+
         return { templates: [], projects: [] };
     });
     serveEndpoint("/api/workflows/edit", edit);
@@ -18,6 +19,7 @@ const edit = async (body: Record<string, unknown>) =>
             clearNuxtData("workflows");
             const editing = useWorkflowEdit();
             await useWorkflows();
+
             return editing;
         })
     ).value.edit(body);

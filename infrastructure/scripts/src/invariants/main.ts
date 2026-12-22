@@ -27,6 +27,7 @@ import { misnamedWorkflow } from "./domain/workflows.ts";
 
 const versionOf = (manifest: unknown): string | undefined => {
     const version = (manifest as { version?: unknown } | undefined)?.version;
+
     return typeof version === "string" ? version : undefined;
 };
 
@@ -66,7 +67,7 @@ export const main = ({ flags }: Args): void => {
 
     for (const finding of findings) out.error(`${finding.title}: ${finding.detail}`);
 
-    if (findings.length > 0) {
+    if (findings.length) {
         throw new ExpectedError(`invariants:check found ${findings.length} violation(s).`);
     }
 

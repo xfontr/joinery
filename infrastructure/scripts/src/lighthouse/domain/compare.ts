@@ -24,6 +24,7 @@ interface Metric {
 const kb = (bytes: number): string => `${(bytes / 1024).toFixed(1)} KB`;
 const ms = (value: number): string => `${Math.round(value)} ms`;
 const numeric = (report: Report, audit: string): number => report.audits[audit]?.numericValue ?? 0;
+
 const resource =
     (type: string, field: "transferSize" | "requestCount") =>
     (report: Report): number =>
@@ -72,6 +73,7 @@ export type Verdict = "≈" | "🔺 worse" | "🟢 better";
 
 export const verdictOf = (delta: number, min: number, higherIsBetter = false): Verdict => {
     if (Math.abs(delta) < min) return "≈";
+
     return higherIsBetter === delta < 0 ? "🔺 worse" : "🟢 better";
 };
 
@@ -89,6 +91,7 @@ export const commentBody = ({ app, baseline, preview, before, after }: Compariso
     const rows = METRICS.map(({ name, get, show, min, higherIsBetter }) => {
         const a = median(before.map(get));
         const b = median(after.map(get));
+
         return `| ${name} | ${show(a)} | ${show(b)} | ${verdictOf(b - a, min, higherIsBetter)} |`;
     });
 

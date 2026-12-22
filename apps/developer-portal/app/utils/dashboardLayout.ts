@@ -37,6 +37,7 @@ const savedPlacements = (
 ): WidgetPlacement[] => {
     const entries: unknown[] =
         "widgets" in saved && Array.isArray(saved.widgets) ? saved.widgets : [];
+
     const widgets: WidgetPlacement[] = [];
 
     for (const entry of entries) {
@@ -61,13 +62,16 @@ const savedHiddenIds = (
     seen: Set<string>,
 ): string[] => {
     const entries: unknown[] = "hidden" in saved && Array.isArray(saved.hidden) ? saved.hidden : [];
+    const hidden: string[] = [];
 
-    return entries.filter((id): id is string => {
-        if (typeof id !== "string" || !byId.has(id) || seen.has(id)) return false;
+    for (const id of entries) {
+        if (typeof id !== "string" || !byId.has(id) || seen.has(id)) continue;
 
         seen.add(id);
-        return true;
-    });
+        hidden.push(id);
+    }
+
+    return hidden;
 };
 
 /**

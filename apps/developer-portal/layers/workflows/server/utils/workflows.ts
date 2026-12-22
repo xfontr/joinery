@@ -51,6 +51,7 @@ const switchProblem = (
         if (!switchable?.optional) {
             return refuse("unswitchable", { key, template: template.id });
         }
+
         if (typeof on !== "boolean") return refuse("badSwitch");
     }
 
@@ -72,6 +73,7 @@ const readPages = (
 
     for (const entry of raw) {
         const page = isRecord(entry) ? entry : {};
+
         const [id = "", type = "", title = ""] = ["id", "type", "title"].map((key) =>
             textOf(page[key]),
         );
@@ -79,6 +81,7 @@ const readPages = (
         if (!title) return failed("noPageTitle");
         if (!PROJECT_ID.test(id)) return failed("badPageId", { id });
         if (taken.has(id)) return failed("pageIdTaken", { id, template: template.id });
+
         if (!template.types.some((candidate) => candidate.id === type)) {
             return failed("badPageType", { type: type || "(none)", template: template.id });
         }
@@ -124,12 +127,14 @@ const createProject = async (
         "milestone",
         "summary",
     ].map((key) => textOf(edit[key]));
+
     const ticketSize = textOf(edit.ticketSize) || "block";
     const template = workflows.templates.find((candidate) => candidate.id === templateId);
 
     if (!title) return refuse("noTitle");
     if (!milestone) return refuse("noMilestone");
     if (!template) return refuse("noTemplate", { template: templateId || "(none)" });
+
     if (!(TICKET_SIZES as readonly string[]).includes(ticketSize)) {
         return refuse("badTicketSize", { size: ticketSize });
     }
@@ -167,6 +172,7 @@ const createProject = async (
     }
 
     await startDiary(id, title);
+
     return null;
 };
 
@@ -184,6 +190,7 @@ const editSettings = (
     if (!details.milestone) return refuse("noMilestone");
 
     const switches = isRecord(edit.switches) ? edit.switches : {};
+
     const problem =
         switchProblem(view.template, switches) ??
         milestoneProblem(workflows, id, details.milestone ?? "");
@@ -194,14 +201,17 @@ const editSettings = (
 
     if (!(TICKET_SIZES as readonly string[]).includes(size))
         return refuse("badTicketSize", { size });
+
     if (size !== view.project.ticketSize && view.tickets.filed > 0) {
         return refuse("sizeFixed");
     }
 
     for (const [key, value] of Object.entries(details)) document.set(key, value);
-    if (Object.keys(switches).length > 0 && !isMap(document.get("switches"))) {
+
+    if (Object.keys(switches).length && !isMap(document.get("switches"))) {
         document.set("switches", document.createNode({}));
     }
+
     for (const [key, on] of Object.entries(switches)) document.setIn(["switches", key], on);
     if (size !== view.project.ticketSize) document.set("ticketSize", size);
 
@@ -232,6 +242,7 @@ export const applyEdit = async (body: unknown): Promise<EditProblem | null> => {
 
         await rm(path);
         await rm(resolve(workflowsDir(), "projects", `${id}.snapshot.json`), { force: true });
+
         return null;
     }
 
@@ -241,7 +252,7 @@ export const applyEdit = async (body: unknown): Promise<EditProblem | null> => {
 
     const document = parseDocument(await readFile(path, "utf8"));
 
-    if (document.errors.length > 0) return refuse("unparsable", { id });
+    if (document.errors.length) return refuse("unparsable", { id });
 
     let problem: EditProblem | null;
 
@@ -251,5 +262,6 @@ export const applyEdit = async (body: unknown): Promise<EditProblem | null> => {
     if (problem) return problem;
 
     await writeFile(path, document.toString({ lineWidth: 0 }), "utf8");
+
     return null;
 };

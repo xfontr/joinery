@@ -27,8 +27,10 @@ export const fail = (message: string): void => {
 
 const report = (error: unknown): void => {
     const result = classifyError(error);
+
     if (result.cancelled) {
         out.cancelled(result.message);
+
         return;
     }
 
@@ -48,8 +50,10 @@ const execute = async (
                 args,
                 invocation(process.argv[1] ?? "", process.cwd()),
             );
+
             if (!result.matched) {
                 fail(result.usage);
+
                 return { outcome: "usage", error: "" };
             }
 
@@ -60,6 +64,7 @@ const execute = async (
         }
     } catch (error) {
         report(error);
+
         return endingOf(error);
     }
 
@@ -81,6 +86,7 @@ const record = (
     if (!isRecorded(process.env, script)) return;
 
     const [first] = args.positionals;
+
     const isSubcommand =
         typeof commands !== "function" && first !== undefined && Object.hasOwn(commands, first);
 
@@ -111,6 +117,7 @@ export const run = async (commands: Command | Record<string, Command>): Promise<
         record(commands, args, startedAt, INTERRUPTED, INTERRUPTED_ENDING);
         process.exit(INTERRUPTED);
     };
+
     process.once("SIGINT", interrupt);
 
     const ending = await execute(commands, args);

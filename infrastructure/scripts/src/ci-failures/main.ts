@@ -38,11 +38,13 @@ const report = async (check: Check): Promise<string[]> => {
 
     const name = check.workflow ? `${check.workflow} / ${check.name}` : check.name;
     let log: string;
+
     try {
         log = stripLogPrefix(failedLog(job.run, job.job));
     } catch (error) {
         return [`✖ ${name}`, `  Its log didn't load: ${(error as Error).message}`];
     }
+
     const path = saveLog(job.job, log);
     const { lines, omitted } = excerpt(log);
 
@@ -62,6 +64,6 @@ export const main = async ({ positionals }: Args): Promise<void> => {
     const reports = await Promise.all(grouped.failed.map(report));
     for (const lines of reports) out.info(lines.join("\n"));
 
-    if (grouped.failed.length > 0)
+    if (grouped.failed.length)
         fail(`${grouped.failed.length} failing check${grouped.failed.length === 1 ? "" : "s"}.`);
 };

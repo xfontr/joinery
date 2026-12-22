@@ -3,11 +3,13 @@ import type { IssueThread } from "./domain/brief.ts";
 
 const gh = vi.hoisted(() => ({ viewThread: vi.fn(), issueStatus: vi.fn(), blockedBy: vi.fn() }));
 const git = vi.hoisted(() => ({ currentBranch: vi.fn() }));
+
 const files = vi.hoisted(() => ({
     decisions: vi.fn(() => []),
     exists: vi.fn(() => true),
     projectDirs: vi.fn(() => ["apps/huella-legal", "infrastructure/scripts"]),
 }));
+
 vi.mock("./adapters/gh.ts", () => gh);
 vi.mock("./adapters/git.ts", () => git);
 vi.mock("./adapters/files.ts", () => files);

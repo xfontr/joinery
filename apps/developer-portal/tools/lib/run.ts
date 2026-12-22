@@ -62,7 +62,7 @@ export const runAllowFailure = (
         child.on("error", reject);
 
         child.on("close", (code) => {
-            if (stdout.length > 0 || code === 0) {
+            if (stdout.length || code === 0) {
                 settle(stdout);
 
                 return;

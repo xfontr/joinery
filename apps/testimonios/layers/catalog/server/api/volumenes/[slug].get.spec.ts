@@ -6,7 +6,7 @@ import type { TestimonioSummary } from "#layers/catalog/shared/types/TestimonioS
 
 const nitro = vi.hoisted(() => ({
     getEntry: vi.fn(),
-    getTestimonioIndex: vi.fn(),
+    getVolumeProtagonists: vi.fn(),
     params: {} as Record<string, string>,
 }));
 
@@ -17,20 +17,20 @@ vi.stubGlobal("getRouterParam", (_event: unknown, name: string) => nitro.params[
 vi.stubGlobal("useContent", () => ({ getEntry: nitro.getEntry }));
 vi.mock("#layers/catalog/server/services/catalogIndex", async (original) => ({
     ...(await original()),
-    getTestimonioIndex: nitro.getTestimonioIndex,
+    getVolumeProtagonists: nitro.getVolumeProtagonists,
 }));
 
 const handler = (await import("./[slug].get")).default as unknown as (
     event: unknown,
 ) => Promise<Libro>;
 
-const summary = (name: string, kind: string, volume: string): TestimonioSummary =>
+const summary = (name: string, kind: string): TestimonioSummary =>
     ({
         kind,
         name,
         slug: name,
         path: `/${kind}/${name}/`,
-        volumes: [{ slug: volume, name: volume }],
+        volumes: [],
     }) as TestimonioSummary;
 
 beforeEach(() => {
@@ -39,22 +39,17 @@ beforeEach(() => {
     nitro.getEntry.mockResolvedValue(
         fakeEntry({ slug: "biografies-rellevants", title: "TH, VOL. 7. Biografies rellevants" }),
     );
-    nitro.getTestimonioIndex.mockImplementation((_event: unknown, kind: string) =>
-        Promise.resolve(
-            kind === "entrevista"
-                ? [
-                      summary("Zoe", kind, "th-7e-volum-biografies-rellevants-del-nostre-temps"),
-                      summary("Otro", kind, "el-proces"),
-                  ]
-                : [summary("Ana", kind, "th-7e-volum-biografies-rellevants-del-nostre-temps")],
-        ),
-    );
+    nitro.getVolumeProtagonists.mockResolvedValue([
+        summary("Ana", "prologo"),
+        summary("Zoe", "entrevista"),
+    ]);
 });
 
 describe("GET /api/volumenes/:slug", () => {
-    it("gathers the interviews and prologues of the page's terms, A to Z across both", async () => {
+    it("lists the protagonists of the volume asked for", async () => {
         const libro = await handler({});
 
+        expect(nitro.getVolumeProtagonists).toHaveBeenCalledWith({}, "biografies-rellevants");
         expect(libro.protagonists.map(({ name }) => name)).toEqual(["Ana", "Zoe"]);
     });
 

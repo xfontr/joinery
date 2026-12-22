@@ -68,13 +68,13 @@ interface Props {
     issn: string;
 }
 
-const props = defineProps<Props>();
+const { columns } = defineProps<Props>();
 
 const jumpToNewsletter = useNewsletterJump();
 const { nav, repository } = useAppConfig();
 
 const linked = computed<FooterColumn[]>(() =>
-    props.columns.map((column) => ({
+    columns.map((column) => ({
         ...column,
         children: column.children?.map((link) =>
             link.to === nav.newsletter ? { ...link, onClick: jumpToNewsletter } : link,

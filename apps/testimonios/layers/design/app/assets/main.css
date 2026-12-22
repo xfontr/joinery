@@ -122,6 +122,29 @@
     --tracking-eyebrow: 0.1em;
 
     --container-site: 82.5rem;
+    /* Line lengths: a headline, a short aside, a lead or caption, the reading column */
+    --container-headline: 18ch;
+    --container-measure-narrow: 44ch;
+    --container-measure: 52ch;
+    --container-measure-reading: 68ch;
+
+    /* The lab's heavier rule: a field's edge, an outline button, a strong quote rule */
+    --rule-width: 1.5px;
+
+    /* A book cover lifting off paper, by its size on the page */
+    --drop-shadow-cover-sm: 0 10px 12px rgb(0 0 0 / 30%);
+    --drop-shadow-cover-md: 0 14px 16px rgb(0 0 0 / 35%);
+    /* The same, deeper, where the cover sits on night */
+    --drop-shadow-cover-night: 0 14px 16px rgb(0 0 0 / 55%);
+    --drop-shadow-cover-hero: 0 36px 46px rgb(0 0 0 / 60%);
+    /* A face or a control rising over the portada on hover */
+    --shadow-lift: 0 8px 24px rgb(0 0 0 / 55%);
+    /* A panel dropping from the header over paper */
+    --shadow-panel: 0 24px 48px color-mix(in srgb, var(--color-ink-900) 16%, transparent);
+
+    /* Offsets under the sticky header: flush, and with room for a sticky column to breathe */
+    --spacing-header: var(--ui-header-height);
+    --spacing-sticky: calc(var(--ui-header-height) + 2rem);
 }
 
 /* Every section's content box: the lab's 1320 px with a gutter that grows from 16 to 44 px */
@@ -161,6 +184,7 @@
 }
 
 html {
+    scroll-padding-top: calc(var(--ui-header-height) + 1rem);
     background: var(--ui-bg);
     color: var(--ui-text);
     font-family: var(--font-serif);

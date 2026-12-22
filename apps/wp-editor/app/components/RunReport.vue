@@ -77,22 +77,22 @@ interface Props {
     report: RunReport;
 }
 
-const props = defineProps<Props>();
+const { report } = defineProps<Props>();
 const emit = defineEmits<{ select: [key: ItemKey] }>();
 
 const { t } = useI18n();
 
-const retried = computed(() => runText(t, props.report.kind, "retried"));
+const retried = computed(() => runText(t, report.kind, "retried"));
 
 const heading = computed(() =>
     t("run.at", {
-        name: runLabel(t, props.report),
-        at: new Date(props.report.at).toLocaleString(),
+        name: runLabel(t, report),
+        at: new Date(report.at).toLocaleString(),
     }),
 );
 
 const sections = computed(() => {
-    const { kind, ok, refused, failed, warnings } = props.report;
+    const { kind, ok, refused, failed, warnings } = report;
     const okLabel = runText(t, kind, "ok");
 
     return [

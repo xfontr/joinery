@@ -25,9 +25,11 @@ const readArticleIndex = defineArticlesCache(
         if (saved) return saved;
 
         const content = useContent(event);
+
         const entries = await readAllPages((page) =>
             content.listEntries("posts", { page, perPage: MAX_PER_PAGE }),
         );
+
         const index = entries.map(toArticleSummary).sort(newestFirst);
 
         // Awaited, since Netlify may freeze the function once the response is sent

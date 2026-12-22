@@ -8,6 +8,7 @@ const openMenu = async (route: string) => {
     const wrapper = await mountSuspended(DefaultLayout, { route });
     await wrapper.get("header button").trigger("click");
     await new Promise((resolve) => setTimeout(resolve));
+
     return wrapper;
 };
 

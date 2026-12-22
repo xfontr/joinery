@@ -11,6 +11,7 @@ describe("BenchmarksToolbar", () => {
         const kinds: { value: string }[] = wrapper
             .findAllComponents({ name: "USelect" })[1]
             ?.props("items");
+
         expect(kinds.map((item) => item.value)).toEqual(["all", "portfolio"]);
     });
 });

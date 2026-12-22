@@ -5,18 +5,19 @@ import { collectRetired, parseDeletions } from "./retired.ts";
 const run = vi.hoisted(() => ({ git: vi.fn() }));
 vi.mock("../lib/run.ts", () => run);
 
-const deletion = (path: string, manifest: object): string =>
-    [
+const deletion = (path: string, manifest: object): string => {
+    const removed = JSON.stringify(manifest, null, 2).split("\n");
+
+    return [
         `diff --git a/${path} b/${path}`,
         "deleted file mode 100644",
         "index 728e27d4..00000000",
         `--- a/${path}`,
         "+++ /dev/null",
-        "@@ -1,3 +0,0 @@",
-        ...JSON.stringify(manifest, null, 2)
-            .split("\n")
-            .map((line) => `-${line}`),
+        `@@ -1,${removed.length} +0,0 @@`,
+        ...removed.map((line) => `-${line}`),
     ].join("\n");
+};
 
 const commit = (sha: string, date: string, subject: string, ...files: string[]): string =>
     `\0${sha}\t${date}\t${subject}\n\n${files.join("\n")}\n`;

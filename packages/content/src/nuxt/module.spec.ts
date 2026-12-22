@@ -19,6 +19,7 @@ vi.mock("@nuxt/kit", () => ({
 
 const module = await import("./module");
 const { vendorEnv } = module;
+
 const { setup, defaults } = module.default as unknown as {
     setup: (options: ContentConfig, nuxt: Nuxt) => void;
     defaults: Partial<ContentConfig>;

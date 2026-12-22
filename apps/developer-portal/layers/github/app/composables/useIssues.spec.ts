@@ -22,18 +22,22 @@ const requests: string[] = [];
 const github = (...replies: (() => unknown)[]) => {
     serveEndpoint(ISSUES_API, (event) => {
         requests.push(String(event.path));
+
         return replies[Math.min(requests.length, replies.length) - 1]!();
     });
 };
 
 const use = async (repoUrl = "https://github.com/acme/repo") => {
     useRuntimeConfig().public.repoUrl = repoUrl;
+
     const { value } = await withSetup(async () => {
         clearNuxtData("issues");
         const issues = useIssues();
         await issues;
+
         return { issues };
     });
+
     return value;
 };
 

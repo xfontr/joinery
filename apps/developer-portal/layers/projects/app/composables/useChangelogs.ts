@@ -12,9 +12,11 @@ export const useChangelogs = () => {
                 .all(),
         { default: () => [] },
     );
+
     const changelogs = list.data;
 
     const route = useRoute();
+
     const selected = computed(() => {
         const asked = changelogs.value.find(
             ({ path }) => folderOf(changelogRoot(path)) === route.query.project,

@@ -27,6 +27,7 @@ const open = async (data: Workflows) => {
     serveEndpoint("/api/workflows", () => workflowIndex(data));
     const wrapper = await mountSuspended(WorkflowHomePanel);
     await flushPromises();
+
     return wrapper;
 };
 

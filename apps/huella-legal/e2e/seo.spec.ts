@@ -82,9 +82,11 @@ test(
         const { "@graph": graph } = JSON.parse(
             (await page.locator('script[type="application/ld+json"]').textContent()) ?? "{}",
         ) as { "@graph": { "@type": string | string[]; "@id": string; issn?: string }[] };
+
         const article = graph.find(({ "@type": type }) =>
             [type].flat().includes("ScholarlyArticle"),
         );
+
         const periodical = graph.find(({ "@type": type }) => type === "Periodical");
 
         expect(article).toMatchObject({ isPartOf: { "@id": periodical?.["@id"] } });
@@ -103,6 +105,7 @@ test("hands reference managers the article on screen after navigating to it in t
         .first()
         .getByRole("heading")
         .getByRole("link");
+
     const title = (await link.textContent())?.trim() ?? "";
 
     await link.click();

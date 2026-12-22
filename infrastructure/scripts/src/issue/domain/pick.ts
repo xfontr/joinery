@@ -19,7 +19,8 @@ interface IssueOption<T> {
 }
 
 export const projectLoad = (live: ProjectSummary[], online: boolean): ProjectSource => {
-    if (live.length > 0) return "live";
+    if (live.length) return "live";
+
     return online ? "empty" : "cache";
 };
 
@@ -81,8 +82,9 @@ export const blockedPickMessage = (
 ): string | null => {
     const open = blockers.filter(({ state }) => state === "OPEN");
 
-    if (open.length === 0) return null;
+    if (!open.length) return null;
 
     const list = open.map(({ number, title }) => `#${number} ${title}`).join(", ");
+
     return `#${issue} is blocked by ${list}. Take one of those first, or pass --force.`;
 };

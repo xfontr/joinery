@@ -21,6 +21,7 @@ describe("WorkflowActions", () => {
         const synced = await mountSuspended(Actions, {
             props: { project: "blog", found: true, syncedAt: new Date().toISOString() },
         });
+
         expect(synced.text()).not.toContain("Never synced");
     });
 

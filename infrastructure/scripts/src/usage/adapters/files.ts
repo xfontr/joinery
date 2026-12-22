@@ -13,6 +13,7 @@ import process from "node:process";
 import { at } from "../../shared/adapters/git.ts";
 import { usageBufferPath } from "../../shared/adapters/usage.ts";
 import type { Log } from "../../shared/domain/usage.ts";
+import { isMissing } from "../../shared/errors.ts";
 import { upgradedLog } from "../domain/rows.ts";
 
 const LOG_ROOT = "data/telemetry";
@@ -23,6 +24,7 @@ const FLUSHING = /\.(\d+)\.flushing$/;
 const isAlive = (pid: number): boolean => {
     try {
         process.kill(pid, 0);
+
         return true;
     } catch (error) {
         return (error as NodeJS.ErrnoException).code !== "ESRCH";
@@ -38,10 +40,12 @@ export const takeBuffer = (log: string): { text: string; discard: () => void } =
     const buffer = usageBufferPath(log);
     const directory = dirname(buffer);
     const taken = `${buffer}.${process.pid}.flushing`;
+
     const files = existsSync(directory)
         ? readdirSync(directory)
               .filter((name) => {
                   const pid = FLUSHING.exec(name)?.[1];
+
                   return pid !== undefined && !isAlive(Number(pid));
               })
               .map((name) => join(directory, name))
@@ -50,8 +54,9 @@ export const takeBuffer = (log: string): { text: string; discard: () => void } =
     try {
         renameSync(buffer, taken);
         files.push(taken);
-    } catch {
+    } catch (error) {
         // No buffer, or a concurrent flush renamed it first: nothing of ours to take.
+        if (!isMissing(error)) throw error;
     }
 
     return {

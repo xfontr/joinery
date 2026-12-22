@@ -445,6 +445,7 @@ describe("applyEdit ticket size", () => {
             reason: null,
             closedAt: null,
         };
+
         await writeFile(
             join(dir, "projects", "blog.snapshot.json"),
             JSON.stringify({

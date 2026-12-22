@@ -42,9 +42,12 @@ type Raw = Record<string, unknown>;
 
 const record = (value: unknown): Raw =>
     value !== null && typeof value === "object" && !Array.isArray(value) ? (value as Raw) : {};
+
 const text = (value: unknown): string => (typeof value === "string" ? value : "");
+
 const texts = (value: unknown): string[] =>
     Array.isArray(value) ? value.filter((item): item is string => typeof item === "string") : [];
+
 const list = (value: unknown): unknown[] => (Array.isArray(value) ? value : []);
 
 const toBlock = (raw: unknown): Block => {
@@ -129,11 +132,13 @@ export const readMap = (template: unknown, project: unknown): WorkflowMap => {
 
     const switchedOn = (id: string, optional: boolean, fallback: boolean): boolean => {
         if (!optional) return true;
+
         return typeof switches[id] === "boolean" ? switches[id] : fallback;
     };
 
     const groupOn = (id: string | null): boolean => {
         const group = groups.find((candidate) => candidate.id === id);
+
         return group
             ? switchedOn(text(group.id), group.optional === true, group.default === true)
             : true;
@@ -145,7 +150,9 @@ export const readMap = (template: unknown, project: unknown): WorkflowMap => {
             withType(extra, list(record(template).types).map(record)),
         ),
     ].map(toBlock);
+
     const blocks = withStageNeeds(raw);
+
     const demanded = new Set(
         blocks
             .filter((block) => extras.has(block.id) && groupOn(block.group))
@@ -183,8 +190,9 @@ type Filing = { ok: true; tickets: PlannedTicket[] } | { ok: false; reason: stri
 export const KIND_LABELS = { build: "enhancement", spike: "spike", owner: OWNER_LABEL } as const;
 
 const checklist = (criteria: string[]): string => {
-    if (criteria.length === 0) return "";
+    if (!criteria.length) return "";
     const items = criteria.map((line) => `- [ ] ${line}`).join("\n");
+
     return `**Acceptance criteria:**\n\n${items}`;
 };
 
@@ -200,17 +208,19 @@ const startFrom = ({ reuse }: Block): string => {
     const label = reuse ? REUSE_LABELS[reuse.plan] : undefined;
     if (!label) return "";
     const from = reuse?.from ? ` \`${reuse.from}\`` : "";
+
     return `**Start from:** ${label}${from}.`;
 };
 
 const lessonLine = ({ text, issues }: Block["lessons"][number]): string => {
-    if (issues.length === 0) return `- ${text}`;
+    if (!issues.length) return `- ${text}`;
     const refs = issues.map((issue) => `#${issue}`).join(", ");
+
     return `- ${text} (${refs})`;
 };
 
 const lessonsOf = ({ lessons }: Block): string =>
-    lessons.length > 0
+    lessons.length
         ? `**Lessons from earlier projects:**\n\n${lessons.map(lessonLine).join("\n")}`
         : "";
 
@@ -228,7 +238,7 @@ const bodyOf = (block: Block, criteria: string[]): string =>
         .join("\n\n");
 
 const criteriaOf = (block: Block): string[] =>
-    block.tickets.length > 0 ? block.tickets.flatMap(({ criteria }) => criteria) : block.doneWhen;
+    block.tickets.length ? block.tickets.flatMap(({ criteria }) => criteria) : block.doneWhen;
 
 const bundleBodyOf = (blocks: Block[]): string =>
     [
@@ -249,32 +259,39 @@ const liveTickets = (issues: SnapshotIssue[], cap: string) =>
 type Check = { ok: true; blockedBy: number[] } | { ok: false; reason: string };
 
 /** The switched-on blocks `block` needs, reading through each switched-off one to what it needed. */
-const needsOf = (map: WorkflowMap, block: Block, seen: Set<string>): Block[] => [
-    ...new Set(
-        block.dependsOn.flatMap((need) => {
-            const dependency = map.blocks.find((candidate) => candidate.id === need);
-            if (!dependency || seen.has(need)) return [];
+const needsOf = (map: WorkflowMap, block: Block, seen: Set<string>): Block[] => {
+    const needs = new Set<Block>();
 
-            return map.isOn(dependency)
-                ? [dependency]
-                : needsOf(map, dependency, new Set([...seen, need]));
-        }),
-    ),
-];
+    for (const need of block.dependsOn) {
+        const dependency = map.blocks.find((candidate) => candidate.id === need);
+
+        if (!dependency || seen.has(need)) continue;
+
+        const reached = map.isOn(dependency)
+            ? [dependency]
+            : needsOf(map, dependency, new Set([...seen, need]));
+
+        for (const found of reached) needs.add(found);
+    }
+
+    return [...needs];
+};
 
 /** The drafts of a several-ticket block with no live ticket of the same title, left by a filing cut short. */
 const unfiledDrafts = (block: Block, issues: SnapshotIssue[]) => {
     const filed = new Set(liveTickets(issues, block.id).map(({ title }) => title));
+
     return block.tickets.filter(({ title }) => !filed.has(title));
 };
 
 /** A refusal when the block already has its tickets, unless it is filed alone and a draft is still missing. */
 const alreadyFiled = (block: Block, issues: SnapshotIssue[], inside: Set<string>): Check | null => {
     const own = liveTickets(issues, block.id);
+
     const resumable =
         inside.size === 1 && block.tickets.length > 1 && unfiledDrafts(block, issues).length > 0;
 
-    return own.length > 0 && !resumable
+    return own.length && !resumable
         ? { ok: false, reason: `\`${block.id}\` already has ${numbers(own)}` }
         : null;
 };
@@ -306,13 +323,13 @@ const checkBlock = (
         const tickets = liveTickets(issues, need);
         const open = tickets.filter(({ state }) => state === "open");
 
-        if (tickets.length === 0) waits.push(`${need} (nothing filed yet)`);
-        else if (dependency.kind !== "build" && open.length > 0) {
+        if (!tickets.length) waits.push(`${need} (nothing filed yet)`);
+        else if (dependency.kind !== "build" && open.length) {
             waits.push(`${need} (${dependency.kind}, open: ${numbers(open)})`);
         } else blockedBy.push(...open.map(({ number }) => number));
     }
 
-    return waits.length > 0
+    return waits.length
         ? { ok: false, reason: `\`${id}\` waits on ${waits.join("; ")}` }
         : { ok: true, blockedBy };
 };
@@ -343,6 +360,7 @@ export const planFiling = (map: WorkflowMap, issues: SnapshotIssue[], ids: strin
     }
 
     const links = [...blockedBy].sort((a, b) => a - b);
+
     const labels = (members: Block[]) => [
         ...members.map(({ id }) => `${CAPABILITY_LABEL_PREFIX}${id}`),
         ...(map.area ? [map.area] : []),
@@ -352,10 +370,9 @@ export const planFiling = (map: WorkflowMap, issues: SnapshotIssue[], ids: strin
     const [only] = blocks;
 
     if (blocks.length === 1 && only) {
-        const drafts =
-            only.tickets.length > 0
-                ? unfiledDrafts(only, issues)
-                : [{ title: only.title, criteria: only.doneWhen }];
+        const drafts = only.tickets.length
+            ? unfiledDrafts(only, issues)
+            : [{ title: only.title, criteria: only.doneWhen }];
 
         return {
             ok: true,
@@ -393,10 +410,11 @@ const inDependencyOrder = (group: Block[], needs: Map<string, string[]>): Block[
     const left = [...group];
     const order: Block[] = [];
 
-    while (left.length > 0) {
+    while (left.length) {
         const ready = left.findIndex(({ id }) =>
             (needs.get(id) ?? []).every((need) => !left.some((other) => other.id === need)),
         );
+
         order.push(...left.splice(Math.max(0, ready), 1));
     }
 
@@ -413,6 +431,7 @@ const ancestorsOf = (ids: string[], needs: Map<string, string[]>): Map<string, S
         if (cached) return cached;
 
         const found = new Set<string>();
+
         for (const need of needs.get(id) ?? []) {
             if (!known.has(need) || seen.has(need)) continue;
             found.add(need);
@@ -420,21 +439,25 @@ const ancestorsOf = (ids: string[], needs: Map<string, string[]>): Map<string, S
         }
 
         ancestors.set(id, found);
+
         return found;
     };
 
     for (const id of ids) walk(id, new Set([id]));
+
     return ancestors;
 };
 
 /** Whether every member would wait on exactly what the ticket waits on, so none inherits a wait. */
 const sharesWaits = (members: string[], ancestors: Map<string, Set<string>>): boolean => {
     const inside = new Set(members);
+
     const outside = (id: string) =>
         [...(ancestors.get(id) ?? [])]
             .filter((need) => !inside.has(need))
             .sort((a, b) => a.localeCompare(b))
             .join(",");
+
     const [first, ...rest] = members.map(outside);
 
     return rest.every((waits) => waits === first);
@@ -451,6 +474,7 @@ const pack = (
 
     for (const block of inDependencyOrder(group, needs)) {
         const weight = block.complexity ?? 0;
+
         const line = lines.find(
             ({ members, points }) =>
                 points + weight <= width && sharesWaits([...members, block.id], ancestors),
@@ -469,6 +493,7 @@ const pack = (
 
 const directNeeds = (blocks: Block[]): Map<string, string[]> => {
     const known = new Set(blocks.map(({ id }) => id));
+
     return new Map(
         blocks.map(({ id, dependsOn }) => [id, dependsOn.filter((need) => known.has(need))]),
     );
@@ -496,30 +521,33 @@ export const bundlesOf = (
         const block = byId.get(id);
         if (!block) return 0;
 
-        const level = Math.max(
-            0,
-            ...(needs.get(id) ?? []).flatMap((need) => {
-                const dependency = byId.get(need);
-                if (dependency?.stage !== block.stage || walking.has(need)) return [];
+        let level = 0;
 
-                const behind = levelOf(need, new Set([...walking, need]));
-                return [
-                    block.kind !== "build" && dependency.kind === "build" ? behind + 1 : behind,
-                ];
-            }),
-        );
+        for (const need of needs.get(id) ?? []) {
+            const dependency = byId.get(need);
+
+            if (dependency?.stage !== block.stage || walking.has(need)) continue;
+
+            const behind = levelOf(need, new Set([...walking, need]));
+            const step = block.kind !== "build" && dependency.kind === "build" ? 1 : 0;
+
+            level = Math.max(level, behind + step);
+        }
 
         levels.set(id, level);
+
         return level;
     };
 
     const keyOf = (block: Block): string => {
         if (block.kind === "owner") return `owner:${block.id}`;
         if (block.kind === "spike") return size === "fast" ? "spike" : `spike:${block.id}`;
+
         return `build:${block.stage}:${levelOf(block.id, new Set([block.id]))}`;
     };
 
     const groups = new Map<string, Block[]>();
+
     for (const block of pool) {
         const key = keyOf(block);
         groups.set(key, [...(groups.get(key) ?? []), block]);
@@ -545,12 +573,14 @@ export const toFile = (map: WorkflowMap, issues: SnapshotIssue[]): Block[] =>
  */
 export const bundleFor = (map: WorkflowMap, issues: SnapshotIssue[], id: string): string[] => {
     const pool = map.blocks.filter((block) => map.isOn(block) && !map.settled.has(block.id));
+
     const needs = new Map(
         pool.map((block) => [
             block.id,
             needsOf(map, block, new Set([block.id])).map((need) => need.id),
         ]),
     );
+
     const unfiled = new Set(toFile(map, issues).map((block) => block.id));
     const bundle = bundlesOf(pool, map.ticketSize, needs).find((ids) => ids.includes(id)) ?? [id];
 

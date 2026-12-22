@@ -13,6 +13,7 @@ const smooth = (points: { x: number; y: number }[]): string => {
     if (!first || !last) return "";
 
     let path = `M${first.x},${first.y}`;
+
     for (let index = 0; index < rest.length - 1; index++) {
         const point = rest[index]!;
         const next = rest[index + 1]!;
@@ -32,19 +33,26 @@ export const graphLayout = (shown: CapabilityView[]) => {
         needs.get(id)!.push(...list.filter((need) => needs.has(need)));
     for (const { id } of shown) graph.setNode(id, { width: NODE_WIDTH, height: NODE_HEIGHT });
 
-    const reaches = (from: string, target: string, seen = new Set<string>()): boolean =>
-        (needs.get(from) ?? []).some(
-            (need) =>
-                need === target ||
-                (!seen.has(need) && (seen.add(need), reaches(need, target, seen))),
-        );
+    const reaches = (from: string, target: string, seen = new Set<string>()): boolean => {
+        for (const need of needs.get(from) ?? []) {
+            if (need === target) return true;
+            if (seen.has(need)) continue;
+
+            seen.add(need);
+            if (reaches(need, target, seen)) return true;
+        }
+
+        return false;
+    };
 
     const links = shown.flatMap(({ id }) => {
         const own = needs.get(id)!;
+
         return own
             .filter((need) => !own.some((other) => other !== need && reaches(other, need)))
             .map((need) => [need, id] as const);
     });
+
     for (const [from, to] of links) graph.setEdge(from, to);
 
     runLayout(graph);
@@ -56,6 +64,7 @@ export const graphLayout = (shown: CapabilityView[]) => {
         height: label.height ?? 0,
         nodes: shown.map((capability) => {
             const node = graph.node(capability.id);
+
             return {
                 id: capability.id,
                 capability,

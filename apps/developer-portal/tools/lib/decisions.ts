@@ -28,6 +28,7 @@ export const frontmatterFields = (source: string): Record<string, string> | null
                 .filter(([, value]) => value !== null && typeof value !== "object")
                 .map(([key, value]) => [key, String(value)]),
         );
+        // eslint-disable-next-line joinery/no-silent-catch -- `null` is how the caller learns the frontmatter is malformed, and reports it
     } catch {
         return null;
     }

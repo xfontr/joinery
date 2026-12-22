@@ -59,6 +59,7 @@ const { t } = useI18n();
 const cards = computed(() =>
     templates.map((template) => {
         const { blocks, tickets, points } = templateEstimate(template);
+
         return {
             id: template.id,
             title: template.title,

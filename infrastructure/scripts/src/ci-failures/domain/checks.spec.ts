@@ -27,6 +27,7 @@ const ACTIONS_JOB = check({
     workflow: "CI",
     link: "https://github.com/owner/repo/actions/runs/39791178931/job/119867300686",
 });
+
 const SONAR = check({
     name: "SonarCloud",
     link: "https://github.com/owner/repo/runs/119867629091",

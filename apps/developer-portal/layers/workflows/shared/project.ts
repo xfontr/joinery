@@ -34,6 +34,7 @@ const readSettled = (reader: Reader, source: Record<string, unknown>): Project["
             if (on !== null && !/^\d{4}-\d{2}-\d{2}$/.test(on)) {
                 reader.problems.push(`settled \`${id}\`: \`on\` must be a YYYY-MM-DD date`);
             }
+
             settled[id] = { status: status as SettledState, note: asText(entry.note) ?? "", on };
         } else {
             reader.problems.push(
@@ -51,6 +52,7 @@ const readTicketSize = (reader: Reader, source: Record<string, unknown>): Ticket
     if ((TICKET_SIZES as readonly string[]).includes(size)) return size as TicketSize;
 
     reader.problems.push(`\`ticketSize: ${size}\` isn't one of ${TICKET_SIZES.join(", ")}`);
+
     return "block";
 };
 
@@ -69,6 +71,7 @@ const withType = (reader: Reader, raw: unknown, types: Capability[]): unknown =>
         reader.problems.push(
             `extra \`${asText(raw.id) ?? "?"}\` names type \`${name}\`, which the template doesn't have`,
         );
+
         return raw;
     }
 
@@ -106,6 +109,7 @@ export const readProject = (
     }
 
     const settled = readSettled(reader, source);
+
     const extras = reader
         .list(source, "extras", "project")
         .flatMap(
@@ -139,6 +143,7 @@ export const isGroupEnabled = (
     template: Template,
 ): boolean => {
     const group = template.groups.find((candidate) => candidate.id === id);
+
     return group ? switchedOn(group, project) : true;
 };
 
@@ -157,21 +162,27 @@ export const isEnabled = (capability: Capability, project: Project, template: Te
         ? isDemanded(capability, project, template)
         : switchedOn(capability, project));
 
-const switchProblems = (project: Project, template: Template): string[] =>
-    Object.keys(project.switches).flatMap((id) => {
-        const capability = template.capabilities.find((candidate) => candidate.id === id);
-        const switchable = capability ?? template.groups.find((group) => group.id === id);
+const switchProblem = (id: string, template: Template): string | undefined => {
+    const capability = template.capabilities.find((candidate) => candidate.id === id);
+    const switchable = capability ?? template.groups.find((group) => group.id === id);
 
-        if (!switchable)
-            return [`switch \`${id}\` names no capability or group in \`${template.id}\``];
-        if (capability?.onDemand) {
-            return [`switch \`${id}\` is on a block that comes in with the pages that need it`];
-        }
-        if (!switchable.optional) {
-            return [`switch \`${id}\` is on a required ${capability ? "capability" : "group"}`];
-        }
-        return [];
-    });
+    if (!switchable) return `switch \`${id}\` names no capability or group in \`${template.id}\``;
+
+    if (capability?.onDemand) {
+        return `switch \`${id}\` is on a block that comes in with the pages that need it`;
+    }
+
+    if (!switchable.optional) {
+        return `switch \`${id}\` is on a required ${capability ? "capability" : "group"}`;
+    }
+
+    return undefined;
+};
+
+const switchProblems = (project: Project, template: Template): string[] =>
+    Object.keys(project.switches)
+        .map((id) => switchProblem(id, template))
+        .filter((problem) => problem !== undefined);
 
 const extraProblems = (extra: Capability, template: Template, known: Set<string>): string[] => {
     const problems: string[] = [];
@@ -179,12 +190,15 @@ const extraProblems = (extra: Capability, template: Template, known: Set<string>
     if (template.capabilities.some((capability) => capability.id === extra.id)) {
         problems.push(`extra \`${extra.id}\` reuses a template id`);
     }
+
     if (extra.group && !template.groups.some((group) => group.id === extra.group)) {
         problems.push(`extra \`${extra.id}\` names group \`${extra.group}\`, which doesn't exist`);
     }
+
     if (!template.stages.some((stage) => stage.id === extra.stage)) {
         problems.push(`extra \`${extra.id}\` names stage \`${extra.stage}\`, which doesn't exist`);
     }
+
     const stageNeeds = new Set(template.stages.map(({ id }) => `${STAGE_NEED_PREFIX}${id}`));
 
     for (const dependency of extra.dependsOn.filter(
@@ -209,9 +223,7 @@ export const projectProblems = (project: Project, template: Template): string[] 
         ...project.extras.flatMap((extra) => extraProblems(extra, template, known)),
     ];
 
-    return project.extras.length > 0
-        ? [...problems, ...cycleProblem(withStageNeeds(all))]
-        : problems;
+    return project.extras.length ? [...problems, ...cycleProblem(withStageNeeds(all))] : problems;
 };
 
 export const featuresOf = (project: Project, template: Template): Feature[] => {

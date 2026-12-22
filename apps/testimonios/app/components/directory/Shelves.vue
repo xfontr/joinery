@@ -1,6 +1,8 @@
 <template>
     <aside class="font-sans max-lg:hidden">
-        <div class="sticky top-24 grid max-h-[calc(100dvh-7rem)] gap-6 overflow-y-auto pr-2 pb-6">
+        <div
+            class="sticky top-sticky grid max-h-[calc(100dvh-var(--spacing-sticky)-1rem)] gap-6 overflow-y-auto pr-2 pb-6"
+        >
             <h2 class="text-meta font-semibold text-muted">{{ $t("directory.books") }}</h2>
             <section v-for="group in shelves" :key="group.field">
                 <h3 class="mb-1 font-serif text-entry font-medium text-highlighted">
@@ -39,21 +41,19 @@
         </div>
     </aside>
 
-    <label class="grid min-w-0 gap-1 font-sans text-meta font-semibold text-muted lg:hidden">
-        {{ $t("directory.books") }}
-        <select
-            class="h-12 w-full min-w-0 border-[1.5px] border-accented bg-elevated px-3 text-body font-normal text-highlighted"
-            :value="selected ?? ''"
-            @change="pick"
-        >
-            <option value="">{{ $t("directory.allBooks") }}</option>
-            <optgroup v-for="group in shelves" :key="group.field" :label="group.label">
-                <option v-for="book in group.books" :key="book.slug" :value="book.slug">
-                    {{ book.title }} ({{ book.count }})
-                </option>
-            </optgroup>
-        </select>
-    </label>
+    <UFormField
+        :label="$t('directory.books')"
+        class="min-w-0 font-sans lg:hidden"
+        :ui="{ label: 'text-meta font-semibold text-muted' }"
+    >
+        <USelect
+            :model-value="selected ?? ALL"
+            :items
+            size="xl"
+            class="h-12 w-full min-w-0 bg-elevated text-body ring-(length:--rule-width) ring-accented"
+            @update:model-value="(slug) => emit('pick', slug === ALL ? undefined : slug)"
+        />
+    </UFormField>
 </template>
 
 <script setup lang="ts">
@@ -70,11 +70,23 @@ interface Props {
     selected?: string;
 }
 
-defineProps<Props>();
+const { shelves } = defineProps<Props>();
 
 const emit = defineEmits<{ pick: [slug: string | undefined] }>();
 
-const pick = (event: Event): void => {
-    emit("pick", (event.target as HTMLSelectElement).value || undefined);
-};
+const { t } = useI18n();
+
+// A select item can't hold an empty value, so "every book" needs one of its own
+const ALL = "*";
+
+const items = computed(() => [
+    [{ label: t("directory.allBooks"), value: ALL }],
+    ...shelves.map((group) => [
+        { type: "label" as const, label: group.label },
+        ...group.books.map((book) => ({
+            label: `${book.title} (${book.count})`,
+            value: book.slug,
+        })),
+    ]),
+]);
 </script>

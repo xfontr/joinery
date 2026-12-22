@@ -9,6 +9,7 @@ export const useCapabilitySelection = (view: ComputedRef<ProjectView | null>) =>
     const chosenId = computed(() =>
         typeof route.query.block === "string" ? route.query.block : null,
     );
+
     /** What was picked, while it is still on the map; nothing picked leaves the pane closed. */
     const selectedId = computed(() =>
         view.value?.capabilities.some(
@@ -17,19 +18,23 @@ export const useCapabilitySelection = (view: ComputedRef<ProjectView | null>) =>
             ? chosenId.value
             : null,
     );
+
     const selected = computed(() =>
         view.value?.capabilities.find((capability) => capability.id === selectedId.value),
     );
 
     const stageId = ref<string | null>(null);
+
     const activeIndex = computed(() => {
         const stages = view.value?.stages ?? [];
         const wanted = stageId.value ?? selected.value?.stage ?? view.value?.left[0]?.stage;
+
         return Math.max(
             stages.findIndex((stage) => stage.id === wanted),
             0,
         );
     });
+
     const activeStage = computed(() => view.value?.stages[activeIndex.value]);
 
     // Replaced rather than pushed, so clicking through the skyline doesn't fill the back button.
@@ -40,6 +45,7 @@ export const useCapabilitySelection = (view: ComputedRef<ProjectView | null>) =>
         stageId.value = null;
         choose(capabilityId === selectedId.value ? undefined : capabilityId);
     };
+
     const clear = () => choose(undefined);
 
     return {

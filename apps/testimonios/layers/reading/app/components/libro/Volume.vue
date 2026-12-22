@@ -3,16 +3,14 @@
 </template>
 
 <script setup lang="ts">
-import type { Libro } from "#layers/catalog/shared/types/Libro";
-
 interface Props {
     slug: string;
 }
 
-const props = defineProps<Props>();
+const { slug } = defineProps<Props>();
 
-const libro = await useCatalogRead<Libro>(
-    () => `/api/volumenes/${props.slug}`,
+const libro = await useCatalogRead(
+    () => `/api/volumenes/${slug}`,
     ({ title }) => title,
 );
 </script>

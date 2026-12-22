@@ -18,6 +18,7 @@ const describesOpenApi = ({ arguments: [meta] }: CallExpression): boolean => {
     const openApi = findProperty(meta.properties, "openAPI");
     if (openApi?.type !== "Property" || openApi.value.type !== "ObjectExpression") return false;
     const { properties } = openApi.value;
+
     return REQUIRED_KEYS.every((key) => findProperty(properties, key));
 };
 

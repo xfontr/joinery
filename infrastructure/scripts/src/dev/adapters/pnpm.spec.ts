@@ -5,6 +5,7 @@ const state = vi.hoisted(() => ({
     inherit: vi.fn(),
     repoRoot: vi.fn(() => "/repo"),
 }));
+
 vi.mock("node:module", () => ({ createRequire: () => ({ resolve: state.resolve }) }));
 vi.mock("../../shared/adapters/exec.ts", () => ({ inherit: state.inherit }));
 vi.mock("../../shared/adapters/git.ts", () => ({ repoRoot: state.repoRoot }));
@@ -30,7 +31,7 @@ describe("ensureInstalled", () => {
 
     it("installs into the repository when the dependency is missing and returns its status", () => {
         state.resolve.mockImplementation(() => {
-            throw new Error("missing");
+            throw Object.assign(new Error("missing"), { code: "MODULE_NOT_FOUND" });
         });
         state.inherit.mockReturnValueOnce(0).mockReturnValueOnce(1);
 

@@ -6,6 +6,7 @@ const DAY_MS = 86_400_000;
 /** Lays the synced project over any day its snapshot covers, the latest by default. */
 export const useProjectReplay = (base: Readonly<Ref<ProjectView | null>>) => {
     const range = computed(() => replayRange(base.value?.snapshot ?? null));
+
     const days = computed(() => {
         if (!range.value) return [];
 
@@ -16,14 +17,18 @@ export const useProjectReplay = (base: Readonly<Ref<ProjectView | null>>) => {
             new Date(first + index * DAY_MS).toISOString().slice(0, 10),
         );
     });
+
     const picked = ref<number | null>(null);
+
     // Derived on read: the snapshot arrives after setup, so a clamp taken then would stick at -1.
     const dayIndex = computed({
         get: () => Math.min(picked.value ?? Number.MAX_SAFE_INTEGER, days.value.length - 1),
         set: (index: number) => (picked.value = index >= days.value.length - 1 ? null : index),
     });
+
     const { $i18n } = useNuxtApp();
     const isLatest = computed(() => dayIndex.value >= days.value.length - 1);
+
     const dayLabel = computed(() => {
         const day = days.value[dayIndex.value];
         if (!day) return "";

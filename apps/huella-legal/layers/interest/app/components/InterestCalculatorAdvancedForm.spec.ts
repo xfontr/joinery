@@ -128,6 +128,7 @@ describe("interest calculator advanced form", () => {
         for (const part of ["fromDay", "fromMonth", "fromYear"]) {
             expect(field(part).attributes("aria-invalid")).toBe("true");
         }
+
         expect(field("toDay").attributes("aria-invalid")).not.toBe("true");
     });
 

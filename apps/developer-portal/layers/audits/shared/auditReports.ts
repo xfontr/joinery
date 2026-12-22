@@ -62,7 +62,7 @@ export const filterAudits = (reports: AuditReport[], filter: AuditReportFilter):
     return reports.filter((report) => {
         if (filter.state && filter.state !== "all" && report.state !== filter.state) return false;
         if (filter.scope && filter.scope !== "all" && report.scope !== filter.scope) return false;
-        if (needle.length === 0) return true;
+        if (!needle.length) return true;
 
         return `${report.title} ${report.scope ?? ""}`.toLowerCase().includes(needle);
     });
@@ -99,6 +99,7 @@ export const countAll = (
     states: Record<AuditState, number>;
 } => {
     const findings = countFindings(reports.flatMap((report) => report.findings));
+
     const states = countBy(
         AUDIT_STATES,
         reports.map((report) => report.state),

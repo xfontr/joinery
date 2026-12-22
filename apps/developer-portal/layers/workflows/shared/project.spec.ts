@@ -91,7 +91,9 @@ describe("on-demand blocks", () => {
             },
         ],
     });
+
     const comments = template.capabilities[0]!;
+
     const project = (extras: unknown[], switches = {}) =>
         readProject({ ...PROJECT, template: "site", extras, switches }, template.types).project;
 
@@ -162,6 +164,7 @@ describe("featuresOf", () => {
             },
         ],
     });
+
     const enabled = (switches: Record<string, boolean>) =>
         featuresOf(readProject({ ...PROJECT, template: "site", switches }).project, template).find(
             ({ id }) => id === "feed",

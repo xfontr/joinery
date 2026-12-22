@@ -7,10 +7,13 @@ const MOCKERS = new Set(["mock", "doMock", "unmock", "doUnmock", "importActual",
 
 const aliasFor = (filename: string, appRoot: string, source: string): string | undefined => {
     const target = posix.resolve(posix.dirname(filename), source);
+
     if (target.startsWith(`${appRoot}${LAYERS}`)) {
         return `#layers/${target.slice(appRoot.length + LAYERS.length)}`;
     }
+
     if (target.startsWith(`${appRoot}/`)) return `~~/${target.slice(appRoot.length + 1)}`;
+
     return undefined;
 };
 
@@ -39,10 +42,13 @@ const noParentImports: Rule.RuleModule = {
             if (node?.type !== "Literal" || typeof node.value !== "string") return;
             if (!node.value.startsWith("../")) return;
             const alias = aliasFor(filename, appRoot, node.value);
+
             if (alias === undefined) {
                 context.report({ node, messageId: "outside" });
+
                 return;
             }
+
             const quote = node.raw?.charAt(0) ?? '"';
             context.report({
                 node,
@@ -59,6 +65,7 @@ const noParentImports: Rule.RuleModule = {
             ImportExpression: (node) => check(node.source as Rule.Node),
             CallExpression: (node) => {
                 const { callee } = node;
+
                 if (
                     callee.type === "MemberExpression" &&
                     callee.object.type === "Identifier" &&

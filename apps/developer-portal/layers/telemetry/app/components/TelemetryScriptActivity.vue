@@ -126,6 +126,7 @@ const agentShare = ({ runs, agent }: DayUsage): string =>
 
 const medianOf = (name: string): string => {
     const durations = usage.scripts[name]?.durations;
+
     return durations ? formatMs(durations.medianMs) : "—";
 };
 
@@ -158,6 +159,7 @@ const total = computed(() => {
 const busiest = computed(() =>
     Math.max(1, ...scripts.value.flatMap((row) => row.days.map((day) => day.runs))),
 );
+
 const busiestTotal = computed(() => Math.max(1, ...totals.value.map((day) => day.runs)));
 
 /** A month gets a label on its first day, or at the start when at least a week of it is shown. */

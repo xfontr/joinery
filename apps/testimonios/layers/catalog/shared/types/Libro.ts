@@ -16,6 +16,8 @@ export interface Libro {
     field?: BookField;
     cover?: Picture;
     html: string;
+    /** The presentation's length in characters, without its markup. */
+    textLength: number;
     /** A volume's interviews and prologues, A to Z; empty for any other title. */
     protagonists: TestimonioSummary[];
     seo?: SEO;

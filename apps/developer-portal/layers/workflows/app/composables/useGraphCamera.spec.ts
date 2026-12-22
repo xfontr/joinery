@@ -25,6 +25,7 @@ describe("useGraphCamera", () => {
     it("keeps the anchor on screen when what follows it is too wide to frame readably", async () => {
         const anchor = { x: 0, y: 0 };
         const next = Array.from({ length: 12 }, (_, index) => ({ x: 300 + index * 280, y: 0 }));
+
         const {
             value: { camera, fit },
         } = await withSetup(() =>
@@ -43,6 +44,7 @@ describe("useGraphCamera", () => {
     it("centres a frame that fits, rather than pushing it toward the anchor", async () => {
         const anchor = { x: 1000, y: 1000 };
         const next = { x: 1300, y: 1000 };
+
         const {
             value: { camera, fit },
         } = await withSetup(() =>

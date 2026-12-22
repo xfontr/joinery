@@ -134,6 +134,7 @@ interface Props {
 }
 
 const { capability, project = null, titles = {}, activity = null } = defineProps<Props>();
+
 const emit = defineEmits<{
     select: [capability: string];
 }>();
@@ -142,16 +143,20 @@ const { t } = useI18n();
 
 const label = computed(() => t(`workflows.capabilityState.${capability.state}`));
 const tone = computed(() => capabilityStateTone(capability.state));
+
 const kindText = computed(() =>
     capability.kind === "build" ? null : t(`workflows.blockKind.${capability.kind}`),
 );
+
 const kindIconName = computed(() => blockKindIcon(capability.kind) ?? undefined);
 const unfiled = computed(() => capability.issues.every(({ reason }) => reason === "not_planned"));
+
 const fileCommand = computed(() =>
     project && unfiled.value && ["can-file", "waiting-on-you"].includes(capability.state)
         ? `pnpm workflow:file ${project} ${capability.id}`
         : null,
 );
+
 /** Why it sits where it does, in the words a reader acts on. */
 const why = computed(() => {
     const waiting = capability.waitingOn.map((id) => titles[id] ?? id).join(", ");
@@ -175,6 +180,7 @@ const why = computed(() => {
             return null;
     }
 });
+
 /** An open ticket's status, naming its open blockers when it has any. */
 const statusOf = computed(() =>
     Object.fromEntries(
@@ -182,6 +188,7 @@ const statusOf = computed(() =>
             .filter((issue) => issue.state === "open")
             .map((issue) => {
                 const status = ticketStatus(issue);
+
                 const blockers = issue.blockedBy
                     .filter((blocker) => blocker.open)
                     .map((blocker) => `#${blocker.number}`);
@@ -202,8 +209,9 @@ const links = computed(() =>
         { title: t("workflowCapabilityDetail.headings.unblocks"), ids: capability.unblocks },
     ].filter(({ ids }) => ids.length > 0),
 );
+
 const activitySummary = computed(() => {
-    if (!activity || capability.issues.length === 0) return null;
+    if (!activity || !capability.issues.length) return null;
     if (activity.commits === 0) return t("workflowCapabilityDetail.activity.none");
 
     return t("workflowCapabilityDetail.activity.summary", {
@@ -223,6 +231,7 @@ const delivered = (issue: SnapshotIssue): boolean =>
 
 const issueIcon = (issue: SnapshotIssue): string => {
     if (issue.state === "open") return "i-lucide-circle-dot";
+
     return issue.reason === "not_planned" ? "i-lucide-circle-slash" : "i-lucide-circle-check";
 };
 

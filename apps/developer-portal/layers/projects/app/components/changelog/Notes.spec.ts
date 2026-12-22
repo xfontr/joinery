@@ -58,6 +58,7 @@ describe("ChangelogNotes", () => {
         const missing = await mountSuspended(Notes, {
             props: { projects: [], conventional: null },
         });
+
         expect(missing.text()).toBe("");
     });
 });

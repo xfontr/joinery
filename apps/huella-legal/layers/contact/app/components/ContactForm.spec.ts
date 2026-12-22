@@ -90,6 +90,7 @@ describe("contact form", () => {
 
     it("marks the form busy and locks the fields while submitting, keeping what was typed", async () => {
         let release!: () => void;
+
         const pending = new Promise<void>((resolve) => {
             release = resolve;
         });

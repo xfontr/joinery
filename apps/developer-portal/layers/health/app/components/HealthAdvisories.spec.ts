@@ -58,6 +58,7 @@ describe("HealthAdvisories", () => {
         const never = await mountSuspended(HealthAdvisories, {
             props: { advisories: [], counts: null },
         });
+
         const clean = await mountSuspended(HealthAdvisories, {
             props: { advisories: [], counts: { ...COUNTS, high: 0 } },
         });

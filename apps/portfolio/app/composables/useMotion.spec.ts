@@ -27,6 +27,7 @@ const mountWith = (setup: () => void | (() => void)) =>
             setup: () => {
                 const scope = ref<HTMLElement | null>(null);
                 useMotion(scope, "scroll", setup);
+
                 return () => h("div", { ref: scope });
             },
         }),

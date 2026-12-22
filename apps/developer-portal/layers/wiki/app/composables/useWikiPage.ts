@@ -13,6 +13,7 @@ export const useWikiPage = () => {
 
     const wiki = useWiki();
     const sections = wiki.data;
+
     const content = useAsyncData(
         () => `doc-${path.value}`,
         () => queryCollection("docs").path(path.value).first(),
@@ -34,12 +35,15 @@ export const useWikiPage = () => {
 
     const around = computed(() => {
         const entries = here.value?.group.entries ?? [];
+
         const { previous, next } = neighbours(
             entries,
             entries.findIndex((entry) => entry.path === path.value),
         );
+
         const link = (entry: typeof previous) =>
             entry ? { to: `/wiki${entry.path}`, title: entry.label } : null;
+
         return { previous: link(previous), next: link(next) };
     });
 

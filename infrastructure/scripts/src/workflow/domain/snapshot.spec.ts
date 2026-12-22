@@ -222,6 +222,7 @@ describe("settleCloses", () => {
 
     it("leaves the committed file alone when synced after the merge", () => {
         const committed = branchSync();
+
         const afterMerge = settleCloses(
             toSnapshot(
                 "Site",

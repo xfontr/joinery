@@ -121,11 +121,13 @@ export const wordpressHandlers = (baseURL: string, content: WordpressContent): H
         if (!items) return HttpResponse.json({ code: "rest_no_route" }, { status: 404 });
 
         const query = new URL(request.url).searchParams;
+
         // WordPress splits the slug filter on commas and whitespace and lowercases each part
         const slugs = query
             .get("slug")
             ?.toLowerCase()
             .split(/[\s,]+/);
+
         const page = Number(query.get("page") ?? 1);
         const perPage = Number(query.get("per_page") ?? 10);
 
@@ -135,6 +137,7 @@ export const wordpressHandlers = (baseURL: string, content: WordpressContent): H
                 inTerms(item, query) &&
                 inSearch(item, query),
         );
+
         const totalPages = Math.max(1, Math.ceil(matches.length / perPage));
 
         // WordPress refuses a page past the end rather than answering an empty one

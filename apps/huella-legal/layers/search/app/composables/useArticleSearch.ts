@@ -9,10 +9,11 @@ export const useArticleSearch = async () => {
         set: (value) => void navigate({ query: value.trim() }),
     });
 
-    const request = useCachedFetch<ArticleSearch>("/api/search", {
+    const request = useCachedFetch("/api/search", {
         query: computed(() => ({ query: term.value, page: route.query.page })),
         enabled: () => term.value !== "",
     });
+
     const { data: search, status } = request;
 
     const pageLink = (page: number): RouteLocationRaw =>

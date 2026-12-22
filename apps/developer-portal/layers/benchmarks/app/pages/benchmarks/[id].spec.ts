@@ -15,6 +15,7 @@ mockNuxtImport("queryCollection", () => () => {
             first: () => Promise.resolve(docs.pages.find((page) => page.path === path) ?? null),
         }),
     };
+
     return query;
 });
 

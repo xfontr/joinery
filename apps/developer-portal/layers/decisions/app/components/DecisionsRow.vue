@@ -37,11 +37,13 @@ const superseded = computed(() =>
           }
         : null,
 );
+
 const status = computed(() =>
     report.status
         ? { label: t(`decisions.status.${report.status}`), tone: decisionStatusTone(report.status) }
         : null,
 );
+
 const updated = computed(() =>
     report.updatedAt ? calendarDay(report.updatedAt.slice(0, 10)) : t("common.never"),
 );

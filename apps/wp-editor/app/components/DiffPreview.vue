@@ -33,7 +33,7 @@ interface Props {
     after: string;
 }
 
-const props = defineProps<Props>();
+const { before, after } = defineProps<Props>();
 
 // Default browser styles on purpose; only the highlights are styled.
 const HIGHLIGHT = `<style>
@@ -46,7 +46,7 @@ const HIGHLIGHT = `<style>
 const page = (body: string) =>
     `<!doctype html><meta charset="utf-8">${HIGHLIGHT}<body>${body}</body>`;
 
-const diff = computed(() => htmlDiff(props.before, props.after));
+const diff = computed(() => htmlDiff(before, after));
 const beforeDoc = computed(() => page(diff.value.before));
 const afterDoc = computed(() => page(diff.value.after));
 </script>

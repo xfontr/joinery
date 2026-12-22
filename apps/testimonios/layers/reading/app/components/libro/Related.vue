@@ -24,7 +24,7 @@
                             :picture="book.cover"
                             :sizes="COVER_FRAME"
                             decorative
-                            class="max-h-full w-auto drop-shadow-[0_10px_12px_rgb(0_0_0/30%)]"
+                            class="max-h-full w-auto drop-shadow-cover-sm"
                         />
                     </span>
                     <span

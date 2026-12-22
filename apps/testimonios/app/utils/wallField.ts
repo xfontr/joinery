@@ -12,7 +12,7 @@ export const wallField = <T>(
     rows: number,
     zoom: number,
 ): T[] => {
-    if (people.length === 0) return [];
+    if (!people.length) return [];
 
     const cells = Array.from({ length: cols * rows }, (_, index) => index);
     const inCorner = (index: number): boolean => inWallCorner(index, cols, rows, zoom);

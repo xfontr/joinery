@@ -63,11 +63,11 @@ interface Props {
     title?: string;
 }
 
-const props = defineProps<Props>();
+const { items } = defineProps<Props>();
 
 const track = useTrack();
 
-const sections = computed(() => props.items.filter(({ level }) => level === 2));
+const sections = computed(() => items.filter(({ level }) => level === 2));
 const { activeHeadings, updateHeadings } = useScrollspy();
 
 const lit = computed(() => {

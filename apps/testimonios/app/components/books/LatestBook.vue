@@ -7,7 +7,7 @@
                 :picture="book.cover"
                 :sizes="COVER_FRAME"
                 decorative
-                class="mx-auto max-h-140 w-auto drop-shadow-[0_36px_46px_rgb(0_0_0/60%)]"
+                class="mx-auto max-h-140 w-auto drop-shadow-cover-hero"
             />
         </div>
         <div>
@@ -21,7 +21,7 @@
             <p v-if="subtitle" class="mt-1 mb-4.5 text-subtitle text-muted italic">
                 {{ subtitle }}
             </p>
-            <p class="mb-6.5 max-w-[46ch]"><slot /></p>
+            <p class="mb-6.5 max-w-measure-narrow"><slot /></p>
             <slot name="actions" />
         </div>
     </article>

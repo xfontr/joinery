@@ -5,7 +5,7 @@
             :id="anchor?.(heading)"
             :key="heading"
             :tabindex="anchor && -1"
-            class="mb-6 scroll-mt-20 break-inside-avoid-column outline-none"
+            class="mb-6 break-inside-avoid-column outline-none"
         >
             <h3
                 class="mb-2 text-primary"

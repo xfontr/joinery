@@ -30,6 +30,7 @@ export const appEntries = (
         label: t(`app.apps.${app.id}`),
         entries: app.items.flatMap((key) => {
             const link = nav[key];
+
             return link ? [{ key, ...link, label: t(`app.nav.${key}`) }] : [];
         }),
     })).filter((app) => app.entries.length > 0);

@@ -57,6 +57,7 @@ const PALETTE_SIZE = 12;
 const opaqueHex = (css: string): string | undefined => {
     const colour = parse(css);
     if (colour === undefined || (colour.alpha !== undefined && colour.alpha < 1)) return undefined;
+
     return formatHex(colour);
 };
 
@@ -64,10 +65,12 @@ const chroma = (hex: string): number => oklch(hex)?.c ?? 0;
 
 const tally = (entries: [string | undefined, number][]): Weighted[] => {
     const totals = new Map<string, number>();
+
     for (const [value, weight] of entries) {
         if (value === undefined || weight <= 0) continue;
         totals.set(value, (totals.get(value) ?? 0) + weight);
     }
+
     return [...totals]
         .map(([value, weight]) => ({ value, weight }))
         .sort((a, b) => b.weight - a.weight);
@@ -83,6 +86,29 @@ const textArea = (sample: Sample): number => sample.textChars * px(sample.fontSi
 const firstFamily = (stack: string): string =>
     (stack.split(",")[0] ?? "").trim().replace(/^["']|["']$/g, "");
 
+/** One step per distinct tag, family, size, line height and weight, largest first. */
+const typeScaleOf = (texts: Sample[]): TypeStep[] => {
+    const steps = new Map<string, TypeStep>();
+
+    for (const sample of texts.filter((candidate) => TYPE_TAGS.has(candidate.tag))) {
+        const step = {
+            tag: sample.tag,
+            family: firstFamily(sample.fontFamily),
+            size: sample.fontSize,
+            lineHeight: sample.lineHeight,
+            weight: sample.fontWeight,
+        };
+
+        const key = JSON.stringify(step);
+        const chars = (steps.get(key)?.chars ?? 0) + sample.textChars;
+        steps.set(key, { ...step, chars });
+    }
+
+    return [...steps.values()].sort(
+        (a, b) => px(b.size) - px(a.size) || a.tag.localeCompare(b.tag),
+    );
+};
+
 export const summarise = (samples: Sample[]): BrandSummary => {
     const texts = samples.filter((sample) => sample.textChars > 0);
     const body = texts.filter((sample) => !sample.isLink && !sample.isHeading);
@@ -93,10 +119,12 @@ export const summarise = (samples: Sample[]): BrandSummary => {
         tally(samples.map((sample) => [opaqueHex(sample.background), sample.area])),
         "#ffffff",
     );
+
     const ink = top(
         tally(body.map((sample) => [opaqueHex(sample.color), sample.textChars])),
         "#000000",
     );
+
     const headingInk = top(
         tally(headings.map((sample) => [opaqueHex(sample.color), sample.textChars])),
         ink,
@@ -118,6 +146,7 @@ export const summarise = (samples: Sample[]): BrandSummary => {
             [opaqueHex(sample.color), textArea(sample)],
         ]),
     );
+
     const accent = top(
         palette.filter(
             ({ value }) =>
@@ -125,20 +154,6 @@ export const summarise = (samples: Sample[]): BrandSummary => {
         ),
         primary,
     );
-
-    const steps = new Map<string, TypeStep>();
-    for (const sample of texts.filter((candidate) => TYPE_TAGS.has(candidate.tag))) {
-        const step = {
-            tag: sample.tag,
-            family: firstFamily(sample.fontFamily),
-            size: sample.fontSize,
-            lineHeight: sample.lineHeight,
-            weight: sample.fontWeight,
-        };
-        const key = JSON.stringify(step);
-        const chars = (steps.get(key)?.chars ?? 0) + sample.textChars;
-        steps.set(key, { ...step, chars });
-    }
 
     return {
         paper,
@@ -152,9 +167,7 @@ export const summarise = (samples: Sample[]): BrandSummary => {
         headingFont: firstFamily(
             top(tally(headings.map((sample) => [sample.fontFamily, sample.textChars])), ""),
         ),
-        typeScale: [...steps.values()].sort(
-            (a, b) => px(b.size) - px(a.size) || a.tag.localeCompare(b.tag),
-        ),
+        typeScale: typeScaleOf(texts),
         radii: tally(
             samples
                 .filter((sample) => sample.isLink || CONTROL_TAGS.has(sample.tag))

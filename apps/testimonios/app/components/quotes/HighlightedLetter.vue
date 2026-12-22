@@ -23,19 +23,19 @@ interface Props {
     highlight?: string;
 }
 
-const props = defineProps<Props>();
+const { quote, highlight } = defineProps<Props>();
 
 const MARK =
     "bg-transparent font-semibold text-inherit shadow-[inset_0_-0.42em_0_color-mix(in_srgb,var(--ui-primary)_15%,transparent)]";
 
 const parts = computed(() => {
-    const { text } = props.quote;
-    const start = props.highlight ? text.indexOf(props.highlight) : -1;
+    const { text } = quote;
+    const start = highlight ? text.indexOf(highlight) : -1;
 
-    if (start < 0 || !props.highlight) return { before: text, mark: "", after: "" };
+    if (start < 0 || !highlight) return { before: text, mark: "", after: "" };
 
-    const end = start + props.highlight.length;
+    const end = start + highlight.length;
 
-    return { before: text.slice(0, start), mark: props.highlight, after: text.slice(end) };
+    return { before: text.slice(0, start), mark: highlight, after: text.slice(end) };
 });
 </script>

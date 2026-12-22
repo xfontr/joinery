@@ -1,3 +1,4 @@
+import stylistic from "@stylistic/eslint-plugin";
 import formatPlugin from "eslint-plugin-format";
 import vuePlugin from "eslint-plugin-vue";
 import type { Rule } from "eslint";
@@ -9,6 +10,17 @@ const prettierOptions = {
     singleQuote: false,
     trailingComma: "all",
     arrowParens: "always",
+};
+
+// Prettier keeps blank lines but never adds them, so this rule is what inserts them.
+const paddingLines = {
+    "@stylistic/padding-line-between-statements": [
+        "error",
+        { blankLine: "always", prev: "multiline-const", next: "*" },
+        { blankLine: "always", prev: "*", next: "multiline-const" },
+        { blankLine: "always", prev: "*", next: ["return", "block-like"] },
+        { blankLine: "always", prev: "block-like", next: "*" },
+    ],
 };
 
 const vueRules = vuePlugin.rules as Record<string, Rule.RuleModule>;
@@ -23,18 +35,20 @@ const vueLayoutRulesOff = Object.fromEntries(
 
 const format: object = {
     files: ["**/*.ts", "**/*.mts", "**/*.cts", "**/*.js", "**/*.mjs", "**/*.cjs"],
-    plugins: { format: formatPlugin },
+    plugins: { format: formatPlugin, "@stylistic": stylistic },
     rules: {
         "format/prettier": ["error", { ...prettierOptions, parser: "typescript" }],
+        ...paddingLines,
     },
 };
 
 const formatVue: object = {
     files: ["**/*.vue"],
-    plugins: { format: formatPlugin },
+    plugins: { format: formatPlugin, "@stylistic": stylistic },
     rules: {
         ...vueLayoutRulesOff,
         "format/prettier": ["error", { ...prettierOptions, parser: "vue" }],
+        ...paddingLines,
     },
 };
 

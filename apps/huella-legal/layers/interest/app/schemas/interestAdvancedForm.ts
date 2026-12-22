@@ -29,9 +29,10 @@ const fromDate = (parts: Pick<DateParts, "fromDay" | "fromMonth" | "fromYear">) 
 const toDate = (parts: Pick<DateParts, "toDay" | "toMonth" | "toYear">) =>
     calendarDate(parts.toDay, parts.toMonth, parts.toYear);
 
-export const interestAdvancedFormSchema = (
-    message: (issue: InterestAdvancedFormIssue) => string,
-) => {
+type Message = (issue: InterestAdvancedFormIssue) => string;
+
+/** The fields, a custom rate adding its percent; the date parts stay raw for the checks to word. */
+const fieldsSchema = (message: Message) => {
     const common = {
         concept: v.pipe(v.optional(v.string(), ""), v.trim(), v.maxLength(CONCEPT_MAX_LENGTH)),
         principal: v.pipe(
@@ -48,22 +49,26 @@ export const interestAdvancedFormSchema = (
         toYear: datePart,
     };
 
-    // Each date reports once, on its day field, so the summary links to the first of its three inputs
-    return v.pipe(
-        v.variant("rate", [
-            v.object({ ...common, rate: v.picklist(["legal", "judicial"]) }),
-            v.object({
-                ...common,
-                rate: v.literal("custom"),
-                customPercent: v.pipe(
-                    v.string(() => message("customPercent")),
-                    v.transform((text) => parseDecimal(text, { grouping: false })),
-                    v.number(() => message("customPercent")),
-                    v.gtValue(0, () => message("customPercent")),
-                    v.maxValue(100, () => message("customPercent")),
-                ),
-            }),
-        ]),
+    return v.variant("rate", [
+        v.object({ ...common, rate: v.picklist(["legal", "judicial"]) }),
+        v.object({
+            ...common,
+            rate: v.literal("custom"),
+            customPercent: v.pipe(
+                v.string(() => message("customPercent")),
+                v.transform((text) => parseDecimal(text, { grouping: false })),
+                v.number(() => message("customPercent")),
+                v.gtValue(0, () => message("customPercent")),
+                v.maxValue(100, () => message("customPercent")),
+            ),
+        }),
+    ]);
+};
+
+// Each date reports once, on its day field, so the summary links to the first of its three inputs
+export const interestAdvancedFormSchema = (message: Message) =>
+    v.pipe(
+        fieldsSchema(message),
         v.forward(
             v.partialCheck(
                 [["fromDay"], ["fromMonth"], ["fromYear"]],
@@ -119,6 +124,5 @@ export const interestAdvancedFormSchema = (
             to: calendarDate(toDay, toMonth, toYear) ?? "",
         })),
     );
-};
 
 export type InterestAdvancedForm = v.InferOutput<ReturnType<typeof interestAdvancedFormSchema>>;

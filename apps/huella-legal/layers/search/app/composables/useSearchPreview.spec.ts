@@ -3,6 +3,7 @@ import { getQuery } from "h3";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { nextTick, ref, type Ref } from "vue";
 import { useSearchPreview } from "./useSearchPreview";
+import type { Home } from "#layers/articles/server/mappers/home";
 
 const HOME: Home = { latest: [], recent: [], theses: [], subjects: [], formats: [] };
 
@@ -81,9 +82,11 @@ describe("useSearchPreview", () => {
 
     it("stays pending while the search is in flight, so stale matches are not taken as current", async () => {
         let release!: () => void;
+
         const { searches } = serve(
             () => new Promise<ArticleSearch>((resolve) => (release = () => resolve(RESULT))),
         );
+
         const term = ref("");
         const preview = await previewOf(term);
 

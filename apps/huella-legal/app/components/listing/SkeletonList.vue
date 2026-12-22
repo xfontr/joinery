@@ -22,7 +22,5 @@ interface Props {
     rows?: number;
 }
 
-withDefaults(defineProps<Props>(), {
-    rows: 3,
-});
+const { rows = 3 } = defineProps<Props>();
 </script>

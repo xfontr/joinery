@@ -33,6 +33,7 @@ const UI = {
     dependsOn: ["@joinery/configs", "@joinery/gone"],
     dependedOnBy: [],
 } satisfies ProjectNode;
+
 const CONFIGS = { ...UI, name: "@joinery/configs", root: "packages/configs", dependsOn: [] };
 
 const METRIC = {

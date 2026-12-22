@@ -15,6 +15,18 @@
             "eyebrow": "La editorial",
             "side": "Testimonios para la Historia, S.L. Editora. Fundada por Àngel Font, dirigida por Àldric Font.",
             "names": "En estas páginas han dejado su testimonio dos presidentes del Gobierno, {suarez} y {calvoSotelo}; deportistas como {cruyff} y dirigentes como {samaranch}; artistas como {carreras} y {bofill}; empresarios como {roig} y {lara}; periodistas como {otero} e {gabilondo}.",
+            "people": {
+                "suarez": "Adolfo Suárez",
+                "calvoSotelo": "Leopoldo Calvo-Sotelo",
+                "cruyff": "Johan Cruyff",
+                "samaranch": "Joan Antoni Samaranch",
+                "carreras": "Josep Carreras",
+                "bofill": "Ricard Bofill",
+                "roig": "Juan Roig",
+                "lara": "José Manuel Lara",
+                "otero": "Julia Otero",
+                "gabilondo": "Iñaki Gabilondo"
+            },
             "many": "Junto a ellos, miles de profesionales —médicos, abogados, arquitectos, rectores, emprendedores— que rara vez salen en los titulares y que, sin embargo, tejen la historia del país década a década.",
             "volumes": "Cada volumen reúne sus voces en primera persona, en libros de gran formato pensados para durar. Una verdadera lección de intrahistoria para el futuro."
         },
@@ -184,7 +196,6 @@
             "none": "Obra de Àngel Font"
         },
         "order": "Solicitar un ejemplar",
-        "crumbs": "Migas de pan",
         "read": "Leer la presentación",
         "close": "Cerrar la presentación",
         "inside": "Quién está en este libro",
@@ -202,8 +213,11 @@
     },
     "founder": {
         "eyebrow": "El fundador",
+        "name": "Àngel Font",
         "lead": "Formado en la disciplina conventual de la Orden de Predicadores, fundó una multinacional del sector fotográfico antes de dedicar casi tres décadas a editar libros de historia.",
         "text": "En 2003 inició Testimonios para la Historia con {book}, que reunió a sesenta personalidades de toda España. Hoy la editorial está dirigida por su hijo, {director}.",
+        "book": "La transición política española",
+        "director": "Àldric Font",
         "alt": "Àngel Font con Xavier Trias",
         "caption": "Àngel Font, a la derecha, con Xavier Trias, exalcalde de Barcelona."
     },

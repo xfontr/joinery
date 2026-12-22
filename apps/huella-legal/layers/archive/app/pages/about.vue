@@ -23,8 +23,8 @@ useSeoMeta({
 });
 
 const [subjectIndex, authors] = await Promise.all([
-    useRequiredFetch<SubjectIndex>("/api/subjects"),
-    useRequiredFetch<Facet<Author>[]>("/api/authors", () => []),
+    useRequiredFetch("/api/subjects"),
+    useRequiredFetch("/api/authors", () => []),
 ]);
 
 const articleCount = computed<number>(() => articleTotal(subjectIndex.value?.formats));

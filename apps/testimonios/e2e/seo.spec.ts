@@ -26,6 +26,7 @@ const graph = async (
 ): Promise<Record<string, unknown>[]> => {
     const document = await html(request, path);
     const json = /<script[^>]*application\/ld\+json[^>]*>([^<]*)<\/script>/.exec(document)?.[1];
+
     return (JSON.parse(json ?? "{}") as { "@graph": Record<string, unknown>[] })["@graph"];
 };
 
@@ -78,6 +79,7 @@ test(
 test("links llms.txt only to pages that answer", { tag: "@any-width" }, async ({ request }) => {
     const response = await request.get("/llms.txt");
     const text = await response.text();
+
     const paths = [
         ...text.matchAll(/https:\/\/www\.testimoniosparalahistoria\.com(\/[^)\s]*)/g),
     ].map(([, path]) => path ?? "");

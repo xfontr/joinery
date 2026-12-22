@@ -5,22 +5,9 @@ type KindId = "all" | (typeof PROJECT_AREAS)[number]["id"];
 
 const KINDS: KindId[] = ["all", ...PROJECT_AREAS.map(({ id }) => id)];
 
-/** The catalog as table rows, narrowed by the `kind` query and a search; `ready` settles on load. */
-export const useProjectList = () => {
-    const route = useRoute();
+/** Every catalog project as a table row, sorted by root; `ready` settles once the catalog loads. */
+const useProjectRows = () => {
     const { t } = useI18n();
-    const filter = computed<KindId>(() => KINDS.find((kind) => kind === route.query.kind) ?? "all");
-    const current = computed(() => ({
-        id: filter.value,
-        label: t(`projects.kinds.${filter.value}`),
-    }));
-    const crumbs = computed(() =>
-        filter.value === "all"
-            ? []
-            : [{ label: t("projects.crumb"), to: "/projects" }, { label: filter.value }],
-    );
-
-    const search = ref("");
     const { projects, metricFor, readmeFor, ready } = useCatalog();
 
     const rows = computed(() =>
@@ -57,6 +44,29 @@ export const useProjectList = () => {
             })
             .toSorted((a, b) => a.root.localeCompare(b.root)),
     );
+
+    return { rows, ready };
+};
+
+/** The catalog as table rows, narrowed by the `kind` query and a search; `ready` settles on load. */
+export const useProjectList = () => {
+    const route = useRoute();
+    const { t } = useI18n();
+    const filter = computed<KindId>(() => KINDS.find((kind) => kind === route.query.kind) ?? "all");
+
+    const current = computed(() => ({
+        id: filter.value,
+        label: t(`projects.kinds.${filter.value}`),
+    }));
+
+    const crumbs = computed(() =>
+        filter.value === "all"
+            ? []
+            : [{ label: t("projects.crumb"), to: "/projects" }, { label: filter.value }],
+    );
+
+    const search = ref("");
+    const { rows, ready } = useProjectRows();
 
     const shown = computed(() =>
         rows.value.filter(

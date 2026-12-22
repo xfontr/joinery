@@ -87,6 +87,7 @@ const ticketNode = (
         ticket: { number: ticket.number, title: ticket.title },
         children: [],
     };
+
     const run = live.runs.get(ticket.number);
     if (!run) return node;
 
@@ -130,9 +131,10 @@ const isEmpty = (report: NextReport): boolean =>
 /** The project's icon: its most urgent queue, so a collapsed row still says whether it needs you. */
 const projectIcon = (state: ProjectState): Icon => {
     if ("problem" in state) return { name: "error", color: "charts.red" };
-    if (ticketsIn(state.report, "waiting-on-you").length > 0) return WAITING;
-    if (ticketsIn(state.report, "in-flight").length > 0) return TICKET_ICONS["in-flight"];
+    if (ticketsIn(state.report, "waiting-on-you").length) return WAITING;
+    if (ticketsIn(state.report, "in-flight").length) return TICKET_ICONS["in-flight"];
     if (isEmpty(state.report)) return { name: "pass", color: DIM };
+
     return { name: "circle-large-outline", color: DIM };
 };
 
@@ -149,12 +151,12 @@ const queueSize = (report: NextReport, key: QueueStatus | "can-file"): number =>
 export const projectCounts = (state: ProjectState): string => {
     if ("problem" in state) return state.problem;
 
-    const parts = COUNTED.flatMap(([key, word]) => {
-        const size = queueSize(state.report, key);
-        return size > 0 ? [`${size} ${word}`] : [];
-    });
+    const parts = COUNTED.map(([key, word]) => [queueSize(state.report, key), word] as const)
+        .filter(([size]) => size > 0)
+        .map(([size, word]) => `${size} ${word}`);
 
-    if (parts.length > 0) return parts.join(" · ");
+    if (parts.length) return parts.join(" · ");
+
     return isEmpty(state.report)
         ? "nothing open"
         : `${ticketsIn(state.report, "blocked").length} blocked`;
@@ -202,7 +204,7 @@ export const projectsTree = (
                           ticketNode(scope, key, ticket, live),
                       );
 
-            return children.length > 0
+            return children.length
                 ? [
                       {
                           id: `${scope}:q:${key}`,
@@ -220,7 +222,7 @@ export const projectsTree = (
             state,
             isActive,
             projectCounts(state),
-            queues.length > 0
+            queues.length
                 ? queues
                 : [
                       {
@@ -239,28 +241,30 @@ export const nowTree = (
     active: string | null,
     live: Live = NO_RUNS,
 ): Node[] => {
-    const reports = ordered(states, active).flatMap((state) => ("report" in state ? [state] : []));
+    const reports = ordered(states, active).filter((state) => "report" in state);
+
     const gates = reports.flatMap(({ id, report }) =>
         ticketsIn(report, "waiting-on-you").map((ticket) =>
             ticketNode("now:inbox", "waiting-on-you", ticket, live, `${id} · `),
         ),
     );
-    const inbox: Node[] =
-        gates.length > 0
-            ? [
-                  {
-                      id: "now:inbox",
-                      label: "Waiting on you",
-                      description: `${gates.length} across projects`,
-                      icon: { name: "inbox", color: "charts.yellow" },
-                      expanded: true,
-                      children: gates,
-                  },
-              ]
-            : [];
+
+    const inbox: Node[] = gates.length
+        ? [
+              {
+                  id: "now:inbox",
+                  label: "Waiting on you",
+                  description: `${gates.length} across projects`,
+                  icon: { name: "inbox", color: "charts.yellow" },
+                  expanded: true,
+                  children: gates,
+              },
+          ]
+        : [];
 
     const projects = reports.flatMap((state): Node[] => {
         const scope = `now:${state.id}`;
+
         const moving = [
             ...ticketsIn(state.report, "waiting-on-you").map((ticket) =>
                 ticketNode(scope, "waiting-on-you", ticket, live),
@@ -270,7 +274,7 @@ export const nowTree = (
             ),
         ];
 
-        return moving.length > 0
+        return moving.length
             ? [{ ...projectRow("now", state, state.id === active, "", moving), expanded: true }]
             : [];
     });
@@ -285,6 +289,7 @@ export const nowMessage = (states: ProjectState[], live: Live = NO_RUNS): string
             (sum, state) => sum + ("report" in state ? ticketsIn(state.report, status).length : 0),
             0,
         );
+
     const failed = states.filter((state) => "problem" in state).length;
     const runs = [...live.runs.values()];
 
@@ -295,6 +300,7 @@ export const nowMessage = (states: ProjectState[], live: Live = NO_RUNS): string
         [runs.filter((run) => isUnread(run, live)).length, "finished"],
         [failed, failed === 1 ? "project failed to load" : "projects failed to load"],
     ]
-        .flatMap(([size, word]) => (size ? [`${size} ${word}`] : []))
+        .filter(([size]) => size)
+        .map(([size, word]) => `${size} ${word}`)
         .join(" · ");
 };

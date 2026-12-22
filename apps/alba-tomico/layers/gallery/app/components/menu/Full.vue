@@ -55,7 +55,7 @@ const links = MENU_ITEMS.map((item) => ({
     carouselStyle: { bottom: "-30%", right: carouselOffset(item) },
 }));
 
-const carousels = await useRequiredFetch<MenuPhotos>("/api/menu");
+const carousels = await useRequiredFetch("/api/menu");
 
 const idle = ref(false);
 
@@ -89,6 +89,7 @@ watch(open, async (isOpen) => {
         opener = document.activeElement as HTMLElement | null;
         await nextTick();
         dialog.value?.querySelector<HTMLElement>("ul a")?.focus();
+
         return;
     }
 

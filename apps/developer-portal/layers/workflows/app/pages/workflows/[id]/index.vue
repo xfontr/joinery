@@ -79,6 +79,7 @@ const {
     paneShown,
     ready,
 } = useWorkflowProject();
+
 const { days, dayIndex, dayLabel } = replay;
 const { selectedId, selected, stageId, activeIndex, activeStage } = selection;
 

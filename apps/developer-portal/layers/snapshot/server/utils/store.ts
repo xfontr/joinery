@@ -8,6 +8,7 @@ import { resolve } from "node:path";
 const readJson = async <T>(path: string): Promise<T | null> => {
     try {
         return JSON.parse(await readFile(path, "utf8")) as T;
+        // eslint-disable-next-line joinery/no-silent-catch -- as above: missing and half-written both read as never collected
     } catch {
         return null;
     }

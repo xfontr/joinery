@@ -43,25 +43,25 @@ interface Props {
     currentTitle?: string;
 }
 
-const props = defineProps<Props>();
+const { kind, report } = defineProps<Props>();
 
 const { t } = useI18n();
 
-const name = computed(() => runText(t, props.kind, "name"));
-const doing = computed(() => runText(t, props.kind, "doing"));
+const name = computed(() => runText(t, kind, "name"));
+const doing = computed(() => runText(t, kind, "doing"));
 
 const done = computed(() => {
-    const { ok = [], refused = [], failed = [] } = props.report ?? {};
+    const { ok = [], refused = [], failed = [] } = report ?? {};
 
     return ok.length + refused.length + failed.length;
 });
 
 const counts = computed(() => {
-    const { ok = [], refused = [], failed = [] } = props.report ?? {};
+    const { ok = [], refused = [], failed = [] } = report ?? {};
 
     return [
         {
-            label: runText(t, props.kind, "ok"),
+            label: runText(t, kind, "ok"),
             color: "success",
             n: ok.length,
         },

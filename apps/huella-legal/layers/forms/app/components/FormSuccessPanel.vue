@@ -27,7 +27,7 @@ interface Props {
     level?: 2 | 3 | 4;
 }
 
-withDefaults(defineProps<Props>(), { level: 3 });
+const { level = 3 } = defineProps<Props>();
 
 const heading = useTemplateRef<HTMLHeadingElement>("heading");
 

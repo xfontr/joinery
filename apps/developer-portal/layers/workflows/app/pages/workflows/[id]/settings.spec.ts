@@ -193,8 +193,10 @@ const open = async (data = workflows()) => {
     for (const view of data.projects) {
         serveEndpoint(`/api/workflows/${view.project.id}`, () => view);
     }
+
     const wrapper = await mountSuspended(Routed, { route: "/workflows/blog/settings" });
     await flushPromises();
+
     return wrapper;
 };
 
@@ -229,6 +231,7 @@ describe("project settings", () => {
 
         await button(wrapper, "Delete project…")!.trigger("click");
         await flushPromises();
+
         const confirm = () =>
             [...dialog()!.querySelectorAll("button")].find(
                 (candidate) => candidate.textContent?.trim() === "Delete project",
@@ -292,6 +295,7 @@ describe("project settings", () => {
 
     it("locks every ticket size once a labelled ticket is in the milestone", async () => {
         const wrapper = await open(workflows([ticket(1, { caps: ["search"] })]));
+
         const sizes = wrapper
             .findAll("fieldset")
             .find((group) => group.find("legend").text() === "Ticket size")!

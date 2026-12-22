@@ -6,29 +6,33 @@ import {
 } from "@joinery/content";
 import { defineNuxtModule, extendRouteRules } from "nuxt/kit";
 import { ofetch } from "ofetch";
-import { STANDARD_PAGES, TESTIMONIO_KINDS, VOLUME_PAGES } from "../layers/catalog/shared/constants";
+import { STANDARD_PAGES, TESTIMONIO_KINDS, VOLUMES } from "../layers/catalog/shared/constants";
 import { readAllPages } from "../layers/catalog/server/utils/readAllPages";
 // The node tsconfig a module builds under leaves out the layer's WordPress types
 import type {} from "../layers/catalog/shared/resources";
 
 // The page shell renders only the WordPress pages it assigns a template
-const SHELL_PAGES = new Set<string>([...STANDARD_PAGES, ...Object.keys(VOLUME_PAGES)]);
+const SHELL_PAGES = new Set<string>([...STANDARD_PAGES, ...Object.keys(VOLUMES)]);
 
 const listContentRoutes = async (vendor: VendorConfig): Promise<string[]> => {
     const provider = await createProvider(
         vendor,
         new OfetchHttpClient(ofetch.create({ baseURL: vendor.baseURL })),
     );
+
     const slugs = (resource: (typeof TESTIMONIO_KINDS)[number] | "obra" | "pages") =>
         readAllPages((page) =>
             provider.listEntries(resource, { page, perPage: MAX_PER_PAGE }),
         ).then((entries) => entries.map(({ slug }) => slug));
-    const [testimonios, obras, pages] = await Promise.all([
-        Promise.all(
-            TESTIMONIO_KINDS.map(async (kind) =>
-                (await slugs(kind)).map((slug) => `/${kind}/${slug}/`),
-            ),
+
+    const testimonioRoutes = Promise.all(
+        TESTIMONIO_KINDS.map(async (kind) =>
+            (await slugs(kind)).map((slug) => `/${kind}/${slug}/`),
         ),
+    );
+
+    const [testimonios, obras, pages] = await Promise.all([
+        testimonioRoutes,
         slugs("obra"),
         slugs("pages"),
     ]);
@@ -62,6 +66,7 @@ export default defineNuxtModule({
                 const listed = new Set(config.prerender?.routes);
                 // The home reads content as well
                 listed.delete("/");
+
                 // A listed page's data is a file too, which the client asks for
                 const unlisted = (route: string): boolean =>
                     !listed.has(route.replace(/_payload\.json$/, ""));

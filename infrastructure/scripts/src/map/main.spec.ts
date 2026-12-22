@@ -14,6 +14,7 @@ const files = vi.hoisted(() => ({
     readDoc: vi.fn(),
     writeDoc: vi.fn(),
 }));
+
 const readme = vi.hoisted(() => ({
     README_PATH: "README.md",
     BOUNDARIES_DOC_PATH: "docs/concepts/boundaries.md",
@@ -22,6 +23,7 @@ const readme = vi.hoisted(() => ({
     boundaryRegions: vi.fn(),
     spliceRegions: vi.fn(),
 }));
+
 const domain = vi.hoisted(() => ({
     rootCommands: vi.fn(),
     projectCommands: vi.fn(),
@@ -30,6 +32,7 @@ const domain = vi.hoisted(() => ({
     skills: vi.fn(),
     render: vi.fn(),
 }));
+
 vi.mock("./adapters/files.ts", () => ({ ...files, MAP_PATH: "docs/FEATURES.md" }));
 vi.mock("./domain/capabilities.ts", () => domain);
 vi.mock("./domain/render.ts", () => domain);

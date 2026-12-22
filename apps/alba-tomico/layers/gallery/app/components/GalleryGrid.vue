@@ -43,12 +43,12 @@
 <script setup lang="ts">
 import type { ScatterItem } from "#layers/genres/shared/types/Scatter";
 
-const { items, zoomable } = defineProps<Props>();
-
 interface Props {
     items: ScatterItem[];
     zoomable: boolean;
 }
+
+const { items, zoomable } = defineProps<Props>();
 
 const cells = computed(() => gridSlots(items).map((item, order) => ({ item, order })));
 </script>

@@ -6,16 +6,14 @@
 </template>
 
 <script setup lang="ts">
-import type { Pagina } from "#layers/catalog/shared/types/Pagina";
-
 interface Props {
     slug: string;
 }
 
-const props = defineProps<Props>();
+const { slug } = defineProps<Props>();
 
-const page = await useCatalogRead<Pagina>(
-    () => `/api/pages/${props.slug}`,
+const page = await useCatalogRead(
+    () => `/api/pages/${slug}`,
     ({ title }) => title,
 );
 </script>

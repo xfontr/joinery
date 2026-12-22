@@ -1,6 +1,6 @@
 <template>
     <aside
-        class="grid content-start gap-6 max-lg:grid-cols-[8rem_minmax(0,1fr)] lg:sticky lg:top-24 lg:self-start"
+        class="grid content-start gap-6 max-lg:grid-cols-[8rem_minmax(0,1fr)] lg:sticky lg:top-sticky lg:self-start"
     >
         <figure v-if="testimonio.portrait">
             <CatalogPicture
@@ -21,7 +21,7 @@
                 :picture="testimonio.book.cover"
                 :sizes="COVER_FRAME"
                 decorative
-                class="h-auto w-14 drop-shadow-[0_8px_10px_rgb(0_0_0/30%)]"
+                class="h-auto w-14 drop-shadow-cover-sm"
             />
             <span v-else />
             <span>
@@ -34,13 +34,12 @@
             </span>
         </ULink>
         <UButton
-            v-if="hasContact"
-            to="/contacto/"
+            :to="{ name: 'contacto' }"
             color="neutral"
             variant="outline"
             size="xl"
             block
-            class="rounded-none max-lg:col-span-2"
+            class="max-lg:col-span-2"
         >
             {{ $t("libro.order") }}
         </UButton>
@@ -56,6 +55,4 @@ interface Props {
 }
 
 defineProps<Props>();
-
-const hasContact = useRouter().hasRoute("contacto");
 </script>

@@ -48,6 +48,7 @@ const onlyItem = <T extends { slug: string }>(
     slug: string,
 ): T => {
     if (!item || decoded(item.slug) !== decoded(slug)) throw new NotFoundError(resource, slug);
+
     return item;
 };
 

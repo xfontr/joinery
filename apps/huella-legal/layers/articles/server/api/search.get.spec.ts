@@ -32,9 +32,11 @@ const handler = (await import("./search.get")).default as unknown as (
 ) => Promise<ArticleSearch>;
 
 const CIVIL = fakeTerm();
+
 const BY_AUTHOR = toArticleSummary(
     fakeEntry({ terms: [CIVIL], authors: [fakeAuthor({ name: "Ana Ruiz" })] }),
 );
+
 const BY_BODY = toArticleSummary(fakeEntry({ terms: [CIVIL] }));
 
 const others = (count: number) =>

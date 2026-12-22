@@ -28,7 +28,12 @@ import tailwind from "./tailwind.ts";
 import i18nKeys from "./i18nKeys.ts";
 import regexp from "./regexp.ts";
 import awaitInLoop from "./awaitInLoop.ts";
+import arrayChains from "./arrayChains.ts";
+import promises from "./promises.ts";
+import functionLength from "./functionLength.ts";
+import errors from "./errors.ts";
 import ternaries from "./ternaries.ts";
+import lengthChecks from "./lengthChecks.ts";
 import sortCompare from "./sortCompare.ts";
 import sonarjs from "./sonarjs.ts";
 
@@ -45,7 +50,12 @@ const shared: object[] = [
     useBeforeDefine,
     regexp,
     awaitInLoop,
+    arrayChains,
+    promises,
+    functionLength,
+    errors,
     ternaries,
+    lengthChecks,
     sortCompare,
     sonarjs,
     noConsole,

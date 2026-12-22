@@ -129,6 +129,7 @@ const artifacts = vi.hoisted(() => ({
     metrics: null as MetricsArtifact | null,
     projects: null as ProjectsArtifact | null,
 }));
+
 mockNuxtImport("coverageArtifact", () => () => artifacts.coverage);
 mockNuxtImport("depsArtifact", () => () => artifacts.deps);
 mockNuxtImport("metricsArtifact", () => () => artifacts.metrics);
@@ -152,6 +153,7 @@ mockNuxtImport("queryCollection", () => () => {
         all: () => Promise.resolve(docs.readmes),
         first: () => Promise.resolve(null),
     };
+
     return query;
 });
 
@@ -179,6 +181,7 @@ const UI = node("@joinery/ui", "packages/UI", {
     dependsOn: ["@joinery/configs"],
     dependedOnBy: ["@joinery/developer-portal"],
 });
+
 const CONFIGS = node("@joinery/configs", "packages/configs");
 
 const serve = ({
@@ -287,6 +290,7 @@ describe("project page", () => {
 
     it("lists only the open issues labelled with the project's area", async () => {
         useRuntimeConfig().public.repoUrl = "https://github.com/acme/repo";
+
         const issue = (number: number, label: string) => ({
             number,
             title: `Issue ${number}`,
@@ -297,6 +301,7 @@ describe("project page", () => {
             created_at: "2026-11-01T00:00:00Z",
             updated_at: "2026-11-01T00:00:00Z",
         });
+
         serveEndpoint(ISSUES_API, () => [issue(1, "package:UI"), issue(2, "app:huella-legal")]);
         serve();
         const wrapper = await mountSuspended(Page, { route: "/projects/UI?tab=issues" });

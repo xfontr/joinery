@@ -14,6 +14,7 @@ const favicon = {
         const publicDirs = options._layers.map(({ config }) =>
             resolve(config.rootDir, config.dir?.public ?? "public"),
         );
+
         const found = publicDirs.some((dir) =>
             FAVICONS.some((file) => existsSync(resolve(dir, file))),
         );

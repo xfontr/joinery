@@ -21,15 +21,18 @@ const docs = vi.hoisted(() => ({
 
 mockNuxtImport("queryCollection", () => () => {
     let wanted = "";
+
     const query = {
         path: (path: string) => {
             wanted = path;
+
             return query;
         },
         select: () => query,
         all: () => Promise.resolve(docs.readmes),
         first: () => Promise.resolve(docs.readmes.find((page) => page.path === wanted) ?? null),
     };
+
     return query;
 });
 
@@ -66,6 +69,7 @@ const serve = (artifacts: Artifacts, workflows = assembleWorkflows([], [], {})) 
 const open = async () => {
     const wrapper = await mountSuspended(Page);
     await flushPromises();
+
     return wrapper;
 };
 
@@ -108,6 +112,7 @@ const health = (wrapper: VueWrapper) =>
     Object.fromEntries(
         wrapper.findAll("dl > div").flatMap((line) => {
             const [label, figure] = [line.find("dt"), line.find("dd")];
+
             return label.exists() && figure.exists() ? [[label.text(), figure.text()]] : [];
         }),
     );

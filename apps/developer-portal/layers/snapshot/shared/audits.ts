@@ -1,3 +1,8 @@
+import type { Root, Table, TableRow } from "mdast";
+import { fromMarkdown } from "mdast-util-from-markdown";
+import { gfmFromMarkdown } from "mdast-util-gfm";
+import { toString } from "mdast-util-to-string";
+import { gfm } from "micromark-extension-gfm";
 import type { AuditFinding } from "./types/AuditFinding.ts";
 import type { AuditState } from "./types/AuditState.ts";
 import type { FindingStatus } from "./types/FindingStatus.ts";
@@ -6,18 +11,10 @@ import type { FindingStatus } from "./types/FindingStatus.ts";
 export const FINDING_STATUSES = ["open", "fixed", "wont-fix"] as const;
 export const AUDIT_STATES = ["open", "in-progress", "closed"] as const;
 
-const FENCE = /^(?:```|~~~)/;
-const HEADING = /^##[^\S\n]+(\S.*)$/;
+const parse = (markdown: string): Root =>
+    fromMarkdown(markdown, { extensions: [gfm()], mdastExtensions: [gfmFromMarkdown()] });
 
-const cellsOf = (line: string): string[] =>
-    line
-        .trim()
-        .replace(/^\|/, "")
-        .replace(/\|$/, "")
-        .split(/(?<!\\)\|/)
-        .map((cell) => cell.trim());
-
-const isSeparator = (line: string): boolean => /^\|?\s*:?-{3,}/.test(line.trim());
+const cellsOf = (row: TableRow): string[] => row.children.map((cell) => toString(cell).trim());
 
 interface FindingColumns {
     id: number;
@@ -38,9 +35,7 @@ const findingOf = (
     columns: FindingColumns,
     category: string,
 ): AuditFinding | null => {
-    if (columns.id === -1 || columns.status === -1) return null;
-
-    const id = (cells[columns.id] ?? "").replace(/[*`]/g, "").trim();
+    const id = cells[columns.id] ?? "";
     if (!id) return null;
 
     const [word = "", ...rest] = (cells[columns.status] ?? "").split(/\s+/);
@@ -54,45 +49,30 @@ const findingOf = (
     };
 };
 
+const findingsIn = (table: Table, category: string): AuditFinding[] => {
+    const [header, ...rows] = table.children;
+    const columns = findingColumns(header ? cellsOf(header) : []);
+
+    if (columns.id === -1 || columns.status === -1) return [];
+
+    return rows
+        .map((row) => findingOf(cellsOf(row), columns, category))
+        .filter((finding) => finding !== null);
+};
+
 /** Every row of every table whose header has both an `ID` and a `Status` column; any other table is prose. */
 export const parseFindings = (markdown: string): AuditFinding[] => {
     const findings: AuditFinding[] = [];
     let category = "";
-    let inFence = false;
-    let columns: FindingColumns | null = null;
 
-    for (const line of markdown.split("\n")) {
-        if (FENCE.test(line.trim())) {
-            inFence = !inFence;
-            continue;
+    for (const node of parse(markdown).children) {
+        if (node.type === "heading" && node.depth === 2) {
+            category = toString(node)
+                .replace(/^[^\p{L}\p{N}]+/u, "")
+                .trim();
+        } else if (node.type === "table") {
+            findings.push(...findingsIn(node, category));
         }
-
-        if (inFence) continue;
-
-        const heading = HEADING.exec(line);
-
-        if (heading) {
-            category = (heading[1] ?? "").replace(/^[^\p{L}\p{N}]+/u, "").trim();
-            columns = null;
-            continue;
-        }
-
-        if (!line.trim().startsWith("|")) {
-            columns = null;
-            continue;
-        }
-
-        if (isSeparator(line)) continue;
-
-        const cells = cellsOf(line);
-
-        if (columns === null) {
-            columns = findingColumns(cells);
-            continue;
-        }
-
-        const finding = findingOf(cells, columns, category);
-        if (finding) findings.push(finding);
     }
 
     return findings;

@@ -24,6 +24,7 @@ mockNuxtImport("queryCollection", () => () => {
         order: () => query,
         all: () => Promise.resolve(ROWS),
     };
+
     return query;
 });
 

@@ -7,6 +7,7 @@ export const useLeaveGuard = (dirty: () => boolean, onLeave: () => void) => {
         if (!dirty()) return true;
         destination.value = to.fullPath;
         leaving.value = true;
+
         return false;
     });
 
@@ -21,6 +22,7 @@ export const useLeaveGuard = (dirty: () => boolean, onLeave: () => void) => {
         const warn = (event: BeforeUnloadEvent) => {
             if (dirty()) event.preventDefault();
         };
+
         onMounted(() => window.addEventListener("beforeunload", warn));
         onBeforeUnmount(() => window.removeEventListener("beforeunload", warn));
     }

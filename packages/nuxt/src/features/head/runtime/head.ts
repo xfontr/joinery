@@ -8,6 +8,7 @@ interface I18n {
 // A plugin rather than `app.vue`, because `error.vue` renders in its place
 export default defineNuxtPlugin(() => {
     const { localeProperties } = (useNuxtApp() as unknown as { $i18n: I18n }).$i18n;
+
     const { ogImage } =
         (useAppConfig() as { joinery?: { head?: HeadOptions } }).joinery?.head ?? {};
 

@@ -27,14 +27,12 @@ interface Props {
     tone?: Tone;
 }
 
-const props = withDefaults(defineProps<Props>(), {
-    tone: "paper",
-});
+const { tone = "paper" } = defineProps<Props>();
 
 const TONES = {
     paper: { root: "bg-accented text-mark", label: "text-mark-strong" },
     slate: { root: "bg-elevated text-primary-600 surface-inverted", label: "text-muted" },
 } as const satisfies Record<Tone, Recipe>;
 
-const ui = computed<Recipe>(() => TONES[props.tone]);
+const ui = computed<Recipe>(() => TONES[tone]);
 </script>

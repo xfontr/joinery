@@ -10,7 +10,9 @@ export default defineEventHandler(async () => {
         readArtifact<ProjectsArtifact>("projects"),
         readArtifact<MetricsArtifact>("metrics"),
     ]);
+
     const nodes = (projects?.projects ?? []).toSorted((a, b) => a.root.localeCompare(b.root));
+
     const coverage = new Map(
         (metrics?.projects ?? []).map((project) => [project.root, project.coverageLinesPct]),
     );

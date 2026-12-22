@@ -69,6 +69,7 @@ const {
     review,
     preview,
 } = defineProps<Props>();
+
 const emit = defineEmits<{
     pickTemplate: [template: string];
     toggle: [feature: string, on: boolean];
@@ -80,6 +81,7 @@ const summary = defineModel<string>("summary", { required: true });
 const id = defineModel<string>("id", { required: true });
 const milestone = defineModel<string>("milestone", { required: true });
 const area = defineModel<string>("area", { required: true });
+
 const pages = defineModel<{ key: number; type: string; title: string }[]>("pages", {
     required: true,
 });

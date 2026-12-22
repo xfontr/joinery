@@ -22,7 +22,7 @@ interface Props {
     editable: boolean;
 }
 
-const props = defineProps<Props>();
+const { before, editable, after } = defineProps<Props>();
 const draft = defineModel<string>("draft", { required: true });
 
 const host = useTemplateRef<HTMLElement>("host");
@@ -48,12 +48,12 @@ const build = () => {
 
     view = new MergeView({
         parent: host.value,
-        a: { doc: props.before, extensions: [...shared, EditorView.editable.of(false)] },
+        a: { doc: before, extensions: [...shared, EditorView.editable.of(false)] },
         b: {
             doc: draft.value,
             extensions: [
                 ...shared,
-                EditorView.editable.of(props.editable),
+                EditorView.editable.of(editable),
                 EditorView.updateListener.of((update) => {
                     if (update.docChanged) draft.value = update.state.doc.toString();
                 }),
@@ -68,7 +68,7 @@ onMounted(build);
 onBeforeUnmount(() => view?.destroy());
 
 // Rebuilt per article rather than patched, so undo history never crosses articles.
-watch(() => [props.before, props.after, props.editable], build);
+watch(() => [before, after, editable], build);
 
 watch(draft, (value) => {
     if (view && value !== view.b.state.doc.toString()) build();

@@ -145,12 +145,14 @@ describe("projectView", () => {
                 { id: "search", stage: "build", title: "Search", dependsOn: ["content-audit"] },
             ],
         };
+
         const result = view(
             {},
             [open(1, ["design-approval"]), open(2, ["content-audit"])],
             [],
             template,
         );
+
         const article = result.stages[1]?.capabilities.find(({ id }) => id === "article-page");
 
         expect(article?.state).toBe("waits");
@@ -188,6 +190,7 @@ describe("projectView", () => {
                 { id: "seo", stage: "build", title: "SEO", dependsOn: ["search"] },
             ],
         };
+
         const result = view({ switches: { search: false } }, [], [], template);
 
         expect(capabilityOf(result, "seo")?.needs).toEqual(["kit"]);
@@ -205,6 +208,7 @@ describe("projectView", () => {
                 { id: "yours", stage: "build", title: "Yours", kind: "owner" },
             ],
         };
+
         const result = view(
             {},
             [open(1, ["a"]), open(2, ["b"]), open(3, ["c"]), open(4, ["d"])],
@@ -288,6 +292,7 @@ describe("replay", () => {
             { id: "sign-off", stage: "build", title: "Sign-off", kind: "owner" },
         ],
     };
+
     const HISTORY = [
         issue(1, ["kit"], {
             createdAt: "2026-10-01T09:00:00Z",
@@ -304,6 +309,7 @@ describe("replay", () => {
     it("shows a past day as it stood: fileable, in flight, blocked behind it, then done", () => {
         const on = (day: string) => {
             const result = view({}, HISTORY, [], REPLAYED, day);
+
             return [capabilityOf(result, "kit")?.state, capabilityOf(result, "page")?.state];
         };
 

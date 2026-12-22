@@ -18,15 +18,15 @@ const MOVED: NavigationMenuItem[] = [
 
 const media = vi.hoisted(() => ({ wide: false }));
 
-const currentOf = (wrapper: Awaited<ReturnType<typeof mountHeader>>) =>
-    wrapper.findAll("nav a").map((link) => link.attributes("aria-current"));
-
 const mountHeader = () =>
     mountSuspended(SiteHeader, {
         route: "/",
         props: { sections: SECTIONS, issn: "0000-0000" },
         global: { mocks: { $t: translate } },
     });
+
+const currentOf = (wrapper: Awaited<ReturnType<typeof mountHeader>>) =>
+    wrapper.findAll("nav a").map((link) => link.attributes("aria-current"));
 
 beforeEach(() => {
     media.wide = false;
@@ -84,11 +84,16 @@ describe("site header", () => {
 
         await wrapper.find("[data-slot='toggle']").trigger("click");
 
-        const dialog = await vi.waitFor(() => {
-            const found = document.body.querySelector("[role='dialog']");
-            expect(found).not.toBeNull();
-            return found;
-        });
+        // The slideover is a lazy chunk, which CI's busy runner took nearly 3 s to load
+        const dialog = await vi.waitFor(
+            () => {
+                const found = document.body.querySelector("[role='dialog']");
+                expect(found).not.toBeNull();
+
+                return found;
+            },
+            { timeout: 5_000 },
+        );
 
         expect(dialog?.textContent).toContain("t(app.header.menu.title)");
         expect(document.getElementById(dialog!.getAttribute("aria-labelledby")!)?.textContent).toBe(

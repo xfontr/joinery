@@ -16,6 +16,7 @@ MAIL_PORT=587
 const lines = (text: string): EnvLine[] => {
     const parsed = parseEnv(text);
     if (parsed.problem !== undefined) throw new Error(parsed.problem);
+
     return parsed.lines;
 };
 

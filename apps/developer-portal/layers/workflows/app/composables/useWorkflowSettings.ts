@@ -2,45 +2,14 @@ import { featuresOf, type TicketSize } from "#layers/workflows/shared/workflows.
 
 const SAVED_KEYS = ["title", "summary", "milestone", "area", "ticketSize"] as const;
 
-/** A project's settings as a draft over its file, saved in one edit; `ready` settles on load. */
-export const useWorkflowSettings = () => {
-    const route = useRoute();
-    const id = computed(() => String(route.params.id));
+type Base = ReturnType<typeof useWorkflowView>["data"];
 
-    const read = useWorkflowView(id);
-    const { data: base } = read;
-    const { editable, edit } = useWorkflowEdit();
-
-    const switches: Record<string, boolean> = {};
-    const ticketSize: TicketSize = "block";
-    const draft = reactive({
-        title: "",
-        summary: "",
-        milestone: "",
-        area: "",
-        switches,
-        ticketSize,
-    });
-
-    const saved = computed(() => {
-        const project = base.value?.project;
-        const size: TicketSize = project?.ticketSize ?? "block";
-        return {
-            title: project?.title ?? "",
-            summary: project?.summary ?? "",
-            milestone: project?.milestone ?? "",
-            area: project?.area ?? "",
-            ticketSize: size,
-        };
-    });
-    const discard = () => Object.assign(draft, saved.value, { switches: {} });
-    watch(saved, discard, { immediate: true });
-
-    const sizeFixed = computed(() => (base.value?.tickets.filed ?? 0) > 0);
-
+/** The project's features with the draft's switches laid over, and a toggle that drops a no-op. */
+const useDraftFeatures = (base: Base, draft: { switches: Record<string, boolean> }) => {
     const features = computed(() => {
         if (!base.value) return [];
         const { project, template } = base.value;
+
         return featuresOf(
             { ...project, switches: { ...project.switches, ...draft.switches } },
             template,
@@ -53,6 +22,48 @@ export const useWorkflowSettings = () => {
         else draft.switches[capability] = on;
     };
 
+    return { features, toggle };
+};
+
+const savedOf = (base: Base) =>
+    computed(() => {
+        const project = base.value?.project;
+        const size: TicketSize = project?.ticketSize ?? "block";
+
+        return {
+            title: project?.title ?? "",
+            summary: project?.summary ?? "",
+            milestone: project?.milestone ?? "",
+            area: project?.area ?? "",
+            ticketSize: size,
+        };
+    });
+
+/** A project's settings as a draft over its file, saved in one edit; `ready` settles on load. */
+export const useWorkflowSettings = () => {
+    const route = useRoute();
+    const id = computed(() => String(route.params.id));
+
+    const read = useWorkflowView(id);
+    const { data: base } = read;
+    const { editable, edit } = useWorkflowEdit();
+
+    const switches: Record<string, boolean> = {};
+    const ticketSize: TicketSize = "block";
+
+    const draft = reactive({
+        title: "",
+        summary: "",
+        milestone: "",
+        area: "",
+        switches,
+        ticketSize,
+    });
+
+    const saved = savedOf(base);
+    const discard = () => Object.assign(draft, saved.value, { switches: {} });
+    watch(saved, discard, { immediate: true });
+
     const changed = computed(
         () =>
             Object.keys(draft.switches).length > 0 ||
@@ -60,6 +71,7 @@ export const useWorkflowSettings = () => {
     );
 
     const saving = ref(false);
+
     const save = async () => {
         saving.value = true;
         await edit({ action: "settings", project: id.value, ...draft });
@@ -80,9 +92,8 @@ export const useWorkflowSettings = () => {
         base,
         editable,
         draft,
-        sizeFixed,
-        features,
-        toggle,
+        sizeFixed: computed(() => (base.value?.tickets.filed ?? 0) > 0),
+        ...useDraftFeatures(base, draft),
         changed,
         saving,
         save,

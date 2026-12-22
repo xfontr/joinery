@@ -39,7 +39,5 @@ interface Props {
     active?: boolean;
 }
 
-withDefaults(defineProps<Props>(), {
-    active: false,
-});
+defineProps<Props>();
 </script>

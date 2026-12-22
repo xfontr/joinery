@@ -78,6 +78,7 @@ export const calculateInterest = ({
     if (Number.isNaN(principal) || principal <= 0) {
         throw new RangeError("The principal must be positive");
     }
+
     if (Number.isNaN(ratePercent) || ratePercent <= 0) {
         throw new RangeError("The rate must be positive");
     }

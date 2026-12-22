@@ -57,6 +57,7 @@ export const workflowProblems = async (
     workspaceRoot: string,
 ): Promise<WorkflowProblem[]> => {
     const files = await readWorkflowFiles(dir);
+
     const { templates, projects, problems } = assembleWorkflows(
         files.templates,
         files.projects,

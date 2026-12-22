@@ -36,6 +36,7 @@ describe("run", () => {
 describe("run's failure kind", () => {
     it("names the tool that failed without the path it was found at", () => {
         let thrown: unknown;
+
         try {
             run(process.execPath, ["-e", "process.exit(2)"]);
         } catch (error) {

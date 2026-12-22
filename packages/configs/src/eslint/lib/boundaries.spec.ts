@@ -16,6 +16,7 @@ const violations = async (importer: string, specifier: string): Promise<string[]
             { languageOptions: { parser: tseslint.parser } },
         ] as Linter.Config[],
     });
+
     const [result] = await eslint.lintText(
         `import { value } from "${specifier}";\nexport const used = value;\n`,
         { filePath: resolve(WORKSPACE, importer) },

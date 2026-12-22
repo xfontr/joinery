@@ -34,6 +34,7 @@ describe("A–Z index", () => {
             { name: "Beatriz", role: "" },
             { name: "Albert", role: "" },
         ] satisfies IndexEntry[];
+
         const wrapper = await mountSuspended(AzIndex, { props: { people } });
 
         const firstGroup = wrapper
@@ -71,6 +72,7 @@ describe("A–Z index", () => {
     it("opens the whole index before jumping to a letter it was hiding", async () => {
         const scrollIntoView = vi.fn();
         vi.spyOn(HTMLElement.prototype, "scrollIntoView").mockImplementation(scrollIntoView);
+
         const wrapper = await mountSuspended(AzIndex, {
             props: { people: PEOPLE },
             attachTo: document.body,

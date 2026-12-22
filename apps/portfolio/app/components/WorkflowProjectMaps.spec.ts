@@ -39,6 +39,7 @@ const open = async (blocks: ProjectMap["blocks"], project?: string) => {
     );
     const wrapper = await mountSuspended(WorkflowProjectMaps, { props: { project } });
     await flushPromises();
+
     return wrapper;
 };
 

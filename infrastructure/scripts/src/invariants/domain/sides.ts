@@ -1,4 +1,6 @@
 import { posix } from "node:path";
+import { compileTemplate, parse as parseSfc } from "@vue/compiler-sfc";
+import ts from "typescript";
 import type { Finding } from "./findings.ts";
 
 export interface SourceFile {
@@ -14,15 +16,6 @@ export interface NuxtSources {
 }
 
 type Side = "client" | "node";
-
-const SPECIFIER = /(?:\bfrom|\bimport)\s*(?:\(\s*)?["']([^"']+)["']/g;
-
-const EXPORTED =
-    /\bexport\s+(?:declare\s+)?(?:type|interface|const|let|function|enum|class)\s+(\w+)/g;
-
-const COMMENT_OR_STRING = /\/\*[\s\S]*?\*\/|\/\/[^\n]*|"[^"\n]*"|'[^'\n]*'/g;
-
-const SCRIPT = /(<script[^>]*>)([\s\S]*?)(<\/script>)/g;
 
 // Nuxt auto-imports only the top level of these two, in the app root and in every layer.
 const AUTO_IMPORTED = /(?:^|\/)shared\/(?:types|utils)\/[^/]+\.ts$/;
@@ -62,43 +55,92 @@ const resolve = (specifier: string, from: string, known: Set<string>): string | 
     }
 
     if (base === undefined) return undefined;
+
     return [base, `${base}.ts`, `${base}/index.ts`].find((candidate) => known.has(candidate));
 };
 
-const blank = (code: string): string => code.replaceAll(COMMENT_OR_STRING, " ");
+/** A `.vue` file's script blocks and its template compiled to render code; any other file whole. */
+const codeOf = ({ path, text }: SourceFile): string[] => {
+    if (!path.endsWith(".vue")) return [text];
 
-// A Vue template's expressions sit inside attribute quotes, so only its script blocks are blanked.
-const codeOf = ({ path, text }: SourceFile): string =>
-    path.endsWith(".vue")
-        ? text.replaceAll(SCRIPT, (_, open: string, body: string, close: string) =>
-              [open, blank(body), close].join(""),
-          )
-        : blank(text);
+    const { descriptor } = parseSfc(text, { filename: path });
 
-const mentions = (code: string, names: string[]): boolean =>
-    names.some((name) => new RegExp(String.raw`\b${name}\b`).test(code));
+    const scripts = [descriptor.script, descriptor.scriptSetup].map(
+        (block) => block?.content ?? "",
+    );
+
+    const template = descriptor.template
+        ? compileTemplate({ source: descriptor.template.content, filename: path, id: path }).code
+        : "";
+
+    return [...scripts, template];
+};
+
+const sourceOf = (code: string): ts.SourceFile =>
+    ts.createSourceFile("file.ts", code, ts.ScriptTarget.Latest);
+
+const identifiersIn = (file: SourceFile): Set<string> => {
+    const names = new Set<string>();
+
+    const visit = (node: ts.Node): void => {
+        if (ts.isIdentifier(node)) names.add(node.text);
+        ts.forEachChild(node, visit);
+    };
+
+    codeOf(file).forEach((code) => visit(sourceOf(code)));
+
+    return names;
+};
+
+const specifiersIn = (file: SourceFile): string[] =>
+    codeOf(file).flatMap((code) =>
+        ts.preProcessFile(code, true, true).importedFiles.map(({ fileName }) => fileName),
+    );
+
+const isExported = (statement: ts.Statement): boolean =>
+    ts.canHaveModifiers(statement) &&
+    (ts.getModifiers(statement) ?? []).some(({ kind }) => kind === ts.SyntaxKind.ExportKeyword);
+
+const declaredNames = (statement: ts.Statement): string[] => {
+    if (ts.isVariableStatement(statement)) {
+        return statement.declarationList.declarations
+            .map(({ name }) => name)
+            .filter(ts.isIdentifier)
+            .map(({ text }) => text);
+    }
+
+    const { name } = statement as { name?: ts.Node };
+
+    return name && ts.isIdentifier(name) ? [name.text] : [];
+};
+
+const exportedNames = (text: string): string[] =>
+    sourceOf(text).statements.filter(isExported).flatMap(declaredNames);
 
 const importersOf = (files: SourceFile[], shared: SourceFile[]): Map<string, Set<string>> => {
     const known = new Set(files.map(({ path }) => path));
     const importers = new Map(shared.map(({ path }) => [path, new Set<string>()]));
+
     const autoImported = shared
         .filter(({ path }) => AUTO_IMPORTED.test(path))
         .map(({ path, text }) => ({
             path,
-            names: [...text.matchAll(EXPORTED)].map(([, n]) => n!),
+            names: exportedNames(text),
         }));
 
     for (const file of files) {
         if (roleOf(file.path) === undefined) continue;
 
-        for (const [, specifier] of file.text.matchAll(SPECIFIER)) {
-            const target = resolve(specifier!, file.path, known);
+        for (const specifier of specifiersIn(file)) {
+            const target = resolve(specifier, file.path, known);
             if (target !== undefined && target !== file.path) importers.get(target)?.add(file.path);
         }
 
-        const code = codeOf(file);
+        const identifiers = identifiersIn(file);
+
         for (const { path, names } of autoImported) {
-            if (path !== file.path && mentions(code, names)) importers.get(path)?.add(file.path);
+            if (path !== file.path && names.some((name) => identifiers.has(name)))
+                importers.get(path)?.add(file.path);
         }
     }
 
@@ -115,6 +157,7 @@ const sidesOf = (
 
     for (const importer of importers.get(path) ?? []) {
         const role = roleOf(importer);
+
         if (role === "shared") {
             if (!seen.has(importer))
                 sidesOf(importer, importers, seen).forEach((s) => sides.add(s));
@@ -143,6 +186,7 @@ export const oneSidedShared = ({ app, files }: NuxtSources): Finding[] => {
 
     return shared.flatMap(({ path }) => {
         const sides = [...sidesOf(path, importers)];
+
         return sides.length === 1 ? [oneSidedFinding(`${app}/${path}`, sides[0]!)] : [];
     });
 };

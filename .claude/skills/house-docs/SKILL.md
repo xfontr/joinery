@@ -1,6 +1,6 @@
 ---
 name: house-docs
-description: The documentation voice for this repo — short, scannable READMEs, one emoji on the title, tables over prose. Use when writing or editing any markdown here: a README, a CLAUDE.md, a module doc, or a new section in an existing one.
+description: "The documentation voice for this repo — short, scannable READMEs, one emoji on the title, tables over prose. Use when writing or editing any markdown here: a README, a CLAUDE.md, a module doc, or a new section in an existing one."
 ---
 
 # Writing docs here

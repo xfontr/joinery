@@ -9,6 +9,7 @@ export const copyMissing = (from: string, to: string, files: string[]): string[]
 
         mkdirSync(dirname(target), { recursive: true });
         copyFileSync(join(from, file), target);
+
         return true;
     });
 

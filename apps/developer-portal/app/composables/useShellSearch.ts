@@ -44,6 +44,7 @@ export const useShellSearch = (
 
     const groups = computed(() => {
         const [pages, ...docs] = searchGroups(apps, sections.value, t);
+
         return [...(pages ? [pages] : []), projectGroup.value, ...docs];
     });
 

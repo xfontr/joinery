@@ -40,6 +40,7 @@ const link = (path: string): string => `[\`${path}\`](../${path})`;
 
 const row = (capability: Capability, docs: Doc[]): string => {
     const explains = documentedBy(capability, docs);
+
     return `| \`${capability.invocation}\` | ${link(capability.source)} | ${explains ? link(explains) : "—"} |`;
 };
 
@@ -49,7 +50,7 @@ const section = (
     docs: Doc[],
 ): string[] => {
     const rows = capabilities.filter((capability) => capability.kind === kind);
-    if (rows.length === 0) return [];
+    if (!rows.length) return [];
 
     return [
         `## ${heading}`,

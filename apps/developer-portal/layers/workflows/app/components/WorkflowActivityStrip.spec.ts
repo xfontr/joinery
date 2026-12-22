@@ -67,11 +67,13 @@ describe("WorkflowActivityStrip", () => {
         const active = await mountSuspended(WorkflowActivityStrip, {
             props: { activity: ACTIVITY, stages: STAGES },
         });
+
         expect(active.find("figcaption").text()).toContain("6 Nov");
 
         const idle = await mountSuspended(WorkflowActivityStrip, {
             props: { activity: { ...ACTIVITY, lastDay: null }, stages: STAGES },
         });
+
         expect(idle.find("figcaption").text()).not.toContain("Nov");
     });
 });

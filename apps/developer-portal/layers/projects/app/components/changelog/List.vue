@@ -41,6 +41,7 @@ const entries = computed(() =>
     changelogs.map(({ path }) => {
         const root = changelogRoot(path);
         const metric = projects.find((project) => project.root === root);
+
         return {
             path,
             folder: folderOf(root),

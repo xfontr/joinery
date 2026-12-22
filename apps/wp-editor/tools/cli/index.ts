@@ -91,6 +91,7 @@ const commands: Record<string, () => Promise<void>> = {
 
         for (const [index, changeset] of changesets.entries()) {
             const items = itemsOf[index] ?? [];
+
             const count = (test: (state: (typeof items)[number]["state"]) => boolean) =>
                 items.filter(({ state }) => test(state)).length;
 

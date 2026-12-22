@@ -8,6 +8,7 @@ export const run = (command: string, args: string[], cwd: string): Promise<Outco
         execFile(command, args, { cwd, maxBuffer: 16 * 1024 * 1024 }, (error, stdout, stderr) => {
             if (!error) {
                 resolve({ ok: true, stdout });
+
                 return;
             }
 

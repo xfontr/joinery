@@ -82,6 +82,7 @@ const facts = computed((): { label: string; value: string; class?: string; pct?:
 
 const pageFor = (packageName: string): string => {
     const found = projects.find((candidate) => candidate.name === packageName);
+
     return found ? `/projects/${folderOf(found.root)}` : "/projects";
 };
 

@@ -61,6 +61,7 @@ export interface Snapshot {
 
 const reasonOf = (issue: GhIssue): SnapshotIssue["reason"] => {
     if (issue.state !== "CLOSED") return null;
+
     return issue.stateReason === "NOT_PLANNED" ? "not_planned" : "completed";
 };
 
@@ -86,17 +87,23 @@ export const activityByIssue = (log: string): Map<number, string[]> => {
     return byIssue;
 };
 
+const capabilitiesOf = (issue: GhIssue): string[] => {
+    const names = issue.labels
+        .map(({ name }) => name)
+        .filter((name) => name.startsWith(CAPABILITY_LABEL_PREFIX));
+
+    return names
+        .map((name) => name.slice(CAPABILITY_LABEL_PREFIX.length))
+        .sort((a, b) => a.localeCompare(b));
+};
+
 const toIssue = (issue: GhIssue, activity: Map<number, string[]>): SnapshotIssue => ({
     number: issue.number,
     title: issue.title,
     url: issue.url,
     state: issue.state === "CLOSED" ? "closed" : "open",
     reason: reasonOf(issue),
-    caps: issue.labels
-        .map(({ name }) => name)
-        .filter((name) => name.startsWith(CAPABILITY_LABEL_PREFIX))
-        .map((name) => name.slice(CAPABILITY_LABEL_PREFIX.length))
-        .sort((a, b) => a.localeCompare(b)),
+    caps: capabilitiesOf(issue),
     createdAt: issue.createdAt,
     closedAt: issue.closedAt || null,
     activity: activity.get(issue.number) ?? [],
@@ -171,6 +178,7 @@ export const settleCloses = (
             ...issue,
             blockedBy: issue.blockedBy.map((blocker) => {
                 const settled = closedAt.get(blocker.number);
+
                 return settled ? { ...blocker, open: false, closedAt: settled.closedAt } : blocker;
             }),
         })),
@@ -204,9 +212,10 @@ export const sameIssues = (before: Snapshot | null, after: Snapshot): boolean =>
 export const describeSnapshot = ({ issues, noMilestone }: Snapshot): string => {
     const closed = issues.filter((issue) => issue.state === "closed").length;
     const unplaced = issues.filter((issue) => issue.caps.length === 0).length;
+
     const tails = [
         unplaced === 0 ? "" : `${unplaced} without a \`${CAPABILITY_LABEL_PREFIX}\` label`,
-        noMilestone.length === 0 ? "" : `${noMilestone.length} open outside the milestone`,
+        !noMilestone.length ? "" : `${noMilestone.length} open outside the milestone`,
     ].filter(Boolean);
 
     return [`${issues.length} issues (${closed} closed)`, ...tails].join(", ");

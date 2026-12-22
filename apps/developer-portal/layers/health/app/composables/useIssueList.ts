@@ -9,11 +9,13 @@ export const useIssueList = () => {
     const search = ref("");
 
     const all = computed(() => issues.value.issues);
+
     const visible = computed(() =>
         sortIssues(filterIssues(all.value, { label: label.value, search: search.value })),
     );
 
     const reloading = ref(false);
+
     const refresh = async (): Promise<void> => {
         reloading.value = true;
         await reload();

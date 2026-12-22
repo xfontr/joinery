@@ -63,6 +63,29 @@ const TRACEPARENT = "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01";
 const BODY = { ok: true };
 const FLUSHED = Promise.resolve();
 
+type Handler = (event: H3Event) => unknown;
+
+const createConfig = (url: string = COLLECTOR) => ({
+    observability: { url, instanceId: "123456", token: "glc_token" },
+    public: { observability: { url: "", app: APP } },
+});
+
+const createNitroApp = (handle: Handler) => {
+    const hooks = new Map<string, (payload: never) => unknown>();
+
+    return {
+        h3App: { handler: handle },
+        hooks: {
+            hook: (name: string, fn: (payload: never) => unknown) => {
+                hooks.set(name, fn);
+            },
+        },
+        fire: (name: string, payload?: unknown) => hooks.get(name)?.(payload as never),
+    };
+};
+
+type NitroApp = ReturnType<typeof createNitroApp>;
+
 // Nitro auto-imports these at build time, so the plugin never imports them and they do not exist
 // under vitest. `defineNitroPlugin` has to be stubbed before the module is imported: it runs at
 // module evaluation, and the plugin function is its argument.
@@ -77,31 +100,6 @@ vi.stubGlobal("getRequestHost", () => "huella-legal.test");
 vi.stubGlobal("getResponseStatus", () => responseStatus);
 
 const plugin = (await import("./observability")).default as unknown as (nitroApp: NitroApp) => void;
-
-type Handler = (event: H3Event) => unknown;
-
-type NitroApp = ReturnType<typeof createNitroApp>;
-
-function createConfig(url: string = COLLECTOR) {
-    return {
-        observability: { url, instanceId: "123456", token: "glc_token" },
-        public: { observability: { url: "", app: APP } },
-    };
-}
-
-function createNitroApp(handle: Handler) {
-    const hooks = new Map<string, (payload: never) => unknown>();
-
-    return {
-        h3App: { handler: handle },
-        hooks: {
-            hook: (name: string, fn: (payload: never) => unknown) => {
-                hooks.set(name, fn);
-            },
-        },
-        fire: (name: string, payload?: unknown) => hooks.get(name)?.(payload as never),
-    };
-}
 
 const createEvent = (path: string, matchedRoute?: string): H3Event =>
     ({
@@ -301,6 +299,7 @@ describe("the nitro observability plugin", () => {
 
         it("records the cause as well, since the exception event drops it", async () => {
             const upstream = new Error("connect ECONNREFUSED");
+
             const wrapped = Object.assign(
                 new Error("Upstream request failed", { cause: upstream }),
                 {

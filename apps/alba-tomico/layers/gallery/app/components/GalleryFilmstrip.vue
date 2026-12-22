@@ -28,11 +28,11 @@
 <script setup lang="ts">
 import type { Project } from "#layers/genres/shared/types/Project";
 
-const { project } = defineProps<Props>();
-
 interface Props {
     project: Project;
 }
+
+const { project } = defineProps<Props>();
 
 // Fills the first screen; the browser loads each later frame as the row nears it
 const EAGER_FRAMES = 3;

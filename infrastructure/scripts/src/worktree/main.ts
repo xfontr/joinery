@@ -12,7 +12,7 @@ import { parseWorktrees, preparedLine } from "./domain/worktree.ts";
 const usage = (unprepared: string[]): string =>
     [
         "Name the worktree: pnpm worktree:prepare <path>",
-        ...(unprepared.length > 0
+        ...(unprepared.length
             ? ["Linked worktrees with no node_modules:", ...unprepared.map((path) => `  ${path}`)]
             : ["Every linked worktree already has node_modules."]),
     ].join("\n");
@@ -22,6 +22,7 @@ export const main = ({ positionals }: Args): void => {
     if (!primary) throw new ExpectedError("git worktree list printed nothing.");
 
     const [requested] = positionals;
+
     if (!requested) {
         throw new ExpectedError(
             usage(linked.map(({ path }) => path).filter((path) => !isInstalled(path))),
@@ -41,6 +42,7 @@ export const main = ({ positionals }: Args): void => {
         ["nuxt-prepare", prepareNuxt],
     ] as const) {
         const { status, stdout, stderr } = run(target.path);
+
         if (status !== 0) {
             throw new ExpectedError(
                 [

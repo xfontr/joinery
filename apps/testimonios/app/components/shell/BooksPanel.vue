@@ -18,13 +18,7 @@
                     </ULink>
                 </li>
             </ul>
-            <UButton
-                :to="{ name: 'libros' }"
-                color="neutral"
-                size="xl"
-                block
-                class="mt-6 rounded-none"
-            >
+            <UButton :to="{ name: 'libros' }" color="neutral" size="xl" block class="mt-6">
                 {{ $t("menu.books.all", { count: menu?.titles ?? "" }) }}
             </UButton>
         </section>
@@ -40,7 +34,7 @@
                                 :picture="book.cover"
                                 :sizes="COVER_FRAME"
                                 decorative
-                                class="max-h-full w-auto drop-shadow-[0_10px_12px_rgb(0_0_0/30%)]"
+                                class="max-h-full w-auto drop-shadow-cover-sm"
                             />
                         </span>
                         <span

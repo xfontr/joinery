@@ -14,7 +14,7 @@
                 :placeholder="$t('people.searchPlaceholder')"
                 :aria-label="$t('people.search')"
                 class="w-full sm:w-80"
-                :ui="{ base: 'bg-elevated ring-[1.5px]' }"
+                variant="search"
             />
         </div>
 
@@ -64,17 +64,9 @@ interface Props {
     eyebrow?: string;
 }
 
-const props = defineProps<Props>();
+const { people } = defineProps<Props>();
 
 const query = ref("");
 
-const found = computed(() => {
-    const term = normalizeText(query.value.trim());
-
-    return term
-        ? props.people.filter((person) =>
-              normalizeText(`${person.name} ${person.role ?? ""}`).includes(term),
-          )
-        : props.people;
-});
+const found = usePeopleSearch(() => people, query);
 </script>

@@ -23,12 +23,15 @@ const fonts = { ...nuxtConfig.fonts, local: undefined };
 const messages = await readFile(new URL("../i18n/locales/es-ES.json", import.meta.url), "utf8");
 
 const root = fileURLToPath(new URL("..", import.meta.url));
+
 const componentDirs = await Array.fromAsync(
     glob(["app/components", "layers/*/app/components"], { cwd: root }),
 );
+
 const formsComponents = fileURLToPath(
     new URL("app/components", import.meta.resolve("@joinery/forms/package.json")),
 );
+
 const utilDirs = await Array.fromAsync(
     glob(["app/utils", "layers/*/app/utils", "layers/*/shared/utils"], { cwd: root }),
     (dir) => `${root}${dir}`,
@@ -36,6 +39,7 @@ const utilDirs = await Array.fromAsync(
 
 const titlePrefix = (dir: string) => {
     const layer = /^layers\/([^/]+)/.exec(dir)?.[1];
+
     return layer ? layer[0]!.toUpperCase() + layer.slice(1) : "App";
 };
 

@@ -10,7 +10,9 @@ describe("TolgeeProvider", () => {
         const get = vi
             .fn()
             .mockResolvedValue({ data: { "en-GB": messages }, headers: new Headers() });
+
         const http: HttpClient = { get };
+
         const provider = new TolgeeProvider(
             { baseURL: "https://app.tolgee.io/", project: "1", options: { token: "abc" } },
             http,
@@ -26,6 +28,7 @@ describe("TolgeeProvider", () => {
         const get = vi
             .fn()
             .mockResolvedValue({ data: { "es-ES": messages }, headers: new Headers() });
+
         const provider = new TolgeeProvider(
             { baseURL: "https://app.tolgee.io/", project: "1", options: { token: "abc" } },
             { get },

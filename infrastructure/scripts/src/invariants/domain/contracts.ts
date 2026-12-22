@@ -21,6 +21,7 @@ const isObject = (value: unknown): value is JsonObject =>
 
 const valueText = (value: unknown): string => {
     const rendered = JSON.stringify(value);
+
     return rendered ?? String(value);
 };
 
@@ -55,10 +56,12 @@ const validateObjectField = (
     const value = manifest[field];
 
     if (value === undefined) return undefined;
+
     if (!isObject(value)) {
         errors.push(
             errorFor(packageName, field, `must be an object; received ${valueText(value)}`),
         );
+
         return undefined;
     }
 
@@ -70,6 +73,7 @@ const wildcardCount = (value: string): number =>
 
 const isEscapingPackage = (target: string): boolean => {
     const normalized = posix.normalize(target.slice(2));
+
     return normalized === ".." || normalized.startsWith("../");
 };
 
@@ -99,6 +103,7 @@ const validateTarget = (
                 `target must begin with "./"; received ${JSON.stringify(target)}`,
             ),
         );
+
         return;
     }
 
@@ -110,6 +115,7 @@ const validateTarget = (
                 `target escapes the package directory; received ${JSON.stringify(target)}`,
             ),
         );
+
         return;
     }
 
@@ -125,6 +131,7 @@ const validateTarget = (
                 `wildcard key and target must each contain the same single "*"; received key ${JSON.stringify(exportKey)} and target ${JSON.stringify(target)}`,
             ),
         );
+
         return;
     }
 
@@ -138,6 +145,7 @@ const validateTarget = (
                 ),
             );
         }
+
         return;
     }
 
@@ -158,6 +166,7 @@ const validateExportNode = (
 ): void => {
     if (typeof value === "string") {
         validateTarget(packageName, exportKey, value, files, errors);
+
         return;
     }
 
@@ -169,12 +178,15 @@ const validateExportNode = (
                 `must be a string or conditional object; received ${valueText(value)}`,
             ),
         );
+
         return;
     }
 
     const entries = Object.entries(value);
-    if (entries.length === 0) {
+
+    if (!entries.length) {
         errors.push(errorFor(packageName, path, `must not be empty; received ${valueText(value)}`));
+
         return;
     }
 
@@ -274,13 +286,14 @@ const validateManifestExports = (
     errors: string[],
 ): void => {
     const exports = validateObjectField(packageName, manifest, "exports", errors);
+
     if (exports === undefined) {
         if (manifest.exports === undefined) {
             errors.push(
                 errorFor(packageName, "exports", "must be a non-empty object; field is missing"),
             );
         }
-    } else if (Object.keys(exports).length === 0) {
+    } else if (!Object.keys(exports).length) {
         errors.push(errorFor(packageName, "exports", "must be a non-empty object; received {}"));
     } else {
         validateExports(packageName, exports, files, errors);
@@ -294,9 +307,10 @@ const validateManifestPeers = (
     skipped: string[],
 ): void => {
     const peerDependencies = validateObjectField(packageName, manifest, "peerDependencies", errors);
+
     if (peerDependencies !== undefined) {
         for (const [dependency, range] of Object.entries(peerDependencies)) {
-            if (typeof range !== "string" || range.trim().length === 0) {
+            if (typeof range !== "string" || !range.trim().length) {
                 errors.push(
                     errorFor(
                         packageName,
@@ -314,41 +328,17 @@ const validateManifestPeers = (
         "peerDependenciesMeta",
         errors,
     );
+
     if (!validatePeerMetadata(packageName, peerDependencies, peerDependenciesMeta, errors)) {
         skipped.push("peer metadata (not present)");
     }
 };
 
-export const validatePackage = (source: PackageSource): PackageReport => {
-    const packageName = packageNameFor(source.directory);
-    const errors: string[] = [];
-    const skipped: string[] = [];
-
-    if (source.readError !== undefined) {
-        errors.push(
-            errorFor(
-                packageName,
-                "package.json",
-                `could not be parsed or read: ${source.readError}`,
-            ),
-        );
-        skipped.push("metadata, exports and peer metadata (manifest unavailable)");
-        return { packageName, errors, skipped };
-    }
-
-    if (!isObject(source.manifest)) {
-        errors.push(
-            errorFor(
-                packageName,
-                "package.json",
-                `must be a JSON object; received ${valueText(source.manifest)}`,
-            ),
-        );
-        skipped.push("metadata, exports and peer metadata (manifest is not an object)");
-        return { packageName, errors, skipped };
-    }
-
-    const { manifest } = source;
+const validateManifestMetadata = (
+    packageName: string,
+    manifest: JsonObject,
+    errors: string[],
+): void => {
     validateStringField(
         packageName,
         manifest,
@@ -374,10 +364,8 @@ export const validatePackage = (source: PackageSource): PackageReport => {
         errors,
     );
 
-    validateManifestExports(packageName, manifest, source.files, errors);
-    validateManifestPeers(packageName, manifest, errors, skipped);
-
     const nx = validateObjectField(packageName, manifest, "nx", errors);
+
     if (
         nx?.tags !== undefined &&
         (!Array.isArray(nx.tags) || nx.tags.some((tag) => typeof tag !== "string"))
@@ -390,6 +378,43 @@ export const validatePackage = (source: PackageSource): PackageReport => {
             ),
         );
     }
+};
+
+export const validatePackage = (source: PackageSource): PackageReport => {
+    const packageName = packageNameFor(source.directory);
+    const errors: string[] = [];
+    const skipped: string[] = [];
+
+    if (source.readError !== undefined) {
+        errors.push(
+            errorFor(
+                packageName,
+                "package.json",
+                `could not be parsed or read: ${source.readError}`,
+            ),
+        );
+        skipped.push("metadata, exports and peer metadata (manifest unavailable)");
+
+        return { packageName, errors, skipped };
+    }
+
+    if (!isObject(source.manifest)) {
+        errors.push(
+            errorFor(
+                packageName,
+                "package.json",
+                `must be a JSON object; received ${valueText(source.manifest)}`,
+            ),
+        );
+        skipped.push("metadata, exports and peer metadata (manifest is not an object)");
+
+        return { packageName, errors, skipped };
+    }
+
+    const { manifest } = source;
+    validateManifestMetadata(packageName, manifest, errors);
+    validateManifestExports(packageName, manifest, source.files, errors);
+    validateManifestPeers(packageName, manifest, errors, skipped);
 
     return { packageName, errors, skipped };
 };

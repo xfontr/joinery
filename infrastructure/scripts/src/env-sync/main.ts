@@ -10,12 +10,15 @@ type Outcome = "unchanged" | "stale" | "written" | "refused";
 
 const syncOne = (example: string, check: boolean): Outcome => {
     const env = join(dirname(example), ".env");
+
     const refuse = (why: string): Outcome => {
         out.error(`${env} left untouched: ${why}.`);
+
         return "refused";
     };
 
     const parsedExample = parseEnv(readText(example));
+
     if (parsedExample.problem !== undefined) {
         return refuse(`${example} can't be read, ${parsedExample.problem}`);
     }
@@ -29,18 +32,20 @@ const syncOne = (example: string, check: boolean): Outcome => {
     if (after === before) return "unchanged";
 
     const lost = lostData(parsedEnv.lines, parsedExample.lines, after);
-    if (lost.length > 0) return refuse(`syncing would lose data (${lost.join("; ")})`);
+    if (lost.length) return refuse(`syncing would lose data (${lost.join("; ")})`);
 
     const summary = before === null ? `created from ${example}` : describeSync(synced);
 
     if (check) {
         out.warn(`${env} is out of sync: ${summary}.`);
+
         return "stale";
     }
 
     const backup = writeEnv(env, after);
     const backupNote = backup ? ` Backup at ${backup}.` : "";
     out.success(`${env}: ${summary}.${backupNote}`);
+
     return "written";
 };
 
@@ -50,6 +55,7 @@ export const main = ({ flags }: Args): void => {
     const outcomes = examples.map((example) => syncOne(example, check));
 
     const refused = outcomes.filter((outcome) => outcome === "refused").length;
+
     if (refused > 0) {
         throw new ExpectedError(
             `${refused} env file${refused === 1 ? "" : "s"} left untouched — see above.`,

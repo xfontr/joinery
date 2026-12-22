@@ -1,34 +1,35 @@
-import { access, readFile } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
+import { fromMarkdown } from "mdast-util-from-markdown";
+import { gfmFromMarkdown } from "mdast-util-gfm";
+import { gfm } from "micromark-extension-gfm";
+import { visit } from "unist-util-visit";
+import { exists } from "#layers/snapshot/server/utils/files.ts";
 import { WORKSPACE_ROOT } from "./paths.ts";
 import { git } from "./run.ts";
 
-// Excluding nested openers keeps failed link candidates from rescanning each other's text and href.
-const LINK = /\[[^[\]]*\]\((?<href>[^()\s]+)(?:\s+"[^"]*")?\)/g;
-const FENCE = /^\s*(`{3,}|~{3,})/;
-// Match whole backtick runs so an unmatched delimiter cannot restart at each of its backticks.
-const CODE_SPAN = /(?<!`)(`+)(?:[^`\n]|\n(?![^\S\n]*\n))+\1(?!`)/g;
-
 /**
- * Every inline link's href outside code. A docs page that shows link syntax in a sample is
- * describing a link, not making one, and the remark plugin never sees it as one.
+ * Every inline link's and image's href outside code. A docs page that shows link syntax in a
+ * sample is describing a link, not making one, and the remark plugin never sees it as one.
  */
 export const hrefsIn = (source: string): string[] => {
-    const prose: string[] = [];
-    let fence: string | null = null;
+    const tree = fromMarkdown(source, {
+        extensions: [gfm()],
+        mdastExtensions: [gfmFromMarkdown()],
+    });
 
-    for (const line of source.split("\n")) {
-        const marker = FENCE.exec(line)?.[1];
+    const hrefs: string[] = [];
 
-        if (fence === null && marker) fence = marker;
-        else if (fence !== null && marker?.startsWith(fence) && line.trim() === marker)
-            fence = null;
-        else if (fence === null) prose.push(line);
-    }
+    visit(tree, ["link", "image"], (node) => {
+        if (node.type !== "link" && node.type !== "image") return;
 
-    return [...prose.join("\n").replace(CODE_SPAN, " ").matchAll(LINK)].map(
-        (match) => match.groups?.href ?? "",
-    );
+        const written = source.slice(0, node.position?.end.offset ?? 0);
+
+        // `[site](<url>)` parses as a link to `url`; the brackets mark a placeholder to fill in
+        hrefs.push(written.endsWith(`<${node.url}>)`) ? `<${node.url}>` : node.url);
+    });
+
+    return hrefs;
 };
 
 /**
@@ -38,16 +39,6 @@ export const hrefsIn = (source: string): string[] => {
  */
 const isRepoRelative = (href: string): boolean =>
     !/^(?:[a-z]+:|\/|#)/i.test(href) && !href.includes("<");
-
-const exists = async (path: string): Promise<boolean> => {
-    try {
-        await access(path);
-
-        return true;
-    } catch {
-        return false;
-    }
-};
 
 /**
  * Resolves against the filesystem, not the route table: these files are read on GitHub first, where

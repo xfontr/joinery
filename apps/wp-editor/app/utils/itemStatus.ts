@@ -31,6 +31,7 @@ export const itemBadge = (
 
     const level =
         state.level === "confirmed" || state.level === "seen" ? state.level : "unreviewed";
+
     const label = t(`badge.${level}`);
     const color = ({ confirmed: "success", seen: "info", unreviewed: "neutral" } as const)[level];
 

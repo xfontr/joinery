@@ -36,11 +36,13 @@ describe("ProjectsTable", () => {
         const headed = await mountSuspended(ProjectsTable, {
             props: { groups: GROUPS, headed: true },
         });
+
         expect(headed.find("tbody th").text()).toMatch(/Packages\s*1/);
 
         const filtered = await mountSuspended(ProjectsTable, {
             props: { groups: GROUPS, headed: false },
         });
+
         expect(filtered.find("tbody th").exists()).toBe(false);
     });
 

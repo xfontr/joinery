@@ -6,6 +6,7 @@ export default defineEventHandler(async (event) => {
     // A cross-site HTML form can post here without a preflight; it can't send JSON or same-origin.
     const site = getRequestHeader(event, "sec-fetch-site");
     if (site !== undefined && site !== "same-origin") throw createError({ statusCode: 403 });
+
     if (!getRequestHeader(event, "content-type")?.startsWith("application/json")) {
         throw createError({ statusCode: 415 });
     }

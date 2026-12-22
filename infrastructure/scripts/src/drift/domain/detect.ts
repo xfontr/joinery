@@ -4,6 +4,7 @@ import { PROJECT_ROOTS, titleCase } from "../../shared/domain/layout.ts";
 /** A file at the repo root (README.md, CLAUDE.md, package.json) maps to no project on purpose. */
 export const projectRootFor = (file: string): string | undefined => {
     const [top, name] = file.split("/");
+
     return top && name && PROJECT_ROOTS.includes(top) ? `${top}/${name}` : undefined;
 };
 
@@ -14,6 +15,7 @@ export const projectRootsFor = (files: string[]): string[] => [
 export const parseLinesChanged = (numstat: string[]): number =>
     numstat.reduce((sum, line) => {
         const [added, deleted] = line.split("\t");
+
         return sum + (Number(added) || 0) + (Number(deleted) || 0);
     }, 0);
 

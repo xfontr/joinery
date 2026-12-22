@@ -127,6 +127,7 @@ const NAV = [
 
 const route = useRoute();
 const portal = portalUrl("/");
+
 // `ULink` sets `aria-current` only on an exact match, which would leave Work unmarked on a case study
 const current = computed(
     () => NAV.find(({ to }) => route.path === to || route.path.startsWith(`${to}/`))?.to,

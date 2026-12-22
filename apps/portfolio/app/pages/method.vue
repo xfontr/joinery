@@ -68,6 +68,7 @@ const decisionItems = Object.entries(DECISIONS).map(([key, id]) => ({
     question: t(`method.decide.decisions.${key}.question`),
     answer: t(`method.decide.decisions.${key}.answer`),
 }));
+
 const pipeline = PIPELINE.map((id) => ({
     id,
     term: t(`method.agents.pipeline.${id}.step`),
@@ -88,11 +89,13 @@ const [
     useSpecTotal(),
     useDecisionReports(Object.values(DECISIONS)),
 ]);
+
 const example = computed(() =>
     work.value.filter(isStudy).find((entry) => entry.slug === "huella-legal"),
 );
 
 const sites = computed(() => benchmarks.value.map((item) => item.title).join(" · "));
+
 const templates = computed(() =>
     workflows.value.templates.map(({ id, title, summary }) => ({
         id,

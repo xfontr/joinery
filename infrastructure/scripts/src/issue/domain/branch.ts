@@ -23,6 +23,7 @@ export const areaFor = (labels: string[]): string => {
         const label = labels.find((name) => name.startsWith(`${prefix}:`));
         if (label) return label.slice(prefix.length + 1);
     }
+
     return REPO_AREA;
 };
 
@@ -32,6 +33,7 @@ export const MAX_BRANCH_LENGTH = 60;
 const fitSlug = (slug: string, room: number): string => {
     if (slug.length <= room) return slug;
     const lastBreak = slug.slice(0, room + 1).lastIndexOf("-");
+
     return lastBreak > 0 ? slug.slice(0, lastBreak) : slug.slice(0, room);
 };
 
@@ -42,6 +44,7 @@ export const branchName = (
     title: string,
 ): string => {
     const prefix = `${type}/${slugify(area)}/${issue}-`;
+
     return prefix + fitSlug(slugify(title), MAX_BRANCH_LENGTH - prefix.length);
 };
 
@@ -55,5 +58,6 @@ export const isBranchType = (value: string): value is BranchType =>
 /** Undefined for a `spike` or an unmapped label: which branch that becomes is a judgement call. */
 export const branchTypeFor = (labels: string[]): BranchType | undefined => {
     const types = new Set(labels.flatMap((label) => LABEL_TYPES[label] ?? []));
+
     return types.size === 1 ? [...types][0] : undefined;
 };

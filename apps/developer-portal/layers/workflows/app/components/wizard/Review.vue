@@ -38,6 +38,7 @@ interface Props {
 const { rows, preview } = defineProps<Props>();
 
 const picked = ref<string | null>(null);
+
 const pick = (id: string) => {
     picked.value = picked.value === id ? null : id;
 };

@@ -1,12 +1,9 @@
 import type { Entry } from "@joinery/content";
 import { toText } from "hast-util-to-text";
-import rehypeParse from "rehype-parse";
-import { unified } from "unified";
 import type { Carta } from "#layers/catalog/shared/types/Carta";
+import { parseHtml } from "#layers/catalog/server/utils/safeHtml";
 import { toPicture } from "./picture";
 import { toProtagonist } from "./protagonist";
-
-const parser = unified().use(rehypeParse, { fragment: true });
 
 // The page sets each letter in <q>, which adds its own marks
 const QUOTE_MARKS = new Set([" ", "«", "»", '"', "“", "”", "„"]);
@@ -22,7 +19,7 @@ const trimQuoteMarks = (text: string): string => {
 };
 
 export const toLetterText = (html: string): string =>
-    trimQuoteMarks(toText(parser.parse(html)).replaceAll(/\s+/g, " "));
+    trimQuoteMarks(toText(parseHtml(html)).replaceAll(/\s+/g, " "));
 
 export const toCarta = (entry: Entry): Carta => {
     const protagonist = toProtagonist(entry.title);

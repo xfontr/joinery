@@ -67,16 +67,14 @@ export interface SocialLink {
 
 const withTrailingSlash = (path: string): string => (path.endsWith("/") ? path : `${path}/`);
 
-export const useSiteNav = (cookiePreferences: CookiePreferences) => {
+/** The header's sections, each marked current when the route sits at or under it. */
+const useHeaderSections = () => {
     const { t } = useI18n();
     const route = useRoute();
     const router = useRouter();
     const { nav } = useAppConfig();
-    const {
-        public: { social: profiles },
-    } = useRuntimeConfig();
 
-    const sections = computed<NavigationMenuItem[]>(() => {
+    return computed<NavigationMenuItem[]>(() => {
         const here = withTrailingSlash(route.path);
 
         const currentOf = (to: RouteLocationRaw): Current => {
@@ -95,6 +93,7 @@ export const useSiteNav = (cookiePreferences: CookiePreferences) => {
                 to: nav[child],
                 "aria-current": currentOf(nav[child]),
             }));
+
             const current: Current =
                 currentOf(nav[to]) ??
                 (links?.some((link) => link["aria-current"]) ? "true" : undefined);
@@ -109,8 +108,14 @@ export const useSiteNav = (cookiePreferences: CookiePreferences) => {
             };
         });
     });
+};
 
-    const columns = computed<FooterColumn[]>(() =>
+/** The footer's link columns, the legal one with the cookie settings when consent is on. */
+const useFooterColumns = (cookiePreferences: CookiePreferences) => {
+    const { t } = useI18n();
+    const { nav } = useAppConfig();
+
+    return computed<FooterColumn[]>(() =>
         COLUMNS.map(({ key, links }) => ({
             label: t(`app.footer.columns.${key}`),
             children: [
@@ -131,6 +136,14 @@ export const useSiteNav = (cookiePreferences: CookiePreferences) => {
             ],
         })),
     );
+};
+
+export const useSiteNav = (cookiePreferences: CookiePreferences) => {
+    const { t } = useI18n();
+
+    const {
+        public: { social: profiles },
+    } = useRuntimeConfig();
 
     const social = computed<SocialLink[]>(() =>
         SOCIAL.filter(({ key }) => profiles[key]).map(({ key, icon }) => ({
@@ -141,5 +154,5 @@ export const useSiteNav = (cookiePreferences: CookiePreferences) => {
         })),
     );
 
-    return { sections, columns, social };
+    return { sections: useHeaderSections(), columns: useFooterColumns(cookiePreferences), social };
 };

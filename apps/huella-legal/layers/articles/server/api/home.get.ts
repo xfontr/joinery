@@ -1,4 +1,4 @@
-import type { Home } from "#layers/articles/shared/types/Home";
+import type { Home } from "#layers/articles/server/mappers/home";
 import { toHome } from "#layers/articles/server/mappers/home";
 import { getArticleIndex } from "#layers/articles/server/services/articleIndex";
 import { withCommentCounts } from "#layers/articles/server/services/commentCounts";

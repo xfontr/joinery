@@ -21,8 +21,10 @@ const fakeWordPress = ({ failUpdate = false } = {}) => {
         post(2, "<p>b</p>"),
         post(3, "c"),
     ];
+
     let tick = 0;
     const find = (id: number) => posts.find((candidate) => candidate.id === id)!;
+
     const save = (target: WpPost, content: string) => {
         target.content.raw = content.replace(/<style>.*?<\/style>/g, "");
         target.modified_gmt = `2026-01-01T00:00:0${++tick}`;

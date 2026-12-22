@@ -39,13 +39,12 @@ const FEATURES = {
 } as const satisfies Record<FeatureKey, Feature<never>>;
 
 const enabled = (options: ModuleOptions): [Feature<unknown>, unknown][] =>
-    (Object.keys(FEATURES) as FeatureKey[]).flatMap((key) => {
-        const value: unknown = options[key];
-
-        if (value === undefined || value === false) return [];
-
-        return [[FEATURES[key] as Feature<unknown>, value === true ? {} : value]];
-    });
+    (Object.keys(FEATURES) as FeatureKey[])
+        .filter((key) => options[key] !== undefined && options[key] !== false)
+        .map((key): [Feature<unknown>, unknown] => [
+            FEATURES[key] as Feature<unknown>,
+            options[key] === true ? {} : options[key],
+        ]);
 
 const I18N_FEATURES: FeatureKey[] = ["seo", "head", "errorHead"];
 
@@ -66,7 +65,8 @@ export default defineNuxtModule<ModuleOptions>({
         const needI18n = I18N_FEATURES.filter(
             (key) => options[key] !== undefined && options[key] !== false,
         );
-        if (needI18n.length > 0 && !hasNuxtModule("@nuxtjs/i18n", nuxt)) {
+
+        if (needI18n.length && !hasNuxtModule("@nuxtjs/i18n", nuxt)) {
             throw new Error(
                 `joinery: ${needI18n.join(", ")} read \`$i18n\`, so list "@nuxtjs/i18n" before "@joinery/nuxt" in modules.`,
             );

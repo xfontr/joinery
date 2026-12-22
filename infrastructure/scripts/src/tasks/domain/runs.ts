@@ -62,5 +62,6 @@ export const checkExit = (
 ): number => {
     const failed = steps.find((status) => status !== 0);
     if (failed !== undefined) return failed ?? 1;
+
     return checks.every((status) => status === 0) ? 0 : 1;
 };

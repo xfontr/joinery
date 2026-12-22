@@ -68,10 +68,10 @@ interface Props {
     post: PostsCollectionItem;
 }
 
-const props = defineProps<Props>();
+const { post } = defineProps<Props>();
 
 const { site } = useAppConfig();
 const { locale } = useI18n();
 
-const date = computed(() => formatDate(props.post.date, locale.value));
+const date = computed(() => formatDate(post.date, locale.value));
 </script>

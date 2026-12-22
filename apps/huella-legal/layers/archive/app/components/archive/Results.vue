@@ -73,10 +73,7 @@ interface Props {
     query?: string;
 }
 
-withDefaults(defineProps<Props>(), {
-    formatPills: () => [],
-    pending: false,
-});
+const { formatPills = [] } = defineProps<Props>();
 
 const sort = defineModel<"newest" | "oldest">("sort", { required: true });
 

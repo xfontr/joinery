@@ -5,6 +5,7 @@ import { flushPromises } from "@vue/test-utils";
 import { createError } from "h3";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import SearchPalette from "./Palette.vue";
+import type { Home } from "#layers/articles/server/mappers/home";
 
 const article = (id: string): ArticleSummary => ({
     id,
@@ -70,6 +71,7 @@ const mountPalette = async (typed = "", search?: ArticleSearch) => {
         await wrapper.find("input").setValue(typed);
         await vi.waitFor(() => expect(asked).toBe(true));
     }
+
     await flushPromises();
 
     return wrapper;

@@ -70,6 +70,7 @@ const [{ data: benchmarks }, { data: rules }, { data: specs }, { data: decisions
 const example = computed(() => decisions.value.find((report) => report.id === DECISION));
 
 const hovered = ref<RuleId | null>(null);
+
 const hover = (id: RuleId, event: PointerEvent) => {
     if (event.pointerType === "mouse") hovered.value = id;
 };
@@ -79,6 +80,7 @@ const warm = () => {
     for (const item of benchmarks.value.slice(0, 3)) {
         const image = new Image();
         image.src = item.screenshot;
+        // eslint-disable-next-line joinery/no-silent-catch -- a warm-up decode that fails only leaves the image cold
         void image.decode().catch(() => undefined);
     }
 };

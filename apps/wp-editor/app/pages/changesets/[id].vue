@@ -264,11 +264,14 @@ const draft = ref("");
 const items = computed(() =>
     [...(data.value?.items ?? [])].sort((a, b) => b.base.date.localeCompare(a.base.date)),
 );
+
 const errorMessage = computed(() => (error.value ? messageOf(error.value) : ""));
 const visible = computed(() => items.value.filter((item) => matchesFilter(item, filter.value)));
+
 const selectedKey = computed(
     () => (route.query.item as ItemKey | undefined) ?? visible.value[0]?.key,
 );
+
 const summary = computed(() => items.value.find(({ key }) => key === selectedKey.value));
 const { data: item } = openItem(() => selectedKey.value);
 const badge = computed(() => (summary.value ? itemBadge(summary.value, t) : undefined));
@@ -325,6 +328,7 @@ const reportsOpen = ref(false);
 const runIndex = ref(0);
 const runs = computed(() => data.value?.runs ?? []);
 const shownRun = computed(() => runs.value[runIndex.value]);
+
 const runItems = computed(() =>
     runs.value.map((run, index) => ({
         label: t("run.at", { name: runLabel(t, run), at: new Date(run.at).toLocaleString() }),

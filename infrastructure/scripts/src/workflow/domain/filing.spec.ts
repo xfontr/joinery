@@ -126,6 +126,7 @@ describe("planFiling", () => {
                 },
             ],
         };
+
         const filing = planFiling(readMap(template, PROJECT), [], ["design-tokens"]);
 
         expect(filing.ok && filing.tickets[0]?.body).toBe(
@@ -148,6 +149,7 @@ describe("planFiling", () => {
                 },
             ],
         };
+
         const map = readMap(template, PROJECT);
         const first = ticket(5, "deploys", { title: "Wire previews" });
         const filing = planFiling(map, [first], ["deploys"]);
@@ -314,8 +316,10 @@ describe("bundlesOf widths", () => {
             { id: "post", stage: "build", title: "Post", complexity: 5 },
         ],
     };
+
     const heavy = (ticketSize: string) => {
         const map = readMap(HEAVY, { ...PROJECT, ticketSize });
+
         return bundlesOf(toFile(map, []), map.ticketSize);
     };
 
@@ -434,6 +438,7 @@ describe("readMap types", () => {
             ...PROJECT,
             extras: [{ id: "services", type: "custom-page", title: "Services" }],
         });
+
         const filing = planFiling(map, [ticket(3, "page-layout")], ["services"]);
 
         expect(filing.ok && filing.tickets[0]).toMatchObject({
@@ -457,6 +462,7 @@ describe("readMap types", () => {
             },
         ],
     };
+
     const isOn = (extras: unknown[]) =>
         readMap(SETUP, { ...PROJECT, extras }).isOn({ id: "comments", onDemand: true } as never);
 
@@ -477,6 +483,7 @@ describe("readMap stage needs", () => {
             },
             { ...PROJECT, extras: [{ id: "landing", stage: "build", title: "Landing" }] },
         );
+
         const filing = planFiling(map, [ticket(3, "home-page"), ticket(4, "landing")], ["review"]);
 
         expect(filing.ok && filing.tickets[0]?.blockedBy.sort()).toEqual([3, 4]);

@@ -34,16 +34,19 @@ const serve = ({
     projects = [] as MenuRow[],
 } = {}) => {
     shell.badges = { ...NEVER_COLLECTED, ...badges };
+
     const answers: Record<string, MenuRow[]> = {
         "/api/decisions/menu": decisions,
         "/api/projects/menu": projects,
     };
+
     for (const menu of MENUS) serveEndpoint(menu, () => answers[menu] ?? []);
 };
 
 const open = async (route = "/") => {
     const wrapper = await mountSuspended(Layout, { route });
     await flushPromises();
+
     return wrapper;
 };
 

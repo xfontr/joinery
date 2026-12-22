@@ -37,8 +37,8 @@ interface Props {
     items: Testimonial[];
 }
 
-const props = defineProps<Props>();
+const { items } = defineProps<Props>();
 
-const first = computed(() => props.items[0]);
-const others = computed(() => props.items.slice(1));
+const first = computed(() => items[0]);
+const others = computed(() => items.slice(1));
 </script>

@@ -68,6 +68,7 @@ const spliced = (path: string, regions: Parameters<typeof spliceRegions>[1]): Ou
 
 export const main = ({ flags }: Args): void => {
     const projects = projectManifests();
+
     const outputs = [
         featureMap(),
         spliced(README_PATH, readmeRegions(projects, PROJECT_ROOTS)),
@@ -77,7 +78,7 @@ export const main = ({ flags }: Args): void => {
     if (flags.has("check")) {
         const stale = outputs.filter(({ current, rendered }) => current !== rendered);
 
-        if (stale.length > 0) {
+        if (stale.length) {
             const paths = stale.map(({ path }) => path).join(", ");
             throw new ExpectedError(
                 `${paths} out of date. Run \`pnpm docs:map\` and commit the result.`,
@@ -85,6 +86,7 @@ export const main = ({ flags }: Args): void => {
         }
 
         out.success(`${outputs.map(({ path }) => path).join(", ")} up to date.`);
+
         return;
     }
 

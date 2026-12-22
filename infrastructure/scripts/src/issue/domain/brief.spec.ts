@@ -72,7 +72,13 @@ describe("decisions", () => {
     });
 
     it("reads a non-numeric issue field as no issue rather than NaN", () => {
-        expect(parseDecision("p", "---\nissue: **two files**\n---").issue).toBeUndefined();
+        expect(parseDecision("p", "---\nissue: two files\n---").issue).toBeUndefined();
+    });
+
+    it("names the file whose frontmatter isn't valid YAML instead of reading it as empty", () => {
+        expect(() => parseDecision("docs/decisions/0001-a.md", "---\nissue: **two**\n---")).toThrow(
+            "docs/decisions/0001-a.md",
+        );
     });
 
     it("matches on the frontmatter issue, never on the file number, plus ADRs named in prose", () => {

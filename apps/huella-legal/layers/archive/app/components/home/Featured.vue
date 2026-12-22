@@ -105,7 +105,7 @@ interface Props {
     latest: ArticleSummary[];
 }
 
-const props = defineProps<Props>();
+const { latest, lead } = defineProps<Props>();
 
 const { locale } = useI18n();
 const latestId = useId();
@@ -113,16 +113,16 @@ const latestId = useId();
 const articleLink = (slug: string): RouteLocationRaw => ({ name: "article", params: { slug } });
 
 const latestRows = computed(() =>
-    props.latest.map((article) => ({
+    latest.map((article) => ({
         article,
         to: articleLink(article.slug),
         names: authorNames(article.authors, locale.value),
     })),
 );
 
-const leadLink = computed<RouteLocationRaw>(() => articleLink(props.lead.slug));
+const leadLink = computed<RouteLocationRaw>(() => articleLink(lead.slug));
 
-const authors = computed(() => bylineAuthors(props.lead.authors));
+const authors = computed(() => bylineAuthors(lead.authors));
 
-const leadHeight = computed(() => coverHeight(props.lead.image?.width, 16 / 10));
+const leadHeight = computed(() => coverHeight(lead.image?.width, 16 / 10));
 </script>

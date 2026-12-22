@@ -44,6 +44,7 @@ vi.mock("cytoscape", () => {
         }),
         destroy: () => {},
     });
+
     return { default: Object.assign(core, { use: () => {} }) };
 });
 
@@ -94,6 +95,7 @@ describe("GraphMap", () => {
 
     it("lists applications apart from libraries, the way Nx's side panel does", async () => {
         const wrapper = await mountSuspended(GraphMap, { props: { projects: PROJECTS } });
+
         const section = (heading: string) =>
             wrapper
                 .findAll("section")

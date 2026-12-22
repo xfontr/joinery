@@ -1,3 +1,4 @@
+import { parse } from "shell-quote";
 export type Kind = "command" | "hook" | "workflow" | "skill";
 
 export interface Capability {
@@ -25,15 +26,28 @@ export interface ProjectScripts {
     helpers: string[];
 }
 
-const escaped = (text: string): string => text.replaceAll(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`);
+/** The script names a command line runs through `pnpm`, skipping the flags between. */
+const pnpmScriptsIn = (body: string): Set<string> => {
+    const words = parse(body).map((token) => (typeof token === "string" ? token : ""));
+    const scripts = new Set<string>();
+
+    words.forEach((word, index) => {
+        if (word !== "pnpm") return;
+
+        const script = words.slice(index + 1).find((next) => !next.startsWith("-"));
+        if (script) scripts.add(script);
+    });
+
+    return scripts;
+};
 
 /** The scripts another script of the same package runs through `pnpm`, flags allowed between. */
 export const helperScripts = (scripts: Record<string, string>): string[] =>
-    Object.keys(scripts).filter((name) => {
-        const call = new RegExp(String.raw`\bpnpm(?:\s+--?\S+)*\s+${escaped(name)}(?=\s|$)`);
-
-        return Object.entries(scripts).some(([other, body]) => other !== name && call.test(body));
-    });
+    Object.keys(scripts).filter((name) =>
+        Object.entries(scripts).some(
+            ([other, body]) => other !== name && pnpmScriptsIn(body).has(name),
+        ),
+    );
 
 export const rootCommands = (scripts: string[]): Capability[] =>
     scripts.map((script) => ({
@@ -87,6 +101,7 @@ export const skills = (found: { source: string; name: string }[]): Capability[] 
 /** Match a token without accepting a longer name on either side, such as `test:coverage` for `coverage`. */
 export const mentions = (text: string, token: string): boolean => {
     const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`);
+
     return new RegExp(String.raw`(?<![\w:-])${escaped}(?![\w:-])`).test(text);
 };
 
@@ -96,6 +111,7 @@ const sharedPrefix = (a: string, b: string): number => {
     let shared = 0;
     while (shared < left.length && shared < right.length && left[shared] === right[shared])
         shared++;
+
     return shared;
 };
 
@@ -105,6 +121,7 @@ const audience = (path: string): number => {
     if (name === "README.md") return 0;
     if (name === "CLAUDE.md") return 2;
     if (name === "SKILL.md") return 3;
+
     return 1;
 };
 

@@ -10,7 +10,7 @@ export const usageBufferPath = (log = "scripts"): string =>
 
 /** Fails open: a script must never break because its usage could not be written. */
 const append = (log: string, lines: string[]): void => {
-    if (lines.length === 0) return;
+    if (!lines.length) return;
 
     try {
         const file = usageBufferPath(log);
@@ -33,6 +33,7 @@ export const appendTasks = (rows: TaskRow[]): void =>
 export const currentBranch = (): string => {
     try {
         return gitBranch();
+        // eslint-disable-next-line joinery/no-silent-catch -- outside a checkout there is no branch, and logging must never fail a command
     } catch {
         return "";
     }

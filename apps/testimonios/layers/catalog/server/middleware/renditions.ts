@@ -17,6 +17,7 @@ export default defineEventHandler(async (event) => {
             "content-type",
             (await storage.getItem<string>(`${key}.type`)) ?? "",
         );
+
         return cached;
     }
 
@@ -25,6 +26,7 @@ export default defineEventHandler(async (event) => {
             headers: { [FILLING]: "1" },
             responseType: "arrayBuffer",
         });
+
         const body = new Uint8Array(response._data ?? new ArrayBuffer(0));
         const type = response.headers.get("content-type") ?? "";
 
@@ -33,8 +35,8 @@ export default defineEventHandler(async (event) => {
         setResponseHeader(event, "content-type", type);
 
         return body;
+        // eslint-disable-next-line joinery/no-silent-catch -- a failed fill falls through to IPX, which answers with its own error
     } catch {
-        // A failed upload falls through to IPX, which answers with its own error
         return;
     }
 });

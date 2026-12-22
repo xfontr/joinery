@@ -1,5 +1,5 @@
 import type { CiTimings } from "#layers/snapshot/shared/types/CiTimings.ts";
-import { durationsOf } from "#layers/telemetry/shared/usage.ts";
+import { durationsBy } from "#layers/telemetry/shared/usage.ts";
 import { run } from "../lib/run.ts";
 
 /** Enough runs for a median that one slow runner can't move, without a slow collect. */
@@ -27,34 +27,29 @@ export const stepLabel = (name: string): string | undefined => {
     if (!command) return undefined;
 
     const targets = / -t (.+)$/.exec(command)?.[1];
+
     return targets ? `nx ${targets}` : command;
 };
 
 export const summarizeCi = (runs: GhJob[][]): CiTimings => {
     const jobs: Record<string, number[]> = {};
     const steps: Record<string, number[]> = {};
+
     const add = (lists: Record<string, number[]>, key: string, ms: number | undefined): void => {
         if (ms !== undefined) lists[key] = [...(lists[key] ?? []), ms];
     };
 
     for (const job of runs.flat()) {
-        if (job.steps.length === 0) continue;
+        if (!job.steps.length) continue;
         add(jobs, job.name, msOf(job));
+
         for (const step of job.steps) {
             const label = stepLabel(step.name);
             if (label && step.conclusion === "success") add(steps, label, msOf(step));
         }
     }
 
-    const summarize = (lists: Record<string, number[]>) =>
-        Object.fromEntries(
-            Object.entries(lists).flatMap(([key, values]) => {
-                const durations = durationsOf(values);
-                return durations ? [[key, durations]] : [];
-            }),
-        );
-
-    return { runs: runs.length, jobs: summarize(jobs), steps: summarize(steps) };
+    return { runs: runs.length, jobs: durationsBy(jobs), steps: durationsBy(steps) };
 };
 
 /** Fails open: a clone without `gh`, or offline, collects everything else. */
@@ -80,11 +75,13 @@ export const collectCiTimings = async (): Promise<CiTimings | null> => {
                 const view = JSON.parse(
                     await run("gh", ["run", "view", String(databaseId), "--json", "jobs"]),
                 ) as { jobs: GhJob[] };
+
                 return view.jobs;
             }),
         );
 
         return summarizeCi(runs);
+        // eslint-disable-next-line joinery/no-silent-catch -- gh offline or signed out leaves CI timings uncollected, which the page shows as such
     } catch {
         return null;
     }

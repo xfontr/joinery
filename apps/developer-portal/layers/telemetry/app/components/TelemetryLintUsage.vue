@@ -87,18 +87,16 @@ interface Props {
     lint: LintUsage;
 }
 
-const props = defineProps<Props>();
+const { lint } = defineProps<Props>();
 
 const { t } = useI18n();
 
 const showQuiet = ref(false);
 
-const table = computed(() => lintTable(props.lint));
-const quiet = computed(() => neverFired(props.lint));
+const table = computed(() => lintTable(lint));
+const quiet = computed(() => neverFired(lint));
 const quietList = computed(() => quiet.value.join(" · "));
-const enabledCount = computed(
-    () => Object.values(props.lint.rules).filter((r) => r.enabled).length,
-);
+const enabledCount = computed(() => Object.values(lint.rules).filter((r) => r.enabled).length);
 
 const rows = computed(() => {
     const busiest = Math.max(1, ...table.value.rows.flatMap((row) => row.projects));
@@ -122,8 +120,8 @@ const rows = computed(() => {
 });
 
 const watching = computed(() =>
-    props.lint.since
-        ? t("telemetryLintUsage.since", { since: props.lint.since })
+    lint.since
+        ? t("telemetryLintUsage.since", { since: lint.since })
         : t("telemetryLintUsage.nothingYet"),
 );
 </script>

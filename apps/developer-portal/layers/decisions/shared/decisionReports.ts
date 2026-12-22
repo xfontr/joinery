@@ -56,7 +56,7 @@ export const filterDecisions = (
             return false;
         if (filter.decision && filter.decision !== "all" && report.decision !== filter.decision)
             return false;
-        if (needle.length === 0) return true;
+        if (!needle.length) return true;
 
         return `${report.number} ${report.title}`.toLowerCase().includes(needle);
     });

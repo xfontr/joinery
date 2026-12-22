@@ -19,13 +19,16 @@ const now = () => new Date().toISOString().slice(0, 19);
 /** A WordPress REST API at `baseURL` whose posts and pages live in the JSON file at `postsFile`. */
 export const wordpressHandlers = (baseURL: string, postsFile: string) => {
     const read = (): WpPost[] => JSON.parse(readFileSync(postsFile, "utf8")) as WpPost[];
+
     const save = (posts: WpPost[]) =>
         writeFileSync(postsFile, `${JSON.stringify(posts, null, 2)}\n`);
+
     const api = `${baseURL}/wp-json/wp/v2`;
 
     return [
         http.get(`${api}/:type`, ({ params, request }) => {
             const status = new URL(request.url).searchParams.get("status") ?? "publish";
+
             const posts = read().filter(
                 (post) => post.type === TYPES[String(params.type)] && post.status === status,
             );
@@ -63,6 +66,7 @@ export const wordpressHandlers = (baseURL: string, postsFile: string) => {
         http.post(`${api}/:type`, async ({ params, request }) => {
             const posts = read();
             const body = (await request.json()) as Record<string, string>;
+
             const post: WpPost = {
                 id: Math.max(...posts.map(({ id }) => id)) + 1,
                 type: TYPES[String(params.type)]!,

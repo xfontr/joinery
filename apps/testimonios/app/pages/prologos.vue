@@ -11,20 +11,11 @@
 </template>
 
 <script setup lang="ts">
-import type { TestimonioSummary } from "#layers/catalog/shared/types/TestimonioSummary";
-
 const { t } = useI18n();
 
-const { data: prologues, error } = await useFetch<TestimonioSummary[]>("/api/testimonios/prologo");
+const { data: prologues, error } = await useFetch("/api/testimonios/prologo");
 
-// The server renders the error page either way, and Nitro logs every fatal error it serves
-if (error.value) {
-    throw createError({
-        status: error.value.statusCode,
-        statusText: error.value.statusMessage,
-        fatal: import.meta.client,
-    });
-}
+throwIfFailed(error);
 
 const byVolume = computed(() => groupByVolume(prologues.value ?? [], t("prologues.noVolume")));
 

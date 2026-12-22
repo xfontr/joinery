@@ -66,7 +66,9 @@ const capabilityWith = (issues: object[], optional = true, id = "comments"): Cap
             },
         ],
     });
+
     const { project } = readProject({ id: "p", title: "P", template: "t", milestone: "P" });
+
     const view = projectView(project, template, {
         syncedAt: "",
         milestone: "P",
@@ -122,6 +124,7 @@ describe("WorkflowCapabilityDetail", () => {
         const optional = await mountSuspended(WorkflowCapabilityDetail, {
             props: { capability: capabilityWith([]) },
         });
+
         const required = await mountSuspended(WorkflowCapabilityDetail, {
             props: { capability: capabilityWith([], false) },
         });
@@ -150,6 +153,7 @@ describe("WorkflowCapabilityDetail", () => {
 
     it("gives the command that files a block nothing holds back", async () => {
         const done = { number: 1, state: "closed", reason: "completed", caps: ["spam-protection"] };
+
         const wrapper = await mountSuspended(WorkflowCapabilityDetail, {
             props: { capability: capabilityWith([done]), project: "p" },
         });

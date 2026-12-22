@@ -51,11 +51,11 @@ interface Props {
     authors: number;
 }
 
-const props = defineProps<Props>();
+const { articles, authors } = defineProps<Props>();
 
 const figures = computed(() => [
-    { key: "articles", value: props.articles },
-    { key: "authors", value: props.authors },
+    { key: "articles", value: articles },
+    { key: "authors", value: authors },
 ]);
 </script>
 

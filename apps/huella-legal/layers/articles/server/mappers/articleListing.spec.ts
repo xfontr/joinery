@@ -91,6 +91,7 @@ describe("toArticleListing", () => {
             kind: "category",
             term: toCategory(PENAL),
         });
+
         const profile = toArticleListing(articles, QUERY, {
             kind: "author",
             author: theirs[0]!.authors[0]!,

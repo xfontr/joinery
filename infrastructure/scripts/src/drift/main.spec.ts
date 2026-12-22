@@ -4,6 +4,7 @@ import { CancelledError } from "../shared/errors.ts";
 const prompts = vi.hoisted(() => ({ confirm: vi.fn() }));
 const cache = vi.hoisted(() => ({ readCache: vi.fn(), writeCache: vi.fn() }));
 const gh = vi.hoisted(() => ({ createIssue: vi.fn() }));
+
 const git = vi.hoisted(() => ({
     changedFiles: vi.fn(),
     diffNameStatus: vi.fn(),
@@ -12,12 +13,14 @@ const git = vi.hoisted(() => ({
     lastMdCommitEpochSeconds: vi.fn(),
     mergeBase: vi.fn(),
 }));
+
 const detect = vi.hoisted(() => ({
     displayName: vi.fn(),
     projectRootsFor: vi.fn(),
     recordFingerprint: vi.fn(),
     shouldWarn: vi.fn(),
 }));
+
 const size = vi.hoisted(() => ({ changeSize: vi.fn(), lastMdCommitMs: vi.fn() }));
 
 vi.mock("@clack/prompts", () => prompts);
@@ -27,6 +30,7 @@ vi.mock("../shared/adapters/io.ts");
 vi.mock("../shared/adapters/prompts.ts", () => ({
     orExit: (value: unknown, message: string) => {
         if (typeof value === "symbol") throw new CancelledError(message);
+
         return value;
     },
 }));

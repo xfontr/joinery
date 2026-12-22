@@ -1,3 +1,4 @@
+import { frontmatterOf } from "../../shared/domain/frontmatter.ts";
 export interface IssueThread {
     number: number;
     title: string;
@@ -65,18 +66,17 @@ export const decisionNumbersIn = (text: string): string[] =>
         ),
     ).filter(Boolean);
 
-const field = (frontmatter: string, name: string): string | undefined =>
-    new RegExp(String.raw`^${name}:\s*(.+)$`, "m").exec(frontmatter)?.[1]?.trim();
+const textOf = (value: unknown): string | undefined =>
+    typeof value === "string" || typeof value === "number" ? String(value) : undefined;
 
 export const parseDecision = (path: string, text: string): Decision => {
-    const frontmatter = /^---\n([\s\S]*?)\n---/.exec(text)?.[1] ?? "";
-    const issue = /^\d+$/.exec(field(frontmatter, "issue") ?? "")?.[0];
+    const { issue, status, decision } = frontmatterOf(text, path);
 
     return {
         path,
-        issue: issue === undefined ? undefined : Number(issue),
-        status: field(frontmatter, "status"),
-        decision: field(frontmatter, "decision"),
+        issue: Number.isInteger(issue) ? (issue as number) : undefined,
+        status: textOf(status),
+        decision: textOf(decision),
     };
 };
 
@@ -100,9 +100,12 @@ export const projectsFor = (
     const fromLabels = thread.labels.flatMap((label) => {
         const [kind, name] = label.split(":");
         const root = kind ? LABEL_ROOTS[kind] : undefined;
+
         return root && name ? [`${root}/${name}`] : [];
     });
+
     const fromBranch = branchArea ? dirs.filter((dir) => dir.endsWith(`/${branchArea}`)) : [];
+
     const fromText = [
         ...threadText(thread).matchAll(/\b(?:apps|packages|infrastructure)\/[\w-]+/g),
     ].map(([path]) => path);
@@ -116,7 +119,7 @@ export const docsIn = (text: string, exists: (path: string) => boolean): string[
     ).filter(exists);
 
 const section = (title: string, lines: string[]): string[] =>
-    lines.length === 0 ? [] : ["", `## ${title}`, ...lines];
+    !lines.length ? [] : ["", `## ${title}`, ...lines];
 
 export const renderBrief = ({ thread, blockers, decisions, projects, docs }: Brief): string => {
     const meta = [
@@ -165,5 +168,6 @@ export const renderBrief = ({ thread, blockers, decisions, projects, docs }: Bri
 export const issueNumberFrom = (value: string): number | undefined => {
     const match = /^#?(\d+)$|\/issues\/(\d+)\/?$/.exec(value.trim());
     const digits = match?.[1] ?? match?.[2];
+
     return digits ? Number(digits) : undefined;
 };

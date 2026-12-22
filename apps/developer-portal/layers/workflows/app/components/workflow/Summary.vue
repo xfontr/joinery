@@ -24,6 +24,7 @@ const { t } = useI18n();
 
 const tickets = computed(() => {
     const { tickets: count, project } = view;
+
     return t("workflowSummary.tickets", {
         filed: count.filed,
         total: count.filed + count.toFile[project.ticketSize],

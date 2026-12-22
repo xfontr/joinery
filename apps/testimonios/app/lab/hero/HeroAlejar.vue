@@ -47,15 +47,16 @@ interface Props {
     intro?: boolean;
 }
 
-const props = defineProps<Props>();
+const { intro } = defineProps<Props>();
 
 const COLS = 20;
 const ZOOM = 2;
 
 const field = wallField(COLS, 8, ZOOM);
 const chosen = ref<boolean>();
+
 const near = computed({
-    get: () => chosen.value ?? !props.intro,
+    get: () => chosen.value ?? !intro,
     set: (value) => {
         chosen.value = value;
         tip.value = undefined;
@@ -78,7 +79,7 @@ onBeforeUnmount(() => removeEventListener("resize", fit));
 onMounted(() => {
     fit();
     addEventListener("resize", fit);
-    if (props.intro) setTimeout(() => (near.value = true), reducedMotion() ? 0 : 1800);
+    if (intro) setTimeout(() => (near.value = true), reducedMotion() ? 0 : 1800);
 });
 </script>
 

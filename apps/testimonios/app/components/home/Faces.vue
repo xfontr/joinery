@@ -1,6 +1,6 @@
 <template>
     <div>
-        <section id="protagonistas" class="scroll-mt-20 py-16 sm:py-24">
+        <section id="protagonistas" class="py-16 sm:py-24">
             <div class="site-wrap">
                 <PeopleProtagonistGrid :people="faces" :eyebrow="$t('home.faces.eyebrow')">
                     <template #title="{ count }">{{ $t("home.faces.title", count) }}</template>

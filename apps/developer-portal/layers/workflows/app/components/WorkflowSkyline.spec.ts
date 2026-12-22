@@ -27,6 +27,7 @@ const { template } = readTemplate({
         { id: "cutover", stage: "launch", title: "Cutover" },
     ],
 });
+
 const { project } = readProject({ id: "p", title: "P", template: "t", milestone: "P" });
 const { stages } = projectView(project, template, null);
 

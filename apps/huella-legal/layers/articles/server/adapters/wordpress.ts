@@ -14,6 +14,7 @@ const readPage = async <T>(
     query: Record<string, string | number>,
 ) => {
     const { baseURL } = useRuntimeConfig(event).content.vendor;
+
     const response = await $fetch
         .raw<T[]>(path, { baseURL, query: { ...query, per_page: PER_PAGE } })
         .catch((cause: unknown) => {
@@ -57,6 +58,7 @@ export const listPostsMatching = async (event: H3Event, search: string): Promise
 
 export const isOpenForComments = async (event: H3Event, postId: string): Promise<boolean> => {
     const { baseURL } = useRuntimeConfig(event).content.vendor;
+
     const post = await $fetch<{ comment_status: string }>(`/wp-json/wp/v2/posts/${postId}`, {
         baseURL,
         query: { _fields: "comment_status" },

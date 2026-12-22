@@ -27,6 +27,7 @@ describe("HealthIssuesToolbar", () => {
         const items: { value: string }[] = wrapper
             .findComponent({ name: "USelect" })
             .props("items");
+
         expect(items.map((item) => item.value).toSorted()).toEqual(["all", "bug", "ui"]);
     });
 });

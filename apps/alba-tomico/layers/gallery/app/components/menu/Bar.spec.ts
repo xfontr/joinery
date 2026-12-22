@@ -58,6 +58,7 @@ describe("navigation menu", () => {
 
     it("shows a view's carousel only while its item is hovered", async () => {
         const wrapper = await open();
+
         const work = [...menu()!.querySelectorAll("li")].find((item) =>
             item.querySelector("a[href='/work']"),
         )!;
@@ -100,6 +101,7 @@ describe("navigation menu", () => {
 
     it("shows a view's photos when its item takes focus, as hovering does", async () => {
         const wrapper = await open();
+
         const work = [...menu()!.querySelectorAll("li")].find((item) =>
             item.querySelector("a[href='/work']"),
         )!;

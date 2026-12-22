@@ -110,6 +110,7 @@ test("adds calculations to a table that totals them and survives a reload", asyn
     for (const group of ["Fecha inicial", "Fecha final"]) {
         await panel(page).getByRole("group", { name: group }).getByLabel("Mes").fill("4");
     }
+
     await add();
 
     const table = page.getByRole("table", { name: t("interestCalculator.history.title") });

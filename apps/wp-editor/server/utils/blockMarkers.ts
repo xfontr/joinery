@@ -5,6 +5,7 @@ const MARKER = /^(\/?)wp:([\w/-]+)/;
 /** The ordered `<!-- wp:… -->` sequence, attributes dropped, e.g. `paragraph`, `/paragraph`. */
 export const blockMarkers = (html: string): string[] => {
     const markers: string[] = [];
+
     const parser = new Parser({
         oncomment: (data) => {
             const text = data.trim();

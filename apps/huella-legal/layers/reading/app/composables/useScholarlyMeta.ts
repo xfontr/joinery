@@ -23,6 +23,7 @@ export const useScholarlyMeta = (article: Ref<Article | undefined>) => {
 
             const { title, excerpt, image, publishedAt, updatedAt, authors, permalink } =
                 article.value;
+
             const periodical = new URL("/#periodical", permalink).href;
 
             return [

@@ -14,11 +14,13 @@ interface ProjectReport {
 
 const resolveOutput = (name: string, root: string, outputs: string[]): string => {
     const [output] = outputs;
+
     if (!output) {
         throw new ExpectedError(
             `${name}'s test:coverage declares no output in nx.json — nothing to merge.`,
         );
     }
+
     return output.replace("{projectRoot}", root);
 };
 

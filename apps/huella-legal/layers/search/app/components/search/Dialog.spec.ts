@@ -2,6 +2,7 @@ import { serveEndpoint } from "@joinery/configs/vitest/utils/nuxt";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import SearchDialog from "./Dialog.vue";
+import type { Home } from "#layers/articles/server/mappers/home";
 
 const mounted: { unmount: () => void }[] = [];
 
@@ -27,6 +28,7 @@ const dialog = () =>
     vi.waitFor(() => {
         const found = document.body.querySelector("[role='dialog']");
         expect(found).not.toBeNull();
+
         return found!;
     });
 

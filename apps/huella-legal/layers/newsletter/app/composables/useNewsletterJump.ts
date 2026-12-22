@@ -27,6 +27,7 @@ export const useNewsletterJump = () => {
             hooks.hookOnce("page:loading:end", () => {
                 requestAnimationFrame(arrive);
             });
+
             return;
         }
 

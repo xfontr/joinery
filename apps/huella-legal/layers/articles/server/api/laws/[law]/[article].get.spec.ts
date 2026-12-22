@@ -1,6 +1,6 @@
 import { stubNitro } from "@joinery/configs/vitest/utils/nitro";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import type { LawArticle } from "#layers/articles/shared/types/LawArticle";
+import type { LawArticle } from "#layers/articles/server/mappers/lawArticle";
 
 const XML =
     '<bloque><version fecha_vigencia="18890816"><p class="articulo">Artículo 1902.</p><p class="parrafo">El que causa daño.</p></version></bloque>';

@@ -34,6 +34,7 @@ const loadEntryOnLoadOrIntent = (src: string, pendingClick: string): void => {
     };
 
     window.addEventListener("load", start, { signal: controller.signal });
+
     for (const type of ["pointerdown", "keydown", "touchstart"]) {
         window.addEventListener(type, start, once);
     }
@@ -63,6 +64,7 @@ const toInlineScript = (
     ...args: string[]
 ): string => {
     const attributes = nonce === undefined ? "" : ` nonce="${nonce}"`;
+
     return `<script${attributes}>(${fn.toString()})(${args.map((arg) => JSON.stringify(arg)).join(",")})</script>`;
 };
 

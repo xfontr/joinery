@@ -23,6 +23,7 @@ const runGuarded = async (body: string) => {
         { root: dir, watch: false, setupFiles: [GUARD], reporters: [], silent: true },
         {},
     );
+
     await vitest.close();
 
     return vitest.state.getFiles().flatMap((file) =>
