@@ -37,26 +37,38 @@ const nameField = (text: string): string | undefined =>
 
 export const rootScripts = (): string[] => scriptNames(readJson(at("package.json")));
 
-export const projectManifests = (): (ProjectManifest & { scripts: string[] })[] =>
-    PROJECT_ROOTS.flatMap((top) =>
-        dirsIn(at(top)).flatMap((dir) => {
-            try {
-                const pkg = readJson(at(top, dir, "package.json"));
-                const nx = (pkg.nx ?? {}) as { tags?: string[] };
-                return [
-                    {
-                        root: `${top}/${dir}`,
-                        name: String(pkg.name),
-                        description: typeof pkg.description === "string" ? pkg.description : "",
-                        tags: nx.tags ?? [],
-                        scripts: scriptNames(pkg),
-                    },
-                ];
-            } catch {
-                return [];
-            }
-        }),
-    );
+type ScriptedManifest = ProjectManifest & { scripts: string[] };
+
+const readManifest = (top: string, dir: string): ScriptedManifest | undefined => {
+    try {
+        const pkg = readJson(at(top, dir, "package.json"));
+        const nx = (pkg.nx ?? {}) as { tags?: string[] };
+
+        return {
+            root: `${top}/${dir}`,
+            name: String(pkg.name),
+            description: typeof pkg.description === "string" ? pkg.description : "",
+            tags: nx.tags ?? [],
+            scripts: scriptNames(pkg),
+        };
+    } catch {
+        return undefined;
+    }
+};
+
+export const projectManifests = (): ScriptedManifest[] => {
+    const manifests: ScriptedManifest[] = [];
+
+    for (const top of PROJECT_ROOTS) {
+        for (const dir of dirsIn(at(top))) {
+            const manifest = readManifest(top, dir);
+
+            if (manifest) manifests.push(manifest);
+        }
+    }
+
+    return manifests;
+};
 
 export const projectScripts = (): ProjectScripts[] =>
     projectManifests().map(({ root, name, scripts }) => ({

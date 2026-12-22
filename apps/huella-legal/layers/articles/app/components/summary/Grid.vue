@@ -19,8 +19,6 @@ interface Props {
 const { hideOrphan, articles } = defineProps<Props>();
 
 const orphan = computed<number>(() =>
-    hideOrphan && articles.length > 1 && articles.length % 2 === 1
-        ? articles.length - 1
-        : -1,
+    hideOrphan && articles.length > 1 && articles.length % 2 === 1 ? articles.length - 1 : -1,
 );
 </script>

@@ -33,16 +33,15 @@ const readBook = async (
         inside.findIndex(({ path }) => path === testimonio.path),
     );
     const start = Math.max(0, Math.min(at - PEERS / 2, inside.length - PEERS - 1));
+    const neighbours = inside
+        .slice(start, start + PEERS + 1)
+        .filter(({ path }) => path !== testimonio.path);
 
     return {
         title: libro.title,
         path: libro.path,
         cover: libro.cover,
-        peers: inside
-            .slice(start, start + PEERS + 1)
-            .filter(({ path }) => path !== testimonio.path)
-            .slice(0, PEERS)
-            .map(({ name, role, path }) => ({ name, role, path })),
+        peers: neighbours.slice(0, PEERS).map(({ name, role, path }) => ({ name, role, path })),
     };
 };
 

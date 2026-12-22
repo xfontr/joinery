@@ -66,14 +66,10 @@ const breadcrumb = computed<BreadcrumbItem[]>(() => {
         : items;
 });
 
-const formatLabel = computed<string>(() =>
-    t(`common.formats.one.${FORMAT_KEYS[article.format]}`),
-);
+const formatLabel = computed<string>(() => t(`common.formats.one.${FORMAT_KEYS[article.format]}`));
 
 const comments = computed(() =>
-    commentCount
-        ? { count: commentCount, to: { hash: `#${PAGE_ANCHORS.comments}` } }
-        : undefined,
+    commentCount ? { count: commentCount, to: { hash: `#${PAGE_ANCHORS.comments}` } } : undefined,
 );
 
 const bylineAuthors = computed(() =>

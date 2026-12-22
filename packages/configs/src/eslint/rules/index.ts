@@ -1,4 +1,5 @@
 import type { ESLint } from "eslint";
+import arrayChainShape from "./arrayChainShape.ts";
 import disableNeedsReason from "./disableNeedsReason.ts";
 import layerBoundaries from "./layerBoundaries.ts";
 import lookupTableShape from "./lookupTableShape.ts";
@@ -14,6 +15,7 @@ import templateGlobalI18n from "./templateGlobalI18n.ts";
 const joinery: ESLint.Plugin = {
     meta: { name: "joinery" },
     rules: {
+        "array-chain-shape": arrayChainShape,
         "disable-needs-reason": disableNeedsReason,
         "layer-boundaries": layerBoundaries,
         "lookup-table-shape": lookupTableShape,

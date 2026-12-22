@@ -12,60 +12,66 @@ const MANIFESTS = [
 
 type Deletion = Omit<RetiredProject, "commits">;
 
+interface CommitHeader {
+    commit: string;
+    deletedAt: string;
+    subject: string;
+}
+
+const removedText = (file: string): string =>
+    file
+        .split("\n")
+        .filter((line) => line.startsWith("-") && !line.startsWith("--- "))
+        .map((line) => line.slice(1))
+        .join("\n");
+
+const toDeletion = (file: string, header: CommitHeader): Deletion | undefined => {
+    const path = /^--- a\/(.+)$/m.exec(file)?.[1];
+    let manifest: { name?: string; nx?: { tags?: string[] } };
+
+    try {
+        manifest = JSON.parse(removedText(file)) as typeof manifest;
+    } catch {
+        return undefined;
+    }
+
+    if (!path || !manifest.name) return undefined;
+
+    return {
+        name: manifest.name,
+        root: dirname(path),
+        tags: (manifest.nx?.tags ?? []).filter(isDeclaredTag),
+        ...header,
+    };
+};
+
+const deletionsIn = (entry: string): Deletion[] => {
+    const [headerLine = "", ...patch] = entry.split("\n");
+    const [commit = "", deletedAt = "", subject = ""] = headerLine.split("\t");
+    const files = patch
+        .join("\n")
+        .split(/^diff --git /m)
+        .slice(1);
+
+    return files
+        .map((file) => toDeletion(file, { commit, deletedAt, subject }))
+        .filter((deletion) => deletion !== undefined);
+};
+
 /** One project per deleted `package.json`, read from the patch since `git show` is off the allowlist. */
 export const parseDeletions = (log: string, live: ProjectNode[]): Deletion[] => {
     const liveNames = new Set(live.map((project) => project.name));
-    const seen = new Set<string>();
+    const byName = new Map<string, Deletion>();
 
-    return log
-        .split("\0")
-        .filter(Boolean)
-        .flatMap((entry) => {
-            const [header = "", ...patch] = entry.split("\n");
-            const [commit = "", deletedAt = "", subject = ""] = header.split("\t");
+    for (const entry of log.split("\0").filter(Boolean)) {
+        for (const deletion of deletionsIn(entry)) {
+            if (!liveNames.has(deletion.name) && !byName.has(deletion.name)) {
+                byName.set(deletion.name, deletion);
+            }
+        }
+    }
 
-            return patch
-                .join("\n")
-                .split(/^diff --git /m)
-                .slice(1)
-                .flatMap((file): Deletion[] => {
-                    const path = /^--- a\/(.+)$/m.exec(file)?.[1];
-                    const body = file
-                        .split("\n")
-                        .filter((line) => line.startsWith("-") && !line.startsWith("--- "))
-                        .map((line) => line.slice(1))
-                        .join("\n");
-
-                    try {
-                        const manifest = JSON.parse(body) as {
-                            name?: string;
-                            nx?: { tags?: string[] };
-                        };
-
-                        return path && manifest.name
-                            ? [
-                                  {
-                                      name: manifest.name,
-                                      root: dirname(path),
-                                      tags: (manifest.nx?.tags ?? []).filter(isDeclaredTag),
-                                      deletedAt,
-                                      commit,
-                                      subject,
-                                  },
-                              ]
-                            : [];
-                    } catch {
-                        return [];
-                    }
-                });
-        })
-        .filter((project) => {
-            if (liveNames.has(project.name) || seen.has(project.name)) return false;
-            seen.add(project.name);
-
-            return true;
-        })
-        .sort((a, b) => a.name.localeCompare(b.name));
+    return [...byName.values()].sort((a, b) => a.name.localeCompare(b.name));
 };
 
 export const collectRetired = async (live: ProjectNode[]): Promise<RetiredProject[]> => {

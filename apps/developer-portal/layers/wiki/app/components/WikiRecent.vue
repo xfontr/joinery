@@ -40,16 +40,19 @@ interface Props {
 
 const { pages, known } = defineProps<Props>();
 
-const recent = computed(() =>
+const latest = computed(() =>
     pages
         .filter((page) => page.updatedAt !== null && known.has(toCollectionPath(page.path)))
         .sort((a, b) => (b.updatedAt ?? "").localeCompare(a.updatedAt ?? ""))
-        .slice(0, 8)
-        .map((page) => ({
-            path: page.path,
-            to: `/wiki${toCollectionPath(page.path)}`,
-            icon: kindIcon(page.kind),
-            updated: page.updatedAt ? calendarDay(page.updatedAt.slice(0, 10)) : "",
-        })),
+        .slice(0, 8),
+);
+
+const recent = computed(() =>
+    latest.value.map((page) => ({
+        path: page.path,
+        to: `/wiki${toCollectionPath(page.path)}`,
+        icon: kindIcon(page.kind),
+        updated: page.updatedAt ? calendarDay(page.updatedAt.slice(0, 10)) : "",
+    })),
 );
 </script>

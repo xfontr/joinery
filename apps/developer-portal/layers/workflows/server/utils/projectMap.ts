@@ -21,6 +21,26 @@ const toneOf = (state: CapabilityState): MapTone => {
 const clip = (text: string): string =>
     text.length > MAX_CHARS ? `${text.slice(0, MAX_CHARS - 1).trimEnd()}…` : text;
 
+interface MapPoint {
+    x: number;
+    y: number;
+}
+
+interface MapEdge {
+    id: string;
+    d: string;
+}
+
+const curve = (from: MapPoint, to: MapPoint): string => {
+    const x1 = from.x + NODE_WIDTH;
+    const y1 = from.y + NODE_HEIGHT / 2;
+    const x2 = to.x;
+    const y2 = to.y + NODE_HEIGHT / 2;
+    const bend = Math.max(NODE_WIDTH, (x2 - x1) / 2);
+
+    return `M${x1} ${y1} C${x1 + bend} ${y1} ${x2 - bend} ${y2} ${x2} ${y2}`;
+};
+
 /** A project as a static map: stages become columns, blocks rows, and each need one curve. */
 export const projectMap = (view: ProjectView) => {
     const stages = view.stages
@@ -40,26 +60,17 @@ export const projectMap = (view: ProjectView) => {
     );
     const byId = new Map(nodes.map((node) => [node.id, node]));
 
-    const edges = stages.flatMap((stage) =>
-        stage.blocks.flatMap((block) => {
-            const to = byId.get(block.id)!;
-            return block.needs.flatMap((need) => {
-                const from = byId.get(need);
-                if (!from) return [];
-                const x1 = from.x + NODE_WIDTH;
-                const y1 = from.y + NODE_HEIGHT / 2;
-                const x2 = to.x;
-                const y2 = to.y + NODE_HEIGHT / 2;
-                const bend = Math.max(NODE_WIDTH, (x2 - x1) / 2);
-                return [
-                    {
-                        id: `${need}-${block.id}`,
-                        d: `M${x1} ${y1} C${x1 + bend} ${y1} ${x2 - bend} ${y2} ${x2} ${y2}`,
-                    },
-                ];
-            });
-        }),
-    );
+    const edges: MapEdge[] = [];
+
+    for (const block of stages.flatMap((stage) => stage.blocks)) {
+        const to = byId.get(block.id)!;
+
+        for (const need of block.needs) {
+            const from = byId.get(need);
+
+            if (from) edges.push({ id: `${need}-${block.id}`, d: curve(from, to) });
+        }
+    }
 
     const issues = view.snapshot?.issues.filter((issue) => issue.reason !== "not_planned");
 

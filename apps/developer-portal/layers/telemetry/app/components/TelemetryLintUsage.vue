@@ -96,9 +96,7 @@ const showQuiet = ref(false);
 const table = computed(() => lintTable(lint));
 const quiet = computed(() => neverFired(lint));
 const quietList = computed(() => quiet.value.join(" · "));
-const enabledCount = computed(
-    () => Object.values(lint.rules).filter((r) => r.enabled).length,
-);
+const enabledCount = computed(() => Object.values(lint.rules).filter((r) => r.enabled).length);
 
 const rows = computed(() => {
     const busiest = Math.max(1, ...table.value.rows.flatMap((row) => row.projects));

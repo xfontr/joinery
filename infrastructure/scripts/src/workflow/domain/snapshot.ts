@@ -86,17 +86,23 @@ export const activityByIssue = (log: string): Map<number, string[]> => {
     return byIssue;
 };
 
+const capabilitiesOf = (issue: GhIssue): string[] => {
+    const names = issue.labels
+        .map(({ name }) => name)
+        .filter((name) => name.startsWith(CAPABILITY_LABEL_PREFIX));
+
+    return names
+        .map((name) => name.slice(CAPABILITY_LABEL_PREFIX.length))
+        .sort((a, b) => a.localeCompare(b));
+};
+
 const toIssue = (issue: GhIssue, activity: Map<number, string[]>): SnapshotIssue => ({
     number: issue.number,
     title: issue.title,
     url: issue.url,
     state: issue.state === "CLOSED" ? "closed" : "open",
     reason: reasonOf(issue),
-    caps: issue.labels
-        .map(({ name }) => name)
-        .filter((name) => name.startsWith(CAPABILITY_LABEL_PREFIX))
-        .map((name) => name.slice(CAPABILITY_LABEL_PREFIX.length))
-        .sort((a, b) => a.localeCompare(b)),
+    caps: capabilitiesOf(issue),
     createdAt: issue.createdAt,
     closedAt: issue.closedAt || null,
     activity: activity.get(issue.number) ?? [],

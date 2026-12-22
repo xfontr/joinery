@@ -140,15 +140,16 @@ export const areaOf = (branch: string): string => BRANCH_AREA.exec(branch)?.[1] 
 export const targetOf = (positionals: string[], projects: ReadonlySet<string>): string =>
     positionals.find((positional) => projects.has(positional)) ?? "";
 
-export const flagLabels = (flags: ReadonlySet<string>): string =>
-    [...flags]
-        .map((flag) => {
-            const [name = "", ...value] = flag.split("=");
-            return value.length > 0 && VALUE_FLAGS.has(name) ? `${name}=${value.join("=")}` : name;
-        })
-        .sort((a, b) => a.localeCompare(b))
-        .map(label)
-        .join(";");
+const flagName = (flag: string): string => {
+    const [name = "", ...value] = flag.split("=");
+    return value.length > 0 && VALUE_FLAGS.has(name) ? `${name}=${value.join("=")}` : name;
+};
+
+export const flagLabels = (flags: ReadonlySet<string>): string => {
+    const names = [...flags].map(flagName).sort((a, b) => a.localeCompare(b));
+
+    return names.map(label).join(";");
+};
 
 /** One file per branch, so two branches never append to the same file and never conflict. */
 export const logFileFor = (branch: string): string =>

@@ -39,7 +39,5 @@ interface Props {
 
 const { subjects, currentSubject } = defineProps<Props>();
 
-const shown = computed(() =>
-    subjects.filter(({ value }) => value.id !== currentSubject),
-);
+const shown = computed(() => subjects.filter(({ value }) => value.id !== currentSubject));
 </script>

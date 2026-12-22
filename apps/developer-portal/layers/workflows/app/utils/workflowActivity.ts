@@ -24,11 +24,10 @@ export const projectActivity = (
     view: ProjectView,
     frame: ProjectActivity | null = null,
 ): ProjectActivity | null => {
-    const all = view.stages.flatMap((stage) =>
-        stage.capabilities.flatMap((capability) =>
-            capability.issues.flatMap((issue) => issue.activity),
-        ),
-    );
+    const issues = view.stages
+        .flatMap((stage) => stage.capabilities)
+        .flatMap((capability) => capability.issues);
+    const all = issues.flatMap((issue) => issue.activity);
 
     const sorted = [...all].sort((a, b) => a.localeCompare(b));
     const lastDay = sorted.at(-1) ?? null;

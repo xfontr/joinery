@@ -72,7 +72,5 @@ const { to, total, perPage, page } = defineProps<Props>();
 
 const pageCount = computed<number>(() => Math.max(1, Math.ceil(total / perPage)));
 const previousLink = computed(() => (page > 1 ? to(page - 1) : undefined));
-const nextLink = computed(() =>
-    page < pageCount.value ? to(page + 1) : undefined,
-);
+const nextLink = computed(() => (page < pageCount.value ? to(page + 1) : undefined));
 </script>

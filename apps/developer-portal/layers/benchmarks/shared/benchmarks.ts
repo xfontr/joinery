@@ -39,25 +39,33 @@ const sentenceOf = (description: string, verdict: BenchmarkVerdict | null): stri
         : description;
 };
 
-/** One row per site; the folder's README and TEMPLATE are documentation about the library, not entries. */
-export const toBenchmarks = (pages: BenchmarkPage[]): Benchmark[] =>
-    pages
-        .filter((page) => page.path.startsWith(BENCHMARKS_PATH))
-        .map((page) => ({ page, id: page.path.slice(BENCHMARKS_PATH.length) }))
-        .filter(({ id }) => !id.includes("/") && !FURNITURE.has(id))
-        .map(({ page, id }) => {
-            const verdict = isVerdict(page.verdict) ? page.verdict : null;
+const idOf = (page: BenchmarkPage): string => page.path.slice(BENCHMARKS_PATH.length);
 
-            return {
-                path: page.path,
-                id,
-                title: stripLeadingEmoji(page.title ?? id),
-                url: page.url ?? null,
-                kind: page.kind ?? null,
-                verdict,
-                description: sentenceOf(page.description ?? "", verdict),
-            };
-        });
+// The folder's README and TEMPLATE are documentation about the library, not entries
+const isEntry = (page: BenchmarkPage): boolean => {
+    const id = idOf(page);
+
+    return page.path.startsWith(BENCHMARKS_PATH) && !id.includes("/") && !FURNITURE.has(id);
+};
+
+const toBenchmark = (page: BenchmarkPage): Benchmark => {
+    const id = idOf(page);
+    const verdict = isVerdict(page.verdict) ? page.verdict : null;
+
+    return {
+        path: page.path,
+        id,
+        title: stripLeadingEmoji(page.title ?? id),
+        url: page.url ?? null,
+        kind: page.kind ?? null,
+        verdict,
+        description: sentenceOf(page.description ?? "", verdict),
+    };
+};
+
+/** One row per site. */
+export const toBenchmarks = (pages: BenchmarkPage[]): Benchmark[] =>
+    pages.filter(isEntry).map(toBenchmark);
 
 /** Where the build serves an entry's screenshot; `docs/benchmarks/README.md` names it after the file. */
 export const screenshotOf = (benchmark: Benchmark): string =>

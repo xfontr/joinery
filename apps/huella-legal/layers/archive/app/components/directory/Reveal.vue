@@ -26,9 +26,7 @@ const { items, limit } = defineProps<Props>();
 const expanded = ref<boolean>(false);
 const root = useTemplateRef("root");
 
-const visibleItems = computed<T[]>(() =>
-    expanded.value ? items : items.slice(0, limit),
-);
+const visibleItems = computed<T[]>(() => (expanded.value ? items : items.slice(0, limit)));
 
 // The button unmounts as it is pressed, so focus moves to the first item it revealed
 const showAll = async (): Promise<void> => {

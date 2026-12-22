@@ -38,7 +38,11 @@ const emit = defineEmits<{ "update:modelValue": [value: string] }>();
 
 const draft = ref<string>("");
 
-syncRef(toRef(() => modelValue), draft, { direction: "ltr" });
+syncRef(
+    toRef(() => modelValue),
+    draft,
+    { direction: "ltr" },
+);
 
 const router = useRouter();
 

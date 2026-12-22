@@ -1,4 +1,4 @@
-import type { Root, RootContent } from "hast";
+import type { Element, Root, RootContent } from "hast";
 import rehypeSanitize, { defaultSchema, type Options as Schema } from "rehype-sanitize";
 import { withTrailingSlash } from "ufo";
 import { unified } from "unified";
@@ -68,6 +68,11 @@ const isBibliographyHeading = (node: RootContent): boolean =>
     /^h[1-6]$/.test(node.tagName) &&
     BIBLIOGRAPHY_HEADING.test(slugify(textContent(node)));
 
+const listItemsOf = (list: Element): string[] =>
+    list.children
+        .filter((item): item is Element => item.type === "element" && Boolean(textContent(item)))
+        .map((item) => stringifyNodes(item.children));
+
 const splitBibliography = (tree: Root): string[] => {
     const start = tree.children.findLastIndex(isBibliographyHeading);
 
@@ -78,9 +83,7 @@ const splitBibliography = (tree: Root): string[] => {
         if (node.tagName !== "ul" && node.tagName !== "ol")
             return [stringifyNodes(node.tagName === "p" ? node.children : [node])];
 
-        return node.children.flatMap((item) =>
-            item.type === "element" && textContent(item) ? [stringifyNodes(item.children)] : [],
-        );
+        return listItemsOf(node);
     });
 
     if (references.length) tree.children = tree.children.slice(0, start);

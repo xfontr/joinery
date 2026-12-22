@@ -71,13 +71,14 @@ const people = computed(() =>
     })),
 );
 
-const among = computed(() =>
+const best = computed(() =>
     people.value
         .filter(({ featured }) => featured !== undefined)
         .sort(byFeatured)
-        .slice(0, 4)
-        .map(({ name }) => name),
+        .slice(0, 4),
 );
+
+const among = computed(() => best.value.map(({ name }) => name));
 
 const { data: related } = await useRelatedBooks(() => libro);
 </script>

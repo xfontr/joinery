@@ -46,8 +46,6 @@ const authorInitials = computed<string>(() => initials(author.name));
 
 const stats = computed(() => [
     { label: t("archiveAuthor.stats.publications", total), value: total },
-    ...(since
-        ? [{ label: t("archiveAuthor.stats.since"), value: d(since, "year") }]
-        : []),
+    ...(since ? [{ label: t("archiveAuthor.stats.since"), value: d(since, "year") }] : []),
 ]);
 </script>

@@ -12,7 +12,7 @@
         <slot />
     </span>
 
-    <NuxtLink v-else :href="href" :target="target">
+    <NuxtLink v-else :href :target>
         <slot />
     </NuxtLink>
 </template>
@@ -34,8 +34,6 @@ const {
 // Everything else `remarkDocLinks` already resolved to a route; only the forge's own URL is runtime
 // config, so only this half is left to the renderer.
 const file = computed(() =>
-    href?.startsWith(REPO_SCHEME)
-        ? decodeURIComponent(href.slice(REPO_SCHEME.length))
-        : null,
+    href?.startsWith(REPO_SCHEME) ? decodeURIComponent(href.slice(REPO_SCHEME.length)) : null,
 );
 </script>
