@@ -25,8 +25,7 @@ const closes = (text: string, quote: string): boolean => {
 export const toLines = (text: string): string[] =>
     text === "" ? [] : text.replace(/\n$/, "").split("\n");
 
-export const render = (lines: string[]): string =>
-    !lines.length ? "" : `${lines.join("\n")}\n`;
+export const render = (lines: string[]): string => (!lines.length ? "" : `${lines.join("\n")}\n`);
 
 const classify = (line: string): EnvLine | undefined => {
     if (line.trim() === "") return { kind: "blank", text: line };

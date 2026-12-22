@@ -249,19 +249,18 @@ export const nowTree = (
         ),
     );
 
-    const inbox: Node[] =
-        gates.length
-            ? [
-                  {
-                      id: "now:inbox",
-                      label: "Waiting on you",
-                      description: `${gates.length} across projects`,
-                      icon: { name: "inbox", color: "charts.yellow" },
-                      expanded: true,
-                      children: gates,
-                  },
-              ]
-            : [];
+    const inbox: Node[] = gates.length
+        ? [
+              {
+                  id: "now:inbox",
+                  label: "Waiting on you",
+                  description: `${gates.length} across projects`,
+                  icon: { name: "inbox", color: "charts.yellow" },
+                  expanded: true,
+                  children: gates,
+              },
+          ]
+        : [];
 
     const projects = reports.flatMap((state): Node[] => {
         const scope = `now:${state.id}`;

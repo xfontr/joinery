@@ -12,8 +12,7 @@ export const contrast = ({ positionals }: Args): void => {
     if (path === undefined) throw new ExpectedError(USAGE);
 
     const rows = measure(readCustomProperties(path));
-    if (!rows.length)
-        throw new ExpectedError(`${path} sets no --ui-text-* or --ui-bg-* role.`);
+    if (!rows.length) throw new ExpectedError(`${path} sets no --ui-text-* or --ui-bg-* role.`);
 
     out.info(contrastTable(rows));
 

@@ -154,8 +154,9 @@ export const collectMetrics = async (
         commit,
         branch,
         projects: measured,
-        conventionalCommitRate:
-            !subjects.length ? null : Math.round((conforming.length / subjects.length) * 100),
+        conventionalCommitRate: !subjects.length
+            ? null
+            : Math.round((conforming.length / subjects.length) * 100),
         commitsSinceLastRelease: release.ok ? release.value : null,
     };
 };

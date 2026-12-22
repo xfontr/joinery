@@ -370,10 +370,9 @@ export const planFiling = (map: WorkflowMap, issues: SnapshotIssue[], ids: strin
     const [only] = blocks;
 
     if (blocks.length === 1 && only) {
-        const drafts =
-            only.tickets.length
-                ? unfiledDrafts(only, issues)
-                : [{ title: only.title, criteria: only.doneWhen }];
+        const drafts = only.tickets.length
+            ? unfiledDrafts(only, issues)
+            : [{ title: only.title, criteria: only.doneWhen }];
 
         return {
             ok: true,
