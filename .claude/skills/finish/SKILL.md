@@ -1,6 +1,6 @@
 ---
 name: finish
-description: Commit the branch's work, push it, open the PR and arm auto-merge, in one go and without asking. Use when the owner says "finish", "finish it", "finish this" or "finish and ship", or spells the chain out: "commit push pr automerge", "commit and push and open a pr", "commit everything, push, pr", "you know the drill". Those words are the ask CLAUDE.md requires before touching git.
+description: "Commit the branch's work, push it, open the PR and arm auto-merge, in one go and without asking. Use when the owner says \"finish\", \"finish it\", \"finish this\" or \"finish and ship\", or spells the chain out: \"commit push pr automerge\", \"commit and push and open a pr\", \"commit everything, push, pr\", \"you know the drill\". Those words are the ask CLAUDE.md requires before touching git."
 ---
 
 # 🏁 Finish

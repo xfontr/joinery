@@ -1,6 +1,7 @@
+import { stripVTControlCharacters } from "node:util";
+
 // GitHub's job logs spell the escape character as the two characters `^[`.
-// eslint-disable-next-line no-control-regex, sonarjs/no-control-regex -- matching the escape character is the point
-const ANSI = /(?:\u001b|\^\[)\[[0-9;?]*[A-Z]/gi;
+const CARET_ANSI = /\^\[\[[0-9;?]*[A-Z]/gi;
 
 /** Lines every tool prints around a failure that never help fix it. */
 const NOISE = [
@@ -31,7 +32,8 @@ export interface Excerpt {
     omitted: number;
 }
 
-export const stripAnsi = (text: string): string => text.replaceAll(ANSI, "").replaceAll("\r", "");
+export const stripAnsi = (text: string): string =>
+    stripVTControlCharacters(text).replaceAll(CARET_ANSI, "").replaceAll("\r", "");
 
 const clean = (text: string): string[] => {
     const lines = stripAnsi(text)

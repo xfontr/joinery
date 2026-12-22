@@ -1,6 +1,6 @@
 ---
 name: project-workflow
-description: Run a multi-ticket effort (a site rebuild, a new site, a launch) through docs/workflows: start, file, place, sync and report. Use when asked to start, plan, ticket, organise or report on a project tracked on the portal's Workflows page, to answer "where are we" or "what can I take", or to build a new website or redesign or rebuild an existing one.
+description: "Run a multi-ticket effort (a site rebuild, a new site, a launch) through docs/workflows: start, file, place, sync and report. Use when asked to start, plan, ticket, organise or report on a project tracked on the portal's Workflows page, to answer \"where are we\" or \"what can I take\", or to build a new website or redesign or rebuild an existing one."
 ---
 
 # Running a project through a workflow

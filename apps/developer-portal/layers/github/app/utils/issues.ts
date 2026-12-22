@@ -1,11 +1,29 @@
+import { fromMarkdown } from "mdast-util-from-markdown";
+import { gfmFromMarkdown } from "mdast-util-gfm";
+import { toString } from "mdast-util-to-string";
+import { gfm } from "micromark-extension-gfm";
+import { SKIP, visit } from "unist-util-visit";
 import { repoApiUrl } from "./github.ts";
 
-const FENCE = /```[\s\S]*?```/g;
-const HTML_COMMENT = /<!--[\s\S]*?-->/g;
-const LINK = /\[([^[\]]*)\]\([^()]*\)/g;
-const CHECKBOX = /^[ \t]*[-*][ \t]+\[[ x]\][ \t]*/gim;
-const BULLET = /^[ \t]*[-*>#]+[ \t]*/gm;
-const EMPHASIS = /[*_`~]+/g;
+const TEXT_BLOCKS = new Set(["paragraph", "heading", "tableCell"]);
+
+/** The prose of a markdown body, one space between blocks; code and HTML are left out. */
+const plainText = (markdown: string): string => {
+    const tree = fromMarkdown(markdown, {
+        extensions: [gfm()],
+        mdastExtensions: [gfmFromMarkdown()],
+    });
+    const blocks: string[] = [];
+
+    visit(tree, (node) => {
+        if (!TEXT_BLOCKS.has(node.type)) return undefined;
+
+        blocks.push(toString(node, { includeHtml: false }));
+        return SKIP;
+    });
+
+    return blocks.join(" ").replace(/\s+/g, " ").trim();
+};
 
 /** One open issue normalized from the browser-side GitHub read. */
 export interface Issue {
@@ -21,15 +39,7 @@ export interface Issue {
 
 /** One line of an issue body for a row, its markdown syntax stripped rather than rendered. */
 export const summarize = (body: string, length = 140): string => {
-    const text = body
-        .replace(FENCE, " ")
-        .replace(HTML_COMMENT, " ")
-        .replace(LINK, "$1")
-        .replace(CHECKBOX, "")
-        .replace(BULLET, "")
-        .replace(EMPHASIS, "")
-        .replace(/\s+/g, " ")
-        .trim();
+    const text = plainText(body);
 
     if (text.length <= length) return text;
 

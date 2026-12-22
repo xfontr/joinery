@@ -42,12 +42,8 @@ describe("summarize", () => {
         ).toContain("decision empty");
     });
 
-    it("removes indented uppercase checkboxes and long bullet prefixes in one pass", () => {
-        expect(
-            summarize(
-                `${" ".repeat(20_000)}- [X] done\n${" \n".repeat(20_000)}${" ".repeat(20_000)}### Heading`,
-            ),
-        ).toBe("done Heading");
+    it("removes uppercase checkboxes, bullets and heading marks", () => {
+        expect(summarize("  - [X] done\n\n### Heading")).toBe("done Heading");
     });
 
     it("cuts on a word boundary, so the ellipsis never lands inside a word", () => {

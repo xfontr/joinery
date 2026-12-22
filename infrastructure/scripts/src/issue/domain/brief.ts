@@ -1,3 +1,4 @@
+import { frontmatterOf } from "../../shared/domain/frontmatter.ts";
 export interface IssueThread {
     number: number;
     title: string;
@@ -65,18 +66,17 @@ export const decisionNumbersIn = (text: string): string[] =>
         ),
     ).filter(Boolean);
 
-const field = (frontmatter: string, name: string): string | undefined =>
-    new RegExp(String.raw`^${name}:\s*(.+)$`, "m").exec(frontmatter)?.[1]?.trim();
+const textOf = (value: unknown): string | undefined =>
+    typeof value === "string" || typeof value === "number" ? String(value) : undefined;
 
 export const parseDecision = (path: string, text: string): Decision => {
-    const frontmatter = /^---\n([\s\S]*?)\n---/.exec(text)?.[1] ?? "";
-    const issue = /^\d+$/.exec(field(frontmatter, "issue") ?? "")?.[0];
+    const { issue, status, decision } = frontmatterOf(text, path);
 
     return {
         path,
-        issue: issue === undefined ? undefined : Number(issue),
-        status: field(frontmatter, "status"),
-        decision: field(frontmatter, "decision"),
+        issue: Number.isInteger(issue) ? (issue as number) : undefined,
+        status: textOf(status),
+        decision: textOf(decision),
     };
 };
 

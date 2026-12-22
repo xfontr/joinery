@@ -6,7 +6,9 @@ import {
     writeFileSync,
     type Dirent,
 } from "node:fs";
+import { parse } from "yaml";
 import { at, git, repoRoot } from "../../shared/adapters/git.ts";
+import { frontmatterOf } from "../../shared/domain/frontmatter.ts";
 import { PROJECT_ROOTS } from "../../shared/domain/layout.ts";
 import { helperScripts, type Doc, type ProjectScripts } from "../domain/capabilities.ts";
 import { BOUNDARIES_PATH, type ProjectManifest } from "../domain/readme.ts";
@@ -32,8 +34,8 @@ const dirsIn = (path: string): string[] => entriesIn(path, (entry) => entry.isDi
 
 const filesIn = (path: string): string[] => entriesIn(path, (entry) => entry.isFile());
 
-const nameField = (text: string): string | undefined =>
-    /^name:[^\S\n]*(\S.*)$/m.exec(text)?.[1]?.trim();
+const nameOf = (fields: Record<string, unknown>): string | undefined =>
+    typeof fields.name === "string" ? fields.name : undefined;
 
 export const rootScripts = (): string[] => scriptNames(readJson(at("package.json")));
 
@@ -88,7 +90,9 @@ export const workflowFiles = (): { file: string; name: string }[] =>
         .filter((file) => file.endsWith(".yml") || file.endsWith(".yaml"))
         .map((file) => ({
             file,
-            name: nameField(read(at(".github", "workflows", file))) ?? file,
+            name:
+                nameOf(parse(read(at(".github", "workflows", file))) as Record<string, unknown>) ??
+                file,
         }));
 
 const skillsUnder = (dir: string): { source: string; name: string }[] =>
@@ -104,7 +108,7 @@ const skillsUnder = (dir: string): { source: string; name: string }[] =>
         })
         .map((source) => ({
             source,
-            name: nameField(read(at(source))) ?? source,
+            name: nameOf(frontmatterOf(read(at(source)), source)) ?? source,
         }));
 
 export const skillFiles = (): { source: string; name: string }[] => skillsUnder(".claude/skills");

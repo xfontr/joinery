@@ -1,4 +1,5 @@
 import { dirname } from "node:path";
+import parseDiff, { type File } from "parse-diff";
 import type { ProjectNode } from "#layers/snapshot/shared/types/ProjectNode.ts";
 import type { RetiredProject } from "#layers/snapshot/shared/types/RetiredProject.ts";
 import { git } from "../lib/run.ts";
@@ -18,15 +19,14 @@ interface CommitHeader {
     subject: string;
 }
 
-const removedText = (file: string): string =>
-    file
-        .split("\n")
-        .filter((line) => line.startsWith("-") && !line.startsWith("--- "))
-        .map((line) => line.slice(1))
-        .join("\n");
+const removedText = ({ chunks }: File): string => {
+    const removed = chunks.flatMap(({ changes }) => changes.filter(({ type }) => type === "del"));
 
-const toDeletion = (file: string, header: CommitHeader): Deletion | undefined => {
-    const path = /^--- a\/(.+)$/m.exec(file)?.[1];
+    return removed.map(({ content }) => content.slice(1)).join("\n");
+};
+
+const toDeletion = (file: File, header: CommitHeader): Deletion | undefined => {
+    const path = file.from;
     let manifest: { name?: string; nx?: { tags?: string[] } };
 
     try {
@@ -48,12 +48,8 @@ const toDeletion = (file: string, header: CommitHeader): Deletion | undefined =>
 const deletionsIn = (entry: string): Deletion[] => {
     const [headerLine = "", ...patch] = entry.split("\n");
     const [commit = "", deletedAt = "", subject = ""] = headerLine.split("\t");
-    const files = patch
-        .join("\n")
-        .split(/^diff --git /m)
-        .slice(1);
 
-    return files
+    return parseDiff(patch.join("\n"))
         .map((file) => toDeletion(file, { commit, deletedAt, subject }))
         .filter((deletion) => deletion !== undefined);
 };
