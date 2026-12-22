@@ -42,5 +42,6 @@ exposes the taxonomy, so its page lists no protagonists until then.
 A letter is plain text, its quotation marks stripped since the page quotes it.
 [`CatalogPicture`](./app/components/CatalogPicture.vue) renders any `Picture`, sized as the
 [app README](../../README.md#images) sets out.
-Lists page through WordPress at `MAX_PER_PAGE` (50), so the interview index is about 116 requests;
+Lists page through WordPress at `MAX_PER_PAGE` (50), so the interview index is about 116 requests,
+and pages ten at a time, since WordPress answers `500` to 30 of them;
 the index is cached an hour in production, five minutes in dev.

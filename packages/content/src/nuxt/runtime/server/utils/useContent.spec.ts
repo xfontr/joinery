@@ -82,10 +82,17 @@ describe("useContent", () => {
         expect(page).toMatchObject({ page: 2, perPage: 6, total: 12, totalPages: 2 });
         expect(page.items[0]).toMatchObject({ id: "7", slug: "hello-world" });
         expect(transport.create).toHaveBeenCalledWith({ baseURL: "https://wp.test/" });
-        expect(transport.raw).toHaveBeenCalledWith("/wp-json/wp/v2/posts", {
-            headers: undefined,
-            query: expect.objectContaining({ page: 2, per_page: 6, categories: "12" }) as unknown,
-        });
+        expect(transport.raw).toHaveBeenCalledWith(
+            "/wp-json/wp/v2/posts",
+            expect.objectContaining({
+                headers: undefined,
+                query: expect.objectContaining({
+                    page: 2,
+                    per_page: 6,
+                    categories: "12",
+                }) as unknown,
+            }),
+        );
     });
 
     // WordPress has no single-document endpoint, so the inherited one-item list is what serves this
@@ -95,10 +102,13 @@ describe("useContent", () => {
             slug: "hello-world",
         });
 
-        expect(transport.raw).toHaveBeenCalledWith("/wp-json/wp/v2/posts", {
-            headers: undefined,
-            query: expect.objectContaining({ per_page: 1, slug: "hello-world" }) as unknown,
-        });
+        expect(transport.raw).toHaveBeenCalledWith(
+            "/wp-json/wp/v2/posts",
+            expect.objectContaining({
+                headers: undefined,
+                query: expect.objectContaining({ per_page: 1, slug: "hello-world" }) as unknown,
+            }),
+        );
     });
 
     it("404s a slug that matches nothing", async () => {
