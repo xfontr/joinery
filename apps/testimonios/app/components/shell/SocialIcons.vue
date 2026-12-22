@@ -1,6 +1,6 @@
 <template>
     <ul :aria-label="$t('nav.social')">
-        <li v-for="item in site.social" :key="item.to">
+        <li v-for="item in shown" :key="item.to">
             <ULink
                 raw
                 :to="item.to"
@@ -16,4 +16,5 @@
 
 <script setup lang="ts">
 const { site } = useAppConfig();
+const shown = computed(() => site.social.filter(({ header }) => header));
 </script>

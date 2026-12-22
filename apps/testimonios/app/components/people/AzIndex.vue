@@ -1,28 +1,28 @@
 <template>
     <div>
         <div
-            class="grid items-end gap-x-12 gap-y-4 border-b-2 border-accented pb-6 lg:grid-cols-[auto_1fr_auto]"
+            class="grid items-end gap-x-12 gap-y-4 border-b-2 border-accented pb-6 lg:grid-cols-[1fr_auto]"
         >
-            <h2 class="flex items-center gap-4 text-index">
-                {{ $t("people.index.title") }}
-                <UBadge
-                    color="primary"
-                    size="xl"
-                    class="rounded-full px-3.5 font-sans font-semibold tracking-normal"
-                >
-                    {{ people.length }}
-                </UBadge>
-            </h2>
-            <p class="max-w-[40ch] text-muted"><slot /></p>
-            <UInput
-                v-model="query"
-                type="search"
-                size="xl"
-                :placeholder="$t('people.index.searchPlaceholder')"
-                :aria-label="$t('people.index.search')"
-                class="w-full lg:w-75"
-                :ui="{ base: 'bg-elevated ring-[1.5px]' }"
-            />
+            <h2 class="text-index">{{ $t("people.index.title") }}</h2>
+            <form role="search" class="grid gap-2 font-sans" @submit.prevent="search">
+                <label :for="inputId" class="text-control font-medium text-highlighted">
+                    {{ $t("people.index.search") }}
+                </label>
+                <div class="flex gap-2">
+                    <UInput
+                        :id="inputId"
+                        v-model="draft"
+                        type="search"
+                        size="xl"
+                        :placeholder="$t('people.index.searchPlaceholder')"
+                        class="w-full lg:w-75"
+                        :ui="{ base: 'bg-elevated ring-[1.5px]' }"
+                    />
+                    <UButton type="submit" color="neutral" size="xl" icon="i-lucide-search">
+                        {{ $t("people.index.submit") }}
+                    </UButton>
+                </div>
+            </form>
         </div>
 
         <nav :aria-label="$t('people.index.letters')" class="flex flex-wrap gap-1 py-4 font-sans">
@@ -66,6 +66,8 @@ const props = defineProps<Props>();
 // About a screen of names before the fade, whole letters only
 const PREVIEW = 30;
 
+const inputId = useId();
+const draft = ref("");
 const query = ref("");
 const all = ref(false);
 
@@ -94,6 +96,15 @@ const shown = computed(() => {
         count += list.length;
         return keep;
     });
+});
+
+const search = (): void => {
+    query.value = draft.value;
+};
+
+// Emptying the field, or its clear button, brings the whole index back without a second press
+watch(draft, (value) => {
+    if (!value.trim()) query.value = "";
 });
 
 const anchor = (letter: string): string => `indice-${letter.toLowerCase()}`;

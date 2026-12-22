@@ -17,6 +17,9 @@ const PEOPLE = [...LETTERS].flatMap((letter) =>
     ),
 );
 
+// The search form's submit is the other button
+const MORE = "button:not([type='submit'])";
+
 const headings = (wrapper: Pick<DOMWrapper<Element>, "findAll">) =>
     wrapper.findAll("h3").map((heading) => heading.text());
 
@@ -51,15 +54,15 @@ describe("A–Z index", () => {
 
         expect(shown.length).toBeLessThan(LETTERS.length);
         expect(shown.every((section) => section.findAll("li").length === 4)).toBe(true);
-        expect(wrapper.find("button").exists()).toBe(true);
+        expect(wrapper.find(MORE).exists()).toBe(true);
     });
 
     it("shows every letter once the reader asks for all of them", async () => {
         const wrapper = await mountSuspended(AzIndex, { props: { people: PEOPLE } });
 
-        await wrapper.find("button").trigger("click");
+        await wrapper.find(MORE).trigger("click");
 
-        expect([headings(wrapper).length, wrapper.find("button").exists()]).toEqual([
+        expect([headings(wrapper).length, wrapper.find(MORE).exists()]).toEqual([
             LETTERS.length,
             false,
         ]);
@@ -83,10 +86,13 @@ describe("A–Z index", () => {
     it("searches the whole index, not just the preview, and says when nothing matches", async () => {
         const wrapper = await mountSuspended(AzIndex, { props: { people: PEOPLE } });
         const input = wrapper.find("input");
+        const form = wrapper.find("form");
 
         await input.setValue("cargo z4");
+        await form.trigger("submit");
         const found = headings(wrapper);
         await input.setValue("nadie");
+        await form.trigger("submit");
 
         expect([found, wrapper.find("section").exists(), wrapper.text()]).toEqual([
             ["Z"],

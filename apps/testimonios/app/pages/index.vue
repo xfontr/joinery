@@ -1,6 +1,6 @@
 <template>
     <div>
-        <HomeHero :faces="home?.faces ?? []" :total="home?.total" />
+        <HomeHero :faces="home?.faces ?? []" />
         <HomeEditorial />
         <HomePraise />
         <HomeCollection :books="home?.books ?? []" :latest="home?.latest" />
@@ -25,7 +25,7 @@
 </template>
 
 <script setup lang="ts">
-import { LATEST_VOLUME } from "#layers/catalog/shared/constants";
+import { LATEST_VOLUME, WALL_FACES } from "#layers/catalog/shared/constants";
 import type { Carta } from "#layers/catalog/shared/types/Carta";
 import type { Libro } from "#layers/catalog/shared/types/Libro";
 import type { TestimonioSummary } from "#layers/catalog/shared/types/TestimonioSummary";
@@ -43,22 +43,20 @@ const toBook = ({ path, title, series, number, cover }: Libro): CollectionBook[]
 
 // Runs where the page renders, so only what the home shows reaches its payload
 const { data: home, error } = await useAsyncData("home", async () => {
-    const [interviews, libros, cartas] = await Promise.all([
+    const [interviews, prologues, libros, cartas] = await Promise.all([
         $fetch<TestimonioSummary[]>("/api/testimonios/entrevista"),
+        $fetch<TestimonioSummary[]>("/api/testimonios/prologo"),
         $fetch<Libro[]>("/api/libros"),
         $fetch<Carta[]>("/api/cartas"),
     ]);
-    const portrayed = interviews.filter(({ portrait }) => portrait);
     const latest = libros.find(({ slug }) => slug === LATEST_VOLUME);
     const [latestBook] = latest ? toBook(latest) : [];
 
     return {
-        total: portrayed.length,
-        faces: sortByVolume(portrayed)
-            .slice(0, FACES)
-            .flatMap(({ name, role, path, portrait }) =>
+        faces: pickWallFaces([...interviews, ...prologues], WALL_FACES, FACES).flatMap(
+            ({ name, role, path, portrait }) =>
                 portrait ? [{ name, role, portrait, to: path }] : [],
-            ),
+        ),
         books: libros.flatMap(toBook),
         latest: latestBook && { ...latestBook, description: latest?.seo?.description },
         letters: cartas.slice(0, LETTERS).map(toReceivedLetter),

@@ -6,10 +6,13 @@
         @mouseleave="emit('hide')"
     >
         <CatalogPicture
+            v-if="!held"
             :picture="{ ...person.portrait, alt }"
             :sizes="PORTRAIT_FRAME"
             :eager="!lazy"
             class="size-full object-cover object-[50%_18%] saturate-[0.92] sepia-[0.08]"
+            @load="emit('settled')"
+            @error="emit('settled')"
         />
     </li>
 </template>
@@ -24,11 +27,18 @@ interface Props {
     steady?: boolean;
     /** Hidden at some widths, so it loads only where it shows. */
     lazy?: boolean;
+    /** Left blank, its picture not fetched yet. */
+    held?: boolean;
 }
 
 const { person } = defineProps<Props>();
 
-const emit = defineEmits<{ show: [tile: HTMLElement]; hide: [] }>();
+const emit = defineEmits<{
+    show: [tile: HTMLElement];
+    hide: [];
+    /** Its picture loaded or failed, so it no longer holds the wall up. */
+    settled: [];
+}>();
 
 const alt = computed(() => (person.role ? `${person.name} · ${person.role}` : person.name));
 

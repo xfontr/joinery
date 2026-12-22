@@ -13,11 +13,15 @@ const PEOPLE = Array.from(
         }) satisfies ProtagonistPortrait,
 );
 
-const stubMotion = (reduced: boolean) =>
+const stubScreen = ({ wide, reduced = false }: { wide: boolean; reduced?: boolean }) =>
     vi.stubGlobal(
         "matchMedia",
-        vi.fn(() => ({ matches: reduced })),
+        vi.fn((query: string) => ({ matches: query.includes("reduced-motion") ? reduced : wide })),
     );
+
+const loadFaces = async (wrapper: Awaited<ReturnType<typeof mountSuspended>>): Promise<void> => {
+    for (const image of wrapper.findAll("[data-wall] img")) await image.trigger("load");
+};
 
 afterEach(() => {
     vi.useRealTimers();
@@ -50,36 +54,88 @@ describe("portada", () => {
     });
 
     it("loads lazily only the faces a phone hides, so a phone never fetches what it can't show", async () => {
+        stubScreen({ wide: false });
         const wrapper = await mountSuspended(Portada, { props: { people: PEOPLE } });
 
         const lazy = wrapper
             .findAll("[data-wall] img")
             .map((image) => image.attributes("loading") === "lazy");
 
-        expect([lazy.indexOf(true), lazy.slice(lazy.indexOf(true)).every(Boolean)]).toEqual([
-            120,
-            true,
-        ]);
+        expect([
+            lazy.length,
+            lazy.indexOf(true),
+            lazy.slice(lazy.indexOf(true)).every(Boolean),
+        ]).toEqual([160, 120, true]);
     });
 
-    it("glides in to the big faces on its own once the intro has shown the whole wall", async () => {
+    it("fetches only the close-up's faces first on a wide screen, so the first view loads fast", async () => {
+        stubScreen({ wide: true });
+        const wrapper = await mountSuspended(Portada, { props: { people: PEOPLE, intro: true } });
+
+        expect(wrapper.findAll("[data-wall] img")).toHaveLength(40);
+    });
+
+    it("fetches the rest of the wall, all at once, once the close-up's faces have loaded", async () => {
+        stubScreen({ wide: true });
+        const wrapper = await mountSuspended(Portada, { props: { people: PEOPLE, intro: true } });
+
+        await loadFaces(wrapper);
+        const images = wrapper.findAll("[data-wall] img");
+
+        expect([
+            images.length,
+            images.some((image) => image.attributes("loading") === "lazy"),
+        ]).toEqual([160, false]);
+    });
+
+    it("opens on the close-up and pulls back once every face has loaded", async () => {
         vi.useFakeTimers();
-        stubMotion(false);
+        stubScreen({ wide: true });
         const wrapper = await mountSuspended(Portada, { props: { people: PEOPLE, intro: true } });
         const wall = wrapper.find("[data-wall]");
 
         const before = wall.attributes("data-near");
+        await loadFaces(wrapper);
+        await loadFaces(wrapper);
         await vi.advanceTimersByTimeAsync(1800);
 
-        expect([before, wall.attributes("data-near")]).toEqual([undefined, "true"]);
+        expect([before, wall.attributes("data-near")]).toEqual(["true", undefined]);
+    });
+
+    it("stays on the close-up while the far faces are still loading", async () => {
+        vi.useFakeTimers();
+        stubScreen({ wide: true });
+        const wrapper = await mountSuspended(Portada, { props: { people: PEOPLE, intro: true } });
+
+        await loadFaces(wrapper);
+        await vi.advanceTimersByTimeAsync(1800);
+
+        expect(wrapper.find("[data-wall]").attributes("data-near")).toBe("true");
     });
 
     it("skips the intro's wait when the visitor asks for less motion", async () => {
         vi.useFakeTimers();
-        stubMotion(true);
+        stubScreen({ wide: true, reduced: true });
         const wrapper = await mountSuspended(Portada, { props: { people: PEOPLE, intro: true } });
 
         await vi.advanceTimersByTimeAsync(0);
+        await loadFaces(wrapper);
+        await loadFaces(wrapper);
+
+        expect(wrapper.find("[data-wall]").attributes("data-near")).toBeUndefined();
+    });
+
+    it("never pulls back from a zoom the visitor chose", async () => {
+        vi.useFakeTimers();
+        stubScreen({ wide: true });
+        const wrapper = await mountSuspended(Portada, { props: { people: PEOPLE, intro: true } });
+        const zoom = wrapper.find("button[aria-pressed]");
+
+        await zoom.trigger("click");
+        await zoom.trigger("click");
+        await loadFaces(wrapper);
+        await loadFaces(wrapper);
+        await vi.advanceTimersByTimeAsync(1800);
 
         expect(wrapper.find("[data-wall]").attributes("data-near")).toBe("true");
     });
@@ -92,11 +148,5 @@ describe("portada", () => {
         await zoom.trigger("click");
 
         expect([before, zoom.attributes("aria-pressed")]).toEqual(["true", "false"]);
-    });
-
-    it("counts every protagonist, not only the wall's share of them", async () => {
-        const wrapper = await mountSuspended(Portada, { props: { people: PEOPLE, total: 5793 } });
-
-        expect(wrapper.text()).toContain("5793");
     });
 });
