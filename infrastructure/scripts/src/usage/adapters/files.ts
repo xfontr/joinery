@@ -24,6 +24,7 @@ const FLUSHING = /\.(\d+)\.flushing$/;
 const isAlive = (pid: number): boolean => {
     try {
         process.kill(pid, 0);
+
         return true;
     } catch (error) {
         return (error as NodeJS.ErrnoException).code !== "ESRCH";
@@ -39,10 +40,12 @@ export const takeBuffer = (log: string): { text: string; discard: () => void } =
     const buffer = usageBufferPath(log);
     const directory = dirname(buffer);
     const taken = `${buffer}.${process.pid}.flushing`;
+
     const files = existsSync(directory)
         ? readdirSync(directory)
               .filter((name) => {
                   const pid = FLUSHING.exec(name)?.[1];
+
                   return pid !== undefined && !isAlive(Number(pid));
               })
               .map((name) => join(directory, name))

@@ -40,6 +40,7 @@ const ticket = (number: number, overrides: Partial<SnapshotIssue> = {}): Snapsho
 });
 
 const dialog = () => document.body.querySelector<HTMLElement>("[role=dialog]");
+
 const deleteButton = () =>
     [...(dialog()?.querySelectorAll("button") ?? [])].find(
         (button) => button.textContent?.trim() === "Delete project",
@@ -49,8 +50,10 @@ const open = async (issues: SnapshotIssue[] = []) => {
     const wrapper = await mountSuspended(Remove, {
         props: { project: "blog", title: "Blog", issues },
     });
+
     await wrapper.find("button").trigger("click");
     await flushPromises();
+
     return wrapper;
 };
 

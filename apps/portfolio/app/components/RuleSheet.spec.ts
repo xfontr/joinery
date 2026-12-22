@@ -54,11 +54,13 @@ const open = async (data: SiteData) => {
     serveEndpoint(DATA_URL, () => data);
     const wrapper = await mountSuspended(RuleSheet);
     await flushPromises();
+
     return wrapper;
 };
 
 const hover = async (wrapper: Awaited<ReturnType<typeof open>>, id: RuleId) => {
     await wrapper.get(`[data-rule="${id}"]`).trigger("pointerenter", { pointerType: "mouse" });
+
     return wrapper.find("[data-cursor-preview]");
 };
 

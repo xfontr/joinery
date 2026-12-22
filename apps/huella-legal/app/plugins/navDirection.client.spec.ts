@@ -3,7 +3,9 @@ import plugin from "./navDirection.client";
 
 const install = () => {
     let before = () => {};
+
     let after = () => {};
+
     const $router = {
         beforeEach: (fn: () => void) => (before = fn),
         afterEach: (fn: () => void) => (after = fn),

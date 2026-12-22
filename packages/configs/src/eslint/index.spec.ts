@@ -16,13 +16,16 @@ const resolve = async (config: object[], filePath: string) => {
         overrideConfigFile: true,
         overrideConfig: config as Linter.Config[],
     });
+
     if (await eslint.isPathIgnored(filePath)) return undefined;
     const resolved = (await eslint.calculateConfigForFile(filePath)) as Linter.Config | undefined;
+
     return resolved?.rules ?? {};
 };
 
 const severity = (entry: Linter.RuleEntry | undefined): number | undefined => {
     const level = Array.isArray(entry) ? entry[0] : entry;
+
     return level === "error" ? 2 : level === "warn" ? 1 : level === "off" ? 0 : level;
 };
 
@@ -33,6 +36,7 @@ describe("eslint factories", () => {
     it("loads the in-house plugin when several configs and an appended one all register it", async () => {
         // The linted file isn't on disk, so no tsconfig can type it
         const config = [...createNuxtConfig(), routeMeta, tseslint.configs.disableTypeChecked];
+
         const eslint = new ESLint({
             overrideConfigFile: true,
             overrideConfig: config as Linter.Config[],
@@ -52,10 +56,12 @@ describe("eslint factories", () => {
             overrideConfigFile: true,
             overrideConfig: createNodeConfig() as Linter.Config[],
         });
+
         const ruleIds = async (text: string, file: string) => {
             const [result] = await eslint.lintText(text, {
                 filePath: `${process.cwd()}/${file}`,
             });
+
             return result?.messages.map(({ ruleId }) => ruleId) ?? [];
         };
 
@@ -167,6 +173,7 @@ describe("eslint factories", () => {
             ...createNuxtConfig(),
             layerBoundaries({ cores: ["design"], kit: ["app/utils/"] }),
         ];
+
         const layer = await resolve(config, "layers/audits/app/utils/format.ts");
         const shell = await resolve(config, "app/pages/index.vue");
 
@@ -180,6 +187,7 @@ describe("eslint factories", () => {
             ...createNuxtConfig(),
             layerBoundaries({ cores: ["design"], kit: ["app/composables/"] }),
         ];
+
         const kit = await resolve(config, "app/composables/useTrack.ts");
         const shell = await resolve(config, "app/layouts/default.vue");
 

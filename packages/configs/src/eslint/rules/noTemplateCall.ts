@@ -7,6 +7,7 @@ type Node = AST.Node & { parent?: Node | null };
 const rootName = (callee: AST.ESLintExpression | AST.ESLintSuper): string | undefined => {
     let node: AST.ESLintExpression | AST.ESLintSuper = callee;
     while (node.type === "MemberExpression") node = node.object;
+
     return node.type === "Identifier" ? node.name : undefined;
 };
 
@@ -15,6 +16,7 @@ const isEventHandler = (node: Node): boolean => {
         if (current.type === "VAttribute")
             return current.directive && current.key.name.name === "on";
     }
+
     return false;
 };
 
@@ -22,6 +24,7 @@ const container = (node: Node): AST.VExpressionContainer | undefined => {
     for (let current = node.parent; current; current = current.parent) {
         if (current.type === "VExpressionContainer") return current;
     }
+
     return undefined;
 };
 
@@ -29,6 +32,7 @@ const forScope = (variable: AST.Variable): AST.VExpressionContainer | undefined 
     for (let current = (variable.id as Node).parent; current; current = current.parent) {
         if (current.type === "VExpressionContainer") return current;
     }
+
     return undefined;
 };
 
@@ -36,6 +40,7 @@ const forScope = (variable: AST.Variable): AST.VExpressionContainer | undefined 
 const fromSlot = (variable: AST.Variable | null): boolean => {
     if (variable?.kind === "scope") return true;
     if (variable?.kind !== "v-for") return false;
+
     return (
         forScope(variable)?.references.some((reference) => fromSlot(reference.variable)) ?? false
     );
@@ -43,6 +48,7 @@ const fromSlot = (variable: AST.Variable | null): boolean => {
 
 const readsSlot = (call: AST.ESLintCallExpression, scope: AST.VExpressionContainer): boolean => {
     const [start, end] = call.range;
+
     return scope.references.some(
         ({ id, variable }) => fromSlot(variable) && id.range[0] >= start && id.range[1] <= end,
     );
@@ -55,10 +61,12 @@ const isRowRead = (variable: AST.Variable | null): boolean =>
 const formatsRow = (call: AST.ESLintCallExpression, scope: AST.VExpressionContainer): boolean => {
     if (call.callee.type !== "Identifier") return false;
     const [start, end] = call.range;
+
     const args = scope.references.filter(
         ({ id }) =>
             id.range[0] >= call.callee.range[1] && id.range[1] <= end && id.range[0] >= start,
     );
+
     return args.length > 0 && args.every(({ variable }) => isRowRead(variable));
 };
 
@@ -72,6 +80,7 @@ const row = (node: Node): AST.VElement | undefined => {
         )
             return current;
     }
+
     return undefined;
 };
 
@@ -94,6 +103,7 @@ const noTemplateCall: Rule.RuleModule = {
         const offends = (node: AST.ESLintCallExpression): boolean => {
             if (rootName(node.callee)?.startsWith("$") || isEventHandler(node)) return false;
             const scope = container(node);
+
             return !scope || !(readsSlot(node, scope) || formatsRow(node, scope));
         };
 
@@ -105,6 +115,7 @@ const noTemplateCall: Rule.RuleModule = {
             ) {
                 if (current.type === "CallExpression" && offends(current)) return true;
             }
+
             return false;
         };
 
@@ -122,10 +133,13 @@ const noTemplateCall: Rule.RuleModule = {
         return templateBodyVisitor(context, {
             CallExpression: (node: AST.ESLintCallExpression) => {
                 if (insideOffender(node)) return;
+
                 if (offends(node)) {
                     context.report({ node: node as unknown as Rule.Node, messageId: "call" });
+
                     return;
                 }
+
                 if (!isEventHandler(node) && !rootName(node.callee)?.startsWith("$")) record(node);
             },
             "VElement:exit": (element: AST.VElement) => {
@@ -134,6 +148,7 @@ const noTemplateCall: Rule.RuleModule = {
                         context.report({ node: call as unknown as Rule.Node, messageId: "repeat" });
                     }
                 }
+
                 formatted.delete(element);
             },
         });

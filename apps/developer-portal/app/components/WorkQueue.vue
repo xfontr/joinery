@@ -73,6 +73,7 @@ const unknownIssues = computed(() => !issuesRead || issuesError);
 
 const badgeFor = (value: QueueKind): number | undefined => {
     if (value === "issues" && unknownIssues.value) return undefined;
+
     return rows[value].length;
 };
 
@@ -86,6 +87,7 @@ const filters = computed(() =>
 
 const all = computed(() => {
     const to = FILTERS.find((filter) => filter.value === kind.value)?.to;
+
     return shown.value.length > PAGE_SIZE && to
         ? { label: t("workQueue.all", { count: shown.value.length }), to }
         : null;
@@ -94,6 +96,7 @@ const all = computed(() => {
 const empty = computed(() => {
     if (kind.value !== "issues") return t("workQueue.empty");
     if (!issuesRead) return t("workQueue.reading");
+
     return issuesError ? t("workQueue.githubError") : t("workQueue.empty");
 });
 </script>

@@ -35,6 +35,7 @@ const undersizedTargets = (page: Page) =>
             .filter((element) => {
                 const style = element.ownerDocument.defaultView?.getComputedStyle(element);
                 const { labels } = element as { labels?: Iterable<typeof element> | null };
+
                 const rects = [element, ...(labels ?? [])].map((target) =>
                     target.getBoundingClientRect(),
                 );

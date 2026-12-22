@@ -23,6 +23,7 @@ const openMenu = async () => {
     opener().focus();
     useMenu().value = true;
     await flushPromises();
+
     return wrapper;
 };
 

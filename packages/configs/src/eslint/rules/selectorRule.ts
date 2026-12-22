@@ -23,6 +23,7 @@ export const templateBodyVisitor = (
     visitor: Record<string, (node: never) => void>,
 ): Rule.RuleListener => {
     const services = context.sourceCode.parserServices as TemplateParserServices;
+
     return services.defineTemplateBodyVisitor?.(visitor) ?? {};
 };
 
@@ -47,6 +48,7 @@ export const selectorRule = ({
                 (node: Rule.Node) => context.report({ node, messageId }),
             ]),
         );
+
         return template ? templateBodyVisitor(context, visitor) : visitor;
     },
 });

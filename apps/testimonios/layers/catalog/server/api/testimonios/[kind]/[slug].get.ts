@@ -28,11 +28,14 @@ const readBook = async (
     if (!libro || !isVolumeSlug(libro.slug)) return undefined;
 
     const inside = await getVolumeProtagonists(event, libro.slug);
+
     const at = Math.max(
         0,
         inside.findIndex(({ path }) => path === testimonio.path),
     );
+
     const start = Math.max(0, Math.min(at - PEERS / 2, inside.length - PEERS - 1));
+
     const neighbours = inside
         .slice(start, start + PEERS + 1)
         .filter(({ path }) => path !== testimonio.path);
@@ -53,6 +56,7 @@ export default defineEventHandler(async (event): Promise<Testimonio> => {
         useContent(event).getEntry(kind, slug),
         getTestimonioIndex(event, kind),
     ]);
+
     const testimonio = toTestimonio(entry, kind);
     const at = index.findIndex((summary) => summary.slug === entry.slug);
     const book = await readBook(event, testimonio);

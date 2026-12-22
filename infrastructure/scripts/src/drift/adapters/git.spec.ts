@@ -4,6 +4,7 @@ const gitApi = vi.hoisted(() => ({
     at: vi.fn((...parts: string[]) => `/repo/${parts.join("/")}`),
     git: vi.fn(),
 }));
+
 vi.mock("../../shared/adapters/git.ts", () => gitApi);
 
 import {

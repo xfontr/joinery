@@ -25,6 +25,7 @@ describe("projectCard", () => {
                 { id: "extra", stage: "build", title: "Extra", optional: true, default: false },
             ],
         });
+
         const { project } = readProject({
             id: "p",
             title: "P",

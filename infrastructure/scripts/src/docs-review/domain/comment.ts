@@ -19,6 +19,7 @@ export const planComment = (response: string, comments: Comment[]): Plan => {
     if (!answer.startsWith(FINDINGS_HEADING)) return { kind: "malformed" };
 
     const [update, ...remove] = ids;
+
     return { kind: "post", body: `${MARKER}\n${answer}`, update, remove };
 };
 

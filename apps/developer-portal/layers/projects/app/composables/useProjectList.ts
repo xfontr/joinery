@@ -53,10 +53,12 @@ export const useProjectList = () => {
     const route = useRoute();
     const { t } = useI18n();
     const filter = computed<KindId>(() => KINDS.find((kind) => kind === route.query.kind) ?? "all");
+
     const current = computed(() => ({
         id: filter.value,
         label: t(`projects.kinds.${filter.value}`),
     }));
+
     const crumbs = computed(() =>
         filter.value === "all"
             ? []

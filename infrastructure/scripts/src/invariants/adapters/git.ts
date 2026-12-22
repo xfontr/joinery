@@ -12,6 +12,7 @@ export const assertCommit = (ref: string): string => {
         "--quiet",
         `${assertNotFlagLike(ref, "--base")}^{commit}`,
     ]);
+
     if (status !== 0) throw new ExpectedError(`--base=${ref} is not a commit in this repository.`);
 
     return ref;

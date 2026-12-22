@@ -12,6 +12,7 @@ const queryAt = async (route: string) => {
         },
         { route },
     );
+
     const { query, router } = value;
 
     return {

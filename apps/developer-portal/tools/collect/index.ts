@@ -55,12 +55,14 @@ const step = async <T>(
     if (!result.ok) {
         run.artifacts[name] = { generatedAt: run.generatedAt, ok: false, error: result.error };
         printError(`✗ ${name} — ${result.error}`);
+
         return null;
     }
 
     await write(name, result.value);
     run.artifacts[name] = { generatedAt: run.generatedAt, ok: true };
     print(`✓ ${name} — ${summary(result.value)}`);
+
     return result.value;
 };
 
@@ -76,6 +78,7 @@ const collectProjects = async (generatedAt: string) => {
 /** Every artifact after the project graph; each fails on its own without stopping the rest. */
 const collectReports = async (run: Run, graph: Awaited<ReturnType<typeof collectProjects>>) => {
     const { generatedAt } = run;
+
     const coverage = await step(
         run,
         "coverage",
@@ -151,6 +154,7 @@ const main = async (): Promise<void> => {
     if (!graph) {
         await writeManifest();
         process.exitCode = 1;
+
         return;
     }
 

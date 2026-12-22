@@ -15,8 +15,10 @@ const DATA = {
 const read = async <T>(use: () => Promise<{ data: { value: T } }>) => {
     const { value } = await withSetup(async () => {
         const { data } = await use();
+
         return { data };
     });
+
     return value.data.value;
 };
 

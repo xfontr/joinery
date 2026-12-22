@@ -18,6 +18,7 @@ const { t } = useI18n();
 
 const done = computed(() => {
     const { progress, points } = view;
+
     const line = t("workflowSummary.done", {
         done: progress.done,
         total: progress.total,

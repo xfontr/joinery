@@ -46,6 +46,7 @@ describe("archive subjects", () => {
 
     it("links back to the whole archive only when asked", async () => {
         const bare = await mountSuspended(ArchiveSubjects, { props, global });
+
         const linked = await mountSuspended(ArchiveSubjects, {
             props: { ...props, archiveLink: true },
             global,

@@ -7,6 +7,7 @@ export default defineEventHandler((event) => {
 
     if (url.pathname === "/" && url.searchParams.has("s")) {
         const query = new URLSearchParams({ query: url.searchParams.get("s") ?? "" });
+
         return sendRedirect(event, `/buscar/?${query}`, 301);
     }
 

@@ -20,6 +20,7 @@ const { template } = readTemplate({
         { id: "cutover", stage: "launch", title: "Cutover" },
     ],
 });
+
 const { project } = readProject({ id: "p", title: "P", template: "t", milestone: "P" });
 
 const issue = (
@@ -107,7 +108,9 @@ describe("projectActivity", () => {
             issue(2, ["seo"], ["2026-10-06"]),
             issue(3, ["cutover"], ["2026-10-20"]),
         ];
+
         const frame = activityOf(issues)!;
+
         const replayed = projectActivity(
             projectView(
                 project,
@@ -129,6 +132,7 @@ describe("projectActivity", () => {
 
     it("still draws the synced timeline on a replayed day before the first commit", () => {
         const issues = [issue(1, ["search"], ["2026-10-05", "2026-10-06"])];
+
         const replayed = projectActivity(
             projectView(
                 project,

@@ -13,6 +13,7 @@ export const openIssues = async ({
         resolved: "false",
         ps: "500",
     });
+
     const response = await fetch(`${origin}/api/issues/search?${query.toString()}`);
 
     if (!response.ok) throw new ExpectedError(`Sonar answered ${response.status}.`);

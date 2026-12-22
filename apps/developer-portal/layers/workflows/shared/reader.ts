@@ -9,6 +9,7 @@ export const asText = (value: unknown): string | null => {
     if (typeof value === "number") return String(value);
     if (value instanceof Date && !Number.isNaN(value.getTime()))
         return value.toISOString().slice(0, 10);
+
     return null;
 };
 
@@ -22,6 +23,7 @@ export class Reader {
         if (fallback !== undefined) return fallback;
 
         this.problems.push(`${where} is missing \`${key}\``);
+
         return "";
     }
 
@@ -32,6 +34,7 @@ export class Reader {
         if (Array.isArray(value)) return value;
 
         this.problems.push(`${where}: \`${key}\` must be a list`);
+
         return [];
     }
 
@@ -58,6 +61,7 @@ export class Reader {
         if (isRecord(value)) return value;
 
         this.problems.push(`${where}: \`${key}\` must be a mapping`);
+
         return {};
     }
 }

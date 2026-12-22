@@ -93,6 +93,7 @@ let requests = 0;
 const serve = (reply: () => unknown) => {
     serveEndpoint(ISSUES_API, () => {
         requests += 1;
+
         return reply();
     });
 };
@@ -102,6 +103,7 @@ const open = async () => {
     const wrapper = await mountSuspended(Page, { global });
     await vi.waitFor(() => expect(requests).toBeGreaterThan(0));
     await flushPromises();
+
     return wrapper;
 };
 

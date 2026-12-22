@@ -72,6 +72,7 @@ interface Props {
 }
 
 const { stages, selected, highlight = null } = defineProps<Props>();
+
 const emit = defineEmits<{
     "select-stage": [stage: string];
     select: [capability: string];

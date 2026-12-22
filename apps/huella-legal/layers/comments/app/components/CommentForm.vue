@@ -134,6 +134,7 @@ const state = reactive<CommentFields>({ name: "", email: "", content: "", consen
 const replyingTo = computed<string>(() =>
     t("commentForm.replyingTo", { author: replyTo?.author || t("commentItem.anonymous") }),
 );
+
 const replyActions = computed<ButtonProps[]>(() => [
     {
         label: t("commentForm.cancelReply"),

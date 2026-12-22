@@ -9,6 +9,7 @@ export const useDecisionPage = () => {
     const path = computed(() => `/docs/decisions/${id.value}`);
 
     const reports = useDecisionReports();
+
     const content = useAsyncData(
         () => `decision-${id.value}`,
         () => queryCollection("docs").path(path.value).first(),
@@ -21,12 +22,15 @@ export const useDecisionPage = () => {
 
     const around = computed(() => {
         const ordered = sortDecisions(reports.value, "oldest");
+
         const { previous, next } = neighbours(
             ordered,
             ordered.findIndex((candidate) => candidate.id === id.value),
         );
+
         const link = (entry: typeof previous) =>
             entry ? { to: `/decisions/${entry.id}`, title: entry.title } : null;
+
         return { previous: link(previous), next: link(next) };
     });
 

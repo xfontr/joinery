@@ -56,6 +56,7 @@ const { data: home, error } = await useAsyncData("home", async () => {
         $fetch<Libro[]>("/api/libros"),
         $fetch<Carta[]>("/api/cartas"),
     ]);
+
     const latest = libros.find(({ slug }) => slug === LATEST_VOLUME);
     const [latestBook] = latest ? toBook(latest) : [];
 

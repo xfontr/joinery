@@ -125,11 +125,13 @@ const readItems = async (root: string, id: string): Promise<Item[]> => {
         (await readdir(join(changesetDir(root, id), kind)).catch(ifMissing<string[]>([]))).filter(
             (name) => name.endsWith(kind === "proposed" ? ".html" : ".json"),
         );
+
     const keys = new Set(
         [...(await names("proposed")), ...(await names("state"))].map(
             (name) => name.replace(/\.(?:html|json)$/, "") as ItemKey,
         ),
     );
+
     const items = await Promise.all(
         [...keys].sort((a, b) => a.localeCompare(b)).map((key) => readItem(root, id, key)),
     );
@@ -148,6 +150,7 @@ const writeProposal = async (
     if (proposal === null) {
         await rm(html, { force: true });
         await rm(json, { force: true });
+
         return;
     }
 
@@ -162,6 +165,7 @@ const writeProposal = async (
 
 const listChangesets = async (root: string): Promise<Changeset[]> => {
     const ids = await readdir(join(root, "changesets")).catch(ifMissing<string[]>([]));
+
     const all = await Promise.all(
         ids
             .filter((id) => CHANGESET_ID.test(id))
@@ -175,9 +179,11 @@ const listChangesets = async (root: string): Promise<Changeset[]> => {
 /** Newest first. */
 const listRuns = async (root: string, id: string): Promise<RunReport[]> => {
     const dir = join(changesetDir(root, id), "runs");
+
     const names = (await readdir(dir).catch(ifMissing<string[]>([]))).filter((name) =>
         name.endsWith(".json"),
     );
+
     const runs = await Promise.all(
         [...names]
             .sort((a, b) => b.localeCompare(a))
@@ -276,6 +282,7 @@ export const lockStore = (root: string): void => {
         const holder = readHolder(path);
 
         if (holder?.pid === process.pid) return;
+
         if (holder && isAlive(holder.pid)) {
             throw new Refusal(
                 `Another server (pid ${holder.pid}, started ${holder.startedAt}) is using ` +

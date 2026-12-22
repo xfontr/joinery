@@ -1,11 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const git = vi.hoisted(() => ({ worktreeList: vi.fn(), envFiles: vi.fn() }));
+
 const files = vi.hoisted(() => ({
     canonical: vi.fn((path: string) => path),
     copyMissing: vi.fn(),
     isInstalled: vi.fn(),
 }));
+
 const pnpm = vi.hoisted(() => ({ install: vi.fn(), installHooks: vi.fn(), prepareNuxt: vi.fn() }));
 vi.mock("./adapters/git.ts", () => git);
 vi.mock("./adapters/files.ts", () => files);

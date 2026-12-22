@@ -54,6 +54,7 @@ const share = async (): Promise<void> => {
         try {
             await nativeShare({ title: title, url: url });
             track("share", { method: "native" });
+
             return;
         } catch (error) {
             // Dismissing the sheet is the reader's choice

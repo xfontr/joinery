@@ -17,12 +17,15 @@ export const reducedMotion = (): boolean => matchMedia("(prefers-reduced-motion:
  */
 export const wallField = (cols: number, rows: number, zoom: number): Person[] => {
     const cells = Array.from({ length: cols * rows }, (_, index) => index);
+
     const corner = cells.filter(
         (index) => index % cols >= cols - cols / zoom && index < cols * (rows / zoom),
     );
+
     const rest = cells.filter((index) => !corner.includes(index));
     const placed: Person[] = [];
     for (const [rank, cell] of [...corner, ...rest].entries())
         placed[cell] = pool[rank % pool.length]!;
+
     return placed;
 };

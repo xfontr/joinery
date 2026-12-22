@@ -53,6 +53,7 @@ export const decisionMetaOf = (path: string, source: string): DecisionMeta => {
     const status = (DECISION_STATUSES as readonly string[]).includes(fields.status ?? "")
         ? (fields.status as DecisionStatus)
         : null;
+
     const decision = (DECISION_OUTCOMES as readonly string[]).includes(fields.decision ?? "")
         ? (fields.decision as DecisionOutcome)
         : null;
@@ -82,6 +83,7 @@ export const collectDocs = async (generatedAt: string): Promise<DocsArtifact> =>
     )
         .split("\n")
         .filter((path) => path && !TRANSLATION.test(path));
+
     const read = await Promise.all(
         paths.map(async (path): Promise<DocPage | undefined> => {
             const absolute = resolve(WORKSPACE_ROOT, path);
@@ -108,6 +110,7 @@ export const collectDocs = async (generatedAt: string): Promise<DocsArtifact> =>
             };
         }),
     );
+
     const pages = read.filter((page): page is DocPage => page !== undefined);
 
     pages.sort((a, b) => a.path.localeCompare(b.path));

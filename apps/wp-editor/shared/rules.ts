@@ -44,6 +44,7 @@ export const unrejectBlocker = (
     const other = changesets.find(
         (changeset) => changeset.status === "open" && changeset.id !== id,
     );
+
     const reopens = !state.applied && changesets.find((c) => c.id === id)?.status === "closed";
 
     return other && reopens
@@ -100,6 +101,7 @@ export const gateBlocker = (
     if (pending.length === 0) return "Nothing left to apply.";
 
     const gated = reviewGate === "requested" ? pending.filter(isReviewRequested) : pending;
+
     const short =
         reviewGate === "none"
             ? []
@@ -200,6 +202,7 @@ export const holdsText = (live: Text, text: Text): boolean =>
 /** Merges a settings patch over `current`, refusing any field with an unknown value. */
 export const parseSettings = (patch: unknown, current: Settings = DEFAULT_SETTINGS): Settings => {
     const next = { ...current, ...(patch as Partial<Settings> | null) };
+
     const valid =
         REVIEW_GATES.includes(next.reviewGate) &&
         (next.bulkApplyMinLevel === "seen" || next.bulkApplyMinLevel === "confirmed") &&
@@ -254,6 +257,7 @@ export const restoreBlocker = (
         own.state.applied!,
         ...stack.slice(index + 1).map(({ item }) => item?.state.restored),
     ];
+
     const last = writes
         .filter((write) => write !== undefined)
         .sort((a, b) => a.at.localeCompare(b.at))

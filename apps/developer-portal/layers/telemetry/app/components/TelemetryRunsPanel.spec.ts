@@ -39,6 +39,7 @@ const open = async (usage: UsageArtifact | null) => {
     artifacts.usage = usage;
     const wrapper = await mountSuspended(TelemetryRunsPanel);
     await flushPromises();
+
     return wrapper;
 };
 

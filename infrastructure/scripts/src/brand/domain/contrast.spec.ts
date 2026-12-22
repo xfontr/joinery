@@ -63,6 +63,7 @@ describe("contrastTable", () => {
                 ["--ui-bg", "#ffffff"],
             ]),
         );
+
         const [over, under] = rows;
         const lines = contrastTable(rows).split("\n");
 

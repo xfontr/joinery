@@ -43,6 +43,7 @@ const { t } = useI18n();
 
 const estimate = computed(() => {
     const { blocks, tickets, points } = templateEstimate(template);
+
     return t("workflowTemplateCard.estimate", {
         blocks,
         points,

@@ -17,6 +17,7 @@ const getLocaleCodes = ({ options }: Nuxt): string[] => {
     const locales = options._layers.flatMap<string | LocaleObject>(
         (layer) => layer.config.i18n?.locales ?? [],
     );
+
     return [
         ...new Set(locales.map((locale) => (typeof locale === "string" ? locale : locale.code))),
     ];
@@ -29,6 +30,7 @@ const warnAboutLocales = (locales: string[], { options }: Nuxt): void => {
         logger.warn(
             "No locales declared under `i18n.locales`, so no loader was registered and nothing will translate.",
         );
+
         return;
     }
 

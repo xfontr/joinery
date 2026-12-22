@@ -10,6 +10,7 @@ const artifacts = vi.hoisted(() => ({
     metrics: null as MetricsArtifact | null,
     projects: null as ProjectsArtifact | null,
 }));
+
 mockNuxtImport("metricsArtifact", () => () => artifacts.metrics);
 mockNuxtImport("projectsArtifact", () => () => artifacts.projects);
 
@@ -24,6 +25,7 @@ const docs = vi.hoisted(() => ({
 
 mockNuxtImport("queryCollection", () => () => {
     const query = { select: () => query, all: () => Promise.resolve(docs.readmes) };
+
     return query;
 });
 
@@ -40,6 +42,7 @@ const open = async (projects: ProjectNode[]) => {
     artifacts.metrics = null;
     const wrapper = await mountSuspended(ProjectsFeatured);
     await flushPromises();
+
     return wrapper;
 };
 

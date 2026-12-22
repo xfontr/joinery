@@ -17,6 +17,7 @@ const readReuse = (reader: Reader, raw: unknown, where: string): Capability["reu
     reader.problems.push(
         `${where}: \`reuse.plan: ${plan || "(missing)"}\` isn't one of ${REUSE_PLANS.join(", ")}`,
     );
+
     return null;
 };
 
@@ -29,6 +30,7 @@ const readComplexity = (reader: Reader, raw: unknown, where: string): number | n
             `${where}: \`complexity: ${JSON.stringify(raw)}\` isn't one of ${COMPLEXITY_SCALE.join(", ")}`,
         );
     }
+
     return null;
 };
 
@@ -37,12 +39,14 @@ const readKind = (reader: Reader, raw: unknown, where: string): Kind => {
     if ((KINDS as readonly string[]).includes(kind)) return kind as Kind;
 
     reader.problems.push(`${where}: \`kind: ${kind}\` isn't one of ${KINDS.join(", ")}`);
+
     return "build";
 };
 
 export const readCapability = (reader: Reader, raw: unknown, index: number): Capability | null => {
     if (!isRecord(raw)) {
         reader.problems.push(`capability #${index + 1} isn't a mapping`);
+
         return null;
     }
 
@@ -128,10 +132,12 @@ export const dependencyCycle = (capabilities: Capability[]): string[] | null => 
         if (finished.has(id) || !needs.has(id)) return null;
 
         path.push(id);
+
         for (const need of needs.get(id) ?? []) {
             const cycle = walk(need);
             if (cycle) return cycle;
         }
+
         path.pop();
         finished.add(id);
 
@@ -177,5 +183,6 @@ export const routedNeeds = (
 
 export const cycleProblem = (capabilities: Capability[]): string[] => {
     const cycle = dependencyCycle(capabilities);
+
     return cycle ? [`\`dependsOn\` goes round in a loop: ${cycle.join(" → ")}`] : [];
 };

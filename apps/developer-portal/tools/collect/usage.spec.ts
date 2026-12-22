@@ -36,7 +36,9 @@ beforeEach(() => {
         const inside = Object.keys(state.files)
             .filter((key) => key.startsWith(`${path.split("/").at(-1)}/`))
             .map((key) => key.split("/")[1]);
+
         if (inside.length === 0) throw Object.assign(new Error("missing"), { code: "ENOENT" });
+
         return inside;
     });
     state.readFile.mockImplementation(async (path: string) => state.files[tail(path)] ?? "");

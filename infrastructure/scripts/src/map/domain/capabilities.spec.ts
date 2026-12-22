@@ -147,6 +147,7 @@ describe("documentedBy", () => {
 
     it("never lets a skill cite its own SKILL.md, which would answer every row trivially", () => {
         const own = ".claude/skills/house-docs/SKILL.md";
+
         const docs: Doc[] = [
             { path: own, text: "name: house-docs" },
             { path: "CLAUDE.md", text: "| `house-docs` | Writing markdown |" },
@@ -168,6 +169,7 @@ describe("documentedBy", () => {
             { path: other, text },
             { path: "CLAUDE.md", text: "| `house-docs` | Writing markdown |" },
         ];
+
         const capability = skills([
             { source: ".claude/skills/house-docs/SKILL.md", name: "house-docs" },
         ])[0]!;
@@ -183,6 +185,7 @@ describe("documentedBy", () => {
                 text: "| `pnpm storybook` | Storybook on port 6006 |",
             },
         ];
+
         const capability = command(
             "pnpm exec nx storybook @joinery/ui",
             "packages/ui/package.json",

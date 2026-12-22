@@ -6,6 +6,7 @@ import en from "../../i18n/locales/en.json";
 const LINKEDIN = "https://www.linkedin.com/in/xifre/";
 const GITHUB = "https://github.com/xfontr";
 const REPO = "https://github.com/acme/repo";
+
 const POST =
     "https://portal.spotify.com/blog/portal-by-spotify-cut-my-claude-code-token-usage-by-90";
 

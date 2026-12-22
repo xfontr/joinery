@@ -55,6 +55,7 @@ describe("/work/<app>", () => {
         expect(image.attributes("srcset")).toMatch(/ 480w, .+ 960w, .+ 1440w$/);
         expect(image.attributes("alt")).toBe(HUELLA.screenshot.alt);
         expect(wrapper.find(`a[href="${HUELLA.live.href}"]`).exists()).toBe(true);
+
         for (const decision of HUELLA.decisions) {
             expect(
                 wrapper.find(`a[href="${portalUrl(`/decisions/${decision.id}`)}"]`).exists(),

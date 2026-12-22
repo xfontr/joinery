@@ -16,8 +16,10 @@ const fileGroup = (map: WorkflowMap, issues: SnapshotIssue[], ids: string[], wri
 
     for (const ticket of filing.tickets) {
         const links = ticket.blockedBy.map((number) => `#${number}`).join(" ") || "nothing";
+
         const points =
             ticket.complexity === null ? "unestimated" : `complexity ${ticket.complexity}`;
+
         const summary = `${ticket.title}\n  labels ${ticket.labels.join(", ")} · milestone ${map.milestone} · blocked by ${links} · ${points}`;
 
         if (!write) {
@@ -39,6 +41,7 @@ const fileEverything = (map: WorkflowMap, write: boolean): boolean => {
 
     while (groups.length > 0) {
         const again = groups.flat().filter((id) => filed.has(id));
+
         // A ticket GitHub hasn't returned yet would otherwise be filed a second time.
         if (again.length > 0) {
             throw new ExpectedError(
@@ -69,6 +72,7 @@ export const file = ({ positionals }: Args): void => {
     const write = flag("yes");
 
     const missing = setupPlan(map, { milestone: true, labels: labelNames() }).labels;
+
     if (missing.length > 0) {
         const hint = `Missing labels ${missing.join(", ")}; run \`pnpm workflow:setup ${id} --yes\` first.`;
         if (write) throw new ExpectedError(hint);
@@ -81,11 +85,13 @@ export const file = ({ positionals }: Args): void => {
         fileGroup(map, issues, ids, write);
     } else if (!fileEverything(map, write)) {
         out.success(`${id}: nothing can be filed yet.`);
+
         return;
     }
 
     if (!write) {
         out.note("Nothing was filed. Run it again with --yes to create these tickets.");
+
         return;
     }
 

@@ -32,6 +32,7 @@ describe("no results", () => {
         const withSubjects = await mountSuspended(NoResults, {
             props: { query: "kardashov", subjects: SUBJECTS },
         });
+
         const without = await mountSuspended(NoResults, {
             props: { query: "kardashov", subjects: [] },
         });

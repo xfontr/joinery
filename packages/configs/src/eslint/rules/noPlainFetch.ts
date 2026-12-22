@@ -76,6 +76,7 @@ const isEnabledFor = (file: string): boolean => {
 
     const on = turnsOnCachedFetch(config);
     ENABLED.set(root, { mtimeMs, on });
+
     return on;
 };
 

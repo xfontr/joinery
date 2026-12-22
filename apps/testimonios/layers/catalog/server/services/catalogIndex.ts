@@ -45,6 +45,7 @@ export const getTestimonioIndex = (
 const readVolumeProtagonists = defineCachedFunction(
     async (event: H3Event, slug: VolumeSlug): Promise<TestimonioSummary[]> => {
         const terms = new Set<string>(VOLUMES[slug].terms);
+
         const indexes = await Promise.all(
             TESTIMONIO_KINDS.map((kind) => getTestimonioIndex(event, kind)),
         );

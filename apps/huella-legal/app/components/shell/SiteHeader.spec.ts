@@ -87,6 +87,7 @@ describe("site header", () => {
         const dialog = await vi.waitFor(() => {
             const found = document.body.querySelector("[role='dialog']");
             expect(found).not.toBeNull();
+
             return found;
         });
 

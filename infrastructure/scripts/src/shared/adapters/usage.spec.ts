@@ -8,14 +8,19 @@ const repo = vi.hoisted(() => ({ root: "", fail: false, branch: "" }));
 
 vi.mock("./git.ts", async () => {
     const { join: joinPath } = await import("node:path");
+
     const git = (...args: string[]): string => {
         if (repo.fail) throw new Error("not a git repository");
+
         return args[0] === "branch" ? repo.branch : joinPath(repo.root, ".git");
     };
+
     const currentBranch = () => {
         if (repo.fail) throw new Error("not a git repository");
+
         return repo.branch;
     };
+
     return { git, currentBranch, at: (...parts: string[]) => joinPath(repo.root, ...parts) };
 });
 
@@ -107,6 +112,7 @@ describe("projectNames", () => {
         for (const root of ["packages", "apps", "infrastructure"]) {
             mkdirSync(join(repo.root, root));
         }
+
         mkdirSync(join(repo.root, "packages", "configs"));
         mkdirSync(join(repo.root, "apps", "developer-portal"));
         writeFileSync(join(repo.root, "apps", "README.md"), "");

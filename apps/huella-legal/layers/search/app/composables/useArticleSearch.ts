@@ -13,6 +13,7 @@ export const useArticleSearch = async () => {
         query: computed(() => ({ query: term.value, page: route.query.page })),
         enabled: () => term.value !== "",
     });
+
     const { data: search, status } = request;
 
     const pageLink = (page: number): RouteLocationRaw =>

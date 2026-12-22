@@ -9,6 +9,7 @@ const useDraftFeatures = (base: Base, draft: { switches: Record<string, boolean>
     const features = computed(() => {
         if (!base.value) return [];
         const { project, template } = base.value;
+
         return featuresOf(
             { ...project, switches: { ...project.switches, ...draft.switches } },
             template,
@@ -28,6 +29,7 @@ const savedOf = (base: Base) =>
     computed(() => {
         const project = base.value?.project;
         const size: TicketSize = project?.ticketSize ?? "block";
+
         return {
             title: project?.title ?? "",
             summary: project?.summary ?? "",
@@ -48,6 +50,7 @@ export const useWorkflowSettings = () => {
 
     const switches: Record<string, boolean> = {};
     const ticketSize: TicketSize = "block";
+
     const draft = reactive({
         title: "",
         summary: "",
@@ -68,6 +71,7 @@ export const useWorkflowSettings = () => {
     );
 
     const saving = ref(false);
+
     const save = async () => {
         saving.value = true;
         await edit({ action: "settings", project: id.value, ...draft });

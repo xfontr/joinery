@@ -9,6 +9,7 @@ export const getCategories = defineArticlesCache(
     "categories",
     async (event: H3Event): Promise<Category[]> => {
         const content = useContent(event);
+
         const terms = await readAllPages((page) =>
             content.listTerms("categories", { page, perPage: MAX_PER_PAGE }),
         );

@@ -33,6 +33,7 @@ const [SITE] = assembleWorkflows(
 
 const mount = () => {
     if (!SITE) throw new Error("the fixture template did not assemble");
+
     return mountSuspended(WorkflowTemplateCard, { props: { template: SITE } });
 };
 

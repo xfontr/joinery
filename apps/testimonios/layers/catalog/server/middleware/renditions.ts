@@ -17,6 +17,7 @@ export default defineEventHandler(async (event) => {
             "content-type",
             (await storage.getItem<string>(`${key}.type`)) ?? "",
         );
+
         return cached;
     }
 
@@ -25,6 +26,7 @@ export default defineEventHandler(async (event) => {
             headers: { [FILLING]: "1" },
             responseType: "arrayBuffer",
         });
+
         const body = new Uint8Array(response._data ?? new ArrayBuffer(0));
         const type = response.headers.get("content-type") ?? "";
 

@@ -17,6 +17,7 @@ export const projectSlug = (title: string): string =>
 /** A page's block id from its title, ending in `-page` like the hand-written extras do. */
 export const pageId = (title: string): string => {
     const slug = projectSlug(title);
+
     return !slug || /(?:^|-)page$/.test(slug) ? slug : `${slug}-page`;
 };
 
@@ -31,9 +32,11 @@ export const pageProblems = (
         if (!title.trim()) return { code: "untitled", id };
         if (!id) return { code: "noId", id };
         if (taken.has(id)) return { code: "taken", id };
+
         if (pages.slice(0, index).some((other) => pageId(other.title) === id)) {
             return { code: "duplicate", id };
         }
+
         return null;
     });
 

@@ -51,6 +51,7 @@ const tagsOf = (manifest: JsonObject): string[] =>
 /** The axes a project doesn't carry exactly one tag on; module boundaries can't bind those. */
 const unevenAxes = (manifest: JsonObject): string[] => {
     const tags = tagsOf(manifest);
+
     return ["type", "scope"].filter(
         (axis) => tags.filter((tag) => tag.startsWith(`${axis}:`)).length !== 1,
     );
@@ -84,6 +85,7 @@ export const manifestBans = ({ path, manifest, baseVersion }: ManifestSource): F
             ...scripts.filter((name) => name === "build").map(() => "a build script"),
             ...SOURCE_ONLY_FIELDS.filter((field) => field in manifest),
         ];
+
         if (buildFields.length > 0) findings.push(buildFinding(path, buildFields));
     }
 
@@ -91,6 +93,7 @@ export const manifestBans = ({ path, manifest, baseVersion }: ManifestSource): F
     if (axes.length > 0) findings.push(tagFinding(path, axes));
 
     const { version } = manifest;
+
     if (baseVersion !== undefined && typeof version === "string" && version !== baseVersion) {
         findings.push(versionFinding(path, baseVersion, version));
     }

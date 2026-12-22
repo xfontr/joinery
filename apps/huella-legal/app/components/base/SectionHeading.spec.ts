@@ -7,6 +7,7 @@ const SEE_ALL = { label: "Ver todo", to: "/publicaciones" };
 describe("section heading", () => {
     it("draws the see-all link only when given one", async () => {
         const plain = await mountSuspended(SectionHeading, { props: { title: "Recientes" } });
+
         const linked = await mountSuspended(SectionHeading, {
             props: { title: "Recientes", action: SEE_ALL },
         });
@@ -20,6 +21,7 @@ describe("section heading", () => {
         const named = await mountSuspended(SectionHeading, {
             props: { title: "Recientes", action: SEE_ALL, id: "recientes" },
         });
+
         const unnamed = await mountSuspended(SectionHeading, {
             props: { title: "Recientes", action: SEE_ALL },
         });

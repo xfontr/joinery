@@ -33,6 +33,7 @@ export const toBookTitle = (raw: string): BookTitle => {
 // An image with no stored size can't reserve its box, so it is left out as `toPicture` does
 const toBodyPicture = (img: Element, alt: string): Picture | undefined => {
     const { src, dataSrc, width, height } = img.properties;
+
     // LiteSpeed swaps the real source into `data-src` and leaves a GIF placeholder in `src`
     const url = [src, dataSrc].find(
         (value): value is string => typeof value === "string" && /^https?:/.test(value),

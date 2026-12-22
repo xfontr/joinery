@@ -7,6 +7,7 @@ import { repoRoot } from "../../shared/adapters/git.ts";
 const isInstalled = (): boolean => {
     try {
         createRequire(import.meta.url).resolve("@clack/prompts");
+
         return true;
     } catch (error) {
         if ((error as NodeJS.ErrnoException).code === "MODULE_NOT_FOUND") return false;

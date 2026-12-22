@@ -17,12 +17,14 @@ const readPage = (): Sample[] => {
     return [...document.querySelectorAll<HTMLElement>("html, body, body *")].flatMap((element) => {
         const style = getComputedStyle(element);
         const box = element.getBoundingClientRect();
+
         const hidden =
             style.display === "none" ||
             style.visibility === "hidden" ||
             Number(style.opacity) === 0 ||
             box.width === 0 ||
             box.height === 0;
+
         if (hidden) return [];
 
         const textChars = [...element.childNodes]
@@ -59,6 +61,7 @@ export const sampleStyles = async (urls: string[]): Promise<PageSamples[]> => {
                 const response = await page.goto(url, { waitUntil: "networkidle" });
                 const status = response?.status() ?? 0;
                 const ok = status >= 200 && status < 300;
+
                 return { url, status, samples: ok ? await page.evaluate(readPage) : [] };
             }),
         );

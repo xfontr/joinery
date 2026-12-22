@@ -93,6 +93,7 @@ const useHeaderSections = () => {
                 to: nav[child],
                 "aria-current": currentOf(nav[child]),
             }));
+
             const current: Current =
                 currentOf(nav[to]) ??
                 (links?.some((link) => link["aria-current"]) ? "true" : undefined);
@@ -139,6 +140,7 @@ const useFooterColumns = (cookiePreferences: CookiePreferences) => {
 
 export const useSiteNav = (cookiePreferences: CookiePreferences) => {
     const { t } = useI18n();
+
     const {
         public: { social: profiles },
     } = useRuntimeConfig();

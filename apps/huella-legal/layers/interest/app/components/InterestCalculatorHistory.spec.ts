@@ -95,6 +95,7 @@ describe("interest calculator history", () => {
 
     it("prints each row's amounts, dates and rate in the locale's format", async () => {
         const wrapper = await mountHistory();
+
         const cells = wrapper
             .findAll("tbody tr")[0]!
             .findAll("td")
@@ -112,6 +113,7 @@ describe("interest calculator history", () => {
 
     it("sums the principal, interest and total in cents, so float noise never reaches the footer", async () => {
         const wrapper = await mountHistory();
+
         const footer = wrapper
             .get("tfoot")
             .findAll("td")
@@ -143,6 +145,7 @@ describe("interest calculator history", () => {
 
     it("asks for a second press before clearing, since the rows can't come back", async () => {
         const wrapper = await mountHistory();
+
         const clear = () =>
             wrapper.findAll("button").find((button) => /clear|confirm/.test(button.text()))!;
 
@@ -158,6 +161,7 @@ describe("interest calculator history", () => {
 
     it("drops the pending clear when focus leaves, so a later press starts over", async () => {
         const wrapper = await mountHistory();
+
         const clear = () =>
             wrapper.findAll("button").find((button) => /clear|confirm/.test(button.text()))!;
 

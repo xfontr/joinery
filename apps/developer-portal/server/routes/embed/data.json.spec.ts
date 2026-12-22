@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 const content = vi.hoisted(() => {
     const pages = vi.fn();
     const query = { where: () => query, select: () => query, all: pages };
+
     return { pages, queryCollection: () => query };
 });
 

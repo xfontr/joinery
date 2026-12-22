@@ -29,6 +29,7 @@ describe("page intro", () => {
             global,
             slots: { default: () => "Cuerpo" },
         });
+
         const split = await mountSuspended(PageIntro, {
             props,
             global,

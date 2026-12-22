@@ -15,11 +15,13 @@ export const parseWorktrees = (porcelain: string): Worktree[] =>
 
 export const isEnvFile = (path: string): boolean => {
     const name = path.split("/").at(-1) ?? "";
+
     // `.env` or `.env.<word>`, never the `.env.backup-*` and `.env.sync-*` copies `env:sync` leaves
     return !path.includes("node_modules/") && /^\.env(?:\.[a-z]+)?$/.test(name);
 };
 
 export const preparedLine = (path: string, copied: string[]): string => {
     const env = copied.length > 0 ? `copied ${copied.join(", ")}` : "no env files to copy";
+
     return `${path}: installed, ${env}`;
 };

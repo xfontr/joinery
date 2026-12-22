@@ -36,6 +36,7 @@ const mountPanel = async (answer: () => unknown = () => HOME) => {
     serveEndpoint("/api/home", answer);
     const wrapper = await mountSuspended(NavPublicationsPanel);
     await flushPromises();
+
     return wrapper;
 };
 

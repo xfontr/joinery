@@ -42,6 +42,7 @@ describe("WorkQueue", () => {
         const tabs = wrapper.findComponent({ name: "UTabs" }).props("items") as {
             badge?: number;
         }[];
+
         expect(tabs[0]?.badge).toBeUndefined();
         expect(tabs[1]?.badge).toBe(0);
     });

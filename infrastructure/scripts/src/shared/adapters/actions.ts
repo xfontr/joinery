@@ -6,6 +6,7 @@ export const requireEnv = (name: string): string => {
     const value = process.env[name];
     if (!value)
         throw new ExpectedError(`${name} is not set; this command runs inside GitHub Actions.`);
+
     return value;
 };
 

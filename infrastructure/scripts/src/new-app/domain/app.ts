@@ -47,6 +47,7 @@ const isKind = (value: string | undefined): value is Kind =>
 
 const isOrigin = (value: string): boolean => {
     const url = URL.parse(value);
+
     return url?.protocol === "https:" && url.origin === value;
 };
 
@@ -60,6 +61,7 @@ export const appSpec = (raw: Partial<Record<keyof AppSpec, string>>): AppSpec =>
     if (kind === "tool") return { name, kind, description };
 
     if (!title) throw usage(`A ${kind} app needs --title, the site's public name.`);
+
     if (url === undefined || !isOrigin(url)) {
         throw usage(`A ${kind} app needs --url, its https origin with no path.`);
     }
@@ -76,6 +78,7 @@ const literal = (value: unknown): string => {
     if (Array.isArray(value)) return `[${value.map(literal).join(", ")}]`;
 
     const entries = Object.entries(value).map(([key, nested]) => `${key}: ${literal(nested)}`);
+
     return entries.length === 0 ? "{}" : `{ ${entries.join(", ")} }`;
 };
 
@@ -165,6 +168,7 @@ const siteConfig = (spec: AppSpec, joinery: Joinery): string => {
     const keys = Object.entries(joinery)
         .map(([key, value]) => `        ${key}: ${literal(value)},`)
         .join("\n");
+
     const env =
         spec.kind === "site"
             ? `
@@ -373,6 +377,7 @@ ${baseline}`;
 /** Every file of a new app, keyed by its path relative to the app's folder. */
 export const appFiles = (spec: AppSpec): Record<string, string> => {
     const joinery = JOINERY[spec.kind];
+
     const shared = {
         "package.json": packageJson(spec),
         "tsconfig.json": TSCONFIG,
@@ -419,6 +424,7 @@ const MAX_COLUMNS = 100;
 const scopeEntry = (scope: string): string => {
     const tags = `["${scope}", "scope:shared"]`;
     const oneLine = `                        onlyDependOnLibsWithTags: ${tags},`;
+
     const allowed =
         oneLine.length <= MAX_COLUMNS
             ? oneLine

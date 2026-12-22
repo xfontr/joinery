@@ -93,6 +93,7 @@ const ACTIVITY = "button:has(.i-lucide-chart-column), button:has([class*='chart-
 
 const mount = (days: number, route?: string) => {
     if (!VIEW) throw new Error("the fixture project did not assemble");
+
     return mountSuspended(Board, {
         route,
         props: {
@@ -170,6 +171,7 @@ describe("WorkflowBoard", () => {
                 day: 0,
             },
         });
+
         const lines = () => wrapper.findAllComponents({ name: "WorkflowActivitySpark" });
 
         expect(lines()).toHaveLength(0);

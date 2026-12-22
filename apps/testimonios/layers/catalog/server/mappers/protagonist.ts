@@ -67,17 +67,21 @@ const toTitleCase = (name: string): string =>
 /** Splits a WordPress title into who it names, the honorific before them and the role after them. */
 export const toProtagonist = (title: string): Protagonist => {
     const words = title.split(/\s+/).filter(Boolean);
+
     const honorifics = words.slice(
         0,
         words.findIndex((word) => !isHonorific(word)),
     );
+
     const rest = words.slice(honorifics.length);
     const end = rest.findIndex((word, index) => endsName(word, rest[index + 1]));
     const nameEnd = /^[–-]$/.test(rest[end] ?? "") ? end : end + 1;
+
     const name = rest
         .slice(0, end === -1 ? rest.length : nameEnd)
         .join(" ")
         .replace(/[.,]$/, "");
+
     const role = end === -1 ? "" : rest.slice(end + 1).join(" ");
 
     return {

@@ -16,6 +16,7 @@ const NOT_FOUND = {
     message: "Page not found: /nowhere",
     stack: "Error\n    at render",
 };
+
 const SERVER = { status: 500, message: "ImageKit unreachable", stack: "Error\n    at fetch" };
 
 const mountError = (error: Record<string, unknown>) =>

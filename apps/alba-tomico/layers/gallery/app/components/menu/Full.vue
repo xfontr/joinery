@@ -89,6 +89,7 @@ watch(open, async (isOpen) => {
         opener = document.activeElement as HTMLElement | null;
         await nextTick();
         dialog.value?.querySelector<HTMLElement>("ul a")?.focus();
+
         return;
     }
 

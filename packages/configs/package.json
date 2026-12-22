@@ -43,6 +43,7 @@
     "@nx/devkit": "24.0.6",
     "@nx/eslint-plugin": "24.0.6",
     "@playwright/test": "catalog:",
+    "@stylistic/eslint-plugin": "^6.1.0",
     "@types/node": "catalog:",
     "@types/serve-handler": "^6.1.4",
     "@vitest/eslint-plugin": "^1.6.18",

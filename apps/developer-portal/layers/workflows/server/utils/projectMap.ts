@@ -15,6 +15,7 @@ const MAX_CHARS = 21;
 const toneOf = (state: CapabilityState): MapTone => {
     if (state === "done" || state === "skipped") return "done";
     if (state === "waits" || state === "blocked") return "waiting";
+
     return "moving";
 };
 
@@ -58,6 +59,7 @@ export const projectMap = (view: ProjectView) => {
             y: HEADER + row * ROW,
         })),
     );
+
     const byId = new Map(nodes.map((node) => [node.id, node]));
 
     const edges: MapEdge[] = [];

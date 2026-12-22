@@ -5,5 +5,6 @@ import { join } from "node:path";
 export const saveLog = (job: string, text: string): string => {
     const path = join(tmpdir(), `joinery-ci-job-${job}.log`);
     writeFileSync(path, text);
+
     return path;
 };

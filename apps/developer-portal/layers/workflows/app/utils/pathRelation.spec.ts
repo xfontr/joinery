@@ -13,6 +13,7 @@ const { template } = readTemplate({
         { id: "search", stage: "build", title: "Search" },
     ],
 });
+
 const { project } = readProject({ id: "p", title: "P", template: "t", milestone: "P" });
 const { capabilities } = projectView(project, template, null);
 

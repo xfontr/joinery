@@ -44,5 +44,6 @@ const alt = computed(() => (person.role ? `${person.name} · ${person.role}` : p
 
 const GROW =
     "hover:z-5 hover:shadow-lift motion-safe:transition-transform motion-safe:duration-180 motion-safe:hover:scale-220";
+
 const STEADY = "hover:z-5 hover:outline-2 hover:-outline-offset-2 hover:outline-primary";
 </script>

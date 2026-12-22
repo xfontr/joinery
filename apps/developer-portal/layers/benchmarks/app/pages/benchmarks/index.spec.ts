@@ -69,6 +69,7 @@ mockNuxtImport("queryCollection", () => () => {
         select: () => query,
         all: () => Promise.resolve(docs.pages),
     };
+
     return query;
 });
 

@@ -158,6 +158,7 @@ const focusFirst = async (formErrors: readonly FormErrorWithId[]): Promise<void>
     const [first] = formErrors.toSorted(
         (a, b) => fieldOrder.indexOf(a.name ?? "") - fieldOrder.indexOf(b.name ?? ""),
     );
+
     // UForm reports errors while its own loading state still has every input disabled
     await nextTick();
     if (first?.id) document.getElementById(first.id)?.focus();

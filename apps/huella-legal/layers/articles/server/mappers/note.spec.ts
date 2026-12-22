@@ -4,6 +4,7 @@ import { extractNotes } from "./note";
 
 const TEXT =
     '<p>El dolo<a href="#_ftn1" id="_ftnref1"><u>[1]</u></a> y la culpa<a id="_ftnref2" href="#_ftn2">[2]</a>.</p>';
+
 const NOTES =
     '<p><a href="#_ftnref1" id="_ftn1">[1]</a> ROXIN, <em>Derecho penal</em>.</p><p><a href="#_ftnref2" id="_ftn2">[2]</a>&nbsp;MIR PUIG.</p>';
 

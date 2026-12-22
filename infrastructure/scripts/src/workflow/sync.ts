@@ -37,15 +37,18 @@ const syncOne = (
     if ("problem" in read) throw new ExpectedError(`${id}.yaml can't be synced: ${read.problem}.`);
 
     let issues: ReturnType<typeof milestoneIssues>;
+
     try {
         issues = milestoneIssues(read.milestone);
     } catch (error) {
         if (!(error instanceof ExpectedError)) throw error;
         out.warn(`${id}: ${error.message}`);
+
         return null;
     }
 
     const previous = readSnapshot(id);
+
     const snapshot = settleCloses(
         toSnapshot(
             read.milestone,
@@ -79,6 +82,7 @@ export const sync = ({ positionals, flags }: Args): void => {
     if (ids.length === 0) throw new ExpectedError("No project under data/workflows/projects/ yet.");
 
     const unknown = ids.filter((id) => !known.includes(id));
+
     if (unknown.length > 0) {
         throw new ExpectedError(
             `No project file for ${unknown.join(", ")}. Known: ${known.join(", ")}.`,
@@ -86,6 +90,7 @@ export const sync = ({ positionals, flags }: Args): void => {
     }
 
     const closing = flags.has("close") ? (issueFromBranch(currentBranch())?.number ?? null) : null;
+
     if (flags.has("close") && closing === null) {
         throw new ExpectedError("--close needs a ticket branch such as feature/<area>/<n>-<slug>.");
     }

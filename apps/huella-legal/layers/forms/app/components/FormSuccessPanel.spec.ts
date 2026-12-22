@@ -28,6 +28,7 @@ describe("success panel", () => {
             props: { title: "Recibido." },
             slots: { default: () => "Te escribiremos pronto." },
         });
+
         const without = await mountSuspended(FormSuccessPanel, { props: { title: "Recibido." } });
 
         expect(withBody.find("p").text()).toBe("Te escribiremos pronto.");
@@ -41,6 +42,7 @@ describe("success panel", () => {
                 action: { label: "Enviar otra propuesta", to: "/publicar#formulario" },
             },
         });
+
         const without = await mountSuspended(FormSuccessPanel, { props: { title: "Recibido." } });
 
         const link = withAction.find("a");

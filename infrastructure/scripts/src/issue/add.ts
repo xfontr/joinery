@@ -20,6 +20,7 @@ const or = <T>(value: Cancellable<T>): T => orExit(value, CANCELLED);
 const pickProject = async (projects: Project[]): Promise<string | undefined> => {
     if (projects.length === 0) {
         out.warn(PROJECT_SCOPE_HINT);
+
         return undefined;
     }
 
@@ -90,6 +91,7 @@ export const add = async (): Promise<void> => {
 
     if (!or(await confirm({ message: "Create it?" }))) {
         out.cancelled(CANCELLED);
+
         return;
     }
 

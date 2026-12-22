@@ -40,6 +40,7 @@ const { data } = await useAsyncData(
                 .limit(PER_PAGE)
                 .all(),
         ]);
+
         return { total, posts: rows.map(toPostSummary) };
     },
 );
@@ -59,6 +60,7 @@ const pageLink = (target: number) =>
 useSeoMeta({
     title: () => {
         const title = page === 1 ? t("publications.title") : t("publications.pageTitle", { page });
+
         return `${title} - ${t("site.name")}`;
     },
     description: t("publications.lead"),

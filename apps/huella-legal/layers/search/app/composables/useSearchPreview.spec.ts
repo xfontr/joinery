@@ -81,9 +81,11 @@ describe("useSearchPreview", () => {
 
     it("stays pending while the search is in flight, so stale matches are not taken as current", async () => {
         let release!: () => void;
+
         const { searches } = serve(
             () => new Promise<ArticleSearch>((resolve) => (release = () => resolve(RESULT))),
         );
+
         const term = ref("");
         const preview = await previewOf(term);
 

@@ -125,6 +125,7 @@ function worst(p) {
     if (states.includes("working")) return ["loading codicon-modifier-spin", "c-blue"];
     if (p.inflight.some((t) => t.run.unread)) return ["pass-filled", "c-green"];
     if (p.done === p.total) return ["pass", "c-dim"];
+
     return ["circle-large-outline", "c-dim"];
 }
 
@@ -134,11 +135,13 @@ function counts(p) {
     if (p.inflight.length) parts.push(`${p.inflight.length} in flight`);
     if (p.ready.length) parts.push(`${p.ready.length} ready`);
     if (p.canFile.length) parts.push(`${p.canFile.length} to file`);
+
     return parts.length ? parts.join(" · ") : `done ${p.done}/${p.total}`;
 }
 
 function totals() {
     const runs = PROJECTS.flatMap((p) => p.inflight.map((t) => t.run));
+
     return {
         needs: runs.filter((r) => r.state === "needs-you").length,
         running: runs.filter((r) => r.state === "working").length,
@@ -149,6 +152,7 @@ function totals() {
 
 function row({ key, depth, icon, label, desc = "", inline = [], unread = false, cls = "", twisty }) {
     const tw = twisty === undefined ? "" : open.has(key) ? "chevron-down" : "chevron-right";
+
     return `<div class="row ${cls} ${twisty !== undefined ? "is-clickable" : ""}" data-key="${key || ""}" style="padding-left:${8 + depth * 8}px">
         <span class="twisty" ${twisty !== undefined ? `data-toggle="${key}"` : ""}>${tw ? ic(tw) : ""}</span>
         <span class="icon">${icon || ""}</span>
@@ -163,8 +167,10 @@ const act = (name, icon, title, arg) =>
 
 function ticketRow(p, t, queue, depth) {
     const num = `<span class="num">#${t.n}</span>${t.title}`;
+
     if (queue === "inflight") {
         const r = RUN[t.run.state];
+
         return row({
             key: `t:${t.n}`,
             depth,
@@ -175,6 +181,7 @@ function ticketRow(p, t, queue, depth) {
             inline: [act("attach", "window", "Open its window and attach", t.n), act("issue", "link-external", "Open the issue", t.n)],
         });
     }
+
     if (queue === "waiting") return row({ key: `t:${t.n}`, depth, icon: ic("account", "c-yellow"), label: num, desc: t.block, inline: [act("issue", "link-external", "Open the issue", t.n)] });
     if (queue === "ready")
         return row({
@@ -186,6 +193,7 @@ function ticketRow(p, t, queue, depth) {
             inline: [act("pick", "play", "Pick: worktree + Claude on /start-issue", t.n), act("ship", "run-all", "Run unattended: /ship-issue", t.n)],
         });
     if (queue === "blocked") return row({ key: `t:${t.n}`, depth, icon: ic("circle-slash", "c-dim"), label: num, desc: `blocked by #${t.by}`, cls: "is-dim" });
+
     return row({ key: `f:${p.id}:${t.block}`, depth, icon: ic("issue-draft", "c-dim"), label: t.title, desc: t.block, inline: [act("file", "add", "File this block", `${p.id} ${t.block}`)] });
 }
 
@@ -211,6 +219,7 @@ function projectRows(p, depth) {
     });
     if (!open.has(key)) return html;
     if (later && p.diary) html += row({ depth: depth + 1, icon: ic("book", "c-dim"), label: `${p.diary}<i class="later-tag">later</i>`, cls: "is-diary" });
+
     for (const [q, name] of QUEUES) {
         const items = p[q];
         if (!items.length) continue;
@@ -218,7 +227,9 @@ function projectRows(p, depth) {
         html += row({ key: qk, depth: depth + 1, label: name, desc: String(items.length), twisty: true });
         if (open.has(qk)) html += items.map((t) => ticketRow(p, t, q, depth + 2)).join("");
     }
+
     if (p.done === p.total) html += row({ depth: depth + 1, icon: ic("check-all", "c-dim"), label: `All ${p.total} blocks done`, cls: "is-dim" });
+
     return html;
 }
 
@@ -229,6 +240,7 @@ function message() {
     if (t.gates) parts.push(`<span class="c-yellow">${t.gates} waiting on you</span>`);
     if (t.running) parts.push(`<span class="c-blue">${t.running} running</span>`);
     if (t.fresh) parts.push(`<span class="c-green">${t.fresh} finished</span>`);
+
     return parts.join(" · ");
 }
 
@@ -241,6 +253,7 @@ function inboxRows(depth) {
     const gates = PROJECTS.flatMap((p) => p.waiting.map((t) => ({ p, t })));
     let html = row({ key: "inbox", depth, icon: ic("inbox", "c-yellow"), label: `Waiting on you<i class="later-tag">later</i>`, desc: `${gates.length} across projects`, twisty: true });
     if (open.has("inbox")) html += gates.map(({ p, t }) => ticketRow(p, t, "waiting", depth + 1).replace(`${t.block}</span>`, `${p.id} · ${t.block}</span>`)).join("");
+
     return html;
 }
 
@@ -249,12 +262,14 @@ function renderA() {
     html += `<div class="view-message">${message()}</div><div class="tree">`;
     if (later) html += inboxRows(0);
     html += PROJECTS.map((p) => projectRows(p, 0)).join("");
+
     return html + "</div>";
 }
 
 function renderB() {
     let html = titleBar("Joinery") + `<div class="view-head">${ic("chevron-down")}Now<span class="desc">across projects</span></div>`;
     html += `<div class="view-message">${message()}</div><div class="tree">`;
+
     for (const p of PROJECTS) {
         const live = [...p.waiting.map((t) => ["waiting", t]), ...p.inflight.map((t) => ["inflight", t])];
         if (!live.length) continue;
@@ -263,8 +278,10 @@ function renderB() {
         html += row({ key, depth: 0, icon: ic(icon, color), label: p.active ? `<b>${p.id}</b>` : p.id, desc: p.active ? "this branch" : "", twisty: true });
         if (open.has(key)) html += live.map(([q, t]) => ticketRow(p, t, q, 1)).join("");
     }
+
     html += `</div><div class="view-head">${ic("chevron-down")}Projects<span class="desc">the full map</span></div><div class="tree">`;
     html += PROJECTS.map((p) => projectRows(p, 0)).join("");
+
     return html + "</div>";
 }
 
@@ -272,10 +289,12 @@ function wvTicket(p, t, q) {
     if (q === "inflight") {
         const r = RUN[t.run.state];
         const chip = t.run.unread ? '<span class="chip new">new</span>' : "";
+
         return `<div class="wv-row">${ic(r.icon, r.color)}<span class="t"><b>#${t.n}</b> ${t.title}</span>${chip}
             <span class="meta">${r.word} · ${t.run.kind} · ${t.run.age}</span>
             <span class="btns"><button class="btn" data-action="attach" data-arg="${t.n}">Open</button></span></div>`;
     }
+
     if (q === "waiting")
         return `<div class="wv-row">${ic("account", "c-yellow")}<span class="t"><b>#${t.n}</b> ${t.title}</span>
             <span class="btns"><button class="btn" data-action="issue" data-arg="${t.n}">Open issue</button></span></div>`;
@@ -283,6 +302,7 @@ function wvTicket(p, t, q) {
         return `<div class="wv-row">${ic("issue-opened", "c-dim")}<span class="t"><b>#${t.n}</b> ${t.title}</span>
             <span class="btns"><button class="btn primary" data-action="pick" data-arg="${t.n}">Pick</button><button class="btn" data-action="ship" data-arg="${t.n}">Run</button></span></div>`;
     if (q === "blocked") return `<div class="wv-row">${ic("circle-slash", "c-dim")}<span class="t c-dim"><b>#${t.n}</b> ${t.title}</span><span class="meta">blocked by #${t.by}</span></div>`;
+
     return `<div class="wv-row">${ic("issue-draft", "c-dim")}<span class="t">${t.title}</span><span class="meta">${t.block}</span>
         <span class="btns"><button class="btn" data-action="file" data-arg="${p.id} ${t.block}">File</button></span></div>`;
 }
@@ -296,27 +316,36 @@ function renderC() {
     if (t.running) html += `<span class="chip run">${ic("loading codicon-modifier-spin")} ${t.running} running</span>`;
     if (t.fresh) html += `<span class="chip new">${ic("pass-filled")} ${t.fresh} finished</span>`;
     html += "</div>";
+
     if (later) {
         const gates = PROJECTS.flatMap((p) => p.waiting.map((g) => ({ p, g })));
         html += `<div class="card"><div class="card-head"><h3>Waiting on you</h3><i class="later-tag">later</i><span class="sub">${gates.length} across projects</span></div><div class="card-sec">`;
         html += gates.map(({ p, g }) => wvTicket(p, g, "waiting")).join("") + "</div></div>";
     }
+
     html += `<div class="card is-active"><div class="card-head"><h3>${active.title}</h3><span class="sub">this branch · ${active.done}/${active.total} blocks</span></div>
         <div class="progress"><span style="width:${(active.done / active.total) * 100}%"></span></div>`;
+
     for (const [q, name] of QUEUES) {
         if (!active[q].length) continue;
         html += `<div class="card-sec"><h4>${name} · ${active[q].length}</h4>${active[q].map((x) => wvTicket(active, x, q)).join("")}</div>`;
     }
+
     if (later) html += `<div class="card-sec c-dim">${ic("book")} ${active.diary}</div>`;
     html += '</div><div class="card"><div class="card-head"><h3>Other projects</h3></div><div class="others">';
+
     for (const p of PROJECTS.filter((x) => !x.active)) {
         const [icon, color] = worst(p);
+
         const live = p.inflight.map((x) => {
             const r = RUN[x.run.state];
+
             return `<div class="wv-row" style="grid-column:2/4">${ic(r.icon, r.color)}<span class="t">#${x.n} ${x.title}</span>${x.run.unread ? '<span class="chip new">new</span>' : ""}<span class="meta">${r.word} · ${x.run.age}</span><span class="btns"><button class="btn" data-action="attach" data-arg="${x.n}">Open</button></span></div>`;
         });
+
         html += `<div class="other">${ic(icon, color)}<span>${p.title}</span><span class="counts">${counts(p)}</span>${live.join("")}</div>`;
     }
+
     return html + "</div></div></div>";
 }
 
@@ -345,6 +374,7 @@ const CODE = [
 ];
 
 let editor = "code";
+
 function renderEditor() {
     const tabs = [`<span class="tab ${editor === "code" ? "is-on" : ""}">${ic("file-code")} [slug].vue</span>`];
     if (editor === "brief") tabs.push(`<span class="tab is-on">${ic("issue-opened")} #745 brief</span>`);
@@ -425,25 +455,34 @@ function render() {
 
 document.addEventListener("click", (e) => {
     const tab = e.target.closest("[data-direction]");
+
     if (tab) {
         direction = tab.dataset.direction;
         document.querySelectorAll("[data-direction]").forEach((b) => b.classList.toggle("is-on", b === tab));
         render();
+
         return;
     }
+
     const action = e.target.closest("[data-action]");
+
     if (action) {
         e.stopPropagation();
         ACTIONS[action.dataset.action](action.dataset.arg);
+
         return;
     }
+
     const r = e.target.closest(".row");
+
     if (r && r.querySelector("[data-toggle]")) {
         const key = r.dataset.key;
         open.has(key) ? open.delete(key) : open.add(key);
         renderSidebar();
+
         return;
     }
+
     if (r) {
         document.querySelectorAll(".row.is-selected").forEach((x) => x.classList.remove("is-selected"));
         r.classList.add("is-selected");

@@ -47,6 +47,7 @@ export const writeEnv = (path: string, text: string): string | null => {
 
     if (!existsSync(absolute)) {
         writeFileSync(absolute, text, { mode: 0o600, flag: "wx" });
+
         return null;
     }
 

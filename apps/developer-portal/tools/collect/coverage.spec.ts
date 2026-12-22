@@ -37,6 +37,7 @@ const serveSummaries = (summaries: Record<string, unknown>) =>
         const root = Object.keys(summaries).find((candidate) =>
             path.endsWith(`${candidate}/coverage/coverage-summary.json`),
         );
+
         if (!root) throw missing();
 
         return JSON.stringify(summaries[root]);
@@ -83,6 +84,7 @@ describe("collectCoverage", () => {
                 b: {},
             },
         };
+
         fs.readFile.mockImplementation(async (path: string) => {
             if (path.endsWith("coverage-summary.json")) throw missing();
 

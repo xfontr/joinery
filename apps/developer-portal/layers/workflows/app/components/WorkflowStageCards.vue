@@ -134,6 +134,7 @@ const TWO_ROWS_FROM = 5;
 const { t } = useI18n();
 
 const color = computed(() => stageColor(index));
+
 const pointsText = computed(() =>
     t("workflowStageCards.stagePoints", {
         done: formatPoints(stage.points.done),
@@ -144,10 +145,12 @@ const pointsText = computed(() =>
 /** The dots' colours as words, so their meaning isn't left to hovering each one. */
 const ticketSummary = (issues: SnapshotIssue[]): string => {
     const counts = new Map<string, number>();
+
     for (const issue of issues) {
         const label = t(`workflows.ticketStatus.${ticketStatus(issue)}`);
         counts.set(label, (counts.get(label) ?? 0) + 1);
     }
+
     return [...counts]
         .map(([label, count]) =>
             t("workflowStageCards.summary", { count, status: label.toLocaleLowerCase() }),

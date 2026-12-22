@@ -34,10 +34,13 @@ const mountPanel = async (answer: () => unknown = () => HOME) => {
     // useCachedFetch serves a payload it already holds, which would outlive the previous mount
     clearNuxtData();
     serveEndpoint("/api/home", answer);
+
     const wrapper = await mountSuspended(NavSubjectsPanel, {
         global: { mocks: { $t: (key: string) => `t(${key})` } },
     });
+
     await flushPromises();
+
     return wrapper;
 };
 

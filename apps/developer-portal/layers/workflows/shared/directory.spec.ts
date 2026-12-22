@@ -59,6 +59,7 @@ describe("assembleWorkflows", () => {
                 { id: "newsletter", stage: "build", title: "Newsletter", dependsOn: ["search"] },
             ],
         };
+
         const { problems } = assembleWorkflows(
             [parsed("website-rebuild.yaml", template)],
             [parsed("site.yaml", { ...PROJECT, switches: { search: false } })],
@@ -118,6 +119,7 @@ describe("groups", () => {
             ...GROUPED,
             groups: [{ id: "blog", title: "Blog" }],
         };
+
         const parsed = (file: string, value: unknown) => ({ file, ok: true as const, value });
 
         const optional = assembleWorkflows(
@@ -125,6 +127,7 @@ describe("groups", () => {
             [parsed("site.yaml", { ...PROJECT, switches: { blog: false } })],
             {},
         );
+
         const refused = assembleWorkflows(
             [parsed("website-rebuild.yaml", required)],
             [parsed("site.yaml", { ...PROJECT, switches: { blog: false } })],

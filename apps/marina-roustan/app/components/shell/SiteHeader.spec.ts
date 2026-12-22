@@ -74,9 +74,11 @@ describe("site header", () => {
 
         await toggle.trigger("click");
         const menu = document.getElementById(toggle.attributes("aria-controls") ?? "");
+
         const close = [...(menu?.querySelectorAll("button") ?? [])].find(
             (button) => button.textContent?.trim() === "Cerrar",
         );
+
         close?.click();
         await nextTick();
 

@@ -54,6 +54,7 @@ const pureMethodOf = (fn: FunctionNode): string | undefined => {
     const call = fn.parent;
 
     if (call.type !== "CallExpression" || call.arguments[0] !== fn) return undefined;
+
     if (call.callee.type !== "MemberExpression" || call.callee.property.type !== "Identifier") {
         return undefined;
     }
@@ -70,6 +71,7 @@ const rootOf = (node: Node): Node => {
         case "TSAsExpression":
         case "TSSatisfiesExpression":
             return rootOf((node as unknown as { expression: Node }).expression);
+
         case "CallExpression": {
             const { callee } = node as Extract<Node, { type: "CallExpression" }>;
 
@@ -79,6 +81,7 @@ const rootOf = (node: Node): Node => {
                 ? rootOf(callee.object as Node)
                 : node;
         }
+
         default:
             return node;
     }

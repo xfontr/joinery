@@ -32,6 +32,7 @@ export const cached = <T>(key: string, fetch: () => T): T => {
                 fetchedAt: number;
                 data: T;
             };
+
             if (!isEmptyList(data) && Date.now() - fetchedAt < TTL_MS) return data;
         } catch {
             // Cache misses and corrupt data fall through to a live fetch.
@@ -41,6 +42,7 @@ export const cached = <T>(key: string, fetch: () => T): T => {
     const data = fetch();
     // An empty list here is usually a swallowed failure, and writing it would erase the offline fallback.
     if (!isEmptyList(data)) writeCache(key, data);
+
     return data;
 };
 

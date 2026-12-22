@@ -70,6 +70,7 @@ const mountPalette = async (typed = "", search?: ArticleSearch) => {
         await wrapper.find("input").setValue(typed);
         await vi.waitFor(() => expect(asked).toBe(true));
     }
+
     await flushPromises();
 
     return wrapper;

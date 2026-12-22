@@ -115,6 +115,7 @@ export const isCompleteLine = (line: string, columns: readonly string[] = COLUMN
 export const callerOf = (env: Record<string, string | undefined>): string => {
     if (env.AI_AGENT) return env.AI_AGENT.split("_")[0] || "agent";
     if (env.CLAUDECODE === "1") return "claude-code";
+
     return "human";
 };
 
@@ -122,6 +123,7 @@ export const callerOf = (env: Record<string, string | undefined>): string => {
 export const hookOf = (env: Record<string, string | undefined>): string => {
     const hook = env[HOOK_ENV];
     if (!hook) return "";
+
     return hook === "1" ? "hook" : label(hook);
 };
 
@@ -142,6 +144,7 @@ export const targetOf = (positionals: string[], projects: ReadonlySet<string>): 
 
 const flagName = (flag: string): string => {
     const [name = "", ...value] = flag.split("=");
+
     return value.length > 0 && VALUE_FLAGS.has(name) ? `${name}=${value.join("=")}` : name;
 };
 

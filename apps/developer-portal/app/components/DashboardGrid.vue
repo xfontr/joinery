@@ -154,6 +154,7 @@ const PRESS_SLOP_PX = 8;
 const { t } = useI18n();
 const toast = useToast();
 let warned = false;
+
 const warnUnsaved = () => {
     if (warned) return;
     warned = true;
@@ -189,6 +190,7 @@ const shown = computed(() =>
 );
 
 const byId = computed(() => new Map(widgets.map((widget) => [widget.id, widget])));
+
 const cards = computed(() =>
     shown.value.map((widget) => ({
         widget,
@@ -226,6 +228,7 @@ onLongPress(
     (event) => {
         const onWidget =
             event.target instanceof Element && event.target.closest("[data-widget-id]");
+
         if (editing.value || event.button !== 0 || !onWidget) return;
 
         pressed = true;

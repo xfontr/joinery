@@ -87,10 +87,13 @@ const PANEL = [
     "data-[state=open]:animate-panel-in",
     "data-[state=closed]:animate-panel-out",
 ].join(" ");
+
 const BRAND =
     "inline-flex min-h-11 items-center text-brand font-semibold tracking-brand text-highlighted";
+
 const LINK =
     "inline-flex min-h-11 items-center text-highlighted underline-offset-4 decoration-2 hover:underline";
+
 const MENU_LINK =
     "inline-flex min-h-11 items-center text-section-sm font-medium tracking-brand text-highlighted underline-offset-5 decoration-2 hover:underline";
 

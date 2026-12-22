@@ -10,6 +10,7 @@ interface Chunk {
 
 const build = (mode: { dev?: boolean; test?: boolean } = {}) => {
     const hooks: Record<string, (manifest: Record<string, Chunk>) => void> = {};
+
     const nuxt = {
         options: {
             ...mode,

@@ -22,6 +22,7 @@ export const main = ({ positionals }: Args): void => {
     if (!primary) throw new ExpectedError("git worktree list printed nothing.");
 
     const [requested] = positionals;
+
     if (!requested) {
         throw new ExpectedError(
             usage(linked.map(({ path }) => path).filter((path) => !isInstalled(path))),
@@ -41,6 +42,7 @@ export const main = ({ positionals }: Args): void => {
         ["nuxt-prepare", prepareNuxt],
     ] as const) {
         const { status, stdout, stderr } = run(target.path);
+
         if (status !== 0) {
             throw new ExpectedError(
                 [

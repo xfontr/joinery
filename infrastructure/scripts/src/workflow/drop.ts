@@ -42,6 +42,7 @@ export const drop = ({ positionals }: Args): void => {
             `Nothing was closed. Run it again with --yes to close ${close.length} tickets` +
                 (openKept ? "." : ` and the ${read.milestone} milestone.`),
         );
+
         return;
     }
 

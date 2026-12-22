@@ -14,6 +14,7 @@ const fileFor = (name: string): string =>
 
 const nameOf = (text: string): string | undefined => {
     const { name } = (parse(text) ?? {}) as { name?: unknown };
+
     return typeof name === "string" ? name : undefined;
 };
 

@@ -45,6 +45,7 @@ export const optionValue = (flags: ReadonlySet<string>, name: string): string | 
     const prefix = `${name}=`;
     for (const flag of flags)
         if (flag.startsWith(prefix)) return flag.slice(prefix.length) || undefined;
+
     return undefined;
 };
 
@@ -71,6 +72,7 @@ export const dispatch = <T>(
 
 export const invocation = (entry: string, cwd: string): string => {
     const path = relative(cwd, entry);
+
     return `node ${path && !path.startsWith("..") ? path : entry}`;
 };
 
@@ -83,6 +85,7 @@ export const report = (error: unknown): ErrorReport => {
 
     const stack = error instanceof Error ? (error.stack ?? error.message) : String(error);
     const detail = detailOf(error);
+
     // Node already appends stderr to an execFileSync error's message, and so to its stack.
     return {
         cancelled: false,
@@ -97,11 +100,13 @@ export const errorKindOf = (error: unknown): string => {
 
     if (typeof command === "string") return `${command}:${systemCode ?? "exit"}`;
     if (systemCode) return systemCode;
+
     return error instanceof Error ? error.name : typeof error;
 };
 
 export const endingOf = (error: unknown): Ending => {
     if (error instanceof CancelledError) return { outcome: "cancelled", error: "" };
     if (error instanceof ExpectedError) return { outcome: "refused", error: "" };
+
     return { outcome: "crash", error: errorKindOf(error) };
 };

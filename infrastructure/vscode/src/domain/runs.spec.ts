@@ -129,6 +129,7 @@ describe("runDescription", () => {
             list(session({ name: "#753 ship", startedAt: 0 })),
             MAIN,
         ).values();
+
         if (!run) throw new Error("no run parsed");
 
         expect(runDescription(run, 4 * 60_000)).toBe("working · unattended · 4m");

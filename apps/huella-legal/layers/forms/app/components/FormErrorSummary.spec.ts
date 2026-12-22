@@ -29,6 +29,7 @@ describe("form error summary", () => {
         const one = await mountSuspended(FormErrorSummary, {
             props: { errors: ERRORS.slice(0, 1) },
         });
+
         const two = await mountSuspended(FormErrorSummary, { props: { errors: ERRORS } });
 
         expect(one.get("[data-slot=title]").text()).toBe("one field");

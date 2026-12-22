@@ -37,6 +37,7 @@ const savedPlacements = (
 ): WidgetPlacement[] => {
     const entries: unknown[] =
         "widgets" in saved && Array.isArray(saved.widgets) ? saved.widgets : [];
+
     const widgets: WidgetPlacement[] = [];
 
     for (const entry of entries) {

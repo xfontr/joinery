@@ -54,6 +54,7 @@ const { data } = await useWorkflowTemplates();
 const templates = computed(() =>
     data.value.templates.map(({ id, title, summary }) => {
         const key = `agenticWorkflows.templates.items.${id}`;
+
         return { id, term: title, detail: te(key) ? t(key) : summary };
     }),
 );

@@ -60,6 +60,7 @@ describe("WorkflowLeft", () => {
         const blank = await mountSuspended(Left, {
             props: { blocks: [], selected: null, blank: true },
         });
+
         const done = await mountSuspended(Left, {
             props: { blocks: [], selected: null, blank: false },
         });

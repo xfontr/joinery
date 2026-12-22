@@ -17,6 +17,7 @@ export default defineEventHandler((event) => {
     const origin = getRequestHeader(event, "origin");
 
     if (origin && origin !== "null" && new URL(origin).host === host) return;
+
     if (origin) {
         throw createError({ statusCode: 403, statusMessage: "Cross-origin requests are refused." });
     }

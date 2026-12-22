@@ -28,6 +28,7 @@ const start = async () => {
     const plugin = (await import("./smoothScroll.client")).default as unknown as (
         app: ReturnType<typeof useNuxtApp>,
     ) => void;
+
     plugin(useNuxtApp());
 };
 

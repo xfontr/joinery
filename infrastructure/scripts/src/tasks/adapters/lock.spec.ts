@@ -17,6 +17,7 @@ const startProcess = async (script: string): Promise<number> => {
     const child = spawn(process.execPath, ["-e", "setInterval(() => {}, 1000)", script]);
     children.push(child);
     await new Promise((resolve) => child.once("spawn", resolve));
+
     return child.pid!;
 };
 

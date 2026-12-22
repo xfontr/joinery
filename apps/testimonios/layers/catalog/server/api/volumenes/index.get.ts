@@ -5,6 +5,7 @@ import { readAllPages } from "#layers/catalog/server/utils/readAllPages";
 
 export default defineEventHandler(async (event): Promise<Volumen[]> => {
     const content = useContent(event);
+
     const terms = await readAllPages((page) =>
         content.listTerms("volumen", { page, perPage: MAX_PER_PAGE }),
     );

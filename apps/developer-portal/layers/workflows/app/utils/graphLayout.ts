@@ -13,6 +13,7 @@ const smooth = (points: { x: number; y: number }[]): string => {
     if (!first || !last) return "";
 
     let path = `M${first.x},${first.y}`;
+
     for (let index = 0; index < rest.length - 1; index++) {
         const point = rest[index]!;
         const next = rest[index + 1]!;
@@ -46,10 +47,12 @@ export const graphLayout = (shown: CapabilityView[]) => {
 
     const links = shown.flatMap(({ id }) => {
         const own = needs.get(id)!;
+
         return own
             .filter((need) => !own.some((other) => other !== need && reaches(other, need)))
             .map((need) => [need, id] as const);
     });
+
     for (const [from, to] of links) graph.setEdge(from, to);
 
     runLayout(graph);
@@ -61,6 +64,7 @@ export const graphLayout = (shown: CapabilityView[]) => {
         height: label.height ?? 0,
         nodes: shown.map((capability) => {
             const node = graph.node(capability.id);
+
             return {
                 id: capability.id,
                 capability,

@@ -77,6 +77,7 @@ describe("FormChallenge", () => {
     it("resets the spent widget only once the post settles, failed or not", async () => {
         const { challenge, mint } = await setUp();
         const failure = new Error("403");
+
         const send = vi.fn(async () => {
             expect(reset).not.toHaveBeenCalled();
             throw failure;

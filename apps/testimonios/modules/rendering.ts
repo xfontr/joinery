@@ -19,15 +19,18 @@ const listContentRoutes = async (vendor: VendorConfig): Promise<string[]> => {
         vendor,
         new OfetchHttpClient(ofetch.create({ baseURL: vendor.baseURL })),
     );
+
     const slugs = (resource: (typeof TESTIMONIO_KINDS)[number] | "obra" | "pages") =>
         readAllPages((page) =>
             provider.listEntries(resource, { page, perPage: MAX_PER_PAGE }),
         ).then((entries) => entries.map(({ slug }) => slug));
+
     const testimonioRoutes = Promise.all(
         TESTIMONIO_KINDS.map(async (kind) =>
             (await slugs(kind)).map((slug) => `/${kind}/${slug}/`),
         ),
     );
+
     const [testimonios, obras, pages] = await Promise.all([
         testimonioRoutes,
         slugs("obra"),
@@ -63,6 +66,7 @@ export default defineNuxtModule({
                 const listed = new Set(config.prerender?.routes);
                 // The home reads content as well
                 listed.delete("/");
+
                 // A listed page's data is a file too, which the client asks for
                 const unlisted = (route: string): boolean =>
                     !listed.has(route.replace(/_payload\.json$/, ""));

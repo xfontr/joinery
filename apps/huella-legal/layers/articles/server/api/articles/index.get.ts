@@ -54,10 +54,12 @@ const toScope = async (
 
 export default defineEventHandler(async (event): Promise<ArticleListing> => {
     const query: ListingQuery = readQuery(event, listingQuerySchema, NOT_FOUND);
+
     const [summaries, matches] = await Promise.all([
         getArticleIndex(event),
         getSearchMatches(event, query.query),
     ]);
+
     const index = await withCommentCounts(event, summaries);
     const listing = toArticleListing(index, query, await toScope(event, query, index), matches);
 

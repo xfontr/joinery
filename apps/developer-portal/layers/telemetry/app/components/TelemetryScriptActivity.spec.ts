@@ -40,6 +40,7 @@ describe("TelemetryScriptActivity", () => {
             ...usage,
             scripts: { map: { ...map, durations: { runs: 8, medianMs: 137, p90Ms: 271 } } },
         };
+
         const wrapper = await mountSuspended(TelemetryScriptActivity, {
             props: { usage: timed },
             global,

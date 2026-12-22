@@ -51,6 +51,7 @@ const replyTo = ref<ReaderComment>();
 const sort = ref<"newest" | "oldest">("oldest");
 
 const sortable = computed<boolean>(() => (comments?.threads.length ?? 0) >= SORTABLE_FROM);
+
 const sortCopy = computed(() => ({
     label: t("commentsSection.sort.label"),
     newest: t("commentsSection.sort.newest"),
@@ -59,6 +60,7 @@ const sortCopy = computed(() => ({
 
 const threads = computed<CommentThread[]>(() => {
     const oldestFirst = comments?.threads ?? [];
+
     return sort.value === "newest" ? oldestFirst.toReversed() : oldestFirst;
 });
 

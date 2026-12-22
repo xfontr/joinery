@@ -9,8 +9,10 @@ const BUILT_IN = ["readme", "coverage", "deps", "issues"];
 /** The built-in tabs and the ones other layers register through `projectTabs`, with their rows. */
 const useProjectTabs = () => {
     const { t } = useI18n();
+
     const { projectTabs = {} }: { projectTabs?: Record<string, ProjectTab | undefined> } =
         useAppConfig();
+
     const registered = Object.entries(projectTabs)
         .filter((tab): tab is [string, ProjectTab] => tab[1] !== undefined)
         .map(([id, entry]) => ({
@@ -19,10 +21,12 @@ const useProjectTabs = () => {
             label: t(`projectTabs.${id}.label`),
             empty: t(`projectTabs.${id}.empty`),
         }));
+
     const all = [
         ...BUILT_IN.map((id) => ({ id, label: t(`project.tabs.${id}`) })),
         ...registered.map(({ id, label }) => ({ id, label })),
     ];
+
     const reads = registered.map((entry) =>
         useFetch<Record<string, ProjectTabRow[]>>(entry.rows, {
             key: `project-tab-${entry.id}`,
@@ -73,19 +77,23 @@ export const useProjectPage = () => {
 
     const route = useRoute("projects-name");
     const name = computed(() => String(route.params.name));
+
     const tab = computed(() =>
         all.some((item) => item.id === route.query.tab) ? String(route.query.tab) : "readme",
     );
 
     const projects = projectsArtifact()?.projects ?? [];
+
     const project = computed(() =>
         projects.find((candidate) => folderOf(candidate.root) === name.value),
     );
+
     const { coverage, outdated } = useProjectHealth(computed(() => project.value?.root));
 
     const extra = computed(() => {
         const index = registered.findIndex((entry) => entry.id === tab.value);
         const entry = registered[index];
+
         return entry ? { ...entry, items: extraRows[index]?.value[name.value] ?? [] } : null;
     });
 

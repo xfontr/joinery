@@ -27,6 +27,7 @@ export const matchPages = (term: string, items: CommandPaletteItem[]): CommandPa
 
     return items.filter((item) => {
         const text = `${item.label ?? ""} ${item.suffix ?? ""}`.toLowerCase();
+
         return words.every((word) => text.includes(word));
     });
 };
@@ -48,6 +49,7 @@ export const searchGroups = (
         .flatMap((app) => app.entries)
         .flatMap((entry) => {
             const pattern = RECORDS[entry.key];
+
             return pattern
                 ? [{ id: entry.key, label: entry.label, icon: entry.icon, to: entry.to, pattern }]
                 : [];
@@ -63,6 +65,7 @@ export const searchGroups = (
         const owner = owners
             .map((candidate) => ({ ...candidate, record: candidate.pattern.exec(path)?.[1] }))
             .find(({ record }) => record !== undefined);
+
         const id = owner?.id ?? WIKI.id;
         const to = owner ? `${owner.to}/${owner.record}` : `${WIKI.to}${path}`;
 

@@ -25,6 +25,7 @@ const useMenuSections = () => {
     const route = useRoute();
 
     const holds = (row: MenuRow): boolean => row.to === route.fullPath || row.to === route.path;
+
     const toItem = (row: MenuRow): NavigationMenuItem => ({
         label: menuLabel(row, t),
         icon: row.icon,
@@ -55,6 +56,7 @@ export const useRailEntries = (
     /** Which app and page the rail unfolds for the current route; it changes only when they do. */
     const unfolded = computed(() => {
         const entry = here.value?.app.entries.find(unfoldsBelow);
+
         return `${here.value?.app.id ?? ""}/${entry?.key ?? ""}`;
     });
 

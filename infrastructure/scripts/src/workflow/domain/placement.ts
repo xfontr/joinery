@@ -3,6 +3,7 @@ import { CAPABILITY_LABEL_PREFIX, type Snapshot, type SnapshotIssue } from "./sn
 
 const isDone = (issues: SnapshotIssue[], id: string): boolean => {
     const tickets = issues.filter((issue) => issue.caps.includes(id));
+
     return tickets.length > 0 && tickets.every((issue) => issue.state === "closed");
 };
 
@@ -18,8 +19,10 @@ const whyUnplaced = (map: WorkflowMap, issue: SnapshotIssue): string | null => {
 
     const off = issue.caps.every((cap) => {
         const block = known.get(cap);
+
         return !block || !map.isOn(block);
     });
+
     if (issue.state === "open" && off) return "its capability is switched off";
 
     return null;

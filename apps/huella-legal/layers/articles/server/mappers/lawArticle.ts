@@ -28,6 +28,7 @@ export const toLawArticle = (
     const texts = current.element.children.filter(
         (node): node is Element => node.type === "element" && node.tagName === "p",
     );
+
     const heading = texts.find((node) => hasClass(node, "articulo"));
 
     return {

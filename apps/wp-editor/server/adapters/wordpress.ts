@@ -86,11 +86,13 @@ export const createWordPress = ({
     applicationPassword,
 }: WordPressCredentials) => {
     const credentials = Buffer.from(`${username}:${applicationPassword}`).toString("base64");
+
     const api = ofetch.create({
         baseURL: `${siteRoot(baseURL)}/wp-json/wp/v2`,
         headers: { Authorization: `Basic ${credentials}` },
         timeout: TIMEOUT_MS,
     });
+
     const edit = { context: "edit", _embed: "author,wp:featuredmedia" };
 
     return {
@@ -103,6 +105,7 @@ export const createWordPress = ({
 
             const first = await fetchPage(1);
             const pages = Number(first.headers.get("x-wp-totalpages") ?? 1);
+
             const rest = await Promise.all(
                 Array.from({ length: Math.max(pages - 1, 0) }, (_, index) =>
                     pageSlot(() => fetchPage(index + 2)),

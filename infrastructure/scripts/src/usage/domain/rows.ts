@@ -6,9 +6,11 @@ export const currentLine = (log: Log, line: string): string | undefined => {
     if (!log.previous || !isCompleteLine(line, log.previous.columns)) return undefined;
 
     const cells = line.split(",");
+
     const old = Object.fromEntries(
         log.previous.columns.map((column, i) => [column, cells[i] ?? ""]),
     );
+
     return lineOf(log.columns, log.previous.upgrade(old));
 };
 
@@ -22,5 +24,6 @@ export const upgradedLog = (log: Log, text: string): string | undefined => {
     if (header !== log.previous?.columns.join(",")) return undefined;
 
     const rows = lines.flatMap((line) => currentLine(log, line) ?? []);
+
     return `${[log.columns.join(","), ...rows].join("\n")}\n`;
 };

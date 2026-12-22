@@ -29,6 +29,7 @@ export const startNodeTelemetry = ({
     app,
 }: NodeTelemetryConfig): NodeTracerProvider => {
     const credentials = Buffer.from(`${instanceId}:${token}`).toString("base64");
+
     const provider = new NodeTracerProvider({
         resource: defaultResource().merge(
             resourceFromAttributes({

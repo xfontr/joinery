@@ -73,6 +73,7 @@ export const readManifests = (): { path: string; manifest: unknown }[] =>
 /** The baseline package's files, package-relative and without generated output. */
 export const readBaselineFiles = (): string[] => {
     const root = at("packages", "nuxt");
+
     return existsSync(root) ? filesUnder(root, root, [], GENERATED) : [];
 };
 
@@ -92,9 +93,11 @@ export const readNuxtSources = (): NuxtSources[] =>
         .filter((project) => existsSync(at(project, "nuxt.config.ts")))
         .map((app) => {
             const root = at(app);
+
             const files = filesUnder(root, root, [], GENERATED)
                 .filter((path) => /\.(?:ts|vue)$/.test(path))
                 .map((path) => ({ path, text: readFileSync(join(root, path), "utf8") }));
+
             return { app, files };
         });
 

@@ -40,6 +40,7 @@ describe("toArticleSearch", () => {
 describe("toSuggestedSubjects", () => {
     it("suggests the four subjects with the most publications, most first", () => {
         const extra = [fakeTerm(), fakeTerm()];
+
         const index = [
             ...summaries(1, PENAL),
             ...summaries(3, CIVIL),

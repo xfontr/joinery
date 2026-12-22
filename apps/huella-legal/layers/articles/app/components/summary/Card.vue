@@ -108,6 +108,7 @@ const VARIANTS = {
 const ui = computed<Recipe>(() => VARIANTS[variant]);
 const authors = computed(() => bylineAuthors(article.authors));
 const imageHeight = computed(() => coverHeight(article.image?.width, ui.value.ratio));
+
 const comments = computed(() =>
     article.commentCount
         ? {

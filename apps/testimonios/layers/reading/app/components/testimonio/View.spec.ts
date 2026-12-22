@@ -92,6 +92,7 @@ describe("testimonio view", () => {
     it("shows the portrait in the file the home's wall and the grids reuse, so a face stays one file in the deploy", async () => {
         const portrait = { ...TESTIMONIO.portrait!, src: `${UPLOADS}/daura.jpg` };
         const person = { name: TESTIMONIO.name, portrait };
+
         const [page, wall, grid] = await Promise.all([
             mount({ portrait }),
             mountSuspended(Portada, { props: { people: [person] } }),

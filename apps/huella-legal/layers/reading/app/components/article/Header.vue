@@ -53,6 +53,7 @@ const { t } = useI18n();
 
 const breadcrumb = computed<BreadcrumbItem[]>(() => {
     const { category } = article;
+
     const items: BreadcrumbItem[] = [
         { label: t("article.breadcrumb.home"), to: { name: "index" } },
         { label: t("article.breadcrumb.publications"), to: { name: "publications" } },

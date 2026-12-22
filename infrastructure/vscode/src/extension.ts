@@ -45,7 +45,9 @@ class Tree implements vscode.TreeDataProvider<Node> {
         const open = node.expanded
             ? vscode.TreeItemCollapsibleState.Expanded
             : vscode.TreeItemCollapsibleState.Collapsed;
+
         const state = node.children.length === 0 ? vscode.TreeItemCollapsibleState.None : open;
+
         const item = new vscode.TreeItem(
             node.bold ? { label: node.label, highlights: [[0, node.label.length]] } : node.label,
             state,
@@ -54,13 +56,16 @@ class Tree implements vscode.TreeDataProvider<Node> {
         item.id = node.id;
         item.description = node.description;
         item.tooltip = [node.label, node.description].filter(Boolean).join("\n");
+
         if (node.icon) {
             item.iconPath = new vscode.ThemeIcon(
                 node.icon.name,
                 node.icon.color ? new vscode.ThemeColor(node.icon.color) : undefined,
             );
         }
+
         item.contextValue = node.contextValue;
+
         if (node.unread && node.run) {
             item.resourceUri = vscode.Uri.from({
                 scheme: UNREAD_SCHEME,
@@ -76,6 +81,7 @@ const loadProjects = async (root: string): Promise<ProjectState[]> =>
     Promise.all(
         projectIds(root).map(async (id): Promise<ProjectState> => {
             const report = await workflowNext(root, id);
+
             return "problem" in report ? { id, problem: report.problem } : { id, report };
         }),
     );
@@ -93,6 +99,7 @@ const unreadDot: vscode.FileDecorationProvider = {
 
 const settings = (): { claude: string; maxRuns: number } => {
     const config = vscode.workspace.getConfiguration("joinery");
+
     return {
         claude: config.get<string>("claudePath") || "claude",
         maxRuns: config.get<number>("maxRuns") ?? 1,
@@ -101,9 +108,11 @@ const settings = (): { claude: string; maxRuns: number } => {
 
 const attachTerminal = (run: Run): void => {
     const name = `#${run.ticket}`;
+
     const open = vscode.window.terminals.find(
         (terminal) => terminal.name === name && terminal.exitStatus === undefined,
     );
+
     const terminal =
         open ??
         vscode.window.createTerminal({
@@ -112,6 +121,7 @@ const attachTerminal = (run: Run): void => {
             shellPath: settings().claude,
             shellArgs: ["attach", run.sessionId],
         });
+
     terminal.show();
 };
 
@@ -124,13 +134,16 @@ const steps = async (title: string, list: [string, () => Promise<Outcome>][]): P
                 progress.report({ message: label });
                 // eslint-disable-next-line no-await-in-loop -- each step needs the one before it
                 const outcome = await step();
+
                 if (!outcome.ok) {
                     void vscode.window.showErrorMessage(
                         `${title}: ${label} failed: ${outcome.problem}`,
                     );
+
                     return false;
                 }
             }
+
             return true;
         },
     );
@@ -141,6 +154,7 @@ const createStatusItems = () => {
         vscode.StatusBarAlignment.Left,
         100,
     );
+
     const runsItem = vscode.window.createStatusBarItem(
         "joinery.runs",
         vscode.StatusBarAlignment.Left,
@@ -165,11 +179,13 @@ const underRunLimit = async (number: number, live: Live): Promise<boolean> => {
 
     const anyway = "Run anyway";
     const runs = working === 1 ? "1 unattended run is" : `${working} unattended runs are`;
+
     const answer = await vscode.window.showWarningMessage(
         `#${number} not started: ${runs} already going and joinery.maxRuns is ${maxRuns}. Run it anyway?`,
         { modal: true },
         anyway,
     );
+
     return answer === anyway;
 };
 
@@ -184,21 +200,25 @@ const startTicket = async (
 ): Promise<boolean> => {
     const main = await mainCheckout(root);
     const path = worktreePath(main, number, title);
+
     const make: [string, () => Promise<Outcome>][] = existsSync(path)
         ? []
         : [
               ["git worktree add", () => addWorktree(main, path)],
               ["pnpm worktree:prepare", () => prepareWorktree(main, path)],
           ];
+
     const started = await steps(unattended ? `Running #${number}` : `Picking #${number}`, [
         ...make,
         ["claude --bg", () => startRun(settings().claude, path, number, unattended)],
     ]);
+
     if (!started || unattended) return started;
 
     await vscode.commands.executeCommand("vscode.openFolder", vscode.Uri.file(path), {
         forceNewWindow: true,
     });
+
     return false;
 };
 
@@ -206,8 +226,10 @@ const startTicket = async (
 const openRun = async (root: string, run: Run): Promise<void> => {
     if (canonical(run.cwd) === canonical(root)) {
         attachTerminal(run);
+
         return;
     }
+
     await vscode.commands.executeCommand("vscode.openFolder", vscode.Uri.file(run.cwd), {
         forceNewWindow: true,
     });
@@ -218,6 +240,7 @@ const showBrief = async (root: string, number: number): Promise<void> => {
         { location: vscode.ProgressLocation.Window, title: `Reading #${number}` },
         () => issueBrief(root, number),
     );
+
     const document = await vscode.workspace.openTextDocument({ content, language: "markdown" });
     await vscode.window.showTextDocument(document, { preview: true });
 };
@@ -313,9 +336,11 @@ const loadRuns = async (session: Session): Promise<void> => {
 
 const refresh = async (session: Session): Promise<void> => {
     const { root, panel } = session;
+
     if (!root || projectIds(root).length === 0) {
         panel.nowView.message = "Open the monorepo to see its workflows.";
         panel.projectsView.message = panel.nowView.message;
+
         return;
     }
 
@@ -359,9 +384,11 @@ const commands = (session: Session): vscode.Disposable[] => [
         if (!root || !node.block) return;
 
         const { project, ids } = node.block;
+
         const filed = await steps(`Filing ${ids.join(" + ")}`, [
             ["pnpm workflow:file", () => fileBlocks(root, project, ids)],
         ]);
+
         if (filed) await refresh(session);
     }),
     vscode.commands.registerCommand("joinery.openIssue", async (node: Node) => {
@@ -384,6 +411,7 @@ export const activate = (context: vscode.ExtensionContext): void => {
         attached: false,
         poll: undefined,
     };
+
     const { nowView, projectsView, ticketItem, runsItem } = session.panel;
 
     context.subscriptions.push(

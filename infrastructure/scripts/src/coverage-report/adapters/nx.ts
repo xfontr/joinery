@@ -21,10 +21,12 @@ const nx = (args: string[]): Promise<string> =>
         const directory = mkdtempSync(join(tmpdir(), "coverage-report-nx-"));
         const output = join(directory, "project.json");
         const file = openSync(output, "w");
+
         const child = spawn(process.execPath, [nxPath, ...args], {
             env: { ...process.env, PATH },
             stdio: ["ignore", file, "pipe"],
         });
+
         let stderr = "";
 
         child.stderr?.on("data", (chunk: Buffer) => {
@@ -38,8 +40,10 @@ const nx = (args: string[]): Promise<string> =>
 
             if (code !== 0) {
                 reject(new Error(stderr.trim() || `nx ${args.join(" ")} exited with ${code}`));
+
                 return;
             }
+
             resolve(stdout);
         });
     });
@@ -51,6 +55,7 @@ export const projectsWithCoverage = async (): Promise<ProjectTarget[]> => {
 
     // One Nx boot at a time: a dozen at once is the load the one-heavy-command rule forbids
     const projects: ProjectTarget[] = [];
+
     for (const name of names) {
         // eslint-disable-next-line no-await-in-loop -- sequential on purpose, see above
         const project = JSON.parse(await nx(["show", "project", name, "--json"])) as NxProject;
@@ -60,5 +65,6 @@ export const projectsWithCoverage = async (): Promise<ProjectTarget[]> => {
             outputs: project.targets[TARGET]?.outputs ?? [],
         });
     }
+
     return projects;
 };

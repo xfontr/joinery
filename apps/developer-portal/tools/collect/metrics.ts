@@ -32,6 +32,7 @@ const latestTag = async (name: string): Promise<string | null> => {
 /** `nx.json`'s `release.projects`: roots or names that `nx release` versions, so they owe a first release. */
 const releaseProjects = async (): Promise<string[]> => {
     const raw = await readFile(resolve(WORKSPACE_ROOT, "nx.json"), "utf8").catch(ifMissing("{}"));
+
     const projects =
         (JSON.parse(raw) as { release?: { projects?: string | string[] } }).release?.projects ?? [];
 
@@ -138,9 +139,11 @@ export const collectMetrics = async (
     const subjects = (await git(["log", "--no-merges", "--format=%s", "-100"]))
         .split("\n")
         .filter(Boolean);
+
     const conforming = subjects.filter((subject) => CONVENTIONAL.test(subject));
 
     const release = await tryRun(commitsSinceRelease);
+
     const [commit, branch] = await Promise.all([
         git(["rev-parse", "--short", "HEAD"]).then((out) => out.trim()),
         git(["rev-parse", "--abbrev-ref", "HEAD"]).then((out) => out.trim()),

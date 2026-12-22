@@ -40,6 +40,7 @@ const link = (path: string): string => `[\`${path}\`](../${path})`;
 
 const row = (capability: Capability, docs: Doc[]): string => {
     const explains = documentedBy(capability, docs);
+
     return `| \`${capability.invocation}\` | ${link(capability.source)} | ${explains ? link(explains) : "—"} |`;
 };
 

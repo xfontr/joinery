@@ -43,6 +43,7 @@ describe("translationsKey", () => {
             project: "a/b?c",
             options: { token: "t" },
         };
+
         const key = translationsKey(vendor, "en-GB");
 
         expect(key).toMatch(/^\w+$/);

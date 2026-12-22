@@ -17,10 +17,12 @@ const NOT_FOUND = "Search not found";
 
 export default defineEventHandler(async (event): Promise<ArticleSearch> => {
     const { query, page } = readQuery(event, searchQuerySchema, NOT_FOUND);
+
     const [index, matches] = await Promise.all([
         getArticleIndex(event),
         getSearchMatches(event, query),
     ]);
+
     const listing = toArticleListing(index, { query, page, sort: "newest" }, undefined, matches);
 
     if (page > listing.totalPages)

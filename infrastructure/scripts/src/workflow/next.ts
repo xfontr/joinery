@@ -21,11 +21,13 @@ export const next = ({ positionals }: Args): void => {
 
     if (flag("json")) {
         const titles = new Map(map.blocks.map((block) => [block.id, block.title]));
+
         const blocks = fileable.map((ids) =>
             ids.map((block) => ({ id: block, title: titles.get(block) ?? block })),
         );
 
         process.stdout.write(`${JSON.stringify(nextReport(id, read.milestone, blocks, issues))}\n`);
+
         return;
     }
 
@@ -41,6 +43,7 @@ export const next = ({ positionals }: Args): void => {
 
     if (lines.length === 0) {
         out.success(`${id}: nothing open in ${read.milestone}.`);
+
         return;
     }
 

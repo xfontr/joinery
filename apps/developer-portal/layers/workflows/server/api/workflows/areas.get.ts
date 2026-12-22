@@ -5,6 +5,7 @@ import { loadWorkflows } from "#layers/workflows/server/utils/workflows.ts";
 /** Each project folder's workflows, for the tab this layer adds to the catalog's project pages. */
 export default defineEventHandler(async () => {
     const { projects } = await loadWorkflows();
+
     const byArea: Record<
         string,
         { id: string; title: string; to: string; percent: number; done: number; left: number }[]

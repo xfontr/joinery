@@ -78,6 +78,7 @@ const pickProject = async (): Promise<Picked<Project>> => {
                 ? "No cached projects to fall back to — run pick again once you're back online."
                 : PROJECT_SCOPE_HINT,
         );
+
         return { value: undefined, offline, only: false };
     }
 
@@ -106,6 +107,7 @@ const pickIssue = async (
     );
 
     let issues: Issue[];
+
     try {
         issues = listIssues(project.title, knownOffline);
     } catch {
@@ -179,6 +181,7 @@ const resumeBranch = async (project: Project, issue: Issue): Promise<boolean> =>
             `Couldn't check out ${existing}: another worktree may hold it (\`git worktree list\`), or this tree has changes.`,
         );
     }
+
     claim(existing, issue, project);
 
     return true;
@@ -208,6 +211,7 @@ const boardFor = (title: string): Project | undefined => {
     const project = listProjects().find((candidate) => candidate.title === title);
     if (!project)
         out.warn(`No open board called "${title}" — the issue stays in its board column.`);
+
     return project;
 };
 
@@ -222,11 +226,13 @@ const refuseIfBlocked = (issue: number, flags: ReadonlySet<string>): void => {
 const newBranch = (thread: IssueThread, flags: ReadonlySet<string>): string => {
     const { number, labels } = thread;
     const type = optionValue(flags, "type") ?? branchTypeFor(labels);
+
     if (!type) {
         throw new ExpectedError(
             `#${number} is labelled ${labels.join(", ") || "nothing"}, which names no branch type — pass ${TYPE_HINT}.`,
         );
     }
+
     if (!isBranchType(type))
         throw new ExpectedError(`"${type}" isn't a branch type — pass ${TYPE_HINT}.`);
 
@@ -240,6 +246,7 @@ const newBranch = (thread: IssueThread, flags: ReadonlySet<string>): string => {
 
     const branch = branchName(type, areaFor(labels), number, title);
     developBranch(number, branch);
+
     return branch;
 };
 
@@ -250,6 +257,7 @@ const pickByNumber = (number: number, flags: ReadonlySet<string>): void => {
     const board = optionValue(flags, "project") ?? thread.boards[0]?.title;
 
     let branch = branchForIssue(number);
+
     if (branch) {
         checkout(branch);
         out.info(`Resumed the existing branch for #${number}.`);
@@ -263,11 +271,13 @@ const pickByNumber = (number: number, flags: ReadonlySet<string>): void => {
 
 export const pick = async ({ positionals, flags }: Args = NO_ARGS): Promise<void> => {
     const [requested] = positionals;
+
     if (requested) {
         const number = issueNumberFrom(requested);
         if (!number) throw new ExpectedError(`"${requested}" isn't an issue number or URL.`);
 
         pickByNumber(number, flags);
+
         return;
     }
 

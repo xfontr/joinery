@@ -55,6 +55,7 @@ const resolve = (specifier: string, from: string, known: Set<string>): string | 
     }
 
     if (base === undefined) return undefined;
+
     return [base, `${base}.ts`, `${base}/index.ts`].find((candidate) => known.has(candidate));
 };
 
@@ -63,9 +64,11 @@ const codeOf = ({ path, text }: SourceFile): string[] => {
     if (!path.endsWith(".vue")) return [text];
 
     const { descriptor } = parseSfc(text, { filename: path });
+
     const scripts = [descriptor.script, descriptor.scriptSetup].map(
         (block) => block?.content ?? "",
     );
+
     const template = descriptor.template
         ? compileTemplate({ source: descriptor.template.content, filename: path, id: path }).code
         : "";
@@ -78,6 +81,7 @@ const sourceOf = (code: string): ts.SourceFile =>
 
 const identifiersIn = (file: SourceFile): Set<string> => {
     const names = new Set<string>();
+
     const visit = (node: ts.Node): void => {
         if (ts.isIdentifier(node)) names.add(node.text);
         ts.forEachChild(node, visit);
@@ -116,6 +120,7 @@ const exportedNames = (text: string): string[] =>
 const importersOf = (files: SourceFile[], shared: SourceFile[]): Map<string, Set<string>> => {
     const known = new Set(files.map(({ path }) => path));
     const importers = new Map(shared.map(({ path }) => [path, new Set<string>()]));
+
     const autoImported = shared
         .filter(({ path }) => AUTO_IMPORTED.test(path))
         .map(({ path, text }) => ({
@@ -132,6 +137,7 @@ const importersOf = (files: SourceFile[], shared: SourceFile[]): Map<string, Set
         }
 
         const identifiers = identifiersIn(file);
+
         for (const { path, names } of autoImported) {
             if (path !== file.path && names.some((name) => identifiers.has(name)))
                 importers.get(path)?.add(file.path);
@@ -151,6 +157,7 @@ const sidesOf = (
 
     for (const importer of importers.get(path) ?? []) {
         const role = roleOf(importer);
+
         if (role === "shared") {
             if (!seen.has(importer))
                 sidesOf(importer, importers, seen).forEach((s) => sides.add(s));
@@ -179,6 +186,7 @@ export const oneSidedShared = ({ app, files }: NuxtSources): Finding[] => {
 
     return shared.flatMap(({ path }) => {
         const sides = [...sidesOf(path, importers)];
+
         return sides.length === 1 ? [oneSidedFinding(`${app}/${path}`, sides[0]!)] : [];
     });
 };

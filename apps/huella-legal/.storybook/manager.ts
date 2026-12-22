@@ -45,6 +45,7 @@ const retitle = () => {
         document.title === "Storybook"
             ? BRAND
             : document.title.replace(/⋅ Storybook$/, `⋅ ${BRAND}`);
+
     if (title === document.title) return;
     document.title = title;
 };

@@ -148,6 +148,7 @@ describe("OfetchHttpClient", () => {
             const error = Object.assign(fetchError(400), {
                 data: { code: "rest_post_invalid_page_number" },
             });
+
             const { $fetch } = createFailingFetch(error);
 
             await expect(

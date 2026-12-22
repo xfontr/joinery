@@ -89,6 +89,7 @@ const focusError = (list: readonly FormErrorWithId[]): Promise<void> =>
 
 const fail = (list: FormErrorWithId[]): Promise<void> => {
     onError(list);
+
     return focusError(list);
 };
 

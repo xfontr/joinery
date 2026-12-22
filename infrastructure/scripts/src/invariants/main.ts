@@ -27,6 +27,7 @@ import { misnamedWorkflow } from "./domain/workflows.ts";
 
 const versionOf = (manifest: unknown): string | undefined => {
     const version = (manifest as { version?: unknown } | undefined)?.version;
+
     return typeof version === "string" ? version : undefined;
 };
 

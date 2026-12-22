@@ -14,6 +14,7 @@ const WORKFLOWS_DIR = "data/workflows";
 /** Dated reports only — `README.md` and `TEMPLATE.md` are the furniture around them. */
 const readDated = async (dir: string): Promise<{ file: string; source: string }[]> => {
     const entries = await readdir(resolve(WORKSPACE_ROOT, dir)).catch(ifMissing<string[]>([]));
+
     const files = entries
         .filter((entry) => /^\d{4}-.+\.md$/.test(entry))
         .sort((a, b) => a.localeCompare(b));

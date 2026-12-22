@@ -7,6 +7,7 @@ describe("DiffPreview", () => {
         const wrapper = await mountSuspended(DiffPreview, {
             props: { before: "<p>Hola mundo</p>", after: "<p>Hola gente</p>" },
         });
+
         const doc = (title: string) =>
             wrapper.find(`iframe[title="${title}"]`).attributes("srcdoc");
 

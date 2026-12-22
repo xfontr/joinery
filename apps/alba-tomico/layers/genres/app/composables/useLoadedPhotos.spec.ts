@@ -13,6 +13,7 @@ const PHOTO = {
     height: 800,
     featured: true,
 } satisfies Photo;
+
 const SIZES = "xs:100vw tablet:100vw desktop:100vw";
 
 describe("useLoadedPhotos", () => {
@@ -23,11 +24,13 @@ describe("useLoadedPhotos", () => {
             this: HTMLImageElement,
         ) {
             preloaded.push(this.srcset);
+
             return Promise.resolve();
         });
 
         await withSetup(() => useLoadedPhotos([PHOTO], SIZES));
         await flushPromises();
+
         const shown = (await mountSuspended(GenresPhoto, { props: { photo: PHOTO, sizes: SIZES } }))
             .find("img")
             .attributes("srcset");

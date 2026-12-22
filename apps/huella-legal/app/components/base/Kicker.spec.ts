@@ -8,6 +8,7 @@ describe("kicker", () => {
             props: { to: "/areas/penal" },
             slots: { default: () => "Derecho penal" },
         });
+
         const plain = await mountSuspended(Kicker, { slots: { default: () => "Derecho penal" } });
 
         expect(linked.find("a").attributes("href")).toBe("/areas/penal");

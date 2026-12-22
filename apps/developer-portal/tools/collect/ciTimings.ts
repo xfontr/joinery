@@ -27,12 +27,14 @@ export const stepLabel = (name: string): string | undefined => {
     if (!command) return undefined;
 
     const targets = / -t (.+)$/.exec(command)?.[1];
+
     return targets ? `nx ${targets}` : command;
 };
 
 export const summarizeCi = (runs: GhJob[][]): CiTimings => {
     const jobs: Record<string, number[]> = {};
     const steps: Record<string, number[]> = {};
+
     const add = (lists: Record<string, number[]>, key: string, ms: number | undefined): void => {
         if (ms !== undefined) lists[key] = [...(lists[key] ?? []), ms];
     };
@@ -40,6 +42,7 @@ export const summarizeCi = (runs: GhJob[][]): CiTimings => {
     for (const job of runs.flat()) {
         if (job.steps.length === 0) continue;
         add(jobs, job.name, msOf(job));
+
         for (const step of job.steps) {
             const label = stepLabel(step.name);
             if (label && step.conclusion === "success") add(steps, label, msOf(step));
@@ -72,6 +75,7 @@ export const collectCiTimings = async (): Promise<CiTimings | null> => {
                 const view = JSON.parse(
                     await run("gh", ["run", "view", String(databaseId), "--json", "jobs"]),
                 ) as { jobs: GhJob[] };
+
                 return view.jobs;
             }),
         );

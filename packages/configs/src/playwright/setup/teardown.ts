@@ -6,6 +6,7 @@ import { SERVER_CONSOLE_ENV } from "./server.ts";
 const teardown = (config: FullConfig) => {
     const path = config.webServer?.env?.[SERVER_CONSOLE_ENV];
     if (!path) return;
+
     if (!existsSync(path)) {
         throw new Error(
             "The server never recorded its console: call recordServerConsole() in its preload",

@@ -12,6 +12,7 @@ const apply = (plan: ReturnType<typeof setupPlan>, write: boolean): void => {
         if (write) createMilestone(plan.milestone);
         out.info(`${verb} milestone ${plan.milestone}`);
     }
+
     for (const label of plan.labels) {
         if (write) createLabel(label);
         out.info(`${verb} label ${label}`);
@@ -29,10 +30,12 @@ export const setup = ({ positionals }: Args): void => {
         milestone: milestoneExists(map.milestone),
         labels: labelNames(),
     });
+
     const write = flag("yes");
 
     if (plan.milestone === null && plan.labels.length === 0) {
         out.success(`${id}: the milestone and every label already exist.`);
+
         return;
     }
 
@@ -40,6 +43,7 @@ export const setup = ({ positionals }: Args): void => {
 
     if (!write) {
         out.note("Nothing was created. Run it again with --yes to create these.");
+
         return;
     }
 

@@ -42,9 +42,12 @@ type Raw = Record<string, unknown>;
 
 const record = (value: unknown): Raw =>
     value !== null && typeof value === "object" && !Array.isArray(value) ? (value as Raw) : {};
+
 const text = (value: unknown): string => (typeof value === "string" ? value : "");
+
 const texts = (value: unknown): string[] =>
     Array.isArray(value) ? value.filter((item): item is string => typeof item === "string") : [];
+
 const list = (value: unknown): unknown[] => (Array.isArray(value) ? value : []);
 
 const toBlock = (raw: unknown): Block => {
@@ -129,11 +132,13 @@ export const readMap = (template: unknown, project: unknown): WorkflowMap => {
 
     const switchedOn = (id: string, optional: boolean, fallback: boolean): boolean => {
         if (!optional) return true;
+
         return typeof switches[id] === "boolean" ? switches[id] : fallback;
     };
 
     const groupOn = (id: string | null): boolean => {
         const group = groups.find((candidate) => candidate.id === id);
+
         return group
             ? switchedOn(text(group.id), group.optional === true, group.default === true)
             : true;
@@ -145,7 +150,9 @@ export const readMap = (template: unknown, project: unknown): WorkflowMap => {
             withType(extra, list(record(template).types).map(record)),
         ),
     ].map(toBlock);
+
     const blocks = withStageNeeds(raw);
+
     const demanded = new Set(
         blocks
             .filter((block) => extras.has(block.id) && groupOn(block.group))
@@ -185,6 +192,7 @@ export const KIND_LABELS = { build: "enhancement", spike: "spike", owner: OWNER_
 const checklist = (criteria: string[]): string => {
     if (criteria.length === 0) return "";
     const items = criteria.map((line) => `- [ ] ${line}`).join("\n");
+
     return `**Acceptance criteria:**\n\n${items}`;
 };
 
@@ -200,12 +208,14 @@ const startFrom = ({ reuse }: Block): string => {
     const label = reuse ? REUSE_LABELS[reuse.plan] : undefined;
     if (!label) return "";
     const from = reuse?.from ? ` \`${reuse.from}\`` : "";
+
     return `**Start from:** ${label}${from}.`;
 };
 
 const lessonLine = ({ text, issues }: Block["lessons"][number]): string => {
     if (issues.length === 0) return `- ${text}`;
     const refs = issues.map((issue) => `#${issue}`).join(", ");
+
     return `- ${text} (${refs})`;
 };
 
@@ -270,12 +280,14 @@ const needsOf = (map: WorkflowMap, block: Block, seen: Set<string>): Block[] => 
 /** The drafts of a several-ticket block with no live ticket of the same title, left by a filing cut short. */
 const unfiledDrafts = (block: Block, issues: SnapshotIssue[]) => {
     const filed = new Set(liveTickets(issues, block.id).map(({ title }) => title));
+
     return block.tickets.filter(({ title }) => !filed.has(title));
 };
 
 /** A refusal when the block already has its tickets, unless it is filed alone and a draft is still missing. */
 const alreadyFiled = (block: Block, issues: SnapshotIssue[], inside: Set<string>): Check | null => {
     const own = liveTickets(issues, block.id);
+
     const resumable =
         inside.size === 1 && block.tickets.length > 1 && unfiledDrafts(block, issues).length > 0;
 
@@ -348,6 +360,7 @@ export const planFiling = (map: WorkflowMap, issues: SnapshotIssue[], ids: strin
     }
 
     const links = [...blockedBy].sort((a, b) => a - b);
+
     const labels = (members: Block[]) => [
         ...members.map(({ id }) => `${CAPABILITY_LABEL_PREFIX}${id}`),
         ...(map.area ? [map.area] : []),
@@ -402,6 +415,7 @@ const inDependencyOrder = (group: Block[], needs: Map<string, string[]>): Block[
         const ready = left.findIndex(({ id }) =>
             (needs.get(id) ?? []).every((need) => !left.some((other) => other.id === need)),
         );
+
         order.push(...left.splice(Math.max(0, ready), 1));
     }
 
@@ -418,6 +432,7 @@ const ancestorsOf = (ids: string[], needs: Map<string, string[]>): Map<string, S
         if (cached) return cached;
 
         const found = new Set<string>();
+
         for (const need of needs.get(id) ?? []) {
             if (!known.has(need) || seen.has(need)) continue;
             found.add(need);
@@ -425,21 +440,25 @@ const ancestorsOf = (ids: string[], needs: Map<string, string[]>): Map<string, S
         }
 
         ancestors.set(id, found);
+
         return found;
     };
 
     for (const id of ids) walk(id, new Set([id]));
+
     return ancestors;
 };
 
 /** Whether every member would wait on exactly what the ticket waits on, so none inherits a wait. */
 const sharesWaits = (members: string[], ancestors: Map<string, Set<string>>): boolean => {
     const inside = new Set(members);
+
     const outside = (id: string) =>
         [...(ancestors.get(id) ?? [])]
             .filter((need) => !inside.has(need))
             .sort((a, b) => a.localeCompare(b))
             .join(",");
+
     const [first, ...rest] = members.map(outside);
 
     return rest.every((waits) => waits === first);
@@ -456,6 +475,7 @@ const pack = (
 
     for (const block of inDependencyOrder(group, needs)) {
         const weight = block.complexity ?? 0;
+
         const line = lines.find(
             ({ members, points }) =>
                 points + weight <= width && sharesWaits([...members, block.id], ancestors),
@@ -474,6 +494,7 @@ const pack = (
 
 const directNeeds = (blocks: Block[]): Map<string, string[]> => {
     const known = new Set(blocks.map(({ id }) => id));
+
     return new Map(
         blocks.map(({ id, dependsOn }) => [id, dependsOn.filter((need) => known.has(need))]),
     );
@@ -515,16 +536,19 @@ export const bundlesOf = (
         }
 
         levels.set(id, level);
+
         return level;
     };
 
     const keyOf = (block: Block): string => {
         if (block.kind === "owner") return `owner:${block.id}`;
         if (block.kind === "spike") return size === "fast" ? "spike" : `spike:${block.id}`;
+
         return `build:${block.stage}:${levelOf(block.id, new Set([block.id]))}`;
     };
 
     const groups = new Map<string, Block[]>();
+
     for (const block of pool) {
         const key = keyOf(block);
         groups.set(key, [...(groups.get(key) ?? []), block]);
@@ -550,12 +574,14 @@ export const toFile = (map: WorkflowMap, issues: SnapshotIssue[]): Block[] =>
  */
 export const bundleFor = (map: WorkflowMap, issues: SnapshotIssue[], id: string): string[] => {
     const pool = map.blocks.filter((block) => map.isOn(block) && !map.settled.has(block.id));
+
     const needs = new Map(
         pool.map((block) => [
             block.id,
             needsOf(map, block, new Set([block.id])).map((need) => need.id),
         ]),
     );
+
     const unfiled = new Set(toFile(map, issues).map((block) => block.id));
     const bundle = bundlesOf(pool, map.ticketSize, needs).find((ids) => ids.includes(id)) ?? [id];
 

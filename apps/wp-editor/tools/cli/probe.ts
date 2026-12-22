@@ -18,6 +18,7 @@ export const probe = async (wp: WordPress, print: (line: string) => void): Promi
     for (const { id, content } of posts) print(`   posts-${id}: ${kind(content.raw)}`);
 
     print("2. Revisions");
+
     try {
         const revisions = await wp.revisions("posts", posts[0]!.id);
         print(`   posts-${posts[0]!.id}: ${revisions.length} revisions`);
@@ -26,6 +27,7 @@ export const probe = async (wp: WordPress, print: (line: string) => void): Promi
     }
 
     print("3. Draft round-trip");
+
     const draft = await wp.create("posts", {
         title: "wp-editor probe",
         status: "draft",

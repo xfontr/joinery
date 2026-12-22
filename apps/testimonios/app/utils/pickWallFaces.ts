@@ -11,6 +11,7 @@ export const pickWallFaces = <T extends TestimonioSummary>(
 ): T[] => {
     const rank = featuredRank(chosen);
     const portrayed = testimonios.filter(({ portrait }) => portrait);
+
     const first = portrayed
         .flatMap((testimonio) => {
             const place = rank(testimonio.path);
@@ -19,6 +20,7 @@ export const pickWallFaces = <T extends TestimonioSummary>(
         })
         .sort((a, b) => a.place - b.place)
         .map(({ testimonio }) => testimonio);
+
     const picked = new Set(first);
     const rest = sortByVolume(portrayed.filter((testimonio) => !picked.has(testimonio)));
 

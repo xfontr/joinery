@@ -71,10 +71,12 @@ export const toArticleListing = (
     const words = normalizeText(query.query ?? "")
         .split(/\s+/)
         .filter(Boolean);
+
     const scoped = index.filter(
         (article) =>
             isInScope(article, scope) && (!words.length || isMatch(article, words, cmsMatches)),
     );
+
     const matches = query.format ? scoped.filter(({ format }) => format === query.format) : scoped;
     const sorted = query.sort === "oldest" ? oldestFirst(matches) : matches;
 

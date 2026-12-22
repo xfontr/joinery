@@ -115,6 +115,7 @@ const rows = computed(() => scriptRows(usage));
 const scripts = computed(() => scriptQuadrants(rows.value));
 const rules = computed(() => ruleQuadrants(usage.lint));
 const idle = computed(() => rows.value.filter((row) => row.runs === 0));
+
 const idleList = computed(() =>
     idle.value
         .map((row) => {

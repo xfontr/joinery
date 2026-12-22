@@ -31,6 +31,7 @@ const node = (root: string, links: Partial<ProjectNode> = {}): ProjectNode => ({
 
 const groups = (wrapper: VueWrapper) => {
     const cards = wrapper.findAll(".grid > *");
+
     return Object.fromEntries(
         cards.map((card) => [
             card.find("h3").text(),

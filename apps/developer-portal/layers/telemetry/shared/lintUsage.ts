@@ -26,10 +26,12 @@ const disabledOnLine = (line: string): string[] => {
     const match = [...line.matchAll(DIRECTIVE)].find(
         ({ index }) => !insideString(line.slice(0, index)),
     );
+
     if (!match) return [];
 
     const rest = line.slice(match.index + match[0].length);
     const [names = ""] = rest.split("--");
+
     return names
         .replace("*/", "")
         .split(",")
@@ -72,6 +74,7 @@ export const summarizeLint = (
     for (const rule of enabled) rules[rule] = emptyRule(true);
 
     let first: string | null = null;
+
     for (const record of records) {
         const { at, rule } = record;
         if (!at || !rule) continue;

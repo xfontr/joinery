@@ -13,12 +13,14 @@ const plainText = (markdown: string): string => {
         extensions: [gfm()],
         mdastExtensions: [gfmFromMarkdown()],
     });
+
     const blocks: string[] = [];
 
     visit(tree, (node) => {
         if (!TEXT_BLOCKS.has(node.type)) return undefined;
 
         blocks.push(toString(node, { includeHtml: false }));
+
         return SKIP;
     });
 

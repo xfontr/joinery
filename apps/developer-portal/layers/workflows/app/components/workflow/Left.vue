@@ -59,6 +59,7 @@ const { t } = useI18n();
 
 const groups = computed(() => {
     const byState = new Map<CapabilityState, CapabilityView[]>();
+
     for (const block of blocks) {
         byState.set(block.state, [...(byState.get(block.state) ?? []), block]);
     }
@@ -72,6 +73,7 @@ const groups = computed(() => {
 });
 
 const open = ref<Partial<Record<CapabilityState, boolean>>>({});
+
 const pick = (state: CapabilityState, capability: string) => {
     open.value[state] = false;
     emit("select", capability);

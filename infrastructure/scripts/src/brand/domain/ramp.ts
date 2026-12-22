@@ -18,6 +18,7 @@ export const ramp = (anchorHex: string): Ramp => {
     if (anchor === undefined) throw new Error(`"${anchorHex}" is not a colour.`);
 
     const lightness = anchor.l;
+
     const at = LIGHTNESS.reduce(
         (best, value, index) =>
             Math.abs(value - lightness) < Math.abs((LIGHTNESS[best] ?? 0) - lightness)
@@ -31,6 +32,7 @@ export const ramp = (anchorHex: string): Ramp => {
 
         const side = index < at ? at : LIGHTNESS.length - 1 - at;
         const distance = Math.abs(index - at) / side;
+
         const colour = toSrgb({
             mode: "oklch",
             l: LIGHTNESS[index] ?? lightness,

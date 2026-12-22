@@ -29,6 +29,7 @@ const current = (wrapper: VueWrapper) =>
 beforeEach(() => {
     observers.length = 0;
     vi.stubGlobal("IntersectionObserver", FakeObserver);
+
     for (const id of RULES) {
         const section = document.createElement("section");
         section.id = id;

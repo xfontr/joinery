@@ -65,6 +65,7 @@ export default defineNuxtModule<ModuleOptions>({
         const needI18n = I18N_FEATURES.filter(
             (key) => options[key] !== undefined && options[key] !== false,
         );
+
         if (needI18n.length > 0 && !hasNuxtModule("@nuxtjs/i18n", nuxt)) {
             throw new Error(
                 `joinery: ${needI18n.join(", ")} read \`$i18n\`, so list "@nuxtjs/i18n" before "@joinery/nuxt" in modules.`,

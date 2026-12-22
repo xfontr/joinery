@@ -8,6 +8,7 @@ const isBlocker = (value: unknown): value is Raw & { number: number } =>
 const readIssue = (reader: Reader, raw: unknown, where: string): SnapshotIssue | null => {
     if (!isRecord(raw) || typeof raw.number !== "number") {
         reader.problems.push(`${where} holds an issue without a number`);
+
         return null;
     }
 
@@ -15,6 +16,7 @@ const readIssue = (reader: Reader, raw: unknown, where: string): SnapshotIssue |
 
     if (raw.state !== "open" && raw.state !== "closed") {
         reader.problems.push(`${at} has no \`state\` of open or closed`);
+
         return null;
     }
 

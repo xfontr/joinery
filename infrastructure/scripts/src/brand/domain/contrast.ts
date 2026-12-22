@@ -20,6 +20,7 @@ export const resolve = (map: Map<string, string>, name: string, seen: string[] =
     if (seen.includes(name)) throw new ExpectedError(`${[...seen, name].join(" → ")} is a cycle.`);
 
     const value = map.get(name);
+
     if (value === undefined) {
         const from = seen.at(-1);
         throw new ExpectedError(
@@ -30,6 +31,7 @@ export const resolve = (map: Map<string, string>, name: string, seen: string[] =
     }
 
     const reference = VAR.exec(value.trim())?.[1];
+
     return reference === undefined ? value.trim() : resolve(map, reference, [...seen, name]);
 };
 
@@ -60,6 +62,7 @@ export const pairs = (map: Map<string, string>): Pair[] => {
 const tokenOf = (map: Map<string, string>, name: string): string => {
     const value = (map.get(name) ?? "").trim();
     const reference = VAR.exec(value)?.[1];
+
     return reference === undefined ? value : reference.replace(/^--color-/, "");
 };
 
@@ -67,6 +70,7 @@ const colourOf = (map: Map<string, string>, name: string): string => {
     const value = resolve(map, name);
     if (parse(value) === undefined)
         throw new ExpectedError(`${name} resolves to "${value}", not a colour.`);
+
     return value;
 };
 

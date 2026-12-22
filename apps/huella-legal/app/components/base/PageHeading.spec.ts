@@ -7,6 +7,7 @@ const props = { kicker: "Área · 12 publicaciones", title: "Derecho penal" };
 describe("page heading", () => {
     it("draws no empty paragraph when there is no lead", async () => {
         const bare = await mountSuspended(PageHeading, { props });
+
         const led = await mountSuspended(PageHeading, {
             props: { ...props, lead: "Teoría del delito." },
         });

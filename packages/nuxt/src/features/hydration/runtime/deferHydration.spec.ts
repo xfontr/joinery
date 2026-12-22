@@ -9,6 +9,7 @@ vi.mock("nitropack/runtime", () => ({ defineNitroPlugin: (plugin: unknown) => pl
 const plugin = (await import("./deferHydration")).default as unknown as (nitroApp: unknown) => void;
 
 const ENTRY = "/_nuxt/entry.js";
+
 const UNTOUCHED = [
     '<script type="importmap">{"imports":{"#entry":"/_nuxt/entry.js"}}</script>',
     '<link rel="stylesheet" href="/_nuxt/entry.css" crossorigin>',
@@ -45,6 +46,7 @@ const runInBrowser = (head: string) => {
     const source = /<script>([\s\S]*?)<\/script>/.exec(head)?.[1] ?? "";
     const appended: object[] = [];
     const window = Object.assign(new Target(), {} as Record<string, unknown>);
+
     const document = {
         head: { append: (node: object) => appended.push(node) },
         createElement: () => ({}),

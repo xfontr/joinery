@@ -88,6 +88,7 @@ describe("summarise", () => {
 
     it("takes the body font from body text and the heading font from headings, so a heading face can't become the body face", () => {
         const playfair = '"Playfair Display", serif';
+
         const summary = summarise([
             sample({ tag: "h1", isHeading: true, fontFamily: playfair, textChars: 3000 }),
             sample({ tag: "h2", isHeading: true, fontFamily: playfair, textChars: 3000 }),
@@ -133,6 +134,7 @@ describe("brandTable", () => {
             sample({ tag: "p", fontFamily: "Lato", textChars: 800 }),
             sample({ tag: "a", isLink: true, color: GREEN, textChars: 40 }),
         ]);
+
         const rows = brandTable(summary).split("\n").slice(2);
 
         expect(rows.map((row) => row.split("|")[1]?.trim())).toEqual([

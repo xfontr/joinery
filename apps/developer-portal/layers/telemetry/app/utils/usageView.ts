@@ -54,9 +54,11 @@ export const shownDays = ({
     scripts,
 }: Pick<UsageArtifact, "generatedAt" | "scripts">): string[] => {
     const days = windowDays(generatedAt);
+
     const first = Object.values(scripts)
         .flatMap((usage) => Object.keys(usage.days ?? {}))
         .sort((a, b) => a.localeCompare(b))[0];
+
     const from = first ? Math.max(0, days.indexOf(first)) : 0;
 
     return days.slice(Math.max(0, Math.min(from, days.length - MIN_SHOWN_DAYS)));
@@ -93,6 +95,7 @@ export const scriptRows = ({
         .map((name) => {
             const usage = scripts[name];
             const daily = days.map((day) => usage?.days?.[day] ?? EMPTY_DAY);
+
             // A snapshot collected before per-day counts still knows how many runs fell in the window.
             const total =
                 usage && !usage.days ? { ...EMPTY_DAY, runs: usage.recent } : sumDays(daily);
@@ -242,9 +245,11 @@ export const ruleQuadrants = (lint: LintUsage): Quadrants<FixKind> => {
     const rules = Object.entries(lint.rules);
     const recentTotal = rules.reduce((sum, [, usage]) => sum + usage.recent, 0);
     const noisyAt = NOISY_SHARE * recentTotal;
+
     const shown = rules
         .filter(([, usage]) => usage.recent > 0 || usage.disabled > 0)
         .sort(([, a], [, b]) => b.recent - a.recent || b.disabled - a.disabled);
+
     const decades = decadesFor(Math.max(noisyAt, ...shown.map(([, usage]) => usage.recent)));
     const topDisabled = Math.max(FOUGHT_DISABLES * 2, ...shown.map(([, usage]) => usage.disabled));
     const yMax = Math.ceil(topDisabled / 4) * 4;
@@ -276,6 +281,7 @@ const MINUTE_MS = 60 * SECOND_MS;
 export const formatMs = (ms: number): string => {
     if (ms < SECOND_MS) return `${Math.round(ms)} ms`;
     if (ms < MINUTE_MS) return `${(ms / SECOND_MS).toFixed(1)} s`;
+
     return `${(ms / MINUTE_MS).toFixed(1)} min`;
 };
 
@@ -304,6 +310,7 @@ export const localBuildTimes = (
     usage: Pick<UsageArtifact, "scripts" | "tasks">,
 ): BuildTimeRow[] => {
     const check = checkDurations(usage);
+
     const targets = Object.entries(usage.tasks ?? {})
         .map(([name, task]): BuildTimeRow => ({
             name,

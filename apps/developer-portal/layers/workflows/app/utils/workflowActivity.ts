@@ -10,6 +10,7 @@ const time = (day: string): number => Date.parse(`${day}T00:00:00Z`);
 
 const mondayOf = (day: string): number => {
     const at = time(day);
+
     return at - ((new Date(at).getUTCDay() + 6) % 7) * DAY_MS;
 };
 
@@ -27,6 +28,7 @@ export const projectActivity = (
     const issues = view.stages
         .flatMap((stage) => stage.capabilities)
         .flatMap((capability) => capability.issues);
+
     const all = issues.flatMap((issue) => issue.activity);
 
     const sorted = [...all].sort((a, b) => a.localeCompare(b));

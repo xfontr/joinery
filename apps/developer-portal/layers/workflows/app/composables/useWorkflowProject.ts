@@ -12,6 +12,7 @@ export const useWorkflowProject = () => {
     const replay = useProjectReplay(base);
     const { view } = replay;
     const syncedActivity = computed(() => (base.value ? projectActivity(base.value) : null));
+
     const activity = computed(() =>
         view.value && syncedActivity.value
             ? projectActivity(view.value, syncedActivity.value)
@@ -21,6 +22,7 @@ export const useWorkflowProject = () => {
     const blank = computed(
         () => view.value?.capabilities.every(({ enabled }) => !enabled) ?? false,
     );
+
     const titles = computed(() =>
         Object.fromEntries(
             (view.value?.capabilities ?? []).map((capability) => [capability.id, capability.title]),
@@ -35,6 +37,7 @@ export const useWorkflowProject = () => {
     const detailsOpen = ref(false);
     /** Whether the pane shows beside the board; hiding it keeps the selection. */
     const paneShown = ref(true);
+
     /** Picking the selected block again clears it; picking one from nothing always opens the pane. */
     const pick = (capabilityId: string) => {
         const clearing = capabilityId === selection.selectedId.value;
@@ -42,6 +45,7 @@ export const useWorkflowProject = () => {
         select(capabilityId);
         if (!wide.value) detailsOpen.value = !clearing;
     };
+
     const deselect = () => {
         clear();
         detailsOpen.value = false;

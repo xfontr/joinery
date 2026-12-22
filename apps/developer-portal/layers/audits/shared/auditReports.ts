@@ -99,6 +99,7 @@ export const countAll = (
     states: Record<AuditState, number>;
 } => {
     const findings = countFindings(reports.flatMap((report) => report.findings));
+
     const states = countBy(
         AUDIT_STATES,
         reports.map((report) => report.state),

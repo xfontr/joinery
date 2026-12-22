@@ -36,5 +36,6 @@ const verdict = computed(() =>
           }
         : null,
 );
+
 const kind = computed(() => (benchmark?.kind ? benchmarkKindLabel(benchmark.kind) : null));
 </script>

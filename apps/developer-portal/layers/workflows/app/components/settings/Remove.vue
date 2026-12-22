@@ -84,6 +84,7 @@ const dropYes = computed(() => `${drop.value} --yes`);
 
 const dropping = computed(() => {
     const { close, keep } = dropPlan(issues);
+
     return { close: close.length, keep: keep.length };
 });
 

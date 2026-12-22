@@ -54,12 +54,14 @@ const useRunProgress = (base: string) => {
 
         const startedAt = new Date().toISOString();
         let finished = false;
+
         const check = async () => {
             // eslint-disable-next-line joinery/no-silent-catch -- a failed poll skips one tick; the run's own result still arrives
             const latest = await $fetch<RunReport | null>(`${base}/progress`).catch(() => null);
 
             if (!finished) progress.value = latest && latest.at >= startedAt ? latest : null;
         };
+
         const poll = setInterval(() => void check(), PROGRESS_POLL_MS);
 
         try {
@@ -118,9 +120,11 @@ export const useChangeset = (id: string) => {
     const request = useFetch<ChangesetView>(`/api/changesets/${id}`, { key: `changeset-${id}` });
     const base = `/api/changesets/${id}`;
     const { running, progress, watchProgress } = useRunProgress(base);
+
     // A plain string path: Nitro's typed-route inference over these templates exceeds tsc's depth.
     const call = <T>(path: string, options: { method: "POST" | "PUT"; body?: Proposal }) =>
         $fetch<T>(`${base}${path}`, options);
+
     const refreshes: (() => Promise<void>)[] = [() => request.refresh()];
     const { busy, run } = useWriteRunner(refreshes);
 

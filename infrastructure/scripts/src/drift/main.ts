@@ -25,6 +25,7 @@ const warnFor = async (root: string): Promise<boolean> => {
 
     if (!isInteractive()) {
         out.info("Run `pnpm docs:drift` to review and file an issue.");
+
         return false;
     }
 
@@ -37,6 +38,7 @@ const warnFor = async (root: string): Promise<boolean> => {
 
     if (!wantsIssue) {
         out.end("Skipped — won't ask again until this project changes further.");
+
         return true;
     }
 
@@ -45,7 +47,9 @@ const warnFor = async (root: string): Promise<boolean> => {
         body: "",
         project: PROJECT,
     });
+
     out.end(url);
+
     return true;
 };
 

@@ -7,6 +7,7 @@ const prompts = vi.hoisted(() => ({
     select: vi.fn(),
     text: vi.fn(),
 }));
+
 const gh = vi.hoisted(() => ({ listLabels: vi.fn(), listProjects: vi.fn() }));
 const sharedGh = vi.hoisted(() => ({ createIssue: vi.fn() }));
 const git = vi.hoisted(() => ({ currentBranch: vi.fn() }));
@@ -21,6 +22,7 @@ vi.mock("../shared/adapters/io.ts");
 vi.mock("../shared/adapters/prompts.ts", () => ({
     orExit: (value: unknown, message: string) => {
         if (typeof value === "symbol") throw new CancelledError(message);
+
         return value;
     },
 }));
@@ -80,18 +82,22 @@ describe("issue add", () => {
             options: { value: string; hint?: string }[];
             filter: (search: string, option: { value: string; hint?: string }) => boolean;
         };
+
         expect(options.options).toEqual([
             { value: "bug", label: "bug", hint: "Broken" },
             { value: "", label: "— none —" },
         ]);
         expect(options.filter("broken", { value: "bug", hint: "Broken" })).toBe(true);
         expect(options.filter("bug", { value: "", hint: undefined })).toBe(false);
+
         const titlePrompt = prompts.text.mock.calls[0]?.[0] as {
             validate: (value: string) => string | undefined;
         };
+
         const bodyPrompt = prompts.text.mock.calls[1]?.[0] as {
             validate: (value: string) => string | undefined;
         };
+
         expect(titlePrompt.validate(" ")).toBe("A title is required.");
         expect(bodyPrompt.validate(" ")).toBe("A description is required.");
         expect(sharedGh.createIssue).toHaveBeenCalledWith({

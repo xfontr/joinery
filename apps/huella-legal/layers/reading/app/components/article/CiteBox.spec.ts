@@ -96,6 +96,7 @@ describe("cite box", () => {
 
     it("hides the copy button where the browser has no clipboard, rather than offering a dead one", async () => {
         withoutClipboard();
+
         const wrapper = await mountSuspended(ArticleCiteBox, {
             props: { citations: CITATIONS },
         });

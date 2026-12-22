@@ -81,6 +81,7 @@ describe("libro view", () => {
             "Berta Puig",
             ...Array.from({ length: 12 }, (_, i) => `Persona ${i}`),
         ];
+
         const wrapper = await mount({
             protagonists: people.map((name) => ({
                 ...PROTAGONIST,
@@ -105,6 +106,7 @@ describe("libro view", () => {
     it("shows the cover in the file the home's shelves and latest book reuse, so a book stays one file in the deploy", async () => {
         const cover = { ...VOLUME.cover!, src: `${UPLOADS}/crisi.png` };
         const book = { title: VOLUME.title, cover };
+
         const [page, shelf, latest] = await Promise.all([
             mount({ cover }),
             mountSuspended(Bookshelf, { props: { title: "TH", books: [book] } }),

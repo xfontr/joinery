@@ -36,6 +36,7 @@ describe("documentationPaths", () => {
         "infrastructure/scripts/CLAUDE.md",
         "infrastructure/scripts/README.md",
     ]);
+
     const exists = (path: string): boolean => existing.has(path);
 
     it("reads the README nearest the change, not every one in the project", () => {
@@ -80,6 +81,7 @@ describe("boundDocumentation", () => {
     it("cuts only the long document so the short one still goes in whole", () => {
         const short = "s".repeat(20);
         const long = "l".repeat(5000);
+
         const { text, truncated } = boundDocumentation(
             [
                 { path: "short.md", content: short },
@@ -101,6 +103,7 @@ describe("boundDocumentation", () => {
             ],
             500,
         );
+
         const count = (character: string): number => text.split(character).length - 1;
 
         expect(Math.abs(count("a") - count("b"))).toBeLessThan(5);

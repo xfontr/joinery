@@ -18,6 +18,7 @@ const progressOf = (capabilities: CapabilityView[]): Progress => {
     const counted = capabilities.filter(
         (capability) => capability.state !== "off" && capability.state !== "skipped",
     );
+
     const done = counted.filter((capability) => capability.state === "done").length;
 
     return {
@@ -75,11 +76,14 @@ const boardOf = (
     asOf: string | null,
 ): Board => {
     const syncedOn = snapshot?.syncedAt ? day(snapshot.syncedAt) : null;
+
     const issues = (snapshot?.issues ?? []).flatMap(
         (issue) => issueAsOf(issue, asOf, syncedOn) ?? [],
     );
+
     const extraIds = new Set(project.extras.map((extra) => extra.id));
     const all = withStageNeeds([...template.capabilities, ...project.extras]);
+
     const enabled = new Map(
         all.map((capability) => [
             capability.id,
@@ -116,6 +120,7 @@ const boardOf = (
 
 const settledFor = ({ project, asOf }: Board, id: string) => {
     const settled = project.settled[id];
+
     return settled && (!settled.on || asOf === null || settled.on <= asOf) ? settled : null;
 };
 
@@ -136,6 +141,7 @@ const finishedIn = (board: Board): ((id: string) => boolean) => {
             allClosed(board.live.get(id) ?? []);
 
         finished.set(id, result);
+
         return result;
     };
 };
@@ -148,6 +154,7 @@ const unticketedState = (board: Board, capability: Capability, open: string[]) =
         (need) =>
             board.byId.get(need)?.kind !== "build" || (board.live.get(need) ?? []).length === 0,
     );
+
     return holding.length > 0 ? "waits" : "can-file";
 };
 
@@ -172,9 +179,11 @@ const stateOf = (
     const statuses = openTickets.map(ticketStatus);
     if (statuses.includes("in-flight")) return "in-flight";
     if (open.length > 0 || statuses.every((status) => status === "blocked")) return "blocked";
+
     if (capability.kind === "owner" || statuses.includes("waiting-on-you")) {
         return "waiting-on-you";
     }
+
     return "ready";
 };
 
@@ -200,6 +209,7 @@ const unblockCount = (
 const pointsOf = (board: Board, capability: Capability): Points => {
     const scores = (id: string) =>
         board.byId.has(id) && board.enabled.get(id) === true && !settledFor(board, id);
+
     if (!scores(capability.id)) return NO_POINTS;
 
     const tickets = board.live.get(capability.id) ?? [];
@@ -209,6 +219,7 @@ const pointsOf = (board: Board, capability: Capability): Points => {
             tickets.map((ticket) => {
                 const sharers = ticket.caps.filter(scores);
                 const share = (ticket.complexity ?? 0) / sharers.length;
+
                 return {
                     done: ticket.state === "closed" ? share : 0,
                     total: share,
@@ -234,6 +245,7 @@ const criticalPath = (
     isOpen: (id: string) => boolean,
 ): string[] => {
     const chains = new Map<string, string[]>();
+
     const chainFrom = (id: string, walking: Set<string>): string[] => {
         const known = chains.get(id);
         if (known) return known;
@@ -242,9 +254,11 @@ const criticalPath = (
             .filter((dependent) => isOpen(dependent) && !walking.has(dependent))
             .map((dependent) => chainFrom(dependent, new Set([...walking, dependent])))
             .sort((a, b) => b.length - a.length)[0];
+
         const chain = [id, ...(next ?? [])];
 
         chains.set(id, chain);
+
         return chain;
     };
 
@@ -258,9 +272,11 @@ const criticalPath = (
 
 const ticketsOf = (board: Board) => {
     const pool = board.all.filter(({ id }) => board.enabled.get(id) && !settledFor(board, id));
+
     const filedIds = new Set(
         pool.filter(({ id }) => (board.live.get(id) ?? []).length > 0).map(({ id }) => id),
     );
+
     const filed = board.issues.filter(
         (issue) => issue.caps.length > 0 && issue.reason !== "not_planned",
     );
@@ -270,9 +286,11 @@ const ticketsOf = (board: Board) => {
 
 const capabilityViews = (board: Board): CapabilityView[] => {
     const isFinished = finishedIn(board);
+
     const states = new Map(
         board.all.map((capability) => [capability.id, stateOf(board, isFinished, capability)]),
     );
+
     const isOpen = (id: string) => !FINISHED.has(states.get(id) ?? "off");
 
     return board.all.map((capability) => ({
@@ -314,6 +332,7 @@ export const projectView = (
 
     const stages: StageView[] = template.stages.map((stage) => {
         const capabilities = views.filter((capability) => capability.stage === stage.id);
+
         return {
             ...stage,
             capabilities,

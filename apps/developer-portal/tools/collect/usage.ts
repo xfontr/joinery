@@ -42,6 +42,7 @@ const countDisables = async (files: string[]): Promise<Record<string, number>> =
             .filter((file) => !file.endsWith(".spec.ts"))
             .map((file) => readFile(resolve(WORKSPACE_ROOT, file), "utf8").catch(ifMissing(""))),
     );
+
     const counts: Record<string, number> = {};
 
     for (const rule of sources.flatMap(parseDisables)) counts[rule] = (counts[rule] ?? 0) + 1;
@@ -51,6 +52,7 @@ const countDisables = async (files: string[]): Promise<Record<string, number>> =
 
 export const collectUsage = async (generatedAt: string): Promise<UsageArtifact> => {
     const tracked = (await git(["ls-files", "--", "*.ts", "*.vue"])).split("\n").filter(Boolean);
+
     const [known, scriptLogs, lintLogs, taskLogs, enabled, disabled, ci] = await Promise.all([
         knownScripts(),
         readLog("scripts"),

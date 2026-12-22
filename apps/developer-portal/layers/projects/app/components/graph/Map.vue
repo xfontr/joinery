@@ -164,6 +164,7 @@ const sections = computed(() => {
 
 const visible = computed(() => {
     const inFocus = focus.value ? focusedProjects(projects, focus.value) : null;
+
     return new Set(
         matching.value
             .map(({ name }) => name)
@@ -185,6 +186,7 @@ const showAll = () => {
 
 const themeColors = (element: HTMLElement) => {
     const token = (name: string) => getComputedStyle(element).getPropertyValue(name).trim();
+
     return {
         node: token("--ui-bg-accented"),
         nodeBorder: token("--ui-border-accented"),

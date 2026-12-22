@@ -57,6 +57,7 @@ const PALETTE_SIZE = 12;
 const opaqueHex = (css: string): string | undefined => {
     const colour = parse(css);
     if (colour === undefined || (colour.alpha !== undefined && colour.alpha < 1)) return undefined;
+
     return formatHex(colour);
 };
 
@@ -64,10 +65,12 @@ const chroma = (hex: string): number => oklch(hex)?.c ?? 0;
 
 const tally = (entries: [string | undefined, number][]): Weighted[] => {
     const totals = new Map<string, number>();
+
     for (const [value, weight] of entries) {
         if (value === undefined || weight <= 0) continue;
         totals.set(value, (totals.get(value) ?? 0) + weight);
     }
+
     return [...totals]
         .map(([value, weight]) => ({ value, weight }))
         .sort((a, b) => b.weight - a.weight);
@@ -86,6 +89,7 @@ const firstFamily = (stack: string): string =>
 /** One step per distinct tag, family, size, line height and weight, largest first. */
 const typeScaleOf = (texts: Sample[]): TypeStep[] => {
     const steps = new Map<string, TypeStep>();
+
     for (const sample of texts.filter((candidate) => TYPE_TAGS.has(candidate.tag))) {
         const step = {
             tag: sample.tag,
@@ -94,6 +98,7 @@ const typeScaleOf = (texts: Sample[]): TypeStep[] => {
             lineHeight: sample.lineHeight,
             weight: sample.fontWeight,
         };
+
         const key = JSON.stringify(step);
         const chars = (steps.get(key)?.chars ?? 0) + sample.textChars;
         steps.set(key, { ...step, chars });
@@ -114,10 +119,12 @@ export const summarise = (samples: Sample[]): BrandSummary => {
         tally(samples.map((sample) => [opaqueHex(sample.background), sample.area])),
         "#ffffff",
     );
+
     const ink = top(
         tally(body.map((sample) => [opaqueHex(sample.color), sample.textChars])),
         "#000000",
     );
+
     const headingInk = top(
         tally(headings.map((sample) => [opaqueHex(sample.color), sample.textChars])),
         ink,
@@ -139,6 +146,7 @@ export const summarise = (samples: Sample[]): BrandSummary => {
             [opaqueHex(sample.color), textArea(sample)],
         ]),
     );
+
     const accent = top(
         palette.filter(
             ({ value }) =>

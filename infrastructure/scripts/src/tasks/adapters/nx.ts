@@ -32,6 +32,7 @@ export const lastRun = (): NxRun | undefined => {
         if (!warned)
             out.warn(`Nx's cache folder moved, so no task times are recorded: ${String(cause)}`);
         warned = true;
+
         return undefined;
     }
 

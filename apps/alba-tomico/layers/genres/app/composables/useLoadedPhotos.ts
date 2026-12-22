@@ -17,6 +17,7 @@ export const useLoadedPhotos = (
             sizes,
             modifiers: { width, height, sourceWidth: width, quality: $img.options.quality },
         });
+
         const image = new Image();
 
         image.sizes = rendition.sizes ?? "";

@@ -18,6 +18,7 @@ export const projectIds = (): string[] =>
 /** The parsed project file, null when it doesn't exist; a YAML error throws with its line. */
 export const readProject = (id: string): unknown => {
     const path = at(PROJECTS_DIR, `${id}.yaml`);
+
     return existsSync(path) ? (parse(readFileSync(path, "utf8")) as unknown) : null;
 };
 
@@ -25,6 +26,7 @@ export const snapshotPath = (id: string): string => `${PROJECTS_DIR}/${id}.snaps
 
 export const readSnapshot = (id: string): Snapshot | null => {
     const text = unlessMissing(() => readFileSync(at(snapshotPath(id)), "utf8"), null);
+
     return text === null ? null : (JSON.parse(text) as Snapshot);
 };
 
@@ -36,6 +38,7 @@ const TEMPLATES_DIR = "data/workflows/templates";
 /** The parsed template file, null when it doesn't exist. */
 const readTemplate = (id: string): unknown => {
     const path = at(TEMPLATES_DIR, `${id}.yaml`);
+
     return existsSync(path) ? (parse(readFileSync(path, "utf8")) as unknown) : null;
 };
 
@@ -58,6 +61,7 @@ export const oneProject = (positionals: string[]): string => {
     if (!id || positionals.length > 1) {
         throw new ExpectedError(`Name one project: ${known.join(", ") || "(none yet)"}.`);
     }
+
     if (!known.includes(id)) {
         throw new ExpectedError(`No project file for ${id}. Known: ${known.join(", ")}.`);
     }

@@ -62,6 +62,7 @@ describe("useFormPost", () => {
                 .filter((part) => !part.filename)
                 .map((part) => [part.name, part.data.toString()]),
         );
+
         const sent = parts?.find((part) => part.name === "file");
 
         expect(texts).toEqual({ ...FIELDS, consent: "true", token: "tok" });
@@ -71,9 +72,11 @@ describe("useFormPost", () => {
 
     it("is submitting while the request is in flight, and ignores a second submit", async () => {
         let settle: () => void = () => undefined;
+
         const received = serve(
             () => new Promise<object>((resolve) => (settle = () => resolve({}))),
         );
+
         const post = await setUp();
 
         const first = post.send(FIELDS, challenge);

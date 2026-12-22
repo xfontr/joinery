@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const child = vi.hoisted(() => ({ spawn: vi.fn() }));
+
 const fs = vi.hoisted(() => ({
     closeSync: vi.fn(),
     mkdtempSync: vi.fn(() => "/tmp/coverage-run"),
@@ -8,9 +9,11 @@ const fs = vi.hoisted(() => ({
     readFileSync: vi.fn(),
     rmSync: vi.fn(),
 }));
+
 const moduleApi = vi.hoisted(() => ({
     createRequire: vi.fn(() => ({ resolve: vi.fn(() => "/repo/nx.js") })),
 }));
+
 vi.mock("node:child_process", () => child);
 vi.mock("node:fs", () => fs);
 vi.mock("node:module", () => moduleApi);
@@ -19,6 +22,7 @@ import { projectsWithCoverage } from "./nx.ts";
 
 const spawnProcess = () => {
     const handlers: Record<string, (value?: unknown) => void> = {};
+
     return {
         stderr: {
             on: vi.fn((event: string, handler: (value?: unknown) => void) => {
@@ -52,9 +56,11 @@ describe("projectsWithCoverage", () => {
         const result = projectsWithCoverage();
         process.finish(0);
         await Promise.resolve();
+
         const projectProcess = child.spawn.mock.results[1]?.value as ReturnType<
             typeof spawnProcess
         >;
+
         projectProcess.finish(0);
         await expect(result).resolves.toEqual([
             { name: "@joinery/ui", root: "packages/ui", outputs: ["{projectRoot}/coverage"] },

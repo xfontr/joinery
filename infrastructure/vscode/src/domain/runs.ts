@@ -29,7 +29,9 @@ export const worktreePath = (main: string, ticket: number, title: string): strin
     const slug = slugify(title, { lower: true, strict: true })
         .slice(0, SLUG_LENGTH)
         .replace(/-$/, "");
+
     const folder = slug ? `${ticket}-${slug}` : String(ticket);
+
     return `${main}/${WORKTREES}/${folder}`;
 };
 
@@ -39,6 +41,7 @@ export const ticketOfWorktree = (main: string, path: string): number | null => {
     if (!path.startsWith(prefix)) return null;
 
     const match = /^(\d+)(?:-[^/]*)?$/.exec(path.slice(prefix.length));
+
     return match ? Number(match[1]) : null;
 };
 
@@ -55,14 +58,17 @@ export const runsByTicket = (
     canonical: (path: string) => string = (path) => path,
 ): Map<number, Run> => {
     let sessions: unknown;
+
     try {
         sessions = JSON.parse(stdout);
     } catch {
         return new Map();
     }
+
     if (!Array.isArray(sessions)) return new Map();
 
     const runs = new Map<number, Run>();
+
     for (const session of sessions as Session[]) {
         if (session.kind !== "background" || typeof session.cwd !== "string") continue;
 
@@ -70,6 +76,7 @@ export const runsByTicket = (
         if (ticket === null) continue;
 
         const name = typeof session.name === "string" ? session.name : "";
+
         const run: Run = {
             ticket,
             sessionId: String(session.sessionId),
@@ -79,9 +86,11 @@ export const runsByTicket = (
             startedAt: typeof session.startedAt === "number" ? session.startedAt : 0,
             unattended: name === runName(ticket, true),
         };
+
         const known = runs.get(ticket);
         if (!known || known.startedAt < run.startedAt) runs.set(ticket, run);
     }
+
     return runs;
 };
 
@@ -93,6 +102,7 @@ const age = (startedAt: number, now: number): string => {
     const minutes = Math.max(0, Math.floor((now - startedAt) / 60_000));
     if (minutes < 60) return `${minutes}m`;
     const hours = Math.floor(minutes / 60);
+
     return hours < 24 ? `${hours}h` : `${Math.floor(hours / 24)}d`;
 };
 

@@ -10,6 +10,7 @@ export const useBenchmarkPage = () => {
 
     const gallery = useBenchmarks();
     const benchmarks = gallery.data;
+
     const content = useAsyncData(
         () => `benchmark-${id.value}`,
         () => queryCollection("docs").path(path.value).first(),
@@ -19,12 +20,15 @@ export const useBenchmarkPage = () => {
     const index = computed(() =>
         benchmarks.value.findIndex((candidate) => candidate.id === id.value),
     );
+
     const benchmark = computed(() => benchmarks.value[index.value] ?? null);
 
     const around = computed(() => {
         const { previous, next } = neighbours(benchmarks.value, index.value);
+
         const link = (entry: typeof previous) =>
             entry ? { to: `/benchmarks/${entry.id}`, title: entry.title } : null;
+
         return { previous: link(previous), next: link(next) };
     });
 

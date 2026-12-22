@@ -76,6 +76,7 @@ mockNuxtImport("queryCollection", () => () => {
         all: () => Promise.resolve(docs.changelogs),
         path: (path: string) => ({ first: () => Promise.resolve(docs.pages[path] ?? null) }),
     };
+
     return query;
 });
 

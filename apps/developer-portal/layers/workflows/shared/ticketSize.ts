@@ -21,6 +21,7 @@ const inDependencyOrder = (group: Capability[], needs: Map<string, string[]>): C
         const ready = left.findIndex(({ id }) =>
             (needs.get(id) ?? []).every((need) => !left.some((other) => other.id === need)),
         );
+
         order.push(...left.splice(Math.max(0, ready), 1));
     }
 
@@ -37,6 +38,7 @@ const ancestorsOf = (ids: string[], needs: Map<string, string[]>): Map<string, S
         if (cached) return cached;
 
         const found = new Set<string>();
+
         for (const need of needs.get(id) ?? []) {
             if (!known.has(need) || seen.has(need)) continue;
             found.add(need);
@@ -44,21 +46,25 @@ const ancestorsOf = (ids: string[], needs: Map<string, string[]>): Map<string, S
         }
 
         ancestors.set(id, found);
+
         return found;
     };
 
     for (const id of ids) walk(id, new Set([id]));
+
     return ancestors;
 };
 
 /** Whether every member would wait on exactly what the ticket waits on, so none inherits a wait. */
 const sharesWaits = (members: string[], ancestors: Map<string, Set<string>>): boolean => {
     const inside = new Set(members);
+
     const outside = (id: string) =>
         [...(ancestors.get(id) ?? [])]
             .filter((need) => !inside.has(need))
             .sort((a, b) => a.localeCompare(b))
             .join(",");
+
     const [first, ...rest] = members.map(outside);
 
     return rest.every((waits) => waits === first);
@@ -75,6 +81,7 @@ const pack = (
 
     for (const capability of inDependencyOrder(group, needs)) {
         const weight = capability.complexity ?? 0;
+
         const line = lines.find(
             ({ members, points }) =>
                 points + weight <= width &&
@@ -125,6 +132,7 @@ export const bundlesOf = (
         }
 
         levels.set(capability.id, level);
+
         return level;
     };
 
@@ -132,10 +140,12 @@ export const bundlesOf = (
         if (capability.kind === "owner") return `owner:${capability.id}`;
         if (capability.kind === "spike")
             return size === "fast" ? "spike" : `spike:${capability.id}`;
+
         return `build:${capability.stage}:${levelOf(capability, new Set([capability.id]))}`;
     };
 
     const groups = new Map<string, Capability[]>();
+
     for (const capability of pool) {
         const key = keyOf(capability);
         groups.set(key, [...(groups.get(key) ?? []), capability]);
@@ -208,6 +218,7 @@ export const estimateOf = (
 ) => {
     const project = draftProject(template, switches, "block", extras);
     const blocks = [...blocksOn(template, switches, extras), ...extras];
+
     const needs = routedNeeds(withStageNeeds([...template.capabilities, ...extras]), (capability) =>
         isEnabled(capability, project, template),
     );
@@ -229,6 +240,7 @@ export const pageCosts = (
 
     for (const { type } of pages) {
         const pageType = template.types.find(({ id }) => id === type);
+
         const setup = template.capabilities.filter(
             ({ id, onDemand }) =>
                 onDemand && !brought.has(id) && (pageType?.dependsOn.includes(id) ?? false),
@@ -250,14 +262,18 @@ export const receiptOf = (
     const optionalGroups = new Set(
         template.groups.filter(({ optional }) => optional).map(({ id }) => id),
     );
+
     const core = template.capabilities.filter(
         ({ optional, onDemand, group }) =>
             !optional && !onDemand && !(group && optionalGroups.has(group)),
     );
+
     const costs = pageCosts(template, pages);
+
     const on = featuresOf(draftProject(template, switches), template).filter(
         ({ enabled }) => enabled,
     );
+
     const row = ({ id, title, points }: (typeof on)[number], nested: boolean): ReceiptRow => ({
         id,
         label: title,
@@ -284,6 +300,7 @@ export const receiptOf = (
             ]),
         ...pages.map(({ type, title }, index) => {
             const { points, setup } = costs[index] ?? { points: 0, setup: [] };
+
             return {
                 id: `page-${index}`,
                 label: title,

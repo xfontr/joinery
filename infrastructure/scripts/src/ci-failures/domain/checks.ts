@@ -27,6 +27,7 @@ export const group = (checks: Check[]): Grouped => ({
 
 export const jobOf = ({ link }: Check): Job | undefined => {
     const match = /\/actions\/runs\/(\d+)\/job\/(\d+)/.exec(link);
+
     return match?.[1] && match[2] ? { run: match[1], job: match[2] } : undefined;
 };
 
@@ -80,6 +81,7 @@ export const sonarIssueLines = ({ project }: SonarPullRequest, issues: SonarIssu
         const path = component.startsWith(`${project}:`)
             ? component.slice(project.length + 1)
             : component;
+
         const at = line === undefined ? path : `${path}:${line}`;
 
         return `  ${severity} ${rule} ${at} — ${message}`;

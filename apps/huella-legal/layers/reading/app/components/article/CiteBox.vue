@@ -57,6 +57,7 @@ const tab = ref<string>("0");
 const tabs = computed(() =>
     citations.map(({ style, text }, index) => ({ label: style, value: String(index), text })),
 );
+
 const citation = computed<Citation | undefined>(() => citations[Number(tab.value)] ?? citations[0]);
 
 const copy = async ({ style, text }: Citation): Promise<void> => {

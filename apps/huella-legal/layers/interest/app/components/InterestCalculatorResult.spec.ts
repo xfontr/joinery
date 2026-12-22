@@ -29,6 +29,7 @@ describe("interest calculator result", () => {
         const wrapper = await mountSuspended(InterestCalculatorResult, {
             props: { result: { days: 365, interestCents: 3250, totalCents: 103_250 } },
         });
+
         const status = wrapper.find("output").text();
 
         expect(status).toContain("365");
@@ -44,6 +45,7 @@ describe("interest calculator result", () => {
 
     it("offers to add a result to the table, and nothing to add while empty", async () => {
         const empty = await mountSuspended(InterestCalculatorResult);
+
         const filled = await mountSuspended(InterestCalculatorResult, {
             props: { result: RESULT },
         });

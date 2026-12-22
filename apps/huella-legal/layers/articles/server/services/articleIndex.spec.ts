@@ -39,6 +39,7 @@ describe("getArticleIndex", () => {
         const hidden = fakeEntry({
             terms: [fakeTerm({ resource: "tags", slug: "consultas-legales-gratuitas" })],
         });
+
         nitro.listEntries.mockResolvedValue({ items: [hidden, NEW], totalPages: 1 });
 
         const index = await getArticleIndex({});
@@ -69,6 +70,7 @@ describe("getArticleIndex", () => {
 
     it("resolves only once the index it read is saved, so a frozen function can't lose it", async () => {
         let release = () => {};
+
         blobs.save.mockReturnValue(new Promise<void>((resolve) => (release = resolve)));
 
         let settled = false;

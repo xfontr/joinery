@@ -22,6 +22,7 @@ vi.mock("nitropack/runtime", () => ({
         options: CachedEventHandlerOptions<TranslationMap>,
     ) => {
         nitro.cache = options;
+
         return handler;
     },
     useRuntimeConfig: () => ({ translations: { vendor: nitro.vendor, locales: nitro.locales } }),

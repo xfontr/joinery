@@ -9,6 +9,7 @@ const start = async () => {
         ready: done,
         updateCallbackDone: done,
     } as ViewTransition);
+
     return { finished, finish };
 };
 

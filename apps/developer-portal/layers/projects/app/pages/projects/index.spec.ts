@@ -71,6 +71,7 @@ const artifacts = vi.hoisted(() => ({
     metrics: null as MetricsArtifact | null,
     projects: null as ProjectsArtifact | null,
 }));
+
 mockNuxtImport("metricsArtifact", () => () => artifacts.metrics);
 mockNuxtImport("projectsArtifact", () => () => artifacts.projects);
 
@@ -90,6 +91,7 @@ mockNuxtImport("queryCollection", () => () => {
         all: () => Promise.resolve(docs.readmes),
         first: () => Promise.resolve(null),
     };
+
     return query;
 });
 
@@ -106,6 +108,7 @@ const UI = node("@joinery/ui", "packages/UI", {
     dependsOn: ["@joinery/configs"],
     dependedOnBy: ["@joinery/developer-portal"],
 });
+
 const SITE = node("@joinery/huella-legal", "apps/huella-legal");
 const SCRIPTS = node("@joinery/scripts", "infrastructure/scripts");
 

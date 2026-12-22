@@ -25,13 +25,17 @@ export const useWorkflowEdit = () => {
         try {
             await $fetch("/api/workflows/edit", { method: "POST", body });
             await refreshNuxtData();
+
             return true;
         } catch (cause) {
             const problem = (cause as { data?: { data?: EditProblem } } | null)?.data?.data;
+
             const message = problem
                 ? t(`workflowEdit.problems.${problem.code}`, problem.params)
                 : t("workflowEdit.failed");
+
             toast.add({ title: message, color: "error", icon: "i-lucide-triangle-alert" });
+
             return false;
         }
     };

@@ -12,6 +12,7 @@ export default defineNuxtPlugin(({ $i18n }) => {
             import("#layers/tracking/app/trackers"),
             import("#layers/tracking/app/assets/consent.css"),
         ]);
+
         const categories = [...new Set(active.map((key) => TRACKERS[key].category))];
 
         await CookieConsent.run({

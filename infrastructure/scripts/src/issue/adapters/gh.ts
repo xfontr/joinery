@@ -25,6 +25,7 @@ export interface Issue {
 export const isOnline = (): boolean => {
     try {
         gh("api", "rate_limit");
+
         return true;
         // eslint-disable-next-line joinery/no-silent-catch -- any failed call means GitHub can't be reached from here, which is the answer
     } catch {

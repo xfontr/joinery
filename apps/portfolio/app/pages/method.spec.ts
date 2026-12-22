@@ -29,6 +29,7 @@ const open = async (data: Partial<SiteData> = {}) => {
     serveEndpoint(DATA_URL, () => ({ ...EMPTY, ...data }) satisfies SiteData);
     const wrapper = await mountSuspended(Page);
     await flushPromises();
+
     return wrapper;
 };
 

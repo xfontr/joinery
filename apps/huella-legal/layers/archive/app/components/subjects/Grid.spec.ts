@@ -10,6 +10,7 @@ const PENAL = {
     name: "Derecho penal",
     description: "Teoría del delito.",
 };
+
 const CIVIL = { id: "2", slug: "derecho-civil", name: "Derecho civil" };
 
 const props = {

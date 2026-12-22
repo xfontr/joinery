@@ -53,6 +53,7 @@ const report = (
 const open = async (route: string) => {
     const wrapper = await mountSuspended(Page, { global, route });
     await flushPromises();
+
     return wrapper;
 };
 

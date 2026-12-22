@@ -82,6 +82,7 @@ const provenance = computed(() =>
 const facts = computed((): PageFact[] =>
     FINDING_STATUSES.map((status) => {
         const count = report.value?.counts[status] ?? 0;
+
         return {
             label: t(`audits.findingStatus.${status}`),
             value: String(count),

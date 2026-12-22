@@ -33,6 +33,7 @@ const failOnOutput = () => {
     const report = calls
         .map(({ method, message, stack }) => `console.${method}: ${message}\n${stack}`)
         .join("\n\n");
+
     calls.length = 0;
 
     throw new Error(

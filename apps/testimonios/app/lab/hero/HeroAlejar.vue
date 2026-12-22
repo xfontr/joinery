@@ -54,6 +54,7 @@ const ZOOM = 2;
 
 const field = wallField(COLS, 8, ZOOM);
 const chosen = ref<boolean>();
+
 const near = computed({
     get: () => chosen.value ?? !intro,
     set: (value) => {

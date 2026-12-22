@@ -50,6 +50,7 @@ describe("protagonists page", () => {
 
     it("lands on one book's people from a link that names it", async () => {
         serve();
+
         const wrapper = await mountSuspended(Protagonistas, {
             route: "/nuestros-protagonistas/?libro=el-proces",
         });
@@ -59,6 +60,7 @@ describe("protagonists page", () => {
 
     it("finds a name typed without its accent, from the header's search link", async () => {
         serve();
+
         const wrapper = await mountSuspended(Protagonistas, {
             route: "/nuestros-protagonistas/?q=alex",
         });
@@ -68,6 +70,7 @@ describe("protagonists page", () => {
 
     it("groups the people under each book they are in when asked to go book by book", async () => {
         serve();
+
         const wrapper = await mountSuspended(Protagonistas, {
             route: "/nuestros-protagonistas/?orden=libro",
         });

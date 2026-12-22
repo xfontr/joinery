@@ -9,6 +9,7 @@
     const revealFrom = () => {
         if (click && Date.now() - click.at < CLICK_MS) return click;
         const rect = document.querySelector("[data-view-switch]")?.getBoundingClientRect();
+
         return rect
             ? { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }
             : { x: window.innerWidth, y: 0 };

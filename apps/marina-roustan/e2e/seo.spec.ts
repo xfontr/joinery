@@ -23,6 +23,7 @@ const graph = async (
 ): Promise<Record<string, unknown>[]> => {
     const document = await html(request, path);
     const json = /<script[^>]*application\/ld\+json[^>]*>([^<]*)<\/script>/.exec(document)?.[1];
+
     return (JSON.parse(json ?? "{}") as { "@graph": Record<string, unknown>[] })["@graph"];
 };
 
@@ -35,6 +36,7 @@ for (const path of PAGES) {
         { tag: "@any-width" },
         async ({ request }) => {
             const document = await html(request, path);
+
             const content = (attribute: string, name: string) =>
                 new RegExp(`<meta[^>]*${attribute}="${name}"[^>]*content="([^"]*)"`).exec(
                     document,
@@ -96,6 +98,7 @@ test(
     async ({ request }) => {
         const response = await request.get("/feed.xml");
         const feed = await response.text();
+
         const links = [...feed.matchAll(/<item>[\s\S]*?<link>([^<]*)<\/link>/g)].map(
             ([, link]) => new URL(link ?? "").pathname,
         );
@@ -124,6 +127,7 @@ test(
 // Its paths are written in `nuxt.config.ts`, apart from the pages that own them
 test("links llms.txt only to pages that answer", { tag: "@any-width" }, async ({ request }) => {
     const text = await (await request.get("/llms.txt")).text();
+
     const paths = [...text.matchAll(/https:\/\/marinaroustan\.com(\/[^)\s]*)/g)].map(
         ([, path]) => path ?? "",
     );
@@ -148,6 +152,7 @@ test(
     { tag: "@any-width" },
     async ({ request }) => {
         const document = await html(request, "/terapias/");
+
         const alternate = (lang: string) =>
             new RegExp(`<link[^>]*rel="alternate"[^>]*href="([^"]*)"[^>]*hreflang="${lang}"`).exec(
                 document,

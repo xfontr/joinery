@@ -21,6 +21,7 @@ const NOT_FOUND = {
     message: "Page not found",
     stack: "Error: Page not found\n    at render",
 };
+
 const SERVER = {
     status: 503,
     message: "Upstream unavailable",

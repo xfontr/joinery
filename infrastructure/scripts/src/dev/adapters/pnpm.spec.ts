@@ -5,6 +5,7 @@ const state = vi.hoisted(() => ({
     inherit: vi.fn(),
     repoRoot: vi.fn(() => "/repo"),
 }));
+
 vi.mock("node:module", () => ({ createRequire: () => ({ resolve: state.resolve }) }));
 vi.mock("../../shared/adapters/exec.ts", () => ({ inherit: state.inherit }));
 vi.mock("../../shared/adapters/git.ts", () => ({ repoRoot: state.repoRoot }));

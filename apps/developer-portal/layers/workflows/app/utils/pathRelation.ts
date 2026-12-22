@@ -8,6 +8,7 @@ export const pathRelation = (
     if (!selected) return Object.fromEntries(shown.map(({ id }) => [id, ""]));
 
     const byId = new Map(shown.map((capability) => [capability.id, capability]));
+
     const walk = (from: string, next: (capability: CapabilityView) => string[]) => {
         const seen = new Set<string>();
         const queue = [from];

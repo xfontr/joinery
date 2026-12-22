@@ -108,6 +108,7 @@ test(
             const rail = await page
                 .getByRole("navigation", { name: t("articleToc.title") })
                 .boundingBox();
+
             const thread = await section(page).boundingBox();
 
             expect(rail!.y + rail!.height).toBeLessThanOrEqual(thread!.y);

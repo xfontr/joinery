@@ -12,10 +12,12 @@ mockNuxtImport("queryCollection", () => () => {
     const query = {
         select: (...fields: string[]) => {
             docs.selected = fields;
+
             return query;
         },
         all: () => Promise.resolve(docs.entries),
     };
+
     return query;
 });
 
@@ -23,6 +25,7 @@ const use = async () =>
     (
         await withSetup(() => {
             clearNuxtData("wiki");
+
             return useWiki();
         })
     ).value;

@@ -45,6 +45,7 @@ const tagTable = (
             .sort((a, b) => a.localeCompare(b));
 
         const depends = allowed.length > 0 ? allowed.map(code).join(", ") : "nothing";
+
         return `| ${code(tag)} | ${depends} | ${holders.join(", ") || "—"} |`;
     }),
 ];
@@ -62,6 +63,7 @@ const layout = (projects: ProjectManifest[], tops: string[]): string[] => {
                 .map(({ root, name, description }) => {
                     const folder = `${directory(root)}/`.padEnd(width);
                     const line = `    ${folder}${name}`;
+
                     return description ? `${line} — ${description}` : line;
                 }),
         ]),

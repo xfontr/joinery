@@ -73,6 +73,7 @@ const { items, selected } = defineProps<Props>();
 const emit = defineEmits<{ select: [key: ItemKey] }>();
 const filter = defineModel<ItemFilter>("filter", { required: true });
 const { t } = useI18n();
+
 const filterItems = computed(() =>
     ITEM_FILTERS.map((value) => ({
         label: t("rail.filter", {

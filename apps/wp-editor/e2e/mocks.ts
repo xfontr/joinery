@@ -30,6 +30,7 @@ const changesetFile = (...path: string[]) => join(MOCKS, "store/changesets", CHA
 /** The fake WordPress's copy of an article's content. */
 export const liveContent = (key: string): string => {
     const [type, id] = key.split("-");
+
     const post = readJson<WpPost[]>(join(MOCKS, "wordpress.json")).find(
         (candidate) =>
             candidate.id === Number(id) && candidate.type === (type === "pages" ? "page" : "post"),

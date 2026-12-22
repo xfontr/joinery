@@ -101,6 +101,7 @@ export const skills = (found: { source: string; name: string }[]): Capability[] 
 /** Match a token without accepting a longer name on either side, such as `test:coverage` for `coverage`. */
 export const mentions = (text: string, token: string): boolean => {
     const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`);
+
     return new RegExp(String.raw`(?<![\w:-])${escaped}(?![\w:-])`).test(text);
 };
 
@@ -110,6 +111,7 @@ const sharedPrefix = (a: string, b: string): number => {
     let shared = 0;
     while (shared < left.length && shared < right.length && left[shared] === right[shared])
         shared++;
+
     return shared;
 };
 
@@ -119,6 +121,7 @@ const audience = (path: string): number => {
     if (name === "README.md") return 0;
     if (name === "CLAUDE.md") return 2;
     if (name === "SKILL.md") return 3;
+
     return 1;
 };
 

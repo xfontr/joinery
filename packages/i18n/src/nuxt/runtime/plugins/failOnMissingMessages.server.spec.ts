@@ -11,6 +11,7 @@ const plugin = (await import("./failOnMissingMessages.server")).default as unkno
 
 const render = (messages: Record<string, string>, error?: object) => {
     let rendered = () => {};
+
     const nuxtApp = {
         hooks: { hook: (_name: string, callback: () => void) => (rendered = callback) },
         payload: { error },

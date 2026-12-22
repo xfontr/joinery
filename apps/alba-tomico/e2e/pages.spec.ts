@@ -33,6 +33,7 @@ for (const path of ["/editorial", "/still-life"]) {
             javaScriptEnabled: false,
             viewport: page.viewportSize(),
         });
+
         const html = await bare.newPage();
         await html.goto(path);
         const served = await boxes(html);
@@ -143,6 +144,7 @@ test.describe("a project on a phone", () => {
 test("shows a menu item's carousel beside it while it is hovered", async ({ page }) => {
     await page.goto("/work");
     await page.getByRole("button", { name: t("menu.menu") }).click();
+
     const item = page
         .getByRole("dialog", { name: t("menu.menu") })
         .locator("li")

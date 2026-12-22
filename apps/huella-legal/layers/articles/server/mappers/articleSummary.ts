@@ -54,6 +54,7 @@ const toExcerpt = (excerpt?: RichText): string | undefined => {
 const toNumber = (value: unknown): string | undefined => {
     const match =
         typeof value === "string" ? /^(\d{1,3})\/(\d{2}|\d{4})$/.exec(value.trim()) : null;
+
     if (!match) return undefined;
 
     const [, index = "", year = ""] = match;

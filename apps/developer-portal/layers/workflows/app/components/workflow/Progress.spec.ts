@@ -41,6 +41,7 @@ const VIEW = assembleWorkflows(
 
 const mount = () => {
     if (!VIEW) throw new Error("the fixture project did not assemble");
+
     return mountSuspended(Progress, { props: { view: VIEW } });
 };
 

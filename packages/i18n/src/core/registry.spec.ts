@@ -21,6 +21,7 @@ describe("createProvider", () => {
 
     it("hands vendor-specific options to the provider that declares them", async () => {
         const options = { token: "abc" };
+
         const provider = await createProvider(
             { name: "tolgee", baseURL: "https://translations.test/", project: "1", options },
             http,
@@ -32,6 +33,7 @@ describe("createProvider", () => {
 
     it("hands the transport to the provider, so it can never be built unable to fetch", async () => {
         const get = vi.fn().mockResolvedValue({ data: {}, headers: new Headers() });
+
         const provider = await createProvider(
             { name: "internal", baseURL: "https://translations.test/", project: "external" },
             { get },

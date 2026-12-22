@@ -40,6 +40,7 @@ const wait = (ms: number): void => {
 
 const errorText = (error: unknown): string => {
     const { stdout, stderr } = error as { stdout?: Buffer | string; stderr?: Buffer | string };
+
     return [stdout, stderr]
         .map((part) => part?.toString().trim() ?? "")
         .filter(Boolean)
@@ -58,11 +59,14 @@ export const watchChecks = (
         };
     } catch (error) {
         const output = errorText(error);
+
         // "no checks reported" also means registration is pending, so retry before treating it as failure.
         if (isMissingChecksError(output) && Date.now() < deadline) {
             wait(CHECK_REGISTRATION_INTERVAL_MS);
+
             return watchChecks(url, deadline);
         }
+
         return { passed: false, output };
     }
 };
@@ -78,5 +82,6 @@ export const waitForMerge = (
     if (prState(url) === "MERGED") return true;
     if (Date.now() >= deadline) return false;
     wait(MERGE_POLL_INTERVAL_MS);
+
     return waitForMerge(url, deadline);
 };

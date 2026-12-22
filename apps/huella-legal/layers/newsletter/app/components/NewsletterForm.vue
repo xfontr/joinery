@@ -97,6 +97,7 @@ const { status, errors, send } = useNewsletter();
 
 const issueMessage = (issue: SubscriptionIssue): string =>
     t(`newsletterForm.email.errors.${issue}`);
+
 const schema = subscriptionSchema(issueMessage);
 
 const state = reactive<Subscription>({ email: "" });
@@ -120,6 +121,7 @@ const onInvalid = async (formErrors: readonly FormErrorWithId[]): Promise<void> 
 
     if (!input || matchMedia("(prefers-reduced-motion: reduce)").matches) {
         onError(formErrors);
+
         return;
     }
 

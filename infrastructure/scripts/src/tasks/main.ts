@@ -35,6 +35,7 @@ const timedNx = (trigger: string, run: string, args: readonly string[]): number 
     const nxRun = isTimed(process.env) ? lastRun() : undefined;
 
     if (nxRun) appendTasks(taskRowsOf(nxRun, context, startedAt));
+
     return status;
 };
 
@@ -47,6 +48,7 @@ const takeTurn = async (trigger: string, announced?: number): Promise<void> => {
         trigger,
         startedAt: Date.now(),
     });
+
     if (!holder) return;
 
     if (holder.pid !== announced) out.info(waitingFor(holder, Date.now()));
@@ -58,6 +60,7 @@ const inTurn = async <T>(trigger: string, task: () => T): Promise<T> => {
     if (!isShared(process.env)) return task();
 
     await takeTurn(trigger);
+
     try {
         return task();
     } finally {

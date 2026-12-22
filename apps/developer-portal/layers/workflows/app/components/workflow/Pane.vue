@@ -44,6 +44,7 @@ const MELD = { duration: 450, easing: "cubic-bezier(0.7, 0, 0.2, 1)" };
 const float = (wrapper: Element) => {
     if (wrapper instanceof HTMLElement) wrapper.dataset.floating = "";
 };
+
 const land = (wrapper: Element) => {
     if (wrapper instanceof HTMLElement) delete wrapper.dataset.floating;
 };
@@ -54,6 +55,7 @@ const meld = (wrapper: Element, done: () => void, opening: boolean) => {
     const panel = wrapper.firstElementChild;
     const origin = (button.value?.$el as HTMLElement | undefined)?.getBoundingClientRect();
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     // Below `xl` the wrapper isn't drawn, and the slide-over animates itself.
     if (
         !(wrapper instanceof HTMLElement) ||
@@ -64,6 +66,7 @@ const meld = (wrapper: Element, done: () => void, opening: boolean) => {
     ) {
         land(wrapper);
         done();
+
         return;
     }
 
@@ -71,6 +74,7 @@ const meld = (wrapper: Element, done: () => void, opening: boolean) => {
     const x = origin.left + origin.width / 2 - box.left;
     const y = origin.top + origin.height / 2 - box.top;
     const radius = Math.hypot(Math.max(x, box.width - x), Math.max(y, box.height - y));
+
     const melding = panel.animate(
         [
             { clipPath: `circle(0 at ${x}px ${y}px)` },

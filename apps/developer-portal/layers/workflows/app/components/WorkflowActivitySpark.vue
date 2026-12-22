@@ -43,8 +43,10 @@ const coordinates = computed(() => {
 });
 
 const points = computed(() => coordinates.value.map(({ x, y }) => `${x},${y}`).join(" "));
+
 const area = computed(
     () => `M0,${HEIGHT} L${points.value.replaceAll(" ", " L")} L${WIDTH},${HEIGHT} Z`,
 );
+
 const end = computed(() => coordinates.value.at(-1) ?? { x: 0, y: HEIGHT });
 </script>

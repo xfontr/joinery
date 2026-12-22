@@ -9,6 +9,7 @@ const files = vi.hoisted(() => ({
     readWorkflows: vi.fn(),
     projectRoots: vi.fn(),
 }));
+
 const git = vi.hoisted(() => ({ assertCommit: vi.fn(), manifestAt: vi.fn() }));
 
 vi.mock("./adapters/files.ts", () => files);

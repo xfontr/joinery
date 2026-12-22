@@ -73,6 +73,7 @@ describe("ItemRail", () => {
 
     it("flags only the article whose review was requested", async () => {
         const rail = await mount("all");
+
         const flagged = rail
             .findAll("li")
             .filter((row) => row.find('[aria-label="Review requested"]').exists())

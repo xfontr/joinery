@@ -299,6 +299,7 @@ describe("the nitro observability plugin", () => {
 
         it("records the cause as well, since the exception event drops it", async () => {
             const upstream = new Error("connect ECONNREFUSED");
+
             const wrapped = Object.assign(
                 new Error("Upstream request failed", { cause: upstream }),
                 {

@@ -20,6 +20,7 @@ const nuxt = vi.hoisted(() => {
             "export const ShellSiteHeader: typeof import(\"../app/components/shell/SiteHeader.vue\")['default']",
         ].join("\n"),
     };
+
     return { files };
 });
 

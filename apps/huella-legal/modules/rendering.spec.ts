@@ -37,6 +37,7 @@ const server = setupServer(...wordpressHandlers(BASE_URL, { posts: POSTS }));
 
 const install = (options: Record<string, unknown> = {}) => {
     const hooks = new Map<string, RoutesHook>();
+
     const nuxt = {
         options: {
             dev: false,
@@ -174,6 +175,7 @@ describe("the rendering module", () => {
                 public: { pageSlugs: [] },
             },
         });
+
         const routes = await collectRoutes(hooks.get("prerender:routes"));
 
         expect([...routes].sort()).toEqual(

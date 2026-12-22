@@ -8,6 +8,7 @@ const state = vi.hoisted(() => ({
     failHistoryFor: null as string | null,
     emptySubjects: false,
 }));
+
 const fs = vi.hoisted(() => ({ readFile: vi.fn() }));
 const run = vi.hoisted(() => ({ git: vi.fn() }));
 
@@ -158,6 +159,7 @@ describe("collectMetrics", () => {
                 dependedOnBy: [],
             },
         ];
+
         fs.readFile.mockImplementation(async (path: string) =>
             path.endsWith("nx.json")
                 ? JSON.stringify({ release: { projects: ["packages/*"] } })

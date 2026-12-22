@@ -132,6 +132,7 @@ const toAsset = (media?: WordpressMedia): Asset | undefined => {
 // WordPress reports GMT timestamps without a zone designator, so they parse as local time unless suffixed
 const toIsoDate = (date?: string | null): string | undefined => {
     if (!date) return undefined;
+
     return date.endsWith("Z") ? date : `${date}Z`;
 };
 

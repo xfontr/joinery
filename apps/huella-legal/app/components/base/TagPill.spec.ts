@@ -15,6 +15,7 @@ describe("tag pill", () => {
             props: { label: "Derecho penal", to: "/areas/penal", active: true },
             global,
         });
+
         const idle = await mountSuspended(TagPill, {
             props: { label: "Derecho civil", to: "/areas/civil" },
             global,

@@ -41,6 +41,7 @@ test("the call to action's fingerprint holds its draw until it scrolls into view
     const band = page.locator("section", {
         has: page.getByRole("heading", { name: t("aboutCallToAction.title") }),
     });
+
     const fingerprint = band.locator("svg[aria-hidden='true']").first();
 
     await expect(fingerprint).toHaveAttribute("data-waiting", "true");

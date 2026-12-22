@@ -109,6 +109,7 @@ describe("WorkflowPagePicker", () => {
                 },
             ],
         });
+
         const mountBlogs = (pages: Page[]) =>
             mountSuspended(WorkflowPagePicker, {
                 props: { template: blogs, errors: [], modelValue: pages },
@@ -120,6 +121,7 @@ describe("WorkflowPagePicker", () => {
             { key: 1, type: "blog-comments", title: "News" },
             { key: 2, type: "blog-comments", title: "Notes" },
         ]);
+
         const [first, second] = wrapper.findAll("li").map((card) => card.text());
 
         expect(wrapper.find("button").text()).toBe("Blog + comments · 13 SP");

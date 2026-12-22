@@ -100,9 +100,12 @@ export const projectsFor = (
     const fromLabels = thread.labels.flatMap((label) => {
         const [kind, name] = label.split(":");
         const root = kind ? LABEL_ROOTS[kind] : undefined;
+
         return root && name ? [`${root}/${name}`] : [];
     });
+
     const fromBranch = branchArea ? dirs.filter((dir) => dir.endsWith(`/${branchArea}`)) : [];
+
     const fromText = [
         ...threadText(thread).matchAll(/\b(?:apps|packages|infrastructure)\/[\w-]+/g),
     ].map(([path]) => path);
@@ -165,5 +168,6 @@ export const renderBrief = ({ thread, blockers, decisions, projects, docs }: Bri
 export const issueNumberFrom = (value: string): number | undefined => {
     const match = /^#?(\d+)$|\/issues\/(\d+)\/?$/.exec(value.trim());
     const digits = match?.[1] ?? match?.[2];
+
     return digits ? Number(digits) : undefined;
 };

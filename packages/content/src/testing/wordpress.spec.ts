@@ -18,6 +18,7 @@ const CIVIL: Term = {
     description: "Contracts and family",
     seo: { title: "Civil", noindex: true },
 };
+
 const PRECEDENT: Term = { id: "12", resource: "tags", slug: "precedent", name: "Precedent" };
 
 const POSTS: Entry[] = ["1", "2", "3"].map((id) => ({
@@ -188,6 +189,7 @@ describe("the fake WordPress", () => {
             slug: "i",
             name: "I",
         };
+
         const interview = fakeEntry({ slug: "entrevista-1", terms: [volume] });
         const baseURL = "https://custom.test";
         server.use(

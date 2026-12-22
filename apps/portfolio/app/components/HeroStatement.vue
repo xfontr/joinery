@@ -33,6 +33,7 @@ const settle = shallowRef<() => void>();
 /** The letters near the pointer rise, falling off with distance, and settle when it leaves. */
 useMotion(statement, "pointer", ({ gsap, scope }) => {
     const split = SplitText.create(scope, { type: "words,chars", tag: "span", aria: "auto" });
+
     const letters = split.chars.map((char) => ({
         element: char,
         y: gsap.quickTo(char, "y", { duration: 0.5, ease: "power3" }),
@@ -46,6 +47,7 @@ useMotion(statement, "pointer", ({ gsap, scope }) => {
     const measure = () => {
         centres = letters.map(({ element }) => {
             const box = element.getBoundingClientRect();
+
             return { x: box.left + box.width / 2, y: box.top + box.height / 2 + window.scrollY };
         });
         const height = (letters[0]?.element as HTMLElement | undefined)?.offsetHeight ?? 0;

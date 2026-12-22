@@ -68,6 +68,7 @@ const spliced = (path: string, regions: Parameters<typeof spliceRegions>[1]): Ou
 
 export const main = ({ flags }: Args): void => {
     const projects = projectManifests();
+
     const outputs = [
         featureMap(),
         spliced(README_PATH, readmeRegions(projects, PROJECT_ROOTS)),
@@ -85,6 +86,7 @@ export const main = ({ flags }: Args): void => {
         }
 
         out.success(`${outputs.map(({ path }) => path).join(", ")} up to date.`);
+
         return;
     }
 

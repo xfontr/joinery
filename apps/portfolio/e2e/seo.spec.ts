@@ -10,6 +10,7 @@ test.describe("@any-width", () => {
             request,
         }) => {
             const html = await (await request.get(path)).text();
+
             const meta = (attribute: string, name: string) =>
                 new RegExp(`<meta[^>]*${attribute}="${name}"[^>]*content="([^"]*)"`).exec(
                     html,
@@ -44,6 +45,7 @@ test.describe("@any-width", () => {
         const descriptions = await Promise.all(
             PAGES.map(async (path) => {
                 const html = await (await request.get(path)).text();
+
                 return /<meta[^>]*name="description"[^>]*content="([^"]*)"/.exec(html)?.[1];
             }),
         );
@@ -55,6 +57,7 @@ test.describe("@any-width", () => {
         request,
     }) => {
         const html = await (await request.get("/")).text();
+
         const graph = (
             JSON.parse(
                 /<script type="application\/ld\+json"[^>]*>([^<]*)<\/script>/.exec(html)?.[1] ??
@@ -67,6 +70,7 @@ test.describe("@any-width", () => {
 
     test("the sitemap lists exactly the pages", async ({ request }) => {
         const xml = await (await request.get("/sitemap.xml")).text();
+
         const paths = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
             ([, loc]) => new URL(loc ?? "").pathname,
         );

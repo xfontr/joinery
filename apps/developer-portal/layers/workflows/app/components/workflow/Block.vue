@@ -44,6 +44,7 @@ interface Props {
 }
 
 const { capability, stage, stageIndex, project, titles, activity = null } = defineProps<Props>();
+
 const emit = defineEmits<{
     select: [capability: string];
     hide: [];

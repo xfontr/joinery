@@ -17,6 +17,7 @@ export const hrefsIn = (source: string): string[] => {
         extensions: [gfm()],
         mdastExtensions: [gfmFromMarkdown()],
     });
+
     const hrefs: string[] = [];
 
     visit(tree, ["link", "image"], (node) => {

@@ -5,6 +5,7 @@ const cache = vi.hoisted(() => ({
     readCache: vi.fn(),
     writeCache: vi.fn(),
 }));
+
 const ghApi = vi.hoisted(() => ({ gh: vi.fn(), repoOwner: () => "owner" }));
 
 vi.mock("../../shared/adapters/cache.ts", () => cache);

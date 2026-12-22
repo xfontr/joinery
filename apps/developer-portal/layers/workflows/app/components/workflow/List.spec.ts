@@ -24,6 +24,7 @@ const { template } = readTemplate({
         { id: "cutover", stage: "launch", title: "Domain cutover", dependsOn: ["page"] },
     ],
 });
+
 const { project } = readProject({ id: "p", title: "P", template: "t", milestone: "P" });
 const view = projectView(project, template, null);
 
@@ -64,6 +65,7 @@ describe("WorkflowList", () => {
         const scroll = vi
             .spyOn(HTMLElement.prototype, "scrollIntoView")
             .mockImplementation(() => {});
+
         const wrapper = await mountSuspended(List, {
             props: { stages: view.stages, selected: "kit", term: "" },
             global: { stubs: { UIcon: true } },

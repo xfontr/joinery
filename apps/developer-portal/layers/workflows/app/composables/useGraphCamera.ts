@@ -26,6 +26,7 @@ const framing = (box: DOMRect, nodes: Point[], anchor: Point | null): Camera => 
     const top = Math.min(...nodes.map(({ y }) => y));
     const right = Math.max(...nodes.map(({ x }) => x + NODE_WIDTH));
     const bottom = Math.max(...nodes.map(({ y }) => y + NODE_HEIGHT));
+
     const k = clampZoom(
         Math.max(
             READABLE_ZOOM,
@@ -35,6 +36,7 @@ const framing = (box: DOMRect, nodes: Point[], anchor: Point | null): Camera => 
             ),
         ),
     );
+
     const x = box.width / 2 - ((left + right) / 2) * k;
     const y = box.height / 2 - ((top + bottom) / 2) * k;
     if (!anchor) return { x, y, k };
@@ -96,6 +98,7 @@ const useCameraDrag = (
         if (pressed && viewport.value?.hasPointerCapture(event.pointerId)) {
             viewport.value.releasePointerCapture(event.pointerId);
         }
+
         pressed = null;
         dragging.value = false;
     };

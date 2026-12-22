@@ -159,6 +159,7 @@ describe("the bibliography", () => {
         const source =
             "<h2>Conclusiones</h2><p>Fin.</p>" +
             "<h2>Bibliografía</h2><p>ROXIN, C., <em>Derecho penal</em>.</p><ul><li>MIR PUIG, S.</li><li> </li></ul>";
+
         const body = toArticleBody(source);
 
         expect(body.bibliography).toEqual(["ROXIN, C., <em>Derecho penal</em>.", "MIR PUIG, S."]);

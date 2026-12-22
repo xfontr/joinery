@@ -21,9 +21,11 @@ const folderId = (root: string) => `folder:${areaOf(root)}`;
 /** The project with everything it depends on and everything depending on it, transitively. */
 export const focusedProjects = (projects: ProjectNode[], name: string): Set<string> => {
     const byName = new Map(projects.map((project) => [project.name, project]));
+
     const walk = (key: "dependsOn" | "dependedOnBy") => {
         const reached = new Set<string>();
         const queue = [name];
+
         while (queue.length > 0) {
             for (const next of byName.get(queue.shift()!)?.[key] ?? []) {
                 if (reached.has(next)) continue;
@@ -31,6 +33,7 @@ export const focusedProjects = (projects: ProjectNode[], name: string): Set<stri
                 queue.push(next);
             }
         }
+
         return reached;
     };
 

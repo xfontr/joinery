@@ -70,6 +70,7 @@ const [{ data: benchmarks }, { data: rules }, { data: specs }, { data: decisions
 const example = computed(() => decisions.value.find((report) => report.id === DECISION));
 
 const hovered = ref<RuleId | null>(null);
+
 const hover = (id: RuleId, event: PointerEvent) => {
     if (event.pointerType === "mouse") hovered.value = id;
 };

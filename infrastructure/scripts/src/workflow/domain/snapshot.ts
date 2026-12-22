@@ -61,6 +61,7 @@ export interface Snapshot {
 
 const reasonOf = (issue: GhIssue): SnapshotIssue["reason"] => {
     if (issue.state !== "CLOSED") return null;
+
     return issue.stateReason === "NOT_PLANNED" ? "not_planned" : "completed";
 };
 
@@ -177,6 +178,7 @@ export const settleCloses = (
             ...issue,
             blockedBy: issue.blockedBy.map((blocker) => {
                 const settled = closedAt.get(blocker.number);
+
                 return settled ? { ...blocker, open: false, closedAt: settled.closedAt } : blocker;
             }),
         })),
@@ -210,6 +212,7 @@ export const sameIssues = (before: Snapshot | null, after: Snapshot): boolean =>
 export const describeSnapshot = ({ issues, noMilestone }: Snapshot): string => {
     const closed = issues.filter((issue) => issue.state === "closed").length;
     const unplaced = issues.filter((issue) => issue.caps.length === 0).length;
+
     const tails = [
         unplaced === 0 ? "" : `${unplaced} without a \`${CAPABILITY_LABEL_PREFIX}\` label`,
         noMilestone.length === 0 ? "" : `${noMilestone.length} open outside the milestone`,

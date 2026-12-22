@@ -21,7 +21,9 @@ const mount = async (props: { editing?: boolean; empty?: string[] } = {}) => {
             extra: () => "Extra body",
         },
     });
+
     await flushPromises();
+
     return wrapper;
 };
 

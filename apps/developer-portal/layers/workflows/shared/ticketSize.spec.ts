@@ -174,6 +174,7 @@ describe("estimateOf", () => {
             title: "Services",
             complexity: 5,
         };
+
         const without = estimateOf(template);
 
         expect(estimateOf(template, {}, [page])).toMatchObject({
@@ -205,6 +206,7 @@ describe("receiptOf", () => {
             { id: "search", stage: "build", title: "Search", complexity: 2, optional: true },
         ],
     });
+
     const pages = [{ id: "services-page", type: "custom-page", title: "Services" }];
 
     it("lists the core, each feature on with what sits inside it, and each page", () => {
@@ -259,6 +261,7 @@ describe("receiptOf setups", () => {
             },
         ],
     });
+
     const pages = [
         { id: "news-page", type: "blog-comments", title: "News" },
         { id: "notes-page", type: "blog-comments", title: "Notes" },

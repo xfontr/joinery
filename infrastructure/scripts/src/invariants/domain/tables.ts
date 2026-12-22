@@ -55,6 +55,7 @@ export const compareTagTables = (boundaries: string, doc: string): Finding[] => 
 
 export const compareLayoutBlock = (readme: string, projectRoots: string[]): Finding[] => {
     const listed = projectsInLayoutBlock(readme);
+
     const missing = projectRoots
         .map((root) => root.split("/").at(-1) ?? "")
         .filter((directory) => directory && !listed.includes(directory));

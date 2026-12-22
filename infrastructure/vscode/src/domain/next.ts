@@ -19,6 +19,7 @@ export interface NextReport {
 
 const isReport = (value: unknown): value is NextReport => {
     const report = value as Partial<NextReport> | null;
+
     return (
         typeof report?.project === "string" &&
         Array.isArray(report.fileable) &&
@@ -31,6 +32,7 @@ const isReport = (value: unknown): value is NextReport => {
 export const parseReport = (stdout: string): NextReport | { problem: string } => {
     try {
         const value: unknown = JSON.parse(stdout);
+
         return isReport(value) ? value : { problem: "workflow:next printed an unexpected shape" };
     } catch {
         return { problem: "workflow:next printed no JSON" };

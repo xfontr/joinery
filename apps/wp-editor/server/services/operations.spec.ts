@@ -31,6 +31,7 @@ const KEY: ItemKey = "posts-1";
 /** One post whose `modified_gmt` ticks on every write, like WordPress's. */
 const fakeWordPress = (content: string) => {
     let tick = 0;
+
     const post: WpPost = {
         id: 1,
         type: "post",
@@ -42,6 +43,7 @@ const fakeWordPress = (content: string) => {
         excerpt: { raw: "" },
         content: { raw: content },
     };
+
     const write = (body: { content?: string }) => {
         if (body.content !== undefined) post.content.raw = body.content;
         post.modified_gmt = `m${++tick}`;
@@ -344,10 +346,12 @@ describe("dry runs and reports", () => {
     it("stops after three WordPress failures in a row instead of hammering a host that blocks us", async () => {
         const { post, wp } = fakeWordPress("a");
         const keys: ItemKey[] = ["posts-1", "posts-2", "posts-3", "posts-4", "posts-5"];
+
         const many = {
             ...wp,
             get: (_type: string, id: number) => Promise.resolve({ ...post, id }),
         };
+
         const { id } = await openChangeset(store, many as WordPress, { title: "many", ids: keys });
 
         for (const key of keys) await store.writeProposal(id, key, { content: "b" });
@@ -363,6 +367,7 @@ describe("dry runs and reports", () => {
         const fake = fakeWordPress("a");
         const id = await propose(fake.wp, "one", "b");
         const saved: RunReport[] = [];
+
         const recording: Store = {
             ...store,
             writeRun: (runId, report) => {
@@ -411,6 +416,7 @@ describe("restore all and lost responses", () => {
         const posts = new Map(keys.map((key) => [Number(key.slice(6)), fakeWordPress(key)]));
         const writes: number[] = [];
         const site = (id: number) => posts.get(id)!;
+
         const wp = {
             get: async (type: PostType, id: number) => ({
                 ...(await site(id).wp.get(type, id)),
@@ -470,11 +476,13 @@ describe("restore all and lost responses", () => {
         await bulkApply(store, site.wp, id, 0);
 
         let calls = 0;
+
         const blocked = {
             ...site.wp,
             update: (...args: Parameters<WordPress["update"]>) =>
                 ++calls === 1 ? site.wp.update(...args) : Promise.reject(new Error("403")),
         } as WordPress;
+
         const stopped = await bulkRestore(store, blocked, id, 0);
 
         expect(stopped.ok).toEqual(["posts-1"]);

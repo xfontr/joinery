@@ -58,6 +58,7 @@ const isAgent = ({ caller }: UsageRecord): boolean => caller !== HUMAN;
 export const durationsOf = (values: number[]): Durations | null => {
     if (values.length === 0) return null;
     const ordered = [...values].sort((a, b) => a - b);
+
     const rank = (quantile: number): number =>
         ordered[Math.max(Math.ceil(quantile * ordered.length) - 1, 0)] ?? 0;
 
@@ -88,6 +89,7 @@ export const durationsBy = (lists: Record<string, number[]>): Record<string, Dur
     Object.fromEntries(
         Object.entries(lists).flatMap(([key, values]) => {
             const durations = durationsOf(values);
+
             return durations ? [[key, durations]] : [];
         }),
     );
@@ -97,6 +99,7 @@ const timedMs = (record: UsageRecord, at: string, since: string): number | undef
     const ms = Number(record.ms);
     if (at < since || !record.ms || Number.isNaN(ms)) return undefined;
     if (CUT_SHORT.has(outcomeOf(record))) return undefined;
+
     return ms;
 };
 
@@ -114,6 +117,7 @@ const tally = (usage: ScriptUsage, record: UsageRecord, at: string, since: strin
     usage.runs += 1;
     usage.outcomes ??= {};
     usage.errors ??= {};
+
     if (at >= since) {
         usage.recent += 1;
         tallyDay(usage, record, at);
@@ -121,6 +125,7 @@ const tally = (usage: ScriptUsage, record: UsageRecord, at: string, since: strin
         bump(usage.outcomes, outcomeOf(record));
         bump(usage.errors, record.error);
     }
+
     if (isAgent(record)) usage.headless += 1;
     usage.totalMs += Number(record.ms) || 0;
     if (at < usage.first) usage.first = at;

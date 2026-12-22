@@ -160,12 +160,15 @@ const confirmingClear = ref(false);
 
 const formats = computed(() => {
     const euros = new Intl.NumberFormat(locale.value, { style: "currency", currency: "EUR" });
+
     const plain = new Intl.NumberFormat(locale.value, {
         minimumFractionDigits: 2,
         maximumFractionDigits: 2,
         useGrouping: false,
     });
+
     const percent = new Intl.NumberFormat(locale.value, { maximumFractionDigits: 4 });
+
     const date = new Intl.DateTimeFormat(locale.value, {
         day: "2-digit",
         month: "2-digit",
@@ -220,6 +223,7 @@ const displayed = computed(() => {
 
 const toTsv = (): string => {
     const { plain, percent, date } = formats.value;
+
     const lines = [
         COLUMNS.map((column) => t(`interestCalculator.history.columns.${column}`)),
         ...rows.value.map((row) => [

@@ -19,6 +19,7 @@ vi.stubGlobal("useRuntimeConfig", () => ({ public: { site: { url: "https://marin
 
 vi.mock("@nuxt/content/server", () => {
     const query = { select: () => query, order: () => query, all: () => nitro.posts };
+
     return { queryCollection: () => query };
 });
 

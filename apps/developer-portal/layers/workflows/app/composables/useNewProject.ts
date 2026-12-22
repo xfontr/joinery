@@ -37,6 +37,7 @@ const NO_TICKETS = { block: 0, supervised: 0, fast: 0 } as const satisfies Recor
 /** A field follows the title until someone types in it, and again once it is cleared. */
 const derived = (from: () => string) => {
     const typed = ref<string | null>(null);
+
     return computed({
         get: () => typed.value ?? from(),
         set: (value: string) => {
@@ -74,6 +75,7 @@ const useDraftTemplate = (draft: Draft, templates: Templates) => {
                 templates.value[0]
             )?.id ?? "",
     );
+
     const templateId = computed(() => draft.template || fallback.value);
     const template = computed(() => templates.value.find(({ id }) => id === templateId.value));
 
@@ -96,14 +98,18 @@ const useProjectNames = (draft: Draft, projects: Ref<{ title: string; milestone:
 
     const idError = computed(() => {
         if (id.value) return PROJECT_ID.test(id.value) ? undefined : t("newProject.errors.id");
+
         return draft.title.trim() ? t("newProject.errors.idEmpty") : undefined;
     });
+
     const milestoneError = computed(() => {
         const owner = projects.value.find(
             (project) => project.milestone === milestone.value.trim(),
         );
+
         return owner ? t("newProject.errors.milestone", { project: owner.title }) : undefined;
     });
+
     const detailsDone = computed(() =>
         Boolean(
             draft.title.trim() &&
@@ -120,25 +126,31 @@ const useProjectNames = (draft: Draft, projects: Ref<{ title: string; milestone:
 /** The typed pages the draft adds, their problems, and the extra blocks they become. */
 const useDraftPages = (draft: Draft, template: MaybeTemplate) => {
     const { t } = useI18n();
+
     const pages = computed<NewPage[]>(() =>
         draft.pages.map(({ type, title }) => ({ id: pageId(title), type, title: title.trim() })),
     );
+
     const pageErrors = computed(() =>
         pageProblems(draft.pages, new Set(template.value?.capabilities.map(({ id }) => id))).map(
             (problem) =>
                 problem && t(`newProject.pageProblems.${problem.code}`, { id: problem.id }),
         ),
     );
+
     const extras = computed<Capability[]>(() =>
         pages.value.flatMap((page) => {
             const type = template.value?.types.find(({ id }) => id === page.type);
+
             return type ? [typedExtra(type, page)] : [];
         }),
     );
+
     const pageList = computed(() =>
         pages.value
             .map(({ title, type }) => {
                 const typeTitle = template.value?.types.find(({ id }) => id === type)?.title;
+
                 return t("newProject.pageItem", { title, type: typeTitle ?? type });
             })
             .join(", "),
@@ -158,6 +170,7 @@ const useDraftEstimate = (
             ? featuresOf(draftProject(template.value, draft.switches), template.value)
             : [],
     );
+
     const toggle = (feature: string, on: boolean) => {
         draft.switches = { ...draft.switches, [feature]: on };
     };
@@ -165,9 +178,11 @@ const useDraftEstimate = (
     const estimate = computed(() =>
         template.value ? estimateOf(template.value, draft.switches, extras.value) : null,
     );
+
     const receipt = computed(() =>
         template.value ? receiptOf(template.value, draft.switches, pages.value) : [],
     );
+
     const preview = computed(() =>
         template.value
             ? projectView(
@@ -193,26 +208,32 @@ const useDraftEstimate = (
 const useWizardSteps = (template: MaybeTemplate, isDone: (id: StepId) => boolean) => {
     const { t } = useI18n();
     const step = ref(0);
+
     const shown = computed(() =>
         STEPS.filter(({ id }) => id !== "pages" || (template.value?.types.length ?? 0) > 0),
     );
+
     const steps = computed(() =>
         shown.value.map(({ id, icon }) => ({ title: t(`newProject.steps.${id}.title`), icon })),
     );
+
     const current = computed(() => {
         const { id } = shown.value[step.value] ?? STEPS[0];
+
         return {
             id,
             question: t(`newProject.steps.${id}.question`),
             hint: t(`newProject.steps.${id}.hint`),
         };
     });
+
     const last = computed(() => step.value === steps.value.length - 1);
     const canAdvance = computed(() => isDone(current.value.id));
 
     const next = () => {
         if (canAdvance.value && !last.value) step.value += 1;
     };
+
     const back = () => {
         step.value -= 1;
     };
@@ -236,6 +257,7 @@ const useProjectOutput = (
 ) => {
     const { editable, edit } = useWorkflowEdit();
     const done = ref(false);
+
     const { leaving, leave } = useLeaveGuard(
         () => !done.value && isDirty(),
         () => {
@@ -244,6 +266,7 @@ const useProjectOutput = (
     );
 
     const creating = ref(false);
+
     const create = async () => {
         creating.value = true;
         const created = await edit({ action: "create", project: id.value, ...fields() });
@@ -254,6 +277,7 @@ const useProjectOutput = (
             await navigateTo(`/workflows/${id.value}`);
         }
     };
+
     const download = () => saveFile(`${id.value}.yaml`, projectYaml({ id: id.value, ...fields() }));
 
     return { editable, creating, create, download, leaving, leave };
@@ -272,6 +296,7 @@ const useProjectDraft = (
         pages: [],
         ticketSize: "block",
     });
+
     const chosen = useDraftTemplate(draft, templates);
     const names = useProjectNames(draft, projects);
     const pages = useDraftPages(draft, chosen.template);
@@ -293,6 +318,7 @@ const useProjectDraft = (
         if (stepId === "template") return chosen.template.value !== undefined;
         if (stepId === "details") return names.detailsDone.value;
         if (stepId === "pages") return pages.pageErrors.value.every((error) => error === null);
+
         return true;
     };
 
@@ -307,6 +333,7 @@ const useReviewRows = (
     hasPages: Ref<boolean>,
 ) => {
     const { t } = useI18n();
+
     const featureList = (enabled: boolean) =>
         cost.features.value
             .filter((feature) => feature.enabled === enabled)
@@ -348,18 +375,22 @@ const useReviewRows = (
 /** The new-project wizard's draft, steps and estimate; `ready` settles once the templates load. */
 export const useNewProject = () => {
     const read = useWorkflows();
+
     const project = useProjectDraft(
         computed(() => read.data.value.templates),
         computed(() => read.data.value.projects),
     );
+
     const { draft, chosen, names, pages, cost } = project;
 
     const wizard = useWizardSteps(chosen.template, project.stepDone);
     const untouched = JSON.stringify(draft);
+
     const output = useProjectOutput(
         () => wizard.step.value > 0 || JSON.stringify(draft) !== untouched,
         { id: names.id, fields: project.fields },
     );
+
     const review = useReviewRows(project, wizard.hasPages);
 
     return {

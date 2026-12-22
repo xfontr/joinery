@@ -10,6 +10,7 @@ const state = vi.hoisted(() => ({
     sources: new Map<string, string>(),
     updatedAt: new Map<string, string>(),
 }));
+
 const fs = vi.hoisted(() => ({ access: vi.fn(), readFile: vi.fn() }));
 const run = vi.hoisted(() => ({ git: vi.fn() }));
 
@@ -112,6 +113,7 @@ describe("collectDocs", () => {
             ["docs/README.md", "# Docs\n"],
             ["packages/ui/README.md", '<h1 align="center">🪵 UI</h1>\n\n## Usage\n'],
         ] as const;
+
         files.forEach(([path, source], index) =>
             addFile(path, source, `2026-09-${String(index + 1).padStart(2, "0")}T10:00:00Z`),
         );

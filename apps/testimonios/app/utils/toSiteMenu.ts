@@ -36,6 +36,7 @@ export const toSiteMenu = (
     totals: Pick<SiteMenu, "people" | "titles">,
 ): SiteMenu => {
     const { books } = directory;
+
     const fields = BOOK_FIELDS.map((field) => ({
         field,
         books: books.filter((book) => book.field === field).length,

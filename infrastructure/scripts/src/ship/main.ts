@@ -25,6 +25,7 @@ const prUrl = (branch: string): string => {
     if (existing) return existing;
 
     out.info("No PR for this branch yet — creating one.");
+
     return createPr();
 };
 

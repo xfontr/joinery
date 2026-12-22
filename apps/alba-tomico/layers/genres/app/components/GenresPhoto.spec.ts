@@ -20,6 +20,7 @@ describe("GenresPhoto", () => {
         const candidates = image.attributes("srcset")!.split(", ");
 
         expect(image.attributes("src")).toMatch(/\?tr=w-\d+,h-\d+/);
+
         for (const candidate of candidates) {
             const [, width, height] = /tr=w-(\d+),h-(\d+)/.exec(candidate)!;
 
@@ -30,11 +31,13 @@ describe("GenresPhoto", () => {
     it("serves the photo's own file wherever a rendition would upscale or re-encode it", async () => {
         const narrow = { ...PHOTO, width: 300, height: 420 };
         const candidates = (await mount(narrow)).find("img").attributes("srcset")!.split(", ");
+
         const served = candidates.map((candidate) => {
             const [url, width] = candidate.split(" ");
 
             return { url, atFullWidth: Number.parseInt(width!) >= narrow.width };
         });
+
         const full = served.filter(({ atFullWidth }) => atFullWidth).map(({ url }) => url);
         const resized = served.filter(({ atFullWidth }) => !atFullWidth).map(({ url }) => url);
 

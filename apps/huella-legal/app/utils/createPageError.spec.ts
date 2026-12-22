@@ -21,6 +21,7 @@ const NOT_FOUND = fetchFailure({
     data: { slug: "la-culpa" },
     response: { status: 404 },
 });
+
 const UNANSWERED = fetchFailure({ cause: new TypeError("fetch failed") });
 
 describe("createPageError", () => {

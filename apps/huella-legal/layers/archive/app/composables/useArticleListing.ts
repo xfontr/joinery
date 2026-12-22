@@ -19,6 +19,7 @@ export const useArticleListing = async (
             query: route.query.query,
         })),
     });
+
     const { data: listing, status } = request;
 
     const sort = computed<Sort>({

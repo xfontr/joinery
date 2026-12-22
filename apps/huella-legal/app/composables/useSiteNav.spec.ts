@@ -108,6 +108,7 @@ describe("useSiteNav", () => {
         cookies.enabled = true;
 
         const nav = await navAt("/");
+
         const settings = nav.columns.value
             .at(-1)
             ?.children?.find(({ label }) => label === "cookie settings");

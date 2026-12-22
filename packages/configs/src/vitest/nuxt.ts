@@ -28,6 +28,7 @@ const inAppAndLayers = (...globs: string[]) => globs.flatMap((glob) => [glob, `l
 const NODE_SPECS = inAppAndLayers(
     ...["shared", "server", "modules", "tools"].map((dir) => `${dir}/**/*.spec.ts`),
 );
+
 const NUXT_SPECS = inAppAndLayers("app/**/*.spec.ts");
 const LAYER_SOURCES = ["layers/*/{app,server,shared,modules}/**/*.ts", "layers/*/app/**/*.vue"];
 
@@ -44,6 +45,7 @@ const UNRUN_IGNORE = ["node_modules/**", "e2e/**", ".nuxt/**", ".output/**"];
 /** Throws on a spec no project includes, which would otherwise never run and say nothing. */
 const assertEverySpecRuns = (root: string, included: string[]): void => {
     const runs = new Set(globSync(included, { cwd: root }));
+
     const stray = globSync("**/*.spec.ts", { cwd: root, exclude: UNRUN_IGNORE }).filter(
         (path) => !runs.has(path),
     );
@@ -72,6 +74,7 @@ const withEnv = async <T>(vars: Record<string, string>, run: () => Promise<T>): 
 // Resolved from the app, so this runs the same copy its specs import `@nuxt/test-utils/runtime` from
 const defineNuxtProject = async (root: string, test: object) => {
     const entry = createRequire(join(root, "package.json")).resolve("@nuxt/test-utils/config");
+
     const { defineVitestProject } = (await import(
         pathToFileURL(entry).href
     )) as typeof import("@nuxt/test-utils/config");
@@ -149,6 +152,7 @@ const createNuxtConfig = async ({
         ].flat(),
         environmentOptions: nuxtEnvironment(root),
     });
+
     const nuxtProject = (test: object) => ({ ...nuxtBase, test: { ...nuxtBase.test, ...test } });
 
     const projects = [

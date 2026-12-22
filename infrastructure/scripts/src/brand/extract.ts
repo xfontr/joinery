@@ -16,6 +16,7 @@ export const extract = async ({ positionals }: Args): Promise<void> => {
     if (invalid.length > 0) throw new ExpectedError(`Not an http(s) URL: ${invalid.join(", ")}`);
 
     const pages = await sampleStyles(positionals);
+
     for (const page of pages.filter(({ samples }) => samples.length === 0)) {
         out.warn(`${page.url} answered ${page.status}; skipped.`);
     }
@@ -28,9 +29,11 @@ export const extract = async ({ positionals }: Args): Promise<void> => {
 
     out.info(`Read ${samples.length} elements from ${read.join(", ")} at 1280 px.`);
     out.note(brandTable(summary), "Brand");
+
     for (const role of ["paper", "ink", "primary", "accent"] as const) {
         out.note(rampTokens(role, ramp(summary[role])), `Ramp from ${role} ${summary[role]}`);
     }
+
     out.note(typeTable(summary.typeScale), "Type scale");
     out.note(weightedList(summary.radii), "Control radii (count)");
     out.note(weightedList(summary.palette), "Palette (painted px²)");

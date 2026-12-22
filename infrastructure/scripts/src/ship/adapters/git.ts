@@ -33,6 +33,7 @@ export const inLinkedWorktree = (): boolean => {
         "--git-dir",
         "--git-common-dir",
     ).split("\n");
+
     return gitDir !== commonDir;
 };
 

@@ -22,6 +22,7 @@ import { JOURNAL } from "#layers/articles/shared/constants";
 const { t, localeProperties } = useI18n();
 const { sections, columns, social } = useSiteNav(useCookiePreferences());
 const { issn } = JOURNAL;
+
 const {
     public: { site },
 } = useRuntimeConfig();

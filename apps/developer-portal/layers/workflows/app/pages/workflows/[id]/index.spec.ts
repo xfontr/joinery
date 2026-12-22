@@ -206,8 +206,10 @@ const open = async (data: Workflows = workflows(PROJECT), route = "/workflows/bl
     for (const view of data.projects) {
         serveEndpoint(`/api/workflows/${view.project.id}`, () => view);
     }
+
     const wrapper = await mountSuspended(Page, { route });
     await flushPromises();
+
     return wrapper;
 };
 
@@ -218,6 +220,7 @@ const blocksIn = async (wrapper: VueWrapper, state: string) => {
         .find((popover) => popover.text().includes(state))!
         .setValue(true, "open");
     await flushPromises();
+
     return document.body.querySelector<HTMLElement>(`ul[aria-label='${state} blocks']`)!;
 };
 

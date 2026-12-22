@@ -6,8 +6,10 @@ import { currentLine } from "./domain/rows.ts";
 
 export const main = (): void => {
     const branch = currentBranch();
+
     if (!branch) {
         out.info("Not on a branch — the recorded rows wait for the next flush.");
+
         return;
     }
 

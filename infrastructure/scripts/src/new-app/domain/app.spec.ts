@@ -38,6 +38,7 @@ const manifestOf = (spec: AppSpec) =>
 
 const joineryKeysOf = (spec: AppSpec): string[] => {
     const block = /joinery: \{\n([\s\S]*?)\n {4}\},/.exec(appFiles(spec)["nuxt.config.ts"] ?? "");
+
     return [...(block?.[1] ?? "").matchAll(/^ {8}(\w+):/gm)].map(([, key]) => key ?? "");
 };
 

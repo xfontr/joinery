@@ -42,6 +42,7 @@ const isSilentBlock = (statements: Loose[]): boolean => {
 
     const [only] = statements;
     if (only?.type === "ContinueStatement" || only?.type === "BreakStatement") return true;
+
     return only?.type === "ReturnStatement" && isBlank(only.argument);
 };
 
@@ -49,7 +50,9 @@ const isSilentHandler = (handler: Loose | undefined): boolean => {
     if (handler?.type !== "ArrowFunctionExpression" && handler?.type !== "FunctionExpression") {
         return false;
     }
+
     const body = handler.body as Loose;
+
     return body.type === "BlockStatement" ? isSilentBlock(body.body as Loose[]) : isBlank(body);
 };
 
@@ -67,6 +70,7 @@ const noSilentCatch: Rule.RuleModule = {
         "CallExpression[callee.property.name='catch']": (node: Rule.Node) => {
             if (node.type !== "CallExpression") return;
             const handler = node.arguments[0] as (Loose & Rule.Node) | undefined;
+
             if (handler && isSilentHandler(handler)) {
                 context.report({ node: handler, messageId: "silent" });
             }
@@ -74,10 +78,12 @@ const noSilentCatch: Rule.RuleModule = {
         CatchClause: (node: Rule.Node) => {
             if (node.type !== "CatchClause") return;
             const statements = node.body.body as Loose[];
+
             // An empty catch that says why, as `no-empty` already asks for, is a decision
             const explained =
                 statements.length === 0 &&
                 context.sourceCode.getCommentsInside(node.body).length > 0;
+
             if (!explained && isSilentBlock(statements))
                 context.report({ node, messageId: "silent" });
         },

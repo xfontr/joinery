@@ -39,6 +39,7 @@ export const joineryKeys = (text: string): string[] => {
                 const key = propertyName(property.name);
                 if (key !== undefined) keys.push(key);
             }
+
             return;
         }
 
@@ -46,6 +47,7 @@ export const joineryKeys = (text: string): string[] => {
     };
 
     visit(source);
+
     return keys;
 };
 
@@ -95,6 +97,7 @@ const shapeProblem = (file: string): string | undefined => {
     if (file.endsWith(".vue")) return "is a .vue file";
 
     const directory = segments.find((segment) => RENDERING_DIRS.has(segment));
+
     return directory === undefined ? undefined : `sits under a ${directory}/ directory`;
 };
 
@@ -138,6 +141,7 @@ export const baselineShape = (files: string[]): Finding[] => {
 const baselineFields = (manifest: unknown): string[] =>
     DEPENDENCY_FIELDS.filter((field) => {
         const dependencies = (manifest as Record<string, unknown> | undefined)?.[field];
+
         return typeof dependencies === "object" && dependencies !== null
             ? BASELINE in dependencies
             : false;
@@ -146,6 +150,7 @@ const baselineFields = (manifest: unknown): string[] =>
 /** A manifest outside `apps/` that depends on the baseline, which only an app may install. */
 export const baselineDependents = (manifests: { path: string; manifest: unknown }[]): Finding[] => {
     const packages = manifests.filter(({ path }) => !path.startsWith("apps/"));
+
     const dependents = packages
         .map(({ path, manifest }) => ({ path, fields: baselineFields(manifest) }))
         .filter(({ fields }) => fields.length > 0);

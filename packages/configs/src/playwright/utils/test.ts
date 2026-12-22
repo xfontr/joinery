@@ -36,14 +36,18 @@ export const test = base.extend<{ allowedConsole: RegExp[] }>({
 
         const goto = page.goto.bind(page);
         const reload = page.reload.bind(page);
+
         page.goto = async (...args) => {
             const response = await goto(...args);
             await page.waitForFunction(NUXT_HYDRATED);
+
             return response;
         };
+
         page.reload = async (...args) => {
             const response = await reload(...args);
             await page.waitForFunction(NUXT_HYDRATED);
+
             return response;
         };
 

@@ -13,6 +13,7 @@ interface ShipReport {
 export const shipMessage = ({ checksPassed, merged }: ShipOutcome): string => {
     if (!checksPassed) return "❌ a check failed — PR left open.";
     if (merged) return "✅ pipelines green, PR auto-merged.";
+
     return "✅ pipelines green, merge queued — should land shortly.";
 };
 

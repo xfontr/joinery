@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const workflows = vi.hoisted(() => ({ loadWorkflows: vi.fn() }));
+
 const h3 = vi.hoisted(() => ({
     defineEventHandler: (handler: unknown) => handler,
     getRouterParam: (event: { id: string }) => event.id,

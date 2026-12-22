@@ -138,6 +138,7 @@ const NEXT_SCHEMA = {
 
 const issueNumbers = () => {
     const raw = typeof args === "string" ? args.split(/[\s,]+/) : (args?.issues ?? args);
+
     return [raw]
         .flat()
         .map((n) => Number(String(n).replace("#", "")))
@@ -146,6 +147,7 @@ const issueNumbers = () => {
 
 const formatFinding = (f) => {
     const where = f.line ? `${f.file}:${f.line}` : f.file;
+
     return `- [${f.severity}] ${where}: ${f.summary}${f.fix ? ` Fix: ${f.fix}` : ""}`;
 };
 
@@ -161,6 +163,7 @@ const halt = async (issue, stage, reason) => {
             `files and make no commits.`,
         { label: `halt #${issue}`, phase: "Ship", effort: "low" },
     );
+
     return { issue, halted: true, stage, reason };
 };
 
@@ -175,6 +178,7 @@ const checkUntilGreen = (issue, task, label, phaseName) =>
 /** Commits this run's paths, opens the PR, posts `reviewNote` once and waits for the merge. */
 const ship = async (issue, touched, reviewNote) => {
     phase("Ship");
+
     const shipPrompt = (extra, comment) =>
         `The user ran the ship-issue workflow on issue #${issue}: that run is their explicit request to ` +
         `commit, push, open a PR and merge it. ${extra}Stage only this run's paths, with ` +
@@ -200,6 +204,7 @@ const ship = async (issue, touched, reviewNote) => {
         schema: SHIP_SCHEMA,
     });
     if (shipped?.blocked) return foreign(shipped);
+
     if (shipped && !shipped.checksPassed) {
         log(`#${issue}: a check failed, one repair attempt`);
         shipped = await agent(
@@ -211,9 +216,11 @@ const ship = async (issue, touched, reviewNote) => {
         );
         if (shipped?.blocked) return foreign(shipped);
     }
+
     if (!shipped?.checksPassed) {
         return halt(issue, "Ship", shipped?.output ?? "No green checks after one repair attempt.");
     }
+
     if (!shipped.merged) {
         return halt(issue, "Ship", `Checks passed but the PR never merged: ${shipped.pr ?? ""}`);
     }
@@ -228,6 +235,7 @@ const ship = async (issue, touched, reviewNote) => {
 const shipSpike = async (issue, pick) => {
     phase("Implement");
     const blocks = pick.caps?.length ? pick.caps.join(", ") : `the question in #${issue}`;
+
     const researched = await checkUntilGreen(
         issue,
         `Issue #${issue} is a spike. Answer it with the \`decision-report\` skill: the user running ` +
@@ -240,6 +248,7 @@ const shipSpike = async (issue, pick) => {
         "research",
         "Implement",
     );
+
     if (!researched?.checkPassed) {
         return halt(issue, "Implement", researched?.failures ?? "The research never went green.");
     }
@@ -249,6 +258,7 @@ const shipSpike = async (issue, pick) => {
         new Set(researched.touched ?? []),
         `Spike: answered in decision reports, with no code to review.`,
     );
+
     if (shipped.halted) return shipped;
 
     return { issue, halted: false, pr: shipped.pr, fixed: 0, advisory: 0 };
@@ -256,6 +266,7 @@ const shipSpike = async (issue, pick) => {
 
 const shipOne = async (issue) => {
     phase("Pick");
+
     const pick = await agent(
         `Start issue #${issue}. First read its labels with \`gh issue view ${issue} --json labels\`. ` +
             `Report kind=owner if one is \`owner\`, kind=spike if one is \`spike\`, and kind=build ` +
@@ -269,21 +280,28 @@ const shipOne = async (issue) => {
             `its output. Change no files.`,
         { label: `pick #${issue}`, phase: "Pick", schema: PICK_SCHEMA, effort: "low" },
     );
+
     if (!pick?.ok) return halt(issue, "Pick", pick?.error ?? "The pick agent returned nothing.");
+
     if (pick.kind === "owner") {
         log(`#${issue} is the owner's to close; skipped.`);
+
         return { issue, halted: false, skipped: "owner" };
     }
+
     if (pick.kind === "spike") return shipSpike(issue, pick);
 
     phase("Plan");
+
     const plan = await agent(`Plan issue #${issue}. Its brief:\n\n${pick.brief}`, {
         label: `plan #${issue}`,
         phase: "Plan",
         agentType: "ticket-planner",
         schema: PLAN_SCHEMA,
     });
+
     if (!plan) return halt(issue, "Plan", "The planner returned nothing.");
+
     if (plan.status === "needs-decision") {
         return halt(issue, "Plan", plan.decision ?? "needs-decision");
     }
@@ -292,6 +310,7 @@ const shipOne = async (issue) => {
     const track = (step) => (step?.touched ?? []).forEach((path) => touched.add(path));
 
     phase("Implement");
+
     const built = await checkUntilGreen(
         issue,
         `Implement issue #${issue} on the current branch, following the plan exactly. Copy each ` +
@@ -302,7 +321,9 @@ const shipOne = async (issue) => {
         "implement",
         "Implement",
     );
+
     track(built);
+
     if (!built?.checkPassed) {
         return halt(issue, "Implement", built?.failures ?? "pnpm check never went green.");
     }
@@ -314,8 +335,10 @@ const shipOne = async (issue) => {
     let reviewers = REVIEWERS;
     let advisory = [];
     const fixed = [];
+
     for (let round = 1; ; round++) {
         phase("Review");
+
         const results = await parallel(
             reviewers.map(
                 (type) => () =>
@@ -327,7 +350,9 @@ const shipOne = async (issue) => {
                     }).then((r) => (r ? { type, findings: r.findings } : null)),
             ),
         );
+
         const answered = results.filter(Boolean);
+
         if (answered.length < reviewers.length) {
             return halt(issue, "Review", "A reviewer returned nothing.");
         }
@@ -339,10 +364,12 @@ const shipOne = async (issue) => {
 
         if (round > MAX_REVIEW_ROUNDS) {
             const reason = `Still blocking after ${MAX_REVIEW_ROUNDS} fix rounds:\n`;
+
             return halt(issue, "Review", reason + formatFindings(blocking));
         }
 
         log(`#${issue} round ${round}: ${blocking.length} blocking finding(s)`);
+
         const fix = await checkUntilGreen(
             issue,
             `Fix these blocking review findings for issue #${issue}, and only these. If a finding is ` +
@@ -350,7 +377,9 @@ const shipOne = async (issue) => {
             `fix r${round}`,
             "Review",
         );
+
         track(fix);
+
         if (!fix?.checkPassed) {
             return halt(
                 issue,
@@ -364,6 +393,7 @@ const shipOne = async (issue) => {
     }
 
     phase("Polish");
+
     const polished = await checkUntilGreen(
         issue,
         `Run the \`comment-cleanup\` skill over every file this run touched:\n${[...touched].join("\n")}\n` +
@@ -373,7 +403,9 @@ const shipOne = async (issue) => {
         "polish",
         "Polish",
     );
+
     track(polished);
+
     if (!polished?.checkPassed) {
         return halt(issue, "Polish", polished?.failures ?? "pnpm check failed after polish.");
     }
@@ -382,6 +414,7 @@ const shipOne = async (issue) => {
         `Review summary for the PR comment:\n` +
         `Fixed (${fixed.length}):\n${formatFindings(fixed) || "- none"}\n` +
         `Advisory, left as is (${advisory.length}):\n${formatFindings(advisory) || "- none"}`;
+
     const shipped = await ship(issue, touched, reviewNote);
     if (shipped.halted) return shipped;
 
@@ -389,21 +422,26 @@ const shipOne = async (issue) => {
 };
 
 const issues = issueNumbers();
+
 if (!issues.length) {
     throw new Error("Pass issue numbers, e.g. args: [340, 341] or { issues: [340] }.");
 }
 
 const results = [];
+
 for (const issue of issues) {
     const result = await shipOne(issue);
     results.push(result);
+
     if (result.halted) {
         log(`Stopped at #${issue}; ${issues.length - results.length} issue(s) not started.`);
         break;
     }
 }
+
 const shippedIssues = results.filter((r) => r.pr).map((r) => `#${r.issue} (PR ${r.pr})`);
 let next = null;
+
 if (shippedIssues.length) {
     phase("Next");
     next = await agent(
@@ -414,4 +452,5 @@ if (shippedIssues.length) {
         { label: "next", phase: "Next", schema: NEXT_SCHEMA, effort: "low" },
     );
 }
+
 return { results, notStarted: issues.slice(results.length), next: next?.report ?? "" };
