@@ -76,6 +76,7 @@ beforeEach(() => {
 afterEach(() => {
     server.resetHandlers();
     vi.unstubAllEnvs();
+    vi.useRealTimers();
 });
 
 afterAll(() => {
@@ -186,8 +187,14 @@ describe("the rendering module", () => {
     it("fails the build when WordPress can't list the posts", async () => {
         server.use(http.get(`${BASE_URL}/*`, () => HttpResponse.json({}, { status: 503 })));
 
-        await expect(collectRoutes(install().hooks.get("prerender:routes"))).rejects.toMatchObject({
-            upstreamStatus: 503,
-        });
+        vi.useFakeTimers({ toFake: ["setTimeout"] });
+
+        const routes = collectRoutes(install().hooks.get("prerender:routes")).catch(
+            (caught: unknown) => caught,
+        );
+
+        await vi.runAllTimersAsync();
+
+        await expect(routes).resolves.toMatchObject({ upstreamStatus: 503 });
     });
 });

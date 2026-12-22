@@ -1,4 +1,4 @@
-import { MAX_PER_PAGE, type Entry, type EntryResource } from "@joinery/content";
+import type { Entry, EntryResource } from "@joinery/content";
 import type { H3Event } from "h3";
 import type { Libro } from "#layers/catalog/shared/types/Libro";
 import type { TestimonioKind } from "#layers/catalog/shared/types/TestimonioKind";
@@ -6,7 +6,7 @@ import type { TestimonioSummary } from "#layers/catalog/shared/types/TestimonioS
 import { TESTIMONIO_KINDS, VOLUMES, type VolumeSlug } from "#layers/catalog/shared/constants";
 import { toLibro, toVolumeLibro } from "#layers/catalog/server/mappers/libro";
 import { toTestimonioSummary } from "#layers/catalog/server/mappers/testimonio";
-import { readAllPages } from "#layers/catalog/server/utils/readAllPages";
+import { perPageFor, readAllPages } from "#layers/catalog/server/utils/readAllPages";
 
 const { cache } = useRuntimeConfig().catalog;
 
@@ -15,11 +15,13 @@ const collator = new Intl.Collator("es", { sensitivity: "base" });
 export const byName = (a: TestimonioSummary, b: TestimonioSummary): number =>
     collator.compare(a.name, b.name);
 
-/** Every entry of a type, read a page at a time at the content module's ceiling. */
+/** Every entry of a type, read a page at a time. */
 export const readAllEntries = (event: H3Event, resource: EntryResource): Promise<Entry[]> => {
     const content = useContent(event);
 
-    return readAllPages((page) => content.listEntries(resource, { page, perPage: MAX_PER_PAGE }));
+    return readAllPages((page) =>
+        content.listEntries(resource, { page, perPage: perPageFor(resource) }),
+    );
 };
 
 // One cached index per kind, since the A–Z index and every page's prev/next read the same ~5,800 entries

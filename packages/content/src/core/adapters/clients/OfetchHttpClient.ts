@@ -7,6 +7,11 @@ const JSON_CONTENT_TYPE = /^application\/(?:[\w!#$%&*.^`~-]*\+)?json$/i;
 const isJson = (contentType: string | null): boolean =>
     !contentType || JSON_CONTENT_TYPE.test(contentType.split(";")[0]!.trim());
 
+// A WordPress host resets connections and answers 5xx under a long run of list requests
+const RETRIES = 3;
+
+const RETRY_DELAY_MS = 1000;
+
 const rethrowAsUpstreamError = (cause: unknown): never => {
     if (cause instanceof FetchError) {
         throw new UpstreamError(cause.response?.status, cause, cause.data);
@@ -23,6 +28,9 @@ export class OfetchHttpClient implements HttpClient {
             .raw<T>(url, {
                 headers: options?.headers,
                 query: options?.query,
+                retry: RETRIES,
+                retryDelay: ({ options: { retry } }) =>
+                    RETRY_DELAY_MS * (RETRIES - (typeof retry === "number" ? retry : 0) + 1),
             })
             .catch(rethrowAsUpstreamError);
 

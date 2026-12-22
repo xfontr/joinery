@@ -1,5 +1,5 @@
-import { describe, expect, it, vi } from "vitest";
-import { FetchError, type $Fetch } from "ofetch";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { FetchError, ofetch, type $Fetch } from "ofetch";
 import { OfetchHttpClient } from "./OfetchHttpClient";
 import { UpstreamError } from "#core/domain/errors";
 
@@ -38,10 +38,10 @@ describe("OfetchHttpClient", () => {
 
         await new OfetchHttpClient($fetch).get("https://wp.test/blog/wp-json/wp/v2/posts");
 
-        expect(raw).toHaveBeenCalledWith("https://wp.test/blog/wp-json/wp/v2/posts", {
-            headers: undefined,
-            query: undefined,
-        });
+        expect(raw).toHaveBeenCalledWith(
+            "https://wp.test/blog/wp-json/wp/v2/posts",
+            expect.objectContaining({ headers: undefined, query: undefined }),
+        );
     });
 
     it("forwards headers and query, so a vendor that needs auth or paging can be reached", async () => {
@@ -52,10 +52,13 @@ describe("OfetchHttpClient", () => {
             query: { per_page: 10, search: undefined },
         });
 
-        expect(raw).toHaveBeenCalledWith("https://wp.test/wp-json/wp/v2/posts", {
-            headers: { "X-API-Key": "abc" },
-            query: { per_page: 10, search: undefined },
-        });
+        expect(raw).toHaveBeenCalledWith(
+            "https://wp.test/wp-json/wp/v2/posts",
+            expect.objectContaining({
+                headers: { "X-API-Key": "abc" },
+                query: { per_page: 10, search: undefined },
+            }),
+        );
     });
 
     describe("when the vendor answers with something other than JSON", () => {
@@ -167,6 +170,49 @@ describe("OfetchHttpClient", () => {
                 statusCode: 502,
                 cause,
             });
+        });
+    });
+
+    describe("when the vendor drops a connection", () => {
+        afterEach(() => {
+            vi.useRealTimers();
+        });
+
+        const flakyFetch = (failures: number) => {
+            const fetch = vi.fn(() =>
+                fetch.mock.calls.length <= failures
+                    ? Promise.reject(new TypeError("read ECONNRESET"))
+                    : Promise.resolve(Response.json([{ id: 1 }])),
+            );
+
+            return {
+                fetch,
+                $fetch: ofetch.create({}, { fetch: fetch }),
+            };
+        };
+
+        it("reads it again, so one reset in a long run of list requests doesn't fail the run", async () => {
+            vi.useFakeTimers();
+            const { $fetch } = flakyFetch(3);
+
+            const read = new OfetchHttpClient($fetch).get("https://wp.test/wp-json/wp/v2/posts");
+            await vi.runAllTimersAsync();
+
+            await expect(read).resolves.toMatchObject({ data: [{ id: 1 }] });
+        });
+
+        it("gives up once the retries run out", async () => {
+            vi.useFakeTimers();
+            const { fetch, $fetch } = flakyFetch(Infinity);
+
+            const read = new OfetchHttpClient($fetch)
+                .get("https://wp.test/wp-json/wp/v2/posts")
+                .catch((caught: unknown) => caught);
+
+            await vi.runAllTimersAsync();
+
+            await expect(read).resolves.toBeInstanceOf(UpstreamError);
+            expect(fetch).toHaveBeenCalledTimes(4);
         });
     });
 });

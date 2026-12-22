@@ -1,13 +1,8 @@
-import {
-    createProvider,
-    MAX_PER_PAGE,
-    OfetchHttpClient,
-    type VendorConfig,
-} from "@joinery/content";
+import { createProvider, OfetchHttpClient, type VendorConfig } from "@joinery/content";
 import { defineNuxtModule, extendRouteRules } from "nuxt/kit";
 import { ofetch } from "ofetch";
 import { STANDARD_PAGES, TESTIMONIO_KINDS, VOLUMES } from "../layers/catalog/shared/constants";
-import { readAllPages } from "../layers/catalog/server/utils/readAllPages";
+import { perPageFor, readAllPages } from "../layers/catalog/server/utils/readAllPages";
 // The node tsconfig a module builds under leaves out the layer's WordPress types
 import type {} from "../layers/catalog/shared/resources";
 
@@ -22,7 +17,7 @@ const listContentRoutes = async (vendor: VendorConfig): Promise<string[]> => {
 
     const slugs = (resource: (typeof TESTIMONIO_KINDS)[number] | "obra" | "pages") =>
         readAllPages((page) =>
-            provider.listEntries(resource, { page, perPage: MAX_PER_PAGE }),
+            provider.listEntries(resource, { page, perPage: perPageFor(resource) }),
         ).then((entries) => entries.map(({ slug }) => slug));
 
     const testimonioRoutes = Promise.all(

@@ -136,7 +136,7 @@ vendor's URL; the real failure is on `cause`, and logging it is the app's job.
 
 | Gap | Note |
 | --- | --- |
-| No timeout or retry | A slow vendor holds an SSR request open. ofetch supports both |
+| No timeout | A slow vendor holds an SSR request open. A failed `GET` is retried three times, a second longer each time |
 | Lists fetch every body | ~53 KB per post when a listing needs only `wordCount` |
 | No sanitising of `body` | Fine while the CMS is first-party |
 | No list filter by a custom taxonomy | `query.ts` bounds the term's resource against the built-ins; a custom one needs a runtime list of the app's names |
