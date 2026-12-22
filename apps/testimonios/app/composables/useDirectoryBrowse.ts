@@ -11,21 +11,40 @@ type Portrayed = DirectoryPerson & Required<Pick<DirectoryPerson, "portrait">>;
 
 const isPortrayed = (person: DirectoryPerson): person is Portrayed => Boolean(person.portrait);
 
-/** The protagonists page's search, book filter and order, kept in the URL as `q`, `libro` and `orden`. */
-export const useDirectoryBrowse = (directory: Ref<Directory | null | undefined>) => {
+const inBook = (list: DirectoryPerson[], slug: string): DirectoryPerson[] =>
+    list.filter((person) => person.books.includes(slug));
+
+/** The book filter's shelves by field, each book with how many of the search's people it holds. */
+const useBookShelves = (
+    books: Ref<Directory["books"]>,
+    searched: Ref<DirectoryPerson[]>,
+    libro: () => string | undefined,
+) => {
     const { t } = useI18n();
-    const bookLabel = useBookLabel();
-    const { state, set } = useQueryState(["q", "libro", "orden"] as const);
 
-    const people = computed(() => directory.value?.people ?? []);
-    const books = computed(() => directory.value?.books ?? []);
+    return computed(() =>
+        BOOK_FIELDS.map((field) => ({
+            field,
+            label: t(`fields.${field}`),
+            books: books.value
+                .filter((book) => book.field === field)
+                .map((book) => ({
+                    ...book,
+                    count: inBook(searched.value, book.slug).length,
+                    on: libro() === book.slug,
+                }))
+                .filter(({ count, on }) => count || on),
+        })).filter((group) => group.books.length),
+    );
+};
 
-    // What the field shows, written to the URL once typing pauses
+/** What the search field shows, written to the URL once typing pauses and read back when it changes. */
+const useTypedQuery = (current: () => string, write: (q: string | undefined) => unknown) => {
     const query = ref("");
     const typed = refDebounced(query, SEARCH_DELAY_MS);
 
     watch(
-        () => state.value.q ?? "",
+        current,
         (q) => {
             if (q !== query.value.trim()) query.value = q;
         },
@@ -35,8 +54,24 @@ export const useDirectoryBrowse = (directory: Ref<Directory | null | undefined>)
     watch(typed, (value) => {
         const q = value.trim() || undefined;
 
-        if (q !== state.value.q) void set({ q });
+        if (q !== (current() || undefined)) void write(q);
     });
+
+    return query;
+};
+
+/** The protagonists page's search, book filter and order, kept in the URL as `q`, `libro` and `orden`. */
+export const useDirectoryBrowse = (directory: Ref<Directory | null | undefined>) => {
+    const bookLabel = useBookLabel();
+    const { state, set } = useQueryState(["q", "libro", "orden"] as const);
+
+    const people = computed(() => directory.value?.people ?? []);
+    const books = computed(() => directory.value?.books ?? []);
+
+    const query = useTypedQuery(
+        () => state.value.q ?? "",
+        (q) => set({ q }),
+    );
 
     const searched = usePeopleSearch(people, () => state.value.q ?? "");
 
@@ -48,23 +83,7 @@ export const useDirectoryBrowse = (directory: Ref<Directory | null | undefined>)
             : searched.value;
     });
 
-    const inBook = (list: DirectoryPerson[], slug: string): DirectoryPerson[] =>
-        list.filter((person) => person.books.includes(slug));
-
-    const shelves = computed(() =>
-        BOOK_FIELDS.map((field) => ({
-            field,
-            label: t(`fields.${field}`),
-            books: books.value
-                .filter((book) => book.field === field)
-                .map((book) => {
-                    const count = inBook(searched.value, book.slug).length;
-
-                    return { ...book, count, on: state.value.libro === book.slug };
-                })
-                .filter(({ count, on }) => count || on),
-        })).filter((group) => group.books.length),
-    );
+    const shelves = useBookShelves(books, searched, () => state.value.libro);
 
     const selected = computed(() => {
         const book = books.value.find(({ slug }) => slug === state.value.libro);

@@ -1,5 +1,6 @@
-import { access, readFile } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
+import { exists } from "#layers/snapshot/server/utils/files.ts";
 import type { AuditMeta } from "#layers/snapshot/shared/types/AuditMeta.ts";
 import type { DecisionOutcome } from "#layers/snapshot/shared/types/DecisionOutcome.ts";
 import type { DecisionStatus } from "#layers/snapshot/shared/types/DecisionStatus.ts";
@@ -18,16 +19,6 @@ const DECISION_PATH = /^docs\/decisions\/\d{4}-/;
 const AUDIT_PATH = /^docs\/audits\/\d{4}-/;
 /** A translated README mirrors its English one, so listing it would show every page twice. */
 const TRANSLATION = /(?:^|\/)README\.[a-z]{2}(?:-[A-Z]{2})?\.md$/;
-
-const exists = async (path: string): Promise<boolean> => {
-    try {
-        await access(path);
-
-        return true;
-    } catch {
-        return false;
-    }
-};
 
 const kindOf = (path: string): DocKind => {
     if (DECISION_PATH.test(path)) return "decision";

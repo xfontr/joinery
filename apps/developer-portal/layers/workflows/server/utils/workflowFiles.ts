@@ -1,6 +1,7 @@
 import { readdir, readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { parse } from "yaml";
+import { ifMissing } from "#layers/snapshot/server/utils/files.ts";
 import type { ParsedFile } from "#layers/workflows/shared/workflows.ts";
 
 interface WorkflowFiles {
@@ -13,7 +14,7 @@ interface WorkflowFiles {
 const SNAPSHOT_SUFFIX = ".snapshot.json";
 
 const namesIn = async (dir: string): Promise<string[]> =>
-    (await readdir(dir).catch(() => [] as string[])).sort((a, b) => a.localeCompare(b));
+    (await readdir(dir).catch(ifMissing<string[]>([]))).sort((a, b) => a.localeCompare(b));
 
 const parseFile = async (
     dir: string,

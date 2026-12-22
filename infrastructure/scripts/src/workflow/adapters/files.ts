@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { parse } from "yaml";
 import { at } from "../../shared/adapters/git.ts";
-import { ExpectedError } from "../../shared/errors.ts";
+import { ExpectedError, unlessMissing } from "../../shared/errors.ts";
 import { readMap, type WorkflowMap } from "../domain/filing.ts";
 import type { Snapshot } from "../domain/snapshot.ts";
 
@@ -24,11 +24,8 @@ export const readProject = (id: string): unknown => {
 export const snapshotPath = (id: string): string => `${PROJECTS_DIR}/${id}.snapshot.json`;
 
 export const readSnapshot = (id: string): Snapshot | null => {
-    try {
-        return JSON.parse(readFileSync(at(snapshotPath(id)), "utf8")) as Snapshot;
-    } catch {
-        return null;
-    }
+    const text = unlessMissing(() => readFileSync(at(snapshotPath(id)), "utf8"), null);
+    return text === null ? null : (JSON.parse(text) as Snapshot);
 };
 
 export const writeSnapshot = (id: string, snapshot: Snapshot): void =>

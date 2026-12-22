@@ -46,12 +46,8 @@ const isKind = (value: string | undefined): value is Kind =>
     (KINDS as readonly string[]).includes(value ?? "");
 
 const isOrigin = (value: string): boolean => {
-    try {
-        const { protocol, origin } = new URL(value);
-        return protocol === "https:" && origin === value;
-    } catch {
-        return false;
-    }
+    const url = URL.parse(value);
+    return url?.protocol === "https:" && url.origin === value;
 };
 
 /** Validates the raw arguments; a site or static app also needs its public name and origin. */

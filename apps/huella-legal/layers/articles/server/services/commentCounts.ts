@@ -20,6 +20,7 @@ export const withCommentCounts = async (
     event: H3Event,
     summaries: ArticleSummary[],
 ): Promise<ArticleSummary[]> => {
+    // eslint-disable-next-line joinery/no-silent-catch -- counts are decoration; a failing comments API must not take the article list down
     const counts = await getCommentCounts(event).catch((): Record<string, number> => ({}));
 
     return summaries.map((summary) => {

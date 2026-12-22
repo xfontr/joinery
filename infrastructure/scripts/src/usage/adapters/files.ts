@@ -13,6 +13,7 @@ import process from "node:process";
 import { at } from "../../shared/adapters/git.ts";
 import { usageBufferPath } from "../../shared/adapters/usage.ts";
 import type { Log } from "../../shared/domain/usage.ts";
+import { isMissing } from "../../shared/errors.ts";
 import { upgradedLog } from "../domain/rows.ts";
 
 const LOG_ROOT = "data/telemetry";
@@ -50,8 +51,9 @@ export const takeBuffer = (log: string): { text: string; discard: () => void } =
     try {
         renameSync(buffer, taken);
         files.push(taken);
-    } catch {
+    } catch (error) {
         // No buffer, or a concurrent flush renamed it first: nothing of ours to take.
+        if (!isMissing(error)) throw error;
     }
 
     return {

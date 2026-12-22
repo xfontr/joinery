@@ -33,8 +33,8 @@ export default defineEventHandler(async (event) => {
         setResponseHeader(event, "content-type", type);
 
         return body;
+        // eslint-disable-next-line joinery/no-silent-catch -- a failed fill falls through to IPX, which answers with its own error
     } catch {
-        // A failed upload falls through to IPX, which answers with its own error
         return;
     }
 });

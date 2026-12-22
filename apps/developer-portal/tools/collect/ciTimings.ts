@@ -77,6 +77,7 @@ export const collectCiTimings = async (): Promise<CiTimings | null> => {
         );
 
         return summarizeCi(runs);
+        // eslint-disable-next-line joinery/no-silent-catch -- gh offline or signed out leaves CI timings uncollected, which the page shows as such
     } catch {
         return null;
     }

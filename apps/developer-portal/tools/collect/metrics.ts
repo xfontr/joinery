@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { matchesGlob, resolve } from "node:path";
+import { ifMissing } from "#layers/snapshot/server/utils/files.ts";
 import type { CoverageArtifact } from "#layers/snapshot/shared/types/CoverageArtifact.ts";
 import type { MetricsArtifact } from "#layers/snapshot/shared/types/MetricsArtifact.ts";
 import type { ProjectMetrics } from "#layers/snapshot/shared/types/ProjectMetrics.ts";
@@ -30,16 +31,11 @@ const latestTag = async (name: string): Promise<string | null> => {
 
 /** `nx.json`'s `release.projects`: roots or names that `nx release` versions, so they owe a first release. */
 const releaseProjects = async (): Promise<string[]> => {
-    try {
-        const raw = await readFile(resolve(WORKSPACE_ROOT, "nx.json"), "utf8");
-        const projects =
-            (JSON.parse(raw) as { release?: { projects?: string | string[] } }).release?.projects ??
-            [];
+    const raw = await readFile(resolve(WORKSPACE_ROOT, "nx.json"), "utf8").catch(ifMissing("{}"));
+    const projects =
+        (JSON.parse(raw) as { release?: { projects?: string | string[] } }).release?.projects ?? [];
 
-        return typeof projects === "string" ? [projects] : projects;
-    } catch {
-        return [];
-    }
+    return typeof projects === "string" ? [projects] : projects;
 };
 
 const unreleasedCommits = async (
@@ -71,13 +67,11 @@ const commitStats = async (
 };
 
 const versionOf = async (root: string): Promise<string | null> => {
-    try {
-        const raw = await readFile(resolve(WORKSPACE_ROOT, root, "package.json"), "utf8");
+    const raw = await readFile(resolve(WORKSPACE_ROOT, root, "package.json"), "utf8").catch(
+        ifMissing("{}"),
+    );
 
-        return (JSON.parse(raw) as { version?: string }).version ?? null;
-    } catch {
-        return null;
-    }
+    return (JSON.parse(raw) as { version?: string }).version ?? null;
 };
 
 const unreleasedFor = async (

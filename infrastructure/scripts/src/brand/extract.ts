@@ -7,13 +7,8 @@ import { ramp, rampTokens } from "./domain/ramp.ts";
 
 const USAGE = "Name the pages to read — pnpm brand:extract <url> [<url>…]";
 
-const isHttp = (value: string): boolean => {
-    try {
-        return ["http:", "https:"].includes(new URL(value).protocol);
-    } catch {
-        return false;
-    }
-};
+const isHttp = (value: string): boolean =>
+    ["http:", "https:"].includes(URL.parse(value)?.protocol ?? "");
 
 export const extract = async ({ positionals }: Args): Promise<void> => {
     if (positionals.length === 0) throw new ExpectedError(USAGE);

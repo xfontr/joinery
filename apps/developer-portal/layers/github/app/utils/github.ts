@@ -1,11 +1,6 @@
 export const repoApiUrl = (repoUrl: string, resource: string): string | null => {
-    let url: URL;
-
-    try {
-        url = new URL(repoUrl);
-    } catch {
-        return null;
-    }
+    const url = URL.parse(repoUrl);
+    if (!url) return null;
 
     const [owner, repo] = url.pathname.split("/").filter(Boolean);
 

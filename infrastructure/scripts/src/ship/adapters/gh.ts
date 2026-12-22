@@ -6,6 +6,7 @@ import { isMissingChecksError } from "../domain/checks.ts";
 export const prUrlForBranch = (branch: string): string | undefined => {
     try {
         return gh("pr", "view", assertNotFlagLike(branch, "branch"), "--json", "url", "-q", ".url");
+        // eslint-disable-next-line joinery/no-silent-catch -- `gh pr view` exits non-zero for a branch with no PR, the first-push case
     } catch {
         return undefined;
     }

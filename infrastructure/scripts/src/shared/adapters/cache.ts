@@ -48,6 +48,7 @@ export const cached = <T>(key: string, fetch: () => T): T => {
 export const readCache = <T>(key: string): T | undefined => {
     try {
         return (JSON.parse(readFileSync(pathFor(key), "utf8")) as { data: T }).data;
+        // eslint-disable-next-line joinery/no-silent-catch -- offline, a missing or corrupt cache just means nothing to show
     } catch {
         return undefined;
     }

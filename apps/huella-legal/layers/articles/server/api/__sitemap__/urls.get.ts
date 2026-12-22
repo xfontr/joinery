@@ -7,12 +7,12 @@ export default defineSitemapEventHandler(async (event) => {
     } = useRuntimeConfig(event);
 
     const content = useContent(event);
-    const pageReads = Promise.allSettled(
-        pageSlugs.map((slug) => content.getEntry("pages", slug)),
-    );
+    const pageReads = Promise.allSettled(pageSlugs.map((slug) => content.getEntry("pages", slug)));
     const [articles, settledPages] = await Promise.all([getArticleIndex(event), pageReads]);
 
-    const pages = settledPages.filter((read) => read.status === "fulfilled").map((read) => read.value);
+    const pages = settledPages
+        .filter((read) => read.status === "fulfilled")
+        .map((read) => read.value);
 
     const authorSlugs = new Set(articles.flatMap(({ authors }) => authors.map(({ slug }) => slug)));
 

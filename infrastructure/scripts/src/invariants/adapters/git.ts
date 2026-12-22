@@ -22,9 +22,5 @@ export const manifestAt = (ref: string, path: string): unknown => {
     const { status, stdout } = capture("git", ["-C", at(), "show", `${ref}:${path}`]);
     if (status !== 0) return undefined;
 
-    try {
-        return JSON.parse(stdout) as unknown;
-    } catch {
-        return undefined;
-    }
+    return JSON.parse(stdout) as unknown;
 };

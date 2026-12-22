@@ -7,6 +7,7 @@ import type { HealthLine } from "~/types/HealthLine";
 const FULL = 100;
 
 /** Home's Health panel: one figure per area, each with the split behind it. */
+/* eslint-disable max-lines-per-function -- a flat list of six lines; split per line, each piece only threads `t` through */
 export const useHealthLines = () => {
     const { t } = useI18n();
     const coverage = coverageArtifact();
@@ -121,3 +122,4 @@ export const useHealthLines = () => {
         ];
     });
 };
+/* eslint-enable max-lines-per-function */

@@ -8,8 +8,9 @@ const isInstalled = (): boolean => {
     try {
         createRequire(import.meta.url).resolve("@clack/prompts");
         return true;
-    } catch {
-        return false;
+    } catch (error) {
+        if ((error as NodeJS.ErrnoException).code === "MODULE_NOT_FOUND") return false;
+        throw error;
     }
 };
 

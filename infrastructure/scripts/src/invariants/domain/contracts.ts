@@ -319,6 +319,51 @@ const validateManifestPeers = (
     }
 };
 
+const validateManifestMetadata = (
+    packageName: string,
+    manifest: JsonObject,
+    errors: string[],
+): void => {
+    validateStringField(
+        packageName,
+        manifest,
+        "name",
+        (value) => value === packageName,
+        `"${packageName}"`,
+        errors,
+    );
+    validateStringField(
+        packageName,
+        manifest,
+        "version",
+        (value) => value.trim().length > 0,
+        "a non-empty string",
+        errors,
+    );
+    validateStringField(
+        packageName,
+        manifest,
+        "type",
+        (value) => value === "module",
+        '"module"',
+        errors,
+    );
+
+    const nx = validateObjectField(packageName, manifest, "nx", errors);
+    if (
+        nx?.tags !== undefined &&
+        (!Array.isArray(nx.tags) || nx.tags.some((tag) => typeof tag !== "string"))
+    ) {
+        errors.push(
+            errorFor(
+                packageName,
+                "nx.tags",
+                `must be an array of strings; received ${valueText(nx.tags)}`,
+            ),
+        );
+    }
+};
+
 export const validatePackage = (source: PackageSource): PackageReport => {
     const packageName = packageNameFor(source.directory);
     const errors: string[] = [];
@@ -349,47 +394,9 @@ export const validatePackage = (source: PackageSource): PackageReport => {
     }
 
     const { manifest } = source;
-    validateStringField(
-        packageName,
-        manifest,
-        "name",
-        (value) => value === packageName,
-        `"${packageName}"`,
-        errors,
-    );
-    validateStringField(
-        packageName,
-        manifest,
-        "version",
-        (value) => value.trim().length > 0,
-        "a non-empty string",
-        errors,
-    );
-    validateStringField(
-        packageName,
-        manifest,
-        "type",
-        (value) => value === "module",
-        '"module"',
-        errors,
-    );
-
+    validateManifestMetadata(packageName, manifest, errors);
     validateManifestExports(packageName, manifest, source.files, errors);
     validateManifestPeers(packageName, manifest, errors, skipped);
-
-    const nx = validateObjectField(packageName, manifest, "nx", errors);
-    if (
-        nx?.tags !== undefined &&
-        (!Array.isArray(nx.tags) || nx.tags.some((tag) => typeof tag !== "string"))
-    ) {
-        errors.push(
-            errorFor(
-                packageName,
-                "nx.tags",
-                `must be an array of strings; received ${valueText(nx.tags)}`,
-            ),
-        );
-    }
 
     return { packageName, errors, skipped };
 };

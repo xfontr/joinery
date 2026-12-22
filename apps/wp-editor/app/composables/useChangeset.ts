@@ -44,19 +44,42 @@ const TOAST_MESSAGES = {
     repull: "changeset.toast.repull",
 } as const satisfies Record<ItemAction, string>;
 
-export const useChangeset = (id: string) => {
+/** A bulk run's kind and its latest progress save, polled while the run is in flight. */
+const useRunProgress = (base: string) => {
+    const running = ref<RunReport["kind"] | null>(null);
+    const progress = ref<RunReport | null>(null);
+
+    const watchProgress = async <T>(kind: RunReport["kind"], start: () => Promise<T>) => {
+        running.value = kind;
+
+        const startedAt = new Date().toISOString();
+        let finished = false;
+        const check = async () => {
+            // eslint-disable-next-line joinery/no-silent-catch -- a failed poll skips one tick; the run's own result still arrives
+            const latest = await $fetch<RunReport | null>(`${base}/progress`).catch(() => null);
+
+            if (!finished) progress.value = latest && latest.at >= startedAt ? latest : null;
+        };
+        const poll = setInterval(() => void check(), PROGRESS_POLL_MS);
+
+        try {
+            return await start();
+        } finally {
+            finished = true;
+            clearInterval(poll);
+            running.value = null;
+            progress.value = null;
+        }
+    };
+
+    return { running, progress, watchProgress };
+};
+
+const useWriteRunner = (refreshes: (() => Promise<void>)[]) => {
     const toast = useToast();
     const { t } = useI18n();
     /** The write in flight: an item action, `save`, or `bulk:<kind>`. */
     const busy = ref<string | null>(null);
-    const running = ref<RunReport["kind"] | null>(null);
-    const progress = ref<RunReport | null>(null);
-    const request = useFetch<ChangesetView>(`/api/changesets/${id}`, { key: `changeset-${id}` });
-    const base = `/api/changesets/${id}`;
-    // A plain string path: Nitro's typed-route inference over these templates exceeds tsc's depth.
-    const call = <T>(path: string, options: { method: "POST" | "PUT"; body?: Proposal }) =>
-        $fetch<T>(`${base}${path}`, options);
-    const refreshes: (() => Promise<void>)[] = [() => request.refresh()];
 
     /** Runs a write, reports a refusal as a toast, and refreshes the view either way. */
     const run = async <T>(
@@ -87,28 +110,19 @@ export const useChangeset = (id: string) => {
         }
     };
 
-    /** Polls the run's own progress saves while `bulk` waits for the whole run to come back. */
-    const watchProgress = async <T>(kind: RunReport["kind"], start: () => Promise<T>) => {
-        running.value = kind;
+    return { busy, run };
+};
 
-        const startedAt = new Date().toISOString();
-        let finished = false;
-        const check = async () => {
-            const latest = await $fetch<RunReport | null>(`${base}/progress`).catch(() => null);
-
-            if (!finished) progress.value = latest && latest.at >= startedAt ? latest : null;
-        };
-        const poll = setInterval(() => void check(), PROGRESS_POLL_MS);
-
-        try {
-            return await start();
-        } finally {
-            finished = true;
-            clearInterval(poll);
-            running.value = null;
-            progress.value = null;
-        }
-    };
+export const useChangeset = (id: string) => {
+    const { t } = useI18n();
+    const request = useFetch<ChangesetView>(`/api/changesets/${id}`, { key: `changeset-${id}` });
+    const base = `/api/changesets/${id}`;
+    const { running, progress, watchProgress } = useRunProgress(base);
+    // A plain string path: Nitro's typed-route inference over these templates exceeds tsc's depth.
+    const call = <T>(path: string, options: { method: "POST" | "PUT"; body?: Proposal }) =>
+        $fetch<T>(`${base}${path}`, options);
+    const refreshes: (() => Promise<void>)[] = [() => request.refresh()];
+    const { busy, run } = useWriteRunner(refreshes);
 
     /** The one article being reviewed, with both bodies; refreshed with the list after every action. */
     const openItem = (key: () => ItemKey | undefined) => {

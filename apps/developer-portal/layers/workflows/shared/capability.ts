@@ -20,6 +20,26 @@ const readReuse = (reader: Reader, raw: unknown, where: string): Capability["reu
     return null;
 };
 
+const readComplexity = (reader: Reader, raw: unknown, where: string): number | null => {
+    if (typeof raw === "number" && (COMPLEXITY_SCALE as readonly number[]).includes(raw))
+        return raw;
+
+    if (raw !== undefined) {
+        reader.problems.push(
+            `${where}: \`complexity: ${JSON.stringify(raw)}\` isn't one of ${COMPLEXITY_SCALE.join(", ")}`,
+        );
+    }
+    return null;
+};
+
+const readKind = (reader: Reader, raw: unknown, where: string): Kind => {
+    const kind = asText(raw) ?? "build";
+    if ((KINDS as readonly string[]).includes(kind)) return kind as Kind;
+
+    reader.problems.push(`${where}: \`kind: ${kind}\` isn't one of ${KINDS.join(", ")}`);
+    return "build";
+};
+
 export const readCapability = (reader: Reader, raw: unknown, index: number): Capability | null => {
     if (!isRecord(raw)) {
         reader.problems.push(`capability #${index + 1} isn't a mapping`);
@@ -38,23 +58,8 @@ export const readCapability = (reader: Reader, raw: unknown, index: number): Cap
     }
 
     const reuse = readReuse(reader, raw.reuse, where);
-    const complexity =
-        typeof raw.complexity === "number" &&
-        (COMPLEXITY_SCALE as readonly number[]).includes(raw.complexity)
-            ? raw.complexity
-            : null;
-
-    if (raw.complexity !== undefined && complexity === null) {
-        reader.problems.push(
-            `${where}: \`complexity: ${JSON.stringify(raw.complexity)}\` isn't one of ${COMPLEXITY_SCALE.join(", ")}`,
-        );
-    }
-
-    const kind = asText(raw.kind) ?? "build";
-
-    if (!(KINDS as readonly string[]).includes(kind)) {
-        reader.problems.push(`${where}: \`kind: ${kind}\` isn't one of ${KINDS.join(", ")}`);
-    }
+    const complexity = readComplexity(reader, raw.complexity, where);
+    const kind = readKind(reader, raw.kind, where);
 
     return {
         id,
@@ -62,7 +67,7 @@ export const readCapability = (reader: Reader, raw: unknown, index: number): Cap
         group: asText(raw.group),
         title: reader.text(raw, "title", where),
         summary: reader.text(raw, "summary", where, ""),
-        kind: (KINDS as readonly string[]).includes(kind) ? (kind as Kind) : "build",
+        kind,
         optional,
         default: optional ? raw.default === true : true,
         onDemand,

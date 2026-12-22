@@ -37,6 +37,7 @@ export const lastRun = (): NxRun | undefined => {
 
     try {
         return JSON.parse(readFileSync(join(folder, "run.json"), "utf8")) as NxRun;
+        // eslint-disable-next-line joinery/no-silent-catch -- telemetry: a run.json Nx hasn't written, or is mid-writing, leaves the run untimed
     } catch {
         return undefined;
     }

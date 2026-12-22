@@ -30,7 +30,7 @@ describe("ensureInstalled", () => {
 
     it("installs into the repository when the dependency is missing and returns its status", () => {
         state.resolve.mockImplementation(() => {
-            throw new Error("missing");
+            throw Object.assign(new Error("missing"), { code: "MODULE_NOT_FOUND" });
         });
         state.inherit.mockReturnValueOnce(0).mockReturnValueOnce(1);
 

@@ -9,6 +9,7 @@ export const parseHolder = (text: string): Holder | undefined => {
     try {
         const holder = JSON.parse(text) as Partial<Holder> | null;
         return typeof holder?.pid === "number" ? (holder as Holder) : undefined;
+        // eslint-disable-next-line joinery/no-silent-catch -- another process may be mid-write, and a torn lock reads as no holder until the next try
     } catch {
         return undefined;
     }

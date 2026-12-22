@@ -1,5 +1,6 @@
 import { readdir, readFile } from "node:fs/promises";
 import { resolve } from "node:path";
+import { ifMissing } from "#layers/snapshot/server/utils/files.ts";
 import { auditProblems } from "./audits.ts";
 import { brokenLinks } from "./brokenLinks.ts";
 import { decisionProblems } from "./decisions.ts";
@@ -12,7 +13,7 @@ const WORKFLOWS_DIR = "data/workflows";
 
 /** Dated reports only — `README.md` and `TEMPLATE.md` are the furniture around them. */
 const readDated = async (dir: string): Promise<{ file: string; source: string }[]> => {
-    const entries = await readdir(resolve(WORKSPACE_ROOT, dir)).catch(() => [] as string[]);
+    const entries = await readdir(resolve(WORKSPACE_ROOT, dir)).catch(ifMissing<string[]>([]));
     const files = entries
         .filter((entry) => /^\d{4}-.+\.md$/.test(entry))
         .sort((a, b) => a.localeCompare(b));

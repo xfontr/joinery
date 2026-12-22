@@ -9,6 +9,7 @@ import noImplementationDetails from "./noImplementationDetails.ts";
 import noNestedPromiseAll from "./noNestedPromiseAll.ts";
 import noParentImports from "./noParentImports.ts";
 import noPlainFetch from "./noPlainFetch.ts";
+import noSilentCatch from "./noSilentCatch.ts";
 import noTemplateCall from "./noTemplateCall.ts";
 import propsShape from "./propsShape.ts";
 import pureArrayCallback from "./pureArrayCallback.ts";
@@ -28,6 +29,7 @@ const joinery: ESLint.Plugin = {
         "no-nested-promise-all": noNestedPromiseAll,
         "no-parent-imports": noParentImports,
         "no-plain-fetch": noPlainFetch,
+        "no-silent-catch": noSilentCatch,
         "no-template-call": noTemplateCall,
         "props-shape": propsShape,
         "pure-array-callback": pureArrayCallback,

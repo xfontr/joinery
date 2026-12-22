@@ -52,7 +52,10 @@ export const enabledRules = async (trackedFiles: string[]): Promise<string[]> =>
     }
 
     const rules = await Promise.all(
-        [...byProject].map(([project, files]) => rulesOf(project, files).catch(() => [])),
+        [...byProject].map(([project, files]) =>
+            // eslint-disable-next-line joinery/no-silent-catch -- documented above: one broken config can't fail the snapshot
+            rulesOf(project, files).catch(() => []),
+        ),
     );
 
     return [...new Set(rules.flat())].sort((a, b) => a.localeCompare(b));

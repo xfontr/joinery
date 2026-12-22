@@ -81,6 +81,7 @@ const meld = (wrapper: Element, done: () => void, opening: boolean) => {
     );
 
     void melding.finished
+        // eslint-disable-next-line joinery/no-silent-catch -- `finished` rejects only when the animation is cancelled, which ends the meld all the same
         .catch(() => undefined)
         .then(() => {
             // A folded pane stays afloat until Vue removes it; landing it would rewrap the cards.

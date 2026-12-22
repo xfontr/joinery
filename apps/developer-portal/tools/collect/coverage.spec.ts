@@ -44,7 +44,7 @@ const serveSummaries = (summaries: Record<string, unknown>) =>
 
 beforeEach(() => {
     vi.clearAllMocks();
-    fs.access.mockRejectedValue(new Error("missing"));
+    fs.access.mockRejectedValue(missing());
     serveSummaries({});
 });
 

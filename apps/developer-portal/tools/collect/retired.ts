@@ -31,6 +31,7 @@ const toDeletion = (file: File, header: CommitHeader): Deletion | undefined => {
 
     try {
         manifest = JSON.parse(removedText(file)) as typeof manifest;
+        // eslint-disable-next-line joinery/no-silent-catch -- a hunk that isn't a whole manifest has nothing to read, whatever is wrong with it
     } catch {
         return undefined;
     }

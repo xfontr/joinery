@@ -1,9 +1,10 @@
-import { access, readFile } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fromMarkdown } from "mdast-util-from-markdown";
 import { gfmFromMarkdown } from "mdast-util-gfm";
 import { gfm } from "micromark-extension-gfm";
 import { visit } from "unist-util-visit";
+import { exists } from "#layers/snapshot/server/utils/files.ts";
 import { WORKSPACE_ROOT } from "./paths.ts";
 import { git } from "./run.ts";
 
@@ -37,16 +38,6 @@ export const hrefsIn = (source: string): string[] => {
  */
 const isRepoRelative = (href: string): boolean =>
     !/^(?:[a-z]+:|\/|#)/i.test(href) && !href.includes("<");
-
-const exists = async (path: string): Promise<boolean> => {
-    try {
-        await access(path);
-
-        return true;
-    } catch {
-        return false;
-    }
-};
 
 /**
  * Resolves against the filesystem, not the route table: these files are read on GitHub first, where

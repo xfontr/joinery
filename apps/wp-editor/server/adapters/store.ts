@@ -33,13 +33,19 @@ const sortKeys = (value: unknown): unknown => {
 export const stableJson = (value: unknown): string =>
     `${JSON.stringify(sortKeys(value), null, 2)}\n`;
 
-const readText = async (path: string): Promise<string | null> => {
-    try {
-        return await readFile(path, "utf8");
-    } catch {
-        return null;
-    }
-};
+const isMissing = (error: unknown): boolean =>
+    (error as NodeJS.ErrnoException | null)?.code === "ENOENT";
+
+/** A `.catch` handler: a missing path reads as `fallback`, and any other failure still throws. */
+const ifMissing =
+    <T>(fallback: T) =>
+    (error: unknown): T => {
+        if (isMissing(error)) return fallback;
+        throw error;
+    };
+
+const readText = (path: string): Promise<string | null> =>
+    readFile(path, "utf8").catch(ifMissing(null));
 
 const readJson = async <T>(path: string): Promise<T | null> => {
     const text = await readText(path);
@@ -68,149 +74,164 @@ const PROPOSAL_META = v.object({
 // Ids and keys arrive as route params, so anything else could walk out of the store.
 const CHANGESET_ID = /^[\w-]+$/;
 
-export const createStore = (root: string) => {
-    const changesetDir = (id: string) => {
-        if (!CHANGESET_ID.test(id)) throw new Refusal(`"${id}" is not a changeset id.`);
+type Folder = "base" | "proposed" | "state";
 
-        return join(root, "changesets", id);
-    };
-    const file = (id: string, kind: "base" | "proposed" | "state", key: ItemKey, ext: string) => {
-        if (!parseKey(key)) throw new Refusal(`"${key}" is not a <posts|pages>-<id> key.`);
+const changesetDir = (root: string, id: string) => {
+    if (!CHANGESET_ID.test(id)) throw new Refusal(`"${id}" is not a changeset id.`);
 
-        return join(changesetDir(id), kind, `${key}.${ext}`);
-    };
+    return join(root, "changesets", id);
+};
 
-    const readProposal = async (id: string, key: ItemKey): Promise<Proposal | null> => {
-        const content = await readText(file(id, "proposed", key, "html"));
+const itemFile = (root: string, id: string, at: { kind: Folder; key: ItemKey; ext: string }) => {
+    if (!parseKey(at.key)) throw new Refusal(`"${at.key}" is not a <posts|pages>-<id> key.`);
 
-        if (content === null) return null;
+    return join(changesetDir(root, id), at.kind, `${at.key}.${at.ext}`);
+};
 
-        const path = file(id, "proposed", key, "json");
-        const meta = v.safeParse(PROPOSAL_META, (await readJson<unknown>(path)) ?? {});
+const readProposal = async (root: string, id: string, key: ItemKey): Promise<Proposal | null> => {
+    const content = await readText(itemFile(root, id, { kind: "proposed", key, ext: "html" }));
 
-        if (!meta.success) throw new Refusal(`${path}: ${v.summarize(meta.issues)}`);
+    if (content === null) return null;
 
-        return { ...meta.output, content };
-    };
+    const path = itemFile(root, id, { kind: "proposed", key, ext: "json" });
+    const meta = v.safeParse(PROPOSAL_META, (await readJson<unknown>(path)) ?? {});
 
-    const readItem = async (id: string, key: ItemKey): Promise<Item | undefined> => {
-        const content = await readText(file(id, "base", key, "html"));
-        const meta = await readJson<BaseMeta>(file(id, "base", key, "json"));
+    if (!meta.success) throw new Refusal(`${path}: ${v.summarize(meta.issues)}`);
 
-        if (content === null || meta === null) return undefined;
+    return { ...meta.output, content };
+};
 
-        return {
-            key,
-            base: { ...meta, content },
-            proposal: await readProposal(id, key),
-            state: (await readJson<ItemState>(file(id, "state", key, "json"))) ?? {
-                level: "unreviewed",
-            },
-        };
-    };
+const readItem = async (root: string, id: string, key: ItemKey): Promise<Item | undefined> => {
+    const content = await readText(itemFile(root, id, { kind: "base", key, ext: "html" }));
+    const meta = await readJson<BaseMeta>(itemFile(root, id, { kind: "base", key, ext: "json" }));
+
+    if (content === null || meta === null) return undefined;
+
+    const state = await readJson<ItemState>(
+        itemFile(root, id, { kind: "state", key, ext: "json" }),
+    );
 
     return {
-        root,
-
-        readSettings: async (): Promise<Settings> => ({
-            ...DEFAULT_SETTINGS,
-            ...(await readJson<Partial<Settings>>(join(root, "settings.json"))),
-        }),
-
-        writeSettings: (settings: Settings) =>
-            write(join(root, "settings.json"), stableJson(settings)),
-
-        listChangesets: async (): Promise<Changeset[]> => {
-            const ids = await readdir(join(root, "changesets")).catch(() => []);
-            const all = await Promise.all(
-                ids
-                    .filter((id) => CHANGESET_ID.test(id))
-                    .sort((a, b) => a.localeCompare(b))
-                    .map((id) => readJson<Changeset>(join(changesetDir(id), "changeset.json"))),
-            );
-
-            return all.filter((changeset) => changeset !== null);
-        },
-
-        readChangeset: (id: string) =>
-            readJson<Changeset>(join(changesetDir(id), "changeset.json")),
-
-        writeChangeset: (changeset: Changeset) =>
-            write(join(changesetDir(changeset.id), "changeset.json"), stableJson(changeset)),
-
-        writeBase: async (id: string, key: ItemKey, { content, ...meta }: Snapshot & BaseMeta) => {
-            await write(file(id, "base", key, "html"), content);
-            await write(file(id, "base", key, "json"), stableJson(meta));
-        },
-
-        writeProposal: async (id: string, key: ItemKey, proposal: Proposal | null) => {
-            const html = file(id, "proposed", key, "html");
-            const json = file(id, "proposed", key, "json");
-
-            if (proposal === null) {
-                await rm(html, { force: true });
-                await rm(json, { force: true });
-                return;
-            }
-
-            const { content, ...fields } = proposal;
-
-            await write(html, content);
-
-            if (Object.values<string | undefined>(fields).some((value) => value !== undefined)) {
-                await write(json, stableJson(fields));
-            } else await rm(json, { force: true });
-        },
-
-        writeState: (id: string, key: ItemKey, state: ItemState) =>
-            write(file(id, "state", key, "json"), stableJson(state)),
-
-        writeRun: (id: string, report: RunReport) =>
-            write(
-                join(
-                    changesetDir(id),
-                    "runs",
-                    `${report.at.replace(/[:.]/g, "-")}-${report.kind}.json`,
-                ),
-                stableJson(report),
-            ),
-
-        /** Newest first. */
-        listRuns: async (id: string): Promise<RunReport[]> => {
-            const dir = join(changesetDir(id), "runs");
-            const names = (await readdir(dir).catch(() => [])).filter((name) =>
-                name.endsWith(".json"),
-            );
-            const runs = await Promise.all(
-                [...names]
-                    .sort((a, b) => b.localeCompare(a))
-                    .map((name) => readJson<RunReport>(join(dir, name))),
-            );
-
-            return runs.filter((run) => run !== null);
-        },
-
-        readItem,
-
-        /** Every item with a proposal or a recorded state; keys Claude left unchanged are skipped. */
-        readItems: async (id: string): Promise<Item[]> => {
-            const names = async (kind: "proposed" | "state") =>
-                (await readdir(join(changesetDir(id), kind)).catch(() => [])).filter((name) =>
-                    name.endsWith(kind === "proposed" ? ".html" : ".json"),
-                );
-            const keys = new Set(
-                [...(await names("proposed")), ...(await names("state"))].map(
-                    (name) => name.replace(/\.(?:html|json)$/, "") as ItemKey,
-                ),
-            );
-            const items = await Promise.all(
-                [...keys].sort((a, b) => a.localeCompare(b)).map((key) => readItem(id, key)),
-            );
-
-            return items.filter((item) => item !== undefined);
-        },
+        key,
+        base: { ...meta, content },
+        proposal: await readProposal(root, id, key),
+        state: state ?? { level: "unreviewed" },
     };
 };
+
+/** Every item with a proposal or a recorded state; keys Claude left unchanged are skipped. */
+const readItems = async (root: string, id: string): Promise<Item[]> => {
+    const names = async (kind: "proposed" | "state") =>
+        (await readdir(join(changesetDir(root, id), kind)).catch(ifMissing<string[]>([]))).filter(
+            (name) => name.endsWith(kind === "proposed" ? ".html" : ".json"),
+        );
+    const keys = new Set(
+        [...(await names("proposed")), ...(await names("state"))].map(
+            (name) => name.replace(/\.(?:html|json)$/, "") as ItemKey,
+        ),
+    );
+    const items = await Promise.all(
+        [...keys].sort((a, b) => a.localeCompare(b)).map((key) => readItem(root, id, key)),
+    );
+
+    return items.filter((item) => item !== undefined);
+};
+
+const writeProposal = async (
+    root: string,
+    id: string,
+    { key, proposal }: { key: ItemKey; proposal: Proposal | null },
+) => {
+    const html = itemFile(root, id, { kind: "proposed", key, ext: "html" });
+    const json = itemFile(root, id, { kind: "proposed", key, ext: "json" });
+
+    if (proposal === null) {
+        await rm(html, { force: true });
+        await rm(json, { force: true });
+        return;
+    }
+
+    const { content, ...fields } = proposal;
+
+    await write(html, content);
+
+    if (Object.values<string | undefined>(fields).some((value) => value !== undefined)) {
+        await write(json, stableJson(fields));
+    } else await rm(json, { force: true });
+};
+
+const listChangesets = async (root: string): Promise<Changeset[]> => {
+    const ids = await readdir(join(root, "changesets")).catch(ifMissing<string[]>([]));
+    const all = await Promise.all(
+        ids
+            .filter((id) => CHANGESET_ID.test(id))
+            .sort((a, b) => a.localeCompare(b))
+            .map((id) => readJson<Changeset>(join(changesetDir(root, id), "changeset.json"))),
+    );
+
+    return all.filter((changeset) => changeset !== null);
+};
+
+/** Newest first. */
+const listRuns = async (root: string, id: string): Promise<RunReport[]> => {
+    const dir = join(changesetDir(root, id), "runs");
+    const names = (await readdir(dir).catch(ifMissing<string[]>([]))).filter((name) =>
+        name.endsWith(".json"),
+    );
+    const runs = await Promise.all(
+        [...names]
+            .sort((a, b) => b.localeCompare(a))
+            .map((name) => readJson<RunReport>(join(dir, name))),
+    );
+
+    return runs.filter((run) => run !== null);
+};
+
+export const createStore = (root: string) => ({
+    root,
+
+    readSettings: async (): Promise<Settings> => ({
+        ...DEFAULT_SETTINGS,
+        ...(await readJson<Partial<Settings>>(join(root, "settings.json"))),
+    }),
+
+    writeSettings: (settings: Settings) => write(join(root, "settings.json"), stableJson(settings)),
+
+    listChangesets: () => listChangesets(root),
+
+    readChangeset: (id: string) =>
+        readJson<Changeset>(join(changesetDir(root, id), "changeset.json")),
+
+    writeChangeset: (changeset: Changeset) =>
+        write(join(changesetDir(root, changeset.id), "changeset.json"), stableJson(changeset)),
+
+    writeBase: async (id: string, key: ItemKey, { content, ...meta }: Snapshot & BaseMeta) => {
+        await write(itemFile(root, id, { kind: "base", key, ext: "html" }), content);
+        await write(itemFile(root, id, { kind: "base", key, ext: "json" }), stableJson(meta));
+    },
+
+    writeProposal: (id: string, key: ItemKey, proposal: Proposal | null) =>
+        writeProposal(root, id, { key, proposal }),
+
+    writeState: (id: string, key: ItemKey, state: ItemState) =>
+        write(itemFile(root, id, { kind: "state", key, ext: "json" }), stableJson(state)),
+
+    writeRun: (id: string, report: RunReport) =>
+        write(
+            join(
+                changesetDir(root, id),
+                "runs",
+                `${report.at.replace(/[:.]/g, "-")}-${report.kind}.json`,
+            ),
+            stableJson(report),
+        ),
+
+    listRuns: (id: string) => listRuns(root, id),
+
+    readItem: (id: string, key: ItemKey) => readItem(root, id, key),
+
+    readItems: (id: string) => readItems(root, id),
+});
 
 const isAlive = (pid: number): boolean => {
     try {
@@ -225,6 +246,7 @@ const isAlive = (pid: number): boolean => {
 const readHolder = (path: string): { pid: number; startedAt: string } | null => {
     try {
         return JSON.parse(readFileSync(path, "utf8")) as { pid: number; startedAt: string };
+        // eslint-disable-next-line joinery/no-silent-catch -- a lock file that's gone or mid-write means no live holder, and the claim loop retries
     } catch {
         return null;
     }

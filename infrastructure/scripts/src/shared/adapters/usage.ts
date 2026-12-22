@@ -33,6 +33,7 @@ export const appendTasks = (rows: TaskRow[]): void =>
 export const currentBranch = (): string => {
     try {
         return gitBranch();
+        // eslint-disable-next-line joinery/no-silent-catch -- outside a checkout there is no branch, and logging must never fail a command
     } catch {
         return "";
     }

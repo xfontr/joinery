@@ -109,7 +109,10 @@ describe("map filesystem adapter", () => {
         mkdirSync(join(directory, ".claude", "skills", "demo"), { recursive: true });
         mkdirSync(join(directory, "docs"), { recursive: true });
         mkdirSync(join(directory, "worktrees", "old"), { recursive: true });
-        writeFileSync(join(directory, ".claude", "skills", "demo", "SKILL.md"), "---\nname: Demo\n---\n");
+        writeFileSync(
+            join(directory, ".claude", "skills", "demo", "SKILL.md"),
+            "---\nname: Demo\n---\n",
+        );
         writeFileSync(join(directory, "README.md"), "readme");
         writeFileSync(join(directory, "README.es.md"), "léeme");
         writeFileSync(join(directory, "CLAUDE.md"), "guidance");

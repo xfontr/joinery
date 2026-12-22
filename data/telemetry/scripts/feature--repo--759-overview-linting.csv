@@ -73,3 +73,11 @@ at,script,command,target,flags,area,caller,exit,outcome,error,ms
 2026-12-22,invariants,,,,repo,claude-code,0,ok,,672
 2026-12-22,map,,,check,repo,claude-code,0,ok,,184
 2026-12-22,invariants,,,,repo,claude-code,0,ok,,635
+2026-12-22,map,,,check,repo,claude-code,0,ok,,174
+2026-12-22,invariants,,,,repo,claude-code,0,ok,,622
+2026-12-22,tasks,check,,,repo,claude-code,1,finding,,1675590
+2026-12-22,map,,,check,repo,claude-code,0,ok,,193
+2026-12-22,invariants,,,,repo,claude-code,0,ok,,685
+2026-12-22,tasks,check,,,repo,claude-code,0,ok,,35423
+2026-12-22,ship,,,,repo,claude-code,1,refused,,24383
+2026-12-22,tasks,unused:check,,outputStyle,repo,claude-code,0,ok,,1033

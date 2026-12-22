@@ -19,6 +19,46 @@ const typeCheckedTs = tseslint.configs.recommendedTypeChecked.map((config) => ({
     ignores: ["**/*.spec.ts", "**/*.stories.ts", "**/.storybook/**"],
 }));
 
+const VUE_RULES = {
+    "vue/multi-word-component-names": "off",
+    "vue/require-default-prop": "off",
+    "vue/v-bind-style": ["error", "shorthand", { sameNameShorthand: "always" }],
+    "vue/prefer-separate-static-class": "error",
+    "vue/component-name-in-template-casing": [
+        "error",
+        "PascalCase",
+        { registeredComponentsOnly: false },
+    ],
+    "vue/no-setup-props-reactivity-loss": "error",
+    "vue/block-order": ["error", { order: ["template", "script", "style"] }],
+    "vue/define-macros-order": [
+        "error",
+        { order: ["defineProps", "defineEmits", "defineModel", "defineSlots"] },
+    ],
+};
+
+const vueFiles = (typeChecked: boolean, root: string): object => ({
+    files: ["**/*.vue"],
+
+    languageOptions: {
+        parser: vueParser,
+        ecmaVersion: 2022,
+        sourceType: "module",
+        globals: {
+            ...globals.node,
+            ...globals.browser,
+        },
+        parserOptions: {
+            parser: tseslint.parser,
+            extraFileExtensions: [".vue"],
+            projectService: typeChecked,
+            tsconfigRootDir: root,
+        },
+    },
+
+    rules: VUE_RULES,
+});
+
 const createBaseVueConfig = (typeChecked: boolean): object[] => {
     const root = configRoot();
     const vueBaseRaw = vue.configs["flat/strongly-recommended"];
@@ -49,43 +89,7 @@ const createBaseVueConfig = (typeChecked: boolean): object[] => {
             },
         },
 
-        {
-            files: ["**/*.vue"],
-
-            languageOptions: {
-                parser: vueParser,
-                ecmaVersion: 2022,
-                sourceType: "module",
-                globals: {
-                    ...globals.node,
-                    ...globals.browser,
-                },
-                parserOptions: {
-                    parser: tseslint.parser,
-                    extraFileExtensions: [".vue"],
-                    projectService: typeChecked,
-                    tsconfigRootDir: root,
-                },
-            },
-
-            rules: {
-                "vue/multi-word-component-names": "off",
-                "vue/require-default-prop": "off",
-                "vue/v-bind-style": ["error", "shorthand", { sameNameShorthand: "always" }],
-                "vue/prefer-separate-static-class": "error",
-                "vue/component-name-in-template-casing": [
-                    "error",
-                    "PascalCase",
-                    { registeredComponentsOnly: false },
-                ],
-                "vue/no-setup-props-reactivity-loss": "error",
-                "vue/block-order": ["error", { order: ["template", "script", "style"] }],
-                "vue/define-macros-order": [
-                    "error",
-                    { order: ["defineProps", "defineEmits", "defineModel", "defineSlots"] },
-                ],
-            },
-        },
+        vueFiles(typeChecked, root),
 
         typeChecked
             ? vitestConfig

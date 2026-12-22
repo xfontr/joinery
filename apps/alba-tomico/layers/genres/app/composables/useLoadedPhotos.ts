@@ -23,10 +23,10 @@ export const useLoadedPhotos = (
         image.srcset = rendition.srcset;
         image.src = rendition.src ?? src;
 
-        // A rendition that fails to decode is never shown, which is what the effect wants anyway
         image
             .decode()
             .then(() => loaded.value.add(src))
+            // eslint-disable-next-line joinery/no-silent-catch -- a rendition that fails to decode is never shown, which is what the effect wants anyway
             .catch(() => {});
     };
 

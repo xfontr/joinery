@@ -1,14 +1,8 @@
-import {
-    existsSync,
-    readdirSync,
-    readFileSync,
-    statSync,
-    writeFileSync,
-    type Dirent,
-} from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync, type Dirent } from "node:fs";
 import { parse } from "yaml";
 import { at, git, repoRoot } from "../../shared/adapters/git.ts";
 import { frontmatterOf } from "../../shared/domain/frontmatter.ts";
+import { unlessMissing } from "../../shared/errors.ts";
 import { PROJECT_ROOTS } from "../../shared/domain/layout.ts";
 import { helperScripts, type Doc, type ProjectScripts } from "../domain/capabilities.ts";
 import { BOUNDARIES_PATH, type ProjectManifest } from "../domain/readme.ts";
@@ -20,15 +14,10 @@ const readJson = (path: string): Record<string, unknown> =>
 
 const scriptNames = (pkg: Record<string, unknown>): string[] => Object.keys(pkg.scripts ?? {});
 
-const entriesIn = (path: string, keep: (entry: Dirent) => boolean): string[] => {
-    try {
-        return readdirSync(path, { withFileTypes: true })
-            .filter(keep)
-            .map((entry) => entry.name);
-    } catch {
-        return [];
-    }
-};
+const entriesIn = (path: string, keep: (entry: Dirent) => boolean): string[] =>
+    unlessMissing(() => readdirSync(path, { withFileTypes: true }), [])
+        .filter(keep)
+        .map((entry) => entry.name);
 
 const dirsIn = (path: string): string[] => entriesIn(path, (entry) => entry.isDirectory());
 
@@ -53,6 +42,7 @@ const readManifest = (top: string, dir: string): ScriptedManifest | undefined =>
             tags: nx.tags ?? [],
             scripts: scriptNames(pkg),
         };
+        // eslint-disable-next-line joinery/no-silent-catch -- a folder with no or a malformed package.json isn't a project, and one can't break the map
     } catch {
         return undefined;
     }
@@ -98,14 +88,7 @@ export const workflowFiles = (): { file: string; name: string }[] =>
 const skillsUnder = (dir: string): { source: string; name: string }[] =>
     dirsIn(at(dir))
         .map((skill) => `${dir}/${skill}/SKILL.md`)
-        .filter((source) => {
-            try {
-                statSync(at(source));
-                return true;
-            } catch {
-                return false;
-            }
-        })
+        .filter((source) => existsSync(at(source)))
         .map((source) => ({
             source,
             name: nameOf(frontmatterOf(read(at(source)), source)) ?? source,
@@ -132,13 +115,7 @@ export const docs = (): Doc[] =>
         )
         .map((path) => ({ path, text: read(at(path)) }));
 
-export const readMap = (): string => {
-    try {
-        return read(at(MAP_PATH));
-    } catch {
-        return "";
-    }
-};
+export const readMap = (): string => unlessMissing(() => read(at(MAP_PATH)), "");
 
 export const writeMap = (markdown: string): void => writeFileSync(at(MAP_PATH), markdown);
 
