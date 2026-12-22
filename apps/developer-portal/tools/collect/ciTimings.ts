@@ -40,7 +40,7 @@ export const summarizeCi = (runs: GhJob[][]): CiTimings => {
     };
 
     for (const job of runs.flat()) {
-        if (job.steps.length === 0) continue;
+        if (!job.steps.length) continue;
         add(jobs, job.name, msOf(job));
 
         for (const step of job.steps) {

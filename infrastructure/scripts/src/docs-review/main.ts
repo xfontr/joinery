@@ -28,7 +28,7 @@ export const prepare = (): void => {
 
     const relevant = changed.filter(isPublicSurface);
 
-    if (relevant.length === 0) {
+    if (!relevant.length) {
         skip(
             "The changed files do not touch a documented public surface.",
             "the deterministic eligibility gate found no documented public-surface change.",

@@ -124,7 +124,7 @@ export const useGraphCamera = (
     const fit = (animate: boolean) => {
         const box = viewport.value?.getBoundingClientRect();
         const { nodes, anchor } = frame();
-        if (!box?.width || nodes.length === 0) return;
+        if (!box?.width || !nodes.length) return;
 
         ease(animate);
         Object.assign(camera, framing(box, nodes, anchor));

@@ -21,7 +21,7 @@ export const isEnvFile = (path: string): boolean => {
 };
 
 export const preparedLine = (path: string, copied: string[]): string => {
-    const env = copied.length > 0 ? `copied ${copied.join(", ")}` : "no env files to copy";
+    const env = copied.length ? `copied ${copied.join(", ")}` : "no env files to copy";
 
     return `${path}: installed, ${env}`;
 };

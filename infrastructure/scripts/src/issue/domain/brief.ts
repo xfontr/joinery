@@ -119,7 +119,7 @@ export const docsIn = (text: string, exists: (path: string) => boolean): string[
     ).filter(exists);
 
 const section = (title: string, lines: string[]): string[] =>
-    lines.length === 0 ? [] : ["", `## ${title}`, ...lines];
+    !lines.length ? [] : ["", `## ${title}`, ...lines];
 
 export const renderBrief = ({ thread, blockers, decisions, projects, docs }: Brief): string => {
     const meta = [

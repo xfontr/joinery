@@ -64,6 +64,6 @@ export const main = async ({ positionals }: Args): Promise<void> => {
     const reports = await Promise.all(grouped.failed.map(report));
     for (const lines of reports) out.info(lines.join("\n"));
 
-    if (grouped.failed.length > 0)
+    if (grouped.failed.length)
         fail(`${grouped.failed.length} failing check${grouped.failed.length === 1 ? "" : "s"}.`);
 };

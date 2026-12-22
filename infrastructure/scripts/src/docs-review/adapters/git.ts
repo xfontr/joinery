@@ -17,7 +17,7 @@ export const isText = (base: string, head: string, file: string): boolean =>
 
 /** `git` trims its output, and a patch without its final newline is malformed. */
 export const diffOf = (base: string, head: string, files: string[]): string =>
-    files.length === 0
+    !files.length
         ? ""
         : `${git(
               "diff",

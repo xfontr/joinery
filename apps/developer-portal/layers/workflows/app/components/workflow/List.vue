@@ -115,7 +115,7 @@ const groupOf = (stage: StageView, index: number, words: string[]) => {
             state !== "off" && words.every((word) => title.toLowerCase().includes(word)),
     );
 
-    if (blocks.length === 0) return undefined;
+    if (!blocks.length) return undefined;
 
     return {
         id: stage.id,

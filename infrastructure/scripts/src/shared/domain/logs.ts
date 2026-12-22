@@ -66,7 +66,7 @@ export const excerpt = (text: string, cap = DEFAULT_CAP): Excerpt => {
     if (lines.length <= cap) return { lines, omitted: 0 };
 
     const windows = signalWindows(lines);
-    const picked = windows.length > 0 ? windows : lines.map((_, index) => index).slice(-cap);
+    const picked = windows.length ? windows : lines.map((_, index) => index).slice(-cap);
 
     const shown: string[] = [];
     let count = 0;

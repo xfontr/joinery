@@ -26,7 +26,7 @@ export const toLines = (text: string): string[] =>
     text === "" ? [] : text.replace(/\n$/, "").split("\n");
 
 export const render = (lines: string[]): string =>
-    lines.length === 0 ? "" : `${lines.join("\n")}\n`;
+    !lines.length ? "" : `${lines.join("\n")}\n`;
 
 const classify = (line: string): EnvLine | undefined => {
     if (line.trim() === "") return { kind: "blank", text: line };

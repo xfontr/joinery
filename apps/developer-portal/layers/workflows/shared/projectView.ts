@@ -24,7 +24,7 @@ const progressOf = (capabilities: CapabilityView[]): Progress => {
     return {
         done,
         total: counted.length,
-        percent: counted.length === 0 ? 0 : Math.round((done / counted.length) * 100),
+        percent: !counted.length ? 0 : Math.round((done / counted.length) * 100),
     };
 };
 
@@ -148,14 +148,14 @@ const finishedIn = (board: Board): ((id: string) => boolean) => {
 
 /** A block with no open ticket either waits on a need or can be filed, or is the owner's turn. */
 const unticketedState = (board: Board, capability: Capability, open: string[]) => {
-    if (capability.kind === "owner" && open.length === 0) return "waiting-on-you";
+    if (capability.kind === "owner" && !open.length) return "waiting-on-you";
 
     const holding = open.filter(
         (need) =>
             board.byId.get(need)?.kind !== "build" || (board.live.get(need) ?? []).length === 0,
     );
 
-    return holding.length > 0 ? "waits" : "can-file";
+    return holding.length ? "waits" : "can-file";
 };
 
 const stateOf = (
@@ -174,11 +174,11 @@ const stateOf = (
 
     const open = (board.needs.get(id) ?? []).filter((need) => !isFinished(need));
     const openTickets = tickets.filter(({ state }) => state === "open");
-    if (openTickets.length === 0) return unticketedState(board, capability, open);
+    if (!openTickets.length) return unticketedState(board, capability, open);
 
     const statuses = openTickets.map(ticketStatus);
     if (statuses.includes("in-flight")) return "in-flight";
-    if (open.length > 0 || statuses.every((status) => status === "blocked")) return "blocked";
+    if (open.length || statuses.every((status) => status === "blocked")) return "blocked";
 
     if (capability.kind === "owner" || statuses.includes("waiting-on-you")) {
         return "waiting-on-you";
@@ -214,7 +214,7 @@ const pointsOf = (board: Board, capability: Capability): Points => {
 
     const tickets = board.live.get(capability.id) ?? [];
 
-    if (tickets.length > 0) {
+    if (tickets.length) {
         return addPoints(
             tickets.map((ticket) => {
                 const sharers = ticket.caps.filter(scores);

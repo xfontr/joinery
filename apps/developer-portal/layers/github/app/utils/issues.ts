@@ -65,7 +65,7 @@ export const filterIssues = (issues: Issue[], filter: IssueFilter): Issue[] => {
     return issues.filter((issue) => {
         if (filter.label && filter.label !== "all" && !issue.labels.includes(filter.label))
             return false;
-        if (needle.length === 0) return true;
+        if (!needle.length) return true;
 
         return `#${issue.number} ${issue.title} ${issue.body}`.toLowerCase().includes(needle);
     });

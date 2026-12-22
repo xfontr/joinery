@@ -32,7 +32,7 @@ export const compareTagTables = (boundaries: string, doc: string): Finding[] => 
 
     const findings: Finding[] = [];
 
-    if (undocumented.length > 0) {
+    if (undocumented.length) {
         findings.push({
             id: "tag-table-undocumented",
             title: "A tag is enforced but not documented",
@@ -41,7 +41,7 @@ export const compareTagTables = (boundaries: string, doc: string): Finding[] => 
         });
     }
 
-    if (unenforced.length > 0) {
+    if (unenforced.length) {
         findings.push({
             id: "tag-table-unenforced",
             title: "A tag is documented but not enforced",
@@ -60,7 +60,7 @@ export const compareLayoutBlock = (readme: string, projectRoots: string[]): Find
         .map((root) => root.split("/").at(-1) ?? "")
         .filter((directory) => directory && !listed.includes(directory));
 
-    if (missing.length === 0) return [];
+    if (!missing.length) return [];
 
     return [
         {

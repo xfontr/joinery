@@ -72,7 +72,7 @@ const pickProject = async (): Promise<Picked<Project>> => {
     if (offline)
         out.warn("gh is unreachable — showing cached projects and issues, which may be outdated.");
 
-    if (projects.length === 0) {
+    if (!projects.length) {
         out.warn(
             offline
                 ? "No cached projects to fall back to — run pick again once you're back online."

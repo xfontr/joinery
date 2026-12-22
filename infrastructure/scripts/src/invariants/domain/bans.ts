@@ -78,7 +78,7 @@ export const manifestBans = ({ path, manifest, baseVersion }: ManifestSource): F
     const scripts = scriptNames(manifest);
 
     const lifecycle = scripts.filter((name) => LIFECYCLE_SCRIPTS.has(name));
-    if (lifecycle.length > 0) findings.push(lifecycleFinding(path, lifecycle));
+    if (lifecycle.length) findings.push(lifecycleFinding(path, lifecycle));
 
     if (isPackage(path)) {
         const buildFields = [
@@ -86,11 +86,11 @@ export const manifestBans = ({ path, manifest, baseVersion }: ManifestSource): F
             ...SOURCE_ONLY_FIELDS.filter((field) => field in manifest),
         ];
 
-        if (buildFields.length > 0) findings.push(buildFinding(path, buildFields));
+        if (buildFields.length) findings.push(buildFinding(path, buildFields));
     }
 
     const axes = path === "package.json" ? [] : unevenAxes(manifest);
-    if (axes.length > 0) findings.push(tagFinding(path, axes));
+    if (axes.length) findings.push(tagFinding(path, axes));
 
     const { version } = manifest;
 

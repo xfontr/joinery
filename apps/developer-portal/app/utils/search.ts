@@ -73,7 +73,7 @@ export const searchGroups = (
             ...(docs.get(id) ?? []),
             {
                 label: section.title,
-                prefix: section.titles.length > 0 ? `${section.titles.join(" › ")} ›` : undefined,
+                prefix: section.titles.length ? `${section.titles.join(" › ")} ›` : undefined,
                 suffix: section.content,
                 to: anchor === undefined ? to : `${to}#${anchor}`,
                 icon: owner?.icon ?? WIKI.icon,

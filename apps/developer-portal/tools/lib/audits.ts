@@ -22,7 +22,7 @@ const problemsOf = (file: string, source: string): string[] => {
 
     const findings = parseFindings(source);
 
-    if (findings.length === 0) problems.push("no table with an `ID` and a `Status` column");
+    if (!findings.length) problems.push("no table with an `ID` and a `Status` column");
 
     const seen = new Set<string>();
 

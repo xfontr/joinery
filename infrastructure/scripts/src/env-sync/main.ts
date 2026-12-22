@@ -32,7 +32,7 @@ const syncOne = (example: string, check: boolean): Outcome => {
     if (after === before) return "unchanged";
 
     const lost = lostData(parsedEnv.lines, parsedExample.lines, after);
-    if (lost.length > 0) return refuse(`syncing would lose data (${lost.join("; ")})`);
+    if (lost.length) return refuse(`syncing would lose data (${lost.join("; ")})`);
 
     const summary = before === null ? `created from ${example}` : describeSync(synced);
 

@@ -208,7 +208,7 @@ const editSettings = (
 
     for (const [key, value] of Object.entries(details)) document.set(key, value);
 
-    if (Object.keys(switches).length > 0 && !isMap(document.get("switches"))) {
+    if (Object.keys(switches).length && !isMap(document.get("switches"))) {
         document.set("switches", document.createNode({}));
     }
 
@@ -252,7 +252,7 @@ export const applyEdit = async (body: unknown): Promise<EditProblem | null> => {
 
     const document = parseDocument(await readFile(path, "utf8"));
 
-    if (document.errors.length > 0) return refuse("unparsable", { id });
+    if (document.errors.length) return refuse("unparsable", { id });
 
     let problem: EditProblem | null;
 

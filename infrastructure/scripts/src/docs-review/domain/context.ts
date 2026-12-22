@@ -107,11 +107,11 @@ const allowances = (lengths: number[], budget: number): number[] => {
     let remaining = budget;
     let open = lengths.map((length, index) => ({ index, length }));
 
-    while (open.length > 0) {
+    while (open.length) {
         const share = Math.floor(remaining / open.length);
         const fitting = open.filter((entry) => entry.length <= share);
 
-        if (fitting.length === 0) {
+        if (!fitting.length) {
             for (const entry of open) allowed[entry.index] = share;
             break;
         }

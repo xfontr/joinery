@@ -38,14 +38,14 @@ export const replayRange = (snapshot: Snapshot | null): { first: string; last: s
         .flatMap((issue) => issue.activity)
         .sort((a, b) => a.localeCompare(b));
 
-    if (!snapshot?.syncedAt || days.length === 0) return null;
+    if (!snapshot?.syncedAt || !days.length) return null;
 
     return { first: days[0]!, last: day(snapshot.syncedAt) };
 };
 
 export const ticketStatus = (issue: SnapshotIssue): TicketStatus => {
     if (issue.state === "closed") return issue.reason === "not_planned" ? "dropped" : "done";
-    if (issue.branch || issue.pr || issue.activity.length > 0) return "in-flight";
+    if (issue.branch || issue.pr || issue.activity.length) return "in-flight";
     if (issue.blockedBy.some(({ open }) => open)) return "blocked";
 
     return issue.owner ? "waiting-on-you" : "ready";

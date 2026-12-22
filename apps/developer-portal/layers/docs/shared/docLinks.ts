@@ -51,7 +51,7 @@ export const resolveDocLink = (
         return null;
 
     const [target = "", ...fragment] = href.split("#");
-    const anchor = fragment.length > 0 ? `#${fragment.join("#")}` : "";
+    const anchor = fragment.length ? `#${fragment.join("#")}` : "";
     const path = target.replace(LINE_RANGE, "");
 
     if (path === "") return null;

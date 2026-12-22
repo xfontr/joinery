@@ -58,8 +58,8 @@ export const syncEnv = (example: EnvLine[], env: EnvLine[]): Synced => {
             (isEntry(line) || (isCommented(line) && own.includes(line))) && !slot.has(line.key),
     );
 
-    if (leftover.length > 0) {
-        if (lines.length > 0 && lines.at(-1)?.trim() !== "") lines.push("");
+    if (leftover.length) {
+        if (lines.length && lines.at(-1)?.trim() !== "") lines.push("");
         lines.push(TRAILING_HEADER, ...leftover.flatMap(textOf));
     }
 
@@ -120,5 +120,5 @@ export const describeSync = (synced: Synced): string => {
             `dropped ${plural(synced.droppedComments, "comment line", "comment lines")} not in the example`,
     ].filter((part): part is string => typeof part === "string");
 
-    return parts.length > 0 ? parts.join("; ") : "order and comments matched to the example";
+    return parts.length ? parts.join("; ") : "order and comments matched to the example";
 };

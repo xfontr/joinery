@@ -12,7 +12,7 @@ import { parseWorktrees, preparedLine } from "./domain/worktree.ts";
 const usage = (unprepared: string[]): string =>
     [
         "Name the worktree: pnpm worktree:prepare <path>",
-        ...(unprepared.length > 0
+        ...(unprepared.length
             ? ["Linked worktrees with no node_modules:", ...unprepared.map((path) => `  ${path}`)]
             : ["Every linked worktree already has node_modules."]),
     ].join("\n");

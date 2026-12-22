@@ -50,7 +50,7 @@ const section = (
     docs: Doc[],
 ): string[] => {
     const rows = capabilities.filter((capability) => capability.kind === kind);
-    if (rows.length === 0) return [];
+    if (!rows.length) return [];
 
     return [
         `## ${heading}`,

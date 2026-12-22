@@ -2,6 +2,7 @@ import type { ESLint } from "eslint";
 import arrayChainShape from "./arrayChainShape.ts";
 import disableNeedsReason from "./disableNeedsReason.ts";
 import layerBoundaries from "./layerBoundaries.ts";
+import lengthAsCondition from "./lengthAsCondition.ts";
 import lookupTableShape from "./lookupTableShape.ts";
 import namedDefaultExport from "./namedDefaultExport.ts";
 import noFlatMapFilter from "./noFlatMapFilter.ts";
@@ -22,6 +23,7 @@ const joinery: ESLint.Plugin = {
         "array-chain-shape": arrayChainShape,
         "disable-needs-reason": disableNeedsReason,
         "layer-boundaries": layerBoundaries,
+        "length-as-condition": lengthAsCondition,
         "lookup-table-shape": lookupTableShape,
         "named-default-export": namedDefaultExport,
         "no-flat-map-filter": noFlatMapFilter,

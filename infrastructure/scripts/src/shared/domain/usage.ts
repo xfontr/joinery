@@ -145,7 +145,7 @@ export const targetOf = (positionals: string[], projects: ReadonlySet<string>): 
 const flagName = (flag: string): string => {
     const [name = "", ...value] = flag.split("=");
 
-    return value.length > 0 && VALUE_FLAGS.has(name) ? `${name}=${value.join("=")}` : name;
+    return value.length && VALUE_FLAGS.has(name) ? `${name}=${value.join("=")}` : name;
 };
 
 export const flagLabels = (flags: ReadonlySet<string>): string => {

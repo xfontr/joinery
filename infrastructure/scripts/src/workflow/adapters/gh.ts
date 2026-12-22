@@ -208,7 +208,7 @@ export const createTicket = ({
         "--project",
         BOARD,
         ...labels.flatMap((label) => ["--label", assertNotFlagLike(label, "label")]),
-        ...(blockedBy.length > 0 ? ["--blocked-by", blockedBy.join(",")] : []),
+        ...(blockedBy.length ? ["--blocked-by", blockedBy.join(",")] : []),
     ).trim();
 
     if (complexity !== null) setComplexity(url, complexity);

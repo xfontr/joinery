@@ -78,7 +78,7 @@ export const main = ({ flags }: Args): void => {
     if (flags.has("check")) {
         const stale = outputs.filter(({ current, rendered }) => current !== rendered);
 
-        if (stale.length > 0) {
+        if (stale.length) {
             const paths = stale.map(({ path }) => path).join(", ");
             throw new ExpectedError(
                 `${paths} out of date. Run \`pnpm docs:map\` and commit the result.`,

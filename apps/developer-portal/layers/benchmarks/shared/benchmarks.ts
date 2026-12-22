@@ -84,7 +84,7 @@ export const filterBenchmarks = (benchmarks: Benchmark[], filter: BenchmarkFilte
         if (filter.verdict && filter.verdict !== "all" && benchmark.verdict !== filter.verdict)
             return false;
         if (filter.kind && filter.kind !== "all" && benchmark.kind !== filter.kind) return false;
-        if (needle.length === 0) return true;
+        if (!needle.length) return true;
 
         return `${benchmark.title} ${benchmark.url ?? ""} ${benchmark.description}`
             .toLowerCase()

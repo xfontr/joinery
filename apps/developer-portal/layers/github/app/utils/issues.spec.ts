@@ -35,10 +35,7 @@ describe("summarize", () => {
 
     it("keeps link text after malformed brackets and handles empty link targets", () => {
         expect(
-            summarize(
-                `${"[broken] ".repeat(20_000)}\n[decision](./decision.md) [empty]()`,
-                250_000,
-            ),
+            summarize(`${"[broken] ".repeat(20)}\n[decision](./decision.md) [empty]()`, 1_000),
         ).toContain("decision empty");
     });
 

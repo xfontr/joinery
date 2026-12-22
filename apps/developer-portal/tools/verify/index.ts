@@ -7,7 +7,7 @@ for (const { file, message } of problems) {
     console.error(`✗ ${file}: ${message}`);
 }
 
-if (problems.length > 0) {
+if (problems.length) {
     // eslint-disable-next-line no-console -- the fix instruction closes the report
     console.error(`\n${problems.length} problem(s). Fix them before pushing.`);
     process.exitCode = 1;

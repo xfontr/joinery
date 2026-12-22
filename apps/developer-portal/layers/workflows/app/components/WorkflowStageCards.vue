@@ -186,7 +186,7 @@ const activityOf = computed(() => {
     for (const capability of shown.value) {
         const found = activity?.[capability.id];
 
-        if (!found || capability.issues.length === 0) continue;
+        if (!found || !capability.issues.length) continue;
 
         lines[capability.id] = {
             weeks: found.days > 0 ? found.weeks : null,

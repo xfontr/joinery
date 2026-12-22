@@ -81,3 +81,6 @@ at,script,command,target,flags,area,caller,exit,outcome,error,ms
 2026-12-22,tasks,check,,,repo,claude-code,0,ok,,35423
 2026-12-22,ship,,,,repo,claude-code,1,refused,,24383
 2026-12-22,tasks,unused:check,,outputStyle,repo,claude-code,0,ok,,1033
+2026-12-22,tasks,lint,,base,repo,human,130,finding,,51259
+2026-12-22,ship,,,,repo,claude-code,1,finding,,774411
+2026-12-22,ci-failures,,,,repo,claude-code,1,finding,,10175

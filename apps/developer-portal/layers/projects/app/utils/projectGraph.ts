@@ -26,7 +26,7 @@ export const focusedProjects = (projects: ProjectNode[], name: string): Set<stri
         const reached = new Set<string>();
         const queue = [name];
 
-        while (queue.length > 0) {
+        while (queue.length) {
             for (const next of byName.get(queue.shift()!)?.[key] ?? []) {
                 if (reached.has(next)) continue;
                 reached.add(next);

@@ -223,7 +223,7 @@ export const projectProblems = (project: Project, template: Template): string[] 
         ...project.extras.flatMap((extra) => extraProblems(extra, template, known)),
     ];
 
-    return project.extras.length > 0
+    return project.extras.length
         ? [...problems, ...cycleProblem(withStageNeeds(all))]
         : problems;
 };

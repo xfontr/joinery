@@ -84,7 +84,7 @@ const disableNeedsReason: Rule.RuleModule = {
             for (const directive of directives) {
                 if (directive.kind === "enable") continue;
                 const { loc } = directive;
-                if (directive.rules.length === 0) context.report({ loc, messageId: "unnamed" });
+                if (!directive.rules.length) context.report({ loc, messageId: "unnamed" });
                 if (!directive.reason) context.report({ loc, messageId: "reason" });
 
                 if (

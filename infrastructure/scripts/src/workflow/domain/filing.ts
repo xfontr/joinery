@@ -190,7 +190,7 @@ type Filing = { ok: true; tickets: PlannedTicket[] } | { ok: false; reason: stri
 export const KIND_LABELS = { build: "enhancement", spike: "spike", owner: OWNER_LABEL } as const;
 
 const checklist = (criteria: string[]): string => {
-    if (criteria.length === 0) return "";
+    if (!criteria.length) return "";
     const items = criteria.map((line) => `- [ ] ${line}`).join("\n");
 
     return `**Acceptance criteria:**\n\n${items}`;
@@ -213,14 +213,14 @@ const startFrom = ({ reuse }: Block): string => {
 };
 
 const lessonLine = ({ text, issues }: Block["lessons"][number]): string => {
-    if (issues.length === 0) return `- ${text}`;
+    if (!issues.length) return `- ${text}`;
     const refs = issues.map((issue) => `#${issue}`).join(", ");
 
     return `- ${text} (${refs})`;
 };
 
 const lessonsOf = ({ lessons }: Block): string =>
-    lessons.length > 0
+    lessons.length
         ? `**Lessons from earlier projects:**\n\n${lessons.map(lessonLine).join("\n")}`
         : "";
 
@@ -238,7 +238,7 @@ const bodyOf = (block: Block, criteria: string[]): string =>
         .join("\n\n");
 
 const criteriaOf = (block: Block): string[] =>
-    block.tickets.length > 0 ? block.tickets.flatMap(({ criteria }) => criteria) : block.doneWhen;
+    block.tickets.length ? block.tickets.flatMap(({ criteria }) => criteria) : block.doneWhen;
 
 const bundleBodyOf = (blocks: Block[]): string =>
     [
@@ -291,7 +291,7 @@ const alreadyFiled = (block: Block, issues: SnapshotIssue[], inside: Set<string>
     const resumable =
         inside.size === 1 && block.tickets.length > 1 && unfiledDrafts(block, issues).length > 0;
 
-    return own.length > 0 && !resumable
+    return own.length && !resumable
         ? { ok: false, reason: `\`${block.id}\` already has ${numbers(own)}` }
         : null;
 };
@@ -323,13 +323,13 @@ const checkBlock = (
         const tickets = liveTickets(issues, need);
         const open = tickets.filter(({ state }) => state === "open");
 
-        if (tickets.length === 0) waits.push(`${need} (nothing filed yet)`);
-        else if (dependency.kind !== "build" && open.length > 0) {
+        if (!tickets.length) waits.push(`${need} (nothing filed yet)`);
+        else if (dependency.kind !== "build" && open.length) {
             waits.push(`${need} (${dependency.kind}, open: ${numbers(open)})`);
         } else blockedBy.push(...open.map(({ number }) => number));
     }
 
-    return waits.length > 0
+    return waits.length
         ? { ok: false, reason: `\`${id}\` waits on ${waits.join("; ")}` }
         : { ok: true, blockedBy };
 };
@@ -371,7 +371,7 @@ export const planFiling = (map: WorkflowMap, issues: SnapshotIssue[], ids: strin
 
     if (blocks.length === 1 && only) {
         const drafts =
-            only.tickets.length > 0
+            only.tickets.length
                 ? unfiledDrafts(only, issues)
                 : [{ title: only.title, criteria: only.doneWhen }];
 
@@ -411,7 +411,7 @@ const inDependencyOrder = (group: Block[], needs: Map<string, string[]>): Block[
     const left = [...group];
     const order: Block[] = [];
 
-    while (left.length > 0) {
+    while (left.length) {
         const ready = left.findIndex(({ id }) =>
             (needs.get(id) ?? []).every((need) => !left.some((other) => other.id === need)),
         );

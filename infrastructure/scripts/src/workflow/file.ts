@@ -35,15 +35,15 @@ const fileGroup = (map: WorkflowMap, issues: SnapshotIssue[], ids: string[], wri
 const fileEverything = (map: WorkflowMap, write: boolean): boolean => {
     let issues = liveIssues(map.milestone);
     let groups = fileableNow(map, issues);
-    if (groups.length === 0) return false;
+    if (!groups.length) return false;
 
     const filed = new Set<string>();
 
-    while (groups.length > 0) {
+    while (groups.length) {
         const again = groups.flat().filter((id) => filed.has(id));
 
         // A ticket GitHub hasn't returned yet would otherwise be filed a second time.
-        if (again.length > 0) {
+        if (again.length) {
             throw new ExpectedError(
                 `Stopped: ${again.join(", ")} still read as unfiled after filing; check the milestone on GitHub before running again.`,
             );
@@ -73,7 +73,7 @@ export const file = ({ positionals }: Args): void => {
 
     const missing = setupPlan(map, { milestone: true, labels: labelNames() }).labels;
 
-    if (missing.length > 0) {
+    if (missing.length) {
         const hint = `Missing labels ${missing.join(", ")}; run \`pnpm workflow:setup ${id} --yes\` first.`;
         if (write) throw new ExpectedError(hint);
         out.note(hint);
@@ -81,7 +81,7 @@ export const file = ({ positionals }: Args): void => {
 
     if (capability) {
         const issues = liveIssues(map.milestone);
-        const ids = rest.length > 0 ? [capability, ...rest] : bundleFor(map, issues, capability);
+        const ids = rest.length ? [capability, ...rest] : bundleFor(map, issues, capability);
         fileGroup(map, issues, ids, write);
     } else if (!fileEverything(map, write)) {
         out.success(`${id}: nothing can be filed yet.`);

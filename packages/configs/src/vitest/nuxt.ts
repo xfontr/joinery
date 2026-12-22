@@ -50,7 +50,7 @@ const assertEverySpecRuns = (root: string, included: string[]): void => {
         (path) => !runs.has(path),
     );
 
-    if (stray.length > 0) {
+    if (stray.length) {
         throw new Error(
             `No vitest project includes ${stray.join(", ")}; move it under app/, server/, shared/, modules/ or tools/, or list it in nodeSpecs.`,
         );

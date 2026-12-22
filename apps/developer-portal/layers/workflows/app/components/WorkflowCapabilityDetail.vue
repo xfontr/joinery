@@ -211,7 +211,7 @@ const links = computed(() =>
 );
 
 const activitySummary = computed(() => {
-    if (!activity || capability.issues.length === 0) return null;
+    if (!activity || !capability.issues.length) return null;
     if (activity.commits === 0) return t("workflowCapabilityDetail.activity.none");
 
     return t("workflowCapabilityDetail.activity.summary", {

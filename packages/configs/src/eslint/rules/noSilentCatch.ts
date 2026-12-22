@@ -37,7 +37,7 @@ const isBlank = (value: Loose | null | undefined): boolean => {
 };
 
 const isSilentBlock = (statements: Loose[]): boolean => {
-    if (statements.length === 0) return true;
+    if (!statements.length) return true;
     if (statements.length > 1) return false;
 
     const [only] = statements;

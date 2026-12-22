@@ -6,7 +6,7 @@ export type TicketStatus =
 
 export const ticketStatus = (issue: SnapshotIssue): TicketStatus => {
     if (issue.state === "closed") return issue.reason === "not_planned" ? "dropped" : "done";
-    if (issue.branch || issue.pr || issue.activity.length > 0) return "in-flight";
+    if (issue.branch || issue.pr || issue.activity.length) return "in-flight";
     if (issue.blockedBy.some(({ open }) => open)) return "blocked";
 
     return issue.owner ? "waiting-on-you" : "ready";
@@ -91,7 +91,7 @@ export const describeQueue = (issues: SnapshotIssue[]): string[] =>
             `${HEADINGS[status]} (${tickets.length})`,
             ...tickets.map(({ issue, unblocks }) => {
                 const tails = [
-                    issue.caps.length > 0 ? issue.caps.join(", ") : "no cap: label",
+                    issue.caps.length ? issue.caps.join(", ") : "no cap: label",
                     unblocks > 0 ? `unblocks ${unblocks}` : "",
                     status === "blocked"
                         ? `by ${openBlockers(issue)

@@ -32,7 +32,7 @@ export const next = ({ positionals }: Args): void => {
     }
 
     const lines = [
-        ...(fileable.length > 0
+        ...(fileable.length
             ? [
                   `Can file now (${fileable.length}) · pnpm workflow:file ${id} --yes`,
                   ...fileable.map((ids) => `  ${ids.join(" + ")}`),
@@ -41,7 +41,7 @@ export const next = ({ positionals }: Args): void => {
         ...describeQueue(issues),
     ];
 
-    if (lines.length === 0) {
+    if (!lines.length) {
         out.success(`${id}: nothing open in ${read.milestone}.`);
 
         return;

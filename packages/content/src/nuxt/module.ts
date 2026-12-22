@@ -32,7 +32,7 @@ export default defineNuxtModule<ContentConfig>({
 
         const unset = vendorEnv(resolvedOptions.vendor).filter((env) => !process.env[env]);
 
-        if (unset.length > 0 && !nuxt.options._prepare && !nuxt.options.test) {
+        if (unset.length && !nuxt.options._prepare && !nuxt.options.test) {
             const message = `The content vendor's env vars are unset: ${unset.join(", ")}`;
 
             if (process.env.NUXT_SITE_ENV === "production") throw new Error(message);

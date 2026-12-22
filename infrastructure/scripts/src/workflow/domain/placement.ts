@@ -8,14 +8,14 @@ const isDone = (issues: SnapshotIssue[], id: string): boolean => {
 };
 
 const whyUnplaced = (map: WorkflowMap, issue: SnapshotIssue): string | null => {
-    if (issue.caps.length === 0) return `no ${CAPABILITY_LABEL_PREFIX} label`;
+    if (!issue.caps.length) return `no ${CAPABILITY_LABEL_PREFIX} label`;
 
     const group = issue.caps.find((cap) => map.groups.includes(cap));
     if (group) return `${group} is a group; label one of its capabilities instead`;
 
     const known = new Map(map.blocks.map((block) => [block.id, block]));
     const unknown = issue.caps.filter((cap) => !known.has(cap));
-    if (unknown.length > 0) return `unknown capability ${unknown.join(", ")}`;
+    if (unknown.length) return `unknown capability ${unknown.join(", ")}`;
 
     const off = issue.caps.every((cap) => {
         const block = known.get(cap);

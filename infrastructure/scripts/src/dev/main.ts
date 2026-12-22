@@ -61,7 +61,7 @@ export const main = async ({ positionals }: Args): Promise<void> => {
     out.begin("🚀 pnpm dev");
 
     const projects = list();
-    if (projects.length === 0)
+    if (!projects.length)
         throw new ExpectedError("Nothing in this workspace declares a `dev` script.");
 
     const requested = positionals.join(" ");

@@ -98,7 +98,7 @@ export const gateBlocker = (
 ): string | null => {
     const pending = items.filter(isPending);
 
-    if (pending.length === 0) return "Nothing left to apply.";
+    if (!pending.length) return "Nothing left to apply.";
 
     const gated = reviewGate === "requested" ? pending.filter(isReviewRequested) : pending;
 
@@ -107,7 +107,7 @@ export const gateBlocker = (
             ? []
             : gated.filter(({ state }) => RANK[state.level] < RANK[bulkApplyMinLevel]);
 
-    if (short.length > 0) {
+    if (short.length) {
         const scope = reviewGate === "requested" ? "review-requested" : "pending";
 
         return `${short.length} of ${gated.length} ${scope} articles are not yet ${bulkApplyMinLevel}.`;

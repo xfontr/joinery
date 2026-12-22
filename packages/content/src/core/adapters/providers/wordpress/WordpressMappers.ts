@@ -137,7 +137,7 @@ const toIsoDate = (date?: string | null): string | undefined => {
 };
 
 const toFields = (acf: WordpressEntry["acf"]): Entry["fields"] =>
-    acf && !Array.isArray(acf) && Object.keys(acf).length > 0 ? acf : undefined;
+    acf && !Array.isArray(acf) && Object.keys(acf).length ? acf : undefined;
 
 export const toEntry = (entry: WordpressEntry): Entry => ({
     id: String(entry.id),

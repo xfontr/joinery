@@ -11,9 +11,9 @@ const isHttp = (value: string): boolean =>
     ["http:", "https:"].includes(URL.parse(value)?.protocol ?? "");
 
 export const extract = async ({ positionals }: Args): Promise<void> => {
-    if (positionals.length === 0) throw new ExpectedError(USAGE);
+    if (!positionals.length) throw new ExpectedError(USAGE);
     const invalid = positionals.filter((url) => !isHttp(url));
-    if (invalid.length > 0) throw new ExpectedError(`Not an http(s) URL: ${invalid.join(", ")}`);
+    if (invalid.length) throw new ExpectedError(`Not an http(s) URL: ${invalid.join(", ")}`);
 
     const pages = await sampleStyles(positionals);
 
@@ -22,7 +22,7 @@ export const extract = async ({ positionals }: Args): Promise<void> => {
     }
 
     const samples = pages.flatMap((page) => page.samples);
-    if (samples.length === 0) throw new ExpectedError("No page could be read.");
+    if (!samples.length) throw new ExpectedError("No page could be read.");
 
     const summary = summarise(samples);
     const read = pages.filter((page) => page.samples.length > 0).map((page) => page.url);

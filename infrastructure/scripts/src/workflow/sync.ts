@@ -77,13 +77,13 @@ const syncOne = (
  */
 export const sync = ({ positionals, flags }: Args): void => {
     const known = projectIds();
-    const ids = positionals.length > 0 ? positionals : known;
+    const ids = positionals.length ? positionals : known;
 
-    if (ids.length === 0) throw new ExpectedError("No project under data/workflows/projects/ yet.");
+    if (!ids.length) throw new ExpectedError("No project under data/workflows/projects/ yet.");
 
     const unknown = ids.filter((id) => !known.includes(id));
 
-    if (unknown.length > 0) {
+    if (unknown.length) {
         throw new ExpectedError(
             `No project file for ${unknown.join(", ")}. Known: ${known.join(", ")}.`,
         );
@@ -100,9 +100,9 @@ export const sync = ({ positionals, flags }: Args): void => {
     const failed = results.filter((result) => result.unplaced === null).map(({ id }) => id);
     const strays = results.flatMap((result) => result.unplaced ?? []);
 
-    if (failed.length > 0) throw new ExpectedError(`Not synced: ${failed.join(", ")}.`);
+    if (failed.length) throw new ExpectedError(`Not synced: ${failed.join(", ")}.`);
 
-    if (strays.length > 0) {
+    if (strays.length) {
         for (const stray of strays) out.error(stray);
         throw new ExpectedError(
             `${strays.length} ticket(s) the map can't place. Give each the milestone and one ` +

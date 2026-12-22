@@ -17,7 +17,7 @@ const inDependencyOrder = (group: Capability[], needs: Map<string, string[]>): C
     const left = [...group];
     const order: Capability[] = [];
 
-    while (left.length > 0) {
+    while (left.length) {
         const ready = left.findIndex(({ id }) =>
             (needs.get(id) ?? []).every((need) => !left.some((other) => other.id === need)),
         );

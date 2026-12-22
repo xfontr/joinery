@@ -33,7 +33,7 @@ export const setup = ({ positionals }: Args): void => {
 
     const write = flag("yes");
 
-    if (plan.milestone === null && plan.labels.length === 0) {
+    if (plan.milestone === null && !plan.labels.length) {
         out.success(`${id}: the milestone and every label already exist.`);
 
         return;

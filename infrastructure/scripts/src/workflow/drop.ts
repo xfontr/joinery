@@ -26,7 +26,7 @@ export const drop = ({ positionals }: Args): void => {
         out.info(`${write ? "Closed" : "Closes"} #${issue.number} ${issue.title}`);
     }
 
-    if (keep.length > 0) {
+    if (keep.length) {
         out.note(
             keep
                 .map((issue) => `#${issue.number} ${issue.title} — ${ticketStatus(issue)}`)

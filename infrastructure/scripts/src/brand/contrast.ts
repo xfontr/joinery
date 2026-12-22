@@ -12,11 +12,11 @@ export const contrast = ({ positionals }: Args): void => {
     if (path === undefined) throw new ExpectedError(USAGE);
 
     const rows = measure(readCustomProperties(path));
-    if (rows.length === 0)
+    if (!rows.length)
         throw new ExpectedError(`${path} sets no --ui-text-* or --ui-bg-* role.`);
 
     out.info(contrastTable(rows));
 
     const below = failing(rows);
-    if (below.length > 0) fail(`${below.length} pair(s) below ${MINIMUM}:1.`);
+    if (below.length) fail(`${below.length} pair(s) below ${MINIMUM}:1.`);
 };

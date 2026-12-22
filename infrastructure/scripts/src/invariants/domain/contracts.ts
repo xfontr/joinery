@@ -184,7 +184,7 @@ const validateExportNode = (
 
     const entries = Object.entries(value);
 
-    if (entries.length === 0) {
+    if (!entries.length) {
         errors.push(errorFor(packageName, path, `must not be empty; received ${valueText(value)}`));
 
         return;
@@ -293,7 +293,7 @@ const validateManifestExports = (
                 errorFor(packageName, "exports", "must be a non-empty object; field is missing"),
             );
         }
-    } else if (Object.keys(exports).length === 0) {
+    } else if (!Object.keys(exports).length) {
         errors.push(errorFor(packageName, "exports", "must be a non-empty object; received {}"));
     } else {
         validateExports(packageName, exports, files, errors);
@@ -310,7 +310,7 @@ const validateManifestPeers = (
 
     if (peerDependencies !== undefined) {
         for (const [dependency, range] of Object.entries(peerDependencies)) {
-            if (typeof range !== "string" || range.trim().length === 0) {
+            if (typeof range !== "string" || !range.trim().length) {
                 errors.push(
                     errorFor(
                         packageName,

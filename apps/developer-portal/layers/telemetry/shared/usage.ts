@@ -56,7 +56,7 @@ const isAgent = ({ caller }: UsageRecord): boolean => caller !== HUMAN;
 
 /** Nearest rank; `null` for no runs. */
 export const durationsOf = (values: number[]): Durations | null => {
-    if (values.length === 0) return null;
+    if (!values.length) return null;
     const ordered = [...values].sort((a, b) => a - b);
 
     const rank = (quantile: number): number =>

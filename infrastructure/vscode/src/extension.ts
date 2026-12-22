@@ -46,7 +46,7 @@ class Tree implements vscode.TreeDataProvider<Node> {
             ? vscode.TreeItemCollapsibleState.Expanded
             : vscode.TreeItemCollapsibleState.Collapsed;
 
-        const state = node.children.length === 0 ? vscode.TreeItemCollapsibleState.None : open;
+        const state = !node.children.length ? vscode.TreeItemCollapsibleState.None : open;
 
         const item = new vscode.TreeItem(
             node.bold ? { label: node.label, highlights: [[0, node.label.length]] } : node.label,
@@ -337,7 +337,7 @@ const loadRuns = async (session: Session): Promise<void> => {
 const refresh = async (session: Session): Promise<void> => {
     const { root, panel } = session;
 
-    if (!root || projectIds(root).length === 0) {
+    if (!root || !projectIds(root).length) {
         panel.nowView.message = "Open the monorepo to see its workflows.";
         panel.projectsView.message = panel.nowView.message;
 

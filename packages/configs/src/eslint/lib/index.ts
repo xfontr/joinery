@@ -33,6 +33,7 @@ import promises from "./promises.ts";
 import functionLength from "./functionLength.ts";
 import errors from "./errors.ts";
 import ternaries from "./ternaries.ts";
+import lengthChecks from "./lengthChecks.ts";
 import sortCompare from "./sortCompare.ts";
 import sonarjs from "./sonarjs.ts";
 
@@ -54,6 +55,7 @@ const shared: object[] = [
     functionLength,
     errors,
     ternaries,
+    lengthChecks,
     sortCompare,
     sonarjs,
     noConsole,

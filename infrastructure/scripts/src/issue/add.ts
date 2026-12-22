@@ -18,7 +18,7 @@ const CANCELLED = "Cancelled — no issue created.";
 const or = <T>(value: Cancellable<T>): T => orExit(value, CANCELLED);
 
 const pickProject = async (projects: Project[]): Promise<string | undefined> => {
-    if (projects.length === 0) {
+    if (!projects.length) {
         out.warn(PROJECT_SCOPE_HINT);
 
         return undefined;

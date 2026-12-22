@@ -10,7 +10,7 @@ export const usageBufferPath = (log = "scripts"): string =>
 
 /** Fails open: a script must never break because its usage could not be written. */
 const append = (log: string, lines: string[]): void => {
-    if (lines.length === 0) return;
+    if (!lines.length) return;
 
     try {
         const file = usageBufferPath(log);

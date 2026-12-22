@@ -79,7 +79,7 @@ const literal = (value: unknown): string => {
 
     const entries = Object.entries(value).map(([key, nested]) => `${key}: ${literal(nested)}`);
 
-    return entries.length === 0 ? "{}" : `{ ${entries.join(", ")} }`;
+    return !entries.length ? "{}" : `{ ${entries.join(", ")} }`;
 };
 
 const json = (value: unknown, indent: number): string => `${JSON.stringify(value, null, indent)}\n`;

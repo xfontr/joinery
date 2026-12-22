@@ -71,7 +71,7 @@ export const useRailEntries = (
             active: here.value?.entry.key === entry.key,
             defaultOpen: unfoldsBelow(entry),
             badge: figures.value[entry.key]?.badge,
-            children: children.length === 0 ? undefined : children,
+            children: !children.length ? undefined : children,
         };
     };
 

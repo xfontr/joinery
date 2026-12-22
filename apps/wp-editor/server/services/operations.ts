@@ -147,7 +147,7 @@ export const markScanned = async (store: Store, id: string, keys: string[]): Pro
     const changeset = await requireChangeset(store, id);
     const unknown = keys.filter((key) => !changeset.keys.includes(key as ItemKey));
 
-    if (unknown.length > 0) throw new Refusal(`Not in ${id}: ${unknown.join(", ")}.`);
+    if (unknown.length) throw new Refusal(`Not in ${id}: ${unknown.join(", ")}.`);
 
     await store.writeChangeset({
         ...changeset,

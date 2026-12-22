@@ -34,7 +34,7 @@ const metric = (total: number, covered: number): CoverageMetric => ({
 });
 
 const summaryFromCoverage = (raw: RawCoverage): RawSummary | null => {
-    if (Object.keys(raw).length === 0) return null;
+    if (!Object.keys(raw).length) return null;
 
     const files: Record<string, unknown> = {};
     const lines = new Map<string, number>();

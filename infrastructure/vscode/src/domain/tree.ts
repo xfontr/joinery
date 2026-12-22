@@ -131,8 +131,8 @@ const isEmpty = (report: NextReport): boolean =>
 /** The project's icon: its most urgent queue, so a collapsed row still says whether it needs you. */
 const projectIcon = (state: ProjectState): Icon => {
     if ("problem" in state) return { name: "error", color: "charts.red" };
-    if (ticketsIn(state.report, "waiting-on-you").length > 0) return WAITING;
-    if (ticketsIn(state.report, "in-flight").length > 0) return TICKET_ICONS["in-flight"];
+    if (ticketsIn(state.report, "waiting-on-you").length) return WAITING;
+    if (ticketsIn(state.report, "in-flight").length) return TICKET_ICONS["in-flight"];
     if (isEmpty(state.report)) return { name: "pass", color: DIM };
 
     return { name: "circle-large-outline", color: DIM };
@@ -155,7 +155,7 @@ export const projectCounts = (state: ProjectState): string => {
         .filter(([size]) => size > 0)
         .map(([size, word]) => `${size} ${word}`);
 
-    if (parts.length > 0) return parts.join(" · ");
+    if (parts.length) return parts.join(" · ");
 
     return isEmpty(state.report)
         ? "nothing open"
@@ -204,7 +204,7 @@ export const projectsTree = (
                           ticketNode(scope, key, ticket, live),
                       );
 
-            return children.length > 0
+            return children.length
                 ? [
                       {
                           id: `${scope}:q:${key}`,
@@ -222,7 +222,7 @@ export const projectsTree = (
             state,
             isActive,
             projectCounts(state),
-            queues.length > 0
+            queues.length
                 ? queues
                 : [
                       {
@@ -250,7 +250,7 @@ export const nowTree = (
     );
 
     const inbox: Node[] =
-        gates.length > 0
+        gates.length
             ? [
                   {
                       id: "now:inbox",
@@ -275,7 +275,7 @@ export const nowTree = (
             ),
         ];
 
-        return moving.length > 0
+        return moving.length
             ? [{ ...projectRow("now", state, state.id === active, "", moving), expanded: true }]
             : [];
     });

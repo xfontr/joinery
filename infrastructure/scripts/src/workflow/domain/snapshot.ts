@@ -215,7 +215,7 @@ export const describeSnapshot = ({ issues, noMilestone }: Snapshot): string => {
 
     const tails = [
         unplaced === 0 ? "" : `${unplaced} without a \`${CAPABILITY_LABEL_PREFIX}\` label`,
-        noMilestone.length === 0 ? "" : `${noMilestone.length} open outside the milestone`,
+        !noMilestone.length ? "" : `${noMilestone.length} open outside the milestone`,
     ].filter(Boolean);
 
     return [`${issues.length} issues (${closed} closed)`, ...tails].join(", ");

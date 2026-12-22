@@ -1,4 +1,3 @@
-import { stringify } from "yaml";
 import type { NewProject } from "./types/NewProject.ts";
 import type { PageProblem } from "./types/PageProblem.ts";
 
@@ -40,12 +39,38 @@ export const pageProblems = (
         return null;
     });
 
-/** A new project's file; YAML 1.1 quoting keeps `Yes` or `null` a string for older readers too. */
-export const projectYaml = ({ extras, ticketSize, switches, ...fields }: NewProject): string =>
-    stringify(
-        { ...fields, switches, ticketSize, ...(extras.length > 0 ? { extras } : {}) },
-        { version: "1.1" },
+const PLAIN = /^[A-Z][\w.,()/-]*(?:[ :][\w.,()/-]+)*$/i;
+
+// YAML 1.1 readers still turn these into booleans or null when they're left unquoted.
+const KEYWORDS = /^(?:true|false|yes|no|on|off|y|n|null)$/i;
+
+const scalar = (text: string): string =>
+    PLAIN.test(text) && !KEYWORDS.test(text) ? text : JSON.stringify(text);
+
+/** A new project's file, written without the `yaml` package so the browser can build it too. */
+export const projectYaml = (project: NewProject): string => {
+    const lines = (["id", "title", "template", "area", "milestone", "summary"] as const).map(
+        (key) => `${key}: ${scalar(project[key])}`,
     );
+
+    const switches = Object.entries(project.switches).map(([key, on]) => `  ${scalar(key)}: ${on}`);
+
+    const extras = project.extras.flatMap(({ id, type, title }) => [
+        `  - id: ${scalar(id)}`,
+        `    type: ${scalar(type)}`,
+        `    title: ${scalar(title)}`,
+    ]);
+
+    return [
+        ...lines,
+        "",
+        switches.length ? ["switches:", ...switches].join("\n") : "switches: {}",
+        "",
+        `ticketSize: ${project.ticketSize}`,
+        ...(extras.length ? ["", "extras:", ...extras] : []),
+        "",
+    ].join("\n");
+};
 
 /** The opening of `projects/<id>.diary.md`, before its first line. */
 export const diaryHeader = (title: string): string =>

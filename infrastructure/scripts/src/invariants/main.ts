@@ -67,7 +67,7 @@ export const main = ({ flags }: Args): void => {
 
     for (const finding of findings) out.error(`${finding.title}: ${finding.detail}`);
 
-    if (findings.length > 0) {
+    if (findings.length) {
         throw new ExpectedError(`invariants:check found ${findings.length} violation(s).`);
     }
 

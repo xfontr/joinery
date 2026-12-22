@@ -37,7 +37,7 @@ beforeEach(() => {
             .filter((key) => key.startsWith(`${path.split("/").at(-1)}/`))
             .map((key) => key.split("/")[1]);
 
-        if (inside.length === 0) throw Object.assign(new Error("missing"), { code: "ENOENT" });
+        if (!inside.length) throw Object.assign(new Error("missing"), { code: "ENOENT" });
 
         return inside;
     });
