@@ -177,27 +177,25 @@ const kindIcons = computed(() =>
 );
 
 /** Only a capability with tickets gets a line, so an unstarted one stays quiet. */
-const activityOf = computed(() =>
-    Object.fromEntries(
-        shown.value.flatMap((capability) => {
-            const found = activity?.[capability.id];
-            if (!found || capability.issues.length === 0) return [];
+const activityOf = computed(() => {
+    const lines: Record<string, { weeks: CapabilityActivity["weeks"] | null; label: string }> = {};
 
-            return [
-                [
-                    capability.id,
-                    {
-                        weeks: found.days > 0 ? found.weeks : null,
-                        label: t("workflowStageCards.activity", {
-                            days: found.days,
-                            day: found.lastDay ? calendarDay(found.lastDay) : t("common.never"),
-                        }),
-                    },
-                ],
-            ];
-        }),
-    ),
-);
+    for (const capability of shown.value) {
+        const found = activity?.[capability.id];
+
+        if (!found || capability.issues.length === 0) continue;
+
+        lines[capability.id] = {
+            weeks: found.days > 0 ? found.weeks : null,
+            label: t("workflowStageCards.activity", {
+                days: found.days,
+                day: found.lastDay ? calendarDay(found.lastDay) : t("common.never"),
+            }),
+        };
+    }
+
+    return lines;
+});
 </script>
 
 <style scoped>

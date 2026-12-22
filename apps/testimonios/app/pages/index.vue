@@ -41,6 +41,10 @@ const LETTERS = 9;
 
 const { t } = useI18n();
 
+type Portrayed = TestimonioSummary & Required<Pick<TestimonioSummary, "portrait">>;
+
+const hasPortrait = (summary: TestimonioSummary): summary is Portrayed => Boolean(summary.portrait);
+
 const toBook = ({ path, title, series, number, cover }: Libro): CollectionBook[] =>
     cover ? [{ title, cover, to: path, series, number }] : [];
 
@@ -56,10 +60,9 @@ const { data: home, error } = await useAsyncData("home", async () => {
     const [latestBook] = latest ? toBook(latest) : [];
 
     return {
-        faces: pickWallFaces([...interviews, ...prologues], WALL_FACES, FACES).flatMap(
-            ({ name, role, path, portrait }) =>
-                portrait ? [{ name, role, portrait, to: path }] : [],
-        ),
+        faces: pickWallFaces([...interviews, ...prologues], WALL_FACES, FACES)
+            .filter(hasPortrait)
+            .map(({ name, role, path, portrait }) => ({ name, role, portrait, to: path })),
         books: libros.flatMap(toBook),
         latest: latestBook && { ...latestBook, description: latest?.seo?.description },
         letters: cartas.slice(0, LETTERS).map(toReceivedLetter),

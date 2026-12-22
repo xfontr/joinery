@@ -73,20 +73,18 @@ export const lonelyFeatures = (files: string[], apps: NuxtSources[]): Finding[] 
         for (const key of keys) consumers.set(key, [...(consumers.get(key) ?? []), app]);
     }
 
-    return featuresIn(files).flatMap((feature) => {
-        const [user, ...others] = consumers.get(feature) ?? [];
-        if (others.length > 0) return [];
+    const lonely = featuresIn(files).filter((feature) => (consumers.get(feature) ?? []).length < 2);
 
+    return lonely.map((feature) => {
+        const [user] = consumers.get(feature) ?? [];
         const where = user === undefined ? "no app" : "only ".concat(user);
 
-        return [
-            {
-                id: "baseline-lonely-feature",
-                title: `A ${BASELINE} feature has fewer than two apps`,
-                detail: `joinery.${feature} is on in ${where}. A feature lands with its second app and moves back into the app when it drops to one.`,
-                evidence: [`${BASELINE_ROOT}/${FEATURES}${feature}`],
-            },
-        ];
+        return {
+            id: "baseline-lonely-feature",
+            title: `A ${BASELINE} feature has fewer than two apps`,
+            detail: `joinery.${feature} is on in ${where}. A feature lands with its second app and moves back into the app when it drops to one.`,
+            evidence: [`${BASELINE_ROOT}/${FEATURES}${feature}`],
+        };
     });
 };
 
@@ -100,6 +98,16 @@ const shapeProblem = (file: string): string | undefined => {
     return directory === undefined ? undefined : `sits under a ${directory}/ directory`;
 };
 
+const missingIn = (files: string[], feature: string): string[] => {
+    const folder = `${FEATURES}${feature}/`;
+    const inside = files.filter((file) => file.startsWith(folder));
+
+    return [
+        ...(inside.includes(`${folder}module.ts`) ? [] : ["module.ts"]),
+        ...(inside.some((file) => file.endsWith(".spec.ts")) ? [] : ["a spec"]),
+    ];
+};
+
 /** A file that renders, or a feature folder without its `module.ts` and a spec. */
 export const baselineShape = (files: string[]): Finding[] => {
     const finding = (detail: string, path: string): Finding => ({
@@ -109,52 +117,46 @@ export const baselineShape = (files: string[]): Finding[] => {
         evidence: [`${BASELINE_ROOT}/${path}`],
     });
 
-    const strays = files.flatMap((file) => {
-        const problem = shapeProblem(file);
-        return problem === undefined
-            ? []
-            : [finding(`${file} ${problem}; what renders belongs in its own package.`, file)];
-    });
+    const strays = files
+        .map((file) => ({ file, problem: shapeProblem(file) }))
+        .filter(({ problem }) => problem !== undefined)
+        .map(({ file, problem }) =>
+            finding(`${file} ${problem}; what renders belongs in its own package.`, file),
+        );
 
-    const incomplete = featuresIn(files).flatMap((feature) => {
-        const folder = `${FEATURES}${feature}/`;
-        const inside = files.filter((file) => file.startsWith(folder));
-        const missing = [
-            ...(inside.includes(`${folder}module.ts`) ? [] : ["module.ts"]),
-            ...(inside.some((file) => file.endsWith(".spec.ts")) ? [] : ["a spec"]),
-        ];
-
-        return missing.length === 0
-            ? []
-            : [finding(`${folder} lacks ${missing.join(" and ")}.`, folder)];
-    });
+    const incomplete = featuresIn(files)
+        .map((feature) => ({
+            folder: `${FEATURES}${feature}/`,
+            missing: missingIn(files, feature),
+        }))
+        .filter(({ missing }) => missing.length > 0)
+        .map(({ folder, missing }) => finding(`${folder} lacks ${missing.join(" and ")}.`, folder));
 
     return [...strays, ...incomplete];
 };
 
-/** A manifest outside `apps/` that depends on the baseline, which only an app may install. */
-export const baselineDependents = (manifests: { path: string; manifest: unknown }[]): Finding[] =>
-    manifests.flatMap(({ path, manifest }) => {
-        if (path.startsWith("apps/")) return [];
-
-        const fields = DEPENDENCY_FIELDS.filter((field) => {
-            const dependencies = (manifest as Record<string, unknown> | undefined)?.[field];
-            return typeof dependencies === "object" && dependencies !== null
-                ? BASELINE in dependencies
-                : false;
-        });
-
-        return fields.length === 0
-            ? []
-            : [
-                  {
-                      id: "baseline-dependent",
-                      title: `Only an app may depend on ${BASELINE}`,
-                      detail: `${path} lists it in ${fields.join(" and ")}. A package that needs one of its features takes the feature's own dependency instead.`,
-                      evidence: [path],
-                  },
-              ];
+const baselineFields = (manifest: unknown): string[] =>
+    DEPENDENCY_FIELDS.filter((field) => {
+        const dependencies = (manifest as Record<string, unknown> | undefined)?.[field];
+        return typeof dependencies === "object" && dependencies !== null
+            ? BASELINE in dependencies
+            : false;
     });
+
+/** A manifest outside `apps/` that depends on the baseline, which only an app may install. */
+export const baselineDependents = (manifests: { path: string; manifest: unknown }[]): Finding[] => {
+    const packages = manifests.filter(({ path }) => !path.startsWith("apps/"));
+    const dependents = packages
+        .map(({ path, manifest }) => ({ path, fields: baselineFields(manifest) }))
+        .filter(({ fields }) => fields.length > 0);
+
+    return dependents.map(({ path, fields }) => ({
+        id: "baseline-dependent",
+        title: `Only an app may depend on ${BASELINE}`,
+        detail: `${path} lists it in ${fields.join(" and ")}. A package that needs one of its features takes the feature's own dependency instead.`,
+        evidence: [path],
+    }));
+};
 
 /** An app with a `deploy-<app>.yml` whose `nuxt.config.ts` doesn't load the baseline, which holds the favicon check. */
 export const deployedWithoutBaseline = (workflows: string[], apps: NuxtSources[]): Finding[] =>

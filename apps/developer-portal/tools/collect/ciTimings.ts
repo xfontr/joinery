@@ -1,5 +1,5 @@
 import type { CiTimings } from "#layers/snapshot/shared/types/CiTimings.ts";
-import { durationsOf } from "#layers/telemetry/shared/usage.ts";
+import { durationsBy } from "#layers/telemetry/shared/usage.ts";
 import { run } from "../lib/run.ts";
 
 /** Enough runs for a median that one slow runner can't move, without a slow collect. */
@@ -46,15 +46,7 @@ export const summarizeCi = (runs: GhJob[][]): CiTimings => {
         }
     }
 
-    const summarize = (lists: Record<string, number[]>) =>
-        Object.fromEntries(
-            Object.entries(lists).flatMap(([key, values]) => {
-                const durations = durationsOf(values);
-                return durations ? [[key, durations]] : [];
-            }),
-        );
-
-    return { runs: runs.length, jobs: summarize(jobs), steps: summarize(steps) };
+    return { runs: runs.length, jobs: durationsBy(jobs), steps: durationsBy(steps) };
 };
 
 /** Fails open: a clone without `gh`, or offline, collects everything else. */

@@ -238,19 +238,14 @@ useEventListener(grid, "click", swallowAfterPress, { capture: true });
 useEventListener(grid, "contextmenu", swallowAfterPress, { capture: true });
 
 const addItems = computed<DropdownMenuItem[]>(() =>
-    layout.value.hidden.flatMap((id) => {
-        const definition = byId.value.get(id);
-
-        return definition
-            ? [
-                  {
-                      label: definition.label,
-                      icon: definition.icon,
-                      onSelect: () => add(definition),
-                  },
-              ]
-            : [];
-    }),
+    layout.value.hidden
+        .map((id) => byId.value.get(id))
+        .filter((definition) => definition !== undefined)
+        .map((definition) => ({
+            label: definition.label,
+            icon: definition.icon,
+            onSelect: () => add(definition),
+        })),
 );
 
 // Sortable only starts a drag from the handle, which exists only while editing.

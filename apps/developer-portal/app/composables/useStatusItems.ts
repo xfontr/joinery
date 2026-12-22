@@ -5,4 +5,8 @@ import type { StatusItem } from "~/types/StatusItem";
 export const useStatusItems = (
     figures: ComputedRef<Record<string, { status?: StatusItem }>>,
 ): ComputedRef<StatusItem[]> =>
-    computed(() => Object.values(figures.value).flatMap(({ status }) => (status ? [status] : [])));
+    computed(() =>
+        Object.values(figures.value)
+            .map(({ status }) => status)
+            .filter((status) => status !== undefined),
+    );

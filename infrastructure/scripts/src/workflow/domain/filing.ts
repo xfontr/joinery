@@ -249,18 +249,23 @@ const liveTickets = (issues: SnapshotIssue[], cap: string) =>
 type Check = { ok: true; blockedBy: number[] } | { ok: false; reason: string };
 
 /** The switched-on blocks `block` needs, reading through each switched-off one to what it needed. */
-const needsOf = (map: WorkflowMap, block: Block, seen: Set<string>): Block[] => [
-    ...new Set(
-        block.dependsOn.flatMap((need) => {
-            const dependency = map.blocks.find((candidate) => candidate.id === need);
-            if (!dependency || seen.has(need)) return [];
+const needsOf = (map: WorkflowMap, block: Block, seen: Set<string>): Block[] => {
+    const needs = new Set<Block>();
 
-            return map.isOn(dependency)
-                ? [dependency]
-                : needsOf(map, dependency, new Set([...seen, need]));
-        }),
-    ),
-];
+    for (const need of block.dependsOn) {
+        const dependency = map.blocks.find((candidate) => candidate.id === need);
+
+        if (!dependency || seen.has(need)) continue;
+
+        const reached = map.isOn(dependency)
+            ? [dependency]
+            : needsOf(map, dependency, new Set([...seen, need]));
+
+        for (const found of reached) needs.add(found);
+    }
+
+    return [...needs];
+};
 
 /** The drafts of a several-ticket block with no live ticket of the same title, left by a filing cut short. */
 const unfiledDrafts = (block: Block, issues: SnapshotIssue[]) => {
@@ -496,18 +501,18 @@ export const bundlesOf = (
         const block = byId.get(id);
         if (!block) return 0;
 
-        const level = Math.max(
-            0,
-            ...(needs.get(id) ?? []).flatMap((need) => {
-                const dependency = byId.get(need);
-                if (dependency?.stage !== block.stage || walking.has(need)) return [];
+        let level = 0;
 
-                const behind = levelOf(need, new Set([...walking, need]));
-                return [
-                    block.kind !== "build" && dependency.kind === "build" ? behind + 1 : behind,
-                ];
-            }),
-        );
+        for (const need of needs.get(id) ?? []) {
+            const dependency = byId.get(need);
+
+            if (dependency?.stage !== block.stage || walking.has(need)) continue;
+
+            const behind = levelOf(need, new Set([...walking, need]));
+            const step = block.kind !== "build" && dependency.kind === "build" ? 1 : 0;
+
+            level = Math.max(level, behind + step);
+        }
 
         levels.set(id, level);
         return level;

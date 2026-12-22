@@ -73,18 +73,20 @@ const listItemsOf = (list: Element): string[] =>
         .filter((item): item is Element => item.type === "element" && Boolean(textContent(item)))
         .map((item) => stringifyNodes(item.children));
 
+const referencesIn = (node: RootContent): string[] => {
+    if (node.type !== "element" || !textContent(node)) return [];
+    if (node.tagName !== "ul" && node.tagName !== "ol")
+        return [stringifyNodes(node.tagName === "p" ? node.children : [node])];
+
+    return listItemsOf(node);
+};
+
 const splitBibliography = (tree: Root): string[] => {
     const start = tree.children.findLastIndex(isBibliographyHeading);
 
     if (start === -1) return [];
 
-    const references = tree.children.slice(start + 1).flatMap((node) => {
-        if (node.type !== "element" || !textContent(node)) return [];
-        if (node.tagName !== "ul" && node.tagName !== "ol")
-            return [stringifyNodes(node.tagName === "p" ? node.children : [node])];
-
-        return listItemsOf(node);
-    });
+    const references = tree.children.slice(start + 1).flatMap(referencesIn);
 
     if (references.length) tree.children = tree.children.slice(0, start);
 

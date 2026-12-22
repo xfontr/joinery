@@ -93,44 +93,44 @@ export const readTemplate = (raw: unknown): { template: Template; problems: stri
 
     if (!isRecord(raw)) reader.problems.push("the file isn't a mapping");
 
-    const stages = reader.list(source, "stages", "template").flatMap((stage, index) => {
+    const stages: Template["stages"] = [];
+
+    for (const [index, stage] of reader.list(source, "stages", "template").entries()) {
         if (!isRecord(stage)) {
             reader.problems.push(`stage #${index + 1} isn't a mapping`);
-            return [];
+            continue;
         }
 
         const id = reader.text(stage, "id", `stage #${index + 1}`);
         const where = `stage \`${id || index + 1}\``;
 
-        return [
-            {
-                id,
-                title: reader.text(stage, "title", where),
-                goal: reader.text(stage, "goal", where, ""),
-            },
-        ];
-    });
+        stages.push({
+            id,
+            title: reader.text(stage, "title", where),
+            goal: reader.text(stage, "goal", where, ""),
+        });
+    }
 
-    const groups = reader.list(source, "groups", "template").flatMap((group, index) => {
+    const groups: Template["groups"] = [];
+
+    for (const [index, group] of reader.list(source, "groups", "template").entries()) {
         if (!isRecord(group)) {
             reader.problems.push(`group #${index + 1} isn't a mapping`);
-            return [];
+            continue;
         }
 
         const id = reader.text(group, "id", `group #${index + 1}`);
         const where = `group \`${id || index + 1}\``;
         const optional = group.optional === true;
 
-        return [
-            {
-                id,
-                title: reader.text(group, "title", where),
-                summary: reader.text(group, "summary", where, ""),
-                optional,
-                default: optional ? group.default === true : true,
-            },
-        ];
-    });
+        groups.push({
+            id,
+            title: reader.text(group, "title", where),
+            summary: reader.text(group, "summary", where, ""),
+            optional,
+            default: optional ? group.default === true : true,
+        });
+    }
 
     const capabilities = reader
         .list(source, "capabilities", "template")

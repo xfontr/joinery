@@ -18,6 +18,16 @@ const DIRECTIVE = /^\s*eslint-(disable-next-line|disable-line|disable|enable)(?=
 // ESLint itself splits a directive's description off at whitespace, two or more dashes, whitespace.
 const DESCRIPTION = /\s-{2,}\s/;
 
+const scriptComments = (context: Rule.RuleContext): Comment[] => {
+    const comments: Comment[] = [];
+
+    for (const { value, loc } of context.sourceCode.getAllComments()) {
+        if (loc) comments.push({ value, loc });
+    }
+
+    return comments;
+};
+
 const parse = ({ value, loc }: Comment): Directive | undefined => {
     const match = DIRECTIVE.exec(value);
     if (!match?.[1]) return undefined;
@@ -84,11 +94,7 @@ const disableNeedsReason: Rule.RuleModule = {
 
         return {
             Program: () => {
-                check(
-                    context.sourceCode
-                        .getAllComments()
-                        .flatMap(({ value, loc }) => (loc ? [{ value, loc }] : [])),
-                );
+                check(scriptComments(context));
                 check(templateComments(context));
             },
         };

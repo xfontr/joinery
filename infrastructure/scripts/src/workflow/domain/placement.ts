@@ -36,10 +36,10 @@ export const unplaced = (map: WorkflowMap, snapshot: Snapshot): string[] => {
     );
 
     return [
-        ...snapshot.issues.flatMap((issue) => {
-            const reason = whyUnplaced(map, issue);
-            return reason ? [`#${issue.number} ${issue.title}: ${reason}`] : [];
-        }),
+        ...snapshot.issues
+            .map((issue) => ({ issue, reason: whyUnplaced(map, issue) }))
+            .filter(({ reason }) => reason)
+            .map(({ issue, reason }) => `#${issue.number} ${issue.title}: ${reason}`),
         ...(left
             ? snapshot.noMilestone.map(
                   (issue) => `#${issue.number} ${issue.title}: not in ${snapshot.milestone}`,

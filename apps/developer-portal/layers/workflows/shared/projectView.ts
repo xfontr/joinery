@@ -248,7 +248,7 @@ export const projectView = (
 
     const pool = all.filter(({ id }) => enabled.get(id) && !settledFor(id));
     const filedIds = new Set(
-        pool.flatMap(({ id }) => ((live.get(id) ?? []).length > 0 ? [id] : [])),
+        pool.filter(({ id }) => (live.get(id) ?? []).length > 0).map(({ id }) => id),
     );
     const tickets = {
         filed: issues.filter((issue) => issue.caps.length > 0 && issue.reason !== "not_planned")

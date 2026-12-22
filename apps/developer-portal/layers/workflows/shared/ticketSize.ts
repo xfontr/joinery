@@ -111,22 +111,18 @@ export const bundlesOf = (
         const known = levels.get(capability.id);
         if (known !== undefined) return known;
 
-        const level = Math.max(
-            0,
-            ...(needs.get(capability.id) ?? []).flatMap((need) => {
-                const dependency = byId.get(need);
-                if (dependency?.stage !== capability.stage || walking.has(need)) {
-                    return [];
-                }
+        let level = 0;
 
-                const behind = levelOf(dependency, new Set([...walking, need]));
-                return [
-                    capability.kind !== "build" && dependency.kind === "build"
-                        ? behind + 1
-                        : behind,
-                ];
-            }),
-        );
+        for (const need of needs.get(capability.id) ?? []) {
+            const dependency = byId.get(need);
+
+            if (dependency?.stage !== capability.stage || walking.has(need)) continue;
+
+            const behind = levelOf(dependency, new Set([...walking, need]));
+            const step = capability.kind !== "build" && dependency.kind === "build" ? 1 : 0;
+
+            level = Math.max(level, behind + step);
+        }
 
         levels.set(capability.id, level);
         return level;

@@ -39,31 +39,27 @@ const { coverage } = defineProps<Props>();
 
 const { t } = useI18n();
 
-const rows = computed(() =>
-    (["lines", "statements", "functions", "branches"] as const).flatMap((key) => {
-        const value = coverage?.[key];
+const METRICS = ["lines", "statements", "functions", "branches"] as const;
 
-        return value
-            ? [
-                  {
-                      label: t(`common.metrics.${key}`),
-                      pct: value.pct,
-                      tone: toneClass(coverageTone(value.pct)),
-                      parts: [
-                          {
-                              label: t("projectCoverageTab.parts.covered"),
-                              value: value.covered,
-                              tone: "ink",
-                          },
-                          {
-                              label: t("projectCoverageTab.parts.uncovered"),
-                              value: value.total - value.covered,
-                              tone: "soft",
-                          },
-                      ] satisfies SplitPart[],
-                  },
-              ]
-            : [];
-    }),
-);
+const rowOf = (key: (typeof METRICS)[number]) => {
+    const value = coverage?.[key];
+
+    if (!value) return undefined;
+
+    return {
+        label: t(`common.metrics.${key}`),
+        pct: value.pct,
+        tone: toneClass(coverageTone(value.pct)),
+        parts: [
+            { label: t("projectCoverageTab.parts.covered"), value: value.covered, tone: "ink" },
+            {
+                label: t("projectCoverageTab.parts.uncovered"),
+                value: value.total - value.covered,
+                tone: "soft",
+            },
+        ] satisfies SplitPart[],
+    };
+};
+
+const rows = computed(() => METRICS.map(rowOf).filter((row) => row !== undefined));
 </script>

@@ -36,12 +36,19 @@ export class Reader {
     }
 
     texts(raw: Raw, key: string, where: string): string[] {
-        return this.list(raw, key, where).flatMap((item) => {
+        const texts: string[] = [];
+
+        for (const item of this.list(raw, key, where)) {
             const value = asText(item);
-            if (value !== null) return [value];
-            this.problems.push(`${where}: \`${key}\` holds something that isn't text`);
-            return [];
-        });
+
+            if (value === null) {
+                this.problems.push(`${where}: \`${key}\` holds something that isn't text`);
+            } else {
+                texts.push(value);
+            }
+        }
+
+        return texts;
     }
 
     record(raw: Raw, key: string, where: string): Raw {

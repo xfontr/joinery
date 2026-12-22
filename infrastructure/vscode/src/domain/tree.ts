@@ -149,10 +149,9 @@ const queueSize = (report: NextReport, key: QueueStatus | "can-file"): number =>
 export const projectCounts = (state: ProjectState): string => {
     if ("problem" in state) return state.problem;
 
-    const parts = COUNTED.flatMap(([key, word]) => {
-        const size = queueSize(state.report, key);
-        return size > 0 ? [`${size} ${word}`] : [];
-    });
+    const parts = COUNTED.map(([key, word]) => [queueSize(state.report, key), word] as const)
+        .filter(([size]) => size > 0)
+        .map(([size, word]) => `${size} ${word}`);
 
     if (parts.length > 0) return parts.join(" · ");
     return isEmpty(state.report)
@@ -239,7 +238,7 @@ export const nowTree = (
     active: string | null,
     live: Live = NO_RUNS,
 ): Node[] => {
-    const reports = ordered(states, active).flatMap((state) => ("report" in state ? [state] : []));
+    const reports = ordered(states, active).filter((state) => "report" in state);
     const gates = reports.flatMap(({ id, report }) =>
         ticketsIn(report, "waiting-on-you").map((ticket) =>
             ticketNode("now:inbox", "waiting-on-you", ticket, live, `${id} · `),
@@ -295,6 +294,7 @@ export const nowMessage = (states: ProjectState[], live: Live = NO_RUNS): string
         [runs.filter((run) => isUnread(run, live)).length, "finished"],
         [failed, failed === 1 ? "project failed to load" : "projects failed to load"],
     ]
-        .flatMap(([size, word]) => (size ? [`${size} ${word}`] : []))
+        .filter(([size]) => size)
+        .map(([size, word]) => `${size} ${word}`)
         .join(" · ");
 };

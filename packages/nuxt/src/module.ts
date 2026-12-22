@@ -39,13 +39,12 @@ const FEATURES = {
 } as const satisfies Record<FeatureKey, Feature<never>>;
 
 const enabled = (options: ModuleOptions): [Feature<unknown>, unknown][] =>
-    (Object.keys(FEATURES) as FeatureKey[]).flatMap((key) => {
-        const value: unknown = options[key];
-
-        if (value === undefined || value === false) return [];
-
-        return [[FEATURES[key] as Feature<unknown>, value === true ? {} : value]];
-    });
+    (Object.keys(FEATURES) as FeatureKey[])
+        .filter((key) => options[key] !== undefined && options[key] !== false)
+        .map((key): [Feature<unknown>, unknown] => [
+            FEATURES[key] as Feature<unknown>,
+            options[key] === true ? {} : options[key],
+        ]);
 
 const I18N_FEATURES: FeatureKey[] = ["seo", "head", "errorHead"];
 

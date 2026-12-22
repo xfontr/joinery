@@ -111,7 +111,8 @@ export const countByVerdict = (benchmarks: Benchmark[]): Record<BenchmarkVerdict
     );
 
 /** Every kind some entry carries, for the filter, in a stable order. */
-export const kindsOf = (benchmarks: Benchmark[]): string[] =>
-    [...new Set(benchmarks.flatMap((benchmark) => (benchmark.kind ? [benchmark.kind] : [])))].sort(
-        (a, b) => a.localeCompare(b),
-    );
+export const kindsOf = (benchmarks: Benchmark[]): string[] => {
+    const kinds = benchmarks.map(({ kind }) => kind).filter((kind) => kind !== null);
+
+    return [...new Set(kinds)].sort((a, b) => a.localeCompare(b));
+};

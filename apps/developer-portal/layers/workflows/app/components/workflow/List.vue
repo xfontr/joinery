@@ -109,36 +109,39 @@ const emit = defineEmits<{ select: [capability: string] }>();
 
 const root = useTemplateRef("root");
 
+const groupOf = (stage: StageView, index: number, words: string[]) => {
+    const blocks = stage.capabilities.filter(
+        ({ state, title }) =>
+            state !== "off" && words.every((word) => title.toLowerCase().includes(word)),
+    );
+
+    if (blocks.length === 0) return undefined;
+
+    return {
+        id: stage.id,
+        title: stage.title,
+        color: stageColor(index),
+        progress: `${stage.progress.done}/${stage.progress.total}`,
+        blocks: blocks.map((block) => ({
+            ...block,
+            tint: stateColor(block.state),
+            kindIcon: blockKindIcon(block.kind) ?? undefined,
+            pointsText: block.points.total > 0 ? formatPoints(block.points.total) : "—",
+            dots: block.issues.map((issue) => ({
+                ...issue,
+                dotColor: stateColor(ticketStatus(issue)),
+            })),
+        })),
+    };
+};
+
 /** Every switched-on block holding each word typed, under its stage; a stage left empty is dropped. */
 const groups = computed(() => {
     const words = term.toLowerCase().split(/\s+/).filter(Boolean);
-    return stages.flatMap((stage, index) => {
-        const blocks = stage.capabilities.filter(
-            ({ state, title }) =>
-                state !== "off" && words.every((word) => title.toLowerCase().includes(word)),
-        );
-        return blocks.length > 0
-            ? [
-                  {
-                      id: stage.id,
-                      title: stage.title,
-                      color: stageColor(index),
-                      progress: `${stage.progress.done}/${stage.progress.total}`,
-                      blocks: blocks.map((block) => ({
-                          ...block,
-                          tint: stateColor(block.state),
-                          kindIcon: blockKindIcon(block.kind) ?? undefined,
-                          pointsText:
-                              block.points.total > 0 ? formatPoints(block.points.total) : "—",
-                          dots: block.issues.map((issue) => ({
-                              ...issue,
-                              dotColor: stateColor(ticketStatus(issue)),
-                          })),
-                      })),
-                  },
-              ]
-            : [];
-    });
+
+    return stages
+        .map((stage, index) => groupOf(stage, index, words))
+        .filter((group) => group !== undefined);
 });
 
 const order = computed(() => groups.value.flatMap(({ blocks }) => blocks.map(({ id }) => id)));

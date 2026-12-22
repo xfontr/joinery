@@ -157,21 +157,24 @@ export const isEnabled = (capability: Capability, project: Project, template: Te
         ? isDemanded(capability, project, template)
         : switchedOn(capability, project));
 
-const switchProblems = (project: Project, template: Template): string[] =>
-    Object.keys(project.switches).flatMap((id) => {
-        const capability = template.capabilities.find((candidate) => candidate.id === id);
-        const switchable = capability ?? template.groups.find((group) => group.id === id);
+const switchProblem = (id: string, template: Template): string | undefined => {
+    const capability = template.capabilities.find((candidate) => candidate.id === id);
+    const switchable = capability ?? template.groups.find((group) => group.id === id);
 
-        if (!switchable)
-            return [`switch \`${id}\` names no capability or group in \`${template.id}\``];
-        if (capability?.onDemand) {
-            return [`switch \`${id}\` is on a block that comes in with the pages that need it`];
-        }
-        if (!switchable.optional) {
-            return [`switch \`${id}\` is on a required ${capability ? "capability" : "group"}`];
-        }
-        return [];
-    });
+    if (!switchable) return `switch \`${id}\` names no capability or group in \`${template.id}\``;
+    if (capability?.onDemand) {
+        return `switch \`${id}\` is on a block that comes in with the pages that need it`;
+    }
+    if (!switchable.optional) {
+        return `switch \`${id}\` is on a required ${capability ? "capability" : "group"}`;
+    }
+    return undefined;
+};
+
+const switchProblems = (project: Project, template: Template): string[] =>
+    Object.keys(project.switches)
+        .map((id) => switchProblem(id, template))
+        .filter((problem) => problem !== undefined);
 
 const extraProblems = (extra: Capability, template: Template, known: Set<string>): string[] => {
     const problems: string[] = [];

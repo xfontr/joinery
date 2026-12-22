@@ -69,28 +69,22 @@ export const readCapability = (reader: Reader, raw: unknown, index: number): Cap
         dependsOn: reader.texts(raw, "dependsOn", where),
         doneWhen: reader.texts(raw, "doneWhen", where),
         reuse,
-        lessons: reader.list(raw, "lessons", where).flatMap((lesson) =>
-            isRecord(lesson)
-                ? [
-                      {
-                          text: reader.text(lesson, "text", `${where} lesson`),
-                          issues: reader
-                              .list(lesson, "issues", `${where} lesson`)
-                              .filter((issue): issue is number => typeof issue === "number"),
-                      },
-                  ]
-                : [],
-        ),
-        tickets: reader.list(raw, "tickets", where).flatMap((ticket) =>
-            isRecord(ticket)
-                ? [
-                      {
-                          title: reader.text(ticket, "title", `${where} ticket`),
-                          criteria: reader.texts(ticket, "criteria", `${where} ticket`),
-                      },
-                  ]
-                : [],
-        ),
+        lessons: reader
+            .list(raw, "lessons", where)
+            .filter(isRecord)
+            .map((lesson) => ({
+                text: reader.text(lesson, "text", `${where} lesson`),
+                issues: reader
+                    .list(lesson, "issues", `${where} lesson`)
+                    .filter((issue): issue is number => typeof issue === "number"),
+            })),
+        tickets: reader
+            .list(raw, "tickets", where)
+            .filter(isRecord)
+            .map((ticket) => ({
+                title: reader.text(ticket, "title", `${where} ticket`),
+                criteria: reader.texts(ticket, "criteria", `${where} ticket`),
+            })),
         complexity,
     };
 };
@@ -154,12 +148,19 @@ export const routedNeeds = (
 ): Map<string, string[]> => {
     const byId = new Map(all.map((capability) => [capability.id, capability]));
 
-    const needsOf = (id: string, seen: Set<string>): string[] =>
-        (byId.get(id)?.dependsOn ?? []).flatMap((need) => {
+    const needsOf = (id: string, seen: Set<string>): string[] => {
+        const needs: string[] = [];
+
+        for (const need of byId.get(id)?.dependsOn ?? []) {
             const dependency = byId.get(need);
-            if (!dependency || seen.has(need)) return [];
-            return isOn(dependency) ? [need] : needsOf(need, new Set([...seen, need]));
-        });
+
+            if (!dependency || seen.has(need)) continue;
+            if (isOn(dependency)) needs.push(need);
+            else needs.push(...needsOf(need, new Set([...seen, need])));
+        }
+
+        return needs;
+    };
 
     return new Map(
         all.map((capability) => [

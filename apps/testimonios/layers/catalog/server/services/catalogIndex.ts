@@ -75,11 +75,10 @@ const readVolumeLibros = defineCachedFunction(
             (await readAllEntries(event, "pages")).map((page) => [page.slug, page]),
         );
 
-        return Object.keys(VOLUMES).flatMap((slug) => {
-            const page = bySlug.get(slug);
-
-            return page ? [toVolumeLibro(page, [])] : [];
-        });
+        return Object.keys(VOLUMES)
+            .map((slug) => bySlug.get(slug))
+            .filter((page) => page !== undefined)
+            .map((page) => toVolumeLibro(page, []));
     },
     { name: "volume-libros", group: "catalog", ...cache, getKey: () => "all" },
 );

@@ -35,12 +35,15 @@ export const toTitle = (name: string): string =>
 /** The old site's project URL: the title lower-cased, each space a hyphen. */
 export const toAlbumSlug = (title: string): string => title.toLowerCase().replaceAll(" ", "-");
 
-const toAlt = (metadata: ImageKitFile["customMetadata"]): Photo["alt"] =>
-    Object.fromEntries(
-        Object.entries(metadata ?? {}).flatMap(([locale, alt]) =>
-            typeof alt === "string" && alt.trim() ? [[locale, alt.trim()]] : [],
-        ),
-    );
+const toAlt = (metadata: ImageKitFile["customMetadata"]): Photo["alt"] => {
+    const alt: Photo["alt"] = {};
+
+    for (const [locale, text] of Object.entries(metadata ?? {})) {
+        if (typeof text === "string" && text.trim()) alt[locale] = text.trim();
+    }
+
+    return alt;
+};
 
 const isPhoto = (item: ImageKitItem): item is ImageKitPhoto =>
     item.type === "file" && item.fileType === "image" && !!item.width && !!item.height;

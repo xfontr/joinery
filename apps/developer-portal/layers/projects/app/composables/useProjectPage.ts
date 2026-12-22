@@ -13,18 +13,14 @@ export const useProjectPage = () => {
     const { t } = useI18n();
     const { projectTabs = {} }: { projectTabs?: Record<string, ProjectTab | undefined> } =
         useAppConfig();
-    const registered = Object.entries(projectTabs).flatMap(([id, entry]) =>
-        entry
-            ? [
-                  {
-                      id,
-                      ...entry,
-                      label: t(`projectTabs.${id}.label`),
-                      empty: t(`projectTabs.${id}.empty`),
-                  },
-              ]
-            : [],
-    );
+    const registered = Object.entries(projectTabs)
+        .filter((tab): tab is [string, ProjectTab] => tab[1] !== undefined)
+        .map(([id, entry]) => ({
+            id,
+            ...entry,
+            label: t(`projectTabs.${id}.label`),
+            empty: t(`projectTabs.${id}.empty`),
+        }));
     const all = [
         ...BUILT_IN.map((id) => ({ id, label: t(`project.tabs.${id}`) })),
         ...registered.map(({ id, label }) => ({ id, label })),

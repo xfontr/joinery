@@ -83,7 +83,8 @@ const pushUnder = (
     push(lists, key, value);
 };
 
-const durationsBy = (lists: Record<string, number[]>): Record<string, Durations> =>
+/** Each list's durations, keyed as the lists are; an empty list gets no entry. */
+export const durationsBy = (lists: Record<string, number[]>): Record<string, Durations> =>
     Object.fromEntries(
         Object.entries(lists).flatMap(([key, values]) => {
             const durations = durationsOf(values);

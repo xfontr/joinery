@@ -33,6 +33,9 @@ interface Props {
 
 const { people } = defineProps<Props>();
 
+const hasPortrait = (person: Person): person is Person & { portrait: Picture } =>
+    Boolean(person.portrait);
+
 // Up to this many, everyone with a portrait gets a face; past it, six faces lead the whole list
 const FEW = 12;
 const FACES = 6;
@@ -44,9 +47,7 @@ const few = computed(() => people.length <= FEW);
 const faces = computed(() => {
     if (query.value.trim()) return [];
 
-    const portrayed = people
-        .flatMap((person) => (person.portrait ? [{ ...person, portrait: person.portrait }] : []))
-        .sort(byFeatured);
+    const portrayed = people.filter(hasPortrait).sort(byFeatured);
 
     return few.value ? portrayed : portrayed.slice(0, FACES);
 });

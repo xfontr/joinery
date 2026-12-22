@@ -1,6 +1,9 @@
-import { asText, isRecord, Reader } from "./reader.ts";
+import { asText, isRecord, Reader, type Raw } from "./reader.ts";
 import type { Snapshot } from "./types/Snapshot.ts";
 import type { SnapshotIssue } from "./types/SnapshotIssue.ts";
+
+const isBlocker = (value: unknown): value is Raw & { number: number } =>
+    isRecord(value) && typeof value.number === "number";
 
 const readIssue = (reader: Reader, raw: unknown, where: string): SnapshotIssue | null => {
     if (!isRecord(raw) || typeof raw.number !== "number") {
@@ -25,17 +28,14 @@ const readIssue = (reader: Reader, raw: unknown, where: string): SnapshotIssue |
         createdAt: asText(raw.createdAt),
         closedAt: asText(raw.closedAt),
         activity: reader.texts(raw, "activity", at),
-        blockedBy: reader.list(raw, "blockedBy", at).flatMap((blocker) =>
-            isRecord(blocker) && typeof blocker.number === "number"
-                ? [
-                      {
-                          number: blocker.number,
-                          open: blocker.open === true,
-                          closedAt: asText(blocker.closedAt),
-                      },
-                  ]
-                : [],
-        ),
+        blockedBy: reader
+            .list(raw, "blockedBy", at)
+            .filter(isBlocker)
+            .map((blocker) => ({
+                number: blocker.number,
+                open: blocker.open === true,
+                closedAt: asText(blocker.closedAt),
+            })),
         branch: raw.branch === true,
         pr: raw.pr === true,
         owner: raw.owner === true,
