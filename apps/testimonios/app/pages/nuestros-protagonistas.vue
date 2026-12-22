@@ -1,42 +1,35 @@
 <template>
-    <div>
-        <BasePageHead :eyebrow="$t('protagonists.eyebrow')" :title="$t('protagonists.title')">
-            {{ $t("protagonists.intro") }}
-        </BasePageHead>
+    <div class="pb-16 sm:pb-24">
+        <DirectoryHead v-model="query" :total />
 
-        <section class="site-wrap pb-16 sm:pb-24">
-            <PeopleAzIndex :people="people ?? []">{{ $t("protagonists.index") }}</PeopleAzIndex>
-        </section>
+        <div class="site-wrap grid gap-x-12 gap-y-6 pt-8 lg:grid-cols-[17rem_minmax(0,1fr)]">
+            <DirectoryShelves :shelves :selected="state.libro" @pick="(libro) => set({ libro })" />
 
-        <HomeFounder
-            :eyebrow="$t('founder.eyebrow')"
-            name="Àngel Font"
-            :lead="$t('founder.lead')"
-            :photo
-            :alt="$t('founder.alt')"
-            :caption="$t('founder.caption')"
-            class="border-t border-default"
-        >
-            <I18nT keypath="founder.text" tag="p">
-                <template #book><i>La transición política española</i></template>
-                <template #director><b>Àldric Font</b></template>
-            </I18nT>
-        </HomeFounder>
+            <section class="min-w-0">
+                <DirectoryResultBar
+                    :count="found.length"
+                    :chips
+                    :by-book
+                    @clear="set"
+                    @order="(orden) => set({ orden })"
+                />
+                <DirectorySelectedBook v-if="selected" :book="selected" />
+                <DirectoryFeatured v-if="featured.length" :people="featured" />
+
+                <p v-if="!found.length" class="mt-10 text-lead">
+                    {{ $t("directory.none", { query: state.q }) }}
+                </p>
+                <DirectoryByBook v-else-if="byBook" :groups />
+                <DirectoryByLetter v-else :people="found" />
+            </section>
+        </div>
     </div>
 </template>
 
 <script setup lang="ts">
-import type { TestimonioSummary } from "#layers/catalog/shared/types/TestimonioSummary";
-import photo from "~/assets/founder.jpg";
-import type { IndexEntry } from "~/types/IndexEntry";
-
 const { t } = useI18n();
 
-// Only what the index prints reaches the payload, which carries some 5,800 names
-const { data: people, error } = await useFetch("/api/testimonios/entrevista", {
-    transform: (list: TestimonioSummary[]): IndexEntry[] =>
-        list.map(({ name, role, path }) => ({ name, role, to: path })),
-});
+const { data: directory, error } = await useDirectory();
 
 // The server renders the error page either way, and Nitro logs every fatal error it serves
 if (error.value) {
@@ -47,5 +40,13 @@ if (error.value) {
     });
 }
 
-useSeoMeta({ title: () => t("protagonists.title"), description: () => t("protagonists.intro") });
+const { state, set, query, found, shelves, selected, chips, byBook, featured, groups, total } =
+    useDirectoryBrowse(directory);
+
+const count = computed(() => total.value.toLocaleString("es"));
+
+useSeoMeta({
+    title: () => t("directory.title"),
+    description: () => t("directory.intro", { count: count.value }),
+});
 </script>

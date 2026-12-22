@@ -1,4 +1,5 @@
 import type { Entry } from "@joinery/content";
+import { VOLUME_FIELDS } from "#layers/catalog/shared/constants";
 import type { BookSeries } from "#layers/catalog/shared/types/BookSeries";
 import type { Libro } from "#layers/catalog/shared/types/Libro";
 import type { Picture } from "#layers/catalog/shared/types/Picture";
@@ -100,6 +101,7 @@ export const toVolumeLibro = (page: Entry, protagonists: TestimonioSummary[]): L
         slug: page.slug,
         path: `/${page.slug}/`,
         ...title,
+        field: VOLUME_FIELDS[page.slug],
         cover: toPicture(page.image, title.title) ?? cover,
         html,
         protagonists,

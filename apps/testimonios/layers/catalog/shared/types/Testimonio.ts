@@ -1,5 +1,6 @@
 import type { SEO } from "@joinery/content";
 import type { TestimonioBody } from "./TestimonioBody";
+import type { TestimonioBook } from "./TestimonioBook";
 import type { TestimonioLink } from "./TestimonioLink";
 import type { TestimonioSummary } from "./TestimonioSummary";
 
@@ -13,4 +14,5 @@ export interface Testimonio extends TestimonioSummary {
     /** Its neighbours of the same kind, A to Z by name as the index reads. */
     previous?: TestimonioLink;
     next?: TestimonioLink;
+    book?: TestimonioBook;
 }

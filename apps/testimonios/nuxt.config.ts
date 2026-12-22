@@ -8,6 +8,7 @@ const SITE_URL = "https://www.testimoniosparalahistoria.com";
 // The paths of the pages `nav` names; `e2e/seo.spec.ts` fails once one stops answering
 const LLMS_PAGES = {
     protagonists: "/nuestros-protagonistas/",
+    books: "/libros/",
     prologues: "/prologos/",
     recognitions: "/reconocimientos/",
     contact: "/contacto/",

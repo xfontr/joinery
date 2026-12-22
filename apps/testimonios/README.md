@@ -19,7 +19,9 @@ Testimonios para la Historia, a website rebuild (Nuxt 4).
 `pnpm dev` preloads [`mocks/server.ts`](./mocks/server.ts), an MSW fake of WordPress serving
 [`mocks/content.json`](./mocks/content.json). An unknown slug is a `404`, and any request to
 testimoniosparalahistoria.com fails as a network error, so dev never reaches the live site. The one
-exception is a `GET` under `/wp-content/uploads/`, which the image module reads to resize. E2E
+exception is a `GET` under `/wp-content/uploads/`, which the image module reads to resize.
+[`renditions.ts`](./layers/catalog/server/middleware/renditions.ts) keeps each resized picture in
+`.nuxt/cache/renditions/`, so a face is cut once and not on every load; `cache:clear` leaves it. E2E
 preloads its own fake from [`e2e/server.ts`](./e2e/server.ts), seeded from
 [`e2e/fakes.ts`](./e2e/fakes.ts).
 
@@ -54,13 +56,15 @@ The [`reading`](./layers/reading) layer holds every page read from the catalog, 
 | Route | Template |
 | --- | --- |
 | `/` | The home from `/lab/a`: the wall of 160 faces, earliest volume first, the collection's books, the latest letters, and the copy and quotes in the locale file. `LATEST_VOLUME` names the featured volume |
-| `/entrevista/:slug/`, `/prologo/:slug/` | Testimonio: the text, or a button to its PDF, then the previous and next A to Z |
+| `/nuestros-protagonistas/` | Every interview A to Z or book by book, narrowed by a search or a volume. The filters live in the URL (`q`, `libro`, `orden`) and apply after hydration, since the page is prerendered without them |
+| `/libros/` | Every title by collection, narrowed by `serie` or `ambito` in the URL, each with its count and best-known names |
+| `/entrevista/:slug/`, `/prologo/:slug/` | Testimonio: the text, or a button to its PDF, the volume it is listed on with some of the others in it, then the previous and next A to Z |
 | `/obra/:slug/` | Libro, one of the other titles |
 | `/:slug/` | The page shell: a volume's page on Libro, with its protagonists, or a `STANDARD_PAGES` page such as `aviso-legal` on the standard prose layout. Any other slug is a 404 |
 
 A new legal page is a WordPress page plus its slug in
 [`STANDARD_PAGES`](./layers/catalog/shared/constants.ts); a new volume is its page and terms in
-`VOLUME_PAGES`, and `LATEST_VOLUME` once it is the newest.
+`VOLUME_PAGES`, its field in `VOLUME_FIELDS`, and `LATEST_VOLUME` once it is the newest.
 
 ## Rendering
 
@@ -71,7 +75,7 @@ build time or it is a `404`.
 | --- | --- |
 | `/`, `/404.html`, `/llms.txt`, `/robots.txt`, `/sitemap.xml` | Prerendered, from `nitro.prerender.routes` |
 | `/entrevista/:slug/`, `/prologo/:slug/`, `/obra/:slug/`, the shell's pages | Prerendered. [`modules/rendering.ts`](./modules/rendering.ts) lists every slug from WordPress, about 118 list requests |
-| `/nuestros-protagonistas/`, `/prologos/`, `/reconocimientos/`, `/contacto/` and every other page | Prerendered, as Nuxt lists every static page and `crawlLinks` follows the rest. A build with no WordPress prerenders only the first row, less `/` |
+| `/nuestros-protagonistas/`, `/libros/`, `/prologos/`, `/reconocimientos/`, `/contacto/` and every other page | Prerendered, as Nuxt lists every static page and `crawlLinks` follows the rest. A build with no WordPress prerenders only the first row, less `/` |
 | `/api/testimonios/**`, `/api/obras/**`, `/api/cartas`, `/api/libros`, `/api/volumenes/**`, `/api/pages/**` | Build time only, excluded from the Function. A page's data ships in its `_payload.json` |
 | Any other `/api/*`, the contact `POST` and Nuxt UI's icons among them | Live, on the Function |
 
@@ -187,7 +191,7 @@ and fails on any pair below 4.5:1. A token change re-runs it.
 
 [`app/components/`](./app/components/) is the kit lab A is built from, on Nuxt UI over the design
 layer, one folder per thing shown: `shell`, `base`, `portada`, `home`, `quotes`, `books`, `people`
-and `letters`. The contact band is not here.
+and `letters`, plus `directory` and `shelf` for the protagonists and books pages' sections. The contact band is not here.
 
 | Rule | Why |
 | --- | --- |
