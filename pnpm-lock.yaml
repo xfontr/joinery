@@ -820,6 +820,9 @@ importers:
       ofetch:
         specifier: ^1.5.1
         version: 1.5.1
+      p-limit:
+        specifier: ^7.3.3
+        version: 7.3.3
       rehype-parse:
         specifier: ^9.0.1
         version: 9.0.1

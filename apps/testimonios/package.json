@@ -89,6 +89,7 @@
     "nuxt": "catalog:",
     "nuxt-llms": "^0.3.2",
     "ofetch": "^1.5.1",
+    "p-limit": "^7.3.3",
     "rehype-parse": "^9.0.1",
     "rehype-sanitize": "^6.0.0",
     "rehype-stringify": "^10.0.1",
