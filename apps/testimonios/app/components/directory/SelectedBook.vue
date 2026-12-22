@@ -18,7 +18,7 @@
             :to="book.to"
             color="neutral"
             size="xl"
-            class="rounded-none max-sm:col-span-2 max-sm:justify-center"
+            class="max-sm:col-span-2 max-sm:justify-center"
         >
             {{ $t("directory.seeBook") }}
         </UButton>

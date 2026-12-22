@@ -27,23 +27,16 @@
 </template>
 
 <script setup lang="ts">
-const { t } = useI18n();
+const { t, n } = useI18n();
 
 const { data: directory, error } = await useDirectory();
 
-// The server renders the error page either way, and Nitro logs every fatal error it serves
-if (error.value) {
-    throw createError({
-        status: error.value.statusCode,
-        statusText: error.value.statusMessage,
-        fatal: import.meta.client,
-    });
-}
+throwIfFailed(error);
 
 const { state, set, query, found, shelves, selected, chips, byBook, featured, groups, total } =
     useDirectoryBrowse(directory);
 
-const count = computed(() => total.value.toLocaleString("es"));
+const count = computed(() => n(total.value));
 
 useSeoMeta({
     title: () => t("directory.title"),

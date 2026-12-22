@@ -22,7 +22,7 @@ interface Props {
     copy?: SortCopy;
 }
 
-const props = defineProps<Props>();
+const { copy } = defineProps<Props>();
 
 const sort = defineModel<"newest" | "oldest">({ required: true });
 
@@ -30,7 +30,7 @@ const { t } = useI18n();
 
 const words = computed<SortCopy>(
     () =>
-        props.copy ?? {
+        copy ?? {
             label: t("sortSelect.label"),
             newest: t("sortSelect.newest"),
             oldest: t("sortSelect.oldest"),

@@ -5,12 +5,12 @@
         <div v-if="libro.protagonists.length">
             <dt class="text-meta text-muted">{{ $t("libro.facts.people") }}</dt>
             <dd>
-                <a
-                    href="#dentro"
+                <ULink
+                    to="#dentro"
                     class="font-serif text-subtitle text-highlighted underline-offset-3 hover:text-primary hover:underline"
                 >
                     {{ $t("libro.facts.count", libro.protagonists.length) }}
-                </a>
+                </ULink>
             </dd>
         </div>
         <div v-if="libro.field">
@@ -40,7 +40,11 @@ interface Props {
     among: string[];
 }
 
-const props = defineProps<Props>();
+const { among } = defineProps<Props>();
 
-const names = computed(() => props.among.join(", "));
+const { locale } = useI18n();
+
+const names = computed(() =>
+    new Intl.ListFormat(locale.value, { type: "conjunction" }).format(among),
+);
 </script>

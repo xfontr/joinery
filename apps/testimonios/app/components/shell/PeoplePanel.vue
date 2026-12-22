@@ -65,7 +65,7 @@
                     :placeholder="$t('directory.searchPlaceholder')"
                     :aria-label="$t('menu.search')"
                     class="w-full"
-                    :ui="{ base: 'bg-default ring-[1.5px]' }"
+                    :ui="{ base: 'bg-default ring-(length:--rule-width)' }"
                 />
             </form>
             <UButton
@@ -73,7 +73,7 @@
                 color="neutral"
                 size="xl"
                 block
-                class="mt-auto rounded-none"
+                class="mt-auto"
             >
                 {{ $t("menu.people.index") }}
             </UButton>
@@ -96,11 +96,13 @@ interface Props {
     menu?: SiteMenu | null;
 }
 
-const props = defineProps<Props>();
+const { menu } = defineProps<Props>();
 
 const emit = defineEmits<{ search: [query: string] }>();
 
 const query = ref("");
 
-const total = computed(() => props.menu?.people.toLocaleString("es"));
+const { n } = useI18n();
+
+const total = computed(() => menu && n(menu.people));
 </script>

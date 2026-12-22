@@ -50,7 +50,7 @@ interface Props {
     topics: Facet<Category>[];
 }
 
-const props = defineProps<Props>();
+const { topics } = defineProps<Props>();
 
-const letters = computed(() => groupByLetter(props.topics, ({ value }) => value.name));
+const letters = computed(() => groupByLetter(topics, ({ value }) => value.name));
 </script>

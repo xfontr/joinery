@@ -5,61 +5,6 @@ export const BOOK_SERIES = ["TH", "PC"] as const;
 /** WordPress pages the page shell puts on the standard layout; a new legal page is one more slug. */
 export const STANDARD_PAGES = ["aviso-legal"] as const;
 
-/**
- * Every volume page and the `volumen` terms whose interviews it lists, read off the live site's
- * breadcrumbs on 19 Dec 2026, since WordPress spells a term differently from its page. The keys'
- * order is the collection's, which the home's shelves and its wall of faces follow.
- */
-export const VOLUME_PAGES: Record<string, readonly string[]> = {
-    "la-transicion-politica-espanola": ["la-transicion-politica-espanola"],
-    "el-estado-de-derecho-despues-de-1978": ["el-estado-de-derecho-despues-de-1978"],
-    "el-crac-del-2008": ["el-crac-del-2008"],
-    "crisi-i-perspectiva": ["crisi-i-perspectiva"],
-    "biografies-rellevants": ["th-7e-volum-biografies-rellevants-del-nostre-temps"],
-    "el-proces": ["el-proces"],
-    "biografies-arquitectes": ["th-9e-volum-biografies-rellevants-dels-nostres-arquitectes"],
-    "biografies-emprenedores-1": ["10e-volum-biografies-rellevants-de-les-nostres-emprenedores"],
-    "biografies-emprenedores-2": ["11e-volum-biografies-rellevants-de-les-nostres-emprenedores"],
-    "biografias-relevantes-de-nuestros-empresarios-tomo-1": [
-        "1r-tomo-empresarios-biografias-relevantes-de-nuestros-empresarios",
-        "1r-tomo-biografias-relevantes-de-nuestros-empresarios",
-    ],
-    "biografias-relevantes-de-nuestros-empresarios-tomo-2": [
-        "2-tomo-empresarios-biografias-relevantes",
-        "13-volumen-biografias-relevantes-de-nuestros-empresarios-2022-tomo-2",
-    ],
-    "testimonios-para-compartir-conocimiento-para-crecer": [
-        "volumen-14-biografias-relevantes-de-nuestros-empresarios-2023-tomo-3",
-    ],
-    "biografias-relevantes-empresarios-de-cosmetica-y-belleza": [
-        "volumen-16-biografias-relevantes-empresarios-de-cosmetica-y-belleza",
-    ],
-    "rey-y-alcaldes": ["rey-y-alcaldes"],
-    // Its interviews' breadcrumbs name the volumes they first ran in; its own term shows after #680
-    "el-covid-19-del-2020-crisis-y-perspectivas-2": [],
-    "alcaldes-catalunya": ["alcaldes"],
-    "restauradors-catalunya": ["pc-2n-volum-restauradors-de-catalunya"],
-    "empresaries-catalunya": ["vol-3-empresaries"],
-    "finques-catalunya": ["finques-de-catalunya"],
-    "arquitectes-catalunya": ["arquitectes"],
-    "advocats-catalunya": ["6e-volum-advocats-de-catalunya"],
-    "empresaris-catalunya": ["vol-7-empresaris"],
-    "industrials-catalunya": ["6e-volum-industrials-de-catalunya"],
-    "auditors-consultors-i-fiscalistes": ["th-9e-volum-auditors-consultors-i-fiscalistes"],
-    "assessors-dempresa": ["10e-volum-assessors-dempresa"],
-    "assessors-juridics-dempresa": ["pc-11e-volum-assessors-juridics"],
-    fundacions: ["fundacions"],
-    "associacionisme-professional": ["associacions-professionals"],
-    "associacionisme-cultural": ["associacionisme-cultural-esportiu-i-assistencial"],
-    "entitats-mediques": ["entitats-mediques"],
-    "especialitats-mediques-i": ["especialitats-mediques-de-barcelona-1a-part"],
-    "especialitats-mediques-ii": ["especialitats-mediques-de-catalunya-2a-part"],
-    "recerca-cientifica": ["recerca-cientifica"],
-    "impuls-immobiliari": ["impuls-immobiliari"],
-    "empenta-i-coratge": ["empenta-i-coratge"],
-    "estetica-corporal-i-equilibri-emocional": ["estetica-corporal-i-equilibri-emocional"],
-};
-
 export const BOOK_FIELDS = [
     "politica",
     "empresa",
@@ -69,48 +14,115 @@ export const BOOK_FIELDS = [
     "sociedad",
 ] as const;
 
+interface VolumeDefinition {
+    /** The `volumen` terms whose interviews the page lists, since WordPress spells a term differently from its page. */
+    terms: readonly string[];
+    /** An editorial call WordPress holds no data for; a volume that mixes fields goes under `sociedad`. */
+    field: (typeof BOOK_FIELDS)[number];
+}
+
 /**
- * The field each volume page's book belongs to, an editorial call WordPress holds no data for. A
- * volume that mixes fields, such as the general biographies, goes under `sociedad`.
+ * Every volume page, keyed by its slug, earliest first within each series: the order the home's
+ * shelves, its wall of faces and the header's newest volumes follow. Terms read off the live site's
+ * breadcrumbs on 19 Dec 2026.
  */
-export const VOLUME_FIELDS: Record<string, (typeof BOOK_FIELDS)[number]> = {
-    "la-transicion-politica-espanola": "politica",
-    "el-estado-de-derecho-despues-de-1978": "politica",
-    "el-crac-del-2008": "empresa",
-    "crisi-i-perspectiva": "empresa",
-    "biografies-rellevants": "sociedad",
-    "el-proces": "politica",
-    "biografies-arquitectes": "ciudad",
-    "biografies-emprenedores-1": "empresa",
-    "biografies-emprenedores-2": "empresa",
-    "biografias-relevantes-de-nuestros-empresarios-tomo-1": "empresa",
-    "biografias-relevantes-de-nuestros-empresarios-tomo-2": "empresa",
-    "testimonios-para-compartir-conocimiento-para-crecer": "empresa",
-    "biografias-relevantes-empresarios-de-cosmetica-y-belleza": "empresa",
-    "rey-y-alcaldes": "politica",
-    "el-covid-19-del-2020-crisis-y-perspectivas-2": "sociedad",
-    "alcaldes-catalunya": "politica",
-    "restauradors-catalunya": "empresa",
-    "empresaries-catalunya": "empresa",
-    "finques-catalunya": "ciudad",
-    "arquitectes-catalunya": "ciudad",
-    "advocats-catalunya": "derecho",
-    "empresaris-catalunya": "empresa",
-    "industrials-catalunya": "empresa",
-    "auditors-consultors-i-fiscalistes": "derecho",
-    "assessors-dempresa": "derecho",
-    "assessors-juridics-dempresa": "derecho",
-    fundacions: "sociedad",
-    "associacionisme-professional": "sociedad",
-    "associacionisme-cultural": "sociedad",
-    "entitats-mediques": "salud",
-    "especialitats-mediques-i": "salud",
-    "especialitats-mediques-ii": "salud",
-    "recerca-cientifica": "salud",
-    "impuls-immobiliari": "ciudad",
-    "empenta-i-coratge": "empresa",
-    "estetica-corporal-i-equilibri-emocional": "salud",
-};
+export const VOLUMES = {
+    "la-transicion-politica-espanola": {
+        terms: ["la-transicion-politica-espanola"],
+        field: "politica",
+    },
+    "rey-y-alcaldes": { terms: ["rey-y-alcaldes"], field: "politica" },
+    "el-estado-de-derecho-despues-de-1978": {
+        terms: ["el-estado-de-derecho-despues-de-1978"],
+        field: "politica",
+    },
+    "el-crac-del-2008": { terms: ["el-crac-del-2008"], field: "empresa" },
+    "crisi-i-perspectiva": { terms: ["crisi-i-perspectiva"], field: "empresa" },
+    "biografies-rellevants": {
+        terms: ["th-7e-volum-biografies-rellevants-del-nostre-temps"],
+        field: "sociedad",
+    },
+    "el-proces": { terms: ["el-proces"], field: "politica" },
+    "biografies-arquitectes": {
+        terms: ["th-9e-volum-biografies-rellevants-dels-nostres-arquitectes"],
+        field: "ciudad",
+    },
+    "biografies-emprenedores-1": {
+        terms: ["10e-volum-biografies-rellevants-de-les-nostres-emprenedores"],
+        field: "empresa",
+    },
+    "biografies-emprenedores-2": {
+        terms: ["11e-volum-biografies-rellevants-de-les-nostres-emprenedores"],
+        field: "empresa",
+    },
+    // Its interviews' breadcrumbs name the volumes they first ran in; its own term shows after #680
+    "el-covid-19-del-2020-crisis-y-perspectivas-2": { terms: [], field: "sociedad" },
+    "biografias-relevantes-de-nuestros-empresarios-tomo-1": {
+        terms: [
+            "1r-tomo-empresarios-biografias-relevantes-de-nuestros-empresarios",
+            "1r-tomo-biografias-relevantes-de-nuestros-empresarios",
+        ],
+        field: "empresa",
+    },
+    "biografias-relevantes-de-nuestros-empresarios-tomo-2": {
+        terms: [
+            "2-tomo-empresarios-biografias-relevantes",
+            "13-volumen-biografias-relevantes-de-nuestros-empresarios-2022-tomo-2",
+        ],
+        field: "empresa",
+    },
+    "testimonios-para-compartir-conocimiento-para-crecer": {
+        terms: ["volumen-14-biografias-relevantes-de-nuestros-empresarios-2023-tomo-3"],
+        field: "empresa",
+    },
+    "biografias-relevantes-empresarios-de-cosmetica-y-belleza": {
+        terms: ["volumen-16-biografias-relevantes-empresarios-de-cosmetica-y-belleza"],
+        field: "empresa",
+    },
+    "alcaldes-catalunya": { terms: ["alcaldes"], field: "politica" },
+    "restauradors-catalunya": {
+        terms: ["pc-2n-volum-restauradors-de-catalunya"],
+        field: "empresa",
+    },
+    "empresaries-catalunya": { terms: ["vol-3-empresaries"], field: "empresa" },
+    "finques-catalunya": { terms: ["finques-de-catalunya"], field: "ciudad" },
+    "arquitectes-catalunya": { terms: ["arquitectes"], field: "ciudad" },
+    "advocats-catalunya": { terms: ["6e-volum-advocats-de-catalunya"], field: "derecho" },
+    "empresaris-catalunya": { terms: ["vol-7-empresaris"], field: "empresa" },
+    "industrials-catalunya": { terms: ["6e-volum-industrials-de-catalunya"], field: "empresa" },
+    "auditors-consultors-i-fiscalistes": {
+        terms: ["th-9e-volum-auditors-consultors-i-fiscalistes"],
+        field: "derecho",
+    },
+    "assessors-dempresa": { terms: ["10e-volum-assessors-dempresa"], field: "derecho" },
+    "assessors-juridics-dempresa": { terms: ["pc-11e-volum-assessors-juridics"], field: "derecho" },
+    fundacions: { terms: ["fundacions"], field: "sociedad" },
+    "associacionisme-professional": { terms: ["associacions-professionals"], field: "sociedad" },
+    "associacionisme-cultural": {
+        terms: ["associacionisme-cultural-esportiu-i-assistencial"],
+        field: "sociedad",
+    },
+    "entitats-mediques": { terms: ["entitats-mediques"], field: "salud" },
+    "especialitats-mediques-i": {
+        terms: ["especialitats-mediques-de-barcelona-1a-part"],
+        field: "salud",
+    },
+    "especialitats-mediques-ii": {
+        terms: ["especialitats-mediques-de-catalunya-2a-part"],
+        field: "salud",
+    },
+    "recerca-cientifica": { terms: ["recerca-cientifica"], field: "salud" },
+    "impuls-immobiliari": { terms: ["impuls-immobiliari"], field: "ciudad" },
+    "empenta-i-coratge": { terms: ["empenta-i-coratge"], field: "empresa" },
+    "estetica-corporal-i-equilibri-emocional": {
+        terms: ["estetica-corporal-i-equilibri-emocional"],
+        field: "salud",
+    },
+} as const satisfies Record<string, VolumeDefinition>;
+
+export type VolumeSlug = keyof typeof VOLUMES;
+
+export const isVolumeSlug = (slug: string): slug is VolumeSlug => Object.hasOwn(VOLUMES, slug);
 
 /** The one width a portrait is cut for wherever it shows, so it stays one file under the deploy's cap. */
 export const PORTRAIT_FRAME = "240px";
@@ -119,7 +131,7 @@ export const PORTRAIT_FRAME = "240px";
 export const COVER_FRAME = "360px";
 
 /** The volume the home features as the newest; its title carries no number, so none is shown. */
-export const LATEST_VOLUME = "biografias-relevantes-empresarios-de-cosmetica-y-belleza";
+export const LATEST_VOLUME: VolumeSlug = "biografias-relevantes-empresarios-de-cosmetica-y-belleza";
 
 /**
  * The home wall's faces, in order: the first 40 fill the close-up. Each is a testimonio's path as the

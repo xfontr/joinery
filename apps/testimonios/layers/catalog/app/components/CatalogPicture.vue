@@ -15,8 +15,6 @@
 <script setup lang="ts">
 import type { Picture } from "#layers/catalog/shared/types/Picture";
 
-const { decorative = false, priority = false, eager = false } = defineProps<Props>();
-
 interface Props {
     picture: Picture;
     /** Every size the frame takes, as `NuxtImg` reads it: each one is a file per picture in the deploy. */
@@ -28,4 +26,6 @@ interface Props {
     /** Fetched at once, without `priority`'s head start: one of many in the first screen. */
     eager?: boolean;
 }
+
+const { decorative = false, priority = false, eager = false } = defineProps<Props>();
 </script>

@@ -17,14 +17,7 @@ const { t } = useI18n();
 
 const { data: cartas, error } = await useFetch<Carta[]>("/api/cartas");
 
-// The server renders the error page either way, and Nitro logs every fatal error it serves
-if (error.value) {
-    throw createError({
-        status: error.value.statusCode,
-        statusText: error.value.statusMessage,
-        fatal: import.meta.client,
-    });
-}
+throwIfFailed(error);
 
 const letters = computed(() => (cartas.value ?? []).map(toReceivedLetter));
 

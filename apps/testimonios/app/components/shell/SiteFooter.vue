@@ -1,6 +1,14 @@
 <template>
-    <footer data-dark class="py-8 font-sans text-caption text-muted">
-        <div class="site-wrap flex flex-wrap items-center justify-between gap-3">
+    <UFooter
+        data-dark
+        class="font-sans text-caption text-muted"
+        :ui="{
+            container: 'flex flex-wrap items-center justify-between gap-3 lg:py-8',
+            left: 'order-1 m-0 min-w-0 justify-start lg:flex-none',
+            right: 'order-2 min-w-0 justify-start lg:flex-none',
+        }"
+    >
+        <template #left>
             <p class="flex flex-wrap items-center">
                 {{ $t("site.copyright", { year }) }}
                 <span aria-hidden="true" class="px-1.5">·</span>
@@ -12,6 +20,9 @@
                     {{ $t("site.legal") }}
                 </ULink>
             </p>
+        </template>
+
+        <template #right>
             <ul :aria-label="$t('nav.social')" class="flex flex-wrap items-center">
                 <li v-for="(item, index) in site.social" :key="item.to" class="flex items-center">
                     <span v-if="index > 0" aria-hidden="true" class="px-1.5">·</span>
@@ -26,8 +37,8 @@
                     </ULink>
                 </li>
             </ul>
-        </div>
-    </footer>
+        </template>
+    </UFooter>
 </template>
 
 <script setup lang="ts">

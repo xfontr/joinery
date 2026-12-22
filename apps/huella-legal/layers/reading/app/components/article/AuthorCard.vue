@@ -46,8 +46,8 @@ interface Props {
     count?: number;
 }
 
-const props = defineProps<Props>();
+const { author } = defineProps<Props>();
 
 const id = useId();
-const authorInitials = computed<string>(() => initials(props.author.name));
+const authorInitials = computed<string>(() => initials(author.name));
 </script>

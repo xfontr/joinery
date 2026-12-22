@@ -6,7 +6,7 @@
                 <component :is="`h${level}`" class="text-title">
                     {{ $t("contact.title") }}
                 </component>
-                <p class="mt-3.5 max-w-[44ch] text-muted">{{ $t("contact.lead") }}</p>
+                <p class="mt-3.5 max-w-measure-narrow text-muted">{{ $t("contact.lead") }}</p>
                 <ULink
                     raw
                     :to="site.contact.phoneHref"

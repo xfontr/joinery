@@ -40,7 +40,7 @@ interface Props {
     comments?: ArticleComments;
 }
 
-const props = defineProps<Props>();
+const { comments } = defineProps<Props>();
 
 const SORTABLE_FROM = 5;
 
@@ -50,7 +50,7 @@ const titleId = useId();
 const replyTo = ref<ReaderComment>();
 const sort = ref<"newest" | "oldest">("oldest");
 
-const sortable = computed<boolean>(() => (props.comments?.threads.length ?? 0) >= SORTABLE_FROM);
+const sortable = computed<boolean>(() => (comments?.threads.length ?? 0) >= SORTABLE_FROM);
 const sortCopy = computed(() => ({
     label: t("commentsSection.sort.label"),
     newest: t("commentsSection.sort.newest"),
@@ -58,9 +58,9 @@ const sortCopy = computed(() => ({
 }));
 
 const threads = computed<CommentThread[]>(() => {
-    const oldestFirst = props.comments?.threads ?? [];
+    const oldestFirst = comments?.threads ?? [];
     return sort.value === "newest" ? oldestFirst.toReversed() : oldestFirst;
 });
 
-const open = computed<boolean>(() => props.comments?.open !== false);
+const open = computed<boolean>(() => comments?.open !== false);
 </script>

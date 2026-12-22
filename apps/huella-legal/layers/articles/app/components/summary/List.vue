@@ -14,7 +14,7 @@ interface Props {
     variant?: Variant;
 }
 
-withDefaults(defineProps<Props>(), { variant: "row" });
+const { variant = "row" } = defineProps<Props>();
 
 const SPACING = {
     standard: "py-7",

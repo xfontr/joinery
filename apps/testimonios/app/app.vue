@@ -1,5 +1,11 @@
 <template>
-    <NuxtLayout>
-        <NuxtPage />
-    </NuxtLayout>
+    <UApp :locale="es">
+        <NuxtLayout>
+            <NuxtPage />
+        </NuxtLayout>
+    </UApp>
 </template>
+
+<script setup lang="ts">
+import { es } from "@nuxt/ui/locale";
+</script>

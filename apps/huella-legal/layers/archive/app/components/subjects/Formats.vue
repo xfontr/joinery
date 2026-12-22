@@ -52,7 +52,7 @@ interface Props {
     formats: Facet<ArticleSummary["format"]>[];
 }
 
-const props = defineProps<Props>();
+const { formats } = defineProps<Props>();
 
 const TONES = {
     paper: { item: "bg-muted", link: "hover:bg-default", kicker: "subjectsFormats.format" },
@@ -64,7 +64,7 @@ const TONES = {
 } as const satisfies Record<Tone, Record<string, string>>;
 
 const items = computed(() =>
-    props.formats.map(({ value, count }) => {
+    formats.map(({ value, count }) => {
         const tone: Tone = value === "tfg-tfm" ? "slate" : "paper";
 
         return {

@@ -2,9 +2,13 @@
     <section class="py-16 sm:py-24">
         <div class="site-wrap grid items-center gap-18 lg:grid-cols-[6fr_5fr]">
             <figure>
-                <img
+                <NuxtImg
                     :src="photo"
                     :alt
+                    width="1100"
+                    height="803"
+                    sizes="100vw lg:640px"
+                    format="webp"
                     loading="lazy"
                     class="aspect-[4/3.2] w-full object-cover grayscale sepia-[0.15]"
                 />

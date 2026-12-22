@@ -58,9 +58,15 @@ export default defineNuxtConfig({
         typeCheck: "build",
     },
 
-    // Every page is a folder's `index.html`, so a link without the slash costs a redirect
     experimental: {
-        defaults: { nuxtLink: { trailingSlash: "append" } },
+        defaults: {
+            nuxtLink: {
+                // Every page is a folder's `index.html`, so a link without the slash costs a redirect
+                trailingSlash: "append",
+                // The indexes show thousands of links, and each visible one would fetch an interview's payload
+                prefetchOn: { visibility: false, interaction: true },
+            },
+        },
     },
 
     // `NUXT_SITE_ENV` overrides `env`, and anything but `production` is served `noindex`

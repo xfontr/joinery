@@ -1,4 +1,4 @@
-import { fakeEntry } from "@joinery/content/testing";
+import { fakeEntry, fakeTerm } from "@joinery/content/testing";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { TestimonioSummary } from "#layers/catalog/shared/types/TestimonioSummary";
 
@@ -8,9 +8,11 @@ vi.stubGlobal("defineCachedFunction", (fn: unknown) => fn);
 vi.stubGlobal("useRuntimeConfig", () => ({ catalog: { cache: { maxAge: 300, swr: false } } }));
 vi.stubGlobal("useContent", () => ({ listEntries: nitro.listEntries }));
 
-const { getTestimonioIndex } = (await import("./catalogIndex")) as unknown as {
-    getTestimonioIndex: (event: unknown, kind: string) => Promise<TestimonioSummary[]>;
-};
+const { getTestimonioIndex, getVolumeProtagonists } =
+    (await import("./catalogIndex")) as unknown as {
+        getTestimonioIndex: (event: unknown, kind: string) => Promise<TestimonioSummary[]>;
+        getVolumeProtagonists: (event: unknown, slug: string) => Promise<TestimonioSummary[]>;
+    };
 
 const ZAPATA = fakeEntry({ title: "Sr. Ramón Zapata" });
 const ALBA = fakeEntry({ title: "ÀNGEL ALBA" });
@@ -42,5 +44,29 @@ describe("getTestimonioIndex", () => {
             "Bárbara Bosch",
             "Ramón Zapata",
         ]);
+    });
+});
+
+describe("getVolumeProtagonists", () => {
+    const on = (term: string) => [fakeTerm({ resource: "volumen", slug: term, name: term })];
+    // `biografies-rellevants` lists the interviews filed under this term
+    const TERM = "th-7e-volum-biografies-rellevants-del-nostre-temps";
+
+    it("gathers the interviews and prologues of the volume's terms, A to Z across both", async () => {
+        const byKind: Record<string, ReturnType<typeof fakeEntry>[]> = {
+            entrevista: [
+                fakeEntry({ title: "Zoe Zamora", terms: on(TERM) }),
+                fakeEntry({ title: "Otro Otero", terms: on("el-proces") }),
+            ],
+            prologo: [fakeEntry({ title: "Ana Alba", terms: on(TERM) })],
+        };
+
+        nitro.listEntries.mockImplementation((kind: string) =>
+            Promise.resolve({ items: byKind[kind] ?? [], totalPages: 1 }),
+        );
+
+        const inside = await getVolumeProtagonists({}, "biografies-rellevants");
+
+        expect(inside.map(({ name }) => name)).toEqual(["Ana Alba", "Zoe Zamora"]);
     });
 });

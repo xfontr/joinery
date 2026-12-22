@@ -36,8 +36,8 @@ interface Props {
     id?: string;
 }
 
-const props = defineProps<Props>();
+const { id } = defineProps<Props>();
 
 const fallbackId = useId();
-const headingId = computed<string>(() => props.id ?? fallbackId);
+const headingId = computed<string>(() => id ?? fallbackId);
 </script>

@@ -11,6 +11,7 @@ const book = (slug: string, series?: Libro["series"]): Libro => ({
     title: slug,
     series,
     html: "",
+    textLength: 0,
     protagonists: [],
 });
 

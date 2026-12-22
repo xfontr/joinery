@@ -15,7 +15,6 @@
                 :trailing-icon="open ? 'i-lucide-chevron-up' : 'i-lucide-chevron-down'"
                 :aria-expanded="open"
                 :aria-controls="id"
-                class="rounded-none"
                 @click="open = !open"
             >
                 {{ open ? $t("libro.close") : $t("libro.read") }}
@@ -26,23 +25,19 @@
 </template>
 
 <script setup lang="ts">
-const props = defineProps<Props>();
+interface Props {
+    html: string;
+    /** The text's length without its markup. */
+    length: number;
+}
+
+const { html, length } = defineProps<Props>();
 
 // About four lines of the column's measure; anything shorter shows whole
 const LONG = 420;
 
-interface Props {
-    html: string;
-}
-
 const id = useId();
 const open = ref(false);
 
-const long = computed(
-    () =>
-        props.html
-            .split("<")
-            .map((part) => part.slice(part.indexOf(">") + 1))
-            .join("").length > LONG,
-);
+const long = computed(() => length > LONG);
 </script>

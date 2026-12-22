@@ -40,13 +40,13 @@ interface Props {
     replyable?: boolean;
 }
 
-const props = defineProps<Props>();
+const { comment } = defineProps<Props>();
 
 defineEmits<{ reply: [comment: ReaderComment] }>();
 
 const { t } = useI18n();
 
-const author = computed<string>(() => props.comment.author || t("commentItem.anonymous"));
+const author = computed<string>(() => comment.author || t("commentItem.anonymous"));
 const authorInitials = computed<string>(() => initials(author.value));
-const id = computed<string>(() => `comentario-${props.comment.id}`);
+const id = computed<string>(() => `comentario-${comment.id}`);
 </script>

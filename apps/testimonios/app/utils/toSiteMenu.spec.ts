@@ -35,26 +35,37 @@ describe("toSiteMenu", () => {
             ],
         };
 
-        expect(toSiteMenu(directory, 0).faces.map(({ name }) => name)).toEqual(["carla", "berta"]);
+        expect(
+            toSiteMenu(directory, { people: 0, titles: 0 }).faces.map(({ name }) => name),
+        ).toEqual(["carla", "berta"]);
     });
 
-    it("offers the highest-numbered Testimonios volumes as the newest, with who is in each", () => {
+    it("offers the last Testimonios volumes in collection order as the newest, numbered or not", () => {
         const directory: Directory = {
             books: [
-                book("vol-2", { number: "2" }),
-                book("vol-4-5", { number: "4-5" }),
+                book("vol-1", { number: "1" }),
+                book("vol-11", { number: "11" }),
                 book("pc-9", { series: "PC", number: "9" }),
-                book("vol-3", { number: "3", cover: undefined }),
+                book("tomo-1"),
+                book("sin-tapa", { cover: undefined }),
+                book("tomo-2"),
             ],
             people: [
-                person("ana", { books: ["vol-4-5"] }),
-                person("berta", { books: ["vol-4-5"] }),
+                person("ana", { books: ["tomo-2"] }),
+                person("berta", { books: ["tomo-2", "vol-11"] }),
             ],
         };
 
-        expect(toSiteMenu(directory, 0).latest.map(({ slug, people }) => [slug, people])).toEqual([
-            ["vol-4-5", 2],
-            ["vol-2", 0],
+        expect(
+            toSiteMenu(directory, { people: 0, titles: 0 }).latest.map(({ slug, people }) => [
+                slug,
+                people,
+            ]),
+        ).toEqual([
+            ["tomo-2", 2],
+            ["tomo-1", 0],
+            ["vol-11", 1],
+            ["vol-1", 0],
         ]);
     });
 
@@ -64,6 +75,8 @@ describe("toSiteMenu", () => {
             people: [],
         };
 
-        expect(toSiteMenu(directory, 0).fields).toEqual([{ field: "salud", books: 2 }]);
+        expect(toSiteMenu(directory, { people: 0, titles: 0 }).fields).toEqual([
+            { field: "salud", books: 2 },
+        ]);
     });
 });

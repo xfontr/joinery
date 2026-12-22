@@ -62,7 +62,7 @@ interface Props {
     added?: boolean;
 }
 
-const props = defineProps<Props>();
+const { result } = defineProps<Props>();
 
 defineEmits<{ add: [] }>();
 
@@ -74,13 +74,13 @@ watch(confirmation, (element) => element?.focus());
 const { locale } = useI18n();
 
 const amounts = computed(() => {
-    if (!props.result) return undefined;
+    if (!result) return undefined;
 
     const euros = new Intl.NumberFormat(locale.value, { style: "currency", currency: "EUR" });
 
     return {
-        interest: euros.format(props.result.interestCents / 100),
-        total: euros.format(props.result.totalCents / 100),
+        interest: euros.format(result.interestCents / 100),
+        total: euros.format(result.totalCents / 100),
     };
 });
 </script>

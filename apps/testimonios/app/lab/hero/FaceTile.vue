@@ -28,21 +28,21 @@ interface Props {
     steady?: boolean;
 }
 
-const props = defineProps<Props>();
+const { mini, person } = defineProps<Props>();
 
 const show = (event: Event): void => {
-    if (!props.mini) return;
+    if (!mini) return;
     const box = (event.currentTarget as HTMLElement).getBoundingClientRect();
     tip.value = {
-        name: props.person.name,
-        role: props.person.role,
+        name: person.name,
+        role: person.role,
         x: box.left + box.width / 2,
         y: box.bottom,
     };
 };
 
 const hide = (): void => {
-    if (props.mini) tip.value = undefined;
+    if (mini) tip.value = undefined;
 };
 </script>
 

@@ -1,10 +1,7 @@
 import type { Libro } from "#layers/catalog/shared/types/Libro";
-import { toLibro } from "#layers/catalog/server/mappers/libro";
-import { readAllEntries } from "#layers/catalog/server/services/catalogIndex";
+import { getObraLibros } from "#layers/catalog/server/services/catalogIndex";
 
-export default defineEventHandler(async (event): Promise<Libro[]> =>
-    (await readAllEntries(event, "obra")).map(toLibro),
-);
+export default defineEventHandler((event): Promise<Libro[]> => getObraLibros(event));
 
 defineRouteMeta({
     openAPI: { tags: ["Catalog"], summary: "List every book published as an obra" },

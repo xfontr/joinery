@@ -6,7 +6,7 @@ import type { Libro } from "#layers/catalog/shared/types/Libro";
 import type { TestimonioSummary } from "#layers/catalog/shared/types/TestimonioSummary";
 import Protagonistas from "./nuestros-protagonistas.vue";
 
-// Terms `VOLUME_PAGES` maps to these two volume pages
+// Terms `VOLUMES` maps to these two volume pages
 const CRISI = { slug: "crisi-i-perspectiva", name: "Crisi", path: "/crisi-i-perspectiva/" };
 const PROCES = { slug: "el-proces", name: "El procés", path: "/el-proces/" };
 
@@ -24,6 +24,7 @@ const volume = ({ slug, name }: typeof CRISI): Libro => ({
     title: name,
     series: "TH",
     html: "",
+    textLength: 0,
     protagonists: [],
 });
 
@@ -33,6 +34,7 @@ const serve = () => {
         interview("Berta Puig", [PROCES]),
         interview("Carla Vidal", [CRISI, PROCES]),
     ]);
+    serveEndpoint("/api/testimonios/prologo", () => []);
     serveEndpoint("/api/libros", () => [volume(CRISI), volume(PROCES)]);
 };
 

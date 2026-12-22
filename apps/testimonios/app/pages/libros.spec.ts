@@ -3,6 +3,8 @@ import { mountSuspended } from "@nuxt/test-utils/runtime";
 import type { DOMWrapper } from "@vue/test-utils";
 import { describe, expect, it } from "vitest";
 import type { Libro } from "#layers/catalog/shared/types/Libro";
+import type { TestimonioKind } from "#layers/catalog/shared/types/TestimonioKind";
+import type { TestimonioSummary } from "#layers/catalog/shared/types/TestimonioSummary";
 import Libros from "./libros.vue";
 
 const book = (slug: string, overrides: Partial<Libro> = {}): Libro => ({
@@ -11,12 +13,24 @@ const book = (slug: string, overrides: Partial<Libro> = {}): Libro => ({
     title: slug,
     series: "TH",
     html: "",
+    textLength: 0,
     protagonists: [],
     ...overrides,
 });
 
-const serve = () => {
-    serveEndpoint("/api/testimonios/entrevista", () => []);
+const PROCES = { slug: "el-proces", name: "El procés", path: "/el-proces/" };
+
+const testimonio = (kind: TestimonioKind, name: string): TestimonioSummary => ({
+    kind,
+    slug: name,
+    path: `/${kind}/${name}/`,
+    name,
+    volumes: [PROCES],
+});
+
+const serve = (prologues: TestimonioSummary[] = []) => {
+    serveEndpoint("/api/testimonios/entrevista", () => [testimonio("entrevista", "Ana")]);
+    serveEndpoint("/api/testimonios/prologo", () => prologues);
     serveEndpoint("/api/libros", () => [
         book("especialitats-mediques-i", { series: "PC", field: "salud" }),
         book("el-proces", { field: "politica" }),
@@ -45,5 +59,12 @@ describe("books page", () => {
         const wrapper = await mountSuspended(Libros, { route: "/libros/?ambito=salud" });
 
         expect(shown(wrapper)).toEqual(["/especialitats-mediques-i/", "/recerca-cientifica/"]);
+    });
+
+    it("counts a volume's prologues among its protagonists, as its own page does", async () => {
+        serve([testimonio("prologo", "Berta")]);
+        const wrapper = await mountSuspended(Libros);
+
+        expect(wrapper.find("a[href='/el-proces/']").text()).toContain("2 protagonistas");
     });
 });

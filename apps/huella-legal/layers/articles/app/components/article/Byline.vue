@@ -68,19 +68,19 @@ interface Props {
     avatars?: boolean;
 }
 
-const props = withDefaults(defineProps<Props>(), { avatars: false });
+const { authors, publishedAt } = defineProps<Props>();
 
 const { locale, d } = useI18n();
 
 const names = computed(() =>
     new Intl.ListFormat(locale.value, { type: "conjunction" })
-        .formatToParts(props.authors.map((_, index) => String(index)))
+        .formatToParts(authors.map((_, index) => String(index)))
         .map(({ type, value }) =>
-            type === "element" ? { author: props.authors[+value] } : { literal: value },
+            type === "element" ? { author: authors[+value] } : { literal: value },
         ),
 );
 
-const date = computed<string | undefined>(() => props.publishedAt && d(props.publishedAt, "long"));
+const date = computed<string | undefined>(() => publishedAt && d(publishedAt, "long"));
 </script>
 
 <style>

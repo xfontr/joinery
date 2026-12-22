@@ -47,12 +47,12 @@ interface Props {
     commentCount?: number;
 }
 
-const props = defineProps<Props>();
+const { article, commentCount } = defineProps<Props>();
 
 const { t } = useI18n();
 
 const breadcrumb = computed<BreadcrumbItem[]>(() => {
-    const { category } = props.article;
+    const { category } = article;
     const items: BreadcrumbItem[] = [
         { label: t("article.breadcrumb.home"), to: { name: "index" } },
         { label: t("article.breadcrumb.publications"), to: { name: "publications" } },
@@ -67,17 +67,17 @@ const breadcrumb = computed<BreadcrumbItem[]>(() => {
 });
 
 const formatLabel = computed<string>(() =>
-    t(`common.formats.one.${FORMAT_KEYS[props.article.format]}`),
+    t(`common.formats.one.${FORMAT_KEYS[article.format]}`),
 );
 
 const comments = computed(() =>
-    props.commentCount
-        ? { count: props.commentCount, to: { hash: `#${PAGE_ANCHORS.comments}` } }
+    commentCount
+        ? { count: commentCount, to: { hash: `#${PAGE_ANCHORS.comments}` } }
         : undefined,
 );
 
 const bylineAuthors = computed(() =>
-    props.article.authors.map((author) => ({
+    article.authors.map((author) => ({
         ...author,
         to: { hash: `#${PAGE_ANCHORS.authors}` },
     })),

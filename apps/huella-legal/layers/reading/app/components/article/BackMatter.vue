@@ -28,7 +28,7 @@ interface Props {
     authorCounts: Record<string, number>;
 }
 
-const props = defineProps<Props>();
+const { article } = defineProps<Props>();
 
-const tagNames = computed<string>(() => props.article.tags.map(({ name }) => name).join(" · "));
+const tagNames = computed<string>(() => article.tags.map(({ name }) => name).join(" · "));
 </script>

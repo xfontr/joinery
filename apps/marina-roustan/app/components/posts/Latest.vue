@@ -32,7 +32,7 @@ interface Props {
     posts: PostSummary[];
 }
 
-const props = defineProps<Props>();
+const { posts } = defineProps<Props>();
 
-const rows = computed(() => props.posts.map((post) => ({ ...post, year: post.date.slice(0, 4) })));
+const rows = computed(() => posts.map((post) => ({ ...post, year: post.date.slice(0, 4) })));
 </script>

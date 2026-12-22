@@ -1,11 +1,3 @@
-/** Mirrors `NextReport` in infrastructure/scripts/src/workflow/domain/queue.ts; change both together. */
-export interface NextReport {
-    project: string;
-    milestone: string;
-    fileable: { id: string; title: string }[][];
-    queues: { status: QueueStatus; tickets: Ticket[] }[];
-}
-
 export type QueueStatus = "waiting-on-you" | "ready" | "in-flight" | "blocked";
 
 export interface Ticket {
@@ -15,6 +7,14 @@ export interface Ticket {
     caps: string[];
     unblocks: number;
     blockedBy: number[];
+}
+
+/** Mirrors `NextReport` in infrastructure/scripts/src/workflow/domain/queue.ts; change both together. */
+export interface NextReport {
+    project: string;
+    milestone: string;
+    fileable: { id: string; title: string }[][];
+    queues: { status: QueueStatus; tickets: Ticket[] }[];
 }
 
 const isReport = (value: unknown): value is NextReport => {

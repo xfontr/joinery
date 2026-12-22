@@ -25,6 +25,7 @@ const LATEST: Libro = {
     series: "TH",
     cover: { src: "/b/cosmetica.webp", alt: "", width: 300, height: 400 },
     html: "",
+    textLength: 0,
     protagonists: [],
     seo: { title: "Cosmética", description: "Noventa profesionales de la belleza." },
 };

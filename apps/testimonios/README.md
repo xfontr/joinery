@@ -63,8 +63,8 @@ The [`reading`](./layers/reading) layer holds every page read from the catalog, 
 | `/:slug/` | The page shell: a volume's page on Libro, with its protagonists, or a `STANDARD_PAGES` page such as `aviso-legal` on the standard prose layout. Any other slug is a 404 |
 
 A new legal page is a WordPress page plus its slug in
-[`STANDARD_PAGES`](./layers/catalog/shared/constants.ts); a new volume is its page and terms in
-`VOLUME_PAGES`, its field in `VOLUME_FIELDS`, and `LATEST_VOLUME` once it is the newest.
+[`STANDARD_PAGES`](./layers/catalog/shared/constants.ts); a new volume is its page, terms and field in
+`VOLUMES`, in collection order, and `LATEST_VOLUME` once it is the newest.
 
 ## Rendering
 
@@ -145,7 +145,7 @@ matches it exactly.
 | Old URL | Goes to |
 | --- | --- |
 | `/obra/<slug>/` of an `obra` that copies a volume, and the post `/obra/biografies-emprenedores-1/` | That volume's page |
-| `/volumen/<term>/` | The volume page that lists the term in `VOLUME_PAGES`; `proleg` to `/prologos/`; a flag, a series or a volume with no page to `/` |
+| `/volumen/<term>/` | The volume page that lists the term in `VOLUMES`; `proleg` to `/prologos/`; a flag, a series or a volume with no page to `/` |
 | `/agradecimiento/<slug>/` | `/reconocimientos/#<slug>` |
 | `/reconocimientos/<n>/` | `/reconocimientos/` |
 | `/test/`, a copy of a volume page | `/biografies-emprenedores-2/` |
@@ -153,13 +153,13 @@ matches it exactly.
 | Yoast's twelve sitemaps | `/sitemap.xml` |
 
 [`e2e/legacy.spec.ts`](./e2e/legacy.spec.ts) runs the file through `wrangler pages dev`, since the
-e2e server doesn't read it, and fails when a `VOLUME_PAGES` term has no rule to its page.
+e2e server doesn't read it, and fails when a `VOLUMES` term has no rule to its page.
 
 | Gap | Note |
 | --- | --- |
 | `/wp-content/…`, `/wp-admin/…`, `/wp-login.php`, `/wp-json/…` | Not forwarded: they need WordPress's own hostname, which exists only after cutover |
 | `/?s=<term>` | Renders the home page: a rule can't match a query |
-| `/elementor-pagina-30883/`, `/elementor-pagina-30407/` | 404. The second is volume 15's only page, which `VOLUME_PAGES` doesn't list yet: [#745](https://github.com/xfontr/joinery/issues/745) |
+| `/elementor-pagina-30883/`, `/elementor-pagina-30407/` | 404. The second is volume 15's only page, which `VOLUMES` doesn't list yet: [#745](https://github.com/xfontr/joinery/issues/745) |
 
 ## SEO
 

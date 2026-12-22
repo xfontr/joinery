@@ -69,7 +69,7 @@ interface Props {
     selected: ItemKey | undefined;
 }
 
-const props = defineProps<Props>();
+const { items, selected } = defineProps<Props>();
 const emit = defineEmits<{ select: [key: ItemKey] }>();
 const filter = defineModel<ItemFilter>("filter", { required: true });
 const { t } = useI18n();
@@ -77,14 +77,14 @@ const filterItems = computed(() =>
     ITEM_FILTERS.map((value) => ({
         label: t("rail.filter", {
             filter: t(`rail.filters.${value}`),
-            count: props.items.filter((item) => matchesFilter(item, value)).length,
+            count: items.filter((item) => matchesFilter(item, value)).length,
         }),
         value,
     })),
 );
 
 const visible = computed(() =>
-    props.items
+    items
         .filter((item) => matchesFilter(item, filter.value))
         .map((item) => ({ ...item, badge: itemBadge(item, t) })),
 );
@@ -92,7 +92,7 @@ const visible = computed(() =>
 const list = useTemplateRef<HTMLElement>("list");
 
 watch(
-    () => props.selected,
+    () => selected,
     async (key) => {
         await nextTick();
         list.value?.querySelector(`[data-key="${key}"]`)?.scrollIntoView({ block: "nearest" });

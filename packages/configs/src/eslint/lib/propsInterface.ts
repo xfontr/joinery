@@ -5,6 +5,7 @@ const propsInterface: object = {
     plugins: { joinery },
     rules: {
         "joinery/props-shape": "error",
+        "vue/define-props-destructuring": "error",
     },
 };
 

@@ -70,7 +70,7 @@ interface Props {
     variant?: Variant;
 }
 
-const props = withDefaults(defineProps<Props>(), { variant: "standard" });
+const { article, variant = "standard" } = defineProps<Props>();
 
 const VARIANTS = {
     standard: {
@@ -105,16 +105,16 @@ const VARIANTS = {
     },
 } as const satisfies Record<Variant, Recipe>;
 
-const ui = computed<Recipe>(() => VARIANTS[props.variant]);
-const authors = computed(() => bylineAuthors(props.article.authors));
-const imageHeight = computed(() => coverHeight(props.article.image?.width, ui.value.ratio));
+const ui = computed<Recipe>(() => VARIANTS[variant]);
+const authors = computed(() => bylineAuthors(article.authors));
+const imageHeight = computed(() => coverHeight(article.image?.width, ui.value.ratio));
 const comments = computed(() =>
-    props.article.commentCount
+    article.commentCount
         ? {
-              count: props.article.commentCount,
+              count: article.commentCount,
               to: {
                   name: "article" as const,
-                  params: { slug: props.article.slug },
+                  params: { slug: article.slug },
                   hash: `#${PAGE_ANCHORS.comments}`,
               },
           }

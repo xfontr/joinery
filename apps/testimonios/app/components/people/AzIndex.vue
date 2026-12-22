@@ -16,7 +16,7 @@
                         size="xl"
                         :placeholder="$t('people.index.searchPlaceholder')"
                         class="w-full lg:w-75"
-                        :ui="{ base: 'bg-elevated ring-[1.5px]' }"
+                        variant="search"
                     />
                     <UButton type="submit" color="neutral" size="xl" icon="i-lucide-search">
                         {{ $t("people.index.submit") }}
@@ -26,15 +26,17 @@
         </div>
 
         <nav :aria-label="$t('people.index.letters')" class="flex flex-wrap gap-1 py-4 font-sans">
-            <a
+            <UButton
                 v-for="[letter] in groups"
                 :key="letter"
-                :href="`#${anchor(letter)}`"
-                class="grid size-11 place-items-center border border-default font-semibold text-highlighted hover:bg-inverted hover:text-inverted"
+                :to="`#${anchor(letter)}`"
+                color="neutral"
+                variant="outline"
+                square
+                :label="letter"
+                class="size-11 justify-center text-body font-semibold text-highlighted ring-1 ring-default"
                 @click.prevent="jump(letter)"
-            >
-                {{ letter }}
-            </a>
+            />
         </nav>
 
         <p role="status" class="sr-only">{{ $t("people.count", found.length) }}</p>
@@ -61,7 +63,7 @@ interface Props {
     people: IndexEntry[];
 }
 
-const props = defineProps<Props>();
+const { people } = defineProps<Props>();
 
 // About a screen of names before the fade, whole letters only
 const PREVIEW = 30;
@@ -71,16 +73,13 @@ const draft = ref("");
 const query = ref("");
 const all = ref(false);
 
-const found = computed(() => {
-    const term = normalizeText(query.value.trim());
-    const matches = term
-        ? props.people.filter((person) =>
-              normalizeText(`${person.name} ${person.role ?? ""}`).includes(term),
-          )
-        : props.people;
+const collator = new Intl.Collator("es");
 
-    return matches.toSorted((first, second) => first.name.localeCompare(second.name, "es"));
-});
+const sorted = computed(() =>
+    people.toSorted((first, second) => collator.compare(first.name, second.name)),
+);
+
+const found = usePeopleSearch(sorted, query);
 
 const groups = computed(() => groupByLetter(found.value, (person) => person.name));
 

@@ -8,16 +8,20 @@
         <HomeLetters :letters="home?.letters ?? []" />
         <HomeFounder
             :eyebrow="$t('founder.eyebrow')"
-            name="Àngel Font"
+            :name="$t('founder.name')"
             :lead="$t('founder.lead')"
-            :photo
+            photo="/founder.jpg"
             :alt="$t('founder.alt')"
             :caption="$t('founder.caption')"
             class="border-t border-default"
         >
             <I18nT keypath="founder.text" tag="p" scope="global">
-                <template #book><i>La transición política española</i></template>
-                <template #director><b>Àldric Font</b></template>
+                <template #book>
+                    <cite>{{ $t("founder.book") }}</cite>
+                </template>
+                <template #director>
+                    <b>{{ $t("founder.director") }}</b>
+                </template>
             </I18nT>
         </HomeFounder>
         <ContactBand />
@@ -29,7 +33,6 @@ import { LATEST_VOLUME, WALL_FACES } from "#layers/catalog/shared/constants";
 import type { Carta } from "#layers/catalog/shared/types/Carta";
 import type { Libro } from "#layers/catalog/shared/types/Libro";
 import type { TestimonioSummary } from "#layers/catalog/shared/types/TestimonioSummary";
-import photo from "~/assets/founder.jpg";
 import type { CollectionBook } from "~/types/CollectionBook";
 
 // The wall's 20 by 8
@@ -63,14 +66,7 @@ const { data: home, error } = await useAsyncData("home", async () => {
     };
 });
 
-// The server renders the error page either way, and Nitro logs every fatal error it serves
-if (error.value) {
-    throw createError({
-        status: error.value.statusCode,
-        statusText: error.value.statusMessage,
-        fatal: import.meta.client,
-    });
-}
+throwIfFailed(error);
 
 useSeoMeta({ title: () => t("home.title"), description: () => t("home.description") });
 </script>

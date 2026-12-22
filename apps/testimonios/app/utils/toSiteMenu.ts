@@ -5,19 +5,19 @@ import type { SiteMenu } from "~/types/SiteMenu";
 const FACES = 8;
 const LATEST = 5;
 
-const numberOf = (number?: string): number => Number.parseInt(number ?? "", 10) || 0;
-
-/** The header's panels from the directory: counts, a few known faces and the newest volumes. */
-export const toSiteMenu = ({ books, people }: Directory, titles: number): SiteMenu => {
+/** The header's panels from every interview and prologue: a few known faces and the newest volumes. */
+export const toSiteMenu = (
+    { books, people }: Directory,
+    totals: Pick<SiteMenu, "people" | "titles">,
+): SiteMenu => {
     const inBook = (slug: string): number =>
         people.filter((person) => person.books.includes(slug)).length;
 
     return {
-        people: people.length,
-        titles,
+        ...totals,
         faces: people
             .filter(({ featured, portrait }) => featured !== undefined && portrait)
-            .sort((a, b) => (a.featured ?? 0) - (b.featured ?? 0))
+            .sort(byFeatured)
             .slice(0, FACES)
             .flatMap(({ name, role, to, portrait }) =>
                 portrait ? [{ name, role, to, portrait }] : [],
@@ -30,9 +30,10 @@ export const toSiteMenu = ({ books, people }: Directory, titles: number): SiteMe
             series,
             books: books.filter((book) => book.series === series).length,
         })),
+        // `books` keeps the collection's order, earliest first
         latest: books
             .filter(({ series, cover }) => series === "TH" && cover)
-            .sort((a, b) => numberOf(b.number) - numberOf(a.number))
+            .toReversed()
             .slice(0, LATEST)
             .map((book) => ({ ...book, people: inBook(book.slug) })),
     };

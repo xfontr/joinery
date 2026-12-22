@@ -5,7 +5,7 @@
         >
             <div>
                 <h1 class="text-section">{{ $t("directory.title") }}</h1>
-                <p class="mt-3 max-w-[52ch] text-lead text-muted">
+                <p class="mt-3 max-w-measure text-lead text-muted">
                     {{ $t("directory.intro", { count }) }}
                 </p>
             </div>
@@ -18,7 +18,7 @@
                     :placeholder="$t('directory.searchPlaceholder')"
                     :aria-label="$t('directory.search')"
                     class="w-full"
-                    :ui="{ base: 'h-13 bg-elevated text-body ring-[1.5px]' }"
+                    :ui="{ base: 'h-13 bg-elevated text-body ring-(length:--rule-width)' }"
                 />
             </form>
         </div>
@@ -30,9 +30,11 @@ interface Props {
     total: number;
 }
 
-const props = defineProps<Props>();
+const { total } = defineProps<Props>();
 
 const query = defineModel<string>({ required: true });
 
-const count = computed(() => props.total.toLocaleString("es"));
+const { n } = useI18n();
+
+const count = computed(() => n(total));
 </script>

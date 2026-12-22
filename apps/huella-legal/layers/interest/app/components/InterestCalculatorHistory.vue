@@ -140,7 +140,7 @@ interface Props {
     entries: InterestEntry[];
 }
 
-const props = defineProps<Props>();
+const { entries } = defineProps<Props>();
 
 const emit = defineEmits<{
     rename: [id: string, concept: string];
@@ -182,7 +182,7 @@ const formats = computed(() => {
 });
 
 const rows = computed(() =>
-    props.entries.map((entry) => ({ ...entry, principalCents: Math.round(entry.principal * 100) })),
+    entries.map((entry) => ({ ...entry, principalCents: Math.round(entry.principal * 100) })),
 );
 
 const totals = computed(() =>

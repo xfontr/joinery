@@ -1,5 +1,5 @@
 <template>
-    <section id="libros" data-dark class="scroll-mt-20 py-16 sm:py-24">
+    <section id="libros" data-dark class="py-16 sm:py-24">
         <div class="site-wrap">
             <BaseSectionHead
                 :eyebrow="$t('home.collection.eyebrow')"
@@ -38,14 +38,14 @@ interface Props {
     latest?: CollectionBook;
 }
 
-const props = defineProps<Props>();
+const { books } = defineProps<Props>();
 
 const { t } = useI18n();
 
 const shelves = computed(() => {
-    const th = props.books.filter(({ series }) => series === "TH");
-    const pc = props.books.filter(({ series }) => series === "PC");
-    const others = props.books.filter(({ series }) => !series);
+    const th = books.filter(({ series }) => series === "TH");
+    const pc = books.filter(({ series }) => series === "PC");
+    const others = books.filter(({ series }) => !series);
 
     return [
         {

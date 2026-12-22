@@ -22,7 +22,6 @@ const PROPS = "interface Props { label?: string }";
 ruleTester.run("props-shape", propsShape, {
     valid: [
         script(`${PROPS}\nconst props = defineProps<Props>();`),
-        script(`${PROPS}\nconst props = withDefaults(defineProps<Props>(), { label: "Save" });`),
         script(`${PROPS}\nconst { label = "Save" } = defineProps<Props>();`),
         script("const props = defineProps({ label: String });"),
     ],
@@ -38,10 +37,6 @@ ruleTester.run("props-shape", propsShape, {
         {
             ...script("type Props = { label: string };\ndefineProps<Props>();"),
             errors: [{ messageId: "typeAlias" }],
-        },
-        {
-            ...script(`${PROPS}\nwithDefaults(defineProps<Props>(), { label: undefined });`),
-            errors: [{ messageId: "undefinedDefault" }],
         },
         {
             ...script(`${PROPS}\nconst { label = undefined } = defineProps<Props>();`),

@@ -9,10 +9,10 @@ interface Props {
     slug: string;
 }
 
-const props = defineProps<Props>();
+const { slug } = defineProps<Props>();
 
 const libro = await useCatalogRead<Libro>(
-    () => `/api/volumenes/${props.slug}`,
+    () => `/api/volumenes/${slug}`,
     ({ title }) => title,
 );
 </script>

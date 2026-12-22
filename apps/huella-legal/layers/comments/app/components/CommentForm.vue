@@ -118,7 +118,7 @@ interface Props {
     replyTo?: ReaderComment;
 }
 
-const props = defineProps<Props>();
+const { replyTo, postId } = defineProps<Props>();
 
 const emit = defineEmits<{ cancelReply: [] }>();
 
@@ -132,7 +132,7 @@ const schema = commentSchema(issueMessage);
 const state = reactive<CommentFields>({ name: "", email: "", content: "", consent: false });
 
 const replyingTo = computed<string>(() =>
-    t("commentForm.replyingTo", { author: props.replyTo?.author || t("commentItem.anonymous") }),
+    t("commentForm.replyingTo", { author: replyTo?.author || t("commentItem.anonymous") }),
 );
 const replyActions = computed<ButtonProps[]>(() => [
     {
@@ -158,10 +158,10 @@ const { honeypot, submitting, validateOn, summaryErrors, submit, onError } = use
 );
 
 const onSubmit = (fields: CommentFields, challenge: Challenge): Promise<void> =>
-    submit({ ...fields, post: props.postId, parent: props.replyTo?.id ?? "0" }, challenge);
+    submit({ ...fields, post: postId, parent: replyTo?.id ?? "0" }, challenge);
 
 watch(
-    () => props.replyTo,
+    () => replyTo,
     (comment) => {
         if (comment) content.value?.textareaRef?.focus();
     },

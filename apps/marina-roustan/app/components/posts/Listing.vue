@@ -21,7 +21,7 @@ interface Props {
     page: number;
 }
 
-const props = defineProps<Props>();
+const { page } = defineProps<Props>();
 
 const PER_PAGE = 9;
 
@@ -29,14 +29,14 @@ const { t } = useI18n();
 const localePath = useLocalePath();
 
 const { data } = await useAsyncData(
-    () => `posts-${props.page}`,
+    () => `posts-${page}`,
     async () => {
         const [total, rows] = await Promise.all([
             queryCollection("posts").count(),
             queryCollection("posts")
                 .select(...POST_SUMMARY_FIELDS)
                 .order("date", "DESC")
-                .skip((props.page - 1) * PER_PAGE)
+                .skip((page - 1) * PER_PAGE)
                 .limit(PER_PAGE)
                 .all(),
         ]);
@@ -58,7 +58,6 @@ const pageLink = (target: number) =>
 
 useSeoMeta({
     title: () => {
-        const { page } = props;
         const title = page === 1 ? t("publications.title") : t("publications.pageTitle", { page });
         return `${title} - ${t("site.name")}`;
     },

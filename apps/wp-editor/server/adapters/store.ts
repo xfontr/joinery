@@ -68,8 +68,6 @@ const PROPOSAL_META = v.object({
 // Ids and keys arrive as route params, so anything else could walk out of the store.
 const CHANGESET_ID = /^[\w-]+$/;
 
-export type Store = ReturnType<typeof createStore>;
-
 export const createStore = (root: string) => {
     const changesetDir = (id: string) => {
         if (!CHANGESET_ID.test(id)) throw new Refusal(`"${id}" is not a changeset id.`);
@@ -266,3 +264,5 @@ export const lockStore = (root: string): void => {
         rmSync(path, { force: true });
     }
 };
+
+export type Store = ReturnType<typeof createStore>;

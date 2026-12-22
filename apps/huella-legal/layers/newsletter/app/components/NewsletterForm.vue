@@ -82,9 +82,7 @@ interface Props {
     layout?: Layout;
 }
 
-const props = withDefaults(defineProps<Props>(), {
-    layout: "stacked",
-});
+const { layout = "stacked" } = defineProps<Props>();
 
 const LAYOUTS = {
     stacked: { row: "flex flex-col gap-3", block: true },
@@ -135,5 +133,5 @@ const onInvalid = async (formErrors: readonly FormErrorWithId[]): Promise<void> 
     announcement.value = required;
 };
 
-const arrangement = computed<LayoutRecipe>(() => LAYOUTS[props.layout]);
+const arrangement = computed<LayoutRecipe>(() => LAYOUTS[layout]);
 </script>

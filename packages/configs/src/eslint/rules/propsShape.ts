@@ -21,7 +21,7 @@ const propsShape = selectorRule({
         },
         undefinedDefault: {
             selector:
-                "CallExpression[callee.name='withDefaults'] > ObjectExpression > Property > Identifier.value[name='undefined'], VariableDeclarator[init.callee.name='defineProps'] > ObjectPattern > Property > AssignmentPattern > Identifier.right[name='undefined']",
+                "VariableDeclarator[init.callee.name='defineProps'] > ObjectPattern > Property > AssignmentPattern > Identifier.right[name='undefined']",
             message: "An optional prop is already `undefined` when omitted; drop the default.",
         },
     },

@@ -3,7 +3,7 @@
         <header class="site-wrap">
             <div class="border-b border-accented pt-14 pb-8">
                 <h1 class="text-section">{{ $t("shelf.title") }}</h1>
-                <p class="mt-3 max-w-[56ch] text-lead text-muted">{{ $t("shelf.intro") }}</p>
+                <p class="mt-3 max-w-measure text-lead text-muted">{{ $t("shelf.intro") }}</p>
             </div>
         </header>
 
@@ -26,14 +26,7 @@ const { t } = useI18n();
 
 const { data: shelf, error } = await useShelf();
 
-// The server renders the error page either way, and Nitro logs every fatal error it serves
-if (error.value) {
-    throw createError({
-        status: error.value.statusCode,
-        statusText: error.value.statusMessage,
-        fatal: import.meta.client,
-    });
-}
+throwIfFailed(error);
 
 const { state, set } = useQueryState(["serie", "ambito"] as const);
 

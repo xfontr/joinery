@@ -68,11 +68,11 @@ interface Props {
     to: (page: number) => RouteLocationRaw;
 }
 
-const props = defineProps<Props>();
+const { to, total, perPage, page } = defineProps<Props>();
 
-const pageCount = computed<number>(() => Math.max(1, Math.ceil(props.total / props.perPage)));
-const previousLink = computed(() => (props.page > 1 ? props.to(props.page - 1) : undefined));
+const pageCount = computed<number>(() => Math.max(1, Math.ceil(total / perPage)));
+const previousLink = computed(() => (page > 1 ? to(page - 1) : undefined));
 const nextLink = computed(() =>
-    props.page < pageCount.value ? props.to(props.page + 1) : undefined,
+    page < pageCount.value ? to(page + 1) : undefined,
 );
 </script>

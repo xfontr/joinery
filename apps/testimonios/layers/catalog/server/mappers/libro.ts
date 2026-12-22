@@ -1,15 +1,13 @@
 import type { Entry } from "@joinery/content";
-import { VOLUME_FIELDS } from "#layers/catalog/shared/constants";
+import type { Element } from "hast";
+import { select, selectAll } from "hast-util-select";
+import { toText } from "hast-util-to-text";
+import { isVolumeSlug, VOLUMES } from "#layers/catalog/shared/constants";
 import type { BookSeries } from "#layers/catalog/shared/types/BookSeries";
 import type { Libro } from "#layers/catalog/shared/types/Libro";
 import type { Picture } from "#layers/catalog/shared/types/Picture";
 import type { TestimonioSummary } from "#layers/catalog/shared/types/TestimonioSummary";
-import {
-    type HastNode,
-    parseHtml,
-    stringifyHtml,
-    toSafeHtml,
-} from "#layers/catalog/server/utils/safeHtml";
+import { parseHtml, stringifyHtml, toSafeHtml } from "#layers/catalog/server/utils/safeHtml";
 import { toPicture } from "./picture";
 
 // WordPress titles a volume `TH, VOL. 3. El Estado de Derecho…`, `PC, VOL. 8. …` or `TH, VOL. 4-5. …`
@@ -32,21 +30,9 @@ export const toBookTitle = (raw: string): BookTitle => {
         : { title: raw.trim() };
 };
 
-const classes = (node: HastNode): string[] => {
-    const className = node.properties?.className;
-
-    return Array.isArray(className) ? className.map(String) : [];
-};
-
-const findAll = (node: HastNode, match: (node: HastNode) => boolean): HastNode[] =>
-    match(node) ? [node] : (node.children ?? []).flatMap((child) => findAll(child, match));
-
-const isWidget = (name: string) => (node: HastNode) =>
-    classes(node).includes(`elementor-widget-${name}`);
-
 // An image with no stored size can't reserve its box, so it is left out as `toPicture` does
-const toBodyPicture = (img: HastNode, alt: string): Picture | undefined => {
-    const { src, dataSrc, width, height } = img.properties ?? {};
+const toBodyPicture = (img: Element, alt: string): Picture | undefined => {
+    const { src, dataSrc, width, height } = img.properties;
     // LiteSpeed swaps the real source into `data-src` and leaves a GIF placeholder in `src`
     const url = [src, dataSrc].find(
         (value): value is string => typeof value === "string" && /^https?:/.test(value),
@@ -63,29 +49,32 @@ const toBodyPicture = (img: HastNode, alt: string): Picture | undefined => {
  */
 const readVolumePage = (html: string, title: string): { html: string; cover?: Picture } => {
     const tree = parseHtml(html);
-    const texts = findAll(tree, isWidget("text-editor"));
+    const texts = selectAll(".elementor-widget-text-editor", tree);
 
     if (!texts.length) return { html: toSafeHtml(html) };
 
-    const [img] = findAll(tree, isWidget("image")).flatMap((widget) =>
-        findAll(widget, (node) => node.tagName === "img"),
-    );
+    const img = select(".elementor-widget-image img", tree);
+
     return {
         html: toSafeHtml(stringifyHtml(texts)),
         cover: img && toBodyPicture(img, title),
     };
 };
 
+const textLength = (html: string): number => toText(parseHtml(html)).length;
+
 /** One of the other titles, an `obra` entry. */
 export const toLibro = (entry: Entry): Libro => {
     const title = toBookTitle(entry.title);
+    const html = toSafeHtml(entry.body.value.replace(SHORTCODE, ""));
 
     return {
         slug: entry.slug,
         path: `/obra/${entry.slug}/`,
         ...title,
         cover: toPicture(entry.image, title.title),
-        html: toSafeHtml(entry.body.value.replace(SHORTCODE, "")),
+        html,
+        textLength: textLength(html),
         protagonists: [],
         seo: entry.seo,
     };
@@ -101,9 +90,10 @@ export const toVolumeLibro = (page: Entry, protagonists: TestimonioSummary[]): L
         slug: page.slug,
         path: `/${page.slug}/`,
         ...title,
-        field: VOLUME_FIELDS[page.slug],
+        field: isVolumeSlug(page.slug) ? VOLUMES[page.slug].field : undefined,
         cover: toPicture(page.image, title.title) ?? cover,
         html,
+        textLength: textLength(html),
         protagonists,
         seo: page.seo,
     };

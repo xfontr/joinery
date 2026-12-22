@@ -148,34 +148,39 @@ test.describe("the mobile menu", () => {
     );
 });
 
-test("the contact form is refused, filled and reached by keyboard alone", async ({ page }) => {
-    await page.route("**/turnstile/v0/api.js", (route) =>
-        route.fulfill({ contentType: "text/javascript", body: TURNSTILE_SCRIPT }),
-    );
-    await page.goto("/");
+test.describe(() => {
+    // The e2e build prerenders no picture, so the founder's rendition beside the form 404s
+    test.use({ allowedConsole: [/the server responded with a status of 404\b/] });
 
-    const form = page.locator("#contacto form");
-    const name = form.getByRole("textbox", { name: t("contactForm.name") });
-    const submit = form.getByRole("button", { name: t("contactForm.submit") });
+    test("the contact form is refused, filled and reached by keyboard alone", async ({ page }) => {
+        await page.route("**/turnstile/v0/api.js", (route) =>
+            route.fulfill({ contentType: "text/javascript", body: TURNSTILE_SCRIPT }),
+        );
+        await page.goto("/");
 
-    await expect(async () => {
-        await submit.focus();
-        await page.keyboard.press("Enter");
+        const form = page.locator("#contacto form");
+        const name = form.getByRole("textbox", { name: t("contactForm.name") });
+        const submit = form.getByRole("button", { name: t("contactForm.submit") });
 
-        await expect(name).toBeFocused({ timeout: 500 });
-    }).toPass();
-    await expect(form.getByText(t("contactForm.errors.required")).first()).toBeVisible();
-    expect(await axeViolations(page)).toEqual([]);
+        await expect(async () => {
+            await submit.focus();
+            await page.keyboard.press("Enter");
 
-    await page.keyboard.type("Lucía Pérez");
-    await page.keyboard.press("Tab");
-    await expect(form.getByRole("textbox", { name: t("contactForm.email") })).toBeFocused();
-    await page.keyboard.press("Tab");
-    await expect(form.getByRole("textbox", { name: t("contactForm.message") })).toBeFocused();
-    await page.keyboard.press("Tab");
-    await expect(form.getByRole("checkbox")).toBeFocused();
-    await page.keyboard.press("Space");
-    await expect(form.getByRole("checkbox")).toBeChecked();
-    await page.keyboard.press("Tab");
-    await expect(submit).toBeFocused();
+            await expect(name).toBeFocused({ timeout: 500 });
+        }).toPass();
+        await expect(form.getByText(t("contactForm.errors.required")).first()).toBeVisible();
+        expect(await axeViolations(page)).toEqual([]);
+
+        await page.keyboard.type("Lucía Pérez");
+        await page.keyboard.press("Tab");
+        await expect(form.getByRole("textbox", { name: t("contactForm.email") })).toBeFocused();
+        await page.keyboard.press("Tab");
+        await expect(form.getByRole("textbox", { name: t("contactForm.message") })).toBeFocused();
+        await page.keyboard.press("Tab");
+        await expect(form.getByRole("checkbox")).toBeFocused();
+        await page.keyboard.press("Space");
+        await expect(form.getByRole("checkbox")).toBeChecked();
+        await page.keyboard.press("Tab");
+        await expect(submit).toBeFocused();
+    });
 });

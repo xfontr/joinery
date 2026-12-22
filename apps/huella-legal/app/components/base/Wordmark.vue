@@ -30,11 +30,7 @@ interface Props {
     tagline?: boolean;
 }
 
-const props = withDefaults(defineProps<Props>(), {
-    size: "md",
-    tone: "paper",
-    tagline: false,
-});
+const { size = "md", tone = "paper" } = defineProps<Props>();
 
 const SIZES = {
     sm: "text-xl",
@@ -50,5 +46,5 @@ const TONES = {
     },
 } as const satisfies Record<Tone, Recipe>;
 
-const ui = computed<Recipe>(() => TONES[props.tone]);
+const ui = computed<Recipe>(() => TONES[tone]);
 </script>

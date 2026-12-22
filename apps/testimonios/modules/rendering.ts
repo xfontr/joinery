@@ -6,13 +6,13 @@ import {
 } from "@joinery/content";
 import { defineNuxtModule, extendRouteRules } from "nuxt/kit";
 import { ofetch } from "ofetch";
-import { STANDARD_PAGES, TESTIMONIO_KINDS, VOLUME_PAGES } from "../layers/catalog/shared/constants";
+import { STANDARD_PAGES, TESTIMONIO_KINDS, VOLUMES } from "../layers/catalog/shared/constants";
 import { readAllPages } from "../layers/catalog/server/utils/readAllPages";
 // The node tsconfig a module builds under leaves out the layer's WordPress types
 import type {} from "../layers/catalog/shared/resources";
 
 // The page shell renders only the WordPress pages it assigns a template
-const SHELL_PAGES = new Set<string>([...STANDARD_PAGES, ...Object.keys(VOLUME_PAGES)]);
+const SHELL_PAGES = new Set<string>([...STANDARD_PAGES, ...Object.keys(VOLUMES)]);
 
 const listContentRoutes = async (vendor: VendorConfig): Promise<string[]> => {
     const provider = await createProvider(

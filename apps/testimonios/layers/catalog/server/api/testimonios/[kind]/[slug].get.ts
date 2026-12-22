@@ -2,12 +2,12 @@ import type { Testimonio } from "#layers/catalog/shared/types/Testimonio";
 import type { TestimonioBook } from "#layers/catalog/shared/types/TestimonioBook";
 import type { TestimonioLink } from "#layers/catalog/shared/types/TestimonioLink";
 import type { TestimonioSummary } from "#layers/catalog/shared/types/TestimonioSummary";
-import { TESTIMONIO_KINDS, VOLUME_PAGES } from "#layers/catalog/shared/constants";
+import { isVolumeSlug } from "#layers/catalog/shared/constants";
 import { toTestimonio } from "#layers/catalog/server/mappers/testimonio";
 import {
-    byName,
     getTestimonioIndex,
     getVolumeLibros,
+    getVolumeProtagonists,
 } from "#layers/catalog/server/services/catalogIndex";
 import { readTestimonioKind } from "#layers/catalog/server/utils/testimonioKind";
 import type { H3Event } from "h3";
@@ -25,15 +25,9 @@ const readBook = async (
     const paths = new Set(testimonio.volumes.flatMap(({ path }) => path ?? []));
     const libro = (await getVolumeLibros(event)).find(({ path }) => paths.has(path));
 
-    if (!libro) return undefined;
+    if (!libro || !isVolumeSlug(libro.slug)) return undefined;
 
-    const terms = new Set(VOLUME_PAGES[libro.slug]);
-    const inside = (
-        await Promise.all(TESTIMONIO_KINDS.map((kind) => getTestimonioIndex(event, kind)))
-    )
-        .flat()
-        .filter(({ volumes }) => volumes.some(({ slug }) => terms.has(slug)))
-        .sort(byName);
+    const inside = await getVolumeProtagonists(event, libro.slug);
     const at = Math.max(
         0,
         inside.findIndex(({ path }) => path === testimonio.path),

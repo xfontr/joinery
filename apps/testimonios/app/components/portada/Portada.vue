@@ -34,7 +34,9 @@
             <h1 class="mb-4.5 text-display font-normal">
                 <slot name="title" />
             </h1>
-            <p class="mb-6 max-w-[42ch] text-toned [&_b]:font-semibold [&_b]:text-highlighted">
+            <p
+                class="mb-6 max-w-measure-narrow text-toned [&_b]:font-semibold [&_b]:text-highlighted"
+            >
                 <slot />
             </p>
             <div class="flex flex-wrap gap-2.5">
@@ -47,7 +49,7 @@
             :icon="near ? 'i-lucide-zoom-out' : 'i-lucide-zoom-in'"
             :aria-label="$t('portada.zoomIn')"
             :aria-pressed="near"
-            class="absolute right-6 bottom-6 z-4 size-16 rounded-full shadow-[0_8px_24px_rgb(0_0_0/45%)] motion-safe:transition-transform motion-safe:hover:scale-108 max-lg:hidden"
+            class="absolute right-6 bottom-6 z-4 size-16 rounded-full shadow-lift motion-safe:transition-transform motion-safe:hover:scale-108 max-lg:hidden"
             :ui="{ leadingIcon: 'size-7' }"
             @click="zoom(!near)"
         />
@@ -74,7 +76,7 @@ interface Props {
     intro?: boolean;
 }
 
-const props = defineProps<Props>();
+const { people, intro } = defineProps<Props>();
 const COLS = 20;
 const ROWS = 8;
 const ZOOM = 2;
@@ -85,7 +87,7 @@ const INTRO_DELAY_MS = 1800;
 // Tailwind's `lg`, the only width that zooms
 const WIDE = "(min-width: 64rem)";
 
-const field = computed(() => wallField(props.people, COLS, ROWS, ZOOM));
+const field = computed(() => wallField(people, COLS, ROWS, ZOOM));
 const inCorner = (index: number): boolean => inWallCorner(index, COLS, ROWS, ZOOM);
 const chosen = ref<boolean>();
 const near = computed(() => chosen.value ?? true);
@@ -114,7 +116,7 @@ const showTip = (person: ProtagonistPortrait, tile: HTMLElement): void => {
 const pullBack = (): void => {
     const loaded = settled.size === field.value.length;
 
-    if (props.intro && wide.value && waited && loaded && chosen.value === undefined) zoom(false);
+    if (intro && wide.value && waited && loaded && chosen.value === undefined) zoom(false);
 };
 
 const settle = (index: number): void => {
@@ -132,7 +134,7 @@ onMounted(() => {
     wide.value = matchMedia(WIDE).matches;
 
     if (!wide.value) released.value = true;
-    if (!props.intro) return;
+    if (!intro) return;
 
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 

@@ -21,13 +21,13 @@ interface Props {
     label: string;
 }
 
-const props = defineProps<Props>();
+const { items, limit } = defineProps<Props>();
 
 const expanded = ref<boolean>(false);
 const root = useTemplateRef("root");
 
 const visibleItems = computed<T[]>(() =>
-    expanded.value ? props.items : props.items.slice(0, props.limit),
+    expanded.value ? items : items.slice(0, limit),
 );
 
 // The button unmounts as it is pressed, so focus moves to the first item it revealed
@@ -35,6 +35,6 @@ const showAll = async (): Promise<void> => {
     expanded.value = true;
     await nextTick();
     // Assumes every revealed item renders exactly one link
-    root.value?.querySelectorAll("a")[props.limit]?.focus();
+    root.value?.querySelectorAll("a")[limit]?.focus();
 };
 </script>

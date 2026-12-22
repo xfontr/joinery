@@ -21,14 +21,7 @@ export const useCatalogRead = async <T extends Readable>(
 
     await request;
 
-    // The server renders the error page either way, and Nitro logs every fatal error it serves
-    if (error.value) {
-        throw createError({
-            status: error.value.status,
-            statusText: error.value.statusText,
-            fatal: import.meta.client,
-        });
-    }
+    throwIfFailed(error);
 
     return data;
 };

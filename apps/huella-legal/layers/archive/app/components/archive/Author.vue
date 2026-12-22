@@ -38,16 +38,16 @@ interface Props {
     since?: string;
 }
 
-const props = defineProps<Props>();
+const { author, total, since } = defineProps<Props>();
 
 const { t, d } = useI18n();
 
-const authorInitials = computed<string>(() => initials(props.author.name));
+const authorInitials = computed<string>(() => initials(author.name));
 
 const stats = computed(() => [
-    { label: t("archiveAuthor.stats.publications", props.total), value: props.total },
-    ...(props.since
-        ? [{ label: t("archiveAuthor.stats.since"), value: d(props.since, "year") }]
+    { label: t("archiveAuthor.stats.publications", total), value: total },
+    ...(since
+        ? [{ label: t("archiveAuthor.stats.since"), value: d(since, "year") }]
         : []),
 ]);
 </script>

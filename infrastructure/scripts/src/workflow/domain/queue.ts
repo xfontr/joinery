@@ -58,16 +58,16 @@ const SECTIONS = [
     ["blocked", "Blocked"],
 ] as const;
 
+export interface QueueGroup {
+    status: (typeof SECTIONS)[number][0];
+    tickets: { issue: SnapshotIssue; unblocks: number }[];
+}
+
 const HEADINGS = Object.fromEntries(SECTIONS) as Record<QueueGroup["status"], string>;
 
 /** The numbers of the tickets still holding `issue` back. */
 const openBlockers = (issue: SnapshotIssue): number[] =>
     issue.blockedBy.filter(({ open }) => open).map(({ number }) => number);
-
-export interface QueueGroup {
-    status: (typeof SECTIONS)[number][0];
-    tickets: { issue: SnapshotIssue; unblocks: number }[];
-}
 
 /** Every open-ticket queue, empty ones included, each most-unblocking first. */
 export const groupQueue = (issues: SnapshotIssue[]): QueueGroup[] => {

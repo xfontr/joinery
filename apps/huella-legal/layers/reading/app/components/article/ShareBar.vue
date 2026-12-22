@@ -41,7 +41,7 @@ interface Props {
     citeTo?: RouteLocationRaw;
 }
 
-const props = defineProps<Props>();
+const { title, url } = defineProps<Props>();
 
 const { t } = useI18n();
 const toast = useToast();
@@ -52,7 +52,7 @@ const track = useTrack();
 const share = async (): Promise<void> => {
     if (canNativeShare.value) {
         try {
-            await nativeShare({ title: props.title, url: props.url });
+            await nativeShare({ title: title, url: url });
             track("share", { method: "native" });
             return;
         } catch (error) {
@@ -63,7 +63,7 @@ const share = async (): Promise<void> => {
 
     if (!canCopy.value) return;
 
-    await copy(props.url);
+    await copy(url);
     track("share", { method: "copy_link" });
     toast.add({ title: t("shareBar.linkCopied"), icon: "i-lucide-check" });
 };

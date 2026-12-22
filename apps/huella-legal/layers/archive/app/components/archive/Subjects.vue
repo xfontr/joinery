@@ -37,9 +37,9 @@ interface Props {
     archiveLink?: boolean;
 }
 
-const props = withDefaults(defineProps<Props>(), { archiveLink: false });
+const { subjects, currentSubject } = defineProps<Props>();
 
 const shown = computed(() =>
-    props.subjects.filter(({ value }) => value.id !== props.currentSubject),
+    subjects.filter(({ value }) => value.id !== currentSubject),
 );
 </script>

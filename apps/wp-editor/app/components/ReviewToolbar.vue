@@ -97,13 +97,13 @@ interface Props {
     dryRun: boolean;
 }
 
-const props = defineProps<Props>();
+const { item, busy } = defineProps<Props>();
 const emit = defineEmits<{ act: [action: ItemAction]; save: []; discard: [] }>();
 
-const pending = computed(() => isPending(props.item));
-const applying = computed(() => props.busy === "apply" || props.busy === "dry-run");
-const restoring = computed(() => props.busy === "restore");
-const live = computed(() => isApplied(props.item));
-const confirmed = computed(() => props.item.state.level === "confirmed");
-const rejected = computed(() => !!props.item.state.rejected);
+const pending = computed(() => isPending(item));
+const applying = computed(() => busy === "apply" || busy === "dry-run");
+const restoring = computed(() => busy === "restore");
+const live = computed(() => isApplied(item));
+const confirmed = computed(() => item.state.level === "confirmed");
+const rejected = computed(() => !!item.state.rejected);
 </script>

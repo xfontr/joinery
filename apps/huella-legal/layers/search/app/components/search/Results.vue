@@ -40,23 +40,23 @@ interface Props {
     pending?: boolean;
 }
 
-const props = withDefaults(defineProps<Props>(), { pending: false });
+const { search, pending } = defineProps<Props>();
 
 const { t } = useI18n();
 
 const headingId = useId();
 
 const subjects = computed<LinkAction[] | undefined>(() =>
-    props.search?.subjects.map(({ name, slug }) => ({
+    search?.subjects.map(({ name, slug }) => ({
         label: name,
         to: { name: "category", params: { slug } },
     })),
 );
 
 const announcement = computed<string>(() => {
-    if (props.pending || !props.search) return "";
+    if (pending || !search) return "";
 
-    const { total, query } = props.search;
+    const { total, query } = search;
 
     return total
         ? t("searchResults.count", { total: t("searchResults.total", total), query })

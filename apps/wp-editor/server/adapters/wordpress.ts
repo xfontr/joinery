@@ -80,8 +80,6 @@ const TIMEOUT_MS = 30_000;
 // A shared host rate-limits a burst, so pages are read a few at a time
 const pageSlot = pLimit(5);
 
-export type WordPress = ReturnType<typeof createWordPress>;
-
 export const createWordPress = ({
     baseURL,
     username,
@@ -132,3 +130,5 @@ export const createWordPress = ({
         revisions: (type: PostType, id: number) => api<unknown[]>(`/${type}/${id}/revisions`),
     };
 };
+
+export type WordPress = ReturnType<typeof createWordPress>;

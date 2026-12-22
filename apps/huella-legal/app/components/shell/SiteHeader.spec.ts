@@ -18,15 +18,15 @@ const MOVED: NavigationMenuItem[] = [
 
 const media = vi.hoisted(() => ({ wide: false }));
 
-const currentOf = (wrapper: Awaited<ReturnType<typeof mountHeader>>) =>
-    wrapper.findAll("nav a").map((link) => link.attributes("aria-current"));
-
 const mountHeader = () =>
     mountSuspended(SiteHeader, {
         route: "/",
         props: { sections: SECTIONS, issn: "0000-0000" },
         global: { mocks: { $t: translate } },
     });
+
+const currentOf = (wrapper: Awaited<ReturnType<typeof mountHeader>>) =>
+    wrapper.findAll("nav a").map((link) => link.attributes("aria-current"));
 
 beforeEach(() => {
     media.wide = false;

@@ -121,13 +121,13 @@ import {
     type RankDir,
 } from "#layers/projects/app/utils/projectGraph.ts";
 
-const { projects } = defineProps<Props>();
-
-cytoscape.use(dagre);
-
 interface Props {
     projects: ProjectNode[];
 }
+
+const { projects } = defineProps<Props>();
+
+cytoscape.use(dagre);
 
 const { t } = useI18n();
 const canvas = useTemplateRef<HTMLDivElement>("canvas");

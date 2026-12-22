@@ -43,12 +43,12 @@
 <script setup lang="ts">
 import type { ScatterItem, ScatterStyles } from "#layers/genres/shared/types/Scatter";
 
-const { items, styles } = defineProps<Props>();
-
 interface Props {
     items: ScatterItem[];
     styles: ScatterStyles;
 }
+
+const { items, styles } = defineProps<Props>();
 
 const seen = useSeen(useTemplateRef("scatter"));
 
