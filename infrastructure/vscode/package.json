@@ -178,7 +178,7 @@
   "devDependencies": {
     "@joinery/configs": "workspace:*",
     "@types/node": "catalog:",
-    "@types/vscode": "~1.146.0",
+    "@types/vscode": "~1.150.0",
     "@vitest/coverage-v8": "catalog:",
     "@vscode/vsce": "^4.1.1",
     "esbuild": "^0.28.2",
