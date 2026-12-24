@@ -63,7 +63,7 @@
     "mdast-util-to-string": "^4.0.0",
     "micromark-extension-gfm": "^3.0.0",
     "nuxt": "catalog:",
-    "parse-diff": "^0.11.1",
+    "parse-diff": "^0.14.0",
     "reka-ui": "^2.11.0",
     "unist-util-visit": "^5.2.0",
     "vue": "catalog:",
